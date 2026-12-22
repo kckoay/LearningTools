@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LearningTools — Form 1 Mathematics</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-green: #10b981;
+      --accent-purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      min-height: 150px;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.12);
+      outline: none;
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .chapter-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: #fff;
+    }
+
+    .pill-blue { background: var(--primary); }
+    .pill-purple { background: var(--accent-purple); }
+    .pill-green { background: var(--accent-green); }
+
+    .arrow {
+      font-size: 1.2rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Tip for iPad/Phone users */
+    .tip {
+      margin-top: 28px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Interactive Study Hub</div>
+      <h1>Form 1 Mathematics</h1>
+      <p>Tap a chapter below to start studying with visual summaries, quizzes, and step-by-step hints.</p>
+    </header>
+
+    <div class="section-title">📚 Chapters</div>
+    <div class="grid">
+      <a class="card" href="./Form%201%20Mathematics/chapter_1_rational_numbers_study_app.html">
+        <div class="card-top">
+          <span class="chapter-pill pill-blue">Chapter 1</span>
+          <span class="arrow">→</span>
+        </div>
+        <h2>Rational Numbers</h2>
+        <p>有理数 — Integers, arithmetic operations, number lines, comparing &amp; ordering, and word problems.</p>
+        <div class="card-meta">Open Study App • Offline Ready</div>
+      </a>
+
+      <a class="card" href="./Form%201%20Mathematics/chapter_2_factors_and_multiples_study_app.html">
+        <div class="card-top">
+          <span class="chapter-pill pill-purple">Chapter 2</span>
+          <span class="arrow">→</span>
+        </div>
+        <h2>Factors and Multiples</h2>
+        <p>因数与倍数 — Prime factors, HCF (最大公因数), LCM (最小公倍数), and application word problems.</p>
+        <div class="card-meta">Open Study App • Offline Ready</div>
+      </a>
+    </div>
+
+    <div class="tip">
+      <strong>📱 iPad &amp; Phone Tip:</strong> Open this page in Safari or Chrome, tap <strong>Share → Add to Home Screen</strong> so it opens like a native study app.
+    </div>
+
+    <footer>
+      LearningTools • Add new chapters anytime by uploading the HTML file and adding a card above.
+    </footer>
+  </div>
+</body>
+</html>
