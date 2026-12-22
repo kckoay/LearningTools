@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1: Rational Numbers (有理数) — Form 1 Maths</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0d9488 100%);
+    color: #fff;
+    padding: 20px 16px 18px;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.2);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    font-size: 0.9rem;
+    opacity: 0.92;
+  }
+  .score-pill {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 110px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 11px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  }
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.12rem;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+  }
+  .badge.teal {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: #99f6e4;
+  }
+  .badge.amber {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: #fde68a;
+  }
+  ul.notes-list {
+    padding-left: 20px;
+    margin: 8px 0;
+  }
+  ul.notes-list li { margin-bottom: 6px; font-size: 0.94rem; }
+  .svg-wrap {
+    margin: 12px 0 6px;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .rule-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+  .rule-box strong { color: #1e3a8a; display: block; margin-bottom: 3px; }
+  table.sign-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+  table.sign-table th, table.sign-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: center;
+  }
+  table.sign-table th { background: var(--primary-soft); color: #1e3a8a; }
+  .pos { color: var(--success); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+
+  /* Filter Bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    margin-bottom: 14px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #0d9488);
+    transition: width 0.25s ease;
+  }
+
+  /* Quiz Question Card */
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: #14532d;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: #7f1d1d;
+  }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+  /* Progressive Hint Box */
+  .hint-panel {
+    background: var(--warn-soft);
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-hint {
+    background: #d97706;
+    color: #fff;
+  }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+  .btn-secondary {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: #f1f5f9; }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .hint-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--warn);
+    margin-left: auto;
+  }
+  .hint-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hint-step {
+    background: #fff;
+    border-left: 4px solid #f59e0b;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #451a03;
+  }
+
+  /* Feedback Box */
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct {
+    background: var(--success-soft);
+    border: 1px solid #bbf7d0;
+    color: #14532d;
+  }
+  .feedback.wrong {
+    background: var(--danger-soft);
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+  }
+  .tip-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Chapter 1: Rational Numbers (有理数)</h1>
+      <p>Form 1 KSSM Mathematics • Bilingual Study App (双语复习与互动练习)</p>
+    </div>
+    <div class="score-pill" id="globalScorePill">
+      <span>Score (得分):</span>
+      <span id="scoreText">0 / 0</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary (章节总结)</button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode (测验模式)</button>
+    <button class="tab-btn" data-tab="word">Word Problems (应用题)</button>
+  </div>
+
+  <!-- SUMMARY TAB -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <h2><span class="badge">1.1</span> Integers (整数)</h2>
+      <ul class="notes-list">
+        <li><strong>Positive numbers (正数):</strong> Written with <code>+</code> or no sign (more than zero). Example: lift up 2 floors = <code>+2</code>, desert <code>+45°C</code>, profit (盈利) RM1000 = <code>+RM1000</code>.</li>
+        <li><strong>Negative numbers (负数):</strong> Written with <code>−</code> (less than zero). Example: lift down 1 floor = <code>−1</code>, Antarctic record <code>−93°C</code>, loss (亏损) RM1000 = <code>−RM1000</code>, below sea level (海平面以下).</li>
+        <li><strong>Integers (整数):</strong> Whole numbers, zero, and negative whole numbers: <code>..., −3, −2, −1, 0, 1, 2, 3, ...</code></li>
+        <li><strong>Non-integers (非整数):</strong> Fractions (分数) and decimals (小数) such as <code>−3.4</code>, <code>½</code>, <code>0.88</code>, <code>−⅘</code>.</li>
+        <li><strong>Ordering (排列):</strong> <strong>Ascending Order (升序/从小到大)</strong> goes left to right; <strong>Descending Order (降序/从大到小)</strong> goes right to left.</li>
+      </ul>
+      <div class="svg-wrap">
+        <svg width="520" height="78" viewBox="0 0 520 78" role="img" aria-label="Integer Number Line from -4 to +4">
+          <line x1="26" y1="40" x2="494" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="494,40 484,34 484,46" fill="#1e293b"/>
+          <polygon points="26,40 36,34 36,46" fill="#1e293b"/>
+          <!-- ticks -4 to 4 -->
+          <g font-family="sans-serif" font-size="13" text-anchor="middle" font-weight="600">
+            <line x1="60" y1="32" x2="60" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="60" y="66" fill="#dc2626">−4</text>
+            <line x1="110" y1="32" x2="110" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="110" y="66" fill="#dc2626">−3</text>
+            <line x1="160" y1="32" x2="160" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="160" y="66" fill="#dc2626">−2</text>
+            <line x1="210" y1="32" x2="210" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="210" y="66" fill="#dc2626">−1</text>
+            <line x1="260" y1="30" x2="260" y2="50" stroke="#0f172a" stroke-width="3"/><text x="260" y="66" fill="#0f172a">0</text>
+            <line x1="310" y1="32" x2="310" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="310" y="66" fill="#15803d">+1</text>
+            <line x1="360" y1="32" x2="360" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="360" y="66" fill="#15803d">+2</text>
+            <line x1="410" y1="32" x2="410" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="410" y="66" fill="#15803d">+3</text>
+            <line x1="460" y1="32" x2="460" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="460" y="66" fill="#15803d">+4</text>
+          </g>
+          <text x="135" y="18" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="600">← Smaller (更小 / Negative 负数)</text>
+          <text x="385" y="18" font-size="11" fill="#15803d" text-anchor="middle" font-weight="600">Larger (更大 / Positive 正数) →</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">1.2</span> Basic Arithmetic Operations Involving Integers (整数的四则运算)</h2>
+      <ul class="notes-list">
+        <li><strong>Number Line (数轴) rules:</strong> Adding a positive number <code>+(+)</code> or subtracting a negative number <code>−(−)</code> moves <strong>RIGHT (向右)</strong>. Adding a negative <code>+(−)</code> or subtracting a positive <code>−(+)</code> moves <strong>LEFT (向左)</strong>.</li>
+        <li><strong>Order of Operations (运算顺序):</strong> <code>( )</code> Brackets (括号) → <code>×</code> or <code>÷</code> (乘或除) → <code>+</code> or <code>−</code> (加或减).</li>
+      </ul>
+      <table class="sign-table">
+        <thead>
+          <tr><th>Sign Rule (符号规则)</th><th>Result (结果)</th><th>Example (例子)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>(+) × (+)</code> or <code>(+) ÷ (+)</code></td><td class="pos">Positive (+)</td><td><code>6 × 2 = 12</code></td></tr>
+          <tr><td><code>(−) × (−)</code> or <code>(−) ÷ (−)</code></td><td class="pos">Positive (+)</td><td><code>(−6) × (−3) = 18</code></td></tr>
+          <tr><td><code>(+) × (−)</code> or <code>(+) ÷ (−)</code></td><td class="neg">Negative (−)</td><td><code>7 × (−2) = −14</code></td></tr>
+          <tr><td><code>(−) × (+)</code> or <code>(−) ÷ (+)</code></td><td class="neg">Negative (−)</td><td><code>(−32) ÷ 8 = −4</code></td></tr>
+        </tbody>
+      </table>
+      <div class="rule-grid">
+        <div class="rule-box"><strong>Commutative Law (交换律)</strong><code>a + b = b + a</code><br><code>a × b = b × a</code></div>
+        <div class="rule-box"><strong>Associative Law (结合律)</strong><code>(a + b) + c = a + (b + c)</code><br><code>(a × b) × c = a × (b × c)</code></div>
+        <div class="rule-box"><strong>Distributive Law (分配律)</strong><code>a × (b + c) = ab + ac</code><br><code>a × (b − c) = ab − ac</code></div>
+        <div class="rule-box"><strong>Identity Law (恒等律)</strong><code>a + 0 = a</code>, <code>a × 1 = a</code><br><code>a × 0 = 0</code>, <code>a + (−a) = 0</code></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">1.3</span> Positive and Negative Fractions (正分数与负分数)</h2>
+      <ul class="notes-list">
+        <li>Positive fractions lie to the <strong>right of 0</strong>; negative fractions lie to the <strong>left of 0</strong>.</li>
+        <li><strong>Comparing (比较大小):</strong> Convert to a <strong>common denominator (通分/公分母)</strong> first, then compare numerators. Remember: for negative numbers, <code>−¼ &gt; −¾</code>!</li>
+      </ul>
+      <div class="svg-wrap">
+        <svg width="520" height="82" viewBox="0 0 520 82" role="img" aria-label="Fraction Number Line from -1 to 1">
+          <line x1="26" y1="38" x2="494" y2="38" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="494,38 484,32 484,44" fill="#1e293b"/>
+          <polygon points="26,38 36,32 36,44" fill="#1e293b"/>
+          <g font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="600">
+            <line x1="60" y1="28" x2="60" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="60" y="68" fill="#dc2626">−1</text>
+            <line x1="110" y1="32" x2="110" y2="44" stroke="#dc2626" stroke-width="2"/><text x="110" y="68" fill="#dc2626">−¾</text>
+            <line x1="160" y1="30" x2="160" y2="46" stroke="#dc2626" stroke-width="2.5"/><text x="160" y="68" fill="#dc2626">−½</text>
+            <line x1="210" y1="32" x2="210" y2="44" stroke="#dc2626" stroke-width="2"/><text x="210" y="68" fill="#dc2626">−¼</text>
+            <line x1="260" y1="26" x2="260" y2="50" stroke="#0f172a" stroke-width="3"/><text x="260" y="68" fill="#0f172a">0</text>
+            <line x1="310" y1="32" x2="310" y2="44" stroke="#15803d" stroke-width="2"/><text x="310" y="68" fill="#15803d">+¼</text>
+            <line x1="360" y1="30" x2="360" y2="46" stroke="#15803d" stroke-width="2.5"/><text x="360" y="68" fill="#15803d">+½</text>
+            <line x1="410" y1="32" x2="410" y2="44" stroke="#15803d" stroke-width="2"/><text x="410" y="68" fill="#15803d">+¾</text>
+            <line x1="460" y1="28" x2="460" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="460" y="68" fill="#15803d">+1</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">1.4</span> Positive and Negative Decimals (正小数与负小数)</h2>
+      <ul class="notes-list">
+        <li>Represented on the number line (数轴) just like integers and fractions. For example, <code>−4.3 &gt; −4.5</code> because <code>−4.3</code> is further to the right.</li>
+        <li>Follow the exact same order of operations (运算顺序): <code>( )</code> → <code>× / ÷</code> → <code>+ / −</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">1.5</span> Rational Numbers (有理数)</h2>
+      <ul class="notes-list">
+        <li><strong>Definition (定义):</strong> A number that can be written in fractional form <code>p/q</code>, where <code>p</code> and <code>q</code> are integers (整数) and <strong><code>q ≠ 0</code></strong> (because division by zero is undefined / 除数不能为0).</li>
+        <li><strong>Converting (转换):</strong> <code>3.5 = 35/10 = 7/2</code>, <code>−9 = −9/1</code>, <code>−2⅖ = −12/5</code>.</li>
+        <li><strong>Combined Operations (混合运算):</strong> Convert decimals to fractions (or vice versa) first, then follow <code>( )</code> → <code>× / ÷</code> → <code>+ / −</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- QUIZ TAB -->
+  <section id="tab-quiz" class="view">
+    <div class="filter-bar" id="quizFilters">
+      <button class="filter-btn active" data-filter="all">All (全部)</button>
+      <button class="filter-btn" data-filter="1.1">1.1 Integers</button>
+      <button class="filter-btn" data-filter="1.2">1.2 Operations</button>
+      <button class="filter-btn" data-filter="1.3">1.3 Fractions</button>
+      <button class="filter-btn" data-filter="1.4">1.4 Decimals</button>
+      <button class="filter-btn" data-filter="1.5">1.5 Rational</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 50</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- WORD PROBLEMS TAB -->
+  <section id="tab-word" class="view">
+    <div class="card" style="background: var(--accent-soft); border-color: #99f6e4; padding: 14px 18px;">
+      <strong style="color: var(--accent);">Real-Life Word Problems (应用题专练 — 10 Textbook-Style Questions)</strong>
+      <p style="font-size: 0.9rem; margin-top: 4px; color: #134e4a;">
+        Read carefully, identify positive/negative keywords (e.g., drop 下降, profit 盈利, loss 亏损, below sea level 海平面以下), and use <strong>Show Next Hint (+1 Step)</strong> one step at a time!
+      </p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 10</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+</div>
+
+<script>
+// 50-Question Bank (1.1: 8, 1.2: 10, 1.3: 8, 1.4: 8, 1.5: 6, Word Problems: 10)
+const QUESTIONS = [
+  // --- 1.1 INTEGERS (8 questions) ---
+  {
+    id: 1, topic: "1.1", isWord: false,
+    q: "Car A moves 40 m towards the right (向右) while Car B moves 50 m towards the left (向左). Represent both movements using positive and negative numbers.",
+    options: ["Car A: +40, Car B: −50", "Car A: −40, Car B: +50", "Car A: +40, Car B: +50", "Car A: −40, Car B: −50"],
+    ans: 0,
+    hints: [
+      "Step 1: Moving towards the right (向右) is represented as positive (+).",
+      "Step 2: Moving towards the left (向左) is represented as negative (−).",
+      "Step 3: Match 40 m right to +40 and 50 m left to −50."
+    ],
+    exp: "Right (向右) = positive (+40), Left (向左) = negative (−50)."
+  },
+  {
+    id: 2, topic: "1.1", isWord: false,
+    q: "A lift goes up 2 floors (上升2层) and later goes down 1 floor (下降1层). How are these two movements written?",
+    options: ["−2 and +1", "+2 and −1", "+2 and +1", "−2 and −1"],
+    ans: 1,
+    hints: [
+      "Step 1: Going up (上升) means a positive change (+).",
+      "Step 2: Going down (下降) means a negative change (−)."
+    ],
+    exp: "Going up 2 floors is +2 (or 2), and going down 1 floor is −1."
+  },
+  {
+    id: 3, topic: "1.1", isWord: false,
+    q: "From the list: 15, −3.4, ½, −76, 0, 0.88, −⅘ — which numbers are ALL integers (整数)?",
+    options: ["15, −3.4, 0", "15, −76, 0", "−76, ½, 0", "0, 0.88, −⅘"],
+    ans: 1,
+    hints: [
+      "Step 1: Integers (整数) have NO fractional part and NO decimal part.",
+      "Step 2: Eliminate −3.4 and 0.88 (decimals), and ½ and −⅘ (fractions).",
+      "Step 3: Zero (0), positive whole numbers, and negative whole numbers are integers."
+    ],
+    exp: "Integers (整数) are 15, −76, and 0. Decimals and fractions are non-integers (非整数)."
+  },
+  {
+    id: 4, topic: "1.1", isWord: false,
+    q: "Which of the following is a NON-integer (非整数)?",
+    options: ["−239", "301", "0", "−3.4"],
+    ans: 3,
+    hints: [
+      "Step 1: Check each option for decimals or fractions.",
+      "Step 2: −239, 301, and 0 are all whole numbers (integers)."
+    ],
+    exp: "−3.4 is a negative decimal, so it is a non-integer (非整数)."
+  },
+  {
+    id: 5, topic: "1.1", isWord: false,
+    q: "Which integer has the LEAST value (最小值) and is furthest to the left on a number line (数轴)?",
+    options: ["−30", "−36", "−12", "6"],
+    ans: 1,
+    hints: [
+      "Step 1: Positive numbers are always larger than negative numbers.",
+      "Step 2: Among negative numbers, the larger the digit, the smaller the value."
+    ],
+    exp: "−36 is furthest to the left on the number line, so it has the least value."
+  },
+  {
+    id: 6, topic: "1.1", isWord: false,
+    q: "Arrange the integers −6, 5, −4, 0, 3, −2, 1 in Ascending Order (升序/从小到大).",
+    options: ["−2, −4, −6, 0, 1, 3, 5", "5, 3, 1, 0, −2, −4, −6", "−6, −4, −2, 0, 1, 3, 5", "−6, −2, −4, 0, 1, 3, 5"],
+    ans: 2,
+    hints: [
+      "Step 1: Ascending order (升序) means from smallest (leftmost) to largest (rightmost).",
+      "Step 2: Start with the smallest negative number: −6, then −4, then −2.",
+      "Step 3: Follow with 0, then the positive numbers 1, 3, 5."
+    ],
+    exp: "In ascending order (升序): −6, −4, −2, 0, 1, 3, 5."
+  },
+  {
+    id: 7, topic: "1.1", isWord: false,
+    q: "The lowest temperature ever recorded in the Antarctic was about 93°C below zero. How is it written?",
+    options: ["+93°C", "−93°C", "−0.93°C", "93°C"],
+    ans: 1,
+    hints: [
+      "Step 1: 'Below zero' (零下) means less than 0.",
+      "Step 2: Use the negative sign (−) before 93."
+    ],
+    exp: "93°C below zero is represented as −93°C."
+  },
+  {
+    id: 8, topic: "1.1", isWord: false,
+    q: "If +RM800 represents RM800 credited into a savings account (存入), then RM800 debited (提取/支出) is represented as:",
+    options: ["+RM800", "RM0", "−RM800", "+RM1600"],
+    ans: 2,
+    hints: [
+      "Step 1: Debit/withdrawal (提取) is the opposite of credit/deposit (存入).",
+      "Step 2: Opposite of +RM800 is negative."
+    ],
+    exp: "Credited is +RM800, so debited is −RM800."
+  },
+
+  // --- 1.2 BASIC ARITHMETIC OPERATIONS (10 questions) ---
+  {
+    id: 9, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): 6 + (+2)",
+    options: ["4", "8", "−8", "−4"],
+    ans: 1,
+    hints: [
+      "Step 1: Adding a positive number +(+2) means moving 2 units to the right (向右).",
+      "Step 2: Start at 6 and move 2 units right: 6 + 2."
+    ],
+    exp: "6 + (+2) = 6 + 2 = 8."
+  },
+  {
+    id: 10, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): −4 + (−3)",
+    options: ["−1", "1", "7", "−7"],
+    ans: 3,
+    hints: [
+      "Step 1: Adding a negative number +(−3) moves 3 units to the left (向左).",
+      "Step 2: Start at −4 and move 3 units left."
+    ],
+    exp: "−4 + (−3) = −4 − 3 = −7."
+  },
+  {
+    id: 11, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): 3 − (+2)",
+    options: ["5", "1", "−1", "−5"],
+    ans: 1,
+    hints: [
+      "Step 1: Subtracting a positive number −(+2) moves 2 units to the left (向左).",
+      "Step 2: 3 − 2 = ?"
+    ],
+    exp: "3 − (+2) = 3 − 2 = 1."
+  },
+  {
+    id: 12, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): −2 − (−4)",
+    options: ["−6", "6", "2", "−2"],
+    ans: 2,
+    hints: [
+      "Step 1: Two negative signs together −(−) become positive (+).",
+      "Step 2: Rewrite as −2 + 4.",
+      "Step 3: Move 4 units right from −2."
+    ],
+    exp: "−2 − (−4) = −2 + 4 = 2."
+  },
+  {
+    id: 13, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): −8 + (−2)",
+    options: ["−6", "6", "−10", "10"],
+    ans: 2,
+    hints: [
+      "Step 1: +(−2) becomes −2.",
+      "Step 2: Compute −8 − 2."
+    ],
+    exp: "−8 + (−2) = −8 − 2 = −10."
+  },
+  {
+    id: 14, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): 5 + (−2)",
+    options: ["3", "7", "−3", "−7"],
+    ans: 0,
+    hints: [
+      "Step 1: +(−2) is the same as subtracting 2.",
+      "Step 2: Compute 5 − 2."
+    ],
+    exp: "5 + (−2) = 5 − 2 = 3."
+  },
+  {
+    id: 15, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): (−6) × (−3)",
+    options: ["−18", "18", "−9", "9"],
+    ans: 1,
+    hints: [
+      "Step 1: Check the sign rule: (−) × (−) = (+).",
+      "Step 2: Multiply the numbers: 6 × 3."
+    ],
+    exp: "Same signs give positive: (−6) × (−3) = +18."
+  },
+  {
+    id: 16, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): 7 × (−2)",
+    options: ["14", "−14", "5", "−5"],
+    ans: 1,
+    hints: [
+      "Step 1: Check the sign rule: (+) × (−) = (−).",
+      "Step 2: Multiply 7 × 2 and keep the negative sign."
+    ],
+    exp: "Different signs give negative: 7 × (−2) = −14."
+  },
+  {
+    id: 17, topic: "1.2", isWord: false,
+    q: "Evaluate (计算): (−32) ÷ (−8)",
+    options: ["−4", "4", "−24", "24"],
+    ans: 1,
+    hints: [
+      "Step 1: Check the sign rule: (−) ÷ (−) = (+).",
+      "Step 2: Divide 32 ÷ 8."
+    ],
+    exp: "Same signs give positive: (−32) ÷ (−8) = 4."
+  },
+  {
+    id: 18, topic: "1.2", isWord: false,
+    q: "Which law of arithmetic operations is shown by: a × (b + c) = a × b + a × c ?",
+    options: ["Identity Law (恒等律)", "Commutative Law (交换律)", "Associative Law (结合律)", "Distributive Law (分配律)"],
+    ans: 3,
+    hints: [
+      "Step 1: Notice that 'a' is multiplied (distributed/分配) across both 'b' and 'c' inside the brackets.",
+      "Step 2: Match this pattern to the 4 laws in Section 1.2."
+    ],
+    exp: "a × (b + c) = a × b + a × c is the Distributive Law (分配律)."
+  },
+
+  // --- 1.3 POSITIVE & NEGATIVE FRACTIONS (8 questions) ---
+  {
+    id: 19, topic: "1.3", isWord: false,
+    q: "On a number line (数轴), where is the negative fraction −¾ located?",
+    options: ["To the right of 0", "Between 0 and −1, closer to −1", "Between 0 and −1, closer to 0", "To the left of −1"],
+    ans: 1,
+    hints: [
+      "Step 1: Negative fractions are to the left of 0.",
+      "Step 2: ¾ is 0.75, which is more than halfway (0.5) toward −1."
+    ],
+    exp: "−¾ = −0.75, which lies between 0 and −1, closer to −1."
+  },
+  {
+    id: 20, topic: "1.3", isWord: false,
+    q: "Compare −¾ and −½. Which statement is TRUE?",
+    options: ["−¾ > −½", "−¾ < −½", "−¾ = −½", "Cannot be compared"],
+    ans: 1,
+    hints: [
+      "Step 1: Find a common denominator (通分): −½ = −²⁄₄.",
+      "Step 2: Compare numerators: −3 < −2."
+    ],
+    exp: "−²⁄₄ is closer to 0 (further right) than −¾, so −¾ < −½."
+  },
+  {
+    id: 21, topic: "1.3", isWord: false,
+    q: "Which fraction is the SMALLEST in the set: ⅛, −¾, −1¼, ½, −1⅝, −⅜ ?",
+    options: ["−¾", "−1¼", "−1⅝", "−⅜"],
+    ans: 2,
+    hints: [
+      "Step 1: Ignore the positive fractions (⅛ and ½).",
+      "Step 2: Convert −1¼ to eighths: −1²⁄₈.",
+      "Step 3: Compare −1²⁄₈ and −1⅝. Which is further left of 0?"
+    ],
+    exp: "−1⅝ is further to the left of zero than −1¼ (−1²⁄₈), so −1⅝ is the smallest."
+  },
+  {
+    id: 22, topic: "1.3", isWord: false,
+    q: "Arrange ⅛, −¾, −1¼, ½, −1⅝, −⅜ in Ascending Order (升序/从小到大).",
+    options: [
+      "−1⅝, −1¼, −¾, −⅜, ⅛, ½",
+      "−1¼, −1⅝, −¾, −⅜, ⅛, ½",
+      "½, ⅛, −⅜, −¾, −1¼, −1⅝",
+      "−1⅝, −¾, −1¼, −⅜, ⅛, ½"
+    ],
+    ans: 0,
+    hints: [
+      "Step 1: Common denominator is 8: ⅛, −⁶⁄₈, −10⁄8, ⁴⁄₈, −13⁄8, −⅜.",
+      "Step 2: Order numerators from smallest to largest: −13, −10, −6, −3, 1, 4."
+    ],
+    exp: "Ascending order (升序): −1⅝, −1¼, −¾, −⅜, ⅛, ½."
+  },
+  {
+    id: 23, topic: "1.3", isWord: false,
+    q: "Find the next fraction in the pattern (规律): −⅚, −½, −⅙, __ ?",
+    options: ["0", "⅙", "⅓", "½"],
+    ans: 1,
+    hints: [
+      "Step 1: Rewrite with denominator 6: −⅚, −³⁄₆, −⅙.",
+      "Step 2: Each term increases by +²⁄₆ (+⅓).",
+      "Step 3: Add +²⁄₆ to −⅙."
+    ],
+    exp: "−⅙ + ²⁄₆ = +⅙."
+  },
+  {
+    id: 24, topic: "1.3", isWord: false,
+    q: "Find the missing fraction: −⅓ − ⅚ = ½ × ( __ )",
+    options: ["−⁷⁄₃", "−⁷⁄₆", "⁷⁄₃", "−1"],
+    ans: 0,
+    hints: [
+      "Step 1: Simplify the left side using denominator 6: −²⁄₆ − ⅚ = −⁷⁄₆.",
+      "Step 2: Divide −⁷⁄₆ by ½ (same as multiplying by 2)."
+    ],
+    exp: "−⁷⁄₆ ÷ ½ = −⁷⁄₆ × 2 = −⁷⁄₃."
+  },
+  {
+    id: 25, topic: "1.3", isWord: false,
+    q: "Which value is larger (更大): ½ or 1/100 ?",
+    options: ["½", "1/100", "They are equal", "Both are negative"],
+    ans: 0,
+    hints: [
+      "Step 1: Both fractions are positive with the same numerator (1).",
+      "Step 2: A smaller denominator means a larger piece."
+    ],
+    exp: "½ (0.5) is much larger than 1/100 (0.01)."
+  },
+  {
+    id: 26, topic: "1.3", isWord: false,
+    q: "Evaluate (计算): (−⅔) × (−¾)",
+    options: ["−½", "½", "−⅚", "⅚"],
+    ans: 1,
+    hints: [
+      "Step 1: (−) × (−) = (+).",
+      "Step 2: Multiply numerators and denominators: (2×3)/(3×4) = 6/12.",
+      "Step 3: Simplify 6/12."
+    ],
+    exp: "(−⅔) × (−¾) = +6/12 = ½."
+  },
+
+  // --- 1.4 POSITIVE & NEGATIVE DECIMALS (8 questions) ---
+  {
+    id: 27, topic: "1.4", isWord: false,
+    q: "Determine the number with the LARGER value (更大的数): −4.3 or −4.5",
+    options: ["−4.3", "−4.5", "They are equal", "−4.55"],
+    ans: 0,
+    hints: [
+      "Step 1: Imagine a number line (数轴).",
+      "Step 2: −4.3 is closer to 0 (further to the right) than −4.5."
+    ],
+    exp: "−4.3 > −4.5 because −4.3 is to the right of −4.5 on the number line."
+  },
+  {
+    id: 28, topic: "1.4", isWord: false,
+    q: "Evaluate (计算): 4.7 − 7.8 × 0.3",
+    options: ["−0.93", "2.36", "7.04", "−2.36"],
+    ans: 1,
+    hints: [
+      "Step 1: Follow order of operations: multiply first (7.8 × 0.3).",
+      "Step 2: 7.8 × 0.3 = 2.34.",
+      "Step 3: Subtract: 4.7 − 2.34."
+    ],
+    exp: "4.7 − 2.34 = 2.36."
+  },
+  {
+    id: 29, topic: "1.4", isWord: false,
+    q: "Evaluate (计算): (8.36 + 3.89) ÷ (−0.28)",
+    options: ["43.75", "−43.75", "−4.375", "−34.75"],
+    ans: 1,
+    hints: [
+      "Step 1: Compute inside the brackets first: 8.36 + 3.89 = 12.25.",
+      "Step 2: Notice (+) ÷ (−) = (−).",
+      "Step 3: Divide 12.25 ÷ 0.28."
+    ],
+    exp: "12.25 ÷ (−0.28) = −43.75."
+  },
+  {
+    id: 30, topic: "1.4", isWord: false,
+    q: "Evaluate (计算): −3.48 + (7.36 + 1.24) × 0.6",
+    options: ["1.68", "−1.68", "3.07", "8.64"],
+    ans: 0,
+    hints: [
+      "Step 1: Brackets first: 7.36 + 1.24 = 8.60.",
+      "Step 2: Multiply next: 8.60 × 0.6 = 5.16.",
+      "Step 3: Add: −3.48 + 5.16."
+    ],
+    exp: "−3.48 + 5.16 = 1.68."
+  },
+  {
+    id: 31, topic: "1.4", isWord: false,
+    q: "Evaluate (计算): 2.34 + 3.1 × (−0.1) + 0.2",
+    options: ["2.85", "2.23", "1.83", "2.45"],
+    ans: 1,
+    hints: [
+      "Step 1: Multiply first: 3.1 × (−0.1) = −0.31.",
+      "Step 2: Compute 2.34 − 0.31 + 0.2."
+    ],
+    exp: "2.34 − 0.31 + 0.2 = 2.03 + 0.2 = 2.23."
+  },
+  {
+    id: 32, topic: "1.4", isWord: false,
+    q: "Complete the decimal number pattern (规律): −1.2, −0.9, __ , −0.3",
+    options: ["−0.5", "−0.6", "−0.7", "−1.5"],
+    ans: 1,
+    hints: [
+      "Step 1: Find the difference between −1.2 and −0.9: it increases by +0.3.",
+      "Step 2: Add +0.3 to −0.9."
+    ],
+    exp: "−0.9 + 0.3 = −0.6."
+  },
+  {
+    id: 33, topic: "1.4", isWord: false,
+    q: "Evaluate (计算): −2.65 − (1.44 ÷ −1.2) + 3.22",
+    options: ["1.77", "−0.63", "2.77", "0.57"],
+    ans: 0,
+    hints: [
+      "Step 1: Divide first: 1.44 ÷ (−1.2) = −1.2.",
+      "Step 2: −(−1.2) becomes +1.2.",
+      "Step 3: Compute −2.65 + 1.2 + 3.22."
+    ],
+    exp: "−2.65 + 1.2 + 3.22 = −1.45 + 3.22 = 1.77."
+  },
+  {
+    id: 34, topic: "1.4", isWord: false,
+    q: "Which value is larger (更大的数): 2⅖ or 2.5 ?",
+    options: ["2⅖", "2.5", "They are equal", "Cannot compare"],
+    ans: 1,
+    hints: [
+      "Step 1: Convert 2⅖ to a decimal: ⅖ = 0.4, so 2⅖ = 2.4.",
+      "Step 2: Compare 2.4 and 2.5."
+    ],
+    exp: "2.4 < 2.5, so 2.5 is larger."
+  },
+
+  // --- 1.5 RATIONAL NUMBERS (6 questions) ---
+  {
+    id: 35, topic: "1.5", isWord: false,
+    q: "A rational number (有理数) is any number that can be written in the form p/q where p and q are integers and:",
+    options: ["p ≠ 0", "q ≠ 0", "p > q", "q > 0"],
+    ans: 1,
+    hints: [
+      "Step 1: Can the denominator (分母) of a fraction ever be zero?",
+      "Step 2: Division by 0 is undefined (无意义)."
+    ],
+    exp: "The denominator q cannot be 0 (q ≠ 0) because division by zero is undefined."
+  },
+  {
+    id: 36, topic: "1.5", isWord: false,
+    q: "Convert 3.5 into fractional form (p/q) in simplest terms.",
+    options: ["35/100", "7/2", "3/5", "5/2"],
+    ans: 1,
+    hints: [
+      "Step 1: Write 3.5 as 35/10.",
+      "Step 2: Divide numerator and denominator by 5."
+    ],
+    exp: "3.5 = 35/10 = 7/2."
+  },
+  {
+    id: 37, topic: "1.5", isWord: false,
+    q: "Convert the mixed number −2⅖ into an improper fraction (假分数).",
+    options: ["−10/5", "−12/5", "−7/5", "12/5"],
+    ans: 1,
+    hints: [
+      "Step 1: Keep the negative sign outside.",
+      "Step 2: Multiply 2 × 5 = 10, then add numerator 2 → 12."
+    ],
+    exp: "−2⅖ = −(2×5 + 2)/5 = −12/5."
+  },
+  {
+    id: 38, topic: "1.5", isWord: false,
+    q: "Evaluate (计算): −0.4 + 1½ × (−⅛)",
+    options: ["−47/80", "47/80", "−17/80", "−37/80"],
+    ans: 0,
+    hints: [
+      "Step 1: Convert to fractions: −0.4 = −4/10, 1½ = 3/2.",
+      "Step 2: Multiply first: (3/2) × (−⅛) = −3/16.",
+      "Step 3: Common denominator 80: −32/80 − 15/80."
+    ],
+    exp: "−32/80 − 15/80 = −47/80."
+  },
+  {
+    id: 39, topic: "1.5", isWord: false,
+    q: "Evaluate (计算): [18 × (−7/12) + 1.5] ÷ 0.3",
+    options: ["30", "−30", "−9", "−27"],
+    ans: 1,
+    hints: [
+      "Step 1: Inside brackets: 18 × (−7/12) = −21/2 = −10.5.",
+      "Step 2: Add 1.5: −10.5 + 1.5 = −9.",
+      "Step 3: Divide: −9 ÷ 0.3."
+    ],
+    exp: "[−10.5 + 1.5] ÷ 0.3 = −9 ÷ 0.3 = −30."
+  },
+  {
+    id: 40, topic: "1.5", isWord: false,
+    q: "Which of the following is NOT a rational number (不是有理数)?",
+    options: ["−9", "0.3", "3.141592654... (non-repeating π)", "−2⅖"],
+    ans: 2,
+    hints: [
+      "Step 1: Rational numbers can be written as p/q (integers).",
+      "Step 2: π is a non-terminating, non-repeating decimal (无限不循环小数)."
+    ],
+    exp: "π (3.141592654...) cannot be written as p/q with integers p and q, so it is irrational."
+  },
+
+  // --- WORD PROBLEMS / 应用题 (10 questions) ---
+  {
+    id: 41, topic: "1.2", isWord: true,
+    q: "The temperature in a town was 12°C. It dropped until −6°C, then rose by 3°C, and finally dropped by 8°C. Find the final temperature (最终温度).",
+    options: ["−11°C", "−1°C", "5°C", "−17°C"],
+    ans: 0,
+    hints: [
+      "Step 1: After dropping to −6°C, the temperature is −6°C.",
+      "Step 2: Rose by 3°C → −6 + 3 = −3°C.",
+      "Step 3: Dropped by 8°C → −3 − 8 = ?"
+    ],
+    exp: "−6 + 3 − 8 = −3 − 8 = −11°C."
+  },
+  {
+    id: 42, topic: "1.2", isWord: true,
+    q: "A diver was at 50 m below sea level (海平面以下50米). He swam up 2 m every 5 seconds. After 2 minutes (120 s), has he reached the sea surface?",
+    options: ["Yes, reached +2 m", "No, he is at −2 m", "Yes, reached 0 m", "No, he is at −10 m"],
+    ans: 1,
+    hints: [
+      "Step 1: 2 minutes = 120 seconds. Number of 5-second intervals = 120 ÷ 5 = 24.",
+      "Step 2: Total distance swum up = 24 × 2 = 48 m.",
+      "Step 3: Final position = −50 + 48."
+    ],
+    exp: "He swam up 48 m, reaching −50 + 48 = −2 m. No, he is still 2 m below the surface."
+  },
+  {
+    id: 43, topic: "1.2", isWord: true,
+    q: "Encik Hafidz's account balance is RM1238. He signed two cheques for RM890 and RM1730. How much must he top up so BOTH cheques do not bounce (不跳票)?",
+    options: ["RM1382", "RM492", "RM890", "RM2620"],
+    ans: 0,
+    hints: [
+      "Step 1: Total amount of both cheques = RM890 + RM1730 = RM2620.",
+      "Step 2: Subtract his current balance: RM2620 − RM1238."
+    ],
+    exp: "Total cheques = RM2620. Top up needed = RM2620 − RM1238 = RM1382."
+  },
+  {
+    id: 44, topic: "1.3", isWord: true,
+    q: "In Mei Ling's 20-question quiz, +2 marks are given for each correct answer and −½ mark for each wrong answer. Her score for incorrect answers was −4. Find her total score (总分).",
+    options: ["16", "20", "24", "28"],
+    ans: 1,
+    hints: [
+      "Step 1: Number of wrong answers = (−4) ÷ (−½) = 8.",
+      "Step 2: Number of correct answers = 20 − 8 = 12.",
+      "Step 3: Score for correct = 12 × 2 = 24. Total = 24 + (−4)."
+    ],
+    exp: "8 wrong (−4 marks) and 12 correct (+24 marks). Total score = 24 − 4 = 20."
+  },
+  {
+    id: 45, topic: "1.3", isWord: true,
+    q: "A baker uses 3¾ cups of sugar for a regular sponge cake, and reduces it by 1½ cups for a less-sweet cake. A customer orders 3 regular and 5 less-sweet cakes. Total cups of sugar?",
+    options: ["20½ cups", "22½ cups", "18¼ cups", "24 cups"],
+    ans: 1,
+    hints: [
+      "Step 1: Less-sweet cake sugar = 3¾ − 1½ = 2¼ cups.",
+      "Step 2: 3 regular cakes = 3 × 3¾ = 11¼ cups.",
+      "Step 3: 5 less-sweet cakes = 5 × 2¼ = 11¼ cups. Add them together!"
+    ],
+    exp: "11¼ + 11¼ = 22½ cups of sugar."
+  },
+  {
+    id: 46, topic: "1.4", isWord: true,
+    q: "A company's stock price (股价) was RM2.05. It hiked (上涨) by RM0.32, then dropped (下跌) RM0.28 every hour for 3 hours. Find the final price.",
+    options: ["RM1.53", "RM2.09", "RM1.21", "RM1.81"],
+    ans: 0,
+    hints: [
+      "Step 1: After hike: 2.05 + 0.32 = RM2.37.",
+      "Step 2: Total drop in 3 hours: 3 × (−0.28) = −RM0.84.",
+      "Step 3: Final price = 2.37 − 0.84."
+    ],
+    exp: "2.05 + 0.32 + 3(−0.28) = 2.37 − 0.84 = RM1.53."
+  },
+  {
+    id: 47, topic: "1.4", isWord: true,
+    q: "Aisah bought a shirt for RM19.90 and 2 identical pairs of trousers. She paid RM55 + RM10 = RM65 and received RM5.40 change (找零). Price of 1 pair of trousers?",
+    options: ["RM19.85", "RM39.70", "RM20.15", "RM18.85"],
+    ans: 0,
+    hints: [
+      "Step 1: Total spent = RM65.00 − RM5.40 = RM59.60.",
+      "Step 2: Cost of 2 pairs of trousers = RM59.60 − RM19.90 = RM39.70.",
+      "Step 3: Divide by 2 to get 1 pair."
+    ],
+    exp: "(59.60 − 19.90) ÷ 2 = 39.70 ÷ 2 = RM19.85."
+  },
+  {
+    id: 48, topic: "1.4", isWord: true,
+    q: "Ramesh bought 63 oranges for RM34.65 and packed them into packets of 3 oranges (21 packets). At what price per packet did he sell them if he incurred a loss (亏损) of RM19.95?",
+    options: ["RM0.70", "RM0.95", "RM1.65", "RM4.10"],
+    ans: 0,
+    hints: [
+      "Step 1: Number of packets = 63 ÷ 3 = 21 packets.",
+      "Step 2: Total sales with a loss = RM34.65 − RM19.95 = RM14.70.",
+      "Step 3: Price per packet = RM14.70 ÷ 21."
+    ],
+    exp: "Total sales = RM14.70. Price per packet = 14.70 ÷ 21 = RM0.70."
+  },
+  {
+    id: 49, topic: "1.4", isWord: true,
+    q: "A fish is at 1.34 m below sea level and a bird is at 4.32 m above sea level. A turtle is below sea level at twice the distance between the fish and the bird. Vertical distance between the bird and the turtle?",
+    options: ["11.32 m", "15.64 m", "5.66 m", "13.98 m"],
+    ans: 1,
+    hints: [
+      "Step 1: Distance between fish (−1.34) and bird (+4.32) = 4.32 − (−1.34) = 5.66 m.",
+      "Step 2: Turtle depth below sea level = 2 × 5.66 = 11.32 m (position −11.32 m).",
+      "Step 3: Distance between bird (+4.32) and turtle (−11.32) = 4.32 − (−11.32)."
+    ],
+    exp: "4.32 + 11.32 = 15.64 m."
+  },
+  {
+    id: 50, topic: "1.1", isWord: true,
+    q: "A treasure chest was hidden in 56 B.C. (公元前56年, −56) and found in 292 A.D. (公元292年, +292). How many years was it hidden?",
+    options: ["236 years", "348 years", "350 years", "248 years"],
+    ans: 1,
+    hints: [
+      "Step 1: Represent 56 B.C. as −56 and 292 A.D. as +292.",
+      "Step 2: Subtract the earlier year from the later year: 292 − (−56)."
+    ],
+    exp: "292 − (−56) = 292 + 56 = 348 years."
+  }
+];
+
+// State
+const state = {
+  quizFilter: "all",
+  quizIndex: 0,
+  wordIndex: 0,
+  answers: {},      // id -> selected option index
+  hintLevel: {}     // id -> number of hints revealed
+};
+
+function getQuizPool() {
+  if (state.quizFilter === "all") return QUESTIONS;
+  return QUESTIONS.filter(q => q.topic === state.quizFilter);
+}
+function getWordPool() {
+  return QUESTIONS.filter(q => q.isWord);
+}
+
+function updateGlobalScore() {
+  const answeredIds = Object.keys(state.answers);
+  const correct = answeredIds.filter(id => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    return q && state.answers[id] === q.ans;
+  }).length;
+  document.getElementById("scoreText").textContent = `${correct} / ${answeredIds.length}`;
+}
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) {
+    el.innerHTML = `<div class="empty-state">No questions found for this filter.</div>`;
+    return;
+  }
+  if (state[indexKey] >= pool.length) state[indexKey] = 0;
+  if (state[indexKey] < 0) state[indexKey] = pool.length - 1;
+
+  const q = pool[state[indexKey]];
+  const chosen = state.answers[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = state.hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+
+  const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
+  document.getElementById(counterId).textContent = `${containerId === 'wordCard' ? 'Word Problem' : 'Question'} ${state[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((state[indexKey] + 1) / pool.length) * 100)}%`;
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.ans) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allHintsShown = shownHints >= totalHints;
+
+  const fbClass = isAnswered ? (chosen === q.ans ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.ans
+        ? `<strong>Correct! (答对了！)</strong> ${q.exp}`
+        : `<strong>Not quite (再接再厉).</strong> Correct answer: <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>. ${q.exp}`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.topic}</span>
+      ${q.isWord ? `<span class="badge teal">Word Problem (应用题)</span>` : `<span class="badge amber">Practice (练习)</span>`}
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--muted);">#${q.id}</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allHintsShown ? "disabled" : ""}>
+          ${allHintsShown ? "All Hints Shown (已显示全部提示)" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints (重置提示)
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Need help? Click <strong>Show Next Hint (+1 Step)</strong> to reveal one small step at a time! (需要提示吗？每次点击只显示一个小步骤。)</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous (上一题)</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next (下一题) →</button>
+    </div>
+  `;
+
+  // Bind options
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.answers[q.id] = Number(btn.dataset.idx);
+      updateGlobalScore();
+      renderAll();
+    });
+  });
+
+  // Bind hint controls
+  const nextHintBtn = document.getElementById(`${containerId}-nextHint`);
+  if (nextHintBtn) {
+    nextHintBtn.addEventListener("click", () => {
+      state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+      renderAll();
+    });
+  }
+  const resetHintBtn = document.getElementById(`${containerId}-resetHint`);
+  if (resetHintBtn) {
+    resetHintBtn.addEventListener("click", () => {
+      state.hintLevel[q.id] = 0;
+      renderAll();
+    });
+  }
+
+  // Bind prev / next
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    state[indexKey] = (state[indexKey] - 1 + pool.length) % pool.length;
+    renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    state[indexKey] = (state[indexKey] + 1) % pool.length;
+    renderAll();
+  });
+}
+
+function renderAll() {
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill");
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill");
+}
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+  });
+});
+
+// Quiz filters
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.quizFilter = btn.dataset.filter;
+    state.quizIndex = 0;
+    renderAll();
+  });
+});
+
+// Init
+updateGlobalScore();
+renderAll();
+</script>
+</body>
+</html>
