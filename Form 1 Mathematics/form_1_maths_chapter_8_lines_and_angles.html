@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 Maths — Chapter 8: Lines and Angles (线与角)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-alt: #f8fafc;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0f172a;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #1e1b4b;
+    --primary-border: #3730a3;
+    --teal: #2dd4bf;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --amber: #fbbf24;
+    --amber-soft: #451a03;
+    --amber-border: #92400e;
+    --emerald: #34d399;
+    --emerald-soft: #064e3b;
+    --emerald-border: #065f46;
+    --rose: #fb7185;
+    --rose-soft: #4c0519;
+    --rose-border: #9f1239;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 56px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  header {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 16px;
+    box-shadow: 0 4px 18px rgba(49, 46, 129, 0.24);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.84rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h2:first-child { margin-top: 0; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0 12px; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  .svg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+
+  table.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+  table.vocab-table th, table.vocab-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.vocab-table th { background: var(--primary-soft); color: var(--primary); }
+  table.vocab-table tr:nth-child(even) td { background: var(--card-alt); }
+
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--primary-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .widget-card.teal { border-color: var(--teal-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls input[type="number"] {
+    width: 80px;
+    padding: 7px 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .widget-controls input[type="range"] { width: 190px; accent-color: var(--primary); }
+  .widget-controls label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .widget-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #115e59; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488); transition: width 0.25s ease; }
+
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
+  .q-sub-zh { display: block; font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+  .hint-panel {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--amber); margin-left: auto; }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .hint-step {
+    background: var(--card);
+    border-left: 4px solid #f59e0b;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
+  }
+  .mistake-card.mastered { border-left-color: var(--emerald); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked { border-color: var(--teal); background: var(--teal-soft); }
+  .sticker-card.locked { opacity: 0.58; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Form 1 Maths — Chapter 8: Lines and Angles <span class="zh">(线与角)</span></h1>
+      <p>KSSM Mathematics • Standalone Offline Study App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerSolved">Solved: 0 / 60</span>
+      <span class="pill" id="headerAcc">Accuracy: 0%</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes Notebook <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
+
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <h2><span class="badge">8.1</span> Lines and Angles <span class="zh">(线与角)</span></h2>
+      <ul class="notes">
+        <li><strong>Congruent line segments <span class="zh">(全等线段)</span>:</strong> Equal in length. <strong>Congruent angles <span class="zh">(全等角)</span>:</strong> Equal in size.</li>
+        <li><strong>Angle on a straight line <span class="zh">(平角/直线角)</span>:</strong> <code>180°</code>. <strong>Reflex angle <span class="zh">(优角/反射角)</span>:</strong> <code>180° &lt; θ &lt; 360°</code>. <strong>One whole turn <span class="zh">(周角)</span>:</strong> <code>360°</code>.</li>
+        <li><strong>Complementary angles <span class="zh">(余角)</span>:</strong> Two angles whose sum is <code>90°</code>.</li>
+        <li><strong>Supplementary angles <span class="zh">(补角)</span>:</strong> Two angles whose sum is <code>180°</code>.</li>
+        <li><strong>Conjugate angles <span class="zh">(共轭角/周角补角)</span>:</strong> Two angles whose sum is <code>360°</code>.</li>
+        <li><strong>Geometrical constructions <span class="zh">(几何作图)</span>:</strong> <code>60°</code> angle uses equilateral triangle arcs; <strong>angle bisector <span class="zh">(角平分线)</span></strong> divides an angle into 2 equal parts; <strong>perpendicular bisector <span class="zh">(垂直平分线)</span></strong> cuts a segment at <code>90°</code> into 2 equal halves.</li>
+      </ul>
+
+      <h2><span class="badge teal">8.2</span> Angles related to Intersecting Lines <span class="zh">(相交线的角)</span></h2>
+      <ul class="notes">
+        <li><strong>Vertically opposite angles <span class="zh">(对顶角)</span>:</strong> Formed opposite each other when two lines intersect — they are always <strong>equal</strong> (<code>a = c</code>, <code>b = d</code>).</li>
+        <li><strong>Adjacent angles on a straight line <span class="zh">(直线上的邻角)</span>:</strong> Share a common arm and vertex on a straight line — their sum is always <strong>180°</strong> (<code>a + d = 180°</code>).</li>
+      </ul>
+
+      <h2><span class="badge amber">8.3</span> Parallel Lines and Transversals <span class="zh">(平行线与截线)</span></h2>
+      <ul class="notes">
+        <li><strong>Corresponding angles <span class="zh">(同位角)</span>:</strong> F-shape, <strong>equal</strong>.</li>
+        <li><strong>Alternate angles <span class="zh">(内错角)</span>:</strong> Z-shape, <strong>equal</strong>.</li>
+        <li><strong>Interior angles <span class="zh">(同旁内角)</span>:</strong> C-shape, sum to <strong>180°</strong>.</li>
+        <li><strong>Proving parallel lines:</strong> If corresponding angles are equal, alternate angles are equal, or interior angles sum to <code>180°</code>, the two lines are parallel.</li>
+        <li><strong>Angle of elevation <span class="zh">(仰角)</span>:</strong> Angle above horizontal looking up. <strong>Angle of depression <span class="zh">(俯角)</span>:</strong> Angle below horizontal looking down (equal to elevation by alternate angles!).</li>
+      </ul>
+
+      <!-- 3 INLINE SVG VISUALS -->
+      <div class="svg-grid">
+        <!-- SVG 1: Complementary, Supplementary, Conjugate -->
+        <div class="svg-wrap">
+          <div class="svg-title">(1) Complementary (90°), Supplementary (180°) &amp; Conjugate (360°)</div>
+          <svg width="280" height="118" viewBox="0 0 280 118" role="img" aria-label="Complementary, Supplementary, and Conjugate angles diagram">
+            <!-- Complementary -->
+            <g transform="translate(8,8)">
+              <line x1="10" y1="74" x2="72" y2="74" stroke="#334155" stroke-width="2"/>
+              <line x1="10" y1="74" x2="10" y2="12" stroke="#334155" stroke-width="2"/>
+              <line x1="10" y1="74" x2="54" y2="30" stroke="#4f46e5" stroke-width="2"/>
+              <rect x="10" y="64" width="10" height="10" fill="none" stroke="#334155" stroke-width="1.2"/>
+              <text x="34" y="64" font-size="9.5" font-weight="700" fill="#4f46e5">a</text>
+              <text x="19" y="46" font-size="9.5" font-weight="700" fill="#0f766e">b</text>
+              <text x="41" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">a+b = 90°</text>
+            </g>
+            <!-- Supplementary -->
+            <g transform="translate(96,8)">
+              <line x1="4" y1="74" x2="80" y2="74" stroke="#334155" stroke-width="2"/>
+              <line x1="42" y1="74" x2="64" y2="26" stroke="#0f766e" stroke-width="2"/>
+              <path d="M 58 74 A 16 16 0 0 0 49 59" fill="none" stroke="#4f46e5" stroke-width="1.8"/>
+              <path d="M 49 59 A 16 16 0 0 0 26 74" fill="none" stroke="#be123c" stroke-width="1.8"/>
+              <text x="58" y="64" font-size="9.5" font-weight="700" fill="#4f46e5">p</text>
+              <text x="27" y="60" font-size="9.5" font-weight="700" fill="#be123c">q</text>
+              <text x="42" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">p+q = 180°</text>
+            </g>
+            <!-- Conjugate -->
+            <g transform="translate(188,8)">
+              <circle cx="42" cy="48" r="22" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="3,2"/>
+              <line x1="42" y1="48" x2="68" y2="48" stroke="#334155" stroke-width="2"/>
+              <line x1="42" y1="48" x2="60" y2="28" stroke="#4f46e5" stroke-width="2"/>
+              <text x="57" y="42" font-size="9.5" font-weight="700" fill="#4f46e5">m</text>
+              <text x="26" y="44" font-size="9.5" font-weight="700" fill="#d97706">n</text>
+              <text x="42" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">m+n = 360°</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Intersecting Lines -->
+        <div class="svg-wrap">
+          <div class="svg-title">(2) Intersecting Lines <span class="zh">(相交线)</span>: a=c, b=d, a+d=180°</div>
+          <svg width="240" height="118" viewBox="0 0 240 118" role="img" aria-label="Intersecting lines showing vertically opposite and adjacent angles">
+            <line x1="25" y1="22" x2="215" y2="96" stroke="#334155" stroke-width="2.5"/>
+            <line x1="25" y1="96" x2="215" y2="22" stroke="#4f46e5" stroke-width="2.5"/>
+            <circle cx="120" cy="59" r="3.5" fill="#0f172a"/>
+            <!-- Arcs -->
+            <path d="M 96 50 A 26 26 0 0 0 96 68" fill="none" stroke="#be123c" stroke-width="2"/>
+            <path d="M 144 50 A 26 26 0 0 1 144 68" fill="none" stroke="#be123c" stroke-width="2"/>
+            <path d="M 102 45 A 22 22 0 0 1 138 45" fill="none" stroke="#0f766e" stroke-width="2"/>
+            <path d="M 102 73 A 22 22 0 0 0 138 73" fill="none" stroke="#0f766e" stroke-width="2"/>
+            <text x="82" y="63" font-size="13" font-weight="800" fill="#be123c">a</text>
+            <text x="150" y="63" font-size="13" font-weight="800" fill="#be123c">c</text>
+            <text x="116" y="34" font-size="13" font-weight="800" fill="#0f766e">b</text>
+            <text x="116" y="92" font-size="13" font-weight="800" fill="#0f766e">d</text>
+            <text x="120" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">a = c  |  b = d  |  a + d = 180°</text>
+          </svg>
+        </div>
+
+        <!-- SVG 3: Parallel Lines & Transversal -->
+        <div class="svg-wrap">
+          <div class="svg-title">(3) Parallel Lines &amp; Transversal <span class="zh">(平行线与截线)</span></div>
+          <svg width="240" height="118" viewBox="0 0 240 118" role="img" aria-label="Parallel lines cut by a transversal">
+            <line x1="20" y1="36" x2="220" y2="36" stroke="#334155" stroke-width="2.5"/>
+            <line x1="20" y1="84" x2="220" y2="84" stroke="#334155" stroke-width="2.5"/>
+            <!-- Parallel arrows -->
+            <path d="M 48 31 L 56 36 L 48 41" fill="none" stroke="#334155" stroke-width="2"/>
+            <path d="M 48 79 L 56 84 L 48 89" fill="none" stroke="#334155" stroke-width="2"/>
+            <!-- Transversal -->
+            <line x1="88" y1="10" x2="152" y2="110" stroke="#4f46e5" stroke-width="2.5"/>
+            <!-- Labels -->
+            <circle cx="117" cy="27" r="3" fill="#4f46e5"/>
+            <text x="121" y="29" font-size="10.5" font-weight="800" fill="#4f46e5">F: Corr.</text>
+            <text x="72" y="51" font-size="10.5" font-weight="800" fill="#0f766e">Z: Alt.</text>
+            <text x="148" y="64" font-size="10.5" font-weight="800" fill="#be123c">C: Int.=180°</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 1: Angle Pair Calculator -->
+      <div class="widget-card">
+        <strong style="color:var(--primary);">Interactive Widget 1: Angle Pair Calculator <span class="zh">(余角/补角/共轭角计算器)</span></strong>
+        <div class="widget-controls">
+          <label for="angNum">Angle x (°):</label>
+          <input type="number" id="angNum" min="1" max="359" value="55">
+          <input type="range" id="angSlider" min="1" max="359" value="55">
+          <span class="badge" id="angClassBadge">Acute (锐角)</span>
+        </div>
+        <div class="widget-output widget-flex">
+          <div id="angResults" style="flex:1;min-width:200px;"></div>
+          <svg id="angSvg" width="120" height="120" viewBox="0 0 120 120"></svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 2: Parallel Lines & Transversal Explorer -->
+      <div class="widget-card teal">
+        <strong style="color:var(--teal);">Interactive Widget 2: Parallel Lines &amp; Transversal Explorer <span class="zh">(平行线与截线互动图)</span></strong>
+        <div class="widget-controls">
+          <label for="trSlider">Angle a (°):</label>
+          <input type="range" id="trSlider" min="25" max="155" value="65">
+          <span class="badge teal" id="trReadout">a = 65° | b = 115°</span>
+        </div>
+        <div class="widget-output widget-flex">
+          <svg id="trSvg" width="260" height="146" viewBox="0 0 260 146" style="max-width:100%;"></svg>
+          <div id="trLegend" style="flex:1;min-width:210px;font-size:0.86rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge amber">Word Link</span> Bilingual Vocabulary Table <span class="zh">(三语词汇表)</span></h2>
+      <table class="vocab-table">
+        <thead>
+          <tr><th>English</th><th>Chinese <span class="zh">(中文)</span></th><th>Bahasa Melayu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>congruent line segment</td><td>全等线段</td><td>tembereng garis kongruen</td></tr>
+          <tr><td>complementary angles</td><td>余角</td><td>sudut pelengkap</td></tr>
+          <tr><td>supplementary angles</td><td>补角</td><td>sudut penggenap</td></tr>
+          <tr><td>conjugate angles</td><td>共轭角</td><td>sudut konjugat</td></tr>
+          <tr><td>reflex angle</td><td>优角 / 反射角</td><td>sudut refleks</td></tr>
+          <tr><td>perpendicular bisector</td><td>垂直平分线</td><td>pembahagi dua sama serenjang</td></tr>
+          <tr><td>angle bisector</td><td>角平分线</td><td>pembahagi dua sama sudut</td></tr>
+          <tr><td>vertically opposite angles</td><td>对顶角</td><td>sudut bertentang bucu</td></tr>
+          <tr><td>transversal</td><td>截线</td><td>garis rentas lintang</td></tr>
+          <tr><td>corresponding angles</td><td>同位角</td><td>sudut sepadan</td></tr>
+          <tr><td>alternate angles</td><td>内错角</td><td>sudut selang-seli</td></tr>
+          <tr><td>interior angles</td><td>同旁内角</td><td>sudut pedalaman</td></tr>
+          <tr><td>angle of elevation</td><td>仰角</td><td>sudut dongak</td></tr>
+          <tr><td>angle of depression</td><td>俯角</td><td>sudut tunduk</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
+  <section id="tab-quiz" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="qBarScore">0</strong></span>
+        <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+        <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+      </div>
+      <button class="btn btn-rose" id="resetQuizBtn" style="padding:6px 12px;font-size:0.8rem;">Reset Quiz <span class="zh">(重置测验)</span></button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All <span class="zh">(全部)</span></button>
+        <button class="filter-btn" data-filter="8.1-types">8.1 Angle Types &amp; Pairs</button>
+        <button class="filter-btn" data-filter="8.1-const">8.1 Constructions</button>
+        <button class="filter-btn" data-filter="8.2">8.2 Intersecting Lines</button>
+        <button class="filter-btn" data-filter="8.3">8.3 Parallel &amp; Transversals</button>
+      </div>
+      <button class="btn btn-teal" id="startQuizSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="quizSessionBanner" class="session-banner" style="display:none;">
+      <span id="quizSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitQuizSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 40</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
+  <section id="tab-word" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="wBarScore">0</strong></span>
+        <span>Answered: <strong id="wBarAnswered">0</strong> / 20</span>
+        <span>Remaining: <strong id="wBarRemaining">20</strong></span>
+      </div>
+      <button class="btn btn-teal" id="startWordSessionBtn" style="padding:6px 12px;font-size:0.8rem;">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="wordSessionBanner" class="session-banner" style="display:none;">
+      <span id="wordSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitWordSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 20</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-rose" id="clearMasteredBtn">Clear Reviewed <span class="zh">(清除已复习)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark color themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese Terms <span class="zh">(显示中文)</span></strong>
+          <span>Toggle Chinese translations in brackets across the entire app.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Effects <span class="zh">(音效反馈)</span></strong>
+          <span>Play a gentle Web Audio API chime when answering correctly.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all saved quiz answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom In-Page Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved quiz answers, streaks, stickers, and mistakes from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 60 MATHEMATICALLY VERIFIED QUESTIONS (Q1–Q40 Quiz, Q41–Q60 Word)
+// ============================================================
+const QUESTIONS = [
+  // --- 8.1 Angle Types & Pairs (Q1–Q10) ---
+  { id: 1, section: "quiz", topic: "8.1-types", q: "Which best describes congruent line segments?", q_zh: "以下哪项最能描述全等线段？",
+    opts: ["Same length", "Parallel to each other", "Perpendicular to each other", "Meet at a point"], ans: 0,
+    exp: "Congruent line segments have equal length (全等线段长度相等).",
+    hints: ["Think of the word 'congruent'.", "For segments, only length matters."] },
+  { id: 2, section: "quiz", topic: "8.1-types", q: "If PQ = 7 cm and RS is congruent to PQ, what is RS?", q_zh: "若 PQ = 7 cm 且 RS 与 PQ 全等，求 RS。",
+    opts: ["7 cm", "14 cm", "3.5 cm", "10 cm"], ans: 0,
+    exp: "Congruent segments are equal in length, so RS = 7 cm.",
+    hints: ["Congruent means equal length.", "RS = PQ."] },
+  { id: 3, section: "quiz", topic: "8.1-types", q: "What is the size of an angle on a straight line?", q_zh: "平角（直线上的角）是多少度？",
+    opts: ["180°", "90°", "270°", "360°"], ans: 0,
+    exp: "An angle on a straight line is 180°.",
+    hints: ["It is half of a full turn (360°)."] },
+  { id: 4, section: "quiz", topic: "8.1-types", q: "What is the size range of a reflex angle?", q_zh: "优角（反射角）的大小范围是什么？",
+    opts: ["More than 180° and less than 360°", "More than 90° and less than 180°", "Less than 90°", "Exactly 180°"], ans: 0,
+    exp: "A reflex angle is strictly between 180° and 360°.",
+    hints: ["It is larger than a straight line.", "It is smaller than a full turn."] },
+  { id: 5, section: "quiz", topic: "8.1-types", q: "What is the sum of angles at a point (one whole turn)?", q_zh: "一个周角（绕一点一周）是多少度？",
+    opts: ["360°", "180°", "270°", "90°"], ans: 0,
+    exp: "One whole turn equals 360°.",
+    hints: ["It is two straight lines (2 × 180°)."] },
+  { id: 6, section: "quiz", topic: "8.1-types", q: "What is the complement of 35°?", q_zh: "35° 的余角是多少？",
+    opts: ["55°", "145°", "325°", "65°"], ans: 0,
+    exp: "Complementary angles sum to 90°: 90° − 35° = 55°.",
+    hints: ["Complementary sum = 90°.", "90° − 35°."] },
+  { id: 7, section: "quiz", topic: "8.1-types", q: "What is the supplement of 112°?", q_zh: "112° 的补角是多少？",
+    opts: ["68°", "78°", "248°", "58°"], ans: 0,
+    exp: "Supplementary angles sum to 180°: 180° − 112° = 68°.",
+    hints: ["Supplementary sum = 180°.", "180° − 112°."] },
+  { id: 8, section: "quiz", topic: "8.1-types", q: "What is the conjugate angle of 140°?", q_zh: "140° 的共轭角是多少？",
+    opts: ["220°", "40°", "180°", "210°"], ans: 0,
+    exp: "Conjugate angles sum to 360°: 360° − 140° = 220°.",
+    hints: ["Conjugate sum = 360°.", "360° − 140°."] },
+  { id: 9, section: "quiz", topic: "8.1-types", q: "If p and q are both congruent AND complementary, find p.", q_zh: "若 p 和 q 既全等又互余，求 p。",
+    opts: ["45°", "90°", "30°", "60°"], ans: 0,
+    exp: "2p = 90° → p = 45°.",
+    hints: ["p = q and p + q = 90°.", "Divide 90° by 2."] },
+  { id: 10, section: "quiz", topic: "8.1-types", q: "TRUE or FALSE: The sum of two conjugate angles is one whole turn.", q_zh: "判断对错：两个共轭角之和等于一周角。",
+    opts: ["TRUE", "FALSE", "Only if acute", "Only if right angles"], ans: 0,
+    exp: "TRUE: Conjugate angles always sum to 360° (one whole turn).",
+    hints: ["Recall the definition of conjugate angles."] },
+
+  // --- 8.1 Constructions (Q11–Q20) ---
+  { id: 11, section: "quiz", topic: "8.1-const", q: "Which triangle concept lets us construct a 60° angle with compasses?", q_zh: "用圆规作 60° 角是利用哪种三角形的概念？",
+    opts: ["Equilateral triangle", "Scalene triangle", "Obtuse triangle", "Right-angled triangle"], ans: 0,
+    exp: "An equilateral triangle has all 3 sides equal and each interior angle equal to 60°.",
+    hints: ["All three sides have equal length (same compass radius)."] },
+  { id: 12, section: "quiz", topic: "8.1-const", q: "What does a perpendicular bisector of AB do?", q_zh: "线段 AB 的垂直平分线有什么作用？",
+    opts: ["Cuts AB at 90° into two equal halves", "Makes AB twice as long", "Creates a 60° angle at A", "Draws a parallel line to AB"], ans: 0,
+    exp: "A perpendicular bisector meets AB at 90° and passes through its midpoint.",
+    hints: ["Perpendicular = 90°.", "Bisector = two equal halves."] },
+  { id: 13, section: "quiz", topic: "8.1-const", q: "If QS is the angle bisector of ∠PQR = 60°, find ∠PQS.", q_zh: "若 QS 是 ∠PQR = 60° 的角平分线，求 ∠PQS。",
+    opts: ["30°", "60°", "15°", "120°"], ans: 0,
+    exp: "An angle bisector divides the angle equally: 60° ÷ 2 = 30°.",
+    hints: ["Divide 60° by 2."] },
+  { id: 14, section: "quiz", topic: "8.1-const", q: "Bisecting a 90° angle produces which angle?", q_zh: "平分 90° 角可得到多少度？",
+    opts: ["45°", "30°", "60°", "15°"], ans: 0,
+    exp: "90° ÷ 2 = 45°.",
+    hints: ["Half of 90°."] },
+  { id: 15, section: "quiz", topic: "8.1-const", q: "Bisecting a 30° angle produces which angle?", q_zh: "平分 30° 角可得到多少度？",
+    opts: ["15°", "20°", "45°", "60°"], ans: 0,
+    exp: "30° ÷ 2 = 15°.",
+    hints: ["Half of 30°."] },
+  { id: 16, section: "quiz", topic: "8.1-const", q: "Which two angles added together let us construct 105°?", q_zh: "哪两个角相加可作出 105° 角？",
+    opts: ["60° + 45°", "60° + 30°", "90° + 30°", "45° + 45°"], ans: 0,
+    exp: "60° + 45° = 105° (or 90° + 15°).",
+    hints: ["Add the given pairs of angles."] },
+  { id: 17, section: "quiz", topic: "8.1-const", q: "Why construct a line segment with compasses instead of only a ruler?", q_zh: "为什么作线段要用圆规而不仅用直尺？",
+    opts: ["More accurate length transfer", "Compasses draw thicker lines", "Rulers cannot draw straight lines", "Compasses measure angles"], ans: 0,
+    exp: "Using compasses minimizes parallax error and ensures accurate equal-length arcs.",
+    hints: ["Think about precision and avoiding parallax error."] },
+  { id: 18, section: "quiz", topic: "8.1-const", q: "How can you construct a 120° angle using only compasses and a ruler?", q_zh: "如何仅用圆规和直尺作出 120° 角？",
+    opts: ["Step off two 60° arcs consecutively", "Bisect a 90° angle", "Draw a straight line", "Bisect a 60° angle"], ans: 0,
+    exp: "60° + 60° = 120°.",
+    hints: ["120° is twice 60°."] },
+  { id: 19, section: "quiz", topic: "8.1-const", q: "To construct a perpendicular bisector of PQ, the compass width from P and Q must be:", q_zh: "作 PQ 的垂直平分线时，圆规半径必须：",
+    opts: ["More than half of PQ", "Less than half of PQ", "Exactly 1 cm", "Zero"], ans: 0,
+    exp: "The radius must exceed half of PQ so the arcs from P and Q intersect.",
+    hints: ["Otherwise the two arcs will never meet."] },
+  { id: 20, section: "quiz", topic: "8.1-const", q: "To construct a 75° angle, combine which two constructed angles?", q_zh: "要作出 75° 角，可组合哪两个角？",
+    opts: ["60° + 15°", "60° + 30°", "90° + 15°", "45° + 45°"], ans: 0,
+    exp: "60° + 15° = 75° (or 45° + 30°).",
+    hints: ["75 − 60 = 15."] },
+
+  // --- 8.2 Intersecting Lines (Q21–Q30) ---
+  { id: 21, section: "quiz", topic: "8.2", q: "When two straight lines intersect, vertically opposite angles are:", q_zh: "两条直线相交时，对顶角的关系是：",
+    opts: ["Equal", "Sum to 90°", "Sum to 180°", "Sum to 360°"], ans: 0,
+    exp: "Vertically opposite angles are always equal.",
+    hints: ["They sit directly across from each other at the vertex."] },
+  { id: 22, section: "quiz", topic: "8.2", q: "Adjacent angles on a straight line always sum to:", q_zh: "直线上的两个邻角之和恒等于：",
+    opts: ["180°", "90°", "270°", "360°"], ans: 0,
+    exp: "Adjacent angles on a straight line are supplementary (180°).",
+    hints: ["Together they form a straight line."] },
+  { id: 23, section: "quiz", topic: "8.2", q: "Two lines intersect forming an angle of 139° and its adjacent angle x. Find x.", q_zh: "两直线相交形成 139° 角和其邻角 x，求 x。",
+    opts: ["41°", "139°", "51°", "39°"], ans: 0,
+    exp: "x = 180° − 139° = 41°.",
+    hints: ["180° − 139°."] },
+  { id: 24, section: "quiz", topic: "8.2", q: "If one angle at an intersection of two lines is 62°, what is its vertically opposite angle?", q_zh: "两直线相交形成 62° 角，其对顶角是多少？",
+    opts: ["62°", "118°", "28°", "298°"], ans: 0,
+    exp: "Vertically opposite angles are equal: 62°.",
+    hints: ["No subtraction needed — they are equal."] },
+  { id: 25, section: "quiz", topic: "8.2", q: "Three angles on a straight line are 40°, x, and 65°. Find x.", q_zh: "直线上的三个角为 40°、x 和 65°，求 x。",
+    opts: ["75°", "85°", "65°", "105°"], ans: 0,
+    exp: "x = 180° − 40° − 65° = 75°.",
+    hints: ["Sum = 180°.", "40 + 65 = 105."] },
+  { id: 26, section: "quiz", topic: "8.2", q: "POR and QOT are straight lines intersecting at O. If ∠POQ = 84°, find ∠ROT.", q_zh: "直线 POR 与 QOT 交于 O，若 ∠POQ = 84°，求 ∠ROT。",
+    opts: ["84°", "96°", "42°", "106°"], ans: 0,
+    exp: "∠POQ and ∠ROT are vertically opposite, so ∠ROT = 84°.",
+    hints: ["They are vertically opposite angles."] },
+  { id: 27, section: "quiz", topic: "8.2", q: "Two straight lines are perpendicular. What angle do they form?", q_zh: "两条直线互相垂直，形成的角是多少度？",
+    opts: ["90°", "180°", "45°", "60°"], ans: 0,
+    exp: "Perpendicular lines intersect at right angles (90°).",
+    hints: ["Right angle."] },
+  { id: 28, section: "quiz", topic: "8.2", q: "Angles around a point are x, 2x, and 3x. Find x.", q_zh: "一点周围的角为 x、2x 和 3x，求 x。",
+    opts: ["60°", "45°", "30°", "90°"], ans: 0,
+    exp: "6x = 360° → x = 60°.",
+    hints: ["Sum at a point = 360°.", "x + 2x + 3x = 6x."] },
+  { id: 29, section: "quiz", topic: "8.2", q: "Two adjacent angles on a straight line are 2y and 108°. Find y.", q_zh: "直线上的两个邻角为 2y 和 108°，求 y。",
+    opts: ["36°", "72°", "54°", "44°"], ans: 0,
+    exp: "2y = 180° − 108° = 72° → y = 36°.",
+    hints: ["2y + 108° = 180°.", "Divide 72° by 2."] },
+  { id: 30, section: "quiz", topic: "8.2", q: "Four angles around a point are 100°, 85°, 75°, and k. Find k.", q_zh: "一点周围的四个角为 100°、85°、75° 和 k，求 k。",
+    opts: ["100°", "90°", "110°", "80°"], ans: 0,
+    exp: "k = 360° − (100° + 85° + 75°) = 360° − 260° = 100°.",
+    hints: ["100 + 85 + 75 = 260.", "360 − 260."] },
+
+  // --- 8.3 Parallel Lines & Transversals (Q31–Q40) ---
+  { id: 31, section: "quiz", topic: "8.3", q: "Corresponding angles (F-shape) on parallel lines are:", q_zh: "平行线上的同位角（F形）关系是：",
+    opts: ["Equal", "Sum to 180°", "Sum to 90°", "Sum to 360°"], ans: 0,
+    exp: "Corresponding angles are equal when lines are parallel.",
+    hints: ["F-shape angles match in position."] },
+  { id: 32, section: "quiz", topic: "8.3", q: "Alternate angles (Z-shape) on parallel lines are:", q_zh: "平行线上的内错角（Z形）关系是：",
+    opts: ["Equal", "Sum to 180°", "Sum to 90°", "Unrelated"], ans: 0,
+    exp: "Alternate angles are equal when lines are parallel.",
+    hints: ["Z-shape angles sit on opposite sides of the transversal."] },
+  { id: 33, section: "quiz", topic: "8.3", q: "Interior angles (C-shape) on parallel lines sum to:", q_zh: "平行线上的同旁内角（C形）之和为：",
+    opts: ["180°", "90°", "360°", "270°"], ans: 0,
+    exp: "Interior angles between parallel lines are supplementary (sum to 180°).",
+    hints: ["C-shape angles add up to a straight line."] },
+  { id: 34, section: "quiz", topic: "8.3", q: "A transversal cuts PQ and RS making corresponding angles both 48°. Are PQ and RS parallel?", q_zh: "截线截 PQ 和 RS，同位角均为 48°，它们平行吗？",
+    opts: ["Yes, corresponding angles are equal", "No, 48° + 48° ≠ 180°", "No, 48° is acute", "Cannot tell"], ans: 0,
+    exp: "Equal corresponding angles prove PQ ∥ RS.",
+    hints: ["Check if corresponding angles are equal."] },
+  { id: 35, section: "quiz", topic: "8.3", q: "Interior angles between PQ and RS are 42° and 128°. Are PQ and RS parallel?", q_zh: "PQ 和 RS 之间的同旁内角为 42° 和 128°，它们平行吗？",
+    opts: ["No, 42° + 128° = 170° ≠ 180°", "Yes, they are acute and obtuse", "Yes, their difference is 86°", "Cannot tell"], ans: 0,
+    exp: "Interior angles must sum to 180° for lines to be parallel.",
+    hints: ["Add 42° and 128°."] },
+  { id: 36, section: "quiz", topic: "8.3", q: "If PQ ∥ RS and one alternate angle is 60°, what is the other alternate angle a?", q_zh: "若 PQ ∥ RS 且一个内错角为 60°，求另一个内错角 a。",
+    opts: ["60°", "120°", "30°", "150°"], ans: 0,
+    exp: "Alternate angles are equal, so a = 60°.",
+    hints: ["Alternate angles (Z-shape) are equal."] },
+  { id: 37, section: "quiz", topic: "8.3", q: "On parallel lines, one interior angle is b = 118°. Find the paired interior angle c.", q_zh: "平行线上一个同旁内角 b = 118°，求配对的同旁内角 c。",
+    opts: ["62°", "118°", "72°", "52°"], ans: 0,
+    exp: "c = 180° − 118° = 62°.",
+    hints: ["Interior angles sum to 180°."] },
+  { id: 38, section: "quiz", topic: "8.3", q: "If PQ ∥ RS and one corresponding angle is 124°, find the other corresponding angle.", q_zh: "若 PQ ∥ RS 且一个同位角为 124°，求另一个同位角。",
+    opts: ["124°", "56°", "62°", "144°"], ans: 0,
+    exp: "Corresponding angles are equal: 124°.",
+    hints: ["Corresponding angles are equal."] },
+  { id: 39, section: "quiz", topic: "8.3", q: "When a person looks UP at an object above horizontal, the angle formed is called:", q_zh: "当人抬头往水平线以上看物体时，所形成的角称为：",
+    opts: ["Angle of elevation", "Angle of depression", "Reflex angle", "Conjugate angle"], ans: 0,
+    exp: "Looking upward from the horizontal forms an angle of elevation (仰角).",
+    hints: ["Elevation = going up."] },
+  { id: 40, section: "quiz", topic: "8.3", q: "Between two objects at different heights, the angle of elevation equals the angle of depression because they are:", q_zh: "不同高度的两物体间仰角等于俯角，因为它们是：",
+    opts: ["Alternate angles", "Complementary angles", "Reflex angles", "Conjugate angles"], ans: 0,
+    exp: "The two horizontal lines are parallel, so the line of sight creates equal alternate angles.",
+    hints: ["Two parallel horizontal lines cut by the line of sight (Z-shape)."] },
+
+  // --- Word Problems / 应用题 (Q41–Q60) ---
+  { id: 41, section: "word", topic: "word", q: "x and y are supplementary angles with ratio x : y = 2 : 3. Find x.", q_zh: "x 与 y 互补，且 x : y = 2 : 3，求 x。",
+    opts: ["72°", "108°", "60°", "90°"], ans: 0,
+    exp: "2 + 3 = 5 parts → 180° ÷ 5 = 36° → x = 2 × 36° = 72°.",
+    hints: ["Supplementary sum = 180°.", "Total parts = 2 + 3 = 5.", "x = (2/5) × 180°."] },
+  { id: 42, section: "word", topic: "word", q: "p and q are supplementary angles and p − q = 30° (p > q). Find p.", q_zh: "p 与 q 互补且 p − q = 30° (p > q)，求 p。",
+    opts: ["105°", "75°", "110°", "100°"], ans: 0,
+    exp: "p + q = 180° and p − q = 30° → 2p = 210° → p = 105°.",
+    hints: ["Add both equations: 2p = 210°.", "Divide by 2."] },
+  { id: 43, section: "word", topic: "word", q: "p and q are supplementary angles and p − q = 52° (p > q). Find q.", q_zh: "p 与 q 互补且 p − q = 52° (p > q)，求 q。",
+    opts: ["64°", "116°", "74°", "54°"], ans: 0,
+    exp: "2p = 232° → p = 116° → q = 180° − 116° = 64°.",
+    hints: ["p + q = 180°, p − q = 52°.", "Subtract: 2q = 128°."] },
+  { id: 44, section: "word", topic: "word", q: "p and q are conjugate angles and q = 4p. Find p.", q_zh: "p 与 q 为共轭角且 q = 4p，求 p。",
+    opts: ["72°", "288°", "90°", "60°"], ans: 0,
+    exp: "p + 4p = 360° → 5p = 360° → p = 72°.",
+    hints: ["Conjugate sum = 360°.", "5p = 360°."] },
+  { id: 45, section: "word", topic: "word", q: "In the same conjugate problem (q = 4p, p = 72°), find q.", q_zh: "承上题（q = 4p，p = 72°），求 q。",
+    opts: ["288°", "216°", "144°", "268°"], ans: 0,
+    exp: "q = 4 × 72° = 288° (or 360° − 72°).",
+    hints: ["q = 4 × 72°."] },
+  { id: 46, section: "word", topic: "word", q: "Straight line POS intersects UOR at O. OQ bisects ∠POR. If ∠POU = 56° and ∠POU + ∠UOT = 90°, find ∠UOT.", q_zh: "直线 POS 与 UOR 交于 O，OQ 平分 ∠POR。若 ∠POU = 56° 且与 ∠UOT 互余，求 ∠UOT。",
+    opts: ["34°", "44°", "124°", "56°"], ans: 0,
+    exp: "∠UOT = 90° − 56° = 34°.",
+    hints: ["Complementary angles sum to 90°."] },
+  { id: 47, section: "word", topic: "word", q: "Continuing Q46: ∠POU = 56° and UOR is a straight line. Find ∠POR.", q_zh: "承上题：∠POU = 56° 且 UOR 为直线，求 ∠POR。",
+    opts: ["124°", "56°", "62°", "134°"], ans: 0,
+    exp: "∠POR = 180° − 56° = 124°.",
+    hints: ["Adjacent angles on straight line UOR sum to 180°."] },
+  { id: 48, section: "word", topic: "word", q: "Continuing Q47: Since OQ bisects ∠POR = 124°, find ∠POQ.", q_zh: "承上题：OQ 平分 ∠POR = 124°，求 ∠POQ。",
+    opts: ["62°", "124°", "31°", "58°"], ans: 0,
+    exp: "∠POQ = 124° ÷ 2 = 62°.",
+    hints: ["Divide 124° by 2."] },
+  { id: 49, section: "word", topic: "word", q: "Three straight lines POS, QOT, and UOR intersect at O. One straight line side has angles 5y, 2y, and 5y. Find y.", q_zh: "三条直线 POS、QOT、UOR 交于 O，一侧平角被分为 5y、2y、5y，求 y。",
+    opts: ["15°", "18°", "12°", "20°"], ans: 0,
+    exp: "5y + 2y + 5y = 12y = 180° → y = 15°.",
+    hints: ["Sum of angles on a straight line = 180°.", "12y = 180°."] },
+  { id: 50, section: "word", topic: "word", q: "Three straight lines POS, QOT, and ROU intersect at O. Angles on one side of POS are 4x, 40°, and x. Find x.", q_zh: "三条直线 POS、QOT、ROU 交于 O，POS 一侧的角为 4x、40°、x，求 x。",
+    opts: ["28°", "35°", "24°", "30°"], ans: 0,
+    exp: "5x + 40° = 180° → 5x = 140° → x = 28°.",
+    hints: ["5x + 40° = 180°.", "Divide 140° by 5."] },
+  { id: 51, section: "word", topic: "word", q: "At a condominium, Kamal looks UP at Cindy on a higher balcony. What type of angle is formed with the horizontal?", q_zh: "在公寓里，Kamal 抬头看更高阳台的 Cindy，与水平线形成什么角？",
+    opts: ["Angle of elevation", "Angle of depression", "Reflex angle", "Interior angle"], ans: 0,
+    exp: "Looking upward from a horizontal line forms an angle of elevation (仰角).",
+    hints: ["Kamal is looking UP."] },
+  { id: 52, section: "word", topic: "word", q: "From a high balcony, Cindy looks DOWN at Adila on the ground at 38° below horizontal. What is Adila's angle of elevation to Cindy?", q_zh: "Cindy 从高阳台以 38° 俯角看地面的 Adila，Adila 看 Cindy 的仰角是多少？",
+    opts: ["38°", "52°", "142°", "18°"], ans: 0,
+    exp: "By alternate angles between parallel horizontal lines, elevation = depression = 38°.",
+    hints: ["Horizontal lines are parallel (Z-shape alternate angles)."] },
+  { id: 53, section: "word", topic: "word", q: "David stands on a higher floor and sees a car below at an angle of depression of 27°. What is the acute angle between his line of sight and the vertical wall?", q_zh: "David 从高楼以 27° 俯角看车，视线与垂直墙面的锐角是多少？",
+    opts: ["63°", "27°", "153°", "90°"], ans: 0,
+    exp: "Horizontal and vertical meet at 90° → 90° − 27° = 63°.",
+    hints: ["Complementary with 90°: 90° − 27°."] },
+  { id: 54, section: "word", topic: "word", q: "Jasni stands on a hill looking up at a helicopter at an angle of elevation of 42°. If the line of sight makes angle θ with the vertical, find θ.", q_zh: "Jasni 在山上以 42° 仰角看直升机，视线与垂直线的夹角 θ 是多少？",
+    opts: ["48°", "42°", "138°", "38°"], ans: 0,
+    exp: "90° − 42° = 48°.",
+    hints: ["Horizontal ⊥ Vertical (90°)."] },
+  { id: 55, section: "word", topic: "word", q: "Devi (shorter building) sees Umi (taller building) at an angle of elevation of 31°. What is Umi's angle of depression to Devi?", q_zh: "Devi（矮楼）看 Umi（高楼）的仰角为 31°，Umi 看 Devi 的俯角是多少？",
+    opts: ["31°", "59°", "149°", "61°"], ans: 0,
+    exp: "Alternate angles between parallel horizontal lines are equal: 31°.",
+    hints: ["Elevation = Depression."] },
+  { id: 56, section: "word", topic: "word", q: "A regular hexagonal wooden frame PQRSTU rests on horizontal ground. Each interior angle is 120°. Find the acute angle between side UT and the horizontal ground.", q_zh: "正六边形木框 PQRSTU 放在水平地面上，每个内角 120°，求边 UT 与水平地面的锐角。",
+    opts: ["60°", "120°", "30°", "45°"], ans: 0,
+    exp: "Exterior angle on the straight horizontal ground = 180° − 120° = 60°.",
+    hints: ["Supplementary angle with 120°."] },
+  { id: 57, section: "word", topic: "word", q: "Straight line TSR has an adjacent exterior angle of 135° at S. Find the interior angle ∠TSQ.", q_zh: "直线 TSR 在 S 点的外角为 135°，求内角 ∠TSQ。",
+    opts: ["45°", "135°", "55°", "35°"], ans: 0,
+    exp: "180° − 135° = 45°.",
+    hints: ["Angles on a straight line sum to 180°."] },
+  { id: 58, section: "word", topic: "word", q: "In a diagram with two parallel lines PQ ∥ RS, ∠PQR = 125°. Find the co-interior angle ∠QRS.", q_zh: "平行线 PQ ∥ RS 中，∠PQR = 125°，求同旁内角 ∠QRS。",
+    opts: ["55°", "125°", "65°", "45°"], ans: 0,
+    exp: "Interior angles sum to 180°: 180° − 125° = 55°.",
+    hints: ["C-shape interior angles sum to 180°."] },
+  { id: 59, section: "word", topic: "word", q: "A straight line VUTS represents horizontal ground. If a ray makes an angle of 110° on the left, find the adjacent angle on the right.", q_zh: "水平直线 VUTS 上左侧角为 110°，求右侧邻角。",
+    opts: ["70°", "110°", "250°", "20°"], ans: 0,
+    exp: "180° − 110° = 70°.",
+    hints: ["180° − 110°."] },
+  { id: 60, section: "word", topic: "word", q: "If an angle of elevation is 52°, what is the reflex angle formed around the observer's eye outside that angle?", q_zh: "若仰角为 52°，观测者视线外侧形成的优角是多少度？",
+    opts: ["308°", "128°", "38°", "208°"], ans: 0,
+    exp: "Conjugate reflex angle = 360° − 52° = 308°.",
+    hints: ["360° − 52°."] }
+];
+
+// ============================================================
+// 6 UNLOCKABLE INLINE SVG STICKER BADGES
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "First Step (初试锋芒)", desc: "Solve 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#4f46e5"/>`,
+    check: (s, st) => st.correct >= 1 },
+  { id: "streak5", title: "5-Streak Star (五连胜)", desc: "Reach a streak of 5",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#d97706"/>`,
+    check: (s, st) => s.bestStreak >= 5 },
+  { id: "m81", title: "Angle Master 8.1 (线角大师)", desc: "Solve 5+ in 8.1 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#4f46e5">8.1</text>`,
+    check: (s, st) => st.c81 >= 5 },
+  { id: "m82", title: "Intersecting Pro 8.2 (相交达人)", desc: "Solve 5+ in 8.2 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">8.2</text>`,
+    check: (s, st) => st.c82 >= 5 },
+  { id: "m83", title: "Transversal Ace 8.3 (平行高手)", desc: "Solve 5+ in 8.3 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#d97706">8.3</text>`,
+    check: (s, st) => st.c83 >= 5 },
+  { id: "wordhero", title: "Word Problem Hero (应用题英雄)", desc: "Solve 5+ Word Problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: (s, st) => st.wordCorrect >= 5 }
+];
+
+// ============================================================
+// INTERACTIVE MINI-WIDGET 1: Angle Pair Calculator
+// ============================================================
+function updateAngleWidget(val) {
+  let x = parseInt(val, 10);
+  if (isNaN(x)) x = 55;
+  x = Math.max(1, Math.min(359, x));
+  document.getElementById("angNum").value = x;
+  document.getElementById("angSlider").value = x;
+
+  let cls = "Acute (锐角)";
+  if (x === 90) cls = "Right (直角)";
+  else if (x > 90 && x < 180) cls = "Obtuse (钝角)";
+  else if (x === 180) cls = "Straight (平角)";
+  else if (x > 180) cls = "Reflex (优角/反射角)";
+  document.getElementById("angClassBadge").textContent = cls;
+
+  const comp = x < 90 ? `${90 - x}°` : `<span style="color:var(--text-muted)">None (x ≥ 90°)</span>`;
+  const supp = x < 180 ? `${180 - x}°` : `<span style="color:var(--text-muted)">None (x ≥ 180°)</span>`;
+  const conj = `${360 - x}°`;
+
+  document.getElementById("angResults").innerHTML = `
+    <div><strong>Complement <span class="zh">(余角)</span> (90° − x):</strong> ${comp}</div>
+    <div><strong>Supplement <span class="zh">(补角)</span> (180° − x):</strong> ${supp}</div>
+    <div><strong>Conjugate <span class="zh">(共轭角)</span> (360° − x):</strong> <strong>${conj}</strong></div>
+  `;
+
+  // Live SVG arc preview
+  const cx = 60, cy = 60, r = 42;
+  const rad = (x * Math.PI) / 180;
+  const ex = cx + r * Math.cos(-rad);
+  const ey = cy + r * Math.sin(-rad);
+  const large = x > 180 ? 1 : 0;
+  document.getElementById("angSvg").innerHTML = `
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="3,2"/>
+    <path d="M ${cx} ${cy} L ${cx + r} ${cy} A ${r} ${r} 0 ${large} 0 ${ex.toFixed(1)} ${ey.toFixed(1)} Z" fill="#4f46e5" opacity="0.22"/>
+    <path d="M ${cx + 22} ${cy} A 22 22 0 ${large} 0 ${(cx + 22 * Math.cos(-rad)).toFixed(1)} ${(cy + 22 * Math.sin(-rad)).toFixed(1)}" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#334155" stroke-width="2"/>
+    <line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#4f46e5" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="3" fill="#0f172a"/>
+    <text x="${cx}" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">${x}°</text>
+  `;
+}
+
+// ============================================================
+// INTERACTIVE MINI-WIDGET 2: Parallel Lines & Transversal Explorer
+// ============================================================
+function updateTransversalWidget(val) {
+  const a = Math.max(25, Math.min(155, parseInt(val, 10) || 65));
+  const b = 180 - a;
+  document.getElementById("trReadout").textContent = `a = ${a}° | b = ${b}°`;
+
+  // Two horizontal parallel lines at y=46 and y=102, transversal passes through (130, 74)
+  const rad = (a * Math.PI) / 180;
+  const dx = 62 / Math.tan(rad);
+  const x1 = 130 + dx, y1 = 12;
+  const x2 = 130 - dx, y2 = 136;
+
+  document.getElementById("trSvg").innerHTML = `
+    <line x1="18" y1="46" x2="242" y2="46" stroke="#334155" stroke-width="2.5"/>
+    <line x1="18" y1="102" x2="242" y2="102" stroke="#334155" stroke-width="2.5"/>
+    <path d="M 38 41 L 46 46 L 38 51" fill="none" stroke="#334155" stroke-width="2"/>
+    <path d="M 38 97 L 46 102 L 38 107" fill="none" stroke="#334155" stroke-width="2"/>
+    <line x1="${x1.toFixed(1)}" y1="${y1}" x2="${x2.toFixed(1)}" y2="${y2}" stroke="#0f766e" stroke-width="2.5"/>
+    <text x="${(130 + 28 / Math.tan(rad) + 12).toFixed(1)}" y="39" font-size="11" font-weight="800" fill="#4f46e5">a:${a}°</text>
+    <text x="${(130 + 28 / Math.tan(rad) - 38).toFixed(1)}" y="39" font-size="11" font-weight="700" fill="#be123c">b:${b}°</text>
+    <text x="${(130 + 28 / Math.tan(rad) - 34).toFixed(1)}" y="61" font-size="11" font-weight="800" fill="#4f46e5">c:${a}°</text>
+    <text x="${(130 + 28 / Math.tan(rad) + 12).toFixed(1)}" y="61" font-size="11" font-weight="700" fill="#be123c">d:${b}°</text>
+    <text x="${(130 - 28 / Math.tan(rad) + 12).toFixed(1)}" y="95" font-size="11" font-weight="800" fill="#4f46e5">e:${a}°</text>
+    <text x="${(130 - 28 / Math.tan(rad) - 38).toFixed(1)}" y="95" font-size="11" font-weight="700" fill="#be123c">f:${b}°</text>
+    <text x="${(130 - 28 / Math.tan(rad) - 34).toFixed(1)}" y="117" font-size="11" font-weight="800" fill="#4f46e5">g:${a}°</text>
+    <text x="${(130 - 28 / Math.tan(rad) + 12).toFixed(1)}" y="117" font-size="11" font-weight="700" fill="#be123c">h:${b}°</text>
+  `;
+
+  document.getElementById("trLegend").innerHTML = `
+    <div><strong>Corresponding <span class="zh">(同位角)</span>:</strong> <code>a = e = ${a}°</code>, <code>b = f = ${b}°</code></div>
+    <div><strong>Alternate <span class="zh">(内错角)</span>:</strong> <code>c = e = ${a}°</code>, <code>d = f = ${b}°</code></div>
+    <div><strong>Interior <span class="zh">(同旁内角)</span>:</strong> <code>d + e = ${b}° + ${a}° = 180°</code></div>
+    <div><strong>Vertically opposite <span class="zh">(对顶角)</span>:</strong> <code>a = c = ${a}°</code>, <code>b = d = ${b}°</code></div>
+  `;
+}
+
+// ============================================================
+// WEB AUDIO API CHIME
+// ============================================================
+function playChime() {
+  if (!state.settings.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.24);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE ('f1_math_ch8_state_v1')
+// ============================================================
+const STORAGE_KEY = "f1_math_ch8_state_v1";
+const defaultState = {
+  answers: {},
+  hintLevel: {},
+  mistakes: {},
+  streak: 0,
+  bestStreak: 0,
+  settings: { bilingual: true, dark: false, sound: false }
+};
+let state = loadState();
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0, quizSessionIds: null, wordSessionIds: null };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getStats() {
+  const ids = Object.keys(state.answers).map(Number);
+  const answered = ids.length;
+  const correct = ids.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && state.answers[id] === q.ans;
+  }).length;
+  const qAnswered = QUESTIONS.filter(q => q.section === "quiz" && state.answers[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => q.section === "quiz" && state.answers[q.id] === q.ans).length;
+  const wAnswered = QUESTIONS.filter(q => q.section === "word" && state.answers[q.id] !== undefined).length;
+  const wordCorrect = QUESTIONS.filter(q => q.section === "word" && state.answers[q.id] === q.ans).length;
+  const c81 = QUESTIONS.filter(q => (q.topic === "8.1-types" || q.topic === "8.1-const") && state.answers[q.id] === q.ans).length;
+  const c82 = QUESTIONS.filter(q => q.topic === "8.2" && state.answers[q.id] === q.ans).length;
+  const c83 = QUESTIONS.filter(q => q.topic === "8.3" && state.answers[q.id] === q.ans).length;
+  return { answered, correct, qAnswered, qCorrect, wAnswered, wordCorrect, c81, c82, c83 };
+}
+
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.bilingual);
+  document.body.classList.toggle("dark", state.settings.dark);
+  document.getElementById("optBilingual").checked = state.settings.bilingual;
+  document.getElementById("optDark").checked = state.settings.dark;
+  document.getElementById("optSound").checked = state.settings.sound;
+}
+
+function updateHeaderAndStats() {
+  const st = getStats();
+  const acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+  const activeMistakes = Object.values(state.mistakes).filter(m => !m.mastered).length;
+
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerSolved").textContent = `Solved: ${st.answered} / 60`;
+  document.getElementById("headerAcc").textContent = `Accuracy: ${acc}%`;
+  document.getElementById("mistakeBadge").textContent = activeMistakes;
+
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("wBarScore").textContent = st.wordCorrect;
+  document.getElementById("wBarAnswered").textContent = st.wAnswered;
+  document.getElementById("wBarRemaining").textContent = 20 - st.wAnswered;
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.correct}</div><div class="stat-lbl">Total Correct</div></div>
+    <div class="stat-card"><div class="stat-val">${acc}%</div><div class="stat-lbl">Accuracy</div></div>
+  `;
+
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = sk.check(state, st);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (nav.quizSessionIds) return nav.quizSessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  const base = QUESTIONS.filter(q => q.section === "quiz");
+  return nav.quizFilter === "all" ? base : base.filter(q => q.topic === nav.quizFilter);
+}
+function getWordPool() {
+  if (nav.wordSessionIds) return nav.wordSessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  return QUESTIONS.filter(q => q.section === "word");
+}
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, bannerId, bannerTextId, sessionKey, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
+  const chosen = state.answers[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = state.hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+  const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  const banner = document.getElementById(bannerId);
+  banner.style.display = nav[sessionKey] ? "flex" : "none";
+  if (nav[sessionKey]) {
+    const sCorrect = pool.filter(x => state.answers[x.id] === x.ans).length;
+    document.getElementById(bannerTextId).textContent = poolAnswered === pool.length
+      ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+      : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.opts.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.ans) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allShown = shownHints >= totalHints;
+  const fbClass = isAnswered ? (chosen === q.ans ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.ans
+        ? `<strong>Correct!</strong> ${q.exp}`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.ans]}. ${q.opts[q.ans]}</strong>. ${q.exp}`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.topic}</span>
+      <span class="badge ${q.section === "word" ? "teal" : "amber"}">${q.section === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
+    </div>
+    <div class="q-text">${q.q}<span class="q-sub-zh zh">${q.q_zh}</span></div>
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints <span class="zh">(重置提示)</span>
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
+    </div>
+  `;
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const isRight = idx === q.ans;
+      state.answers[q.id] = idx;
+      if (isRight) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        if (state.mistakes[q.id]) state.mistakes[q.id].mastered = true;
+        playChime();
+      } else {
+        state.streak = 0;
+        state.mistakes[q.id] = { wrongIdx: idx, mastered: false };
+      }
+      saveState();
+      renderAll();
+    });
+  });
+
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+    saveState();
+    renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = 0;
+    saveState();
+    renderAll();
+  });
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length;
+    renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length;
+    renderAll();
+  });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  const ids = Object.keys(state.mistakes).map(Number);
+  if (!ids.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great work!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = ids.map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    const m = state.mistakes[id];
+    if (!q || !m) return "";
+    return `<div class="mistake-card ${m.mastered ? "mastered" : ""}">
+      <div class="q-meta">
+        <span class="badge">${q.topic}</span>
+        <span class="badge ${m.mastered ? "emerald" : "rose"}">${m.mastered ? "Reviewed (已复习)" : "Needs Review (待重做)"}</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px;">${q.q} <span class="zh" style="color:var(--text-muted);font-weight:600;">${q.q_zh}</span></div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:6px;">
+        Wrong pick: <strong>${letters[m.wrongIdx]}. ${q.opts[m.wrongIdx]}</strong> |
+        Correct: <strong style="color:var(--emerald);">${letters[q.ans]}. ${q.opts[q.ans]}</strong>
+      </div>
+      <div style="font-size:0.86rem;margin-bottom:10px;">${q.exp}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry <span class="zh">(重做)</span></button>
+        <button class="btn btn-secondary" data-review="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Mark Reviewed <span class="zh">(标记已复习)</span></button>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answers[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.section === "word") {
+        nav.wordSessionIds = null;
+        switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        nav.quizSessionIds = null;
+        nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+
+  el.querySelectorAll("[data-review]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.review);
+      if (state.mistakes[id]) state.mistakes[id].mastered = true;
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
+}
+
+function renderAll() {
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", "quizSessionBanner", "quizSessionBannerText", "quizSessionIds", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", "wordSessionBanner", "wordSessionBannerText", "wordSessionIds", false);
+  renderMistakes();
+}
+
+function pickRandom5(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 5);
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    nav.quizSessionIds = null;
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0;
+    renderAll();
+  });
+});
+
+document.getElementById("startQuizSessionBtn").addEventListener("click", () => {
+  nav.quizSessionIds = pickRandom5(QUESTIONS.filter(q => q.section === "quiz").map(q => q.id));
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("exitQuizSessionBtn").addEventListener("click", () => {
+  nav.quizSessionIds = null; nav.quizIndex = 0; renderAll();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  getQuizPool().forEach(q => { delete state.answers[q.id]; delete state.hintLevel[q.id]; });
+  nav.quizIndex = 0; saveState(); renderAll();
+});
+
+document.getElementById("startWordSessionBtn").addEventListener("click", () => {
+  nav.wordSessionIds = pickRandom5(QUESTIONS.filter(q => q.section === "word").map(q => q.id));
+  nav.wordIndex = 0;
+  renderAll();
+});
+document.getElementById("exitWordSessionBtn").addEventListener("click", () => {
+  nav.wordSessionIds = null; nav.wordIndex = 0; renderAll();
+});
+
+document.getElementById("clearMasteredBtn").addEventListener("click", () => {
+  Object.keys(state.mistakes).forEach(id => {
+    if (state.mistakes[id].mastered) delete state.mistakes[id];
+  });
+  saveState(); renderAll();
+});
+
+// Mini-Widgets
+document.getElementById("angNum").addEventListener("input", e => updateAngleWidget(e.target.value));
+document.getElementById("angSlider").addEventListener("input", e => updateAngleWidget(e.target.value));
+document.getElementById("trSlider").addEventListener("input", e => updateTransversalWidget(e.target.value));
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.bilingual = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.dark = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.sound = e.target.checked; saveState();
+});
+
+// Custom Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.quizSessionIds = null; nav.wordSessionIds = null;
+  nav.quizIndex = 0; nav.wordIndex = 0;
+  saveState(); modal.classList.remove("open"); renderAll();
+});
+
+// Init
+updateAngleWidget(55);
+updateTransversalWidget(65);
+renderAll();
+</script>
+</body>
+</html>

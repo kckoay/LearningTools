@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 Maths — Chapter 3: Squares, Square Roots, Cubes and Cube Roots (平方、平方根、立方与立方根)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-alt: #f8fafc;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0f172a;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #1e1b4b;
+    --primary-border: #3730a3;
+    --teal: #2dd4bf;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --amber: #fbbf24;
+    --amber-soft: #451a03;
+    --amber-border: #92400e;
+    --emerald: #34d399;
+    --emerald-soft: #064e3b;
+    --emerald-border: #065f46;
+    --rose: #fb7185;
+    --rose-soft: #4c0519;
+    --rose-border: #9f1239;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 56px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  header {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 16px;
+    box-shadow: 0 4px 18px rgba(49, 46, 129, 0.24);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.84rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h3 { font-size: 0.96rem; color: var(--teal); margin: 12px 0 6px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+  .svg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .info-box {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 0.89rem;
+  }
+  .info-box strong { color: var(--primary); display: block; margin-bottom: 4px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+
+  /* Reference Table */
+  table.ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.88rem;
+  }
+  table.ref-table th, table.ref-table td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: center;
+  }
+  table.ref-table th { background: var(--primary-soft); color: var(--primary); font-weight: 800; }
+  table.ref-table tr:nth-child(even) td { background: var(--card-alt); }
+
+  /* Interactive Mini-Widgets */
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--primary-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .widget-card.teal { border-color: var(--teal-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls input[type="number"] {
+    width: 110px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  .widget-controls input[type="range"] {
+    flex: 1;
+    min-width: 140px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .viz-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .viz-readout {
+    flex: 1;
+    min-width: 220px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .viz-stat {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .viz-stat .val { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+  .viz-stat .lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #115e59; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  /* Toolbar & Filters */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488); transition: width 0.25s ease; }
+
+  /* Question Cards */
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+  /* Progressive Hints */
+  .hint-panel {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--amber); margin-left: auto; }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .hint-step {
+    background: var(--card);
+    border-left: 4px solid #f59e0b;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Mistakes Notebook */
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
+  }
+  .mistake-card.mastered { border-left-color: var(--emerald); }
+
+  /* Streaks & Stickers */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked { border-color: var(--teal); background: var(--teal-soft); }
+  .sticker-card.locked { opacity: 0.58; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Settings */
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  /* Custom Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Form 1 Maths — Chapter 3: Squares, Square Roots, Cubes and Cube Roots <span class="zh">(平方、平方根、立方与立方根)</span></h1>
+      <p>KSSM Mathematics • Standalone Offline Study App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerScore">Score: 0 / 0</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
+
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <h2><span class="badge">3.1</span> Squares &amp; Square Roots <span class="zh">(平方与平方根)</span></h2>
+      <ul class="notes">
+        <li><strong>Square <span class="zh">(平方)</span>:</strong> Multiplying a number by itself: <code>a² = a × a</code>. Represents the <strong>area of a square</strong> with side <code>a</code>.</li>
+        <li><strong>Perfect Square <span class="zh">(完全平方数)</span>:</strong> A whole number formed by squaring a whole number (e.g., <code>1, 4, 9, 16, 25, 36, ...</code>). Its prime factors can be grouped into <strong>2 identical groups</strong>.</li>
+        <li><strong>Prime Factorisation Method <span class="zh">(质因数分解法)</span>:</strong> e.g., <code>441 = 3 × 3 × 7 × 7 = (3 × 7) × (3 × 7) = 21²</code> → <code>√441 = 21</code>.</li>
+        <li><strong>Negative Square Rule:</strong> <code>(−a)² = (−a) × (−a) = a²</code> (always positive!).</li>
+        <li><strong>Fractions &amp; Decimals:</strong> <code>(3/4)² = 9/16</code>, <code>√(4/25) = 2/5</code>, <code>(−0.5)² = 0.25</code>, <code>√0.36 = 0.6</code>.</li>
+        <li><strong>Square Root Multiplication Laws:</strong> <code>√a × √a = a</code> and <code>√a × √b = √(ab)</code>.</li>
+      </ul>
+
+      <h2><span class="badge teal" style="margin-top:8px;">3.2</span> Cubes &amp; Cube Roots <span class="zh">(立方与立方根)</span></h2>
+      <ul class="notes">
+        <li><strong>Cube <span class="zh">(立方)</span>:</strong> Multiplying a number by itself three times: <code>a³ = a × a × a</code>. Represents the <strong>volume of a cube</strong> with side <code>a</code>.</li>
+        <li><strong>Perfect Cube <span class="zh">(完全立方数)</span>:</strong> A whole number formed by cubing a whole number (e.g., <code>1, 8, 27, 64, 125, ...</code>). Its prime factors can be grouped into <strong>3 identical groups</strong>.</li>
+        <li><strong>Prime Factorisation Method <span class="zh">(质因数分解法)</span>:</strong> e.g., <code>64 = (2 × 2) × (2 × 2) × (2 × 2) = 4³</code> → <code>∛64 = 4</code>.</li>
+        <li><strong>Negative Cube &amp; Cube Root Rule:</strong> <code>(−a)³ = −a³</code> and <code>∛(−a³) = −a</code> (keeps the negative sign!).</li>
+        <li><strong>Fractions &amp; Decimals:</strong> <code>(−3/5)³ = −27/125</code>, <code>∛(8/125) = 2/5</code>, <code>0.2³ = 0.008</code>, <code>∛(−0.008) = −0.2</code>.</li>
+      </ul>
+
+      <!-- 3 INLINE SVG VISUALS -->
+      <div class="svg-grid">
+        <!-- SVG (a): 4x4 Square Grid -->
+        <div class="svg-wrap">
+          <div class="svg-title">(a) 4×4 Square Grid <span class="zh">(正方形网格)</span>: 4² = 16, √16 = 4</div>
+          <svg width="200" height="175" viewBox="0 0 200 175" role="img" aria-label="4 by 4 square grid">
+            <g transform="translate(36, 12)">
+              <rect x="0" y="0" width="128" height="128" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5" rx="4"/>
+              <line x1="32" y1="0" x2="32" y2="128" stroke="#4f46e5" stroke-width="1.5"/>
+              <line x1="64" y1="0" x2="64" y2="128" stroke="#4f46e5" stroke-width="1.5"/>
+              <line x1="96" y1="0" x2="96" y2="128" stroke="#4f46e5" stroke-width="1.5"/>
+              <line x1="0" y1="32" x2="128" y2="32" stroke="#4f46e5" stroke-width="1.5"/>
+              <line x1="0" y1="64" x2="128" y2="64" stroke="#4f46e5" stroke-width="1.5"/>
+              <line x1="0" y1="96" x2="128" y2="96" stroke="#4f46e5" stroke-width="1.5"/>
+              <text x="64" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">side = 4 units</text>
+              <text x="-12" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5" transform="rotate(-90 -12 68)">4 units</text>
+            </g>
+            <text x="100" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Area = 4 × 4 = 16 unit²</text>
+          </svg>
+        </div>
+
+        <!-- SVG (b): Isometric 2x2x2 Cube -->
+        <div class="svg-wrap">
+          <div class="svg-title">(b) 2×2×2 Cube <span class="zh">(正方体)</span>: 2³ = 8, ∛8 = 2</div>
+          <svg width="200" height="175" viewBox="0 0 200 175" role="img" aria-label="Isometric 2 by 2 by 2 cube">
+            <g transform="translate(100, 86)">
+              <!-- Top face -->
+              <polygon points="0,-64 56,-32 0,0 -56,-32" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+              <line x1="-28" y1="-48" x2="28" y2="-16" stroke="#0f766e" stroke-width="1.5"/>
+              <line x1="28" y1="-48" x2="-28" y2="-16" stroke="#0f766e" stroke-width="1.5"/>
+              <!-- Left face -->
+              <polygon points="-56,-32 0,0 0,60 -56,28" fill="#5eead4" stroke="#0f766e" stroke-width="2"/>
+              <line x1="-28" y1="-16" x2="-28" y2="44" stroke="#0f766e" stroke-width="1.5"/>
+              <line x1="-56" y1="-2" x2="0" y2="30" stroke="#0f766e" stroke-width="1.5"/>
+              <!-- Right face -->
+              <polygon points="0,0 56,-32 56,28 0,60" fill="#2dd4bf" stroke="#0f766e" stroke-width="2"/>
+              <line x1="28" y1="-16" x2="28" y2="44" stroke="#0f766e" stroke-width="1.5"/>
+              <line x1="0" y1="30" x2="56" y2="-2" stroke="#0f766e" stroke-width="1.5"/>
+            </g>
+            <text x="100" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Volume = 2 × 2 × 2 = 8 unit³</text>
+          </svg>
+        </div>
+
+        <!-- SVG (c): Inverse Operations Diagram -->
+        <div class="svg-wrap">
+          <div class="svg-title">(c) Inverse Operations <span class="zh">(互逆运算)</span></div>
+          <svg width="240" height="175" viewBox="0 0 240 175" role="img" aria-label="Inverse operations diagram">
+            <!-- Square <-> Square Root -->
+            <rect x="16" y="24" width="52" height="36" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="42" y="47" text-anchor="middle" font-size="15" font-weight="800" fill="#312e81">6</text>
+            <rect x="172" y="24" width="52" height="36" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="198" y="47" text-anchor="middle" font-size="15" font-weight="800" fill="#312e81">36</text>
+            <path d="M74 34 L164 34" stroke="#4f46e5" stroke-width="2" fill="none"/>
+            <polygon points="166,34 158,30 158,38" fill="#4f46e5"/>
+            <text x="120" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5">Square (a²)</text>
+            <path d="M164 52 L74 52" stroke="#b45309" stroke-width="2" fill="none"/>
+            <polygon points="72,52 80,48 80,56" fill="#b45309"/>
+            <text x="120" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Square Root (√)</text>
+
+            <!-- Cube <-> Cube Root -->
+            <rect x="16" y="106" width="52" height="36" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="42" y="129" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">2</text>
+            <rect x="172" y="106" width="52" height="36" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="198" y="129" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">8</text>
+            <path d="M74 116 L164 116" stroke="#0f766e" stroke-width="2" fill="none"/>
+            <polygon points="166,116 158,112 158,120" fill="#0f766e"/>
+            <text x="120" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Cube (a³)</text>
+            <path d="M164 134 L74 134" stroke="#be123c" stroke-width="2" fill="none"/>
+            <polygon points="72,134 80,130 80,138" fill="#be123c"/>
+            <text x="120" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Cube Root (∛)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET (a): Square & Cube Visualizer -->
+      <div class="widget-card">
+        <strong style="color:var(--primary);">Interactive Widget (a): Square &amp; Cube Visualizer <span class="zh">(平方与立方可视化)</span></strong>
+        <div class="widget-controls">
+          <label for="vizSlider" style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">Side length n (1–10):</label>
+          <input type="range" id="vizSlider" min="1" max="10" value="4">
+          <input type="number" id="vizNumber" min="1" max="10" value="4" style="width:68px;">
+        </div>
+        <div class="widget-output">
+          <div class="viz-flex">
+            <svg id="vizSvg" width="150" height="150" viewBox="0 0 150 150" aria-label="Dynamic square grid"></svg>
+            <div class="viz-readout" id="vizReadout"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET (b): Perfect Square & Perfect Cube Checker -->
+      <div class="widget-card teal">
+        <strong style="color:var(--teal);">Interactive Widget (b): Perfect Square &amp; Perfect Cube Checker <span class="zh">(完全平方数与完全立方数检测器)</span></strong>
+        <div class="widget-controls">
+          <label for="checkInput" style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">Positive integer:</label>
+          <input type="number" id="checkInput" min="1" max="100000" value="64">
+          <button class="btn btn-teal" id="checkBtn">Check <span class="zh">(检测)</span></button>
+          <button class="btn btn-secondary" data-sample="144" style="padding:6px 10px;font-size:0.8rem;">144</button>
+          <button class="btn btn-secondary" data-sample="216" style="padding:6px 10px;font-size:0.8rem;">216</button>
+          <button class="btn btn-secondary" data-sample="240" style="padding:6px 10px;font-size:0.8rem;">240</button>
+          <button class="btn btn-secondary" data-sample="343" style="padding:6px 10px;font-size:0.8rem;">343</button>
+          <button class="btn btn-secondary" data-sample="1000" style="padding:6px 10px;font-size:0.8rem;">1000</button>
+          <button class="btn btn-secondary" data-sample="1024" style="padding:6px 10px;font-size:0.8rem;">1024</button>
+        </div>
+        <div class="widget-output" id="checkOutput"></div>
+      </div>
+    </div>
+
+    <!-- QUICK REFERENCE TABLE -->
+    <div class="card">
+      <h2><span class="badge amber">Reference</span> Quick Reference Table <span class="zh">(速查表)</span></h2>
+      <h3>First 15 Squares (1² to 15²)</h3>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead>
+          <tbody><tr><td><strong>n²</strong></td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td><td>121</td><td>144</td><td>169</td><td>196</td><td>225</td></tr></tbody>
+        </table>
+      </div>
+      <h3>First 10 Cubes (1³ to 10³)</h3>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+          <tbody><tr><td><strong>n³</strong></td><td>1</td><td>8</td><td>27</td><td>64</td><td>125</td><td>216</td><td>343</td><td>512</td><td>729</td><td>1000</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
+  <section id="tab-quiz" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="qBarScore">0</strong></span>
+        <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+        <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+      </div>
+      <button class="btn btn-rose" id="resetQuizBtn" style="padding:6px 12px;font-size:0.8rem;">Reset Quiz</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All (40)</button>
+        <button class="filter-btn" data-filter="3.1a">3.1 Squares (10)</button>
+        <button class="filter-btn" data-filter="3.1b">3.1 Square Roots (10)</button>
+        <button class="filter-btn" data-filter="3.2a">3.2 Cubes (10)</button>
+        <button class="filter-btn" data-filter="3.2b">3.2 Cube Roots (10)</button>
+      </div>
+      <button class="btn btn-teal" id="startSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="sessionBanner" class="session-banner" style="display:none;">
+      <span id="sessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 40</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
+  <section id="tab-word" class="view">
+    <div class="card" style="background:var(--teal-soft);border-color:var(--teal-border);padding:14px 18px;">
+      <strong style="color:var(--teal);">Multi-Step Word Problems <span class="zh">(应用题 — Q41 to Q60)</span></strong>
+      <p style="font-size:0.9rem;margin-top:4px;color:var(--text);">
+        Apply squares, square roots, cubes, and cube roots to real-world situations: tablecloths, parade formations, square gardens, tiled floors, chessboards, water tanks, salt crystals, and combined operations.
+      </p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 20</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-rose" id="clearMasteredBtn">Clear Mastered <span class="zh">(清除已掌握)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese Terms <span class="zh">(显示中文术语)</span></strong>
+          <span>English is always shown; toggle Chinese translations in brackets.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Effects <span class="zh">(音效)</span></strong>
+          <span>Play a gentle Web Audio API chime on correct answers.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom Reset Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved quiz answers, streaks, stickers, and mistakes from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 60-QUESTION VERIFIED BANK (Q1–Q40 Quiz, Q41–Q60 Word Problems)
+// ============================================================
+const QUESTIONS = [
+  // --- 3.1 Squares & Perfect Squares (Q1–Q10) ---
+  { id: 1, type: "quiz", topic: "3.1a", label: "3.1 Squares",
+    q: "What is the value of 6²?",
+    options: ["12", "18", "36", "64"], ans: 2,
+    hints: ["6² means 6 × 6, NOT 6 × 2.", "Multiply 6 by 6."],
+    exp: "6² = 6 × 6 = 36." },
+  { id: 2, type: "quiz", topic: "3.1a", label: "3.1 Squares",
+    q: "Evaluate (−6)².",
+    options: ["−36", "−12", "12", "36"], ans: 3,
+    hints: ["(−a)² = (−a) × (−a).", "A negative times a negative gives a positive."],
+    exp: "(−6)² = (−6) × (−6) = 36." },
+  { id: 3, type: "quiz", topic: "3.1a", label: "3.1 Squares",
+    q: "Evaluate (3/4)².",
+    options: ["6/8", "9/16", "6/16", "9/4"], ans: 1,
+    hints: ["Square both the numerator and the denominator.", "3² = 9 and 4² = 16."],
+    exp: "(3/4)² = 3/4 × 3/4 = 9/16." },
+  { id: 4, type: "quiz", topic: "3.1a", label: "3.1 Squares",
+    q: "Evaluate (−0.5)².",
+    options: ["−0.25", "−2.5", "0.25", "2.5"], ans: 2,
+    hints: ["(−0.5) × (−0.5) is positive.", "5 × 5 = 25, with 2 decimal places."],
+    exp: "(−0.5)² = 0.25." },
+  { id: 5, type: "quiz", topic: "3.1a", label: "3.1 Squares",
+    q: "Evaluate 1.4².",
+    options: ["1.8", "1.96", "2.8", "19.6"], ans: 1,
+    hints: ["14 × 14 = 196.", "Place the decimal point 2 places from the right."],
+    exp: "1.4² = 1.96." },
+  { id: 6, type: "quiz", topic: "3.1a", label: "3.1 Perfect Squares",
+    q: "Which of the following is a perfect square <span class='zh'>(完全平方数)</span>?",
+    options: ["214", "216", "324", "1000"], ans: 2,
+    hints: ["Check which number equals n × n for a whole number n.", "Try 18 × 18."],
+    exp: "324 = 18 × 18, so 324 is a perfect square." },
+  { id: 7, type: "quiz", topic: "3.1a", label: "3.1 Perfect Squares",
+    q: "Is 1024 a perfect square <span class='zh'>(完全平方数)</span>?",
+    options: ["Yes, 32² = 1024", "Yes, 16² = 1024", "No, it is odd", "No, it is only a cube"], ans: 0,
+    hints: ["Try 30² = 900 and 32².", "32 × 32 = 1024."],
+    exp: "Yes, 1024 = 32², so it is a perfect square." },
+  { id: 8, type: "quiz", topic: "3.1a", label: "3.1 Squares",
+    q: "What is the largest square number that is less than 200?",
+    options: ["144", "169", "196", "225"], ans: 2,
+    hints: ["14² = 196 and 15² = 225.", "Choose the one less than 200."],
+    exp: "14² = 196 is the largest perfect square less than 200." },
+  { id: 9, type: "quiz", topic: "3.1a", label: "3.1 Squares",
+    q: "Evaluate (−5/6)².",
+    options: ["−25/36", "25/36", "10/12", "25/12"], ans: 1,
+    hints: ["Negative squared is positive.", "5² = 25 and 6² = 36."],
+    exp: "(−5/6)² = 25/36." },
+  { id: 10, type: "quiz", topic: "3.1a", label: "3.1 Perfect Squares",
+    q: "Which of these numbers is NOT a perfect square?",
+    options: ["49", "81", "125", "144"], ans: 2,
+    hints: ["49 = 7², 81 = 9², 144 = 12².", "125 = 5³ (a perfect cube)."],
+    exp: "125 is a perfect cube (5³), not a perfect square." },
+
+  // --- 3.1 Square Roots (Q11–Q20) ---
+  { id: 11, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "What is √64?",
+    options: ["6", "7", "8", "32"], ans: 2,
+    hints: ["Which positive number multiplied by itself equals 64?"],
+    exp: "√64 = 8 because 8 × 8 = 64." },
+  { id: 12, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Find √441 using prime factorisation <span class='zh'>(质因数分解法)</span>.",
+    options: ["17", "19", "21", "23"], ans: 2,
+    hints: ["441 = 3 × 3 × 7 × 7.", "Group into two identical pairs: (3 × 7) × (3 × 7)."],
+    exp: "√441 = 3 × 7 = 21." },
+  { id: 13, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Find √(4/25).",
+    options: ["2/5", "4/5", "2/25", "1/5"], ans: 0,
+    hints: ["√(a/b) = √a / √b.", "√4 = 2 and √25 = 5."],
+    exp: "√(4/25) = 2/5." },
+  { id: 14, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Find √(2 7/9).",
+    options: ["1 1/3", "1 2/3", "2 1/3", "5/9"], ans: 1,
+    hints: ["Convert to improper fraction: 2 7/9 = 25/9.", "Take √25 / √9 = 5/3 = 1 2/3."],
+    exp: "√(25/9) = 5/3 = 1 2/3." },
+  { id: 15, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Find √(27/48).",
+    options: ["3/4", "9/16", "3/8", "2/3"], ans: 0,
+    hints: ["Simplify the fraction first: divide top and bottom by 3.", "27/48 = 9/16. Now take the square root."],
+    exp: "√(27/48) = √(9/16) = 3/4." },
+  { id: 16, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Find √0.36.",
+    options: ["0.06", "0.6", "1.8", "6"], ans: 1,
+    hints: ["Write 0.36 = 36/100.", "√(36/100) = 6/10 = 0.6."],
+    exp: "√0.36 = 0.6." },
+  { id: 17, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Find √1.21.",
+    options: ["0.11", "1.1", "1.2", "11"], ans: 1,
+    hints: ["11² = 121.", "So 1.1² = 1.21."],
+    exp: "√1.21 = 1.1." },
+  { id: 18, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Find √361.",
+    options: ["17", "18", "19", "21"], ans: 2,
+    hints: ["Try numbers ending in 1 or 9 near 20 (since 20² = 400)."],
+    exp: "19 × 19 = 361, so √361 = 19." },
+  { id: 19, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Simplify √5 × √5.",
+    options: ["√10", "5", "10", "25"], ans: 1,
+    hints: ["Use the rule: √a × √a = a."],
+    exp: "√5 × √5 = 5." },
+  { id: 20, type: "quiz", topic: "3.1b", label: "3.1 Square Roots",
+    q: "Simplify √2 × √8.",
+    options: ["4", "8", "√10", "16"], ans: 0,
+    hints: ["Use √a × √b = √(ab).", "√(2 × 8) = √16 = 4."],
+    exp: "√2 × √8 = √16 = 4." },
+
+  // --- 3.2 Cubes & Perfect Cubes (Q21–Q30) ---
+  { id: 21, type: "quiz", topic: "3.2a", label: "3.2 Cubes",
+    q: "What is 2³?",
+    options: ["4", "6", "8", "9"], ans: 2,
+    hints: ["2³ means 2 × 2 × 2, NOT 2 × 3."],
+    exp: "2³ = 2 × 2 × 2 = 8." },
+  { id: 22, type: "quiz", topic: "3.2a", label: "3.2 Cubes",
+    q: "Evaluate (−7)³.",
+    options: ["−343", "−49", "−21", "343"], ans: 0,
+    hints: ["The cube of a negative number is always negative.", "7 × 7 = 49, then 49 × 7 = 343."],
+    exp: "(−7)³ = −343." },
+  { id: 23, type: "quiz", topic: "3.2a", label: "3.2 Cubes",
+    q: "Evaluate 0.2³.",
+    options: ["0.8", "0.08", "0.008", "0.0008"], ans: 2,
+    hints: ["2³ = 8.", "0.2 has 1 decimal place, so 0.2³ has 3 decimal places."],
+    exp: "0.2³ = 0.008." },
+  { id: 24, type: "quiz", topic: "3.2a", label: "3.2 Cubes",
+    q: "Evaluate (−3/5)³.",
+    options: ["−9/15", "−27/125", "27/125", "−9/125"], ans: 1,
+    hints: ["Negative cubed is negative.", "3³ = 27 and 5³ = 125."],
+    exp: "(−3/5)³ = −27/125." },
+  { id: 25, type: "quiz", topic: "3.2a", label: "3.2 Cubes",
+    q: "Evaluate (−0.3)³.",
+    options: ["−0.027", "−0.27", "0.027", "−0.09"], ans: 0,
+    hints: ["3³ = 27, with 3 decimal places and a minus sign."],
+    exp: "(−0.3)³ = −0.027." },
+  { id: 26, type: "quiz", topic: "3.2a", label: "3.2 Perfect Cubes",
+    q: "Which of the following is a perfect cube <span class='zh'>(完全立方数)</span>?",
+    options: ["45", "215", "240", "343"], ans: 3,
+    hints: ["Check 7 × 7 × 7."],
+    exp: "343 = 7 × 7 × 7, so 343 is a perfect cube." },
+  { id: 27, type: "quiz", topic: "3.2a", label: "3.2 Perfect Cubes",
+    q: "Is 512 a perfect cube <span class='zh'>(完全立方数)</span>?",
+    options: ["Yes, 8³ = 512", "Yes, 9³ = 512", "No, 512 is a square", "No"], ans: 0,
+    hints: ["8 × 8 = 64. Multiply 64 × 8."],
+    exp: "512 = 8 × 8 × 8 = 8³, so it is a perfect cube." },
+  { id: 28, type: "quiz", topic: "3.2a", label: "3.2 Perfect Cubes",
+    q: "Which number is BOTH a perfect square AND a perfect cube?",
+    options: ["16", "27", "64", "100"], ans: 2,
+    hints: ["Find a number that is both a² and b³.", "8² = 64 and 4³ = 64."],
+    exp: "64 = 8² = 4³." },
+  { id: 29, type: "quiz", topic: "3.2a", label: "3.2 Cubes",
+    q: "Evaluate 6³.",
+    options: ["18", "36", "126", "216"], ans: 3,
+    hints: ["6 × 6 = 36, then 36 × 6."],
+    exp: "6³ = 216." },
+  { id: 30, type: "quiz", topic: "3.2a", label: "3.2 Cubes",
+    q: "Evaluate (−5)³.",
+    options: ["−125", "−25", "−15", "125"], ans: 0,
+    hints: ["5 × 5 × 5 = 125, with a negative sign."],
+    exp: "(−5)³ = −125." },
+
+  // --- 3.2 Cube Roots (Q31–Q40) ---
+  { id: 31, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "What is ∛64?",
+    options: ["4", "8", "16", "32"], ans: 0,
+    hints: ["4 × 4 × 4 = 64."],
+    exp: "∛64 = 4." },
+  { id: 32, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "What is ∛(−125)?",
+    options: ["−25", "−5", "5", "25"], ans: 1,
+    hints: ["Cube root of a negative number is negative.", "5³ = 125."],
+    exp: "∛(−125) = −5." },
+  { id: 33, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "What is ∛216?",
+    options: ["4", "6", "8", "9"], ans: 1,
+    hints: ["216 = 6 × 6 × 6."],
+    exp: "∛216 = 6." },
+  { id: 34, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "Find ∛(8/125).",
+    options: ["2/5", "4/5", "2/25", "8/25"], ans: 0,
+    hints: ["∛8 = 2 and ∛125 = 5."],
+    exp: "∛(8/125) = 2/5." },
+  { id: 35, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "Find ∛(−81/192).",
+    options: ["−3/4", "−9/16", "−3/8", "3/4"], ans: 0,
+    hints: ["Simplify first: divide top and bottom by 3 → −27/64.", "Now take ∛(−27/64)."],
+    exp: "∛(−27/64) = −3/4." },
+  { id: 36, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "Find ∛0.027.",
+    options: ["0.03", "0.3", "0.9", "3"], ans: 1,
+    hints: ["0.3 × 0.3 × 0.3 = 0.027."],
+    exp: "∛0.027 = 0.3." },
+  { id: 37, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "Find ∛(−0.008).",
+    options: ["−0.02", "−0.2", "0.2", "−2"], ans: 1,
+    hints: ["(−0.2)³ = −0.008."],
+    exp: "∛(−0.008) = −0.2." },
+  { id: 38, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "Given 9 261 = 3³ × 7³, find ∛9261.",
+    options: ["10", "21", "27", "49"], ans: 1,
+    hints: ["Take one factor from each cube: 3 × 7."],
+    exp: "∛9261 = 3 × 7 = 21." },
+  { id: 39, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "Find ∛1000.",
+    options: ["10", "20", "100", "333"], ans: 0,
+    hints: ["10 × 10 × 10 = 1000."],
+    exp: "∛1000 = 10." },
+  { id: 40, type: "quiz", topic: "3.2b", label: "3.2 Cube Roots",
+    q: "Estimate ∛180 to the nearest whole number.",
+    options: ["4", "5", "6", "7"], ans: 2,
+    hints: ["125 < 180 < 216, so 5 < ∛180 < 6.", "180 is closer to 216 than to 125."],
+    exp: "∛180 ≈ 6." },
+
+  // --- 20 MULTI-STEP WORD PROBLEMS (Q41–Q60) ---
+  { id: 41, type: "word", topic: "word", label: "Square Roots",
+    q: "A national silat competition uses a square court with an area of 100 m². What is the length of each side of the court?",
+    options: ["5 m", "10 m", "20 m", "25 m"], ans: 1,
+    hints: ["Side length = √Area.", "Compute √100."],
+    exp: "√100 = 10 m." },
+  { id: 42, type: "word", topic: "word", label: "Square Roots",
+    q: "Ai Ling has a square tablecloth with area 1.21 m². She wants to decorate all 4 sides with 4.5 m of white lace. Is the lace enough?",
+    options: ["Yes, perimeter is 4.4 m", "No, perimeter is 4.84 m", "Yes, perimeter is 4.0 m", "No, perimeter is 5.0 m"], ans: 0,
+    hints: ["Side length = √1.21 = 1.1 m.", "Perimeter = 4 × 1.1 m = 4.4 m.", "Compare 4.4 m with 4.5 m."],
+    exp: "Perimeter = 4.4 m ≤ 4.5 m, so yes, the lace is enough." },
+  { id: 43, type: "word", topic: "word", label: "Squares",
+    q: "A group of 100 Cultural Club members perform in the Malaysia Citrawarna Parade. First they form 1 large square. Later they form 2 smaller squares simultaneously. How many members are in each row of the 1st square, and each row of the two smaller squares?",
+    options: ["10; then 6 and 8", "10; then 5 and 5", "20; then 6 and 8", "10; then 7 and 7"], ans: 0,
+    hints: ["1 large square: √100 = 10 per row.", "Find two square numbers that add up to 100 (e.g., 36 + 64 = 100).", "Take √36 and √64."],
+    exp: "10 per row; then 6 per row (36) and 8 per row (64)." },
+  { id: 44, type: "word", topic: "word", label: "Cube Roots",
+    q: "Five cubes A, B, C, D, E have volumes 1, 8, 27, 64, and 125 unit³ respectively. What is the side length of Cube E?",
+    options: ["3 units", "4 units", "5 units", "25 units"], ans: 2,
+    hints: ["Side length = ∛Volume.", "Compute ∛125."],
+    exp: "∛125 = 5 units." },
+  { id: 45, type: "word", topic: "word", label: "Square Roots",
+    q: "A pyramid has a square base area of 52 900 m². What is the length of each side of the base?",
+    options: ["210 m", "220 m", "230 m", "240 m"], ans: 2,
+    hints: ["52 900 = 529 × 100.", "√529 = 23 and √100 = 10."],
+    exp: "√52 900 = 23 × 10 = 230 m." },
+  { id: 46, type: "word", topic: "word", label: "Cube Roots",
+    q: "A sculptor carves a small cube from a wooden cube block of side length 6 cm. The remaining volume is 189 cm³. Find the side length of the small cube removed.",
+    options: ["2 cm", "3 cm", "4 cm", "5 cm"], ans: 1,
+    hints: ["Original volume = 6³ = 216 cm³.", "Removed volume = 216 − 189 = 27 cm³.", "Side length = ∛27."],
+    exp: "∛27 = 3 cm." },
+  { id: 47, type: "word", topic: "word", label: "Cube Roots",
+    q: "Malik builds a cubic wire frame with a volume of 2 197 cm³. He has 150 cm of wire. What is the total length of wire needed (12 edges)?",
+    options: ["144 cm", "156 cm", "168 cm", "192 cm"], ans: 1,
+    hints: ["Side length = ∛2197 = 13 cm.", "A cube has 12 equal edges: 12 × 13."],
+    exp: "12 × 13 = 156 cm (so 150 cm is NOT enough)." },
+  { id: 48, type: "word", topic: "word", label: "Squares & Cubes",
+    q: "Each face of a decorative cubic box has an area of 2 500 mm². What is the side length of the box?",
+    options: ["25 mm", "50 mm", "100 mm", "250 mm"], ans: 1,
+    hints: ["Each face is a square: side = √2500."],
+    exp: "√2500 = 50 mm (and volume = 50³ mm³)." },
+  { id: 49, type: "word", topic: "word", label: "Square Roots",
+    q: "A helicopter landing pad is a square with an area of 400 m². What is the perimeter of the landing pad?",
+    options: ["20 m", "40 m", "80 m", "100 m"], ans: 2,
+    hints: ["Side = √400 = 20 m.", "Perimeter = 4 × side."],
+    exp: "4 × 20 m = 80 m." },
+  { id: 50, type: "word", topic: "word", label: "Square Roots",
+    q: "A square garden has an area of 225 m². How many metres of fencing are needed to enclose it completely?",
+    options: ["15 m", "30 m", "45 m", "60 m"], ans: 3,
+    hints: ["Side = √225 = 15 m.", "Fencing = 4 × 15 m."],
+    exp: "4 × 15 m = 60 m." },
+  { id: 51, type: "word", topic: "word", label: "Combined",
+    q: "Evaluate 0.5² + ∛1000.",
+    options: ["10.25", "10.5", "11.25", "12.5"], ans: 0,
+    hints: ["0.5² = 0.25.", "∛1000 = 10.", "Add them together."],
+    exp: "0.25 + 10 = 10.25." },
+  { id: 52, type: "word", topic: "word", label: "Combined",
+    q: "Evaluate (−3)³ − √64.",
+    options: ["−35", "−19", "19", "35"], ans: 0,
+    hints: ["(−3)³ = −27.", "√64 = 8.", "Calculate −27 − 8."],
+    exp: "−27 − 8 = −35." },
+  { id: 53, type: "word", topic: "word", label: "Combined",
+    q: "Evaluate √25 + (−0.2)² ÷ ∛0.008.",
+    options: ["5.02", "5.2", "5.4", "25.2"], ans: 1,
+    hints: ["√25 = 5, (−0.2)² = 0.04, ∛0.008 = 0.2.", "Do division first: 0.04 ÷ 0.2 = 0.2.", "Add 5 + 0.2."],
+    exp: "5 + 0.2 = 5.2." },
+  { id: 54, type: "word", topic: "word", label: "Combined",
+    q: "Evaluate ∛(−3 3/8) × (√36 − 2³)².",
+    options: ["−6", "−3", "3", "6"], ans: 0,
+    hints: ["∛(−27/8) = −3/2.", "√36 − 2³ = 6 − 8 = −2; (−2)² = 4.", "Multiply −3/2 × 4."],
+    exp: "−3/2 × 4 = −6." },
+  { id: 55, type: "word", topic: "word", label: "Square Roots",
+    q: "Stella covers a rectangular patio measuring 14 m × 8 m using 1 m² square stones (112 stones). Can she rearrange those exact 112 stones into a single square?",
+    options: ["Yes, 10 × 10", "Yes, 11 × 11", "No, 112 is not a perfect square", "No, 112 is odd"], ans: 2,
+    hints: ["10² = 100 and 11² = 121.", "Is 112 a perfect square?"],
+    exp: "No, because 112 is not a perfect square." },
+  { id: 56, type: "word", topic: "word", label: "Cube Roots",
+    q: "A cubic water tank holds 64 m³ of water when completely full. What is the depth (height) of the tank?",
+    options: ["4 m", "8 m", "16 m", "21 m"], ans: 0,
+    hints: ["Depth = ∛Volume = ∛64."],
+    exp: "∛64 = 4 m." },
+  { id: 57, type: "word", topic: "word", label: "Squares",
+    q: "A standard chessboard consists of 64 small squares arranged in an equal number of rows and columns. If each small square has side 4 cm, what is the total area of the board?",
+    options: ["256 cm²", "512 cm²", "1024 cm²", "2048 cm²"], ans: 2,
+    hints: ["Each side has √64 = 8 squares.", "Side length = 8 × 4 = 32 cm.", "Area = 32²."],
+    exp: "32 × 32 = 1024 cm²." },
+  { id: 58, type: "word", topic: "word", label: "Cube Roots",
+    q: "A cube-shaped salt crystal has a volume of 0.001 cm³. What is the length of one edge of the crystal?",
+    options: ["0.01 cm", "0.1 cm", "0.2 cm", "1 cm"], ans: 1,
+    hints: ["Edge length = ∛0.001."],
+    exp: "0.1 × 0.1 × 0.1 = 0.001, so edge = 0.1 cm." },
+  { id: 59, type: "word", topic: "word", label: "Combined",
+    q: "Evaluate 4² × ∛(−125).",
+    options: ["−80", "−60", "80", "−40"], ans: 0,
+    hints: ["4² = 16 and ∛(−125) = −5.", "Multiply 16 × (−5)."],
+    exp: "16 × (−5) = −80." },
+  { id: 60, type: "word", topic: "word", label: "Combined",
+    q: "Evaluate ∛27 − 1.5².",
+    options: ["0.5", "0.75", "1.25", "1.5"], ans: 1,
+    hints: ["∛27 = 3.", "1.5² = 2.25.", "Calculate 3 − 2.25."],
+    exp: "3 − 2.25 = 0.75." }
+];
+
+// ============================================================
+// STICKERS (6 Inline SVG Badges)
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "First Step (初次尝试)", desc: "Answer 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#4f46e5"/>`,
+    check: (s, st) => st.correct >= 1 },
+  { id: "streak5", title: "Streak 5 (五连胜)", desc: "Reach a streak of 5",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#d97706"/>`,
+    check: (s, st) => s.bestStreak >= 5 },
+  { id: "sqMaster", title: "Square Master (平方大师)", desc: "Answer 10 square/root questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><rect x="14" y="14" width="20" height="20" rx="3" fill="#4f46e5"/>`,
+    check: (s, st) => st.sqCorrect >= 10 },
+  { id: "cbMaster", title: "Cube Master (立方大师)", desc: "Answer 10 cube/root questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><polygon points="24,11 35,17 35,30 24,36 13,30 13,17" fill="#0f766e"/>`,
+    check: (s, st) => st.cbCorrect >= 10 },
+  { id: "wordPro", title: "Word Problem Pro (应用题达人)", desc: "Solve 5 word problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: (s, st) => st.wordCorrect >= 5 },
+  { id: "champ", title: "Chapter Champion (章节冠军)", desc: "Answer 50+ questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/><path d="M14 30l3-12 7 6 7-6 3 12H14z" fill="#6d28d9"/>`,
+    check: (s, st) => st.correct >= 50 }
+];
+
+// ============================================================
+// MATH HELPERS
+// ============================================================
+function getPrimeMap(n) {
+  const map = {};
+  let d = 2, rem = n;
+  while (rem > 1) {
+    while (rem % d === 0) {
+      map[d] = (map[d] || 0) + 1;
+      rem /= d;
+    }
+    d++;
+  }
+  return map;
+}
+function formatFactorisation(map) {
+  const keys = Object.keys(map).map(Number).sort((a, b) => a - b);
+  if (!keys.length) return "1";
+  const parts = [];
+  keys.forEach(p => { for (let i = 0; i < map[p]; i++) parts.push(p); });
+  return parts.join(" × ");
+}
+
+// ============================================================
+// WEB AUDIO API SOUND
+// ============================================================
+function playChime(isCorrect) {
+  if (!state.settings.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(isCorrect ? 660 : 280, ctx.currentTime);
+    if (isCorrect) osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.24);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE
+// ============================================================
+const STORAGE_KEY = "f1_ch3_squares_cubes_v1";
+const defaultState = {
+  answers: {},
+  hintLevel: {},
+  mistakes: {},
+  streak: 0,
+  bestStreak: 0,
+  settings: { bilingual: true, dark: false, sound: false }
+};
+let state = loadState();
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0, sessionIds: null };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getStats() {
+  const ids = Object.keys(state.answers).map(Number);
+  const answered = ids.length;
+  const correct = ids.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && state.answers[id] === q.ans;
+  }).length;
+  const qAnswered = QUESTIONS.filter(q => q.type === "quiz" && state.answers[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => q.type === "quiz" && state.answers[q.id] === q.ans).length;
+  const sqCorrect = QUESTIONS.filter(q => (q.topic === "3.1a" || q.topic === "3.1b") && state.answers[q.id] === q.ans).length;
+  const cbCorrect = QUESTIONS.filter(q => (q.topic === "3.2a" || q.topic === "3.2b") && state.answers[q.id] === q.ans).length;
+  const wordCorrect = QUESTIONS.filter(q => q.type === "word" && state.answers[q.id] === q.ans).length;
+  return { answered, correct, qAnswered, qCorrect, sqCorrect, cbCorrect, wordCorrect };
+}
+
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.bilingual);
+  document.body.classList.toggle("dark", state.settings.dark);
+  document.getElementById("optBilingual").checked = state.settings.bilingual;
+  document.getElementById("optDark").checked = state.settings.dark;
+  document.getElementById("optSound").checked = state.settings.sound;
+}
+
+function updateHeaderAndStats() {
+  const st = getStats();
+  const activeMistakes = Object.values(state.mistakes).filter(m => !m.mastered).length;
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerScore").textContent = `Score: ${st.correct} / ${st.answered}`;
+  document.getElementById("mistakeBadge").textContent = activeMistakes;
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.answered}</div><div class="stat-lbl">Total Answered</div></div>
+    <div class="stat-card"><div class="stat-val">${st.correct}</div><div class="stat-lbl">Total Correct</div></div>
+  `;
+
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = sk.check(state, st);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// INTERACTIVE MINI-WIDGETS
+// ============================================================
+function updateVisualizer(val) {
+  const n = Math.max(1, Math.min(10, parseInt(val, 10) || 1));
+  document.getElementById("vizSlider").value = n;
+  document.getElementById("vizNumber").value = n;
+  const svg = document.getElementById("vizSvg");
+  const size = 128;
+  const cell = size / n;
+  let lines = "";
+  for (let i = 1; i < n; i++) {
+    const p = 11 + i * cell;
+    lines += `<line x1="${p}" y1="11" x2="${p}" y2="${11 + size}" stroke="#4f46e5" stroke-width="1"/>`;
+    lines += `<line x1="11" y1="${p}" x2="${11 + size}" y2="${p}" stroke="#4f46e5" stroke-width="1"/>`;
+  }
+  svg.innerHTML = `<rect x="11" y="11" width="${size}" height="${size}" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" rx="4"/>${lines}`;
+
+  document.getElementById("vizReadout").innerHTML = `
+    <div class="viz-stat"><div class="val">${n * n}</div><div class="lbl">n² (${n} × ${n})</div></div>
+    <div class="viz-stat"><div class="val">${n}</div><div class="lbl">√(${n * n})</div></div>
+    <div class="viz-stat"><div class="val">${n * n * n}</div><div class="lbl">n³ (${n}³)</div></div>
+    <div class="viz-stat"><div class="val">${n}</div><div class="lbl">∛(${n * n * n})</div></div>
+  `;
+}
+
+function runPerfectChecker(customVal) {
+  if (customVal !== undefined) document.getElementById("checkInput").value = customVal;
+  const n = parseInt(document.getElementById("checkInput").value, 10);
+  const out = document.getElementById("checkOutput");
+  if (isNaN(n) || n < 1 || n > 100000) {
+    out.innerHTML = `<span style="color:var(--rose);font-weight:700;">Please enter a positive integer between 1 and 100,000.</span>`;
+    return;
+  }
+  const map = getPrimeMap(n);
+  const exps = Object.values(map);
+  const isSq = n === 1 || exps.every(e => e % 2 === 0);
+  const isCb = n === 1 || exps.every(e => e % 3 === 0);
+  let verdict = `<span class="badge rose">Neither</span>`;
+  if (isSq && isCb) verdict = `<span class="badge emerald">Both Perfect Square &amp; Perfect Cube!</span>`;
+  else if (isSq) verdict = `<span class="badge">Perfect Square (完全平方数): √${n} = ${Math.round(Math.sqrt(n))}</span>`;
+  else if (isCb) verdict = `<span class="badge teal">Perfect Cube (完全立方数): ∛${n} = ${Math.round(Math.cbrt(n))}</span>`;
+
+  out.innerHTML = `
+    <div><strong>Number:</strong> <code>${n}</code> → ${verdict}</div>
+    <div><strong>Prime Factorisation <span class="zh">(质因数分解)</span>:</strong> <code>${n} = ${formatFactorisation(map)}</code></div>
+  `;
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (nav.sessionIds) return nav.sessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  const base = QUESTIONS.filter(q => q.type === "quiz");
+  return nav.quizFilter === "all" ? base : base.filter(q => q.topic === nav.quizFilter);
+}
+function getWordPool() { return QUESTIONS.filter(q => q.type === "word"); }
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
+  const chosen = state.answers[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = state.hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+  const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  if (isQuizTab) {
+    const banner = document.getElementById("sessionBanner");
+    banner.style.display = nav.sessionIds ? "flex" : "none";
+    if (nav.sessionIds) {
+      const sCorrect = pool.filter(x => state.answers[x.id] === x.ans).length;
+      document.getElementById("sessionBannerText").textContent = poolAnswered === pool.length
+        ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+        : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+    }
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.ans) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allShown = shownHints >= totalHints;
+  const fbClass = isAnswered ? (chosen === q.ans ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.ans
+        ? `<strong>Correct!</strong> ${q.exp}`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>. ${q.exp}`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.label}</span>
+      <span class="badge ${q.type === "word" ? "teal" : "amber"}">${q.type === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints <span class="zh">(重置提示)</span>
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
+    </div>
+  `;
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const isRight = idx === q.ans;
+      state.answers[q.id] = idx;
+      if (isRight) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        if (state.mistakes[q.id]) state.mistakes[q.id].mastered = true;
+      } else {
+        state.streak = 0;
+        state.mistakes[q.id] = { wrongIdx: idx, mastered: false };
+      }
+      playChime(isRight);
+      saveState();
+      renderAll();
+    });
+  });
+
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+    saveState();
+    renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = 0;
+    saveState();
+    renderAll();
+  });
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length;
+    renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length;
+    renderAll();
+  });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  const ids = Object.keys(state.mistakes).map(Number);
+  if (!ids.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great work!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = ids.map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    const m = state.mistakes[id];
+    if (!q || !m) return "";
+    return `<div class="mistake-card ${m.mastered ? "mastered" : ""}">
+      <div class="q-meta">
+        <span class="badge">${q.label}</span>
+        <span class="badge ${m.mastered ? "emerald" : "rose"}">${m.mastered ? "Mastered (已掌握)" : "Needs Review (待重做)"}</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">${q.q}</div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:10px;">
+        Wrong choice: <strong>${letters[m.wrongIdx]}. ${q.options[m.wrongIdx]}</strong>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry <span class="zh">(重做)</span></button>
+        <button class="btn btn-secondary" data-remove="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Remove <span class="zh">(移除)</span></button>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answers[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.type === "word") {
+        switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        nav.sessionIds = null;
+        nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+
+  el.querySelectorAll("[data-remove]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      delete state.mistakes[Number(btn.dataset.remove)];
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
+}
+
+function renderAll() {
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", false);
+  renderMistakes();
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    nav.sessionIds = null;
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0;
+    renderAll();
+  });
+});
+
+document.getElementById("startSessionBtn").addEventListener("click", () => {
+  const pool = QUESTIONS.filter(q => q.type === "quiz").map(q => q.id);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  nav.sessionIds = pool.slice(0, 5);
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("exitSessionBtn").addEventListener("click", () => {
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  QUESTIONS.filter(q => q.type === "quiz").forEach(q => {
+    delete state.answers[q.id];
+    delete state.hintLevel[q.id];
+  });
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  saveState();
+  renderAll();
+});
+document.getElementById("clearMasteredBtn").addEventListener("click", () => {
+  Object.keys(state.mistakes).forEach(id => {
+    if (state.mistakes[id].mastered) delete state.mistakes[id];
+  });
+  saveState();
+  renderAll();
+});
+
+// Mini-widgets
+document.getElementById("vizSlider").addEventListener("input", e => updateVisualizer(e.target.value));
+document.getElementById("vizNumber").addEventListener("input", e => updateVisualizer(e.target.value));
+document.getElementById("checkBtn").addEventListener("click", () => runPerfectChecker());
+document.querySelectorAll("[data-sample]").forEach(btn => {
+  btn.addEventListener("click", () => runPerfectChecker(btn.dataset.sample));
+});
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.bilingual = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.dark = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.sound = e.target.checked; saveState();
+});
+
+// Custom Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  nav.wordIndex = 0;
+  saveState();
+  modal.classList.remove("open");
+  renderAll();
+});
+
+// Init
+updateVisualizer(4);
+runPerfectChecker(64);
+renderAll();
+</script>
+</body>
+</html>

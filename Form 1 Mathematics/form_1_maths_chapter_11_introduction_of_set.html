@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 Maths — Chapter 11: Introduction of Set (集合简介)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-alt: #f8fafc;
+    --primary: #3730a3;       /* Deep Indigo */
+    --primary-dark: #312e81;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --violet: #7c3aed;        /* Violet accent */
+    --violet-soft: #f5f3ff;
+    --violet-border: #ddd6fe;
+    --teal: #0f766e;          /* Teal accent */
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+
+  body.dark {
+    --bg: #0b1120;
+    --card: #162033;
+    --card-alt: #0f172a;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #1e1b4b;
+    --primary-border: #3730a3;
+    --violet: #a78bfa;
+    --violet-soft: #2e1065;
+    --violet-border: #5b21b6;
+    --teal: #2dd4bf;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --emerald: #34d399;
+    --emerald-soft: #064e3b;
+    --emerald-border: #065f46;
+    --rose: #fb7185;
+    --rose-soft: #4c0519;
+    --rose-border: #9f1239;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    min-height: 100vh;
+    padding-bottom: 60px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #3730a3 45%, #7c3aed 78%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.28);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.84rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(55, 48, 163, 0.3);
+  }
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h2:first-child { margin-top: 0; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
+  .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0 12px; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  .tutor-note {
+    background: var(--violet-soft);
+    border-left: 4px solid var(--violet);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+
+  .svg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 12px; margin-top: 12px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+
+  table.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+  table.vocab-table th, table.vocab-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.vocab-table th { background: var(--primary-soft); color: var(--primary); }
+  table.vocab-table tr:nth-child(even) td { background: var(--card-alt); }
+
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 14px;
+  }
+  .widget-card.violet { border-color: var(--violet-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls select,
+  .widget-controls input[type="text"] {
+    padding: 7px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .widget-controls input[type="text"] { min-width: 210px; flex: 1; }
+  .widget-controls label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.92rem;
+    line-height: 1.68;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #115e59; }
+  .btn-hint { background: #7c3aed; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #6d28d9; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #7c3aed, #0f766e); transition: width 0.25s ease; }
+
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
+  .q-sub-zh { display: block; font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+  .hint-panel {
+    background: var(--violet-soft);
+    border: 1px solid var(--violet-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--violet); margin-left: auto; }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .hint-step {
+    background: var(--card);
+    border-left: 4px solid var(--violet);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
+  }
+  .mistake-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked { border-color: var(--teal); background: var(--teal-soft); }
+  .sticker-card.locked { opacity: 0.56; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Form 1 Maths — Chapter 11: Introduction of Set <span class="zh">(集合简介)</span></h1>
+      <p>KSSM Mathematics • Standalone Offline Study App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerSolved">Solved: 0 / 60</span>
+      <span class="pill" id="headerAcc">Accuracy: 0%</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes Notebook <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
+
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <div class="tutor-note">
+        <strong>Tutor Tip <span class="zh">(导师提示)</span>:</strong> A <strong>set <span class="zh">(集合)</span></strong> is a well-defined collection of objects with shared characteristics. Order does not matter, and duplicates are not repeated when listing elements.
+      </div>
+
+      <h2><span class="badge">11.1</span> Set <span class="zh">(集合)</span></h2>
+      <ul class="notes">
+        <li><strong>Three ways to describe a set <span class="zh">(三种表示法)</span>:</strong> Description (描述法), Listing (列举法), e.g. <code>A = {2, 3, 5, 7}</code>, and Set-builder notation (集合建构符号), e.g. <code>{x : x is a prime number &lt; 10}</code>.</li>
+        <li><strong>Empty set <span class="zh">(空集)</span>:</strong> Written as <code>∅</code> or <code>{}</code>, containing 0 elements.</li>
+        <li><strong>Element symbols <span class="zh">(元素符号)</span>:</strong> <code>∈</code> means "is an element of <span class="zh">(属于)</span>"; <code>∉</code> means "is not an element of <span class="zh">(不属于)</span>".</li>
+        <li><strong>Cardinality <span class="zh">(元素个数)</span>:</strong> <code>n(A)</code> is the number of distinct elements in set <code>A</code>.</li>
+        <li><strong>Equal sets <span class="zh">(相等集合)</span>:</strong> Two sets are equal (<code>A = B</code>) if they contain the exact same elements.</li>
+      </ul>
+
+      <h2><span class="badge violet">11.2</span> Venn Diagrams, Universal Sets (ξ), Complement (A') &amp; Subsets (⊂, ⊈)</h2>
+      <ul class="notes">
+        <li><strong>Universal set <span class="zh">(全集)</span>:</strong> Denoted by <code>ξ</code>, containing all elements under discussion.</li>
+        <li><strong>Complement of a set <span class="zh">(补集)</span>:</strong> <code>A'</code> contains all elements in <code>ξ</code> that are <strong>not</strong> in <code>A</code>.</li>
+        <li><strong>Subsets <span class="zh">(子集)</span>:</strong> <code>B ⊂ A</code> means every element of <code>B</code> is in <code>A</code>; <code>C ⊈ A</code> means <code>C</code> is not a subset of <code>A</code>. A set with <code>n</code> elements has <code>2ⁿ</code> subsets.</li>
+      </ul>
+
+      <!-- 3 INLINE SVG DIAGRAMS -->
+      <div class="svg-grid">
+        <!-- (a) Set Membership & Complement Venn Diagram -->
+        <div class="svg-wrap">
+          <div class="svg-title">(a) Universal Set (ξ) &amp; Complement (A')</div>
+          <svg width="268" height="156" viewBox="0 0 268 156" role="img" aria-label="Venn diagram showing universal set xi, set A, and complement A prime">
+            <rect x="10" y="14" width="248" height="128" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="20" y="32" font-size="12" font-weight="800" fill="#0f766e">ξ (A' shaded)</text>
+            <circle cx="152" cy="82" r="46" fill="#eef2ff" stroke="#3730a3" stroke-width="2.4"/>
+            <text x="152" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#3730a3">Set A</text>
+            <text x="152" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">2, 3, 5, 7</text>
+            <text x="58" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">A': 1, 4, 6, 8</text>
+          </svg>
+        </div>
+
+        <!-- (b) Subset Hierarchy Diagram -->
+        <div class="svg-wrap">
+          <div class="svg-title">(b) Subset Hierarchy (R ⊂ Q ⊂ ξ)</div>
+          <svg width="268" height="156" viewBox="0 0 268 156" role="img" aria-label="Venn diagram showing R is a subset of Q inside universal set xi">
+            <rect x="10" y="14" width="248" height="128" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+            <text x="20" y="32" font-size="12" font-weight="800" fill="#334155">ξ</text>
+            <ellipse cx="138" cy="84" rx="84" ry="44" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+            <text x="138" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#7c3aed">Q</text>
+            <ellipse cx="144" cy="92" rx="46" ry="24" fill="#eef2ff" stroke="#3730a3" stroke-width="2.2"/>
+            <text x="144" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">R ⊂ Q</text>
+          </svg>
+        </div>
+
+        <!-- (c) Equal Sets vs Empty Set -->
+        <div class="svg-wrap">
+          <div class="svg-title">(c) Equal Sets vs. Empty Set</div>
+          <svg width="268" height="156" viewBox="0 0 268 156" role="img" aria-label="Comparison of equal sets and empty set">
+            <rect x="10" y="16" width="118" height="122" rx="10" fill="#eef2ff" stroke="#3730a3" stroke-width="2"/>
+            <text x="69" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">Equal Sets</text>
+            <text x="69" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">{a, b, c}</text>
+            <text x="69" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">=</text>
+            <text x="69" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">{c, a, b}</text>
+            <text x="69" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Same elements</text>
+
+            <rect x="140" y="16" width="118" height="122" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+            <text x="199" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#e11d48">Empty Set</text>
+            <text x="199" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#e11d48">∅ or { }</text>
+            <text x="199" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">n(∅) = 0</text>
+            <text x="199" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">No elements</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- WIDGET 1: Set Notation & Cardinality Builder -->
+      <div class="widget-card">
+        <strong style="color:var(--teal);">Interactive Widget 1: Set Notation &amp; Cardinality Builder <span class="zh">(集合符号与基数构造器)</span></strong>
+        <div class="widget-controls">
+          <label for="presetSet">Preset:</label>
+          <select id="presetSet">
+            <option value="vowels">Vowels in SEKOLAH</option>
+            <option value="primes">Primes &lt; 15</option>
+            <option value="empty">Empty (months with 40 days)</option>
+            <option value="malaysia">Letters in MALAYSIA</option>
+          </select>
+          <label for="customSetInput">Elements:</label>
+          <input type="text" id="customSetInput" value="E, O, A">
+          <label for="testElemInput">Test ∈/∉:</label>
+          <input type="text" id="testElemInput" value="A" style="min-width:86px;flex:0;">
+        </div>
+        <div class="widget-output" id="setBuilderOut"></div>
+      </div>
+
+      <!-- WIDGET 2: Universal Set & Complement Tester -->
+      <div class="widget-card violet">
+        <strong style="color:var(--violet);">Interactive Widget 2: Universal Set &amp; Complement Tester <span class="zh">(全集、补集与子集检测器)</span></strong>
+        <div class="widget-controls">
+          <label for="univInput">ξ:</label>
+          <input type="text" id="univInput" value="1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+          <label for="setAInput">A:</label>
+          <input type="text" id="setAInput" value="2, 3, 5, 7">
+          <label for="setBInput">B:</label>
+          <input type="text" id="setBInput" value="3, 7">
+        </div>
+        <div class="widget-output" id="compTesterOut"></div>
+      </div>
+    </div>
+
+    <!-- Bilingual Word Link Table -->
+    <div class="card">
+      <h2><span class="badge teal">Word Link</span> Bilingual Vocabulary Table <span class="zh">(双语词汇表)</span></h2>
+      <table class="vocab-table">
+        <thead>
+          <tr><th>English</th><th>Chinese <span class="zh">(中文)</span></th><th>Symbol / Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>set</td><td>集合</td><td><code>A = {2, 3, 5}</code></td></tr>
+          <tr><td>element</td><td>元素</td><td><code>5 ∈ A</code>, <code>4 ∉ A</code></td></tr>
+          <tr><td>empty set</td><td>空集</td><td><code>∅</code> or <code>{}</code>, <code>n(∅) = 0</code></td></tr>
+          <tr><td>equal sets</td><td>相等集合</td><td><code>{a, b} = {b, a}</code></td></tr>
+          <tr><td>universal set</td><td>全集</td><td><code>ξ</code></td></tr>
+          <tr><td>complement of a set</td><td>补集</td><td><code>A'</code></td></tr>
+          <tr><td>subset</td><td>子集</td><td><code>B ⊂ A</code>, <code>C ⊈ A</code></td></tr>
+          <tr><td>Venn diagram</td><td>文氏图</td><td>Rectangle <code>ξ</code> + circles/ovals</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
+  <section id="tab-quiz" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="qBarScore">0</strong></span>
+        <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+        <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+      </div>
+      <button class="btn btn-rose" id="resetQuizBtn" style="padding:6px 12px;font-size:0.8rem;">Reset Quiz <span class="zh">(重置测验)</span></button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All <span class="zh">(全部)</span></button>
+        <button class="filter-btn" data-filter="11.1 Notation & Empty Set">11.1 Notation &amp; Empty Set</button>
+        <button class="filter-btn" data-filter="11.1 Elements, Cardinality & Equal Sets">11.1 Elements &amp; Cardinality</button>
+        <button class="filter-btn" data-filter="11.2 Universal Set & Complement">11.2 Universal &amp; Complement</button>
+        <button class="filter-btn" data-filter="11.2 Subsets & Venn Diagrams">11.2 Subsets &amp; Venn</button>
+      </div>
+      <button class="btn btn-teal" id="startQuizSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="quizSessionBanner" class="session-banner" style="display:none;">
+      <span id="quizSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitQuizSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 40</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
+  <section id="tab-word" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="wBarScore">0</strong></span>
+        <span>Answered: <strong id="wBarAnswered">0</strong> / 20</span>
+        <span>Remaining: <strong id="wBarRemaining">20</strong></span>
+      </div>
+      <button class="btn btn-teal" id="startWordSessionBtn" style="padding:6px 12px;font-size:0.8rem;">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="wordSessionBanner" class="session-banner" style="display:none;">
+      <span id="wordSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitWordSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 20</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <h2 style="margin-top:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark color themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese Terms <span class="zh">(显示中文)</span></strong>
+          <span>Toggle Chinese translations in brackets across the entire app.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Effects <span class="zh">(音效反馈)</span></strong>
+          <span>Play a Web Audio API chime on correct and wrong answers.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all saved quiz answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom In-Page Reset Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved quiz answers, streaks, stickers, mistakes, and custom sessions from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 60 MATHEMATICALLY VERIFIED QUESTIONS (Q1–Q40 Quiz, Q41–Q60 Word)
+// ============================================================
+const QUESTIONS = [
+  // --- 11.1 Notation & Empty Set (Q1–Q10) ---
+  { id: 1, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "Which of the following is a valid set-builder notation for prime numbers less than 10?", prompt_zh: "以下哪项是小于 10 的质数的正确集合建构符号？",
+    options: ["{x : x is a prime number < 10}", "(2, 3, 5, 7)", "[2, 3, 5, 7]", "2, 3, 5, 7"], answer: 0,
+    explanation: "Set-builder notation uses curly braces {} with a colon or vertical bar defining the condition.", exp_zh: "集合建构符号使用花括号 {} 并注明条件。",
+    hints: ["Sets use curly braces { }, not parentheses or brackets.", "Include the variable condition after ':'."] },
+  { id: 2, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "Which symbol represents an empty set (空集)?", prompt_zh: "以下哪个符号表示空集？",
+    options: ["∅ or {}", "ξ", "⊂", "∈"], answer: 0,
+    explanation: "An empty set has no elements and is written as ∅ or {}.", exp_zh: "空集不含任何元素，记作 ∅ 或 {}。",
+    hints: ["Think of a set with zero elements."] },
+  { id: 3, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "Which of the following is an empty set?", prompt_zh: "以下哪一个是空集？",
+    options: ["{months with 35 days}", "{even prime numbers}", "{factors of 12}", "{vowels in 'PEN']}"], answer: 0,
+    explanation: "No month has 35 days, so it is ∅. (Even prime = {2}.)", exp_zh: "没有 35 天的月份，因此是空集。",
+    hints: ["Check if any object satisfies the description.", "2 is an even prime number, so {even prime numbers} is not empty."] },
+  { id: 4, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "How do you list the set of vowels in the word 'SEKOLAH'?", prompt_zh: "如何列举单词 'SEKOLAH' 中的元音集合？",
+    options: ["{E, O, A}", "{S, K, L, H}", "{E, O, A, E}", "{A, E, I, O, U}"], answer: 0,
+    explanation: "The vowels in SEKOLAH are E, O, A (no duplicates).", exp_zh: "SEKOLAH 中的元音字母为 E、O、A。",
+    hints: ["Pick out A, E, I, O, U from SEKOLAH."] },
+  { id: 5, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "What is the listing form of P = {prime numbers less than 20}?", prompt_zh: "P = {小于 20 的质数} 的列举法是什么？",
+    options: ["{2, 3, 5, 7, 11, 13, 17, 19}", "{1, 2, 3, 5, 7, 11, 13, 17, 19}", "{2, 3, 5, 7, 9, 11, 13, 17, 19}", "{3, 5, 7, 11, 13, 17, 19}"], answer: 0,
+    explanation: "1 is not prime; 9 is composite (3×3). Primes < 20 are 2, 3, 5, 7, 11, 13, 17, 19.", exp_zh: "1 不是质数，9 是合数；小于 20 的质数为 2, 3, 5, 7, 11, 13, 17, 19。",
+    hints: ["Is 1 a prime number? No.", "Check 9: 9 = 3 × 3, so exclude 9."] },
+  { id: 6, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "Which statement correctly describes a set (集合)?", prompt_zh: "以下哪句话正确描述了集合？",
+    options: ["A well-defined collection of objects", "Any random list with duplicates", "Only numbers greater than 0", "A geometric shape"], answer: 0,
+    explanation: "A set is a well-defined collection of objects sharing specific characteristics.", exp_zh: "集合是具有特定特征的明确对象的总体。",
+    hints: ["Look for 'well-defined'."] },
+  { id: 7, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "Describe set Y = {4, 9, 16, 25, 36, 49} in words.", prompt_zh: "用文字描述集合 Y = {4, 9, 16, 25, 36, 49}。",
+    options: ["Perfect squares between 1 and 50 (excluding 1)", "Even numbers less than 50", "Multiples of 4", "Prime numbers"], answer: 0,
+    explanation: "2², 3², 4², 5², 6², 7² are perfect squares less than 50 (greater than 1).", exp_zh: "4, 9, 16, 25, 36, 49 是小于 50 的完全平方数（不含 1）。",
+    hints: ["Take the square root of each number: 2, 3, 4, 5, 6, 7."] },
+  { id: 8, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "Is {0} an empty set?", prompt_zh: "{0} 是空集吗？",
+    options: ["No, it contains 1 element (0)", "Yes, 0 means empty", "Yes, because 0 is nothing", "Only in set-builder form"], answer: 0,
+    explanation: "0 is an element inside {}, so n({0}) = 1. Empty set is ∅ or {}.", exp_zh: "0 是集合内的元素，故 {0} 不是空集。",
+    hints: ["Count how many items are inside { }."] },
+  { id: 9, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "List the set of factors of 12.", prompt_zh: "列举 12 的因数集合。",
+    options: ["{1, 2, 3, 4, 6, 12}", "{2, 3, 4, 6}", "{12, 24, 36}", "{1, 2, 3, 6}"], answer: 0,
+    explanation: "Factors of 12 are 1, 2, 3, 4, 6, and 12.", exp_zh: "12 的因数为 1, 2, 3, 4, 6, 12。",
+    hints: ["Find pairs of numbers that multiply to 12: 1×12, 2×6, 3×4."] },
+  { id: 10, mode: "quiz", subtopic: "11.1 Notation & Empty Set", prompt: "Which notation represents 'x is an odd number such that 0 < x < 10'?", prompt_zh: "以下哪项表示“满足 0 < x < 10 的奇数 x”？",
+    options: ["{x : x is an odd number, 0 < x < 10}", "{2, 4, 6, 8}", "∅", "{x = 10}"], answer: 0,
+    explanation: "Set-builder notation states the variable, property, and range.", exp_zh: "集合建构符号写出变量、性质与范围。",
+    hints: ["Match 'odd number' and '0 < x < 10'."] },
+
+  // --- 11.1 Elements, Cardinality & Equal Sets (Q11–Q20) ---
+  { id: 11, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "Given P = {2, 3, 5, 7, 11, 13, 17, 19}, which symbol completes '8 ___ P'?", prompt_zh: "已知 P = {2, 3, 5, 7, 11, 13, 17, 19}，填入 '8 ___ P' 的符号是？",
+    options: ["∉", "∈", "=", "⊂"], answer: 0,
+    explanation: "8 is not in P, so 8 ∉ P.", exp_zh: "8 不在 P 中，故 8 ∉ P。",
+    hints: ["Check if 8 appears in the list for P."] },
+  { id: 12, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "Given P = {2, 3, 5, 7, 11, 13, 17, 19}, which symbol completes '5 ___ P'?", prompt_zh: "已知 P = {2, 3, 5, 7, 11, 13, 17, 19}，填入 '5 ___ P' 的符号是？",
+    options: ["∈", "∉", "⊈", "="], answer: 0,
+    explanation: "5 is an element of P, so 5 ∈ P.", exp_zh: "5 是 P 的元素，故 5 ∈ P。",
+    hints: ["5 is in P."] },
+  { id: 13, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "What is n(A) if A = {Johor, Kedah, Penang}?", prompt_zh: "若 A = {Johor, Kedah, Penang}，求 n(A)。",
+    options: ["3", "2", "4", "0"], answer: 0,
+    explanation: "n(A) is the number of elements in A, which is 3.", exp_zh: "n(A) 表示 A 的元素个数，为 3。",
+    hints: ["Count the elements in A."] },
+  { id: 14, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "What is n(∅)?", prompt_zh: "求 n(∅)。",
+    options: ["0", "1", "∅", "undefined"], answer: 0,
+    explanation: "The empty set has 0 elements, so n(∅) = 0.", exp_zh: "空集有 0 个元素，故 n(∅) = 0。",
+    hints: ["Empty means no elements."] },
+  { id: 15, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "Are A = {M, A, S, A} and B = {S, A, M} equal sets?", prompt_zh: "A = {M, A, S, A} 与 B = {S, A, M} 是相等集合吗？",
+    options: ["Yes, both have {A, M, S}", "No, different order", "No, A has 4 letters", "Only if n(A) = 4"], answer: 0,
+    explanation: "Duplicates and order do not change a set; both equal {A, M, S}.", exp_zh: "集合不计重复与顺序，两者均等于 {A, M, S}。",
+    hints: ["Remove duplicates from A first."] },
+  { id: 16, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "Given P = {7, 3, 13, x, 11, 5} and Q = {prime numbers < 15}. If P = Q, find x.", prompt_zh: "已知 P = {7, 3, 13, x, 11, 5}，Q = {小于 15 的质数}，若 P = Q，求 x。",
+    options: ["2", "1", "9", "15"], answer: 0,
+    explanation: "Q = {2, 3, 5, 7, 11, 13}. Comparing with P gives x = 2.", exp_zh: "Q = {2, 3, 5, 7, 11, 13}，故 x = 2。",
+    hints: ["List all prime numbers less than 15."] },
+  { id: 17, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "Let C = {x : x is a two-digit number with digit sum 5}. What is n(C)?", prompt_zh: "设 C = {数字和为 5 的两位数}，求 n(C)。",
+    options: ["5", "6", "4", "3"], answer: 0,
+    explanation: "Two-digit numbers with digit sum 5 are 14, 23, 32, 41, 50 → n(C) = 5.", exp_zh: "符合条件的两位数有 14, 23, 32, 41, 50，共 5 个。",
+    hints: ["List pairs (a, b) with a + b = 5 and a ≠ 0."] },
+  { id: 18, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "Given A = {states in Malaysia}, is Langkawi ∈ A?", prompt_zh: "设 A = {马来西亚各州}，Langkawi ∈ A 是否正确？",
+    options: ["No, Langkawi ∉ A", "Yes, Langkawi ∈ A", "Yes, it is a state", "Cannot tell"], answer: 0,
+    explanation: "Langkawi is an island in Kedah, not a state, so Langkawi ∉ A.", exp_zh: "浮罗交怡是吉打州的海岛而非州属，故 Langkawi ∉ A。",
+    hints: ["Which state is Langkawi part of?"] },
+  { id: 19, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "If M = {letters in 'MATHEMATICS'}, what is n(M)?", prompt_zh: "若 M = {'MATHEMATICS' 中的字母}，求 n(M)。",
+    options: ["8", "11", "10", "7"], answer: 0,
+    explanation: "Distinct letters: M, A, T, H, E, I, C, S → n(M) = 8.", exp_zh: "不重复字母为 M, A, T, H, E, I, C, S，共 8 个。",
+    hints: ["Cross out repeated letters: M, A, T appear twice."] },
+  { id: 20, mode: "quiz", subtopic: "11.1 Elements, Cardinality & Equal Sets", prompt: "If A = {1, 2, 3} and B = {1, 2, 4}, is A = B?", prompt_zh: "若 A = {1, 2, 3}，B = {1, 2, 4}，A = B 是否成立？",
+    options: ["No, 3 ∉ B and 4 ∉ A", "Yes, same size", "Yes, two elements match", "Only if ordered"], answer: 0,
+    explanation: "Equal sets must have the exact same elements.", exp_zh: "相等集合必须拥有完全相同的元素。",
+    hints: ["Compare every element of A with B."] },
+
+  // --- 11.2 Universal Set & Complement (Q21–Q30) ---
+  { id: 21, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "Which symbol denotes the universal set (全集)?", prompt_zh: "以下哪个符号表示全集？",
+    options: ["ξ", "∅", "⊂", "∈"], answer: 0,
+    explanation: "The universal set is denoted by ξ.", exp_zh: "全集通常用符号 ξ 表示。",
+    hints: ["Recall the Greek letter used in KSSM Form 1."] },
+  { id: 22, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "Given ξ = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10} and P = {2, 3, 5, 7}, find P'.", prompt_zh: "已知 ξ = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}，P = {2, 3, 5, 7}，求 P'。",
+    options: ["{1, 4, 6, 8, 9, 10}", "{2, 3, 5, 7}", "{1, 2, 3, 4}", "{}"], answer: 0,
+    explanation: "P' contains all elements in ξ that are not in P.", exp_zh: "P' 包含 ξ 中不属于 P 的元素。",
+    hints: ["Remove 2, 3, 5, 7 from ξ."] },
+  { id: 23, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "If n(ξ) = 25 and n(A) = 9, what is n(A')?", prompt_zh: "若 n(ξ) = 25 且 n(A) = 9，求 n(A')。",
+    options: ["16", "34", "9", "15"], answer: 0,
+    explanation: "n(A') = n(ξ) − n(A) = 25 − 9 = 16.", exp_zh: "n(A') = 25 − 9 = 16。",
+    hints: ["Subtract n(A) from n(ξ)."] },
+  { id: 24, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "What is ξ' (the complement of the universal set)?", prompt_zh: "全集的补集 ξ' 是什么？",
+    options: ["∅", "ξ", "1", "A"], answer: 0,
+    explanation: "No elements are outside ξ, so ξ' = ∅.", exp_zh: "全集之外没有元素，故 ξ' = ∅。",
+    hints: ["Think of the empty set."] },
+  { id: 25, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "What is ∅' (the complement of the empty set)?", prompt_zh: "空集的补集 ∅' 是什么？",
+    options: ["ξ", "∅", "0", "{0}"], answer: 0,
+    explanation: "Every element of ξ is not in ∅, so ∅' = ξ.", exp_zh: "ξ 中所有元素都不在 ∅ 中，故 ∅' = ξ。",
+    hints: ["Everything in ξ is outside ∅."] },
+  { id: 26, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "What is (A')' equal to?", prompt_zh: "补集的补集 (A')' 等于什么？",
+    options: ["A", "ξ", "∅", "A'"], answer: 0,
+    explanation: "Taking the complement twice returns the original set A.", exp_zh: "求两次补集还原为原集合 A。",
+    hints: ["Double complement cancels out."] },
+  { id: 27, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "Is {odd numbers < 10} a valid universal set for {2, 3, 5, 7}?", prompt_zh: "{小于 10 的奇数} 能否作为 {2, 3, 5, 7} 的全集？",
+    options: ["No, 2 is not odd", "Yes, all are < 10", "Yes, 3, 5, 7 are odd", "Only if 9 is removed"], answer: 0,
+    explanation: "A universal set must contain ALL elements under discussion; 2 ∉ {odd numbers < 10}.", exp_zh: "全集必须包含所有讨论元素，2 不是奇数。",
+    hints: ["Check if 2 is in {odd numbers < 10}."] },
+  { id: 28, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "Given ξ = {a, b, c, d, e} and A = {a, e}, find n(A').", prompt_zh: "已知 ξ = {a, b, c, d, e}，A = {a, e}，求 n(A')。",
+    options: ["3", "2", "5", "4"], answer: 0,
+    explanation: "A' = {b, c, d} → n(A') = 3.", exp_zh: "A' = {b, c, d}，元素个数为 3。",
+    hints: ["Count the remaining letters in ξ."] },
+  { id: 29, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "Given ξ = {1, 2, 3, 4, 5, 6} and A = {1, 2, 3, 4, 5, 6}, what is A'?", prompt_zh: "已知 ξ = {1, 2, 3, 4, 5, 6}，A = {1, 2, 3, 4, 5, 6}，求 A'。",
+    options: ["∅", "{1, 2, 3}", "ξ", "{0}"], answer: 0,
+    explanation: "A covers all of ξ, so no elements remain in A'.", exp_zh: "A 包含 ξ 全部元素，故 A' = ∅。",
+    hints: ["Any elements left out?"] },
+  { id: 30, mode: "quiz", subtopic: "11.2 Universal Set & Complement", prompt: "In a Venn diagram, which region represents A'?", prompt_zh: "在文氏图中，哪个区域表示 A'？",
+    options: ["Inside ξ but outside A", "Inside A only", "Outside ξ", "Overlap of A and ξ"], answer: 0,
+    explanation: "Complement A' is shaded inside the universal rectangle ξ and outside circle A.", exp_zh: "补集 A' 在全集 ξ 内且在集合 A 外。",
+    hints: ["Look at diagram (a) in the Summary tab."] },
+
+  // --- 11.2 Subsets & Venn Diagrams (Q31–Q40) ---
+  { id: 31, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "Which symbol means 'is not a subset of' (不是……的子集)?", prompt_zh: "以下哪个符号表示“不是……的子集”？",
+    options: ["⊈", "⊂", "∈", "ξ"], answer: 0,
+    explanation: "⊈ denotes 'is not a subset of'.", exp_zh: "⊈ 表示“不是……的子集”。",
+    hints: ["Look for the subset symbol with a slash."] },
+  { id: 32, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "Given A = {2, 4, 6, 8, 10} and B = {4, 8}, which statement is true?", prompt_zh: "已知 A = {2, 4, 6, 8, 10}，B = {4, 8}，哪项正确？",
+    options: ["B ⊂ A", "A ⊂ B", "B ⊈ A", "A = B"], answer: 0,
+    explanation: "Every element of B (4 and 8) is in A, so B ⊂ A.", exp_zh: "B 的所有元素都在 A 中，故 B ⊂ A。",
+    hints: ["Check if all elements of B are in A."] },
+  { id: 33, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "How many subsets does the set {a, b} have?", prompt_zh: "集合 {a, b} 共有多少个子集？",
+    options: ["4", "2", "3", "6"], answer: 0,
+    explanation: "2² = 4 subsets: ∅, {a}, {b}, {a, b}.", exp_zh: "2² = 4 个子集：∅, {a}, {b}, {a, b}。",
+    hints: ["Use 2ⁿ where n = 2."] },
+  { id: 34, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "How many subsets does the empty set ∅ have?", prompt_zh: "空集 ∅ 有多少个子集？",
+    options: ["1", "0", "2", "4"], answer: 0,
+    explanation: "2⁰ = 1 subset: ∅ itself.", exp_zh: "2⁰ = 1 个子集，即 ∅ 本身。",
+    hints: ["2⁰ = 1."] },
+  { id: 35, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "Is the empty set ∅ a subset of every set?", prompt_zh: "空集 ∅ 是任意集合的子集吗？",
+    options: ["Yes, always", "No, only non-empty sets", "Only if n(A) > 3", "Never"], answer: 0,
+    explanation: "∅ is a subset of every set.", exp_zh: "空集是任何集合的子集。",
+    hints: ["Recall the subset rule for ∅."] },
+  { id: 36, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "Given X = {1, 3, 5} and Y = {1, 2, 3, 4, 5}, is X ⊂ Y?", prompt_zh: "已知 X = {1, 3, 5}，Y = {1, 2, 3, 4, 5}，X ⊂ Y 是否成立？",
+    options: ["Yes", "No", "Only Y ⊂ X", "X = Y"], answer: 0,
+    explanation: "1, 3, 5 are all in Y, so X ⊂ Y.", exp_zh: "1, 3, 5 都在 Y 中，故 X ⊂ Y。",
+    hints: ["Check each element of X in Y."] },
+  { id: 37, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "Given P = {1, 6, 9} and Q = {1, 2, 3, 4, 5, 6}, which is true?", prompt_zh: "已知 P = {1, 6, 9}，Q = {1, 2, 3, 4, 5, 6}，哪项正确？",
+    options: ["P ⊈ Q", "P ⊂ Q", "Q ⊂ P", "P = Q"], answer: 0,
+    explanation: "9 is in P but not in Q, so P ⊈ Q.", exp_zh: "9 属于 P 但不属于 Q，故 P ⊈ Q。",
+    hints: ["Spot the element in P that is missing from Q."] },
+  { id: 38, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "In a Venn diagram, if circle R is completely inside circle Q, what is the relationship?", prompt_zh: "在文氏图中，若圆 R 完全在圆 Q 内，其关系是？",
+    options: ["R ⊂ Q", "Q ⊂ R", "R = ξ", "R' = Q"], answer: 0,
+    explanation: "R inside Q means every element of R is in Q, so R ⊂ Q.", exp_zh: "R 在 Q 内表示 R ⊂ Q。",
+    hints: ["Smaller circle inside larger circle = subset."] },
+  { id: 39, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "How many subsets does a set with 3 elements have?", prompt_zh: "含有 3 个元素的集合有多少个子集？",
+    options: ["8", "6", "3", "9"], answer: 0,
+    explanation: "2³ = 8 subsets.", exp_zh: "2³ = 8 个子集。",
+    hints: ["Calculate 2 × 2 × 2."] },
+  { id: 40, mode: "quiz", subtopic: "11.2 Subsets & Venn Diagrams", prompt: "If A ⊂ B and B ⊂ C, which statement is always true?", prompt_zh: "若 A ⊂ B 且 B ⊂ C，以下哪项恒成立？",
+    options: ["A ⊂ C", "C ⊂ A", "A = C", "C' = A"], answer: 0,
+    explanation: "Subset inclusion is transitive: A ⊂ B and B ⊂ C imply A ⊂ C.", exp_zh: "子集具有传递性：A ⊂ B 且 B ⊂ C 则 A ⊂ C。",
+    hints: ["Every element of A is in B, and every element of B is in C."] },
+
+  // --- Word Problems / 应用题 (Q41–Q60) ---
+  { id: 41, mode: "word", subtopic: "Word Problems", prompt: "Let A = {letters in 'MALAYSIA'}. List A and find n(A).", prompt_zh: "设 A = {'MALAYSIA' 中的字母}，列举 A 并求 n(A)。",
+    options: ["{M, A, L, S, I, Y}; n(A) = 6", "{M, A, L, S, I, Y}; n(A) = 8", "{M, L, S, I, Y}; n(A) = 5", "{A, L, M, Y}; n(A) = 4"], answer: 0,
+    explanation: "A appears 3 times; deduplicated set is {M, A, L, S, I, Y} with 6 elements.", exp_zh: "去重后为 {M, A, L, S, I, Y}，n(A) = 6。",
+    hints: ["List letters without duplicates.", "Count how many unique letters remain."] },
+  { id: 42, mode: "word", subtopic: "Word Problems", prompt: "In Class 1 Bakti, ξ = {all 32 students}. Set A = {girls who are prefects} has 7 students, and 12 boys are not prefects. How many students are in A'?", prompt_zh: "1 Bakti 班共 32 人 (ξ)，女巡察员集合 A 有 7 人，另有 12 名非巡察员男生。求 n(A')。",
+    options: ["25", "12", "19", "7"], answer: 0,
+    explanation: "n(A') = n(ξ) − n(A) = 32 − 7 = 25.", exp_zh: "n(A') = 32 − 7 = 25。",
+    hints: ["Complement of A simply means everyone in ξ except A."] },
+  { id: 43, mode: "word", subtopic: "Word Problems", prompt: "Let F = {prime factors of 30} and G = {2, 3, 5}. Are F and G equal sets?", prompt_zh: "设 F = {30 的质因数}，G = {2, 3, 5}，F 与 G 是否相等？",
+    options: ["Yes, F = G", "No, 30 is missing", "No, 1 is missing", "No, n(F) ≠ n(G)"], answer: 0,
+    explanation: "30 = 2 × 3 × 5, so F = {2, 3, 5} = G.", exp_zh: "30 = 2 × 3 × 5，故 F = G。",
+    hints: ["Factorize 30 into prime numbers."] },
+  { id: 44, mode: "word", subtopic: "Word Problems", prompt: "Let ξ = {multiples of 3 less than 25} and Q = {multiples of 6 less than 25}. List Q'.", prompt_zh: "设 ξ = {小于 25 的 3 的倍数}，Q = {小于 25 的 6 的倍数}，列举 Q'。",
+    options: ["{3, 9, 15, 21}", "{6, 12, 18, 24}", "{3, 6, 9, 12}", "{15, 21}"], answer: 0,
+    explanation: "ξ = {3, 6, 9, 12, 15, 18, 21, 24}; Q = {6, 12, 18, 24} → Q' = {3, 9, 15, 21}.", exp_zh: "ξ 减去 Q 得 {3, 9, 15, 21}。",
+    hints: ["List multiples of 3 < 25.", "Remove multiples of 6."] },
+  { id: 45, mode: "word", subtopic: "Word Problems", prompt: "A set S = {1, 4, 9, 16}. How many subsets does S have?", prompt_zh: "集合 S = {1, 4, 9, 16} 共有多少个子集？",
+    options: ["16", "8", "4", "15"], answer: 0,
+    explanation: "n(S) = 4 → Number of subsets = 2⁴ = 16.", exp_zh: "n(S) = 4，子集数为 2⁴ = 16。",
+    hints: ["Count elements in S: 4.", "Compute 2⁴."] },
+  { id: 46, mode: "word", subtopic: "Word Problems", prompt: "Let ξ = {months of the year}. Set J = {months starting with J}. What is n(J')?", prompt_zh: "设 ξ = {一年 12 个月}，J = {以 J 开头的月份}，求 n(J')。",
+    options: ["9", "3", "12", "8"], answer: 0,
+    explanation: "J = {January, June, July} → n(J) = 3 → n(J') = 12 − 3 = 9.", exp_zh: "J 有 3 个月，故 n(J') = 12 − 3 = 9。",
+    hints: ["Find months starting with J: January, June, July.", "12 − 3."] },
+  { id: 47, mode: "word", subtopic: "Word Problems", prompt: "Let P = {planets in the Solar System}. How many elements are in P?", prompt_zh: "设 P = {太阳系行星}，求 n(P)。",
+    options: ["8", "9", "7", "10"], answer: 0,
+    explanation: "There are 8 planets in the Solar System, so n(P) = 8.", exp_zh: "太阳系有 8 颗行星，n(P) = 8。",
+    hints: ["Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."] },
+  { id: 48, mode: "word", subtopic: "Word Problems", prompt: "In a survey of 40 students, 18 join Chess Club (C). How many students are in C'?", prompt_zh: "40 名学生中 18 人参加象棋学会 (C)，求 n(C')。",
+    options: ["22", "18", "40", "28"], answer: 0,
+    explanation: "n(C') = 40 − 18 = 22.", exp_zh: "n(C') = 40 − 18 = 22。",
+    hints: ["Subtract 18 from 40."] },
+  { id: 49, mode: "word", subtopic: "Word Problems", prompt: "Given ξ = {1, 2, 3, 4, 5, 6, 7, 8, 9}, A = {even numbers in ξ}, B = {2, 4, 6}. Is B ⊂ A?", prompt_zh: "已知 ξ = {1..9}，A = {ξ 中的偶数}，B = {2, 4, 6}，B ⊂ A 是否成立？",
+    options: ["Yes", "No", "Only A ⊂ B", "B = A"], answer: 0,
+    explanation: "A = {2, 4, 6, 8}; every element of B is in A, so B ⊂ A.", exp_zh: "A = {2, 4, 6, 8}，B 中元素全在 A 中，故 B ⊂ A。",
+    hints: ["List A first."] },
+  { id: 50, mode: "word", subtopic: "Word Problems", prompt: "Let L = {letters in 'PENGELASAN'} and R = {letters in 'RAJIN'}. How many common letters are in both?", prompt_zh: "设 L = {'PENGELASAN' 的字母}，R = {'RAJIN' 的字母}，两者共有几个相同字母？",
+    options: ["2", "1", "3", "0"], answer: 0,
+    explanation: "Common letters are A and N → 2 letters.", exp_zh: "相同字母为 A 与 N，共 2 个。",
+    hints: ["Compare L and R letter by letter."] },
+  { id: 51, mode: "word", subtopic: "Word Problems", prompt: "Set K has 32 subsets. How many elements are in K?", prompt_zh: "集合 K 共有 32 个子集，求 K 的元素个数 n(K)。",
+    options: ["5", "6", "4", "8"], answer: 0,
+    explanation: "2ⁿ = 32 → n = 5.", exp_zh: "2⁵ = 32，故 n(K) = 5。",
+    hints: ["Find n such that 2ⁿ = 32."] },
+  { id: 52, mode: "word", subtopic: "Word Problems", prompt: "Given ξ = {x : x is an integer, 1 ≤ x ≤ 12}, M = {multiples of 4 in ξ}. Find n(M').", prompt_zh: "ξ = {1 至 12 的整数}，M = {4 的倍数}，求 n(M')。",
+    options: ["9", "3", "12", "8"], answer: 0,
+    explanation: "M = {4, 8, 12} → n(M) = 3 → n(M') = 12 − 3 = 9.", exp_zh: "M = {4, 8, 12}，n(M') = 12 − 3 = 9。",
+    hints: ["List multiples of 4 up to 12.", "12 − 3."] },
+  { id: 53, mode: "word", subtopic: "Word Problems", prompt: "Let J = {letters in 'JIRAN'}. How many proper non-empty subsets? Wait: how many total subsets does J have?", prompt_zh: "设 J = {'JIRAN' 的字母}，J 共有多少个子集？",
+    options: ["32", "16", "64", "10"], answer: 0,
+    explanation: "J = {J, I, R, A, N} has 5 elements → 2⁵ = 32 subsets.", exp_zh: "J 有 5 个元素，子集数为 2⁵ = 32。",
+    hints: ["n(J) = 5.", "2⁵ = 32."] },
+  { id: 54, mode: "word", subtopic: "Word Problems", prompt: "A box contains 5 cards: {2, 4, 6, 8, 10}. If E = {multiples of 3 in the box}, what is E?", prompt_zh: "盒中有卡片 {2, 4, 6, 8, 10}，E = {盒中 3 的倍数}，求 E。",
+    options: ["{6}", "∅", "{3, 6, 9}", "{6, 10}"], answer: 0,
+    explanation: "Only 6 is a multiple of 3 in the box, so E = {6}.", exp_zh: "盒中只有 6 是 3 的倍数，故 E = {6}。",
+    hints: ["Check each number for divisibility by 3."] },
+  { id: 55, mode: "word", subtopic: "Word Problems", prompt: "In a class, A = {students who play badminton} (14), B = {students who play tennis} (9). If A and B are disjoint inside ξ (30), how many are in (A ∪ B)'?", prompt_zh: "全班 30 人，羽毛球 A 有 14 人，网球 B 有 9 人（互不相交），求不在 A 也不在 B 的人数。",
+    options: ["7", "23", "5", "9"], answer: 0,
+    explanation: "30 − (14 + 9) = 30 − 23 = 7.", exp_zh: "30 − (14 + 9) = 7。",
+    hints: ["Add 14 + 9 = 23.", "Subtract from 30."] },
+  { id: 56, mode: "word", subtopic: "Word Problems", prompt: "Given P = {x : x is a factor of 10} and Q = {1, 2, 5, 10}. Is P = Q?", prompt_zh: "P = {10 的因数}，Q = {1, 2, 5, 10}，P = Q 是否成立？",
+    options: ["Yes", "No", "Only P ⊂ Q", "n(P) = 3"], answer: 0,
+    explanation: "Factors of 10 are 1, 2, 5, 10, so P = Q.", exp_zh: "10 的因数为 1, 2, 5, 10，故 P = Q。",
+    hints: ["List all factors of 10."] },
+  { id: 57, mode: "word", subtopic: "Word Problems", prompt: "Let ξ = {1, 2, 3, 4, 5, 6, 7, 8}, X = {1, 3, 5, 7}. What is X ∩ X'?", prompt_zh: "已知 ξ = {1..8}，X = {1, 3, 5, 7}，X 与 X' 的公共元素集合是什么？",
+    options: ["∅", "{1, 3, 5, 7}", "ξ", "{2, 4, 6, 8}"], answer: 0,
+    explanation: "A set and its complement share no elements, so their intersection is ∅.", exp_zh: "集合与补集没有公共元素，故为空集 ∅。",
+    hints: ["Can an element be both in X and outside X?"] },
+  { id: 58, mode: "word", subtopic: "Word Problems", prompt: "Let ξ = {1, 2, 3, 4, 5, 6, 7, 8}, X = {1, 3, 5, 7}. What is n(X) + n(X')?", prompt_zh: "已知 ξ = {1..8}，X = {1, 3, 5, 7}，求 n(X) + n(X')。",
+    options: ["8", "4", "16", "0"], answer: 0,
+    explanation: "n(X) = 4 and n(X') = 4 → sum = 8 = n(ξ).", exp_zh: "n(X) + n(X') = 4 + 4 = 8 = n(ξ)。",
+    hints: ["Count X' = {2, 4, 6, 8}.", "4 + 4."] },
+  { id: 59, mode: "word", subtopic: "Word Problems", prompt: "Set D = {prime numbers between 10 and 20}. List D.", prompt_zh: "设 D = {10 与 20 之间的质数}，列举 D。",
+    options: ["{11, 13, 17, 19}", "{11, 13, 15, 17, 19}", "{13, 17}", "{10, 12, 14, 16, 18, 20}"], answer: 0,
+    explanation: "15 is divisible by 3 and 5, so D = {11, 13, 17, 19}.", exp_zh: "15 不是质数，故 D = {11, 13, 17, 19}。",
+    hints: ["Check odd numbers between 10 and 20; exclude 15."] },
+  { id: 60, mode: "word", subtopic: "Word Problems", prompt: "A teacher writes: 'If A ⊂ B, then n(A) ≤ n(B).' Is this always true for finite sets?", prompt_zh: "对于有限集，若 A ⊂ B，则 n(A) ≤ n(B) 是否恒成立？",
+    options: ["Yes, always true", "No, n(A) > n(B)", "Only when A = ∅", "Only when n(B) = 0"], answer: 0,
+    explanation: "Since all elements of A are in B, A cannot have more elements than B.", exp_zh: "A 的元素都在 B 中，故 n(A) ≤ n(B) 恒成立。",
+    hints: ["Compare the size of a subset to its parent set."] }
+];
+
+// ============================================================
+// 6 UNLOCKABLE INLINE SVG STICKER BADGES
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "Set Starter (集合起步)", desc: "Solve 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#3730a3" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#3730a3">{ }</text>`,
+    check: (s, st) => st.correct >= 1 },
+  { id: "elem", title: "Element Hunter (元素猎手)", desc: "Solve 8+ in 11.1 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><text x="24" y="30" text-anchor="middle" font-size="18" font-weight="800" fill="#0f766e">∈</text>`,
+    check: (s, st) => st.c111 >= 8 },
+  { id: "venn", title: "Venn Explorer (文氏图探索者)", desc: "Solve 8+ in 11.2 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/><circle cx="21" cy="24" r="9" fill="none" stroke="#7c3aed" stroke-width="2.2"/><circle cx="28" cy="24" r="9" fill="none" stroke="#0f766e" stroke-width="2.2"/>`,
+    check: (s, st) => st.c112 >= 8 },
+  { id: "word", title: "Word Problem Ace (应用题能手)", desc: "Solve 5+ Word Problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: (s, st) => st.wordCorrect >= 5 },
+  { id: "streak5", title: "Streak 5 (五连胜)", desc: "Reach a best streak of 5",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#d97706"/>`,
+    check: (s, st) => s.bestStreak >= 5 },
+  { id: "master", title: "Ch.11 Master (第十一章大师)", desc: "Solve 40+ questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#3730a3" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3730a3">CH11</text>`,
+    check: (s, st) => st.correct >= 40 }
+];
+
+// ============================================================
+// INTERACTIVE MINI-WIDGETS
+// ============================================================
+function parseSetInput(raw) {
+  const parts = raw.split(",").map(s => s.trim()).filter(Boolean);
+  const seen = [];
+  for (const p of parts) {
+    if (!seen.some(x => x.toLowerCase() === p.toLowerCase())) seen.push(p);
+  }
+  return seen;
+}
+
+function updateSetBuilder() {
+  const items = parseSetInput(document.getElementById("customSetInput").value);
+  const testVal = document.getElementById("testElemInput").value.trim();
+  const isEmpty = items.length === 0;
+  const listed = isEmpty ? "∅ (or {})" : `{ ${items.join(", ")} }`;
+  const subsetsCount = Math.pow(2, items.length);
+
+  let elemMsg = "Type an element to test ∈ / ∉.";
+  if (testVal) {
+    const found = items.some(x => x.toLowerCase() === testVal.toLowerCase());
+    elemMsg = found
+      ? `<code>${testVal} ∈ A</code> (is an element of A <span class="zh">属于 A</span>)`
+      : `<code>${testVal} ∉ A</code> (is NOT an element of A <span class="zh">不属于 A</span>)`;
+  }
+
+  document.getElementById("setBuilderOut").innerHTML = `
+    <div><strong>Deduplicated Listing:</strong> <code>A = ${listed}</code> &nbsp;|&nbsp; <strong>Cardinality:</strong> <code>n(A) = ${items.length}</code></div>
+    <div><strong>Empty Set Check:</strong> ${isEmpty ? `<span class="badge rose">Empty Set (空集)</span>` : `<span class="badge emerald">Non-empty Set</span>`} &nbsp;|&nbsp; <strong>Possible Subsets (2ⁿ):</strong> <code>${subsetsCount}</code></div>
+    <div><strong>Membership Test:</strong> ${elemMsg}</div>
+  `;
+}
+
+function updateComplementTester() {
+  const xi = parseSetInput(document.getElementById("univInput").value);
+  const A = parseSetInput(document.getElementById("setAInput").value);
+  const B = parseSetInput(document.getElementById("setBInput").value);
+
+  const inXi = (elem) => xi.some(x => x.toLowerCase() === elem.toLowerCase());
+  const inA = (elem) => A.some(x => x.toLowerCase() === elem.toLowerCase());
+
+  const compA = xi.filter(x => !inA(x));
+  const AsubsetXi = A.length > 0 && A.every(inXi);
+  const BsubsetA = B.length > 0 && B.every(inA);
+  const BsubsetXi = B.length > 0 && B.every(inXi);
+
+  document.getElementById("compTesterOut").innerHTML = `
+    <div><strong>n(ξ) =</strong> ${xi.length} &nbsp;|&nbsp; <strong>n(A) =</strong> ${A.length} &nbsp;|&nbsp; <strong>A' =</strong> <code>{ ${compA.join(", ")} }</code> (<code>n(A') = ${compA.length}</code>)</div>
+    <div><strong>Subset Checks:</strong>
+      A ${AsubsetXi ? "⊂" : "⊈"} ξ &nbsp;|&nbsp;
+      B ${BsubsetA ? "⊂" : "⊈"} A &nbsp;|&nbsp;
+      B ${BsubsetXi ? "⊂" : "⊈"} ξ
+    </div>
+  `;
+}
+
+// ============================================================
+// WEB AUDIO API CHIME
+// ============================================================
+function playTone(isCorrect) {
+  if (!state.settings.soundEnabled) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = isCorrect ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(isCorrect ? 660 : 240, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(isCorrect ? 880 : 180, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE ('f1_math_ch11_state_v1')
+// ============================================================
+const STORAGE_KEY = "f1_math_ch11_state_v1";
+const defaultState = {
+  answered: {},
+  hintLevel: {},
+  mistakes: [],
+  score: 0,
+  streak: 0,
+  bestStreak: 0,
+  unlockedStickers: [],
+  customSession: { quizIds: null, wordIds: null },
+  settings: { darkMode: false, showZh: true, soundEnabled: false }
+};
+let state = loadState();
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0 };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return {
+      ...JSON.parse(JSON.stringify(defaultState)),
+      ...p,
+      customSession: { ...defaultState.customSession, ...(p.customSession || {}) },
+      settings: { ...defaultState.settings, ...(p.settings || {}) }
+    };
+  } catch (e) { return JSON.parse(JSON.stringify(defaultState)); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getStats() {
+  const ids = Object.keys(state.answered).map(Number);
+  const answered = ids.length;
+  const correct = ids.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && state.answered[id] === q.answer;
+  }).length;
+  state.score = correct;
+  const qAnswered = QUESTIONS.filter(q => q.mode === "quiz" && state.answered[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => q.mode === "quiz" && state.answered[q.id] === q.answer).length;
+  const wAnswered = QUESTIONS.filter(q => q.mode === "word" && state.answered[q.id] !== undefined).length;
+  const wordCorrect = QUESTIONS.filter(q => q.mode === "word" && state.answered[q.id] === q.answer).length;
+  const c111 = QUESTIONS.filter(q => q.subtopic.startsWith("11.1") && state.answered[q.id] === q.answer).length;
+  const c112 = QUESTIONS.filter(q => q.subtopic.startsWith("11.2") && state.answered[q.id] === q.answer).length;
+  return { answered, correct, qAnswered, qCorrect, wAnswered, wordCorrect, c111, c112 };
+}
+
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.showZh);
+  document.body.classList.toggle("dark", state.settings.darkMode);
+  document.getElementById("optBilingual").checked = state.settings.showZh;
+  document.getElementById("optDark").checked = state.settings.darkMode;
+  document.getElementById("optSound").checked = state.settings.soundEnabled;
+}
+
+function updateHeaderAndStats() {
+  const st = getStats();
+  const acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerSolved").textContent = `Solved: ${st.answered} / 60`;
+  document.getElementById("headerAcc").textContent = `Accuracy: ${acc}%`;
+  document.getElementById("mistakeBadge").textContent = state.mistakes.length;
+
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("wBarScore").textContent = st.wordCorrect;
+  document.getElementById("wBarAnswered").textContent = st.wAnswered;
+  document.getElementById("wBarRemaining").textContent = 20 - st.wAnswered;
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.correct}</div><div class="stat-lbl">Total Correct</div></div>
+    <div class="stat-card"><div class="stat-val">${acc}%</div><div class="stat-lbl">Accuracy %</div></div>
+  `;
+
+  state.unlockedStickers = STICKERS.filter(sk => sk.check(state, st)).map(sk => sk.id);
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = state.unlockedStickers.includes(sk.id);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (state.customSession.quizIds) {
+    return state.customSession.quizIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  }
+  const base = QUESTIONS.filter(q => q.mode === "quiz");
+  return nav.quizFilter === "all" ? base : base.filter(q => q.subtopic === nav.quizFilter);
+}
+function getWordPool() {
+  if (state.customSession.wordIds) {
+    return state.customSession.wordIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  }
+  return QUESTIONS.filter(q => q.mode === "word");
+}
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, bannerId, bannerTextId, sessionProp, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
+  const chosen = state.answered[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = state.hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+  const poolAnswered = pool.filter(x => state.answered[x.id] !== undefined).length;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  const banner = document.getElementById(bannerId);
+  const sessionIds = state.customSession[sessionProp];
+  banner.style.display = sessionIds ? "flex" : "none";
+  if (sessionIds) {
+    const sCorrect = pool.filter(x => state.answered[x.id] === x.answer).length;
+    document.getElementById(bannerTextId).textContent = poolAnswered === pool.length
+      ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+      : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.answer) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allShown = shownHints >= totalHints;
+  const fbClass = isAnswered ? (chosen === q.answer ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.answer
+        ? `<strong>Correct!</strong> ${q.explanation} <span class="zh">${q.exp_zh}</span>`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong>. ${q.explanation} <span class="zh">${q.exp_zh}</span>`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.subtopic}</span>
+      <span class="badge ${q.mode === "word" ? "teal" : "violet"}">${q.mode === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
+    </div>
+    <div class="q-text">${q.prompt}<span class="q-sub-zh zh">${q.prompt_zh}</span></div>
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints <span class="zh">(重置提示)</span>
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
+    </div>
+  `;
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const isRight = idx === q.answer;
+      state.answered[q.id] = idx;
+      if (isRight) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.mistakes = state.mistakes.filter(m => m.id !== q.id);
+        playTone(true);
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.some(m => m.id === q.id)) state.mistakes.push({ id: q.id, wrongIdx: idx });
+        playTone(false);
+      }
+      saveState(); renderAll();
+    });
+  });
+
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+    saveState(); renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = 0; saveState(); renderAll();
+  });
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length; renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length; renderAll();
+  });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  if (!state.mistakes.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great work!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = state.mistakes.map(m => {
+    const q = QUESTIONS.find(x => x.id === m.id);
+    if (!q) return "";
+    return `<div class="mistake-card">
+      <div class="q-meta">
+        <span class="badge">${q.subtopic}</span>
+        <span class="badge rose">Needs Review (待重做)</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px;">${q.prompt} <span class="zh" style="color:var(--text-muted);font-weight:600;">${q.prompt_zh}</span></div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:6px;">
+        Your pick: <strong>${letters[m.wrongIdx]}. ${q.options[m.wrongIdx]}</strong> |
+        Correct: <strong style="color:var(--emerald);">${letters[q.answer]}. ${q.options[q.answer]}</strong>
+      </div>
+      <div style="font-size:0.86rem;margin-bottom:10px;">${q.explanation} <span class="zh">${q.exp_zh}</span></div>
+      <div class="mistake-actions">
+        <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry Question <span class="zh">(重做)</span></button>
+        <button class="btn btn-secondary" data-clear="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Clear Mistake <span class="zh">(移除)</span></button>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answered[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.mode === "word") {
+        state.customSession.wordIds = null; switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        state.customSession.quizIds = null; nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+
+  el.querySelectorAll("[data-clear]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.clear);
+      state.mistakes = state.mistakes.filter(m => m.id !== id);
+      saveState(); renderAll();
+    });
+  });
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
+}
+function renderAll() {
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", "quizSessionBanner", "quizSessionBannerText", "quizIds", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", "wordSessionBanner", "wordSessionBannerText", "wordIds", false);
+  renderMistakes();
+}
+function pickRandom5(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 5);
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.customSession.quizIds = null;
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0; saveState(); renderAll();
+  });
+});
+
+document.getElementById("startQuizSessionBtn").addEventListener("click", () => {
+  state.customSession.quizIds = pickRandom5(QUESTIONS.filter(q => q.mode === "quiz").map(q => q.id));
+  nav.quizIndex = 0; saveState(); renderAll();
+});
+document.getElementById("exitQuizSessionBtn").addEventListener("click", () => {
+  state.customSession.quizIds = null; nav.quizIndex = 0; saveState(); renderAll();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  getQuizPool().forEach(q => { delete state.answered[q.id]; delete state.hintLevel[q.id]; });
+  nav.quizIndex = 0; saveState(); renderAll();
+});
+
+document.getElementById("startWordSessionBtn").addEventListener("click", () => {
+  state.customSession.wordIds = pickRandom5(QUESTIONS.filter(q => q.mode === "word").map(q => q.id));
+  nav.wordIndex = 0; saveState(); renderAll();
+});
+document.getElementById("exitWordSessionBtn").addEventListener("click", () => {
+  state.customSession.wordIds = null; nav.wordIndex = 0; saveState(); renderAll();
+});
+
+// Mini-Widgets
+const PRESETS = {
+  vowels: "E, O, A",
+  primes: "2, 3, 5, 7, 11, 13",
+  empty: "",
+  malaysia: "M, A, L, A, Y, S, I, A"
+};
+document.getElementById("presetSet").addEventListener("change", e => {
+  document.getElementById("customSetInput").value = PRESETS[e.target.value] ?? "";
+  updateSetBuilder();
+});
+["customSetInput", "testElemInput"].forEach(id => document.getElementById(id).addEventListener("input", updateSetBuilder));
+["univInput", "setAInput", "setBInput"].forEach(id => document.getElementById(id).addEventListener("input", updateComplementTester));
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.showZh = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.darkMode = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.soundEnabled = e.target.checked; saveState();
+});
+
+// Custom In-Page Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.quizIndex = 0; nav.wordIndex = 0;
+  saveState(); modal.classList.remove("open"); renderAll();
+});
+
+// Init
+updateSetBuilder();
+updateComplementTester();
+renderAll();
+</script>
+</body>
+</html>

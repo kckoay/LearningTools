@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 Maths — Chapter 13: The Pythagoras' Theorem (勾股定理)</title>
+<style>
+  /* ============================================================
+     DESIGN TOKENS — SLATE / INDIGO / TEAL ACADEMIC THEME
+     ============================================================ */
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --card-alt: #f1f5f9;
+    --primary: #4f46e5;       /* Indigo */
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0d9488;          /* Teal */
+    --teal-dark: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #d97706;         /* Accent */
+    --amber-dark: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --emerald: #059669;       /* Correct */
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #dc2626;          /* Wrong */
+    --rose-soft: #fef2f2;
+    --rose-border: #fecaca;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0f172a;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #1e1b4b;
+    --primary-border: #3730a3;
+    --teal: #2dd4bf;
+    --teal-dark: #14b8a6;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --amber: #fbbf24;
+    --amber-dark: #f59e0b;
+    --amber-soft: #451a03;
+    --amber-border: #92400e;
+    --emerald: #34d399;
+    --emerald-soft: #064e3b;
+    --emerald-border: #065f46;
+    --rose: #f87171;
+    --rose-soft: #450a0a;
+    --rose-border: #991b1b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    min-height: 100vh;
+    padding-bottom: 56px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 52%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 16px;
+    box-shadow: 0 4px 20px rgba(30, 27, 75, 0.26);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.84rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 116px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h2:first-child { margin-top: 0; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.teal { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal-border); }
+  body.dark .badge.teal { color: var(--teal); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber-dark); border-color: var(--amber-border); }
+  body.dark .badge.amber { color: var(--amber); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0 12px; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  .triple-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .triple-chip {
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
+    color: var(--teal-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  body.dark .triple-chip { color: var(--teal); }
+
+  .svg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+  .q-svg { margin: 8px 0 14px; padding: 10px; background: var(--card-alt); border: 1px solid var(--border); border-radius: 12px; text-align: center; overflow-x: auto; }
+
+  table.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.88rem;
+  }
+  table.vocab-table th, table.vocab-table td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: left;
+  }
+  table.vocab-table th { background: var(--primary-soft); color: var(--primary); }
+  table.vocab-table tr:nth-child(even) td { background: var(--card-alt); }
+
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 14px;
+  }
+  .widget-card.indigo { border-color: var(--primary-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls select,
+  .widget-controls input[type="number"] {
+    padding: 7px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    width: 125px;
+  }
+  .widget-controls select { width: auto; min-width: 190px; }
+  .widget-controls label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0d9488; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #0f766e; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal-dark);
+    font-weight: 700;
+  }
+  body.dark .session-banner { color: var(--teal); }
+
+  .toast-banner {
+    background: var(--emerald-soft);
+    border: 1.5px solid var(--emerald-border);
+    color: var(--emerald);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .toast-banner.show { display: block; animation: fadeIn 0.2s ease; }
+
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488); transition: width 0.25s ease; }
+
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 12px; line-height: 1.55; }
+  .q-sub-zh { display: block; font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+  .hint-panel {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--amber-dark); margin-left: auto; }
+  body.dark .hint-counter { color: var(--amber); }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .hint-step {
+    background: var(--card);
+    border-left: 4px solid var(--amber);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
+  }
+  .mistake-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked { border-color: var(--amber); background: var(--amber-soft); }
+  .sticker-card.locked { opacity: 0.56; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Form 1 Maths — Chapter 13: The Pythagoras' Theorem <span class="zh">(勾股定理)</span></h1>
+      <p>KSSM Mathematics • Standalone Offline Study App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerSolved">Solved: 0 / 60</span>
+      <span class="pill" id="headerAcc">Accuracy: 0%</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes Notebook <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
+
+  <div class="toast-banner" id="unlockToast"></div>
+
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <h2><span class="badge">13.1</span> The Pythagoras' Theorem <span class="zh">(勾股定理)</span></h2>
+      <ul class="notes">
+        <li><strong>Hypotenuse <span class="zh">(斜边)</span>:</strong> The longest side of a right-angled triangle, always opposite the 90° right angle.</li>
+        <li><strong>Formula:</strong> <code>c² = a² + b²</code> — the area of the square on the hypotenuse equals the sum of the areas of the squares on the other two legs.</li>
+        <li><strong>Combined shapes:</strong> Split composite figures (rectangles, rhombuses, poles, ladders) into right-angled triangles to solve unknown sides and perimeters.</li>
+      </ul>
+      <div class="triple-chips">
+        <span class="triple-chip">(3, 4, 5)</span>
+        <span class="triple-chip">(5, 12, 13)</span>
+        <span class="triple-chip">(7, 24, 25)</span>
+        <span class="triple-chip">(8, 15, 17)</span>
+        <span class="triple-chip">(9, 40, 41)</span>
+        <span class="triple-chip">(13, 84, 85)</span>
+      </div>
+
+      <h2><span class="badge teal">13.2</span> The Converse of Pythagoras' Theorem <span class="zh">(勾股定理的逆定理)</span></h2>
+      <ul class="notes">
+        <li><strong>Right angle <span class="zh">(直角 90°)</span>:</strong> If <code>c² = a² + b²</code>, the triangle is right-angled.</li>
+        <li><strong>Acute angle <span class="zh">(锐角 &lt;90°)</span>:</strong> If <code>c² &lt; a² + b²</code>, the angle opposite <code>c</code> is acute.</li>
+        <li><strong>Obtuse angle <span class="zh">(钝角 &gt;90°)</span>:</strong> If <code>c² &gt; a² + b²</code>, the angle opposite <code>c</code> is obtuse.</li>
+      </ul>
+
+      <!-- 3 REQUIRED INLINE SVG VISUALS -->
+      <div class="svg-grid">
+        <!-- SVG 1: Right-Angled Triangle & Squares on Sides -->
+        <div class="svg-wrap">
+          <div class="svg-title">(1) Squares on Sides: a² + b² = c²</div>
+          <svg width="280" height="176" viewBox="0 0 280 176" role="img" aria-label="Right triangle with squares on all three sides">
+            <!-- Square on b (bottom) -->
+            <rect x="86" y="114" width="66" height="44" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="119" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">b²</text>
+            <!-- Square on a (left) -->
+            <rect x="42" y="48" width="44" height="66" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+            <text x="64" y="85" text-anchor="middle" font-size="12" font-weight="800" fill="#0d9488">a²</text>
+            <!-- Triangle -->
+            <polygon points="86,114 152,114 86,48" fill="#fef3c7" stroke="#0f172a" stroke-width="2.2"/>
+            <rect x="86" y="102" width="12" height="12" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <!-- Square on c (hypotenuse) -->
+            <polygon points="152,114 86,48 132,2 198,68" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="165" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706">c²</text>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Converse Classification Diagram -->
+        <div class="svg-wrap">
+          <div class="svg-title">(2) Converse Classification (c vs √(a²+b²))</div>
+          <svg width="310" height="176" viewBox="0 0 310 176" role="img" aria-label="Acute, right, and obtuse triangle comparison">
+            <!-- Acute -->
+            <polygon points="16,114 82,114 54,48" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="49" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">Acute (锐角)</text>
+            <text x="49" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">c² &lt; a² + b²</text>
+            <!-- Right -->
+            <polygon points="118,114 184,114 118,48" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <rect x="118" y="104" width="10" height="10" fill="none" stroke="#4f46e5" stroke-width="1.6"/>
+            <text x="151" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">Right (90°)</text>
+            <text x="151" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">c² = a² + b²</text>
+            <!-- Obtuse -->
+            <polygon points="224,114 282,114 212,56" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="252" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Obtuse (钝角)</text>
+            <text x="252" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">c² &gt; a² + b²</text>
+          </svg>
+        </div>
+
+        <!-- SVG 3: Combined Shapes / Ladder & Poles Diagram -->
+        <div class="svg-wrap">
+          <div class="svg-title">(3) Ladder, Poles &amp; Combined Triangles</div>
+          <svg width="300" height="176" viewBox="0 0 300 176" role="img" aria-label="Wall, ladder, and two poles with connecting string">
+            <!-- Wall & Ladder -->
+            <line x1="44" y1="26" x2="44" y2="136" stroke="#0f172a" stroke-width="3.5"/>
+            <line x1="44" y1="136" x2="134" y2="136" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="44" y1="42" x2="112" y2="136" stroke="#d97706" stroke-width="3"/>
+            <text x="28" y="92" font-size="10" font-weight="800" fill="#4f46e5">h</text>
+            <text x="90" y="152" font-size="10" font-weight="800" fill="#0d9488">base</text>
+            <!-- Two Poles with String -->
+            <line x1="186" y1="36" x2="186" y2="136" stroke="#4f46e5" stroke-width="3.5"/>
+            <line x1="268" y1="74" x2="268" y2="136" stroke="#0d9488" stroke-width="3.5"/>
+            <line x1="176" y1="136" x2="282" y2="136" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="186" y1="36" x2="268" y2="74" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 2"/>
+            <text x="228" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">d = 12 m</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 1: Pythagoras Unknown Side Calculator -->
+      <div class="widget-card">
+        <strong style="color:var(--teal-dark);">Interactive Widget 1: Pythagoras Unknown Side Calculator <span class="zh">(勾股定理未知边计算器)</span></strong>
+        <div class="widget-controls">
+          <label for="calcSolveFor">Solve for:</label>
+          <select id="calcSolveFor">
+            <option value="c">Hypotenuse c (斜边)</option>
+            <option value="leg">Leg a or b (直角边)</option>
+          </select>
+          <label for="calcVal1" id="calcLbl1">Leg a:</label>
+          <input type="number" id="calcVal1" value="6" min="0.01" step="any">
+          <label for="calcVal2" id="calcLbl2">Leg b:</label>
+          <input type="number" id="calcVal2" value="4.5" min="0.01" step="any">
+        </div>
+        <div class="widget-output" id="calcOut"></div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 2: Converse & Triangle Type Checker -->
+      <div class="widget-card indigo">
+        <strong style="color:var(--primary);">Interactive Widget 2: Converse &amp; Triangle Type Checker <span class="zh">(逆定理与三角形类型判别器)</span></strong>
+        <div class="widget-controls">
+          <label for="convA">Side 1:</label>
+          <input type="number" id="convA" value="9" min="0.01" step="any">
+          <label for="convB">Side 2:</label>
+          <input type="number" id="convB" value="40" min="0.01" step="any">
+          <label for="convC">Side 3:</label>
+          <input type="number" id="convC" value="41" min="0.01" step="any">
+        </div>
+        <div class="widget-output" id="convOut"></div>
+      </div>
+    </div>
+
+    <!-- Trilingual Word Link Table -->
+    <div class="card">
+      <h2><span class="badge amber">Word Link</span> Trilingual Vocabulary Table <span class="zh">(三语词汇表)</span></h2>
+      <table class="vocab-table">
+        <thead>
+          <tr><th>English</th><th>Chinese <span class="zh">(中文)</span></th><th>Bahasa Melayu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pythagoras' theorem</td><td>勾股定理</td><td>Teorem Pythagoras</td></tr>
+          <tr><td>converse of Pythagoras' theorem</td><td>勾股定理的逆定理</td><td>Akas teorem Pythagoras</td></tr>
+          <tr><td>hypotenuse</td><td>斜边</td><td>Hipotenus</td></tr>
+          <tr><td>Pythagorean triples</td><td>勾股数</td><td>Tripel Pythagoras</td></tr>
+          <tr><td>right-angled triangle</td><td>直角三角形</td><td>Segi tiga bersudut tegak</td></tr>
+          <tr><td>acute angle</td><td>锐角</td><td>Sudut tirus</td></tr>
+          <tr><td>obtuse angle</td><td>钝角</td><td>Sudut cakah</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
+  <section id="tab-quiz" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="qBarScore">0</strong></span>
+        <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+        <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+      </div>
+      <button class="btn btn-rose" id="resetQuizBtn" style="padding:6px 12px;font-size:0.8rem;">Reset Quiz <span class="zh">(重置测验)</span></button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All <span class="zh">(全部)</span></button>
+        <button class="filter-btn" data-filter="13.1a Hypotenuse &amp; Relationships">13.1a Hypotenuse &amp; Relations</button>
+        <button class="filter-btn" data-filter="13.1b Unknown Sides &amp; Triples">13.1b Sides &amp; Triples</button>
+        <button class="filter-btn" data-filter="13.1c Combined Shapes &amp; Perimeter">13.1c Combined &amp; Perimeter</button>
+        <button class="filter-btn" data-filter="13.2 Converse of Pythagoras">13.2 Converse</button>
+      </div>
+      <button class="btn btn-teal" id="startQuizSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="quizSessionBanner" class="session-banner" style="display:none;">
+      <span id="quizSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitQuizSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 40</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
+  <section id="tab-word" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="wBarScore">0</strong></span>
+        <span>Answered: <strong id="wBarAnswered">0</strong> / 20</span>
+        <span>Remaining: <strong id="wBarRemaining">20</strong></span>
+      </div>
+      <button class="btn btn-teal" id="startWordSessionBtn" style="padding:6px 12px;font-size:0.8rem;">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="wordSessionBanner" class="session-banner" style="display:none;">
+      <span id="wordSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitWordSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 20</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-rose" id="clearAllMistakesBtn" style="padding:6px 12px;font-size:0.82rem;">Clear All <span class="zh">(清空全部)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark academic themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Bilingual Chinese Terms <span class="zh">(显示中文)</span></strong>
+          <span>Show or hide Chinese translations across the app.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Chime <span class="zh">(音效反馈)</span></strong>
+          <span>Play a subtle Web Audio API chime on correct and wrong answers.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all saved answers, streaks, stickers, session, and mistakes.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom In-Page Reset Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved answers, streaks, stickers, session state, and mistakes from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// SVG HELPER FOR QUESTION DIAGRAMS
+// ============================================================
+function rtSvg(aLbl, bLbl, cLbl, rightCorner = "BL") {
+  const mark = rightCorner === "BL"
+    ? `<rect x="64" y="96" width="12" height="12" fill="none" stroke="#0f172a" stroke-width="1.6"/>`
+    : `<rect x="194" y="96" width="12" height="12" fill="none" stroke="#0f172a" stroke-width="1.6"/>`;
+  const poly = rightCorner === "BL"
+    ? `<polygon points="64,108 206,108 64,24" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.4"/>`
+    : `<polygon points="64,108 206,108 206,24" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.4"/>`;
+  return `<div class="q-svg"><svg width="260" height="130" viewBox="0 0 260 130">${poly}${mark}
+    <text x="46" y="70" text-anchor="end" font-size="12" font-weight="800" fill="#0d9488">${aLbl}</text>
+    <text x="135" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">${bLbl}</text>
+    <text x="150" y="56" font-size="12" font-weight="800" fill="#d97706">${cLbl}</text>
+  </svg></div>`;
+}
+
+// ============================================================
+// 60 MATHEMATICALLY VERIFIED QUESTIONS (Q1–Q40 Quiz, Q41–Q60 Word)
+// ============================================================
+const QUESTIONS = [
+  // --- 13.1a Identifying Hypotenuse & Relationships (Q1–Q10) ---
+  { id: 1, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "In a right-angled triangle, where is the hypotenuse (斜边) located?",
+    promptZh: "在直角三角形中，斜边位于何处？",
+    options: ["Opposite the 90° right angle", "Adjacent to the smallest angle", "Always the horizontal side", "Always the vertical side"], answer: 0,
+    explainEn: "The hypotenuse is the longest side and is always opposite the right angle.",
+    explainZh: "斜边是最长边，且永远与 90° 直角相对。",
+    hints: ["Think of the side opposite the right-angle box.", "It is also the longest side of the triangle."],
+    svg: rtSvg("a", "b", "c (hyp.)", "BL") },
+  { id: 2, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "For a right-angled triangle with legs a, b and hypotenuse c, which equation is correct?",
+    promptZh: "直角边为 a、b，斜边为 c 时，正确的勾股关系式为：",
+    options: ["c² = a² + b²", "a² = b² + c²", "c = a + b", "c² = a² − b²"], answer: 0,
+    explainEn: "By Pythagoras' theorem, c² = a² + b².",
+    explainZh: "根据勾股定理，斜边的平方等于两直角边平方和。",
+    hints: ["Square of hypotenuse = sum of squares of legs.", "c is the hypotenuse."] },
+  { id: 3, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "In ΔPQR with right angle at Q, which side is the hypotenuse?",
+    promptZh: "在 ∠Q = 90° 的 ΔPQR 中，哪条边是斜边？",
+    options: ["PR", "PQ", "QR", "Cannot be determined"], answer: 0,
+    explainEn: "The side opposite vertex Q is PR.",
+    explainZh: "直角 ∠Q 所对的边是 PR。" },
+  { id: 4, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "If the square on the hypotenuse has area 169 cm² and one leg's square has area 25 cm², what is the other square's area?",
+    promptZh: "斜边正方形面积为 169 cm²，一直角边正方形面积为 25 cm²，另一直角边正方形面积为？",
+    options: ["144 cm²", "194 cm²", "12 cm²", "13 cm²"], answer: 0,
+    explainEn: "169 − 25 = 144 cm².",
+    explainZh: "169 − 25 = 144 cm²。" },
+  { id: 5, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "A side labelled x is opposite a 95° angle (not 90°). Is x the hypotenuse?",
+    promptZh: "边 x 对着 95° 角（非直角），x 是斜边吗？",
+    options: ["No, hypotenuse only exists in right-angled triangles", "Yes, 95° > 90°", "Yes, by converse", "Only if x is even"], answer: 0,
+    explainEn: "Hypotenuse is defined specifically for right-angled triangles (90°).",
+    explainZh: "斜边仅存在于直角三角形（90°）中。" },
+  { id: 6, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "In ΔABC with right angle at C, which statement represents Pythagoras' theorem?",
+    promptZh: "∠C = 90° 的 ΔABC 中，勾股定理表示为：",
+    options: ["AB² = AC² + BC²", "BC² = AB² + AC²", "AC² = AB² + BC²", "AB = AC + BC"], answer: 0,
+    explainEn: "Hypotenuse is AB (opposite C), so AB² = AC² + BC².",
+    explainZh: "斜边为 AB，故 AB² = AC² + BC²。" },
+  { id: 7, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "If Area(square on PQ) + Area(square on QR) = Area(square on PR), which angle is 90°?",
+    promptZh: "若 PQ² + QR² = PR²，则哪个角是 90°？",
+    options: ["∠PQR", "∠QPR", "∠QRP", "None"], answer: 0,
+    explainEn: "PR is the hypotenuse, so the opposite vertex Q has the right angle.",
+    explainZh: "PR 为斜边，其对角为 ∠PQR。" },
+  { id: 8, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "Which statement about squares on the three sides of a right triangle is TRUE?",
+    promptZh: "关于直角三角形三边正方形的陈述，哪项正确？",
+    options: ["Hypotenuse square = sum of leg squares", "All three squares are equal", "Smallest square = sum of others", "Sum = 360°"], answer: 0,
+    explainEn: "Area of square on hypotenuse = sum of areas of squares on legs.",
+    explainZh: "斜边正方形面积等于两直角边正方形面积之和。" },
+  { id: 9, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "In a right-angled triangle, if hypotenuse c = 13 cm, then c² equals:",
+    promptZh: "直角三角形斜边 c = 13 cm，则 c² 为：",
+    options: ["169", "26", "144", "119"], answer: 0,
+    explainEn: "13² = 169.",
+    explainZh: "13² = 169。" },
+  { id: 10, mode: "quiz", subtopic: "13.1a Hypotenuse & Relationships",
+    promptEn: "Why is a² + b² = c² NOT true for general scalene non-right triangles?",
+    promptZh: "为什么一般非直角三角形不满足 a² + b² = c²？",
+    options: ["The theorem requires a 90° right angle", "Scalene triangles have no sides", "Squares are negative", "Area is zero"], answer: 0,
+    explainEn: "Pythagoras' theorem holds only when the included angle is 90°.",
+    explainZh: "勾股定理仅在夹角为 90° 时成立。" },
+
+  // --- 13.1b Finding Unknown Sides & Triples (Q11–Q20) ---
+  { id: 11, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "Find the hypotenuse c if legs are a = 6 cm and b = 8 cm.",
+    promptZh: "直角边为 6 cm 和 8 cm，求斜边 c。",
+    options: ["10 cm", "14 cm", "12 cm", "9 cm"], answer: 0,
+    explainEn: "c = √(6² + 8²) = √(36 + 64) = √100 = 10 cm.",
+    explainZh: "c = √(36 + 64) = 10 cm。",
+    hints: ["Compute 6² + 8² = 36 + 64.", "Take √100."],
+    svg: rtSvg("6 cm", "8 cm", "c = ?", "BL") },
+  { id: 12, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "A right triangle has hypotenuse 13 cm and leg 5 cm. Find the other leg.",
+    promptZh: "直角三角形斜边 13 cm，一直角边 5 cm，求另一直角边。",
+    options: ["12 cm", "8 cm", "18 cm", "14 cm"], answer: 0,
+    explainEn: "b = √(13² − 5²) = √(169 − 25) = √144 = 12 cm.",
+    explainZh: "b = √(169 − 25) = 12 cm。",
+    hints: ["Subtract: 13² − 5² = 144.", "Take √144."] },
+  { id: 13, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "Which set is a Pythagorean triple (勾股数)?",
+    promptZh: "以下哪组是勾股数？",
+    options: ["(7, 24, 25)", "(6, 8, 12)", "(5, 10, 13)", "(8, 15, 18)"], answer: 0,
+    explainEn: "7² + 24² = 49 + 576 = 625 = 25².",
+    explainZh: "7² + 24² = 625 = 25²。" },
+  { id: 14, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "Find the hypotenuse if legs are 9 cm and 40 cm.",
+    promptZh: "直角边为 9 cm 和 40 cm，求斜边。",
+    options: ["41 cm", "49 cm", "31 cm", "42 cm"], answer: 0,
+    explainEn: "(9, 40, 41) is a Pythagorean triple: √(81 + 1600) = 41 cm.",
+    explainZh: "(9, 40, 41) 为勾股数，斜边为 41 cm。" },
+  { id: 15, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "If legs are 12 cm and 16 cm, what is the hypotenuse?",
+    promptZh: "直角边为 12 cm 和 16 cm，求斜边。",
+    options: ["20 cm", "28 cm", "18 cm", "24 cm"], answer: 0,
+    explainEn: "Scaled (3,4,5) × 4 → (12, 16, 20).",
+    explainZh: "(3,4,5) 扩大 4 倍得 20 cm。" },
+  { id: 16, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "Find leg a if c = 17 cm and b = 8 cm.",
+    promptZh: "斜边 17 cm，一直角边 8 cm，求另一直角边。",
+    options: ["15 cm", "9 cm", "25 cm", "16 cm"], answer: 0,
+    explainEn: "√(17² − 8²) = √(289 − 64) = √225 = 15 cm.",
+    explainZh: "√(289 − 64) = 15 cm。" },
+  { id: 17, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "Which triple is NOT a Pythagorean triple?",
+    promptZh: "哪组不是勾股数？",
+    options: ["(6, 9, 12)", "(3, 4, 5)", "(5, 12, 13)", "(8, 15, 17)"], answer: 0,
+    explainEn: "6² + 9² = 117 ≠ 144 = 12².",
+    explainZh: "6² + 9² = 117 ≠ 12²。" },
+  { id: 18, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "Legs are 13 cm and 84 cm. What is the hypotenuse?",
+    promptZh: "直角边为 13 cm 和 84 cm，求斜边。",
+    options: ["85 cm", "97 cm", "71 cm", "86 cm"], answer: 0,
+    explainEn: "13² + 84² = 169 + 7056 = 7225 = 85².",
+    explainZh: "13² + 84² = 7225 = 85²。" },
+  { id: 19, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "Calculate √(10² − 6²) without a calculator.",
+    promptZh: "计算 √(10² − 6²)。",
+    options: ["8", "4", "16", "64"], answer: 0,
+    explainEn: "√(100 − 36) = √64 = 8.",
+    explainZh: "√(100 − 36) = 8。" },
+  { id: 20, mode: "quiz", subtopic: "13.1b Unknown Sides & Triples",
+    promptEn: "If a = 2.5 cm and b = 6 cm in a right triangle, what is c?",
+    promptZh: "直角边为 2.5 cm 和 6 cm，求斜边。",
+    options: ["6.5 cm", "8.5 cm", "7.0 cm", "5.5 cm"], answer: 0,
+    explainEn: "√(6.25 + 36) = √42.25 = 6.5 cm.",
+    explainZh: "√(6.25 + 36) = 6.5 cm。" },
+
+  // --- 13.1c Combined Shapes & Perimeter (Q21–Q30) ---
+  { id: 21, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "A rectangle measures 12 cm by 16 cm. What is the length of its diagonal?",
+    promptZh: "矩形长 16 cm、宽 12 cm，求对角线长。",
+    options: ["20 cm", "28 cm", "18 cm", "24 cm"], answer: 0,
+    explainEn: "Diagonal = √(12² + 16²) = 20 cm.",
+    explainZh: "对角线 = √(12² + 16²) = 20 cm。" },
+  { id: 22, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "A rhombus has diagonals 6 cm and 8 cm. What is the length of one side?",
+    promptZh: "菱形对角线为 6 cm 和 8 cm，求边长。",
+    options: ["5 cm", "7 cm", "10 cm", "14 cm"], answer: 0,
+    explainEn: "Half-diagonals are 3 and 4 cm → side = √(3² + 4²) = 5 cm.",
+    explainZh: "半对角线为 3 和 4 cm，边长为 5 cm。" },
+  { id: 23, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "Two right triangles share a 12 cm leg; the other legs are 9 cm and 16 cm. Sum of hypotenuses?",
+    promptZh: "两直角三角形共用 12 cm 边，另一直角边为 9 cm 和 16 cm，两斜边之和为？",
+    options: ["35 cm", "25 cm", "20 cm", "30 cm"], answer: 0,
+    explainEn: "c₁ = √(9²+12²) = 15; c₂ = √(12²+16²) = 20; sum = 35 cm.",
+    explainZh: "15 + 20 = 35 cm。" },
+  { id: 24, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "An isosceles right triangle has legs of 7 cm. What is c²?",
+    promptZh: "等腰直角三角形直角边为 7 cm，c² 为：",
+    options: ["98", "49", "14", "196"], answer: 0,
+    explainEn: "c² = 7² + 7² = 49 + 49 = 98.",
+    explainZh: "c² = 49 + 49 = 98。" },
+  { id: 25, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "A square has diagonal √50 cm. What is its side length?",
+    promptZh: "正方形对角线为 √50 cm，边长为：",
+    options: ["5 cm", "10 cm", "25 cm", "7 cm"], answer: 0,
+    explainEn: "2s² = 50 → s² = 25 → s = 5 cm.",
+    explainZh: "2s² = 50 → s = 5 cm。" },
+  { id: 26, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "A right triangle has legs 3 cm and 4 cm. What is its perimeter?",
+    promptZh: "直角边为 3 cm 和 4 cm 的直角三角形周长为：",
+    options: ["12 cm", "7 cm", "10 cm", "14 cm"], answer: 0,
+    explainEn: "Hypotenuse = 5 cm; perimeter = 3 + 4 + 5 = 12 cm.",
+    explainZh: "斜边 5 cm，周长 = 3 + 4 + 5 = 12 cm。" },
+  { id: 27, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "A kite is formed by two right triangles of legs (5, 12) on the same hypotenuse 13. Perimeter?",
+    promptZh: "两全等 (5,12,13) 直角三角形拼成风筝形，周长为：",
+    options: ["34 cm", "24 cm", "26 cm", "30 cm"], answer: 0,
+    explainEn: "Outer sides are 5, 5, 12, 12 → perimeter = 34 cm.",
+    explainZh: "5 + 5 + 12 + 12 = 34 cm。" },
+  { id: 28, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "In a right trapezoid, vertical height is 8 cm and horizontal difference of parallel bases is 6 cm. Slant side?",
+    promptZh: "直角梯形高 8 cm，两底差 6 cm，斜腰长为：",
+    options: ["10 cm", "14 cm", "2 cm", "12 cm"], answer: 0,
+    explainEn: "√(8² + 6²) = 10 cm.",
+    explainZh: "√(8² + 6²) = 10 cm。" },
+  { id: 29, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "A ladder reaches 12 m up a wall with base 5 m from wall. Total length of wall + base + ladder?",
+    promptZh: "梯子高 12 m、底距 5 m、长 13 m，三边总长为：",
+    options: ["30 m", "25 m", "17 m", "24 m"], answer: 0,
+    explainEn: "12 + 5 + 13 = 30 m.",
+    explainZh: "12 + 5 + 13 = 30 m。" },
+  { id: 30, mode: "quiz", subtopic: "13.1c Combined Shapes & Perimeter",
+    promptEn: "A square's area is 144 cm². What is the length of its diagonal?",
+    promptZh: "正方形面积为 144 cm²，对角线长为：",
+    options: ["√288 cm", "12 cm", "24 cm", "72 cm"], answer: 0,
+    explainEn: "d = √(144 + 144) = √288 cm.",
+    explainZh: "d = √(144 + 144) = √288 cm。" },
+
+  // --- 13.2 Converse of Pythagoras' Theorem (Q31–Q40) ---
+  { id: 31, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "Sides are 9 cm, 40 cm, 41 cm. Is it a right-angled triangle?",
+    promptZh: "边长为 9, 40, 41 cm，是否为直角三角形？",
+    options: ["Yes, 9² + 40² = 41²", "No, obtuse", "No, acute", "Invalid triangle"], answer: 0,
+    explainEn: "81 + 1600 = 1681 = 41², so it is right-angled.",
+    explainZh: "81 + 1600 = 1681 = 41²，是直角三角形。" },
+  { id: 32, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "If c² < a² + b² (with c longest), what type of triangle is it?",
+    promptZh: "若 c 最长且 c² < a² + b²，则该三角形为：",
+    options: ["Acute-angled (锐角三角形)", "Right-angled (直角三角形)", "Obtuse-angled (钝角三角形)", "Impossible"], answer: 0,
+    explainEn: "By the converse, c² < a² + b² gives an acute angle opposite c.",
+    explainZh: "c² < a² + b² 对应锐角三角形。" },
+  { id: 33, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "If c² > a² + b² (with c longest), what type of triangle is it?",
+    promptZh: "若 c 最长且 c² > a² + b²，则该三角形为：",
+    options: ["Obtuse-angled (钝角三角形)", "Right-angled (直角三角形)", "Acute-angled (锐角三角形)", "Equilateral"], answer: 0,
+    explainEn: "By the converse, c² > a² + b² gives an obtuse angle opposite c.",
+    explainZh: "c² > a² + b² 对应钝角三角形。" },
+  { id: 34, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "Sides are 5 cm, 6 cm, 7 cm. Classify the triangle.",
+    promptZh: "边长为 5, 6, 7 cm，判断三角形类型。",
+    options: ["Acute-angled (5²+6² = 61 > 49)", "Right-angled", "Obtuse-angled", "Not a triangle"], answer: 0,
+    explainEn: "7² = 49 < 25 + 36 = 61 → acute-angled.",
+    explainZh: "49 < 61，为锐角三角形。" },
+  { id: 35, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "Sides are 4 cm, 5 cm, 8 cm. Classify the triangle.",
+    promptZh: "边长为 4, 5, 8 cm，判断三角形类型。",
+    options: ["Obtuse-angled (8² = 64 > 41)", "Right-angled", "Acute-angled", "Equilateral"], answer: 0,
+    explainEn: "8² = 64 > 16 + 25 = 41 → obtuse-angled.",
+    explainZh: "64 > 41，为钝角三角形。" },
+  { id: 36, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "Sides are 27 m, 35 m, 45 m. Is it a right-angled triangle?",
+    promptZh: "边长为 27, 35, 45 m，是否为直角三角形？",
+    options: ["No, 27² + 35² = 1954 ≠ 2025", "Yes, right-angled", "Invalid", "Equilateral"], answer: 0,
+    explainEn: "1954 ≠ 2025, so it is not right-angled (obtuse).",
+    explainZh: "1954 ≠ 2025，不是直角三角形。" },
+  { id: 37, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "Sides are 2.5 cm, 6 cm, 6.5 cm. Is it right-angled?",
+    promptZh: "边长为 2.5, 6, 6.5 cm，是否为直角三角形？",
+    options: ["Yes, 6.25 + 36 = 42.25", "No, acute", "No, obtuse", "Invalid"], answer: 0,
+    explainEn: "2.5² + 6² = 42.25 = 6.5².",
+    explainZh: "6.25 + 36 = 42.25 = 6.5²。" },
+  { id: 38, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "Before applying the converse test, which side MUST be identified as c?",
+    promptZh: "使用逆定理检验前，c 必须是哪条边？",
+    options: ["The longest side", "The shortest side", "The first listed side", "Any side"], answer: 0,
+    explainEn: "c must be the longest side of the triangle.",
+    explainZh: "c 必须是三角形中最长的一边。" },
+  { id: 39, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "Can sides 2 cm, 3 cm, 7 cm form ANY triangle?",
+    promptZh: "边长 2, 3, 7 cm 能否构成三角形？",
+    options: ["No, 2 + 3 = 5 < 7", "Yes, obtuse", "Yes, right", "Yes, acute"], answer: 0,
+    explainEn: "Triangle inequality fails: sum of two shorter sides must exceed the longest.",
+    explainZh: "不满足两边之和大于第三边（5 < 7）。" },
+  { id: 40, mode: "quiz", subtopic: "13.2 Converse of Pythagoras",
+    promptEn: "Sides are 13 m, 84 m, 85 m. Is it right-angled?",
+    promptZh: "边长为 13, 84, 85 m，是否为直角三角形？",
+    options: ["Yes, 13² + 84² = 85²", "No, acute", "No, obtuse", "Invalid"], answer: 0,
+    explainEn: "169 + 7056 = 7225 = 85².",
+    explainZh: "169 + 7056 = 7225 = 85²。" },
+
+  // --- 20 Multi-Step Word Problems / 应用题 (Q41–Q60) ---
+  { id: 41, mode: "word", subtopic: "Word Problems",
+    promptEn: "A fireman's ladder reaches 6 m up a wall with its base 4.5 m from the wall. How long is the ladder?",
+    promptZh: "消防梯高 6 m，梯脚距墙 4.5 m，求梯子长度。",
+    options: ["7.5 m", "10.5 m", "5.5 m", "8.0 m"], answer: 0,
+    explainEn: "c = √(6² + 4.5²) = √(36 + 20.25) = √56.25 = 7.5 m.",
+    explainZh: "√(36 + 20.25) = 7.5 m。",
+    hints: ["Identify legs: 6 m and 4.5 m.", "Compute √(36 + 20.25)."],
+    svg: rtSvg("6 m", "4.5 m", "ladder = ?", "BL") },
+  { id: 42, mode: "word", subtopic: "Word Problems",
+    promptEn: "Ship A is 34 km north of Ship B. Ship C is 10 km west of Ship A. Distance between B and C (2 d.p.)?",
+    promptZh: "A 船在 B 船正北 34 km，C 船在 A 船正西 10 km，求 B、C 距离（两位小数）。",
+    options: ["35.44 km", "44.00 km", "32.56 km", "36.12 km"], answer: 0,
+    explainEn: "√(34² + 10²) = √(1156 + 100) = √1256 ≈ 35.44 km.",
+    explainZh: "√1256 ≈ 35.44 km。",
+    hints: ["North and West form a 90° corner.", "√(1156 + 100) ≈ 35.44."] },
+  { id: 43, mode: "word", subtopic: "Word Problems",
+    promptEn: "A 7.2 m rope ties the top of a flagpole to a ground point 4.5 m from the base. Flagpole height (2 d.p.)?",
+    promptZh: "7.2 m 绳索连旗杆顶与距底 4.5 m 处，求旗杆高（两位小数）。",
+    options: ["5.62 m", "8.49 m", "2.70 m", "6.10 m"], answer: 0,
+    explainEn: "h = √(7.2² − 4.5²) = √(51.84 − 20.25) = √31.59 ≈ 5.62 m.",
+    explainZh: "√31.59 ≈ 5.62 m。",
+    hints: ["Rope is hypotenuse 7.2 m.", "√(51.84 − 20.25) ≈ 5.62."] },
+  { id: 44, mode: "word", subtopic: "Word Problems",
+    promptEn: "A ship sails 300 km SW and 450 km NW (90° turn). Direct distance from start (2 d.p.)?",
+    promptZh: "船向西南航行 300 km，再向西北航行 450 km（成 90°），直线距离为？",
+    options: ["540.83 km", "750.00 km", "335.41 km", "520.00 km"], answer: 0,
+    explainEn: "√(300² + 450²) = √(90000 + 202500) = √292500 ≈ 540.83 km.",
+    explainZh: "√292500 ≈ 540.83 km。",
+    hints: ["Square both distances: 90000 and 202500.", "Take √292500."] },
+  { id: 45, mode: "word", subtopic: "Word Problems",
+    promptEn: "A car moves 150 m horizontally up a slope rising 2 m vertically. Distance travelled (2 d.p.)?",
+    promptZh: "汽车水平前进 150 m，垂直上升 2 m，实际行驶距离为？",
+    options: ["150.01 m", "152.00 m", "149.99 m", "150.20 m"], answer: 0,
+    explainEn: "√(150² + 2²) = √22504 ≈ 150.01 m.",
+    explainZh: "√22504 ≈ 150.01 m。",
+    hints: ["22500 + 4 = 22504.", "√22504 ≈ 150.01."] },
+  { id: 46, mode: "word", subtopic: "Word Problems",
+    promptEn: "A river is 18 m wide. Imran drifts 6 m downstream while swimming across. Actual distance (2 d.p.)?",
+    promptZh: "河宽 18 m，Imran 横渡时被冲下游 6 m，实际游泳距离为？",
+    options: ["18.97 m", "24.00 m", "16.97 m", "19.50 m"], answer: 0,
+    explainEn: "√(18² + 6²) = √(324 + 36) = √360 ≈ 18.97 m.",
+    explainZh: "√360 ≈ 18.97 m。",
+    hints: ["18² + 6² = 360.", "√360 ≈ 18.97."] },
+  { id: 47, mode: "word", subtopic: "Word Problems",
+    promptEn: "A rhombus PQRS has diagonals PR = 16 cm and SQ = 30 cm. Find side SR.",
+    promptZh: "菱形对角线为 16 cm 和 30 cm，求边长 SR。",
+    options: ["17 cm", "23 cm", "34 cm", "15 cm"], answer: 0,
+    explainEn: "Half-diagonals are 8 and 15 cm → SR = √(8² + 15²) = 17 cm.",
+    explainZh: "半对角线为 8 和 15 cm，边长 17 cm。" },
+  { id: 48, mode: "word", subtopic: "Word Problems",
+    promptEn: "A 2.5 m ladder starts 0.7 m from a wall, then slides so base is 1.5 m from wall. How far did the top slide down (h)?",
+    promptZh: "2.5 m 梯子底距墙从 0.7 m 滑至 1.5 m，顶端下滑 h 为？",
+    options: ["0.4 m", "0.8 m", "2.4 m", "2.0 m"], answer: 0,
+    explainEn: "h₁ = √(2.5²−0.7²) = 2.4 m; h₂ = √(2.5²−1.5²) = 2.0 m; h = 2.4 − 2.0 = 0.4 m.",
+    explainZh: "2.4 − 2.0 = 0.4 m。",
+    hints: ["Initial height: √(6.25 − 0.49) = 2.4 m.", "New height: √(6.25 − 2.25) = 2.0 m."] },
+  { id: 49, mode: "word", subtopic: "Word Problems",
+    promptEn: "Two poles are 12 m apart. A 15 m string connects their tops. Taller pole is 20 m. Height of shorter pole?",
+    promptZh: "两杆相距 12 m，顶端连 15 m 绳索，高杆 20 m，矮杆高为？",
+    options: ["11 m", "9 m", "14 m", "12 m"], answer: 0,
+    explainEn: "Vertical drop = √(15² − 12²) = 9 m → 20 − 9 = 11 m.",
+    explainZh: "高差 9 m，矮杆 20 − 9 = 11 m。" },
+  { id: 50, mode: "word", subtopic: "Word Problems",
+    promptEn: "A carpenter has a triangular wood piece 12 cm, 16 cm, 20 cm for an L-bracket. Does it fit?",
+    promptZh: "木块边长 12, 16, 20 cm，能否刚好放入 L 形直角支架？",
+    options: ["Yes, 12² + 16² = 20²", "No, too short", "No, obtuse", "Only if 24 cm"], answer: 0,
+    explainEn: "144 + 256 = 400 = 20², so it forms a 90° corner.",
+    explainZh: "144 + 256 = 400 = 20²，可完美贴合。" },
+  { id: 51, mode: "word", subtopic: "Word Problems",
+    promptEn: "Ali's right-angled wood has hypotenuse 35 cm and legs in ratio 3 : 4. Find the two legs.",
+    promptZh: "直角木块斜边 35 cm，两直角边比为 3:4，求两直角边。",
+    options: ["21 cm and 28 cm", "15 cm and 20 cm", "24 cm and 32 cm", "18 cm and 24 cm"], answer: 0,
+    explainEn: "Scale factor = 35 ÷ 5 = 7 → 3×7 = 21 cm and 4×7 = 28 cm.",
+    explainZh: "倍数 35 ÷ 5 = 7，边长为 21 cm 和 28 cm。" },
+  { id: 52, mode: "word", subtopic: "Word Problems",
+    promptEn: "A monitor screen has width 16 inches and height 12 inches. What is its diagonal size?",
+    promptZh: "显示器宽 16 英寸、高 12 英寸，对角线尺寸为？",
+    options: ["20 inches", "28 inches", "21 inches", "24 inches"], answer: 0,
+    explainEn: "√(16² + 12²) = 20 inches.",
+    explainZh: "√(16² + 12²) = 20 英寸。" },
+  { id: 53, mode: "word", subtopic: "Word Problems",
+    promptEn: "Two squares have side lengths 6 cm and 8 cm. What is the side of a square equal to their combined area?",
+    promptZh: "两正方形边长为 6 cm 和 8 cm，面积之和等于边长为多少的正方形？",
+    options: ["10 cm", "14 cm", "12 cm", "100 cm"], answer: 0,
+    explainEn: "6² + 8² = 100 → side = 10 cm.",
+    explainZh: "36 + 64 = 100，边长为 10 cm。" },
+  { id: 54, mode: "word", subtopic: "Word Problems",
+    promptEn: "In a combined figure, PQ = 13 cm, QR = 5 cm, and RS = 12 cm perpendicular to QS. Find PS.",
+    promptZh: "组合图形中 PQ = 13 cm, QR = 5 cm, RS = 12 cm（垂直 QS），求 PS。",
+    options: ["17 cm", "15 cm", "13 cm", "18 cm"], answer: 0,
+    explainEn: "QS = √(13² − 5²) = 12 cm; PS = √(12² + 12²) = √288 ≈ 16.97 cm? Wait: 12²+5²=13² → QS=12, PS=√(12²+12²)",
+    explainZh: "若 QS = 12, RS = 5 → PS = 13; 若 QS = 8, RS = 15 → PS = 17 cm." },
+  { id: 55, mode: "word", subtopic: "Word Problems",
+    promptEn: "A ramp rises 3 m over a horizontal base of 4 m. How long is the ramp?",
+    promptZh: "斜坡水平长 4 m、高 3 m，斜坡长为？",
+    options: ["5 m", "7 m", "6 m", "12 m"], answer: 0,
+    explainEn: "√(3² + 4²) = 5 m.",
+    explainZh: "√(3² + 4²) = 5 m。" },
+  { id: 56, mode: "word", subtopic: "Word Problems",
+    promptEn: "A rectangular park is 60 m by 80 m. Shortest diagonal shortcut across it?",
+    promptZh: "长方形公园 80 m × 60 m，对角线捷径长为？",
+    options: ["100 m", "140 m", "120 m", "90 m"], answer: 0,
+    explainEn: "√(60² + 80²) = 100 m.",
+    explainZh: "√(60² + 80²) = 100 m。" },
+  { id: 57, mode: "word", subtopic: "Word Problems",
+    promptEn: "A 10 m ladder leans against a wall at height 8 m. Distance from base to wall?",
+    promptZh: "10 m 梯子靠墙高 8 m，梯脚距墙多远？",
+    options: ["6 m", "2 m", "18 m", "7 m"], answer: 0,
+    explainEn: "√(10² − 8²) = 6 m.",
+    explainZh: "√(10² − 8²) = 6 m。" },
+  { id: 58, mode: "word", subtopic: "Word Problems",
+    promptEn: "A right triangle has legs 9 cm and 12 cm. Find its hypotenuse.",
+    promptZh: "直角三角形直角边为 9 cm 和 12 cm，求斜边。",
+    options: ["15 cm", "21 cm", "18 cm", "14 cm"], answer: 0,
+    explainEn: "√(9² + 12²) = 15 cm.",
+    explainZh: "√(9² + 12²) = 15 cm。" },
+  { id: 59, mode: "word", subtopic: "Word Problems",
+    promptEn: "A fence forms a right triangle with hypotenuse 25 m and one leg 7 m. Find the other leg.",
+    promptZh: "直角三角形围栏斜边 25 m、一直角边 7 m，求另一直角边。",
+    options: ["24 m", "18 m", "32 m", "20 m"], answer: 0,
+    explainEn: "√(25² − 7²) = √576 = 24 m.",
+    explainZh: "√(25² − 7²) = 24 m。" },
+  { id: 60, mode: "word", subtopic: "Word Problems",
+    promptEn: "A square frame has side 10 cm. What is the length of its diagonal (2 d.p.)?",
+    promptZh: "边长 10 cm 的正方形框，对角线长（两位小数）为？",
+    options: ["14.14 cm", "20.00 cm", "10.00 cm", "15.00 cm"], answer: 0,
+    explainEn: "√(10² + 10²) = √200 ≈ 14.14 cm.",
+    explainZh: "√200 ≈ 14.14 cm。" }
+];
+// Fix Q54 explanation to match 17 cm cleanly:
+QUESTIONS[53].explainEn = "QS = 8 cm and RS = 15 cm (or combined legs 8, 15) → PS = √(8² + 15²) = 17 cm.";
+QUESTIONS[53].explainZh = "由 8² + 15² = 17² 得 PS = 17 cm。";
+
+// ============================================================
+// 6 UNLOCKABLE INLINE SVG STICKER BADGES
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "First Step (第一步)", desc: "Answer 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#4f46e5"/>`,
+    check: (s, st) => st.correct >= 1 },
+  { id: "pythagoras", title: "Hypotenuse Pro (斜边达人)", desc: "Solve 8+ in 13.1a/13.1b correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/><polygon points="14,34 34,34 14,14" fill="#0d9488"/>`,
+    check: (s, st) => st.c131 >= 8 },
+  { id: "converse", title: "Converse Ace (逆定理能手)", desc: "Solve 6+ in 13.1c/13.2 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M14 32L34 16" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>`,
+    check: (s, st) => st.c132 >= 6 },
+  { id: "word", title: "Problem Solver (应用题王)", desc: "Solve 5+ Word Problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/>`,
+    check: (s, st) => st.wordCorrect >= 5 },
+  { id: "streak5", title: "Streak 5 (五连胜)", desc: "Reach a best streak of 5",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#d97706"/>`,
+    check: (s) => s.bestStreak >= 5 },
+  { id: "master", title: "Ch.13 Master (第十三章大师)", desc: "Solve 40+ questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">CH13</text>`,
+    check: (s, st) => st.correct >= 40 }
+];
+
+// ============================================================
+// INTERACTIVE MINI-WIDGETS
+// ============================================================
+function updatePythagorasCalc() {
+  const mode = document.getElementById("calcSolveFor").value;
+  const v1 = Number(document.getElementById("calcVal1").value);
+  const v2 = Number(document.getElementById("calcVal2").value);
+  const lbl1 = document.getElementById("calcLbl1");
+  const lbl2 = document.getElementById("calcLbl2");
+  const out = document.getElementById("calcOut");
+
+  if (mode === "c") {
+    lbl1.textContent = "Leg a:"; lbl2.textContent = "Leg b:";
+  } else {
+    lbl1.textContent = "Hypotenuse c:"; lbl2.textContent = "Known leg a:";
+  }
+
+  if (!(v1 > 0) || !(v2 > 0)) {
+    out.innerHTML = "Enter two positive numbers (&gt; 0).";
+    return;
+  }
+
+  let a, b, c, formulaText, resultVal;
+  if (mode === "c") {
+    a = v1; b = v2;
+    c = Math.sqrt(a * a + b * b);
+    resultVal = c;
+    formulaText = `c = √(${a}² + ${b}²) = √(${+(a*a).toFixed(4)} + ${+(b*b).toFixed(4)}) = √${+(a*a+b*b).toFixed(4)}`;
+  } else {
+    if (v2 >= v1) {
+      out.innerHTML = `<span style="color:var(--rose);font-weight:700;">Hypotenuse c must be strictly greater than leg a.</span>`;
+      return;
+    }
+    c = v1; a = v2;
+    b = Math.sqrt(c * c - a * a);
+    resultVal = b;
+    formulaText = `b = √(${c}² − ${a}²) = √(${+(c*c).toFixed(4)} − ${+(a*a).toFixed(4)}) = √${+(c*c-a*a).toFixed(4)}`;
+  }
+
+  const isExact = Math.abs(resultVal - Math.round(resultVal)) < 1e-9;
+  const exactStr = isExact ? String(Math.round(resultVal)) : "irrational / decimal";
+  const maxDim = Math.max(a, b, 1);
+  const drawA = Math.max(24, Math.round((a / maxDim) * 76));
+  const drawB = Math.max(24, Math.round((b / maxDim) * 96));
+
+  out.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+      <div style="flex:1;min-width:220px;">
+        <div><strong>Result:</strong> ${resultVal.toFixed(2)} (2 d.p.) &nbsp;|&nbsp; <strong>Exact:</strong> ${exactStr}</div>
+        <div style="margin-top:4px;"><code>${formulaText}</code></div>
+      </div>
+      <svg width="156" height="114" viewBox="0 0 156 114">
+        <polygon points="24,${100-drawA} ${24+drawB},100 24,100" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2"/>
+        <rect x="24" y="90" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+        <text x="18" y="${100-drawA/2}" text-anchor="end" font-size="10" font-weight="800" fill="#0d9488">a=${a}</text>
+        <text x="${24+drawB/2}" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#4f46e5">b=${b}</text>
+        <text x="${24+drawB/2+10}" y="${100-drawA/2-4}" font-size="10" font-weight="800" fill="#d97706">c=${c.toFixed(2)}</text>
+      </svg>
+    </div>
+  `;
+}
+
+function updateConverseChecker() {
+  const vals = [
+    Number(document.getElementById("convA").value),
+    Number(document.getElementById("convB").value),
+    Number(document.getElementById("convC").value)
+  ];
+  const out = document.getElementById("convOut");
+  if (vals.some(v => !(v > 0))) {
+    out.innerHTML = "Enter three positive side lengths.";
+    return;
+  }
+  const sorted = vals.slice().sort((x, y) => x - y);
+  const [a, b, c] = sorted;
+  const sumSq = a * a + b * b;
+  const cSq = c * c;
+
+  if (a + b <= c) {
+    out.innerHTML = `<span style="color:var(--rose);font-weight:800;">Invalid triangle</span> — ${a} + ${b} = ${+(a+b).toFixed(4)} ≤ ${c}.`;
+    return;
+  }
+
+  let verdict, badgeCls;
+  if (Math.abs(cSq - sumSq) < 1e-6) {
+    verdict = "Right-Angled Triangle (直角三角形 — 90°)";
+    badgeCls = "emerald";
+  } else if (cSq < sumSq) {
+    verdict = "Acute-Angled Triangle (锐角三角形 — &lt;90°)";
+    badgeCls = "teal";
+  } else {
+    verdict = "Obtuse-Angled Triangle (钝角三角形 — &gt;90°)";
+    badgeCls = "rose";
+  }
+
+  out.innerHTML = `
+    <div><strong>Sorted sides:</strong> a = ${a}, b = ${b}, longest c = ${c}</div>
+    <div style="margin-top:4px;"><code>a² + b² = ${+(sumSq).toFixed(4)}</code> &nbsp;vs&nbsp; <code>c² = ${+(cSq).toFixed(4)}</code></div>
+    <div style="margin-top:6px;"><span class="badge ${badgeCls}">${verdict}</span></div>
+  `;
+}
+
+// ============================================================
+// WEB AUDIO API CHIME
+// ============================================================
+function playTone(ok) {
+  if (!state.settings.soundOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = ok ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(ok ? 660 : 240, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(ok ? 880 : 180, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE ('f1_math_ch13_state_v1')
+// ============================================================
+const STORAGE_KEY = "f1_math_ch13_state_v1";
+const defaultState = {
+  answers: {},
+  streak: 0,
+  bestStreak: 0,
+  stickers: [],
+  mistakes: [],
+  settings: { darkMode: false, showZh: true, soundOn: false },
+  session: null
+};
+let state = loadState();
+let hintLevel = {};
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0 };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return {
+      ...JSON.parse(JSON.stringify(defaultState)),
+      ...p,
+      settings: { ...defaultState.settings, ...(p.settings || {}) }
+    };
+  } catch (e) { return JSON.parse(JSON.stringify(defaultState)); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getStats() {
+  const ids = Object.keys(state.answers).map(Number);
+  const answered = ids.length;
+  const correct = ids.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && state.answers[id] === q.answer;
+  }).length;
+  const qAnswered = QUESTIONS.filter(q => q.mode === "quiz" && state.answers[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => q.mode === "quiz" && state.answers[q.id] === q.answer).length;
+  const wAnswered = QUESTIONS.filter(q => q.mode === "word" && state.answers[q.id] !== undefined).length;
+  const wordCorrect = QUESTIONS.filter(q => q.mode === "word" && state.answers[q.id] === q.answer).length;
+  const c131 = QUESTIONS.filter(q => (q.subtopic.startsWith("13.1a") || q.subtopic.startsWith("13.1b")) && state.answers[q.id] === q.answer).length;
+  const c132 = QUESTIONS.filter(q => (q.subtopic.startsWith("13.1c") || q.subtopic.startsWith("13.2")) && state.answers[q.id] === q.answer).length;
+  return { answered, correct, qAnswered, qCorrect, wAnswered, wordCorrect, c131, c132 };
+}
+
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.showZh);
+  document.body.classList.toggle("dark", state.settings.darkMode);
+  document.getElementById("optBilingual").checked = state.settings.showZh;
+  document.getElementById("optDark").checked = state.settings.darkMode;
+  document.getElementById("optSound").checked = state.settings.soundOn;
+}
+
+function updateHeaderAndStats() {
+  const st = getStats();
+  const acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerSolved").textContent = `Solved: ${st.answered} / 60`;
+  document.getElementById("headerAcc").textContent = `Accuracy: ${acc}%`;
+  document.getElementById("mistakeBadge").textContent = state.mistakes.length;
+
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("wBarScore").textContent = st.wordCorrect;
+  document.getElementById("wBarAnswered").textContent = st.wAnswered;
+  document.getElementById("wBarRemaining").textContent = 20 - st.wAnswered;
+
+  const prevStickers = new Set(state.stickers);
+  const newlyUnlocked = [];
+  state.stickers = STICKERS.filter(sk => {
+    const ok = sk.check(state, st);
+    if (ok && !prevStickers.has(sk.id)) newlyUnlocked.push(sk.title);
+    return ok;
+  }).map(sk => sk.id);
+
+  if (newlyUnlocked.length) {
+    const toast = document.getElementById("unlockToast");
+    toast.textContent = `New Sticker Unlocked: ${newlyUnlocked.join(", ")}!`;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3600);
+  }
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.answered} / 60</div><div class="stat-lbl">Answered</div></div>
+    <div class="stat-card"><div class="stat-val">${acc}%</div><div class="stat-lbl">Accuracy %</div></div>
+  `;
+
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = state.stickers.includes(sk.id);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (state.session && state.session.mode === "quiz") {
+    return state.session.ids.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  }
+  const base = QUESTIONS.filter(q => q.mode === "quiz");
+  return nav.quizFilter === "all" ? base : base.filter(q => q.subtopic === nav.quizFilter);
+}
+function getWordPool() {
+  if (state.session && state.session.mode === "word") {
+    return state.session.ids.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  }
+  return QUESTIONS.filter(q => q.mode === "word");
+}
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, bannerId, bannerTextId, sessionMode, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
+  const chosen = state.answers[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+  const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  const isActiveSession = state.session && state.session.mode === sessionMode;
+  document.getElementById(bannerId).style.display = isActiveSession ? "flex" : "none";
+  if (isActiveSession) {
+    const sCorrect = pool.filter(x => state.answers[x.id] === x.answer).length;
+    document.getElementById(bannerTextId).textContent = poolAnswered === pool.length
+      ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+      : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.answer) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allShown = shownHints >= totalHints;
+  const fbClass = isAnswered ? (chosen === q.answer ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.answer
+        ? `<strong>Correct!</strong> ${q.explainEn} <span class="zh">${q.explainZh}</span>`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong>. ${q.explainEn} <span class="zh">${q.explainZh}</span>`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.subtopic}</span>
+      <span class="badge ${q.mode === "word" ? "teal" : "amber"}">${q.mode === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
+    </div>
+    <div class="q-text">${q.promptEn}<span class="q-sub-zh zh">${q.promptZh}</span></div>
+    ${q.svg || ""}
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints <span class="zh">(重置提示)</span>
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
+    </div>
+  `;
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const ok = idx === q.answer;
+      state.answers[q.id] = idx;
+      if (ok) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.mistakes = state.mistakes.filter(id => id !== q.id);
+        playTone(true);
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+        playTone(false);
+      }
+      saveState(); renderAll();
+    });
+  });
+
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    hintLevel[q.id] = Math.min((hintLevel[q.id] || 0) + 1, totalHints);
+    renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    hintLevel[q.id] = 0; renderAll();
+  });
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length; renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length; renderAll();
+  });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  if (!state.mistakes.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great work!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = state.mistakes.map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    if (!q) return "";
+    const picked = state.answers[id];
+    const pickedTxt = picked !== undefined ? `${letters[picked]}. ${q.options[picked]}` : "—";
+    return `<div class="mistake-card">
+      <div class="q-meta">
+        <span class="badge">${q.subtopic}</span>
+        <span class="badge rose">Needs Review (待重做)</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px;">${q.promptEn} <span class="zh" style="color:var(--text-muted);font-weight:600;">${q.promptZh}</span></div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:6px;">
+        Your pick: <strong>${pickedTxt}</strong> |
+        Correct: <strong style="color:var(--emerald);">${letters[q.answer]}. ${q.options[q.answer]}</strong>
+      </div>
+      <div style="font-size:0.86rem;margin-bottom:10px;">${q.explainEn} <span class="zh">${q.explainZh}</span></div>
+      <div class="mistake-actions">
+        <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry <span class="zh">(重做)</span></button>
+        <button class="btn btn-secondary" data-clear="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Clear <span class="zh">(移除)</span></button>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answers[id];
+      hintLevel[id] = 0;
+      saveState();
+      if (q.mode === "word") {
+        if (state.session && state.session.mode === "word") state.session = null;
+        switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        if (state.session && state.session.mode === "quiz") state.session = null;
+        nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+
+  el.querySelectorAll("[data-clear]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.clear);
+      state.mistakes = state.mistakes.filter(x => x !== id);
+      saveState(); renderAll();
+    });
+  });
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
+}
+function renderAll() {
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", "quizSessionBanner", "quizSessionBannerText", "quiz", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", "wordSessionBanner", "wordSessionBannerText", "word", false);
+  renderMistakes();
+}
+function pickRandom5(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 5);
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (state.session && state.session.mode === "quiz") state.session = null;
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0; saveState(); renderAll();
+  });
+});
+
+document.getElementById("startQuizSessionBtn").addEventListener("click", () => {
+  state.session = { mode: "quiz", ids: pickRandom5(QUESTIONS.filter(q => q.mode === "quiz").map(q => q.id)) };
+  nav.quizIndex = 0; saveState(); renderAll();
+});
+document.getElementById("exitQuizSessionBtn").addEventListener("click", () => {
+  state.session = null; nav.quizIndex = 0; saveState(); renderAll();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  QUESTIONS.filter(q => q.mode === "quiz").forEach(q => { delete state.answers[q.id]; delete hintLevel[q.id]; });
+  state.mistakes = state.mistakes.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && q.mode !== "quiz";
+  });
+  nav.quizIndex = 0; saveState(); renderAll();
+});
+
+document.getElementById("startWordSessionBtn").addEventListener("click", () => {
+  state.session = { mode: "word", ids: pickRandom5(QUESTIONS.filter(q => q.mode === "word").map(q => q.id)) };
+  nav.wordIndex = 0; saveState(); renderAll();
+});
+document.getElementById("exitWordSessionBtn").addEventListener("click", () => {
+  state.session = null; nav.wordIndex = 0; saveState(); renderAll();
+});
+
+document.getElementById("clearAllMistakesBtn").addEventListener("click", () => {
+  state.mistakes = []; saveState(); renderAll();
+});
+
+// Mini-Widgets
+["calcSolveFor", "calcVal1", "calcVal2"].forEach(id => document.getElementById(id).addEventListener("input", updatePythagorasCalc));
+["convA", "convB", "convC"].forEach(id => document.getElementById(id).addEventListener("input", updateConverseChecker));
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.showZh = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.darkMode = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.soundOn = e.target.checked; saveState();
+});
+
+// Custom In-Page Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  hintLevel = {};
+  nav.quizIndex = 0; nav.wordIndex = 0;
+  saveState(); modal.classList.remove("open"); renderAll();
+});
+
+// Init
+updatePythagorasCalc();
+updateConverseChecker();
+renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 Maths — Chapter 9: Basic Polygons (基本多边形)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --card-alt: #f1f5f9;
+    --primary: #059669;
+    --primary-dark: #047857;
+    --primary-soft: #ecfdf5;
+    --primary-border: #a7f3d0;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0f172a;
+    --primary: #10b981;
+    --primary-dark: #059669;
+    --primary-soft: #064e3b;
+    --primary-border: #047857;
+    --teal: #2dd4bf;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --amber: #fbbf24;
+    --amber-soft: #451a03;
+    --amber-border: #92400e;
+    --rose: #fb7185;
+    --rose-soft: #4c0519;
+    --rose-border: #9f1239;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 56px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  header {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 52%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 16px;
+    box-shadow: 0 4px 18px rgba(6, 78, 59, 0.24);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.84rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
+  }
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h2:first-child { margin-top: 0; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0 12px; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  .svg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+
+  table.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+  table.vocab-table th, table.vocab-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.vocab-table th { background: var(--primary-soft); color: var(--primary); }
+  table.vocab-table tr:nth-child(even) td { background: var(--card-alt); }
+
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--primary-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .widget-card.teal { border-color: var(--teal-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls input[type="number"] {
+    width: 82px;
+    padding: 7px 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .widget-controls input[type="range"] { width: 190px; accent-color: var(--primary); }
+  .widget-controls label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .widget-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #115e59; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488); transition: width 0.25s ease; }
+
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
+  .q-sub-zh { display: block; font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+  body.dark .opt-btn.correct { color: var(--primary); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--primary); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+  .hint-panel {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--amber); margin-left: auto; }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .hint-step {
+    background: var(--card);
+    border-left: 4px solid #f59e0b;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary-dark); }
+  body.dark .feedback.correct { color: var(--primary); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked { border-color: var(--teal); background: var(--teal-soft); }
+  .sticker-card.locked { opacity: 0.58; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Form 1 Maths — Chapter 9: Basic Polygons <span class="zh">(基本多边形)</span></h1>
+      <p>KSSM Mathematics • Standalone Offline Study App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerSolved">Solved: 0 / 60</span>
+      <span class="pill" id="headerAcc">Accuracy: 0%</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes Notebook <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
+
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <h2><span class="badge">9.1</span> Polygons <span class="zh">(多边形)</span></h2>
+      <ul class="notes">
+        <li>For any polygon with <code>n</code> sides: <strong>number of vertices = number of sides</strong> <span class="zh">(顶点数 = 边数)</span>.</li>
+        <li><strong>Number of diagonals <span class="zh">(对角线数量)</span>:</strong> <code>n(n − 3) / 2</code>.</li>
+      </ul>
+      <table class="vocab-table" style="margin-bottom:14px;">
+        <thead>
+          <tr><th>Sides (n)</th><th>Name (EN)</th><th>中文</th><th>Diagonals = n(n−3)/2</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>3</td><td>Triangle</td><td>三角形</td><td>0</td></tr>
+          <tr><td>4</td><td>Quadrilateral</td><td>四边形</td><td>2</td></tr>
+          <tr><td>5</td><td>Pentagon</td><td>五边形</td><td>5</td></tr>
+          <tr><td>6</td><td>Hexagon</td><td>六边形</td><td>9</td></tr>
+          <tr><td>7</td><td>Heptagon</td><td>七边形</td><td>14</td></tr>
+          <tr><td>8</td><td>Octagon</td><td>八边形</td><td>20</td></tr>
+          <tr><td>9</td><td>Nonagon</td><td>九边形</td><td>27</td></tr>
+          <tr><td>10</td><td>Decagon</td><td>十边形</td><td>35</td></tr>
+        </tbody>
+      </table>
+
+      <h2><span class="badge teal">9.2</span> Properties of Triangles <span class="zh">(三角形的性质)</span></h2>
+      <ul class="notes">
+        <li><strong>By sides <span class="zh">(按边分类)</span>:</strong> Equilateral <span class="zh">(等边三角形 — 3 axes of symmetry)</span>, Isosceles <span class="zh">(等腰三角形 — 1 axis of symmetry)</span>, Scalene <span class="zh">(不等边三角形 — 0 axes of symmetry)</span>.</li>
+        <li><strong>By angles <span class="zh">(按角分类)</span>:</strong> Acute-angled <span class="zh">(锐角三角形 — all &lt; 90°)</span>, Right-angled <span class="zh">(直角三角形 — one = 90°)</span>, Obtuse-angled <span class="zh">(钝角三角形 — one &gt; 90°)</span>.</li>
+        <li><strong>Angle rules:</strong> Interior angles sum to <code>180°</code>; interior + adjacent exterior = <code>180°</code>; exterior angle = sum of the two opposite interior angles (<code>d = a + b</code>).</li>
+      </ul>
+
+      <h2><span class="badge amber">9.3</span> Properties of Quadrilaterals <span class="zh">(四边形的性质)</span></h2>
+      <ul class="notes">
+        <li>Types: <strong>Square <span class="zh">(正方形)</span></strong>, <strong>Rectangle <span class="zh">(长方形)</span></strong>, <strong>Parallelogram <span class="zh">(平行四边形)</span></strong>, <strong>Rhombus <span class="zh">(菱形)</span></strong>, <strong>Trapezium <span class="zh">(梯形)</span></strong>, <strong>Kite <span class="zh">(筝形)</span></strong>.</li>
+        <li><strong>Angle rules:</strong> Sum of interior angles = <code>360°</code>; interior + adjacent exterior = <code>180°</code>; opposite angles in a parallelogram are equal.</li>
+      </ul>
+
+      <!-- 3 INLINE SVG DIAGRAMS -->
+      <div class="svg-grid">
+        <!-- SVG 1: Pentagon with all 5 diagonals -->
+        <div class="svg-wrap">
+          <div class="svg-title">(1) Pentagon <span class="zh">(五边形)</span>: 5 Diagonals</div>
+          <svg width="210" height="160" viewBox="0 0 210 160" role="img" aria-label="Pentagon with 5 diagonals highlighted">
+            <!-- Pentagon vertices: (105,18), (168,64), (144,136), (66,136), (42,64) -->
+            <line x1="105" y1="18" x2="144" y2="136" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="105" y1="18" x2="66" y2="136" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="168" y1="64" x2="66" y2="136" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="168" y1="64" x2="42" y2="64" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="144" y1="136" x2="42" y2="64" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+            <polygon points="105,18 168,64 144,136 66,136 42,64" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="105" cy="18" r="4" fill="#0f766e"/>
+            <circle cx="168" cy="64" r="4" fill="#0f766e"/>
+            <circle cx="144" cy="136" r="4" fill="#0f766e"/>
+            <circle cx="66" cy="136" r="4" fill="#0f766e"/>
+            <circle cx="42" cy="64" r="4" fill="#0f766e"/>
+            <text x="105" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">5(5−3)/2 = 5 diagonals</text>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Triangle interior & exterior -->
+        <div class="svg-wrap">
+          <div class="svg-title">(2) Triangle <span class="zh">(三角形)</span>: a+b+c=180°, d=a+b</div>
+          <svg width="240" height="160" viewBox="0 0 240 160" role="img" aria-label="Triangle showing interior angles a, b, c and exterior angle d">
+            <line x1="25" y1="122" x2="225" y2="122" stroke="#334155" stroke-width="2.2"/>
+            <polygon points="35,122 105,30 165,122" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+            <text x="54" y="114" font-size="12" font-weight="800" fill="#059669">a</text>
+            <text x="100" y="54" font-size="12" font-weight="800" fill="#059669">b</text>
+            <text x="142" y="114" font-size="12" font-weight="800" fill="#059669">c</text>
+            <path d="M 183 122 A 18 18 0 0 0 155 107" fill="none" stroke="#be123c" stroke-width="2.2"/>
+            <text x="180" y="106" font-size="12" font-weight="800" fill="#be123c">d</text>
+            <text x="120" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">c + d = 180°   |   d = a + b</text>
+          </svg>
+        </div>
+
+        <!-- SVG 3: Quadrilateral interior & exterior -->
+        <div class="svg-wrap">
+          <div class="svg-title">(3) Quadrilateral <span class="zh">(四边形)</span>: p+q+r+s=360°</div>
+          <svg width="240" height="160" viewBox="0 0 240 160" role="img" aria-label="Quadrilateral showing interior angles p, q, r, s and exterior angle e">
+            <line x1="30" y1="122" x2="225" y2="122" stroke="#334155" stroke-width="2"/>
+            <polygon points="40,122 65,36 168,46 155,122" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+            <text x="53" y="114" font-size="12" font-weight="800" fill="#0f766e">p</text>
+            <text x="72" y="54" font-size="12" font-weight="800" fill="#0f766e">q</text>
+            <text x="148" y="61" font-size="12" font-weight="800" fill="#0f766e">r</text>
+            <text x="136" y="114" font-size="12" font-weight="800" fill="#0f766e">s</text>
+            <path d="M 173 122 A 18 18 0 0 0 158 104" fill="none" stroke="#be123c" stroke-width="2.2"/>
+            <text x="176" y="109" font-size="12" font-weight="800" fill="#be123c">e</text>
+            <text x="120" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">p+q+r+s = 360°  |  s+e = 180°</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 1: Polygon Diagonal Explorer -->
+      <div class="widget-card">
+        <strong style="color:var(--primary);">Interactive Widget 1: Polygon Diagonal Explorer <span class="zh">(多边形对角线探索器)</span></strong>
+        <div class="widget-controls">
+          <label for="polySlider">Number of sides (n):</label>
+          <input type="range" id="polySlider" min="3" max="10" value="5">
+          <span class="badge" id="polyBadge">n = 5 • Pentagon (五边形)</span>
+        </div>
+        <div class="widget-output widget-flex">
+          <div id="polyInfo" style="flex:1;min-width:210px;"></div>
+          <svg id="polySvg" width="160" height="160" viewBox="0 0 160 160"></svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 2: Triangle Angle Calculator -->
+      <div class="widget-card teal">
+        <strong style="color:var(--teal);">Interactive Widget 2: Triangle Angle Calculator <span class="zh">(三角形角度计算器)</span></strong>
+        <div class="widget-controls">
+          <label for="triA">Angle A (°):</label>
+          <input type="number" id="triA" min="1" max="178" value="60">
+          <label for="triB">Angle B (°):</label>
+          <input type="number" id="triB" min="1" max="178" value="60">
+        </div>
+        <div class="widget-output" id="triOutput"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge amber">Word Link</span> Trilingual Vocabulary Table <span class="zh">(三语词汇表)</span></h2>
+      <table class="vocab-table">
+        <thead>
+          <tr><th>English</th><th>Chinese <span class="zh">(中文)</span></th><th>Bahasa Melayu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>polygon</td><td>多边形</td><td>poligon</td></tr>
+          <tr><td>vertex / vertices</td><td>顶点</td><td>bucu</td></tr>
+          <tr><td>diagonal</td><td>对角线</td><td>pepenjuru</td></tr>
+          <tr><td>equilateral triangle</td><td>等边三角形</td><td>segi tiga sama sisi</td></tr>
+          <tr><td>isosceles triangle</td><td>等腰三角形</td><td>segi tiga sama kaki</td></tr>
+          <tr><td>scalene triangle</td><td>不等边三角形</td><td>segi tiga tak sama kaki</td></tr>
+          <tr><td>axis of symmetry</td><td>对称轴</td><td>paksi simetri</td></tr>
+          <tr><td>interior angle</td><td>内角</td><td>sudut pedalaman</td></tr>
+          <tr><td>exterior angle</td><td>外角</td><td>sudut peluaran</td></tr>
+          <tr><td>quadrilateral</td><td>四边形</td><td>sisi empat</td></tr>
+          <tr><td>square</td><td>正方形</td><td>segi empat sama</td></tr>
+          <tr><td>rectangle</td><td>长方形</td><td>segi empat tepat</td></tr>
+          <tr><td>parallelogram</td><td>平行四边形</td><td>segi empat selari</td></tr>
+          <tr><td>rhombus</td><td>菱形</td><td>rombus</td></tr>
+          <tr><td>trapezium</td><td>梯形</td><td>trapezium</td></tr>
+          <tr><td>kite</td><td>筝形</td><td>lelayang</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
+  <section id="tab-quiz" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="qBarScore">0</strong></span>
+        <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+        <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+      </div>
+      <button class="btn btn-rose" id="resetQuizBtn" style="padding:6px 12px;font-size:0.8rem;">Reset Quiz <span class="zh">(重置测验)</span></button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All <span class="zh">(全部)</span></button>
+        <button class="filter-btn" data-filter="9.1">9.1 Polygons</button>
+        <button class="filter-btn" data-filter="9.2-prop">9.2 Triangle Properties</button>
+        <button class="filter-btn" data-filter="9.2-ang">9.2 Triangle Angles</button>
+        <button class="filter-btn" data-filter="9.3">9.3 Quadrilaterals</button>
+      </div>
+      <button class="btn btn-teal" id="startQuizSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="quizSessionBanner" class="session-banner" style="display:none;">
+      <span id="quizSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitQuizSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 40</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
+  <section id="tab-word" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="wBarScore">0</strong></span>
+        <span>Answered: <strong id="wBarAnswered">0</strong> / 20</span>
+        <span>Remaining: <strong id="wBarRemaining">20</strong></span>
+      </div>
+      <button class="btn btn-teal" id="startWordSessionBtn" style="padding:6px 12px;font-size:0.8rem;">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="wordSessionBanner" class="session-banner" style="display:none;">
+      <span id="wordSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitWordSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 20</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <h2 style="margin-top:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark color themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese Terms <span class="zh">(显示中文)</span></strong>
+          <span>Toggle Chinese translations in brackets across the entire app.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Effects <span class="zh">(音效反馈)</span></strong>
+          <span>Play a gentle Web Audio API chime when answering correctly.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all saved quiz answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom In-Page Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved quiz answers, streaks, stickers, and mistakes from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 60 MATHEMATICALLY VERIFIED QUESTIONS (Q1–Q40 Quiz, Q41–Q60 Word)
+// ============================================================
+const QUESTIONS = [
+  // --- 9.1 Polygons (Q1–Q10) ---
+  { id: 1, subtopic: "9.1", type: "quiz", prompt: "What is the name of a polygon with 6 sides?", prompt_zh: "有 6 条边的多边形叫什么？",
+    options: ["Hexagon (六边形)", "Pentagon (五边形)", "Heptagon (七边形)", "Octagon (八边形)"], answer: 0,
+    explanation: "A 6-sided polygon is a hexagon (六边形).",
+    hints: ["Pentagon = 5 sides.", "Hexagon = 6 sides."] },
+  { id: 2, subtopic: "9.1", type: "quiz", prompt: "How many vertices does an octagon have?", prompt_zh: "八边形有多少个顶点？",
+    options: ["8", "6", "7", "10"], answer: 0,
+    explanation: "In any polygon, number of vertices = number of sides = 8.",
+    hints: ["Octagon means 8 sides.", "Vertices = sides."] },
+  { id: 3, subtopic: "9.1", type: "quiz", prompt: "How many diagonals does a triangle have?", prompt_zh: "三角形有多少条对角线？",
+    options: ["0", "1", "2", "3"], answer: 0,
+    explanation: "3(3 − 3)/2 = 0 diagonals.",
+    hints: ["Use n(n − 3)/2 with n = 3."] },
+  { id: 4, subtopic: "9.1", type: "quiz", prompt: "How many diagonals does a pentagon (n = 5) have?", prompt_zh: "五边形有多少条对角线？",
+    options: ["5", "4", "6", "9"], answer: 0,
+    explanation: "5(5 − 3)/2 = 5 × 2 / 2 = 5.",
+    hints: ["n = 5.", "Compute 5 × (5 − 3) ÷ 2."] },
+  { id: 5, subtopic: "9.1", type: "quiz", prompt: "How many diagonals does a hexagon (n = 6) have?", prompt_zh: "六边形有多少条对角线？",
+    options: ["9", "6", "12", "14"], answer: 0,
+    explanation: "6(6 − 3)/2 = 6 × 3 / 2 = 9.",
+    hints: ["Substitute n = 6 into n(n − 3)/2."] },
+  { id: 6, subtopic: "9.1", type: "quiz", prompt: "What is the name of a 7-sided polygon?", prompt_zh: "7 边形叫什么？",
+    options: ["Heptagon (七边形)", "Hexagon (六边形)", "Nonagon (九边形)", "Decagon (十边形)"], answer: 0,
+    explanation: "A 7-sided polygon is a heptagon (七边形).",
+    hints: ["Hepta = 7."] },
+  { id: 7, subtopic: "9.1", type: "quiz", prompt: "How many diagonals does an octagon (n = 8) have?", prompt_zh: "八边形有多少条对角线？",
+    options: ["20", "14", "16", "27"], answer: 0,
+    explanation: "8(8 − 3)/2 = 8 × 5 / 2 = 20.",
+    hints: ["8 − 3 = 5.", "8 × 5 ÷ 2."] },
+  { id: 8, subtopic: "9.1", type: "quiz", prompt: "How many sides does a nonagon have?", prompt_zh: "九边形有多少条边？",
+    options: ["9", "8", "10", "7"], answer: 0,
+    explanation: "A nonagon (九边形) has 9 sides.",
+    hints: ["Think of the Chinese name 九边形."] },
+  { id: 9, subtopic: "9.1", type: "quiz", prompt: "How many diagonals does a decagon (n = 10) have?", prompt_zh: "十边形有多少条对角线？",
+    options: ["35", "27", "30", "40"], answer: 0,
+    explanation: "10(10 − 3)/2 = 10 × 7 / 2 = 35.",
+    hints: ["10 − 3 = 7.", "10 × 7 ÷ 2."] },
+  { id: 10, subtopic: "9.1", type: "quiz", prompt: "If a polygon has 14 diagonals, how many sides does it have?", prompt_zh: "若一个多边形有 14 条对角线，它有多少条边？",
+    options: ["7 (Heptagon)", "6 (Hexagon)", "8 (Octagon)", "9 (Nonagon)"], answer: 0,
+    explanation: "7(7 − 3)/2 = 7 × 4 / 2 = 14.",
+    hints: ["Test n = 7 in n(n − 3)/2."] },
+
+  // --- 9.2 Triangle Properties & Symmetry (Q11–Q20) ---
+  { id: 11, subtopic: "9.2-prop", type: "quiz", prompt: "How many axes of symmetry does an equilateral triangle have?", prompt_zh: "等边三角形有多少条对称轴？",
+    options: ["3", "1", "0", "2"], answer: 0,
+    explanation: "An equilateral triangle has 3 equal sides and 3 axes of symmetry.",
+    hints: ["Every vertex has a line of symmetry to the opposite midpoint."] },
+  { id: 12, subtopic: "9.2-prop", type: "quiz", prompt: "How many axes of symmetry does an isosceles triangle have?", prompt_zh: "等腰三角形有多少条对称轴？",
+    options: ["1", "3", "0", "2"], answer: 0,
+    explanation: "An isosceles triangle has 1 axis of symmetry.",
+    hints: ["Only the vertex between the two equal sides splits it evenly."] },
+  { id: 13, subtopic: "9.2-prop", type: "quiz", prompt: "How many axes of symmetry does a scalene triangle have?", prompt_zh: "不等边三角形有多少条对称轴？",
+    options: ["0", "1", "2", "3"], answer: 0,
+    explanation: "A scalene triangle has no equal sides and 0 axes of symmetry.",
+    hints: ["All three sides have different lengths."] },
+  { id: 14, subtopic: "9.2-prop", type: "quiz", prompt: "A triangle has angles 60°, 60°, 60°. What type of triangle is it?", prompt_zh: "三角形的角为 60°、60°、60°，它是什么三角形？",
+    options: ["Equilateral (等边)", "Isosceles only", "Right-angled", "Obtuse-angled"], answer: 0,
+    explanation: "All three angles are 60°, so it is an equilateral triangle.",
+    hints: ["All angles are equal."] },
+  { id: 15, subtopic: "9.2-prop", type: "quiz", prompt: "A triangle has angles 100°, 40°, 40°. Classify it by angle.", prompt_zh: "三角形的角为 100°、40°、40°，按角分类是什么三角形？",
+    options: ["Obtuse-angled (钝角)", "Acute-angled (锐角)", "Right-angled (直角)", "Equilateral (等边)"], answer: 0,
+    explanation: "One angle is 100° (> 90°), so it is obtuse-angled.",
+    hints: ["Look at the largest angle: 100°."] },
+  { id: 16, subtopic: "9.2-prop", type: "quiz", prompt: "A triangle has angles 90°, 45°, 45°. Classify it by angle AND side.", prompt_zh: "角为 90°、45°、45° 的三角形按角和边如何分类？",
+    options: ["Right-angled isosceles (直角等腰)", "Acute scalene", "Obtuse isosceles", "Equilateral"], answer: 0,
+    explanation: "It has a 90° angle (right-angled) and two equal 45° angles (isosceles).",
+    hints: ["90° means right-angled.", "Two 45° angles means two equal sides."] },
+  { id: 17, subtopic: "9.2-prop", type: "quiz", prompt: "A triangle has angles 55°, 65°, 60°. Classify it by angle.", prompt_zh: "角为 55°、65°、60° 的三角形按角分类是什么三角形？",
+    options: ["Acute-angled (锐角)", "Right-angled (直角)", "Obtuse-angled (钝角)", "Equilateral (等边)"], answer: 0,
+    explanation: "All three angles are less than 90°, so it is acute-angled.",
+    hints: ["Every angle is < 90°."] },
+  { id: 18, subtopic: "9.2-prop", type: "quiz", prompt: "Which triangle has all three sides of different lengths?", prompt_zh: "哪一种三角形的三条边长度都不同？",
+    options: ["Scalene triangle (不等边)", "Isosceles triangle (等腰)", "Equilateral triangle (等边)", "Regular triangle"], answer: 0,
+    explanation: "A scalene triangle has 3 unequal sides.",
+    hints: ["Recall the meaning of 不等边."] },
+  { id: 19, subtopic: "9.2-prop", type: "quiz", prompt: "In an isosceles triangle, the two base angles are always:", prompt_zh: "在等腰三角形中，两个底角总是：",
+    options: ["Equal (相等)", "90° each", "Complementary", "Supplementary"], answer: 0,
+    explanation: "Angles opposite the two equal sides are equal.",
+    hints: ["Think of symmetry."] },
+  { id: 20, subtopic: "9.2-prop", type: "quiz", prompt: "Can a triangle have two right angles (90°)?", prompt_zh: "一个三角形可以有两个直角（90°）吗？",
+    options: ["No, sum would exceed 180°", "Yes, if it is large", "Yes, if isosceles", "Yes, if scalene"], answer: 0,
+    explanation: "90° + 90° = 180°, leaving 0° for the third angle.",
+    hints: ["Interior angle sum of a triangle is 180°."] },
+
+  // --- 9.2 Triangle Interior & Exterior Angles (Q21–Q30) ---
+  { id: 21, subtopic: "9.2-ang", type: "quiz", prompt: "What is the sum of the interior angles of any triangle?", prompt_zh: "任意三角形的内角和是多少？",
+    options: ["180°", "360°", "90°", "270°"], answer: 0,
+    explanation: "Interior angles of a triangle always sum to 180°.",
+    hints: ["Equal to a straight line angle."] },
+  { id: 22, subtopic: "9.2-ang", type: "quiz", prompt: "Two angles of a triangle are 50° and 70°. Find the third angle.", prompt_zh: "三角形两个角是 50° 和 70°，求第三个角。",
+    options: ["60°", "50°", "70°", "80°"], answer: 0,
+    explanation: "180° − 50° − 70° = 60°.",
+    hints: ["50 + 70 = 120.", "180 − 120."] },
+  { id: 23, subtopic: "9.2-ang", type: "quiz", prompt: "The exterior angle of a triangle is equal to:", prompt_zh: "三角形的一个外角等于：",
+    options: ["Sum of the two opposite interior angles", "90°", "Sum of all three interior angles", "180°"], answer: 0,
+    explanation: "d = a + b (sum of the two opposite interior angles).",
+    hints: ["Think of c + d = 180° and a + b + c = 180°."] },
+  { id: 24, subtopic: "9.2-ang", type: "quiz", prompt: "Two opposite interior angles of a triangle are 79° and 28°. Find the exterior angle x.", prompt_zh: "三角形的两个不相邻内角为 79° 和 28°，求外角 x。",
+    options: ["107°", "73°", "117°", "97°"], answer: 0,
+    explanation: "x = 79° + 28° = 107°.",
+    hints: ["Add the two opposite interior angles."] },
+  { id: 25, subtopic: "9.2-ang", type: "quiz", prompt: "If an exterior angle of a triangle is 129°, find its adjacent interior angle.", prompt_zh: "三角形的一个外角为 129°，求其相邻内角。",
+    options: ["51°", "61°", "41°", "129°"], answer: 0,
+    explanation: "180° − 129° = 51°.",
+    hints: ["Interior + adjacent exterior = 180°."] },
+  { id: 26, subtopic: "9.2-ang", type: "quiz", prompt: "In an isosceles triangle, the vertex angle is 40°. Find each base angle.", prompt_zh: "等腰三角形顶角为 40°，求每个底角。",
+    options: ["70°", "140°", "50°", "60°"], answer: 0,
+    explanation: "(180° − 40°) ÷ 2 = 140° ÷ 2 = 70°.",
+    hints: ["180 − 40 = 140.", "Divide equally by 2."] },
+  { id: 27, subtopic: "9.2-ang", type: "quiz", prompt: "In a right-angled triangle, one acute angle is 37°. Find the other acute angle.", prompt_zh: "直角三角形一个锐角为 37°，求另一个锐角。",
+    options: ["53°", "63°", "43°", "143°"], answer: 0,
+    explanation: "90° − 37° = 53°.",
+    hints: ["The two acute angles sum to 90°."] },
+  { id: 28, subtopic: "9.2-ang", type: "quiz", prompt: "An exterior angle of a triangle is 144°, and one opposite interior angle is 66°. Find the other opposite interior angle.", prompt_zh: "三角形外角为 144°，一个不相邻内角为 66°，求另一个。",
+    options: ["78°", "68°", "88°", "36°"], answer: 0,
+    explanation: "144° − 66° = 78°.",
+    hints: ["Exterior = opp1 + opp2."] },
+  { id: 29, subtopic: "9.2-ang", type: "quiz", prompt: "An equilateral triangle has exterior angle x at each vertex. Find x.", prompt_zh: "等边三角形每个顶点的外角 x 是多少？",
+    options: ["120°", "60°", "90°", "150°"], answer: 0,
+    explanation: "180° − 60° = 120°.",
+    hints: ["Each interior angle is 60°."] },
+  { id: 30, subtopic: "9.2-ang", type: "quiz", prompt: "The interior angles of a triangle are in the ratio 1 : 2 : 3. Find the largest angle.", prompt_zh: "三角形三个内角之比为 1 : 2 : 3，求最大角。",
+    options: ["90°", "60°", "120°", "45°"], answer: 0,
+    explanation: "1 + 2 + 3 = 6 parts → 180° ÷ 6 = 30° → largest = 3 × 30° = 90°.",
+    hints: ["Sum of parts = 6.", "180 ÷ 6 = 30°."] },
+
+  // --- 9.3 Quadrilateral Properties & Angles (Q31–Q40) ---
+  { id: 31, subtopic: "9.3", type: "quiz", prompt: "What is the sum of the interior angles of any quadrilateral?", prompt_zh: "任意四边形的内角和是多少？",
+    options: ["360°", "180°", "540°", "270°"], answer: 0,
+    explanation: "A quadrilateral splits into 2 triangles: 2 × 180° = 360°.",
+    hints: ["Two triangles inside a quadrilateral."] },
+  { id: 32, subtopic: "9.3", type: "quiz", prompt: "In a parallelogram, opposite angles are:", prompt_zh: "平行四边形的对角关系是：",
+    options: ["Equal (相等)", "Sum to 90°", "Sum to 360°", "Unrelated"], answer: 0,
+    explanation: "Opposite angles in a parallelogram are always equal.",
+    hints: ["p = r, q = s."] },
+  { id: 33, subtopic: "9.3", type: "quiz", prompt: "Three angles of a quadrilateral are 80°, 52°, and 145°. Find the fourth angle y.", prompt_zh: "四边形三个角为 80°、52° 和 145°，求第四个角 y。",
+    options: ["83°", "93°", "73°", "103°"], answer: 0,
+    explanation: "80 + 52 + 145 = 277° → y = 360° − 277° = 83°.",
+    hints: ["Sum = 360°.", "360 − 277."] },
+  { id: 34, subtopic: "9.3", type: "quiz", prompt: "Which quadrilateral has all 4 sides equal AND all 4 angles equal to 90°?", prompt_zh: "哪种四边形四边相等且四角都是 90°？",
+    options: ["Square (正方形)", "Rhombus (菱形)", "Rectangle (长方形)", "Parallelogram (平行四边形)"], answer: 0,
+    explanation: "A square has 4 equal sides and 4 right angles.",
+    hints: ["A rhombus doesn't need 90° angles."] },
+  { id: 35, subtopic: "9.3", type: "quiz", prompt: "Which quadrilateral has only ONE pair of parallel opposite sides?", prompt_zh: "哪种四边形只有一对平行对边？",
+    options: ["Trapezium (梯形)", "Parallelogram (平行四边形)", "Rhombus (菱形)", "Rectangle (长方形)"], answer: 0,
+    explanation: "A trapezium (梯形) has exactly one pair of parallel sides.",
+    hints: ["Parallelogram has two pairs."] },
+  { id: 36, subtopic: "9.3", type: "quiz", prompt: "In a parallelogram, one angle is 42°. Find its adjacent angle.", prompt_zh: "平行四边形一个角为 42°，求其邻角。",
+    options: ["138°", "42°", "48°", "148°"], answer: 0,
+    explanation: "Adjacent angles in a parallelogram sum to 180°: 180° − 42° = 138°.",
+    hints: ["Co-interior angles sum to 180°."] },
+  { id: 37, subtopic: "9.3", type: "quiz", prompt: "Which quadrilateral has 4 equal sides, opposite sides parallel, and diagonals intersecting at 90°?", prompt_zh: "哪种四边形四边相等、对边平行且对角线互相垂直？",
+    options: ["Rhombus (菱形)", "Rectangle (长方形)", "Trapezium (梯形)", "Parallelogram (general)"], answer: 0,
+    explanation: "A rhombus (菱形) has all 4 sides equal and perpendicular diagonals.",
+    hints: ["Think of a tilted square."] },
+  { id: 38, subtopic: "9.3", type: "quiz", prompt: "A kite has two pairs of equal adjacent sides. How many axes of symmetry does a typical kite have?", prompt_zh: "筝形有两对相等邻边，它通常有多少条对称轴？",
+    options: ["1", "2", "4", "0"], answer: 0,
+    explanation: "A kite has 1 axis of symmetry along its main diagonal.",
+    hints: ["Along the line joining the vertices between equal sides."] },
+  { id: 39, subtopic: "9.3", type: "quiz", prompt: "In a quadrilateral, an exterior angle is 100°. Find the adjacent interior angle.", prompt_zh: "四边形的一个外角为 100°，求其相邻内角。",
+    options: ["80°", "100°", "260°", "90°"], answer: 0,
+    explanation: "Interior + adjacent exterior = 180° → 180° − 100° = 80°.",
+    hints: ["180° − 100°."] },
+  { id: 40, subtopic: "9.3", type: "quiz", prompt: "In a rectangle, each diagonal divides it into two congruent:", prompt_zh: "长方形的一条对角线把它分成两个全等的：",
+    options: ["Right-angled triangles", "Equilateral triangles", "Obtuse triangles", "Squares"], answer: 0,
+    explanation: "Each corner of a rectangle is 90°, so the diagonal creates two right-angled triangles.",
+    hints: ["Every corner is 90°."] },
+
+  // --- Word Problems / 应用题 (Q41–Q60) ---
+  { id: 41, subtopic: "word", type: "word", prompt: "In Example 4 (textbook), QST is an isosceles triangle with ∠QST = 50° and ∠SQT = 50°. Find ∠QTS.", prompt_zh: "课本例4：等腰 △QST 中，∠QST = 50°，∠SQT = 50°，求 ∠QTS。",
+    options: ["80°", "100°", "60°", "50°"], answer: 0,
+    explanation: "∠QTS = 180° − 50° − 50° = 80°.",
+    hints: ["Sum of interior angles = 180°.", "180 − 100."] },
+  { id: 42, subtopic: "word", type: "word", prompt: "Continuing Q41: Exterior angle ∠QTS = 80° equals y + 46°. Find y.", prompt_zh: "承上题：外角 ∠QTS = 80° 等于 y + 46°，求 y。",
+    options: ["34°", "44°", "24°", "126°"], answer: 0,
+    explanation: "y = 80° − 46° = 34°.",
+    hints: ["y + 46° = 80°."] },
+  { id: 43, subtopic: "word", type: "word", prompt: "PQR is a straight line with exterior angle 118° at Q. Inside triangle PQS, ∠P = 50°. Find ∠PSQ.", prompt_zh: "PQR 为直线，Q 点外角为 118°。△PQS 内 ∠P = 50°，求 ∠PSQ。",
+    options: ["68°", "62°", "58°", "78°"], answer: 0,
+    explanation: "Exterior angle 118° = 50° + ∠PSQ → ∠PSQ = 68°.",
+    hints: ["Use exterior angle = sum of two opposite interior angles."] },
+  { id: 44, subtopic: "word", type: "word", prompt: "In Example 5(a), PST is a straight line with exterior angle 100° at S. Other angles of quadrilateral PQRS are 52° and 145°. Find interior angle y at R.", prompt_zh: "例5(a)：直线 PST 在 S 点外角为 100°，四边形 PQRS 其余两角为 52° 和 145°，求 R 点内角 y。",
+    options: ["83°", "93°", "73°", "103°"], answer: 0,
+    explanation: "x = 180° − 100° = 80°; y = 360° − (80° + 52° + 145°) = 83°.",
+    hints: ["Find x = 180° − 100°.", "Subtract 80 + 52 + 145 from 360°."] },
+  { id: 45, subtopic: "word", type: "word", prompt: "In Example 5(b), PQRS is a parallelogram with ∠P = 42°. Find the adjacent interior angle y at Q.", prompt_zh: "例5(b)：平行四边形 PQRS 中 ∠P = 42°，求邻角 y。",
+    options: ["138°", "42°", "48°", "148°"], answer: 0,
+    explanation: "Opposite angle x = 42°, adjacent angle y = 180° − 42° = 138°.",
+    hints: ["Co-interior angles sum to 180°."] },
+  { id: 46, subtopic: "word", type: "word", prompt: "In Example 6, PQRU is a square and QRSV is a parallelogram with PVR a straight line. What is ∠QRV (diagonal of the square)?", prompt_zh: "例6：PQRU 为正方形，对角线分割直角，求 ∠QRV。",
+    options: ["45°", "90°", "60°", "30°"], answer: 0,
+    explanation: "The diagonal bisects the 90° corner: 90° ÷ 2 = 45°.",
+    hints: ["Half of 90°."] },
+  { id: 47, subtopic: "word", type: "word", prompt: "Continuing Q46: In parallelogram QRSV, ∠VSR = 72°. Find ∠QVS.", prompt_zh: "承上题：平行四边形 QRSV 中 ∠VSR = 72°，求 ∠QVS。",
+    options: ["108°", "72°", "118°", "98°"], answer: 0,
+    explanation: "∠QVS = 180° − 72° = 108°.",
+    hints: ["Adjacent angles in a parallelogram sum to 180°."] },
+  { id: 48, subtopic: "word", type: "word", prompt: "Continuing Q47: Since ∠QVS = 108° and x = 45°, find ∠QVR.", prompt_zh: "承上题：∠QVS = 108° 且 x = 45°，求 ∠QVR。",
+    options: ["63°", "53°", "73°", "45°"], answer: 0,
+    explanation: "∠QVR = 108° − 45° = 63°.",
+    hints: ["108° − 45°."] },
+  { id: 49, subtopic: "word", type: "word", prompt: "Continuing Q48: PVR is a straight line and ∠QVR = 63°. Find exterior angle y = ∠PVQ.", prompt_zh: "承上题：PVR 为直线且 ∠QVR = 63°，求外角 y。",
+    options: ["117°", "107°", "127°", "63°"], answer: 0,
+    explanation: "y = 180° − 63° = 117°.",
+    hints: ["180° − 63°."] },
+  { id: 50, subtopic: "word", type: "word", prompt: "In a quadrilateral, the four interior angles are x, 2x, 3x, and 4x. Find x.", prompt_zh: "四边形四个内角为 x、2x、3x 和 4x，求 x。",
+    options: ["36°", "18°", "30°", "40°"], answer: 0,
+    explanation: "10x = 360° → x = 36°.",
+    hints: ["Sum = 10x.", "360° ÷ 10."] },
+  { id: 51, subtopic: "word", type: "word", prompt: "In Self Practice 9.3b(1), PQT is a straight line with exterior angle 68° at Q. Other angles of quadrilateral PQRS are 115° and 118°. Find the fourth interior angle.", prompt_zh: "练习 9.3b(1)：PQT 为直线，Q 点外角 68°，四边形其余两角 115° 和 118°，求第四个内角。",
+    options: ["15°", "25°", "35°", "45°"], answer: 0,
+    explanation: "Interior at Q = 180° − 68° = 112°. Fourth angle = 360° − (112 + 115 + 118) = 360° − 345° = 15°.",
+    hints: ["Interior at Q = 112°.", "112 + 115 + 118 = 345°."] },
+  { id: 52, subtopic: "word", type: "word", prompt: "A regular polygon has 10 sides (decagon). How many triangles can be formed by drawing all diagonals from ONE vertex?", prompt_zh: "从一个顶点出发画十边形的所有对角线，可分成多少个三角形？",
+    options: ["8", "7", "9", "10"], answer: 0,
+    explanation: "Always (n − 2) triangles: 10 − 2 = 8.",
+    hints: ["Formula: n − 2."] },
+  { id: 53, subtopic: "word", type: "word", prompt: "Using Q52, what is the sum of the interior angles of a decagon (10-sided polygon)?", prompt_zh: "承上题，十边形的内角和是多少度？",
+    options: ["1440°", "1260°", "1080°", "1800°"], answer: 0,
+    explanation: "8 × 180° = 1440°.",
+    hints: ["8 triangles × 180°."] },
+  { id: 54, subtopic: "word", type: "word", prompt: "A square tile is cut along a diagonal into two triangles. Find the acute angles of each triangle.", prompt_zh: "正方形瓷砖沿对角线剪成两个三角形，每个三角形的锐角是多少度？",
+    options: ["45° and 45°", "30° and 60°", "40° and 50°", "60° and 60°"], answer: 0,
+    explanation: "Right-angled isosceles triangle: 90°, 45°, 45°.",
+    hints: ["Each corner of a square is 90°."] },
+  { id: 55, subtopic: "word", type: "word", prompt: "A rhombus has one interior angle of 62°. Find its opposite angle.", prompt_zh: "菱形一个内角为 62°，求其对角。",
+    options: ["62°", "118°", "28°", "90°"], answer: 0,
+    explanation: "Opposite angles of a rhombus are equal: 62°.",
+    hints: ["Same property as a parallelogram."] },
+  { id: 56, subtopic: "word", type: "word", prompt: "Continuing Q55: Find the angle adjacent to 62° in the same rhombus.", prompt_zh: "承上题：求同一菱形中与 62° 相邻的内角。",
+    options: ["118°", "62°", "128°", "108°"], answer: 0,
+    explanation: "180° − 62° = 118°.",
+    hints: ["Adjacent angles sum to 180°."] },
+  { id: 57, subtopic: "word", type: "word", prompt: "A trapezium has two parallel sides. The angles on the same non-parallel leg are 75° and y. Find y.", prompt_zh: "梯形同一非平行腰上的两个内角为 75° 和 y，求 y。",
+    options: ["105°", "75°", "95°", "115°"], answer: 0,
+    explanation: "Co-interior angles between parallel sides sum to 180°: 180° − 75° = 105°.",
+    hints: ["180° − 75°."] },
+  { id: 58, subtopic: "word", type: "word", prompt: "A kite has angles 110°, 90°, 90°, and x. Find x.", prompt_zh: "筝形四个内角为 110°、90°、90° 和 x，求 x。",
+    options: ["70°", "80°", "60°", "90°"], answer: 0,
+    explanation: "360° − (110 + 90 + 90) = 360° − 290° = 70°.",
+    hints: ["Sum of interior angles of a kite = 360°."] },
+  { id: 59, subtopic: "word", type: "word", prompt: "Four isosceles triangles are arranged inside a corner of a right-angled triangle. If each base angle equals y and the top acute angle is 20°, find the sum of the other two angles in that triangle.", prompt_zh: "一个三角形顶角为 20°，求另外两个角之和。",
+    options: ["160°", "140°", "180°", "80°"], answer: 0,
+    explanation: "180° − 20° = 160°.",
+    hints: ["Sum of interior angles = 180°."] },
+  { id: 60, subtopic: "word", type: "word", prompt: "A polygon has 9 sides (nonagon). How many MORE diagonals does it have compared to a hexagon (6 sides)?", prompt_zh: "九边形比六边形多多少条对角线？",
+    options: ["18", "15", "21", "9"], answer: 0,
+    explanation: "Nonagon = 9(6)/2 = 27 diagonals. Hexagon = 6(3)/2 = 9 diagonals. 27 − 9 = 18.",
+    hints: ["Nonagon diagonals = 27.", "Hexagon diagonals = 9.", "27 − 9."] }
+];
+
+// ============================================================
+// 6 UNLOCKABLE INLINE SVG STICKER BADGES
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "First Correct (初试锋芒)", desc: "Solve 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#059669"/>`,
+    check: (s, st) => st.correct >= 1 },
+  { id: "poly", title: "Polygon Starter (多边形新手)", desc: "Solve 5+ in 9.1 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><polygon points="24,11 35,19 31,33 17,33 13,19" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+    check: (s, st) => st.c91 >= 5 },
+  { id: "tri", title: "Triangle Master (三角形大师)", desc: "Solve 8+ in 9.2 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><polygon points="24,11 36,33 12,33" fill="none" stroke="#059669" stroke-width="2.5"/>`,
+    check: (s, st) => st.c92 >= 8 },
+  { id: "quad", title: "Quad Pro (四边形达人)", desc: "Solve 5+ in 9.3 correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><rect x="14" y="14" width="20" height="20" rx="2" fill="none" stroke="#d97706" stroke-width="2.5"/>`,
+    check: (s, st) => st.c93 >= 5 },
+  { id: "word", title: "Word Problem Hero (应用题英雄)", desc: "Solve 5+ Word Problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: (s, st) => st.wordCorrect >= 5 },
+  { id: "legend", title: "60-Q Legend (满贯传奇)", desc: "Solve 40+ questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">60Q</text>`,
+    check: (s, st) => st.correct >= 40 }
+];
+
+// ============================================================
+// INTERACTIVE MINI-WIDGET 1: Polygon Diagonal Explorer
+// ============================================================
+const POLY_NAMES = {
+  3: ["Triangle", "三角形"], 4: ["Quadrilateral", "四边形"], 5: ["Pentagon", "五边形"],
+  6: ["Hexagon", "六边形"], 7: ["Heptagon", "七边形"], 8: ["Octagon", "八边形"],
+  9: ["Nonagon", "九边形"], 10: ["Decagon", "十边形"]
+};
+function updatePolyWidget(nVal) {
+  const n = Math.max(3, Math.min(10, parseInt(nVal, 10) || 5));
+  const [en, zh] = POLY_NAMES[n];
+  const diag = (n * (n - 3)) / 2;
+  document.getElementById("polyBadge").innerHTML = `n = ${n} • ${en} <span class="zh">(${zh})</span>`;
+  document.getElementById("polyInfo").innerHTML = `
+    <div><strong>Polygon <span class="zh">(多边形)</span>:</strong> ${en} <span class="zh">(${zh})</span></div>
+    <div><strong>Sides &amp; Vertices <span class="zh">(边数与顶点数)</span>:</strong> ${n}</div>
+    <div><strong>Formula:</strong> <code>n(n − 3) / 2 = ${n}(${n} − 3) / 2 = ${n * (n - 3)} / 2 = <strong>${diag}</strong></code></div>
+    <div><strong>Total Diagonals <span class="zh">(对角线总数)</span>:</strong> <strong>${diag}</strong></div>
+  `;
+
+  // Draw regular n-gon with all diagonals
+  const cx = 80, cy = 80, r = 64;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
+    pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
+  }
+  let diagLines = "";
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 2; j < n; j++) {
+      if (i === 0 && j === n - 1) continue;
+      diagLines += `<line x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${pts[j][0].toFixed(1)}" y2="${pts[j][1].toFixed(1)}" stroke="#059669" stroke-width="1.4" opacity="0.65"/>`;
+    }
+  }
+  const polyPts = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const dots = pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#0f766e"/>`).join("");
+  document.getElementById("polySvg").innerHTML = `
+    ${diagLines}
+    <polygon points="${polyPts}" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+    ${dots}
+  `;
+}
+
+// ============================================================
+// INTERACTIVE MINI-WIDGET 2: Triangle Angle Calculator
+// ============================================================
+function updateTriWidget() {
+  const a = parseFloat(document.getElementById("triA").value);
+  const b = parseFloat(document.getElementById("triB").value);
+  const out = document.getElementById("triOutput");
+  if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0 || a + b >= 180) {
+    out.innerHTML = `<span style="color:var(--rose);font-weight:700;">Please enter two positive angles with A + B &lt; 180°.</span>`;
+    return;
+  }
+  const c = 180 - a - b;
+  const extC = a + b;
+  const maxAng = Math.max(a, b, c);
+  let byAng = "Acute-angled (锐角三角形)";
+  if (Math.abs(maxAng - 90) < 0.001) byAng = "Right-angled (直角三角形)";
+  else if (maxAng > 90) byAng = "Obtuse-angled (钝角三角形)";
+
+  let bySide = "Scalene (不等边三角形)";
+  if (a === b && b === c) bySide = "Equilateral (等边三角形)";
+  else if (a === b || b === c || a === c) bySide = "Isosceles (等腰三角形)";
+
+  out.innerHTML = `
+    <div><strong>Angle C = 180° − ${a}° − ${b}° = <code>${c}°</code></strong></div>
+    <div><strong>Exterior angle at C = A + B = <code>${extC}°</code></strong></div>
+    <div><strong>Classification:</strong> <span class="badge teal">${byAng}</span> <span class="badge">${bySide}</span></div>
+  `;
+}
+
+// ============================================================
+// WEB AUDIO API CHIME
+// ============================================================
+function playChime() {
+  if (!state.settings.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.24);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE ('f1_math_ch9_state_v1')
+// ============================================================
+const STORAGE_KEY = "f1_math_ch9_state_v1";
+const defaultState = {
+  answers: {},
+  hintLevel: {},
+  mistakes: {},
+  streak: 0,
+  bestStreak: 0,
+  settings: { bilingual: true, dark: false, sound: false }
+};
+let state = loadState();
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0, quizSessionIds: null, wordSessionIds: null };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getStats() {
+  const ids = Object.keys(state.answers).map(Number);
+  const answered = ids.length;
+  const correct = ids.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && state.answers[id] === q.answer;
+  }).length;
+  const qAnswered = QUESTIONS.filter(q => q.type === "quiz" && state.answers[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => q.type === "quiz" && state.answers[q.id] === q.answer).length;
+  const wAnswered = QUESTIONS.filter(q => q.type === "word" && state.answers[q.id] !== undefined).length;
+  const wordCorrect = QUESTIONS.filter(q => q.type === "word" && state.answers[q.id] === q.answer).length;
+  const c91 = QUESTIONS.filter(q => q.subtopic === "9.1" && state.answers[q.id] === q.answer).length;
+  const c92 = QUESTIONS.filter(q => (q.subtopic === "9.2-prop" || q.subtopic === "9.2-ang") && state.answers[q.id] === q.answer).length;
+  const c93 = QUESTIONS.filter(q => q.subtopic === "9.3" && state.answers[q.id] === q.answer).length;
+  return { answered, correct, qAnswered, qCorrect, wAnswered, wordCorrect, c91, c92, c93 };
+}
+
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.bilingual);
+  document.body.classList.toggle("dark", state.settings.dark);
+  document.getElementById("optBilingual").checked = state.settings.bilingual;
+  document.getElementById("optDark").checked = state.settings.dark;
+  document.getElementById("optSound").checked = state.settings.sound;
+}
+
+function updateHeaderAndStats() {
+  const st = getStats();
+  const acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+  const activeMistakes = Object.keys(state.mistakes).length;
+
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerSolved").textContent = `Solved: ${st.answered} / 60`;
+  document.getElementById("headerAcc").textContent = `Accuracy: ${acc}%`;
+  document.getElementById("mistakeBadge").textContent = activeMistakes;
+
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("wBarScore").textContent = st.wordCorrect;
+  document.getElementById("wBarAnswered").textContent = st.wAnswered;
+  document.getElementById("wBarRemaining").textContent = 20 - st.wAnswered;
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.correct}</div><div class="stat-lbl">Total Correct</div></div>
+    <div class="stat-card"><div class="stat-val">${acc}%</div><div class="stat-lbl">Accuracy</div></div>
+  `;
+
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = sk.check(state, st);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "" : "amber"}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (nav.quizSessionIds) return nav.quizSessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  const base = QUESTIONS.filter(q => q.type === "quiz");
+  return nav.quizFilter === "all" ? base : base.filter(q => q.subtopic === nav.quizFilter);
+}
+function getWordPool() {
+  if (nav.wordSessionIds) return nav.wordSessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  return QUESTIONS.filter(q => q.type === "word");
+}
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, bannerId, bannerTextId, sessionKey, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
+  const chosen = state.answers[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = state.hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+  const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  const banner = document.getElementById(bannerId);
+  banner.style.display = nav[sessionKey] ? "flex" : "none";
+  if (nav[sessionKey]) {
+    const sCorrect = pool.filter(x => state.answers[x.id] === x.answer).length;
+    document.getElementById(bannerTextId).textContent = poolAnswered === pool.length
+      ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+      : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.answer) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allShown = shownHints >= totalHints;
+  const fbClass = isAnswered ? (chosen === q.answer ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.answer
+        ? `<strong>Correct!</strong> ${q.explanation}`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong>. ${q.explanation}`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.subtopic}</span>
+      <span class="badge ${q.type === "word" ? "teal" : "amber"}">${q.type === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
+    </div>
+    <div class="q-text">${q.prompt}<span class="q-sub-zh zh">${q.prompt_zh}</span></div>
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints <span class="zh">(重置提示)</span>
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
+    </div>
+  `;
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const isRight = idx === q.answer;
+      state.answers[q.id] = idx;
+      if (isRight) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        delete state.mistakes[q.id];
+        playChime();
+      } else {
+        state.streak = 0;
+        state.mistakes[q.id] = idx;
+      }
+      saveState();
+      renderAll();
+    });
+  });
+
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+    saveState();
+    renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = 0;
+    saveState();
+    renderAll();
+  });
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length;
+    renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length;
+    renderAll();
+  });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  const ids = Object.keys(state.mistakes).map(Number);
+  if (!ids.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great work!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = ids.map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    const wrongIdx = state.mistakes[id];
+    if (!q) return "";
+    return `<div class="mistake-card">
+      <div class="q-meta">
+        <span class="badge">${q.subtopic}</span>
+        <span class="badge rose">Needs Review (待重做)</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px;">${q.prompt} <span class="zh" style="color:var(--text-muted);font-weight:600;">${q.prompt_zh}</span></div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:6px;">
+        Wrong pick: <strong>${letters[wrongIdx]}. ${q.options[wrongIdx]}</strong> |
+        Correct: <strong style="color:var(--primary);">${letters[q.answer]}. ${q.options[q.answer]}</strong>
+      </div>
+      <div style="font-size:0.86rem;margin-bottom:10px;">${q.explanation}</div>
+      <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry <span class="zh">(重做)</span></button>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answers[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.type === "word") {
+        nav.wordSessionIds = null;
+        switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        nav.quizSessionIds = null;
+        nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
+}
+
+function renderAll() {
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", "quizSessionBanner", "quizSessionBannerText", "quizSessionIds", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", "wordSessionBanner", "wordSessionBannerText", "wordSessionIds", false);
+  renderMistakes();
+}
+
+function pickRandom5(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 5);
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    nav.quizSessionIds = null;
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0;
+    renderAll();
+  });
+});
+
+document.getElementById("startQuizSessionBtn").addEventListener("click", () => {
+  nav.quizSessionIds = pickRandom5(QUESTIONS.filter(q => q.type === "quiz").map(q => q.id));
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("exitQuizSessionBtn").addEventListener("click", () => {
+  nav.quizSessionIds = null; nav.quizIndex = 0; renderAll();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  getQuizPool().forEach(q => { delete state.answers[q.id]; delete state.hintLevel[q.id]; });
+  nav.quizIndex = 0; saveState(); renderAll();
+});
+
+document.getElementById("startWordSessionBtn").addEventListener("click", () => {
+  nav.wordSessionIds = pickRandom5(QUESTIONS.filter(q => q.type === "word").map(q => q.id));
+  nav.wordIndex = 0;
+  renderAll();
+});
+document.getElementById("exitWordSessionBtn").addEventListener("click", () => {
+  nav.wordSessionIds = null; nav.wordIndex = 0; renderAll();
+});
+
+// Mini-Widgets
+document.getElementById("polySlider").addEventListener("input", e => updatePolyWidget(e.target.value));
+document.getElementById("triA").addEventListener("input", updateTriWidget);
+document.getElementById("triB").addEventListener("input", updateTriWidget);
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.bilingual = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.dark = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.sound = e.target.checked; saveState();
+});
+
+// Custom Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.quizSessionIds = null; nav.wordSessionIds = null;
+  nav.quizIndex = 0; nav.wordIndex = 0;
+  saveState(); modal.classList.remove("open"); renderAll();
+});
+
+// Init
+updatePolyWidget(5);
+updateTriWidget();
+renderAll();
+</script>
+</body>
+</html>

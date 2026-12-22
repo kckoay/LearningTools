@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 Maths — Chapter 12: Data Handling (数据处理)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --card-alt: #f1f5f9;
+    --primary: #4f46e5;       /* Indigo */
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0d9488;          /* Teal */
+    --teal-dark: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #d97706;         /* Amber */
+    --amber-dark: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --emerald: #059669;       /* Success */
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #dc2626;          /* Error */
+    --rose-soft: #fef2f2;
+    --rose-border: #fecaca;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0f172a;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #1e1b4b;
+    --primary-border: #3730a3;
+    --teal: #2dd4bf;
+    --teal-dark: #14b8a6;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --amber: #fbbf24;
+    --amber-dark: #f59e0b;
+    --amber-soft: #451a03;
+    --amber-border: #92400e;
+    --emerald: #34d399;
+    --emerald-soft: #064e3b;
+    --emerald-border: #065f46;
+    --rose: #f87171;
+    --rose-soft: #450a0a;
+    --rose-border: #991b1b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    min-height: 100vh;
+    padding-bottom: 60px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  header {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 45%, #0d9488 82%, #d97706 100%);
+    color: #fff;
+    padding: 18px 16px;
+    box-shadow: 0 4px 20px rgba(49, 46, 129, 0.26);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.84rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h2:first-child { margin-top: 0; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.teal { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal-border); }
+  body.dark .badge.teal { color: var(--teal); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber-dark); border-color: var(--amber-border); }
+  body.dark .badge.amber { color: var(--amber); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0 12px; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  .svg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+
+  table.vocab-table, table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.88rem;
+  }
+  table.vocab-table th, table.vocab-table td,
+  table.mini-table th, table.mini-table td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: left;
+  }
+  table.vocab-table th, table.mini-table th { background: var(--primary-soft); color: var(--primary); }
+  table.vocab-table tr:nth-child(even) td, table.mini-table tr:nth-child(even) td { background: var(--card-alt); }
+
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 14px;
+  }
+  .widget-card.amber { border-color: var(--amber-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls input[type="text"] {
+    padding: 7px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-width: 240px;
+    flex: 1;
+  }
+  .widget-controls label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0d9488; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #0f766e; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal-dark);
+    font-weight: 700;
+  }
+  body.dark .session-banner { color: var(--teal); }
+
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488, #d97706); transition: width 0.25s ease; }
+
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
+  .q-sub-zh { display: block; font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+  .hint-panel {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--amber-dark); margin-left: auto; }
+  body.dark .hint-counter { color: var(--amber); }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .hint-step {
+    background: var(--card);
+    border-left: 4px solid var(--amber);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
+  }
+  .mistake-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked { border-color: var(--amber); background: var(--amber-soft); }
+  .sticker-card.locked { opacity: 0.56; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Form 1 Maths — Chapter 12: Data Handling <span class="zh">(数据处理)</span></h1>
+      <p>KSSM Mathematics • Standalone Offline Study App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerSolved">Solved: 0 / 60</span>
+      <span class="pill" id="headerAcc">Accuracy: 0%</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes Notebook <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
+
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <h2><span class="badge">12.1</span> Data Collection, Classification &amp; Representation <span class="zh">(数据收集、分类与表示)</span></h2>
+      <ul class="notes">
+        <li><strong>Statistical question <span class="zh">(统计问题)</span>:</strong> Answered by collecting data that shows variability (e.g., heights of Class 1 Amanah).</li>
+        <li><strong>Categorical vs. Numerical <span class="zh">(分类数据与数值数据)</span>:</strong> Categorical = labels/groups (blood group, transport); Numerical = counts/measurements (marks, mass, time).</li>
+        <li><strong>Representations <span class="zh">(表示法)</span>:</strong> Bar chart (category comparison), Pie chart (proportion of 100% / 360°), Line graph (change over time), Dot plot (clusters &amp; extremes), Stem-and-leaf plot (retains exact values), Histogram &amp; Frequency polygon (class intervals).</li>
+        <li><strong>Ethical data handling <span class="zh">(合乎伦理的数据表示)</span>:</strong> Vertical axis must be uniform and start at 0; pie chart percentages must sum to 100%.</li>
+      </ul>
+
+      <!-- 3 INLINE SVG VISUALS -->
+      <div class="svg-grid">
+        <!-- SVG 1: Bar Chart vs Pie Chart -->
+        <div class="svg-wrap">
+          <div class="svg-title">(1) Bar Chart vs. Pie Chart</div>
+          <svg width="300" height="156" viewBox="0 0 300 156" role="img" aria-label="Comparison of bar chart and pie chart">
+            <!-- Bar Chart -->
+            <line x1="22" y1="126" x2="142" y2="126" stroke="#334155" stroke-width="2"/>
+            <line x1="22" y1="24" x2="22" y2="126" stroke="#334155" stroke-width="2"/>
+            <rect x="34" y="62" width="22" height="64" fill="#4f46e5" rx="2"/>
+            <rect x="66" y="42" width="22" height="84" fill="#0d9488" rx="2"/>
+            <rect x="98" y="84" width="22" height="42" fill="#d97706" rx="2"/>
+            <text x="82" y="144" text-anchor="middle" font-size="10" font-weight="800" fill="#4f46e5">Bar Chart</text>
+            <!-- Pie Chart -->
+            <circle cx="226" cy="76" r="46" fill="#0d9488"/>
+            <path d="M226,76 L226,30 A46,46 0 0,1 268,94 Z" fill="#4f46e5"/>
+            <path d="M226,76 L268,94 A46,46 0 0,1 196,112 Z" fill="#d97706"/>
+            <text x="226" y="144" text-anchor="middle" font-size="10" font-weight="800" fill="#0d9488">Pie Chart (360°)</text>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Stem-and-Leaf Plot -->
+        <div class="svg-wrap">
+          <div class="svg-title">(2) Stem-and-Leaf Plot</div>
+          <svg width="280" height="156" viewBox="0 0 280 156" role="img" aria-label="Stem and leaf plot example">
+            <rect x="28" y="18" width="224" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="72" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">Stem</text>
+            <text x="155" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">Leaf</text>
+            <line x1="106" y1="24" x2="106" y2="108" stroke="#0f172a" stroke-width="2"/>
+            <text x="72" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">5</text>
+            <text x="155" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0  0  2  6  8  9</text>
+            <text x="72" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">6</text>
+            <text x="155" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0  3  3  4  7  9  9</text>
+            <text x="72" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">7</text>
+            <text x="155" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1  5  7  8</text>
+            <text x="140" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">Key: 5|2 means 52 marks</text>
+          </svg>
+        </div>
+
+        <!-- SVG 3: Histogram + Frequency Polygon -->
+        <div class="svg-wrap">
+          <div class="svg-title">(3) Histogram &amp; Frequency Polygon</div>
+          <svg width="300" height="156" viewBox="0 0 300 156" role="img" aria-label="Histogram with frequency polygon overlay">
+            <line x1="28" y1="124" x2="278" y2="124" stroke="#334155" stroke-width="2"/>
+            <line x1="28" y1="20" x2="28" y2="124" stroke="#334155" stroke-width="2"/>
+            <rect x="44" y="88" width="44" height="36" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <rect x="88" y="48" width="44" height="76" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <rect x="132" y="34" width="44" height="90" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <rect x="176" y="68" width="44" height="56" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <rect x="220" y="96" width="44" height="28" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <polyline points="66,88 110,48 154,34 198,68 242,96" fill="none" stroke="#d97706" stroke-width="2.6"/>
+            <circle cx="66" cy="88" r="3.5" fill="#d97706"/>
+            <circle cx="110" cy="48" r="3.5" fill="#d97706"/>
+            <circle cx="154" cy="34" r="3.5" fill="#d97706"/>
+            <circle cx="198" cy="68" r="3.5" fill="#d97706"/>
+            <circle cx="242" cy="96" r="3.5" fill="#d97706"/>
+            <text x="153" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="#d97706">Midpoints joined = Frequency Polygon</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- MINI-WIDGET 1: Frequency Table, Pie Angle & Bar Chart Builder -->
+      <div class="widget-card">
+        <strong style="color:var(--teal-dark);">Interactive Widget 1: Frequency Table, Pie Angle &amp; Bar Chart Builder <span class="zh">(频数表、扇形角与条形图构建器)</span></strong>
+        <div class="widget-controls">
+          <label for="freqInput">Categories / Values (comma-separated):</label>
+          <input type="text" id="freqInput" value="Car, Bus, Bus, Walk, Car, Train, Bus, Walk, Car, Car">
+        </div>
+        <div class="widget-output" id="freqOut"></div>
+      </div>
+
+      <!-- MINI-WIDGET 2: Stem-and-Leaf Plot & Mean/Range Calculator -->
+      <div class="widget-card amber">
+        <strong style="color:var(--amber-dark);">Interactive Widget 2: Stem-and-Leaf Plot &amp; Mean/Range Calculator <span class="zh">(茎叶图与平均数/极差计算器)</span></strong>
+        <div class="widget-controls">
+          <label for="stemInput">Numbers (comma-separated):</label>
+          <input type="text" id="stemInput" value="52, 60, 63, 67, 71, 75, 58, 69, 63, 50">
+        </div>
+        <div class="widget-output" id="stemOut"></div>
+      </div>
+    </div>
+
+    <!-- Trilingual Word Link Table -->
+    <div class="card">
+      <h2><span class="badge amber">Word Link</span> Trilingual Vocabulary Table <span class="zh">(三语词汇表)</span></h2>
+      <table class="vocab-table">
+        <thead>
+          <tr><th>English</th><th>Chinese <span class="zh">(中文)</span></th><th>Bahasa Melayu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>pie chart</td><td>饼图 / 扇形图</td><td>carta pai</td></tr>
+          <tr><td>bar chart</td><td>条形图 / 柱状图</td><td>carta palang</td></tr>
+          <tr><td>categorical data</td><td>分类数据</td><td>data kategori</td></tr>
+          <tr><td>numerical data</td><td>数值数据</td><td>data numerik</td></tr>
+          <tr><td>line graph</td><td>折线图</td><td>graf garis</td></tr>
+          <tr><td>histogram</td><td>直方图</td><td>histogram</td></tr>
+          <tr><td>frequency table</td><td>频数表</td><td>jadual kekerapan</td></tr>
+          <tr><td>displaying / analysing data</td><td>展示 / 分析数据</td><td>memaparkan / menganalisis data</td></tr>
+          <tr><td>classifying / organising / collecting / interpreting / representing data</td><td>分类 / 整理 / 收集 / 诠释 / 表示数据</td><td>mengklasifikasikan / mengorganisasikan / mengumpulkan / mentafsir / mewakilkan data</td></tr>
+          <tr><td>stem-and-leaf plot</td><td>茎叶图</td><td>plot batang-dan-daun</td></tr>
+          <tr><td>dot plot</td><td>点图</td><td>plot titik</td></tr>
+          <tr><td>frequency polygon</td><td>频数多边形</td><td>poligon kekerapan</td></tr>
+          <tr><td>statistical question</td><td>统计问题</td><td>soalan statistik</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
+  <section id="tab-quiz" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="qBarScore">0</strong></span>
+        <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+        <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+      </div>
+      <button class="btn btn-rose" id="resetQuizBtn" style="padding:6px 12px;font-size:0.8rem;">Reset Quiz <span class="zh">(重置测验)</span></button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All <span class="zh">(全部)</span></button>
+        <button class="filter-btn" data-filter="12.1a Collection & Classification">12.1a Collection &amp; Classification</button>
+        <button class="filter-btn" data-filter="12.1b Tables, Bar & Pie Charts">12.1b Tables, Bar &amp; Pie</button>
+        <button class="filter-btn" data-filter="12.1c Line Graphs, Dot & Stem-Leaf Plots">12.1c Line, Dot &amp; Stem-Leaf</button>
+        <button class="filter-btn" data-filter="12.1d Histograms, Polygons & Ethics">12.1d Histograms &amp; Ethics</button>
+      </div>
+      <button class="btn btn-teal" id="startQuizSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="quizSessionBanner" class="session-banner" style="display:none;">
+      <span id="quizSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitQuizSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 40</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
+  <section id="tab-word" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="wBarScore">0</strong></span>
+        <span>Answered: <strong id="wBarAnswered">0</strong> / 20</span>
+        <span>Remaining: <strong id="wBarRemaining">20</strong></span>
+      </div>
+      <button class="btn btn-teal" id="startWordSessionBtn" style="padding:6px 12px;font-size:0.8rem;">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="wordSessionBanner" class="session-banner" style="display:none;">
+      <span id="wordSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitWordSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 20</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <h2 style="margin-top:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark color themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese Terms <span class="zh">(显示中文)</span></strong>
+          <span>Toggle Chinese translations in brackets across the entire app.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Effects <span class="zh">(音效反馈)</span></strong>
+          <span>Play a Web Audio API chime on correct and wrong answers.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all saved quiz answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom In-Page Reset Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved quiz answers, streaks, stickers, and mistakes from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 60 MATHEMATICALLY VERIFIED QUESTIONS (Q1–Q40 Quiz, Q41–Q60 Word)
+// ============================================================
+const QUESTIONS = [
+  // --- 12.1a Collection & Classification (Q1–Q10) ---
+  { id: 1, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Which of the following is a statistical question (统计问题)?", prompt_zh: "以下哪项是统计问题？",
+    options: ["What are the heights of Form 1 students?", "What is 12 + 8?", "Is 7 a prime number?", "What is the capital of Malaysia?"], answer: 0,
+    explanation: "A statistical question anticipates variability in data collected from a group.", exp_zh: "统计问题需要收集存在差异性的数据。",
+    hints: ["Look for a question with multiple varying answers."] },
+  { id: 2, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Blood group (A, B, AB, O) is an example of:", prompt_zh: "血型（A, B, AB, O）属于哪类数据？",
+    options: ["Categorical data (分类数据)", "Numerical data (数值数据)", "Continuous time", "Interval scale"], answer: 0,
+    explanation: "Blood groups are labels/categories, so they are categorical data.", exp_zh: "血型属于类别标签，即分类数据。",
+    hints: ["Can you average blood groups mathematically? No."] },
+  { id: 3, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Mass of packed biscuits (in grams) is an example of:", prompt_zh: "饼干包装质量（克）属于哪类数据？",
+    options: ["Numerical data (数值数据)", "Categorical data (分类数据)", "Nominal label", "Empty set"], answer: 0,
+    explanation: "Mass is a measurable quantity, so it is numerical data.", exp_zh: "质量是可测量的数值，属于数值数据。",
+    hints: ["Measured in grams → numerical."] },
+  { id: 4, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Which step comes FIRST in the data handling process?", prompt_zh: "数据处理流程的第一步是什么？",
+    options: ["Generating statistical questions & collecting data", "Drawing a pie chart", "Calculating mean", "Writing a conclusion"], answer: 0,
+    explanation: "Data handling starts by defining statistical questions and collecting data.", exp_zh: "数据处理始于提出统计问题与收集数据。",
+    hints: ["You must collect data before organising or plotting it."] },
+  { id: 5, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Shirt sizes (S, M, L, XL) recorded for 30 students are:", prompt_zh: "30 名学生的衬衫尺码（S, M, L, XL）属于：",
+    options: ["Categorical data", "Continuous decimals", "Time-series data", "Frequency polygon"], answer: 0,
+    explanation: "Shirt sizes are categories/labels.", exp_zh: "尺码属于分类数据。",
+    hints: ["Think of group labels."] },
+  { id: 6, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Why do we construct a frequency table (频数表) from raw data?", prompt_zh: "为什么将原始数据整理成频数表？",
+    options: ["To organise and count occurrences clearly", "To change numerical values into text", "To remove all outliers", "To make angles equal"], answer: 0,
+    explanation: "Frequency tables group and count raw observations systematically.", exp_zh: "频数表能清晰统计各类别的出现次数。",
+    hints: ["Tallies and frequencies summarize raw lists."] },
+  { id: 7, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Which data set has the GREATEST variability?", prompt_zh: "哪组数据的差异性最大？",
+    options: ["{12, 45, 78, 99}", "{50, 50, 50, 50}", "{10, 11, 10, 11}", "{20, 21, 20, 21}"], answer: 0,
+    explanation: "Range = 99 − 12 = 87, much wider than the other sets.", exp_zh: "极差为 87，差异性最大。",
+    hints: ["Compare max − min for each set."] },
+  { id: 8, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "A survey asks 'How many siblings do you have?' This is:", prompt_zh: "调查“你有几位兄弟姐妹？”属于：",
+    options: ["Numerical data", "Categorical data", "Pie chart", "Key"], answer: 0,
+    explanation: "Counts of siblings are numerical data.", exp_zh: "兄弟姐妹人数是数值数据。",
+    hints: ["Answers are numbers (0, 1, 2, ...)."] },
+  { id: 9, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Favourite TV programme (Drama, Sports, Cartoons) is:", prompt_zh: "最喜欢的电视节目属于：",
+    options: ["Categorical data", "Numerical data", "Histogram", "Stem"], answer: 0,
+    explanation: "Programmes are categories.", exp_zh: "节目类型属于分类数据。",
+    hints: ["Names of shows are labels."] },
+  { id: 10, mode: "quiz", subtopic: "12.1a Collection & Classification", prompt: "Which activity is NOT part of data handling?", prompt_zh: "以下哪项不属于数据处理？",
+    options: ["Guessing without evidence", "Organising data", "Interpreting data", "Representing data"], answer: 0,
+    explanation: "Data handling relies on evidence, not unverified guessing.", exp_zh: "数据处理依靠客观数据而非盲猜。",
+    hints: ["Check the Word Link list."] },
+
+  // --- 12.1b Tables, Bar & Pie Charts (Q11–Q20) ---
+  { id: 11, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "Which chart is MOST suitable for comparing frequencies across categories?", prompt_zh: "哪种图表最适合比较不同类别的频数？",
+    options: ["Bar chart (条形图)", "Line graph", "Stem-and-leaf plot", "Frequency polygon"], answer: 0,
+    explanation: "Bar charts compare categorical quantities using bar heights/lengths.", exp_zh: "条形图最适合比较分类数据的频数。",
+    hints: ["Bars make side-by-side comparison easy."] },
+  { id: 12, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "In a pie chart, a category representing 25% of data has a sector angle of:", prompt_zh: "饼图中占 25% 的类别，其扇形圆心角为：",
+    options: ["90°", "25°", "45°", "180°"], answer: 0,
+    explanation: "0.25 × 360° = 90°.", exp_zh: "25% × 360° = 90°。",
+    hints: ["Multiply percentage by 360°."] },
+  { id: 13, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "Total frequency N = 60. Category A has frequency 15. What is its pie angle?", prompt_zh: "总频数 60，A 类频数为 15，其扇形角为：",
+    options: ["90°", "60°", "45°", "120°"], answer: 0,
+    explanation: "(15 ÷ 60) × 360° = 90°.", exp_zh: "(15 ÷ 60) × 360° = 90°。",
+    hints: ["Angle = (f ÷ N) × 360°."] },
+  { id: 14, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "When is a dual bar chart (复式条形图) useful?", prompt_zh: "复式条形图在什么情况下最有用？",
+    options: ["Comparing two sets of data across categories", "Showing a single number", "Finding exact median", "Drawing a 360° circle"], answer: 0,
+    explanation: "Dual bar charts compare two series (e.g., Maths vs Science scores).", exp_zh: "复式条形图用于对比两组数据。",
+    hints: ["Think of Maths quiz vs Science quiz scores."] },
+  { id: 15, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "In a pie chart, the sum of all sector angles must be:", prompt_zh: "饼图中所有扇形圆心角之和必须为：",
+    options: ["360°", "180°", "100°", "90°"], answer: 0,
+    explanation: "A full circle is 360°.", exp_zh: "整个圆周角为 360°。",
+    hints: ["Full circle degrees."] },
+  { id: 16, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "If 36 out of 100 donors have blood group A, what percentage is that?", prompt_zh: "100 名献血者中有 36 人为 A 型血，占百分之几？",
+    options: ["36%", "18%", "64%", "72%"], answer: 0,
+    explanation: "36 ÷ 100 × 100% = 36%.", exp_zh: "36% 。",
+    hints: ["Already out of 100."] },
+  { id: 17, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "A pie chart shows sector angle 72°. What fraction of the whole is this?", prompt_zh: "饼图扇形角为 72°，占整体的几分之几？",
+    options: ["1/5", "1/4", "1/3", "2/5"], answer: 0,
+    explanation: "72° ÷ 360° = 1/5.", exp_zh: "72° ÷ 360° = 1/5。",
+    hints: ["Divide 72 by 360."] },
+  { id: 18, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "Which chart shows proportions of a whole most clearly?", prompt_zh: "哪种图最能清晰展示各部分占整体的比例？",
+    options: ["Pie chart (饼图)", "Dot plot", "Stem-and-leaf plot", "Frequency table"], answer: 0,
+    explanation: "Pie charts visually partition 100% into sectors.", exp_zh: "饼图直观展示整体比例。",
+    hints: ["Sectors of a circle."] },
+  { id: 19, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "In a frequency table, sum of frequencies = 35. If 4 categories are known (8, 9, 7, 6), what is the 5th?", prompt_zh: "频数总和 35，已知四类为 8, 9, 7, 6，第五类为：",
+    options: ["5", "4", "6", "7"], answer: 0,
+    explanation: "35 − (8 + 9 + 7 + 6) = 35 − 30 = 5.", exp_zh: "35 − 30 = 5。",
+    hints: ["Add the first four: 30."] },
+  { id: 20, mode: "quiz", subtopic: "12.1b Tables, Bar & Pie Charts", prompt: "A bar chart can have bars drawn:", prompt_zh: "条形图的柱子可以按什么方向绘制？",
+    options: ["Vertically or horizontally", "Only diagonally", "Only in a circle", "Only as dots"], answer: 0,
+    explanation: "Both vertical and horizontal bar charts are valid.", exp_zh: "条形图可垂直或水平绘制。",
+    hints: ["Check Smart Tips in 12.1b."] },
+
+  // --- 12.1c Line Graphs, Dot & Stem-Leaf Plots (Q21–Q30) ---
+  { id: 21, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "Which representation is BEST for displaying temperature changes over 10 hours?", prompt_zh: "哪种图最适合展示 10 小时内体温的变化？",
+    options: ["Line graph (折线图)", "Pie chart", "Stem-and-leaf plot", "Histogram"], answer: 0,
+    explanation: "Line graphs track trends and fluctuations over time.", exp_zh: "折线图最适合展示随时间的变化。",
+    hints: ["Time on horizontal axis → line graph."] },
+  { id: 22, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "In a stem-and-leaf plot with key '5 | 2 means 52', what value does '6 | 9' represent?", prompt_zh: "茎叶图图例为“5 | 2 表示 52”，则“6 | 9”表示：",
+    options: ["69", "6.9", "15", "96"], answer: 0,
+    explanation: "Stem 6 and leaf 9 form 69.", exp_zh: "茎 6 叶 9 表示 69。",
+    hints: ["Combine stem digit and leaf digit."] },
+  { id: 23, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "What is a major advantage of a stem-and-leaf plot?", prompt_zh: "茎叶图的主要优势是什么？",
+    options: ["Retains original data values", "Uses circular sectors", "Hides extremes", "Only for text"], answer: 0,
+    explanation: "Unlike histograms, stem-and-leaf plots keep exact original numbers.", exp_zh: "茎叶图保留了原始数据值。",
+    hints: ["Can you read every single score back?"] },
+  { id: 24, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "A dot plot of 14 dental durations has 3 dots at 23. How many patients took 23 minutes?", prompt_zh: "14 名患者牙科治疗时长点图中，23 处有 3 个点，代表几人？",
+    options: ["3", "14", "23", "11"], answer: 0,
+    explanation: "Each dot represents one observation, so 3 dots = 3 patients.", exp_zh: "每个点代表 1 个数据，3 个点即 3 人。",
+    hints: ["1 dot = 1 frequency."] },
+  { id: 25, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "In a stem-and-leaf plot, leaves should be arranged in:", prompt_zh: "茎叶图中的叶应按什么顺序排列？",
+    options: ["Ascending order (从小到大)", "Descending order", "Random order", "Reverse alphabet"], answer: 0,
+    explanation: "Leaves are sorted from smallest to largest.", exp_zh: "叶按从小到大升序排列。",
+    hints: ["Least to greatest."] },
+  { id: 26, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "A dot plot is especially helpful for detecting:", prompt_zh: "点图特别有助于发现：",
+    options: ["Clusters and extreme values (outliers)", "Pie angles", "3D volumes", "Percentages"], answer: 0,
+    explanation: "Dots along a number line highlight clusters and unusual extremes.", exp_zh: "点图可直观发现聚集与极端值。",
+    hints: ["Look at data spread on a number line."] },
+  { id: 27, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "If a company's annual profit is shown as a bar chart, converting it to a line graph helps show:", prompt_zh: "将公司年度利润条形图转为折线图有助于展示：",
+    options: ["Trend over years", "Exact leaf digits", "Circle sectors", "Class width"], answer: 0,
+    explanation: "Time-series profit trends are clearer in a line graph.", exp_zh: "折线图更清晰体现多年趋势。",
+    hints: ["Years = time period."] },
+  { id: 28, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "Values: 21, 22, 22, 23, 25. What is the range (极差)?", prompt_zh: "数据 21, 22, 22, 23, 25 的极差是多少？",
+    options: ["4", "5", "22", "3"], answer: 0,
+    explanation: "Range = max − min = 25 − 21 = 4.", exp_zh: "极差 = 25 − 21 = 4。",
+    hints: ["Largest value minus smallest value."] },
+  { id: 29, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "What is the mean of 10, 12, 14, 16, 18?", prompt_zh: "求 10, 12, 14, 16, 18 的平均数。",
+    options: ["14", "15", "13", "70"], answer: 0,
+    explanation: "Sum = 70; Mean = 70 ÷ 5 = 14.", exp_zh: "总和 70 ÷ 5 = 14。",
+    hints: ["Add all 5 numbers and divide by 5."] },
+  { id: 30, mode: "quiz", subtopic: "12.1c Line Graphs, Dot & Stem-Leaf Plots", prompt: "Which plot ALWAYS requires a Key?", prompt_zh: "哪种统计图必须附带图例 (Key)？",
+    options: ["Stem-and-leaf plot", "Pie chart", "Line graph", "Bar chart"], answer: 0,
+    explanation: "A Key defines the place value of stem and leaf (e.g., 5|2 = 52).", exp_zh: "茎叶图必须标明茎与叶的数位含义。",
+    hints: ["Without a key, you wouldn't know if 5|2 is 52 or 5.2."] },
+
+  // --- 12.1d Histograms, Polygons & Ethics (Q31–Q40) ---
+  { id: 31, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "How is a frequency polygon (频数多边形) formed from a histogram?", prompt_zh: "频数多边形是如何由直方图绘制的？",
+    options: ["Joining midpoints of the top of each bar", "Connecting bottom corners", "Drawing a circle", "Sorting leaves"], answer: 0,
+    explanation: "Straight segments join the midpoint of each bar's top edge.", exp_zh: "连接直方图各矩形顶边中点即得频数多边形。",
+    hints: ["Midpoint of each class interval top."] },
+  { id: 32, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "A pie chart shows grades: A=22%, B=36%, C=28%, D=10%. Is it accurate?", prompt_zh: "饼图显示成绩占比为 22%、36%、28%、10%，是否准确？",
+    options: ["No, total is 96% ≠ 100%", "Yes, all positive", "Yes, B is largest", "Cannot tell"], answer: 0,
+    explanation: "22 + 36 + 28 + 10 = 96%, which violates the 100% total rule.", exp_zh: "总和为 96% ≠ 100%，不准确。",
+    hints: ["Add all percentages."] },
+  { id: 33, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "Why is starting a bar chart's vertical axis at 0 important for ethics?", prompt_zh: "条形图纵轴从 0 开始对数据伦理有何重要意义？",
+    options: ["Prevents exaggerating differences (avoids misleading viewers)", "Saves ink", "Makes bars thinner", "Changes mean"], answer: 0,
+    explanation: "Truncated axes exaggerate ratios (e.g., making 14 look twice 10).", exp_zh: "截断纵轴会夸大差距，误导读者。",
+    hints: ["Ethical representation avoids confusion."] },
+  { id: 34, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "A histogram displays data in:", prompt_zh: "直方图通常按什么方式展示数据？",
+    options: ["Class intervals (组距)", "Single names", "Pie slices", "Keys only"], answer: 0,
+    explanation: "Histograms group large numerical data into intervals (e.g., 226–230 g).", exp_zh: "直方图将数据分组区间展示。",
+    hints: ["Good for large numerical sets."] },
+  { id: 35, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "Adam scored 14 goals and Ravi scored 10 goals. Is Adam's score twice Ravi's?", prompt_zh: "Adam 进 14 球，Ravi 进 10 球，Adam 是否为 Ravi 的两倍？",
+    options: ["No, 14 ≠ 2 × 10", "Yes, if axis starts at 6", "Yes, both even", "Only in a pie chart"], answer: 0,
+    explanation: "2 × 10 = 20, not 14; misleading bar heights do not change math.", exp_zh: "14 ≠ 20，不是两倍。",
+    hints: ["Check 2 × 10."] },
+  { id: 36, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "Which feature is required for an ethical graph scale?", prompt_zh: "合乎伦理的坐标轴刻度需要具备什么特征？",
+    options: ["Uniform intervals starting at 0", "Skipping numbers randomly", "Changing units mid-axis", "No labels"], answer: 0,
+    explanation: "Consistent, uniform scale starting at 0 prevents distortion.", exp_zh: "刻度需均匀且从 0 开始。",
+    hints: ["Uniform + starts at 0."] },
+  { id: 37, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "In a histogram, bar frequencies are 10, 24, 30, 26, 12, 8. Total participants?", prompt_zh: "直方图频数为 10, 24, 30, 26, 12, 8，总人数是多少？",
+    options: ["110", "100", "108", "120"], answer: 0,
+    explanation: "10 + 24 + 30 + 26 + 12 + 8 = 110.", exp_zh: "总和为 110。",
+    hints: ["Add all 6 bar frequencies."] },
+  { id: 38, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "Using a larger vertical scale on a line graph to make price rises look tiny is:", prompt_zh: "用更大的纵轴刻度让涨价显得微不足道，属于：",
+    options: ["Unethical / misleading representation", "Exact calculation", "Best practice", "Categorical data"], answer: 0,
+    explanation: "Manipulating scale to downplay changes is misleading.", exp_zh: "刻意缩放刻度属于误导性表示。",
+    hints: ["Check Self Mastery Q8."] },
+  { id: 39, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "Histograms differ from bar charts because histogram bars:", prompt_zh: "直方图与条形图的区别在于直方图的柱子：",
+    options: ["Touch each other for continuous intervals", "Are always circular", "Show only text", "Have no title"], answer: 0,
+    explanation: "Adjacent class intervals have no gaps between bars.", exp_zh: "连续组距的直方图矩形彼此紧挨。",
+    hints: ["Continuous intervals have no gaps."] },
+  { id: 40, mode: "quiz", subtopic: "12.1d Histograms, Polygons & Ethics", prompt: "A frequency polygon has the same total area/sum of frequencies as its histogram because:", prompt_zh: "频数多边形与对应直方图的总频数相同是因为：",
+    options: ["It plots the exact same frequencies at midpoints", "It doubles every value", "It deletes zero bars", "It uses 360°"], answer: 0,
+    explanation: "Each vertex corresponds to one class interval's frequency.", exp_zh: "顶点对应各组距的相同频数。",
+    hints: ["Same frequencies, different visual connection."] },
+
+  // --- Word Problems / 应用题 (Q41–Q60) ---
+  { id: 41, mode: "word", subtopic: "Word Problems", prompt: "A blood donation pie chart for 25 donors shows O = 36%, A = 28%, B = 20%, AB = 16%. How many donors have blood group O?", prompt_zh: "25 名献血者饼图中 O 型占 36%，O 型有多少人？",
+    options: ["9 donors", "7 donors", "5 donors", "4 donors"], answer: 0,
+    explanation: "36% × 25 = 0.36 × 25 = 9 donors.", exp_zh: "0.36 × 25 = 9 人。",
+    hints: ["Convert 36% to 0.36.", "Multiply by 25."] },
+  { id: 42, mode: "word", subtopic: "Word Problems", prompt: "Impian City monthly rainfall (Jul–Dec) is 150, 200, 250, 350, 300, 150 mm. Find the mean monthly rainfall.", prompt_zh: "Impian 市 7–12 月降雨量为 150, 200, 250, 350, 300, 150 mm，求月平均降雨量。",
+    options: ["200 mm", "220 mm", "190 mm", "240 mm"], answer: 0,
+    explanation: "Sum = 1200 mm; Mean = 1200 ÷ 6 = 200 mm.", exp_zh: "总和 1200 ÷ 6 = 200 mm。",
+    hints: ["Sum all 6 months: 1200 mm.", "Divide by 6."] },
+  { id: 43, mode: "word", subtopic: "Word Problems", prompt: "In a hotel booking survey of 125 bookings, 60 are via Internet and 35 over the counter. What percentage are via Internet?", prompt_zh: "125 笔酒店预订中 60 笔来自网络，网络预订占百分之几？",
+    options: ["48%", "28%", "40%", "52%"], answer: 0,
+    explanation: "(60 ÷ 125) × 100% = 48%.", exp_zh: "(60 ÷ 125) × 100% = 48%。",
+    hints: ["Divide 60 by 125 = 0.48.", "Multiply by 100%."] },
+  { id: 44, mode: "word", subtopic: "Word Problems", prompt: "A biscuit sample has 120 packs. If 96 packs have mass 241–260 g, what percentage is that, and does it meet the ≥75% spec?", prompt_zh: "120 包饼干中有 96 包重 241–260 g，占比多少？是否达标（≥75%）？",
+    options: ["80%; Yes", "70%; No", "75%; Yes", "60%; No"], answer: 0,
+    explanation: "(96 ÷ 120) × 100% = 80% ≥ 75%, so it satisfies specifications.", exp_zh: "占 80% ≥ 75%，达标。",
+    hints: ["96 ÷ 120 = 0.8.", "Compare 80% with 75%."] },
+  { id: 45, mode: "word", subtopic: "Word Problems", prompt: "Laptop sales Jan–May are 3, 5, 4, 6, 2 units. Total Jan–Jun is 24 units. How many laptops were sold in June?", prompt_zh: "1–5 月笔记本销量为 3, 5, 4, 6, 2，1–6 月共 24 台，6 月销量为？",
+    options: ["4 units", "3 units", "5 units", "6 units"], answer: 0,
+    explanation: "Jan–May sum = 20; June = 24 − 20 = 4 units.", exp_zh: "1–5 月共 20 台，6 月为 24 − 20 = 4 台。",
+    hints: ["Add 3 + 5 + 4 + 6 + 2 = 20.", "24 − 20."] },
+  { id: 46, mode: "word", subtopic: "Word Problems", prompt: "A pie chart of 40 students' favourite TV shows has Dramas = 144°, Sports = 72°, Documentaries = 90°, Cartoons = 54°. How many chose Dramas?", prompt_zh: "40 名学生电视节目饼图中戏剧占 144°，选戏剧的有几人？",
+    options: ["16 students", "8 students", "10 students", "6 students"], answer: 0,
+    explanation: "(144 ÷ 360) × 40 = 0.4 × 40 = 16 students.", exp_zh: "(144 ÷ 360) × 40 = 16 人。",
+    hints: ["144 ÷ 360 = 0.4.", "0.4 × 40."] },
+  { id: 47, mode: "word", subtopic: "Word Problems", prompt: "City waste mass (thousand tonnes) over 6 years is 13, 15, 12, 16, 15, 19. Find the 6-year mean.", prompt_zh: "某市六年垃圾量（千吨）为 13, 15, 12, 16, 15, 19，求六年平均数。",
+    options: ["15 thousand tonnes", "14 thousand tonnes", "16 thousand tonnes", "14.5 thousand tonnes"], answer: 0,
+    explanation: "Sum = 90; Mean = 90 ÷ 6 = 15 thousand tonnes.", exp_zh: "总和 90 ÷ 6 = 15 千吨。",
+    hints: ["Add all 6 numbers: 90.", "Divide by 6."] },
+  { id: 48, mode: "word", subtopic: "Word Problems", prompt: "Bus stop waiting-time dot plot has 20 passengers; 8 passengers waited ≥15 minutes. What percentage is that?", prompt_zh: "公交站 20 名乘客中有 8 人候车 ≥15 分钟，占百分之几？",
+    options: ["40%", "20%", "30%", "50%"], answer: 0,
+    explanation: "(8 ÷ 20) × 100% = 40%.", exp_zh: "(8 ÷ 20) × 100% = 40%。",
+    hints: ["8 ÷ 20 = 0.4."] },
+  { id: 49, mode: "word", subtopic: "Word Problems", prompt: "Lamp sales: Shop A = 120, Shop B = 120, Shop C = 90, Shop E = 120. Is Shop E's claim 'twice Shop C' valid?", prompt_zh: "A 店 120、B 店 120、C 店 90、E 店 120，E 店声称是 C 店两倍是否成立？",
+    options: ["No, 120 ≠ 180", "Yes, 120 = 2 × 60", "Yes, same brand", "Only in 2015"], answer: 0,
+    explanation: "Twice Shop C is 2 × 90 = 180, not 120.", exp_zh: "C 店两倍为 180，不成立。",
+    hints: ["Multiply Shop C (90) by 2."] },
+  { id: 50, mode: "word", subtopic: "Word Problems", prompt: "Factory workers' daily allowances (RM): 15, 18, 20, 15, 22, 25, 20, 25. Find the range and mean.", prompt_zh: "工人日津贴（RM）：15, 18, 20, 15, 22, 25, 20, 25，求极差与平均数。",
+    options: ["Range RM10; Mean RM20", "Range RM5; Mean RM20", "Range RM10; Mean RM22", "Range RM8; Mean RM19"], answer: 0,
+    explanation: "Range = 25 − 15 = RM10; Sum = 160; Mean = 160 ÷ 8 = RM20.", exp_zh: "极差 RM10，平均数 RM20。",
+    hints: ["Max − Min = 25 − 15 = 10.", "Sum = 160 ÷ 8 = 20."] },
+  { id: 51, mode: "word", subtopic: "Word Problems", prompt: "Science histogram has 18 students in 81–90 and 7 in 91–100. Maths has 12 in 81–90 and 5 in 91–100. Total >80 marks across both?", prompt_zh: "科学 >80 分共 25 人，数学 >80 分共 17 人，两科合计多少人？",
+    options: ["42 students", "30 students", "25 students", "37 students"], answer: 0,
+    explanation: "(18 + 7) + (12 + 5) = 25 + 17 = 42.", exp_zh: "25 + 17 = 42 人。",
+    hints: ["Science >80: 25.", "Maths >80: 17."] },
+  { id: 52, mode: "word", subtopic: "Word Problems", prompt: "Animal top speeds (km/h): 65, 70, 75, 80, 95, 100, 110. Find the range.", prompt_zh: "动物最高时速（km/h）：65, 70, 75, 80, 95, 100, 110，求极差。",
+    options: ["45 km/h", "55 km/h", "35 km/h", "50 km/h"], answer: 0,
+    explanation: "Range = 110 − 65 = 45 km/h.", exp_zh: "极差 = 110 − 65 = 45 km/h。",
+    hints: ["110 − 65."] },
+  { id: 53, mode: "word", subtopic: "Word Problems", prompt: "House A price rises by RM40k/yr from RM200k; House B rises by RM60k/yr from RM120k. In which year are they equal?", prompt_zh: "A 屋起价 200k 年增 40k，B 屋起价 120k 年增 60k，第几年价格相等？",
+    options: ["Year 4 (4 years)", "Year 3", "Year 5", "Year 2"], answer: 0,
+    explanation: "200 + 40t = 120 + 60t → 80 = 20t → t = 4 years.", exp_zh: "4 年后两者均为 RM360k。",
+    hints: ["Set up 200 + 40t = 120 + 60t.", "20t = 80."] },
+  { id: 54, mode: "word", subtopic: "Word Problems", prompt: "Dental treatment times (min): 17, 21, 21, 22, 22, 23, 23, 23, 24, 24, 24, 24, 25, 25. How many patients took ≥24 min?", prompt_zh: "14 名患者牙科时长中，≥24 分钟的有几人？",
+    options: ["6 patients", "4 patients", "2 patients", "8 patients"], answer: 0,
+    explanation: "Four 24s and two 25s → 6 patients.", exp_zh: "4 个 24 与 2 个 25，共 6 人。",
+    hints: ["Count 24s and 25s."] },
+  { id: 55, mode: "word", subtopic: "Word Problems", prompt: "A class survey of 32 students: Car=8, School bus=10, Public bus=7, Bicycle=2, Walk=?. Find Walk frequency.", prompt_zh: "32 名学生上学方式：汽车 8、校车 10、公交 7、自行车 2，步行几人？",
+    options: ["5 students", "6 students", "4 students", "7 students"], answer: 0,
+    explanation: "32 − (8 + 10 + 7 + 2) = 32 − 27 = 5.", exp_zh: "32 − 27 = 5 人。",
+    hints: ["Add known counts: 27."] },
+  { id: 56, mode: "word", subtopic: "Word Problems", prompt: "Plant height grows from 2 cm (Wk 1) to 10 cm (Wk 5). Average growth per interval?", prompt_zh: "植物高度从第 1 周 2 cm 长到第 5 周 10 cm，4 个间隔平均每周长多少？",
+    options: ["2 cm", "2.5 cm", "1.6 cm", "8 cm"], answer: 0,
+    explanation: "(10 − 2) ÷ 4 = 2 cm.", exp_zh: "(10 − 2) ÷ 4 = 2 cm。",
+    hints: ["4 intervals from week 1 to 5."] },
+  { id: 57, mode: "word", subtopic: "Word Problems", prompt: "A histogram has 150 students total. If 30 students are in 61–70 marks, what pie angle represents that group?", prompt_zh: "共 150 名学生，61–70 分有 30 人，对应扇形角为：",
+    options: ["72°", "60°", "90°", "54°"], answer: 0,
+    explanation: "(30 ÷ 150) × 360° = 0.2 × 360° = 72°.", exp_zh: "0.2 × 360° = 72°。",
+    hints: ["30 ÷ 150 = 1/5.", "1/5 × 360°."] },
+  { id: 58, mode: "word", subtopic: "Word Problems", prompt: "A company's profits (RM million) for 2010–2015 are 13, 15, 11, 16, 17, 19. Find the total profit.", prompt_zh: "公司 2010–2015 年利润（百万 RM）为 13, 15, 11, 16, 17, 19，求总利润。",
+    options: ["RM91 million", "RM89 million", "RM93 million", "RM85 million"], answer: 0,
+    explanation: "13 + 15 + 11 + 16 + 17 + 19 = RM91 million.", exp_zh: "总和为 RM91 million。",
+    hints: ["Add all 6 annual values."] },
+  { id: 59, mode: "word", subtopic: "Word Problems", prompt: "In a stem-and-leaf plot of 20 marks, the lowest is 50 and highest is 86. What is the range?", prompt_zh: "20 份成绩茎叶图最低 50、最高 86，极差为：",
+    options: ["36", "46", "26", "86"], answer: 0,
+    explanation: "86 − 50 = 36.", exp_zh: "86 − 50 = 36。",
+    hints: ["Max − Min."] },
+  { id: 60, mode: "word", subtopic: "Word Problems", prompt: "A pie chart has 3 sectors: A = 120°, B = 150°. What percentage is sector C?", prompt_zh: "饼图已知 A = 120°、B = 150°，C 占百分之几？",
+    options: ["25%", "30%", "20%", "15%"], answer: 0,
+    explanation: "C = 360° − 120° − 150° = 90° → (90 ÷ 360) × 100% = 25%.", exp_zh: "C 为 90°，占 25%。",
+    hints: ["Subtract from 360° to get angle C.", "Convert angle C to percentage."] }
+];
+
+// ============================================================
+// 6 UNLOCKABLE INLINE SVG STICKER BADGES
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "Data Starter (数据起步)", desc: "Solve 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#4f46e5"/>`,
+    check: (s, st) => st.correct >= 1 },
+  { id: "collector", title: "Survey Pro (调查专家)", desc: "Solve 8+ in 12.1a/12.1b correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/><rect x="14" y="24" width="5" height="10" fill="#0d9488"/><rect x="21.5" y="18" width="5" height="16" fill="#4f46e5"/><rect x="29" y="14" width="5" height="20" fill="#d97706"/>`,
+    check: (s, st) => st.cAB >= 8 },
+  { id: "plotter", title: "Plot Master (制图大师)", desc: "Solve 8+ in 12.1c/12.1d correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><polyline points="12,30 20,20 27,26 36,15" fill="none" stroke="#d97706" stroke-width="3"/>`,
+    check: (s, st) => st.cCD >= 8 },
+  { id: "word", title: "Analyst Ace (分析能手)", desc: "Solve 5+ Word Problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: (s, st) => st.wordCorrect >= 5 },
+  { id: "streak5", title: "Streak 5 (五连胜)", desc: "Reach a best streak of 5",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#d97706"/>`,
+    check: (s, st) => s.bestStreak >= 5 },
+  { id: "master", title: "Ch.12 Master (第十二章大师)", desc: "Solve 40+ questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">CH12</text>`,
+    check: (s, st) => st.correct >= 40 }
+];
+
+// ============================================================
+// INTERACTIVE MINI-WIDGETS
+// ============================================================
+function updateFreqBuilder() {
+  const raw = document.getElementById("freqInput").value.split(",").map(s => s.trim()).filter(Boolean);
+  const out = document.getElementById("freqOut");
+  if (!raw.length) { out.innerHTML = "Enter at least one category or value."; return; }
+
+  const counts = {};
+  for (const item of raw) counts[item] = (counts[item] || 0) + 1;
+  const entries = Object.entries(counts);
+  const N = raw.length;
+  const colors = ["#4f46e5", "#0d9488", "#d97706", "#059669", "#7c3aed", "#dc2626"];
+
+  const rows = entries.map(([k, f]) => {
+    const pct = ((f / N) * 100).toFixed(1);
+    const angle = ((f / N) * 360).toFixed(1);
+    return `<tr><td>${k}</td><td>${f}</td><td>${pct}%</td><td>${angle}°</td></tr>`;
+  }).join("");
+
+  const barW = Math.max(28, Math.min(68, Math.floor(420 / entries.length)));
+  const svgW = Math.max(280, entries.length * (barW + 18) + 60);
+  const maxF = Math.max(...entries.map(([, f]) => f));
+  const bars = entries.map(([k, f], i) => {
+    const h = Math.round((f / maxF) * 86);
+    const x = 40 + i * (barW + 18);
+    const y = 104 - h;
+    return `
+      <rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${colors[i % colors.length]}" rx="4"/>
+      <text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${f}</text>
+      <text x="${x + barW / 2}" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${k.slice(0, 7)}</text>
+    `;
+  }).join("");
+
+  out.innerHTML = `
+    <div style="margin-bottom:8px;"><strong>Total N =</strong> ${N} &nbsp;|&nbsp; <strong>Angle formula:</strong> <code>(f ÷ N) × 360°</code></div>
+    <table class="mini-table">
+      <thead><tr><th>Category</th><th>Frequency (f)</th><th>%</th><th>Pie Angle</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div style="overflow-x:auto;margin-top:10px;">
+      <svg width="${svgW}" height="132" viewBox="0 0 ${svgW} 132">
+        <line x1="32" y1="104" x2="${svgW - 12}" y2="104" stroke="#334155" stroke-width="2"/>
+        ${bars}
+      </svg>
+    </div>
+  `;
+}
+
+function updateStemCalculator() {
+  const nums = document.getElementById("stemInput").value
+    .split(",").map(s => Number(s.trim())).filter(n => !Number.isNaN(n) && Number.isFinite(n));
+  const out = document.getElementById("stemOut");
+  if (!nums.length) { out.innerHTML = "Enter valid numbers separated by commas."; return; }
+
+  const sorted = nums.slice().sort((a, b) => a - b);
+  const N = sorted.length;
+  const min = sorted[0];
+  const max = sorted[N - 1];
+  const range = +(max - min).toFixed(4);
+  const sum = sorted.reduce((acc, v) => acc + v, 0);
+  const mean = +(sum / N).toFixed(2);
+
+  const stems = new Map();
+  for (const v of sorted) {
+    const intVal = Math.trunc(v);
+    const stem = Math.floor(intVal / 10);
+    const leaf = Math.abs(intVal % 10);
+    if (!stems.has(stem)) stems.set(stem, []);
+    stems.get(stem).push(leaf);
+  }
+  const stemKeys = Array.from(stems.keys()).sort((a, b) => a - b);
+  const stemRows = stemKeys.map(k =>
+    `<tr><td style="font-weight:800;color:var(--primary);">${k}</td><td>${stems.get(k).join("  ")}</td></tr>`
+  ).join("");
+  const sampleKey = `${stemKeys[0]} | ${stems.get(stemKeys[0])[0]} means ${stemKeys[0] * 10 + stems.get(stemKeys[0])[0]}`;
+
+  out.innerHTML = `
+    <div style="margin-bottom:8px;">
+      <strong>Count (N):</strong> ${N} &nbsp;|&nbsp;
+      <strong>Min:</strong> ${min} &nbsp;|&nbsp;
+      <strong>Max:</strong> ${max} &nbsp;|&nbsp;
+      <strong>Range:</strong> ${range} &nbsp;|&nbsp;
+      <strong>Mean:</strong> ${mean}
+    </div>
+    <table class="mini-table">
+      <thead><tr><th style="width:80px;">Stem</th><th>Sorted Leaves</th></tr></thead>
+      <tbody>${stemRows}</tbody>
+    </table>
+    <div style="margin-top:8px;font-size:0.84rem;color:var(--text-muted);"><strong>Key:</strong> ${sampleKey}</div>
+  `;
+}
+
+// ============================================================
+// WEB AUDIO API CHIME
+// ============================================================
+function playTone(isCorrect) {
+  if (!state.settings.soundEnabled) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = isCorrect ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(isCorrect ? 660 : 240, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(isCorrect ? 880 : 180, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE ('f1_math_ch12_state_v1')
+// ============================================================
+const STORAGE_KEY = "f1_math_ch12_state_v1";
+const defaultState = {
+  answered: {},
+  hintLevel: {},
+  mistakes: [],
+  streak: 0,
+  bestStreak: 0,
+  unlockedStickers: [],
+  settings: { darkMode: false, showZh: true, soundEnabled: false }
+};
+let state = loadState();
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0, quizSessionIds: null, wordSessionIds: null };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+  } catch (e) { return JSON.parse(JSON.stringify(defaultState)); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getStats() {
+  const ids = Object.keys(state.answered).map(Number);
+  const answered = ids.length;
+  const correct = ids.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && state.answered[id] === q.answer;
+  }).length;
+  const qAnswered = QUESTIONS.filter(q => q.mode === "quiz" && state.answered[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => q.mode === "quiz" && state.answered[q.id] === q.answer).length;
+  const wAnswered = QUESTIONS.filter(q => q.mode === "word" && state.answered[q.id] !== undefined).length;
+  const wordCorrect = QUESTIONS.filter(q => q.mode === "word" && state.answered[q.id] === q.answer).length;
+  const cAB = QUESTIONS.filter(q => (q.subtopic.startsWith("12.1a") || q.subtopic.startsWith("12.1b")) && state.answered[q.id] === q.answer).length;
+  const cCD = QUESTIONS.filter(q => (q.subtopic.startsWith("12.1c") || q.subtopic.startsWith("12.1d")) && state.answered[q.id] === q.answer).length;
+  return { answered, correct, qAnswered, qCorrect, wAnswered, wordCorrect, cAB, cCD };
+}
+
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.showZh);
+  document.body.classList.toggle("dark", state.settings.darkMode);
+  document.getElementById("optBilingual").checked = state.settings.showZh;
+  document.getElementById("optDark").checked = state.settings.darkMode;
+  document.getElementById("optSound").checked = state.settings.soundEnabled;
+}
+
+function updateHeaderAndStats() {
+  const st = getStats();
+  const acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+  const mastery = Math.round((st.correct / 60) * 100);
+
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerSolved").textContent = `Solved: ${st.answered} / 60`;
+  document.getElementById("headerAcc").textContent = `Accuracy: ${acc}%`;
+  document.getElementById("mistakeBadge").textContent = state.mistakes.length;
+
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("wBarScore").textContent = st.wordCorrect;
+  document.getElementById("wBarAnswered").textContent = st.wAnswered;
+  document.getElementById("wBarRemaining").textContent = 20 - st.wAnswered;
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.correct} XP</div><div class="stat-lbl">Total Correct</div></div>
+    <div class="stat-card"><div class="stat-val">${mastery}%</div><div class="stat-lbl">Mastery %</div></div>
+  `;
+
+  state.unlockedStickers = STICKERS.filter(sk => sk.check(state, st)).map(sk => sk.id);
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = state.unlockedStickers.includes(sk.id);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (nav.quizSessionIds) return nav.quizSessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  const base = QUESTIONS.filter(q => q.mode === "quiz");
+  return nav.quizFilter === "all" ? base : base.filter(q => q.subtopic === nav.quizFilter);
+}
+function getWordPool() {
+  if (nav.wordSessionIds) return nav.wordSessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  return QUESTIONS.filter(q => q.mode === "word");
+}
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, bannerId, bannerTextId, sessionKey, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
+  const chosen = state.answered[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = state.hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+  const poolAnswered = pool.filter(x => state.answered[x.id] !== undefined).length;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  const banner = document.getElementById(bannerId);
+  banner.style.display = nav[sessionKey] ? "flex" : "none";
+  if (nav[sessionKey]) {
+    const sCorrect = pool.filter(x => state.answered[x.id] === x.answer).length;
+    document.getElementById(bannerTextId).textContent = poolAnswered === pool.length
+      ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+      : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.answer) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allShown = shownHints >= totalHints;
+  const fbClass = isAnswered ? (chosen === q.answer ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.answer
+        ? `<strong>Correct!</strong> ${q.explanation} <span class="zh">${q.exp_zh}</span>`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong>. ${q.explanation} <span class="zh">${q.exp_zh}</span>`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.subtopic}</span>
+      <span class="badge ${q.mode === "word" ? "teal" : "amber"}">${q.mode === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
+    </div>
+    <div class="q-text">${q.prompt}<span class="q-sub-zh zh">${q.prompt_zh}</span></div>
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints <span class="zh">(重置提示)</span>
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
+    </div>
+  `;
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const isRight = idx === q.answer;
+      state.answered[q.id] = idx;
+      if (isRight) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.mistakes = state.mistakes.filter(m => m.id !== q.id);
+        playTone(true);
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.some(m => m.id === q.id)) state.mistakes.push({ id: q.id, wrongIdx: idx });
+        playTone(false);
+      }
+      saveState(); renderAll();
+    });
+  });
+
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+    saveState(); renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = 0; saveState(); renderAll();
+  });
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length; renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length; renderAll();
+  });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  if (!state.mistakes.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great work!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = state.mistakes.map(m => {
+    const q = QUESTIONS.find(x => x.id === m.id);
+    if (!q) return "";
+    return `<div class="mistake-card">
+      <div class="q-meta">
+        <span class="badge">${q.subtopic}</span>
+        <span class="badge rose">Needs Review (待重做)</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px;">${q.prompt} <span class="zh" style="color:var(--text-muted);font-weight:600;">${q.prompt_zh}</span></div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:6px;">
+        Your pick: <strong>${letters[m.wrongIdx]}. ${q.options[m.wrongIdx]}</strong> |
+        Correct: <strong style="color:var(--emerald);">${letters[q.answer]}. ${q.options[q.answer]}</strong>
+      </div>
+      <div style="font-size:0.86rem;margin-bottom:10px;">${q.explanation} <span class="zh">${q.exp_zh}</span></div>
+      <div class="mistake-actions">
+        <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry <span class="zh">(重做)</span></button>
+        <button class="btn btn-secondary" data-clear="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Clear <span class="zh">(移除)</span></button>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answered[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.mode === "word") {
+        nav.wordSessionIds = null; switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        nav.quizSessionIds = null; nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+
+  el.querySelectorAll("[data-clear]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.clear);
+      state.mistakes = state.mistakes.filter(m => m.id !== id);
+      saveState(); renderAll();
+    });
+  });
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
+}
+function renderAll() {
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", "quizSessionBanner", "quizSessionBannerText", "quizSessionIds", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", "wordSessionBanner", "wordSessionBannerText", "wordSessionIds", false);
+  renderMistakes();
+}
+function pickRandom5(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 5);
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    nav.quizSessionIds = null;
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0; renderAll();
+  });
+});
+
+document.getElementById("startQuizSessionBtn").addEventListener("click", () => {
+  nav.quizSessionIds = pickRandom5(QUESTIONS.filter(q => q.mode === "quiz").map(q => q.id));
+  nav.quizIndex = 0; renderAll();
+});
+document.getElementById("exitQuizSessionBtn").addEventListener("click", () => {
+  nav.quizSessionIds = null; nav.quizIndex = 0; renderAll();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  getQuizPool().forEach(q => { delete state.answered[q.id]; delete state.hintLevel[q.id]; });
+  nav.quizIndex = 0; saveState(); renderAll();
+});
+
+document.getElementById("startWordSessionBtn").addEventListener("click", () => {
+  nav.wordSessionIds = pickRandom5(QUESTIONS.filter(q => q.mode === "word").map(q => q.id));
+  nav.wordIndex = 0; renderAll();
+});
+document.getElementById("exitWordSessionBtn").addEventListener("click", () => {
+  nav.wordSessionIds = null; nav.wordIndex = 0; renderAll();
+});
+
+// Mini-Widgets
+document.getElementById("freqInput").addEventListener("input", updateFreqBuilder);
+document.getElementById("stemInput").addEventListener("input", updateStemCalculator);
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.showZh = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.darkMode = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.soundEnabled = e.target.checked; saveState();
+});
+
+// Custom In-Page Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.quizSessionIds = null; nav.wordSessionIds = null;
+  nav.quizIndex = 0; nav.wordIndex = 0;
+  saveState(); modal.classList.remove("open"); renderAll();
+});
+
+// Init
+updateFreqBuilder();
+updateStemCalculator();
+renderAll();
+</script>
+</body>
+</html>

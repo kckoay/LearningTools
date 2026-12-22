@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 Maths — Chapter 7: Linear Inequalities (线性不等式)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-alt: #f8fafc;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0f172a;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #1e1b4b;
+    --primary-border: #3730a3;
+    --teal: #2dd4bf;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --amber: #fbbf24;
+    --amber-soft: #451a03;
+    --amber-border: #92400e;
+    --emerald: #34d399;
+    --emerald-soft: #064e3b;
+    --emerald-border: #065f46;
+    --rose: #fb7185;
+    --rose-soft: #4c0519;
+    --rose-border: #9f1239;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 56px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  header {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 16px;
+    box-shadow: 0 4px 18px rgba(49, 46, 129, 0.24);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.84rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    margin: 12px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h2:first-child { margin-top: 0; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0 12px; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+  .alert-rule {
+    background: var(--rose-soft);
+    border: 1px solid var(--rose-border);
+    color: var(--rose);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin: 8px 0 12px;
+  }
+
+  .svg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+
+  table.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+  table.vocab-table th, table.vocab-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.vocab-table th { background: var(--primary-soft); color: var(--primary); }
+  table.vocab-table tr:nth-child(even) td { background: var(--card-alt); }
+
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--primary-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .widget-card.teal { border-color: var(--teal-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls input[type="number"], .widget-controls select {
+    padding: 7px 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .widget-controls input[type="number"] { width: 70px; }
+  .widget-controls input[type="range"] { width: 160px; accent-color: var(--primary); }
+  .widget-controls label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #115e59; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488); transition: width 0.25s ease; }
+
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+  .hint-panel {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--amber); margin-left: auto; }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .hint-step {
+    background: var(--card);
+    border-left: 4px solid #f59e0b;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
+  }
+  .mistake-card.mastered { border-left-color: var(--emerald); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked { border-color: var(--teal); background: var(--teal-soft); }
+  .sticker-card.locked { opacity: 0.58; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Form 1 Maths — Chapter 7: Linear Inequalities <span class="zh">(线性不等式)</span></h1>
+      <p>KSSM Mathematics • Standalone Offline Study App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerSolved">Solved: 0 / 60</span>
+      <span class="pill" id="headerAcc">Accuracy: 0%</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes Notebook <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
+
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <h2><span class="badge">7.1</span> Inequalities <span class="zh">(不等式)</span></h2>
+      <ul class="notes">
+        <li><code>&gt;</code> greater than <span class="zh">(大于)</span> • <code>&lt;</code> less than <span class="zh">(小于)</span></li>
+        <li><code>≥</code> greater than or equal to / at least / minimum <span class="zh">(大于或等于/至少)</span></li>
+        <li><code>≤</code> less than or equal to / at most / maximum <span class="zh">(小于或等于/最多)</span></li>
+        <li><strong>Converse Property <span class="zh">(逆性质)</span>:</strong> If <code>a &lt; b</code>, then <code>b &gt; a</code>.</li>
+        <li><strong>Transitive Property <span class="zh">(传递性)</span>:</strong> If <code>a &lt; b &lt; c</code>, then <code>a &lt; c</code>.</li>
+        <li><strong>Additive Inverse <span class="zh">(加法逆元)</span>:</strong> If <code>a &lt; b</code>, then <code>−a &gt; −b</code>.</li>
+        <li><strong>Multiplicative Inverse <span class="zh">(乘法逆元)</span>:</strong> If <code>a &lt; b</code> (positive), then <code>1/a &gt; 1/b</code>.</li>
+        <li>Adding or subtracting any number: sign stays unchanged. Multiplying or dividing by a <strong>positive</strong> number: sign stays unchanged.</li>
+      </ul>
+      <div class="alert-rule">
+        ⚠ Multiplying or dividing by a NEGATIVE number: REVERSE the inequality symbol! <span class="zh">(关键规则：乘除负数要变号！)</span>
+      </div>
+
+      <h2><span class="badge teal">7.2</span> Linear Inequalities in One Variable <span class="zh">(一元线性不等式)</span></h2>
+      <ul class="notes">
+        <li>Form linear inequalities from real-life keywords: <em>at least</em> (<code>≥</code>), <em>at most</em> (<code>≤</code>), <em>less than</em> (<code>&lt;</code>), <em>more than</em> (<code>&gt;</code>).</li>
+        <li>Solve single linear inequalities by isolating the variable and flipping the sign if dividing/multiplying by a negative number.</li>
+        <li>Solve <strong>simultaneous linear inequalities <span class="zh">(联立线性不等式)</span></strong>: solve each inequality separately, then find the overlapping common region on a number line.</li>
+      </ul>
+
+      <!-- 3 INLINE SVG VISUALS -->
+      <div class="svg-grid">
+        <!-- SVG 1: Open Circle vs Solid Dot -->
+        <div class="svg-wrap">
+          <div class="svg-title">(1) Open Circle <span class="zh">(空心圆圈)</span> vs Solid Dot <span class="zh">(实心圆点)</span></div>
+          <svg width="260" height="126" viewBox="0 0 260 126" role="img" aria-label="Number line comparing open circle x > 4 and solid dot x <= 110">
+            <!-- Top: x > 4 -->
+            <text x="16" y="18" font-size="11" font-weight="800" fill="#4f46e5">x &gt; 4 (Open circle 空心圆圈)</text>
+            <line x1="20" y1="42" x2="238" y2="42" stroke="#64748b" stroke-width="2"/>
+            <line x1="100" y1="42" x2="236" y2="42" stroke="#4f46e5" stroke-width="4"/>
+            <polygon points="242,42 232,36 232,48" fill="#4f46e5"/>
+            <circle cx="100" cy="42" r="6" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+            <text x="100" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">4</text>
+            <!-- Bottom: x <= 110 -->
+            <text x="16" y="82" font-size="11" font-weight="800" fill="#0f766e">x ≤ 110 (Solid dot 实心圆点)</text>
+            <line x1="20" y1="104" x2="238" y2="104" stroke="#64748b" stroke-width="2"/>
+            <line x1="24" y1="104" x2="165" y2="104" stroke="#0f766e" stroke-width="4"/>
+            <polygon points="18,104 28,98 28,110" fill="#0f766e"/>
+            <circle cx="165" cy="104" r="6" fill="#0f766e"/>
+            <text x="165" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">110</text>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Simultaneous Overlap -->
+        <div class="svg-wrap">
+          <div class="svg-title">(2) Overlap <span class="zh">(重叠区域)</span>: −6 ≤ x &lt; −4</div>
+          <svg width="260" height="126" viewBox="0 0 260 126" role="img" aria-label="Simultaneous inequalities overlap showing -6 <= x < -4">
+            <rect x="82" y="28" width="96" height="58" fill="#99f6e4" opacity="0.45"/>
+            <text x="130" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">Common Region: −6 ≤ x &lt; −4</text>
+            <!-- x >= -6 -->
+            <line x1="82" y1="42" x2="234" y2="42" stroke="#4f46e5" stroke-width="3"/>
+            <polygon points="240,42 230,37 230,47" fill="#4f46e5"/>
+            <circle cx="82" cy="42" r="5" fill="#4f46e5"/>
+            <text x="188" y="37" font-size="9.5" font-weight="700" fill="#4f46e5">x ≥ −6</text>
+            <!-- x < -4 -->
+            <line x1="26" y1="68" x2="178" y2="68" stroke="#be123c" stroke-width="3"/>
+            <polygon points="20,68 30,63 30,73" fill="#be123c"/>
+            <circle cx="178" cy="68" r="5" fill="#fff" stroke="#be123c" stroke-width="2.5"/>
+            <text x="48" y="63" font-size="9.5" font-weight="700" fill="#be123c">x &lt; −4</text>
+            <!-- Base axis -->
+            <line x1="20" y1="92" x2="240" y2="92" stroke="#334155" stroke-width="2"/>
+            <text x="82" y="109" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">−6</text>
+            <text x="130" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">−5</text>
+            <text x="178" y="109" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">−4</text>
+          </svg>
+        </div>
+
+        <!-- SVG 3: Sign-Flip Rule Diagram -->
+        <div class="svg-wrap">
+          <div class="svg-title">(3) Sign-Flip Rule <span class="zh">(乘除负数变号)</span>: ×(−3)</div>
+          <svg width="260" height="126" viewBox="0 0 260 126" role="img" aria-label="Sign flip diagram 2 < 6 times -3 becomes -6 > -18">
+            <rect x="28" y="14" width="204" height="32" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+            <text x="130" y="35" text-anchor="middle" font-size="15" font-weight="800" fill="#312e81">2  &lt;  6</text>
+            <!-- Center arrow -->
+            <line x1="130" y1="48" x2="130" y2="72" stroke="#be123c" stroke-width="2.5"/>
+            <polygon points="130,78 124,68 136,68" fill="#be123c"/>
+            <rect x="140" y="51" width="90" height="22" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+            <text x="185" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">×(−3) Flip!</text>
+            <rect x="28" y="82" width="204" height="32" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+            <text x="130" y="103" text-anchor="middle" font-size="15" font-weight="800" fill="#be123c">−6  &gt;  −18</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 1: Inequality Number Line Plotter -->
+      <div class="widget-card">
+        <strong style="color:var(--primary);">Interactive Widget 1: Inequality Number Line Plotter <span class="zh">(数轴绘图器)</span></strong>
+        <div class="widget-controls">
+          <label>x</label>
+          <select id="nlOp">
+            <option value="<">&lt;</option>
+            <option value="≤">≤</option>
+            <option value=">">&gt;</option>
+            <option value="≥" selected>≥</option>
+          </select>
+          <input type="range" id="nlVal" min="-10" max="10" step="1" value="2">
+          <span class="badge" id="nlReadout">x ≥ 2</span>
+        </div>
+        <div class="widget-output" id="nlOutput" style="text-align:center;"></div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 2: Linear Inequality Solver -->
+      <div class="widget-card teal">
+        <strong style="color:var(--teal);">Interactive Widget 2: Linear Inequality Solver <span class="zh">(一元线性不等式求解器)</span>: ax + b [op] c</strong>
+        <div class="widget-controls">
+          <label>a:</label><input type="number" id="inA" step="any" value="-4">
+          <label>b:</label><input type="number" id="inB" step="any" value="7">
+          <select id="inOp">
+            <option value="<">&lt;</option>
+            <option value="≤" selected>≤</option>
+            <option value=">">&gt;</option>
+            <option value="≥">≥</option>
+          </select>
+          <label>c:</label><input type="number" id="inC" step="any" value="19">
+          <button class="btn btn-teal" id="inBtn">Solve <span class="zh">(求解)</span></button>
+        </div>
+        <div class="widget-output" id="inOutput"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge amber">Word Link</span> Bilingual Vocabulary Table <span class="zh">(三语词汇表)</span></h2>
+      <table class="vocab-table">
+        <thead>
+          <tr><th>English</th><th>Chinese <span class="zh">(中文)</span></th><th>Bahasa Melayu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>inequality</td><td>不等式</td><td>ketaksamaan</td></tr>
+          <tr><td>linear inequality in one variable</td><td>一元线性不等式</td><td>ketaksamaan linear dalam satu pemboleh ubah</td></tr>
+          <tr><td>simultaneous linear inequalities</td><td>联立线性不等式</td><td>ketaksamaan linear serentak</td></tr>
+          <tr><td>converse property</td><td>逆性质</td><td>sifat akas</td></tr>
+          <tr><td>transitive property</td><td>传递性</td><td>sifat transitif</td></tr>
+          <tr><td>additive inverse</td><td>加法逆元</td><td>songsangan terhadap penambahan</td></tr>
+          <tr><td>multiplicative inverse</td><td>乘法逆元</td><td>songsangan terhadap pendaraban</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
+  <section id="tab-quiz" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="qBarScore">0</strong></span>
+        <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+        <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+      </div>
+      <button class="btn btn-rose" id="resetQuizBtn" style="padding:6px 12px;font-size:0.8rem;">Reset Quiz <span class="zh">(重置测验)</span></button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All (40)</button>
+        <button class="filter-btn" data-filter="7.1-cmp">7.1 Compare &amp; Symbols (10)</button>
+        <button class="filter-btn" data-filter="7.1-prop">7.1 Properties &amp; Sign-Flip (10)</button>
+        <button class="filter-btn" data-filter="7.2-single">7.2 Single Inequalities (10)</button>
+        <button class="filter-btn" data-filter="7.2-sim">7.2 Simultaneous Inequalities (10)</button>
+      </div>
+      <button class="btn btn-teal" id="startQuizSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="quizSessionBanner" class="session-banner" style="display:none;">
+      <span id="quizSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitQuizSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 40</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
+  <section id="tab-word" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="wBarScore">0</strong></span>
+        <span>Answered: <strong id="wBarAnswered">0</strong> / 20</span>
+        <span>Remaining: <strong id="wBarRemaining">20</strong></span>
+      </div>
+      <button class="btn btn-teal" id="startWordSessionBtn" style="padding:6px 12px;font-size:0.8rem;">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="wordSessionBanner" class="session-banner" style="display:none;">
+      <span id="wordSessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitWordSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 20</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-rose" id="clearMasteredBtn">Clear Mastered <span class="zh">(清除已掌握)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark color themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese Terms <span class="zh">(显示中文术语)</span></strong>
+          <span>Toggle Chinese translations in brackets across the entire app.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Effects <span class="zh">(音效反馈)</span></strong>
+          <span>Play a gentle Web Audio API chime when answering correctly.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all saved answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom In-Page Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved quiz answers, streaks, stickers, and mistakes from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 60-QUESTION VERIFIED BANK (Q1–Q40 Quiz, Q41–Q60 Word Problems)
+// ============================================================
+const QUESTIONS = [
+  // --- 7.1 Compare & Symbols (Q1–Q10) ---
+  { id: 1, mode: "quiz", subtopic: "7.1-cmp", prompt: "Compare <code>−6</code> and <code>0</code>. <span class='zh'>(比较大小)</span>",
+    options: ["−6 < 0", "−6 > 0", "−6 = 0", "−6 ≥ 0"], answer: 0,
+    hints: ["On a number line, −6 is to the left of 0.", "Numbers to the left are smaller (<)."],
+    explanation: "−6 < 0 because negative numbers are less than 0. <span class='zh'>(负数在0的左边，故 −6 < 0。)</span>" },
+  { id: 2, mode: "quiz", subtopic: "7.1-cmp", prompt: "Compare <code>1/7</code> and <code>1/4</code>. <span class='zh'>(比较分数)</span>",
+    options: ["1/7 < 1/4", "1/7 > 1/4", "1/7 = 1/4", "1/7 ≥ 1/4"], answer: 0,
+    hints: ["Same numerator 1: larger denominator means a smaller fraction.", "1/7 ≈ 0.143, 1/4 = 0.25."],
+    explanation: "1/7 < 1/4. <span class='zh'>(分子相同，分母越大值越小。)</span>" },
+  { id: 3, mode: "quiz", subtopic: "7.1-cmp", prompt: "Compare <code>0.42</code> and <code>0.072</code>. <span class='zh'>(比较小数)</span>",
+    options: ["0.42 > 0.072", "0.42 < 0.072", "0.42 = 0.072", "0.42 ≤ 0.072"], answer: 0,
+    hints: ["Compare the tenths place: 4 vs 0."],
+    explanation: "0.42 > 0.072 because 4 tenths > 0 tenths. <span class='zh'>(十分位 4 > 0。)</span>" },
+  { id: 4, mode: "quiz", subtopic: "7.1-cmp", prompt: "Compare <code>10 cm</code> and <code>50 mm</code>. <span class='zh'>(比较长度)</span>",
+    options: ["10 cm > 50 mm", "10 cm < 50 mm", "10 cm = 50 mm", "10 cm ≤ 50 mm"], answer: 0,
+    hints: ["Convert to the same unit: 10 cm = 100 mm.", "Compare 100 mm and 50 mm."],
+    explanation: "10 cm = 100 mm > 50 mm. <span class='zh'>(10 cm = 100 mm > 50 mm。)</span>" },
+  { id: 5, mode: "quiz", subtopic: "7.1-cmp", prompt: "Compare <code>1 200 g</code> and <code>1.6 kg</code>. <span class='zh'>(比较质量)</span>",
+    options: ["1 200 g < 1.6 kg", "1 200 g > 1.6 kg", "1 200 g = 1.6 kg", "1 200 g ≥ 1.6 kg"], answer: 0,
+    hints: ["Convert: 1.6 kg = 1 600 g.", "Compare 1 200 g and 1 600 g."],
+    explanation: "1 200 g < 1 600 g (1.6 kg). <span class='zh'>(1.6 kg = 1 600 g。)</span>" },
+  { id: 6, mode: "quiz", subtopic: "7.1-cmp", prompt: "Compare <code>(−5)²</code> and <code>(−6)²</code>. <span class='zh'>(比较平方值)</span>",
+    options: ["(−5)² < (−6)²", "(−5)² > (−6)²", "(−5)² = (−6)²", "(−5)² ≥ (−6)²"], answer: 0,
+    hints: ["(−5)² = 25 and (−6)² = 36.", "Compare 25 and 36."],
+    explanation: "25 < 36, so (−5)² < (−6)². <span class='zh'>(25 < 36。)</span>" },
+  { id: 7, mode: "quiz", subtopic: "7.1-cmp", prompt: "Write '12 is greater than y' as an inequality. <span class='zh'>(写出不等式)</span>",
+    options: ["12 > y", "12 < y", "y > 12", "12 ≥ y"], answer: 0,
+    hints: ["'Greater than' uses the symbol '>'."],
+    explanation: "12 > y. <span class='zh'>(大于用符号 >。)</span>" },
+  { id: 8, mode: "quiz", subtopic: "7.1-cmp", prompt: "Write 'm is less than or equal to 8'. <span class='zh'>(写出不等式)</span>",
+    options: ["m ≤ 8", "m < 8", "m ≥ 8", "m > 8"], answer: 0,
+    hints: ["'Less than or equal to' uses '≤'."],
+    explanation: "m ≤ 8. <span class='zh'>(小于或等于用 ≤。)</span>" },
+  { id: 9, mode: "quiz", subtopic: "7.1-cmp", prompt: "Which circle represents <code>x ≥ 5</code> on a number line? <span class='zh'>(数轴端点)</span>",
+    options: ["Solid/filled circle at 5 (实心圆点)", "Open/hollow circle at 5 (空心圆圈)", "Cross mark at 5", "No circle"], answer: 0,
+    hints: ["Because 5 is INCLUDED (≥), we fill the circle."],
+    explanation: "Solid/filled circle at 5 (实心圆点) because '≥' includes 5." },
+  { id: 10, mode: "quiz", subtopic: "7.1-cmp", prompt: "Which symbol means 'at least / not less than' <span class='zh'>(至少/不少于)</span>?",
+    options: ["≥", "≤", ">", "<"], answer: 0,
+    hints: ["It includes the boundary value and everything greater."],
+    explanation: "≥ means at least / minimum / not less than. <span class='zh'>(≥ 表示至少或不少于。)</span>" },
+
+  // --- 7.1 Properties & Sign-Flip (Q11–Q20) ---
+  { id: 11, mode: "quiz", subtopic: "7.1-prop", prompt: "Write the converse property <span class='zh'>(逆性质)</span> of <code>5 < 14</code>.",
+    options: ["14 > 5", "5 > 14", "14 < 5", "−5 > −14"], answer: 0,
+    hints: ["Swap both sides and reverse the inequality symbol."],
+    explanation: "If a < b, then b > a → 14 > 5. <span class='zh'>(交换左右并变号。)</span>" },
+  { id: 12, mode: "quiz", subtopic: "7.1-prop", prompt: "Write the converse property <span class='zh'>(逆性质)</span> of <code>−4 > −13</code>.",
+    options: ["−13 < −4", "−13 > −4", "4 < 13", "−4 < −13"], answer: 0,
+    hints: ["Swap both sides and flip '>' to '<'."],
+    explanation: "−13 < −4. <span class='zh'>(交换左右并把 > 变为 <。)</span>" },
+  { id: 13, mode: "quiz", subtopic: "7.1-prop", prompt: "Write the transitive property <span class='zh'>(传递性)</span> of <code>−2 < 5 < 10</code>.",
+    options: ["−2 < 10", "−2 > 10", "5 < −2", "10 < −2"], answer: 0,
+    hints: ["Connect the first term directly to the last term."],
+    explanation: "If a < b < c, then a < c → −2 < 10. <span class='zh'>(由传递性得 −2 < 10。)</span>" },
+  { id: 14, mode: "quiz", subtopic: "7.1-prop", prompt: "Write the transitive property <span class='zh'>(传递性)</span> of <code>−15 < −8 < 0</code>.",
+    options: ["−15 < 0", "−15 > 0", "−8 > 0", "0 < −15"], answer: 0,
+    hints: ["Connect −15 directly to 0."],
+    explanation: "−15 < 0. <span class='zh'>(−15 < 0。)</span>" },
+  { id: 15, mode: "quiz", subtopic: "7.1-prop", prompt: "Write the additive inverse <span class='zh'>(加法逆元)</span> property of <code>2 < 6</code>.",
+    options: ["−2 > −6", "−2 < −6", "1/2 > 1/6", "6 > 2"], answer: 0,
+    hints: ["Multiply both sides by −1 and reverse the symbol."],
+    explanation: "Multiplying by −1 flips '<' to '>' → −2 > −6. <span class='zh'>(乘以 −1 要变号。)</span>" },
+  { id: 16, mode: "quiz", subtopic: "7.1-prop", prompt: "Write the multiplicative inverse <span class='zh'>(乘法逆元)</span> property of <code>2 < 6</code>.",
+    options: ["1/2 > 1/6", "1/2 < 1/6", "−2 > −6", "2 > 6"], answer: 0,
+    hints: ["Take the reciprocal (1/a) of both sides and reverse the symbol."],
+    explanation: "Reciprocal reverses the sign → 1/2 > 1/6. <span class='zh'>(取倒数要变号。)</span>" },
+  { id: 17, mode: "quiz", subtopic: "7.1-prop", prompt: "If <code>−8 < 16</code>, fill in the box: <code>−8 + 2 [?] 16 + 2</code>.",
+    options: ["<", ">", "=", "≥"], answer: 0,
+    hints: ["Adding the same number does NOT change the inequality sign."],
+    explanation: "−6 < 18, symbol remains '<'. <span class='zh'>(两边加减同一个数，不变号。)</span>" },
+  { id: 18, mode: "quiz", subtopic: "7.1-prop", prompt: "If <code>6 < 12</code>, fill in the box: <code>6 × (−3) [?] 12 × (−3)</code>.",
+    options: [">", "<", "=", "≤"], answer: 0,
+    hints: ["Multiplying by a NEGATIVE number (−3) reverses the symbol."],
+    explanation: "−18 > −36, symbol reverses to '>'. <span class='zh'>(乘以负数要变号。)</span>" },
+  { id: 19, mode: "quiz", subtopic: "7.1-prop", prompt: "If <code>6 < 12</code> and <code>d < 0</code>, then <code>6d [?] 12d</code>.",
+    options: [">", "<", "=", "≤"], answer: 0,
+    hints: ["d is negative (d < 0), so multiplying by d reverses the sign."],
+    explanation: "Because d < 0, 6d > 12d. <span class='zh'>(d 为负数，变号。)</span>" },
+  { id: 20, mode: "quiz", subtopic: "7.1-prop", prompt: "Compare <code>10 − k</code> and <code>8 − k</code>. <span class='zh'>(比较大小)</span>",
+    options: ["10 − k > 8 − k", "10 − k < 8 − k", "10 − k = 8 − k", "Cannot tell"], answer: 0,
+    hints: ["Start with 10 > 8 and subtract k from both sides."],
+    explanation: "Subtracting k preserves '>' → 10 − k > 8 − k. <span class='zh'>(同减 k 不变号。)</span>" },
+
+  // --- 7.2 Single Inequalities (Q21–Q30) ---
+  { id: 21, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>x − 2 ≥ 5</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x ≥ 7", "x ≤ 7", "x ≥ 3", "x > 7"], answer: 0,
+    hints: ["Add 2 to both sides."],
+    explanation: "x ≥ 5 + 2 → x ≥ 7. <span class='zh'>(两边加 2。)</span>" },
+  { id: 22, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>3x < 12</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x < 4", "x > 4", "x ≤ 4", "x < 9"], answer: 0,
+    hints: ["Divide both sides by positive 3 (no sign flip)."],
+    explanation: "x < 12/3 → x < 4. <span class='zh'>(除以正数 3 不变号。)</span>" },
+  { id: 23, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>−2x > 6</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x < −3", "x > −3", "x < 3", "x ≥ −3"], answer: 0,
+    hints: ["Divide both sides by −2 and REVERSE the symbol."],
+    explanation: "x < 6/(−2) → x < −3. <span class='zh'>(除以负数 −2 变号。)</span>" },
+  { id: 24, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>−4x + 7 ≤ 19</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x ≥ −3", "x ≤ −3", "x ≥ 3", "x ≤ 3"], answer: 0,
+    hints: ["Subtract 7: −4x ≤ 12.", "Divide by −4 and flip '≤' to '≥'."],
+    explanation: "−4x ≤ 12 → x ≥ −3. <span class='zh'>(减 7 后除以 −4 并变号。)</span>" },
+  { id: 25, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>x/3 < −7</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x < −21", "x > −21", "x < −7/3", "x ≤ −21"], answer: 0,
+    hints: ["Multiply both sides by positive 3 (no sign flip)."],
+    explanation: "x < −21. <span class='zh'>(乘以正数 3 不变号。)</span>" },
+  { id: 26, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>2x + 5 < 11</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x < 3", "x > 3", "x < 8", "x ≤ 3"], answer: 0,
+    hints: ["Subtract 5: 2x < 6.", "Divide by 2."],
+    explanation: "2x < 6 → x < 3. <span class='zh'>(x < 3。)</span>" },
+  { id: 27, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>3x − 10 < 5</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x < 5", "x > 5", "x < 15", "x ≤ 5"], answer: 0,
+    hints: ["Add 10: 3x < 15.", "Divide by 3."],
+    explanation: "3x < 15 → x < 5. <span class='zh'>(x < 5。)</span>" },
+  { id: 28, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>−3x ≥ −9</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x ≤ 3", "x ≥ 3", "x ≤ −3", "x ≥ −3"], answer: 0,
+    hints: ["Divide by −3 and flip '≥' to '≤'."],
+    explanation: "x ≤ (−9)/(−3) → x ≤ 3. <span class='zh'>(除以 −3 变号。)</span>" },
+  { id: 29, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>8x + 5 ≥ 5x − 13</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x ≥ −6", "x ≤ −6", "x ≥ 6", "x ≥ −8"], answer: 0,
+    hints: ["Subtract 5x: 3x + 5 ≥ −13.", "Subtract 5: 3x ≥ −18.", "Divide by 3."],
+    explanation: "3x ≥ −18 → x ≥ −6. <span class='zh'>(移项得 x ≥ −6。)</span>" },
+  { id: 30, mode: "quiz", subtopic: "7.2-single", prompt: "Solve <code>3x − 4 > 9x + 20</code>. <span class='zh'>(解不等式)</span>",
+    options: ["x < −4", "x > −4", "x < 4", "x ≤ −4"], answer: 0,
+    hints: ["Subtract 9x and add 4: −6x > 24.", "Divide by −6 and flip '>' to '<'."],
+    explanation: "−6x > 24 → x < −4. <span class='zh'>(除以 −6 变号。)</span>" },
+
+  // --- 7.2 Simultaneous Inequalities (Q31–Q40) ---
+  { id: 31, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>x + 2 > 4</code> and <code>4x > 20</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["x > 5", "x > 2", "2 < x < 5", "x < 5"], answer: 0,
+    hints: ["First: x > 2. Second: x > 5.", "Overlap of x > 2 and x > 5 is x > 5."],
+    explanation: "Common region: x > 5. <span class='zh'>(交集为 x > 5。)</span>" },
+  { id: 32, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>x − 3 ≤ −6</code> and <code>3x − 4 ≤ 5</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["x ≤ −3", "x ≤ 3", "−3 ≤ x ≤ 3", "x ≥ −3"], answer: 0,
+    hints: ["First: x ≤ −3. Second: x ≤ 3.", "Overlap is the smaller upper bound."],
+    explanation: "Common region: x ≤ −3. <span class='zh'>(交集为 x ≤ −3。)</span>" },
+  { id: 33, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>2x + 3 > 0</code> and <code>9x − 2 ≤ 16</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["−3/2 < x ≤ 2", "−3/2 ≤ x < 2", "x > −3/2", "x ≤ 2"], answer: 0,
+    hints: ["First: 2x > −3 → x > −3/2.", "Second: 9x ≤ 18 → x ≤ 2."],
+    explanation: "Combine: −3/2 < x ≤ 2. <span class='zh'>(−3/2 < x ≤ 2。)</span>" },
+  { id: 34, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>5x − 3 < 2</code> and <code>4x + 6 ≥ x + 3</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["−1 ≤ x < 1", "−1 < x ≤ 1", "x < 1", "x ≥ −1"], answer: 0,
+    hints: ["First: 5x < 5 → x < 1.", "Second: 3x ≥ −3 → x ≥ −1."],
+    explanation: "Combine: −1 ≤ x < 1. <span class='zh'>(−1 ≤ x < 1。)</span>" },
+  { id: 35, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>6x + 5 > 3x + 14</code> and <code>13x − 4 ≥ 9x</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["x > 3", "x ≥ 1", "1 ≤ x < 3", "x ≥ 3"], answer: 0,
+    hints: ["First: 3x > 9 → x > 3.", "Second: 4x ≥ 4 → x ≥ 1."],
+    explanation: "Overlap of x > 3 and x ≥ 1 is x > 3. <span class='zh'>(交集为 x > 3。)</span>" },
+  { id: 36, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>2x + 5 < 11</code> and <code>3x − 10 < 5</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["x < 3", "x < 5", "3 < x < 5", "x > 3"], answer: 0,
+    hints: ["First: x < 3. Second: x < 5."],
+    explanation: "Overlap is x < 3. <span class='zh'>(交集为 x < 3。)</span>" },
+  { id: 37, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>8x + 5 ≥ 5x − 13</code> and <code>3x − 4 > 9x + 20</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["−6 ≤ x < −4", "−6 < x ≤ −4", "x ≥ −6", "x < −4"], answer: 0,
+    hints: ["From Q29: x ≥ −6.", "From Q30: x < −4."],
+    explanation: "Combine: −6 ≤ x < −4. <span class='zh'>(−6 ≤ x < −4。)</span>" },
+  { id: 38, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>4 − 3x ≥ −5</code> and <code>3x + 1 ≥ −11</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["−4 ≤ x ≤ 3", "−4 < x < 3", "x ≤ 3", "x ≥ −4"], answer: 0,
+    hints: ["First: −3x ≥ −9 → x ≤ 3.", "Second: 3x ≥ −12 → x ≥ −4."],
+    explanation: "Combine: −4 ≤ x ≤ 3. <span class='zh'>(−4 ≤ x ≤ 3。)</span>" },
+  { id: 39, mode: "quiz", subtopic: "7.2-sim", prompt: "Solve <code>(2x − 5)/3 ≤ 3</code> and <code>(5 − x)/2 ≤ 1</code>. <span class='zh'>(联立不等式)</span>",
+    options: ["3 ≤ x ≤ 7", "3 < x < 7", "x ≤ 7", "x ≥ 3"], answer: 0,
+    hints: ["First: 2x − 5 ≤ 9 → x ≤ 7.", "Second: 5 − x ≤ 2 → −x ≤ −3 → x ≥ 3."],
+    explanation: "Combine: 3 ≤ x ≤ 7. <span class='zh'>(3 ≤ x ≤ 7。)</span>" },
+  { id: 40, mode: "quiz", subtopic: "7.2-sim", prompt: "List all integers satisfying <code>−2 < x ≤ 1</code>. <span class='zh'>(列出所有整数)</span>",
+    options: ["−1, 0, 1", "−2, −1, 0, 1", "−1, 0", "0, 1"], answer: 0,
+    hints: ["−2 is NOT included (<).", "1 IS included (≤)."],
+    explanation: "Integers: −1, 0, 1. <span class='zh'>(不含 −2，包含 1。)</span>" },
+
+  // --- Word Problems / 应用题 (Q41–Q60) ---
+  { id: 41, mode: "word", subtopic: "word", prompt: "BMI classification: Normal weight is <code>18.5 ≤ BMI < 25.0</code>. If Aina's BMI is <code>22.4</code>, which category? <span class='zh'>(BMI分类)</span>",
+    options: ["Normal weight (正常体重)", "Underweight (偏瘦)", "Overweight (超重)", "Obese (肥胖)"], answer: 0,
+    hints: ["Check if 18.5 ≤ 22.4 < 25.0 is true."],
+    explanation: "22.4 is between 18.5 and 25.0 → Normal weight (正常体重)." },
+  { id: 42, mode: "word", subtopic: "word", prompt: "BMI classification: Overweight is <code>25.0 ≤ BMI < 30.0</code>. If a person's BMI is <code>26.8</code>, which category? <span class='zh'>(BMI分类)</span>",
+    options: ["Overweight (超重)", "Normal weight (正常体重)", "Underweight (偏瘦)", "Obese (肥胖)"], answer: 0,
+    hints: ["Check if 25.0 ≤ 26.8 < 30.0 is true."],
+    explanation: "26.8 is in [25.0, 30.0) → Overweight (超重)." },
+  { id: 43, mode: "word", subtopic: "word", prompt: "Highway speed limit is <code>v ≤ 110 km/h</code>. Which inequality represents vehicles breaking the speed limit? <span class='zh'>(超速车辆)</span>",
+    options: ["v > 110", "v < 110", "v ≥ 110", "v ≤ 110"], answer: 0,
+    hints: ["Breaking the limit means strictly faster than 110 km/h."],
+    explanation: "v > 110. <span class='zh'>(超过 110 即 v > 110。)</span>" },
+  { id: 44, mode: "word", subtopic: "word", prompt: "Pak Samad spends <code>t</code> days making a gasing uri, which is less than 42 days. <span class='zh'>(写出不等式)</span>",
+    options: ["t < 42", "t ≤ 42", "t > 42", "t ≥ 42"], answer: 0,
+    hints: ["'Less than' uses '<'."],
+    explanation: "t < 42. <span class='zh'>(少于 42 天即 t < 42。)</span>" },
+  { id: 45, mode: "word", subtopic: "word", prompt: "Fishing competition: win a prize if fish length <code>l</code> cm is at least 32 cm. <span class='zh'>(写出不等式)</span>",
+    options: ["l ≥ 32", "l > 32", "l ≤ 32", "l < 32"], answer: 0,
+    hints: ["'At least' uses '≥'."],
+    explanation: "l ≥ 32. <span class='zh'>(至少 32 cm 即 l ≥ 32。)</span>" },
+  { id: 46, mode: "word", subtopic: "word", prompt: "Madam Chen bakes a cake of not more than 2 kg and cuts it into 10 equal slices. Mass <code>x</code> kg per slice? <span class='zh'>(每块蛋糕质量)</span>",
+    options: ["x ≤ 0.2", "x < 0.2", "x ≥ 0.2", "x ≤ 2"], answer: 0,
+    hints: ["10x ≤ 2.", "Divide both sides by 10."],
+    explanation: "x ≤ 2/10 = 0.2 kg. <span class='zh'>(不超过 0.2 kg。)</span>" },
+  { id: 47, mode: "word", subtopic: "word", prompt: "Mr Mohan donates 3% of monthly profit RM<code>p</code> to charity and wants the donation to exceed RM240. <span class='zh'>(写出不等式)</span>",
+    options: ["(3/100)p > 240", "(3/100)p ≥ 240", "(3/100)p < 240", "3p > 240"], answer: 0,
+    hints: ["3% of p = (3/100)p.", "'Exceed' means strictly greater than ('>')."],
+    explanation: "(3/100)p > 240. <span class='zh'>(超过 240 用 >。)</span>" },
+  { id: 48, mode: "word", subtopic: "word", prompt: "Double-storey terrace house price RM<code>x</code> is RM450 000 and above. <span class='zh'>(写出不等式)</span>",
+    options: ["x ≥ 450 000", "x > 450 000", "x ≤ 450 000", "x < 450 000"], answer: 0,
+    hints: ["'And above' includes RM450 000 (≥)."],
+    explanation: "x ≥ 450 000. <span class='zh'>(及以上用 ≥。)</span>" },
+  { id: 49, mode: "word", subtopic: "word", prompt: "Passing mark is 50. Hajar obtained <code>y</code> marks and failed the test. <span class='zh'>(写出不等式)</span>",
+    options: ["y < 50", "y ≤ 50", "y > 50", "y ≥ 50"], answer: 0,
+    hints: ["Failing means strictly less than the passing mark 50."],
+    explanation: "y < 50. <span class='zh'>(不及格即 y < 50。)</span>" },
+  { id: 50, mode: "word", subtopic: "word", prompt: "5 debating teams, each team cannot have more than 6 people. Total participants <code>k</code>? <span class='zh'>(总参赛人数)</span>",
+    options: ["k ≤ 30", "k < 30", "k ≥ 30", "k ≤ 6"], answer: 0,
+    hints: ["Max per team = 6 → 5 × 6 = 30."],
+    explanation: "k ≤ 30. <span class='zh'>(最多 30 人。)</span>" },
+  { id: 51, mode: "word", subtopic: "word", prompt: "Mr Tan keeps daily balance RM<code>x</code> of at least RM1 200 to avoid service charge. <span class='zh'>(写出不等式)</span>",
+    options: ["x ≥ 1 200", "x > 1 200", "x ≤ 1 200", "x < 1 200"], answer: 0,
+    hints: ["'At least' uses '≥'."],
+    explanation: "x ≥ 1 200. <span class='zh'>(至少 RM1 200。)</span>" },
+  { id: 52, mode: "word", subtopic: "word", prompt: "Instant noodles salt content ≤ 800 mg per packet; max daily intake &lt; 2 300 mg. Max packets? <span class='zh'>(最多几包)</span>",
+    options: ["2 packets", "3 packets", "1 packet", "4 packets"], answer: 0,
+    hints: ["800n < 2 300 → n < 2.875.", "Choose the largest whole number."],
+    explanation: "n < 2.875 → max 2 packets. <span class='zh'>(最多 2 包。)</span>" },
+  { id: 53, mode: "word", subtopic: "word", prompt: "Metal sphere mass 15 g, box mass 200 g. Chan puts <code>n</code> spheres into box, total mass &gt; 290 g. Inequality? <span class='zh'>(写出不等式)</span>",
+    options: ["15n + 200 > 290", "15n + 200 ≥ 290", "200n + 15 > 290", "15n > 290"], answer: 0,
+    hints: ["Total mass = 15n + 200."],
+    explanation: "15n + 200 > 290. <span class='zh'>(15n + 200 > 290。)</span>" },
+  { id: 54, mode: "word", subtopic: "word", prompt: "Continuing Q53: <code>15n + 200 > 290</code>. Smallest integer value of <code>n</code>? <span class='zh'>(最小整数 n)</span>",
+    options: ["7", "6", "5", "8"], answer: 0,
+    hints: ["15n > 90 → n > 6.", "Smallest integer strictly greater than 6."],
+    explanation: "n > 6 → smallest integer n = 7. <span class='zh'>(大于 6 的最小整数为 7。)</span>" },
+  { id: 55, mode: "word", subtopic: "word", prompt: "Umang's offer: Satria pays RM50/day + 3% sales; Perdana pays RM35/day + 5% sales. Min sales (nearest RM) for Perdana to be better? <span class='zh'>(最低销售额)</span>",
+    options: ["RM751", "RM750", "RM700", "RM800"], answer: 0,
+    hints: ["50 + 0.03s < 35 + 0.05s → 15 < 0.02s.", "s > 750 → nearest RM above 750."],
+    explanation: "s > 750 → minimum RM751. <span class='zh'>(s > 750，取 RM751。)</span>" },
+  { id: 56, mode: "word", subtopic: "word", prompt: "Restaurant coupon requires total ≥ RM20. Ghanesh buys a RM10.50 set meal; price of 2nd meal <code>m</code>? <span class='zh'>(第二份餐最低价)</span>",
+    options: ["m ≥ 9.50", "m > 9.50", "m ≤ 9.50", "m ≥ 10.50"], answer: 0,
+    hints: ["10.50 + m ≥ 20 → m ≥ 20 − 10.50."],
+    explanation: "m ≥ 9.50. <span class='zh'>(至少 RM9.50。)</span>" },
+  { id: 57, mode: "word", subtopic: "word", prompt: "Monthly salary of Mr Siva is more than RM4 600. Inequality? <span class='zh'>(写出不等式)</span>",
+    options: ["s > 4 600", "s ≥ 4 600", "s < 4 600", "s ≤ 4 600"], answer: 0,
+    hints: ["'More than' uses strictly greater than ('>')."],
+    explanation: "s > 4 600. <span class='zh'>(高于 4 600 用 >。)</span>" },
+  { id: 58, mode: "word", subtopic: "word", prompt: "Area of an apartment is more than 1 000 m². Inequality for area <code>A</code>? <span class='zh'>(写出不等式)</span>",
+    options: ["A > 1 000", "A ≥ 1 000", "A < 1 000", "A ≤ 1 000"], answer: 0,
+    hints: ["'More than' uses '>'."],
+    explanation: "A > 1 000. <span class='zh'>(大于 1 000 用 >。)</span>" },
+  { id: 59, mode: "word", subtopic: "word", prompt: "Total expenditure of 4 customers at a restaurant is at least RM60. Average spend RM<code>x</code> per customer? <span class='zh'>(人均最低消费)</span>",
+    options: ["x ≥ 15", "x > 15", "x ≤ 15", "x ≥ 60"], answer: 0,
+    hints: ["4x ≥ 60 → divide by 4."],
+    explanation: "x ≥ 15. <span class='zh'>(人均至少 RM15。)</span>" },
+  { id: 60, mode: "word", subtopic: "word", prompt: "Reward points card: 1 point per RM5 spent. Puan Kalsom spends RM<code>q</code> and earns at least 10 points. Inequality? <span class='zh'>(写出不等式)</span>",
+    options: ["q ≥ 50", "q > 50", "q ≤ 50", "q ≥ 10"], answer: 0,
+    hints: ["q / 5 ≥ 10 → multiply both sides by 5."],
+    explanation: "q ≥ 50. <span class='zh'>(至少消费 RM50。)</span>" }
+];
+
+// ============================================================
+// 6 UNLOCKABLE INLINE SVG STICKER BADGES
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "First Solve (首次解题)", desc: "Solve 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#4f46e5"/>`,
+    check: (s, st) => st.correct >= 1 },
+  { id: "streak5", title: "5-Streak (五连胜)", desc: "Reach a streak of 5",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#d97706"/>`,
+    check: (s, st) => s.bestStreak >= 5 },
+  { id: "solved10", title: "10 Solved (十题达人)", desc: "Solve 10 questions",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="14" font-weight="800" fill="#4f46e5">10</text>`,
+    check: (s, st) => st.answered >= 10 },
+  { id: "sim5", title: "Overlap Master (联立不等式大师)", desc: "Solve 5+ in 7.2 Simultaneous",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">7.2</text>`,
+    check: (s, st) => st.simCorrect >= 5 },
+  { id: "wordhero", title: "Word Problem Hero (应用题英雄)", desc: "Solve 5+ Word Problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: (s, st) => st.wordCorrect >= 5 },
+  { id: "solved30", title: "30 Solved (半程王者)", desc: "Solve 30 questions",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/><path d="M14 30l3-12 7 6 7-6 3 12H14z" fill="#6d28d9"/>`,
+    check: (s, st) => st.answered >= 30 }
+];
+
+// ============================================================
+// INTERACTIVE MINI-WIDGETS
+// ============================================================
+function renderNumberLineWidget() {
+  const op = document.getElementById("nlOp").value;
+  const val = parseInt(document.getElementById("nlVal").value, 10);
+  document.getElementById("nlReadout").textContent = `x ${op} ${val}`;
+  const isRight = (op === ">" || op === "≥");
+  const isClosed = (op === "≥" || op === "≤");
+  const xPos = 30 + ((val + 10) / 20) * 260;
+
+  let examples = [];
+  if (op === ">") examples = [val + 1, val + 2, val + 3];
+  if (op === "≥") examples = [val, val + 1, val + 2];
+  if (op === "<") examples = [val - 1, val - 2, val - 3];
+  if (op === "≤") examples = [val, val - 1, val - 2];
+
+  const rayX1 = isRight ? xPos : 22;
+  const rayX2 = isRight ? 298 : xPos;
+  const arrow = isRight
+    ? `<polygon points="304,34 294,28 294,40" fill="#4f46e5"/>`
+    : `<polygon points="16,34 26,28 26,40" fill="#4f46e5"/>`;
+
+  document.getElementById("nlOutput").innerHTML = `
+    <svg width="320" height="62" viewBox="0 0 320 62" style="max-width:100%;">
+      <line x1="18" y1="34" x2="302" y2="34" stroke="#64748b" stroke-width="2"/>
+      <line x1="${rayX1}" y1="34" x2="${rayX2}" y2="34" stroke="#4f46e5" stroke-width="4.5"/>
+      ${arrow}
+      <circle cx="${xPos}" cy="34" r="6" fill="${isClosed ? "#4f46e5" : "#fff"}" stroke="#4f46e5" stroke-width="2.5"/>
+      <text x="30" y="54" text-anchor="middle" font-size="10" fill="#64748b">−10</text>
+      <text x="160" y="54" text-anchor="middle" font-size="10" fill="#64748b">0</text>
+      <text x="290" y="54" text-anchor="middle" font-size="10" fill="#64748b">10</text>
+      <text x="${xPos}" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">${val}</text>
+    </svg>
+    <div style="font-size:0.86rem;margin-top:4px;">
+      Endpoint: <strong>${isClosed ? "Solid dot (实心圆点)" : "Open circle (空心圆圈)"}</strong> •
+      Example integers: <code>${examples.join(", ")}</code>
+    </div>
+  `;
+}
+
+function flipOp(op) {
+  return { "<": ">", "≤": "≥", ">": "<", "≥": "≤" }[op] || op;
+}
+
+function runInequalitySolver() {
+  const a = parseFloat(document.getElementById("inA").value);
+  const b = parseFloat(document.getElementById("inB").value);
+  const op = document.getElementById("inOp").value;
+  const c = parseFloat(document.getElementById("inC").value);
+  const out = document.getElementById("inOutput");
+  if ([a, b, c].some(isNaN) || a === 0) {
+    out.innerHTML = `<span style="color:var(--rose);font-weight:700;">Please enter valid numbers (a cannot be 0).</span>`;
+    return;
+  }
+  const rhs = +(c - b).toFixed(4);
+  const finalOp = a < 0 ? flipOp(op) : op;
+  const x = +(rhs / a).toFixed(4);
+  const flipBanner = a < 0
+    ? `<div style="color:var(--rose);font-weight:800;margin-top:4px;">⚠ Dividing by negative ${a}: symbol FLIPS from <code>${op}</code> to <code>${finalOp}</code>! <span class="zh">(除以负数，符号翻转！)</span></div>`
+    : `<div style="color:var(--emerald);font-weight:700;margin-top:4px;">Dividing by positive ${a}: symbol stays <code>${op}</code>.</div>`;
+
+  out.innerHTML = `
+    <div><strong>Original:</strong> <code>${a}x ${b >= 0 ? "+" : "−"} ${Math.abs(b)} ${op} ${c}</code></div>
+    <div><strong>Step 1 (Isolate ax):</strong> <code>${a}x ${op} ${rhs}</code></div>
+    <div><strong>Step 2 (Divide by ${a}):</strong> <span class="badge ${a < 0 ? "rose" : "teal"}" style="font-size:0.9rem;">x ${finalOp} ${x}</span></div>
+    ${flipBanner}
+  `;
+}
+
+// ============================================================
+// WEB AUDIO API CHIME
+// ============================================================
+function playChime() {
+  if (!state.settings.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.24);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE ('f1_math_ch7_state_v1')
+// ============================================================
+const STORAGE_KEY = "f1_math_ch7_state_v1";
+const defaultState = {
+  answers: {},
+  hintLevel: {},
+  mistakes: {},
+  streak: 0,
+  bestStreak: 0,
+  settings: { bilingual: true, dark: false, sound: false }
+};
+let state = loadState();
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0, quizSessionIds: null, wordSessionIds: null };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getStats() {
+  const ids = Object.keys(state.answers).map(Number);
+  const answered = ids.length;
+  const correct = ids.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && state.answers[id] === q.answer;
+  }).length;
+  const qAnswered = QUESTIONS.filter(q => q.mode === "quiz" && state.answers[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => q.mode === "quiz" && state.answers[q.id] === q.answer).length;
+  const wAnswered = QUESTIONS.filter(q => q.mode === "word" && state.answers[q.id] !== undefined).length;
+  const wordCorrect = QUESTIONS.filter(q => q.mode === "word" && state.answers[q.id] === q.answer).length;
+  const simCorrect = QUESTIONS.filter(q => q.subtopic === "7.2-sim" && state.answers[q.id] === q.answer).length;
+  return { answered, correct, qAnswered, qCorrect, wAnswered, wordCorrect, simCorrect };
+}
+
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.bilingual);
+  document.body.classList.toggle("dark", state.settings.dark);
+  document.getElementById("optBilingual").checked = state.settings.bilingual;
+  document.getElementById("optDark").checked = state.settings.dark;
+  document.getElementById("optSound").checked = state.settings.sound;
+}
+
+function updateHeaderAndStats() {
+  const st = getStats();
+  const acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+  const activeMistakes = Object.values(state.mistakes).filter(m => !m.mastered).length;
+
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerSolved").textContent = `Solved: ${st.answered} / 60`;
+  document.getElementById("headerAcc").textContent = `Accuracy: ${acc}%`;
+  document.getElementById("mistakeBadge").textContent = activeMistakes;
+
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("wBarScore").textContent = st.wordCorrect;
+  document.getElementById("wBarAnswered").textContent = st.wAnswered;
+  document.getElementById("wBarRemaining").textContent = 20 - st.wAnswered;
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.answered}</div><div class="stat-lbl">Total Solved</div></div>
+    <div class="stat-card"><div class="stat-val">${acc}%</div><div class="stat-lbl">Accuracy</div></div>
+  `;
+
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = sk.check(state, st);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (nav.quizSessionIds) return nav.quizSessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  const base = QUESTIONS.filter(q => q.mode === "quiz");
+  return nav.quizFilter === "all" ? base : base.filter(q => q.subtopic === nav.quizFilter);
+}
+function getWordPool() {
+  if (nav.wordSessionIds) return nav.wordSessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  return QUESTIONS.filter(q => q.mode === "word");
+}
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, bannerId, bannerTextId, sessionKey, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
+  const chosen = state.answers[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = state.hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+  const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  const banner = document.getElementById(bannerId);
+  banner.style.display = nav[sessionKey] ? "flex" : "none";
+  if (nav[sessionKey]) {
+    const sCorrect = pool.filter(x => state.answers[x.id] === x.answer).length;
+    document.getElementById(bannerTextId).textContent = poolAnswered === pool.length
+      ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+      : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.answer) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allShown = shownHints >= totalHints;
+  const fbClass = isAnswered ? (chosen === q.answer ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.answer
+        ? `<strong>Correct!</strong> ${q.explanation}`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong>. ${q.explanation}`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.subtopic}</span>
+      <span class="badge ${q.mode === "word" ? "teal" : "amber"}">${q.mode === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
+    </div>
+    <div class="q-text">${q.prompt}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown (已显示全部提示)" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints <span class="zh">(重置提示)</span>
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
+    </div>
+  `;
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const isRight = idx === q.answer;
+      state.answers[q.id] = idx;
+      if (isRight) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        if (state.mistakes[q.id]) state.mistakes[q.id].mastered = true;
+        playChime();
+      } else {
+        state.streak = 0;
+        state.mistakes[q.id] = { wrongIdx: idx, mastered: false };
+      }
+      saveState();
+      renderAll();
+    });
+  });
+
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+    saveState();
+    renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = 0;
+    saveState();
+    renderAll();
+  });
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length;
+    renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length;
+    renderAll();
+  });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  const ids = Object.keys(state.mistakes).map(Number);
+  if (!ids.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great work!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = ids.map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    const m = state.mistakes[id];
+    if (!q || !m) return "";
+    return `<div class="mistake-card ${m.mastered ? "mastered" : ""}">
+      <div class="q-meta">
+        <span class="badge">${q.subtopic}</span>
+        <span class="badge ${m.mastered ? "emerald" : "rose"}">${m.mastered ? "Mastered (已掌握)" : "Needs Review (待重做)"}</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">${q.prompt}</div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:10px;">
+        Wrong choice: <strong>${letters[m.wrongIdx]}. ${q.options[m.wrongIdx]}</strong>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry <span class="zh">(重做)</span></button>
+        <button class="btn btn-secondary" data-clear="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Remove <span class="zh">(移除)</span></button>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answers[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.mode === "word") {
+        nav.wordSessionIds = null;
+        switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        nav.quizSessionIds = null;
+        nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+
+  el.querySelectorAll("[data-clear]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      delete state.mistakes[Number(btn.dataset.clear)];
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
+}
+
+function renderAll() {
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", "quizSessionBanner", "quizSessionBannerText", "quizSessionIds", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", "wordSessionBanner", "wordSessionBannerText", "wordSessionIds", false);
+  renderMistakes();
+}
+
+function pickRandom5(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 5);
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    nav.quizSessionIds = null;
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0;
+    renderAll();
+  });
+});
+
+document.getElementById("startQuizSessionBtn").addEventListener("click", () => {
+  nav.quizSessionIds = pickRandom5(QUESTIONS.filter(q => q.mode === "quiz").map(q => q.id));
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("exitQuizSessionBtn").addEventListener("click", () => {
+  nav.quizSessionIds = null; nav.quizIndex = 0; renderAll();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  getQuizPool().forEach(q => { delete state.answers[q.id]; delete state.hintLevel[q.id]; });
+  nav.quizIndex = 0; saveState(); renderAll();
+});
+
+document.getElementById("startWordSessionBtn").addEventListener("click", () => {
+  nav.wordSessionIds = pickRandom5(QUESTIONS.filter(q => q.mode === "word").map(q => q.id));
+  nav.wordIndex = 0;
+  renderAll();
+});
+document.getElementById("exitWordSessionBtn").addEventListener("click", () => {
+  nav.wordSessionIds = null; nav.wordIndex = 0; renderAll();
+});
+
+document.getElementById("clearMasteredBtn").addEventListener("click", () => {
+  Object.keys(state.mistakes).forEach(id => {
+    if (state.mistakes[id].mastered) delete state.mistakes[id];
+  });
+  saveState(); renderAll();
+});
+
+// Mini-Widgets
+document.getElementById("nlOp").addEventListener("change", renderNumberLineWidget);
+document.getElementById("nlVal").addEventListener("input", renderNumberLineWidget);
+document.getElementById("inBtn").addEventListener("click", runInequalitySolver);
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.bilingual = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.dark = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.sound = e.target.checked; saveState();
+});
+
+// Custom Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.quizSessionIds = null; nav.wordSessionIds = null;
+  nav.quizIndex = 0; nav.wordIndex = 0;
+  saveState(); modal.classList.remove("open"); renderAll();
+});
+
+// Init
+renderNumberLineWidget();
+runInequalitySolver();
+renderAll();
+</script>
+</body>
+</html>

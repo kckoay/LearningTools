@@ -6,104 +6,153 @@
 <title>Chapter 2: Factors and Multiples (因数与倍数) — Form 1 Maths</title>
 <style>
   :root {
-    --bg: #f4f7fb;
+    --bg: #f1f5f9;
     --card: #ffffff;
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --primary-soft: #eff6ff;
-    --accent: #0f766e;
-    --accent-soft: #f0fdfa;
-    --warn: #b45309;
-    --warn-soft: #fffbeb;
-    --danger: #dc2626;
-    --danger-soft: #fef2f2;
-    --success: #15803d;
-    --success-soft: #f0fdf4;
-    --text: #1e293b;
-    --muted: #64748b;
+    --card-alt: #f8fafc;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --text: #0f172a;
+    --text-muted: #475569;
     --border: #e2e8f0;
-    --radius: 14px;
+    --radius: 16px;
     --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
   }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0f172a;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #1e1b4b;
+    --primary-border: #3730a3;
+    --teal: #2dd4bf;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --amber: #fbbf24;
+    --amber-soft: #451a03;
+    --amber-border: #92400e;
+    --emerald: #34d399;
+    --emerald-soft: #064e3b;
+    --emerald-border: #065f46;
+    --rose: #fb7185;
+    --rose-soft: #4c0519;
+    --rose-border: #9f1239;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
     min-height: 100vh;
-    padding-bottom: 48px;
+    padding-bottom: 56px;
+    transition: background 0.2s ease, color 0.2s ease;
   }
+
   header {
-    background: linear-gradient(135deg, #0f766e 0%, #2563eb 65%, #1e3a8a 100%);
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0f766e 100%);
     color: #fff;
-    padding: 20px 16px 18px;
-    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.2);
+    padding: 18px 16px;
+    box-shadow: 0 4px 18px rgba(49, 46, 129, 0.24);
+    position: sticky;
+    top: 0;
+    z-index: 40;
   }
   .header-inner {
-    max-width: 960px;
+    max-width: 1040px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
-  header h1 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  header p {
-    font-size: 0.9rem;
-    opacity: 0.92;
-  }
-  .score-pill {
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 8px 14px;
+  .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.85rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    display: flex;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    white-space: nowrap;
   }
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 16px;
-  }
+
+  .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
+
   .tabs {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     background: var(--card);
     padding: 6px;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    border: 1px solid var(--border);
     margin-bottom: 18px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .tab-btn {
     flex: 1;
-    min-width: 110px;
+    min-width: 112px;
     border: none;
     background: transparent;
-    color: var(--muted);
-    font-weight: 600;
-    font-size: 0.92rem;
-    padding: 11px 12px;
-    border-radius: 10px;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 10px;
+    border-radius: 11px;
     cursor: pointer;
     transition: all 0.18s ease;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
   .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
   .tab-btn.active {
     background: var(--primary);
     color: #fff;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
   }
+  .tab-count {
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
   .view { display: none; }
   .view.active { display: block; animation: fadeIn 0.2s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -118,13 +167,15 @@
   }
   .card h2 {
     font-size: 1.12rem;
-    color: #1e3a8a;
+    color: var(--primary);
     margin-bottom: 10px;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
+  .card h3 { font-size: 0.96rem; color: var(--teal); margin: 12px 0 6px; }
+
   .badge {
     display: inline-block;
     font-size: 0.74rem;
@@ -133,57 +184,56 @@
     border-radius: 999px;
     background: var(--primary-soft);
     color: var(--primary);
-    border: 1px solid #bfdbfe;
+    border: 1px solid var(--primary-border);
   }
-  .badge.teal {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: #99f6e4;
-  }
-  .badge.amber {
-    background: var(--warn-soft);
-    color: var(--warn);
-    border-color: #fde68a;
-  }
-  ul.notes-list {
-    padding-left: 20px;
-    margin: 8px 0;
-  }
-  ul.notes-list li { margin-bottom: 6px; font-size: 0.94rem; }
-  .svg-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
-    margin-top: 12px;
-  }
-  .svg-wrap {
-    padding: 12px;
-    background: #f8fafc;
+  .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow-x: auto;
-    text-align: center;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
   }
-  .svg-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #334155;
-    margin-bottom: 6px;
-  }
-  .method-grid {
+
+  .grid-3 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 10px;
     margin-top: 10px;
   }
-  .method-box {
-    background: #f8fafc;
+  .svg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .info-box {
+    background: var(--card-alt);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 11px 13px;
     font-size: 0.88rem;
   }
-  .method-box strong { color: #0f766e; display: block; margin-bottom: 4px; }
+  .info-box strong { color: var(--primary); display: block; margin-bottom: 4px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+
+  /* Vocabulary Table */
   table.vocab-table {
     width: 100%;
     border-collapse: collapse;
@@ -195,70 +245,141 @@
     padding: 8px 10px;
     text-align: left;
   }
-  table.vocab-table th { background: var(--primary-soft); color: #1e3a8a; }
-  table.vocab-table tr:nth-child(even) td { background: #f8fafc; }
+  table.vocab-table th { background: var(--primary-soft); color: var(--primary); }
+  table.vocab-table tr:nth-child(even) td { background: var(--card-alt); }
 
-  .filter-bar {
+  /* Interactive Mini-Widgets */
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--primary-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .widget-card.teal { border-color: var(--teal-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls input[type="number"] {
+    width: 96px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #115e59; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  /* Toolbar & Filters */
+  .toolbar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 14px;
     align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
   }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
   .filter-btn {
     border: 1px solid var(--border);
     background: var(--card);
-    color: var(--text);
-    padding: 7px 12px;
+    color: var(--text-muted);
+    padding: 6px 12px;
     border-radius: 999px;
-    font-size: 0.84rem;
-    font-weight: 600;
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
   }
   .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
-  .filter-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
   }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* Progress */
   .progress-wrap { margin-bottom: 14px; }
   .progress-meta {
     display: flex;
     justify-content: space-between;
     font-size: 0.84rem;
-    color: var(--muted);
+    color: var(--text-muted);
     margin-bottom: 5px;
-    font-weight: 600;
+    font-weight: 700;
   }
-  .progress-track {
-    width: 100%;
-    height: 10px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #0d9488, var(--primary));
-    transition: width 0.25s ease;
-  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488); transition: width 0.25s ease; }
 
-  .q-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .q-text {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #0f172a;
-    margin-bottom: 14px;
-    line-height: 1.55;
-  }
+  /* Question Cards */
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
   .options {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -268,33 +389,21 @@
   .opt-btn {
     text-align: left;
     border: 2px solid var(--border);
-    background: #f8fafc;
+    background: var(--card-alt);
     color: var(--text);
     padding: 12px 14px;
     border-radius: 12px;
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: 0.94rem;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
     display: flex;
     align-items: flex-start;
     gap: 10px;
   }
-  .opt-btn:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-  }
-  .opt-btn.correct {
-    border-color: var(--success);
-    background: var(--success-soft);
-    color: #14532d;
-    font-weight: 600;
-  }
-  .opt-btn.wrong {
-    border-color: var(--danger);
-    background: var(--danger-soft);
-    color: #7f1d1d;
-  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
   .opt-letter {
     display: inline-flex;
     align-items: center;
@@ -302,68 +411,36 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #e2e8f0;
-    color: #334155;
+    background: var(--border);
+    color: var(--text);
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 800;
     flex-shrink: 0;
   }
-  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
-  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
 
+  /* Progressive Hints */
   .hint-panel {
-    background: var(--warn-soft);
-    border: 1px solid #fde68a;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
     border-radius: 12px;
     padding: 12px 14px;
     margin-bottom: 14px;
   }
-  .hint-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 9px 14px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .btn-hint { background: #d97706; color: #fff; }
-  .btn-hint:hover:not(:disabled) { background: #b45309; }
-  .btn-hint:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
-  .btn-secondary {
-    background: #fff;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-secondary:hover { background: #f1f5f9; }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-dark); }
-  .hint-counter {
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--warn);
-    margin-left: auto;
-  }
-  .hint-list {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--amber); margin-left: auto; }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
   .hint-step {
-    background: #fff;
+    background: var(--card);
     border-left: 4px solid #f59e0b;
     padding: 8px 10px;
     border-radius: 6px;
     font-size: 0.9rem;
-    color: #451a03;
+    color: var(--text);
   }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
   .feedback {
     padding: 12px 14px;
     border-radius: 12px;
@@ -372,216 +449,340 @@
     display: none;
   }
   .feedback.show { display: block; }
-  .feedback.correct {
-    background: var(--success-soft);
-    border: 1px solid #bbf7d0;
-    color: #14532d;
-  }
-  .feedback.wrong {
-    background: var(--danger-soft);
-    border: 1px solid #fecaca;
-    color: #7f1d1d;
-  }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
   .nav-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    padding-top: 6px;
+    padding-top: 10px;
     border-top: 1px solid var(--border);
   }
-  .tip-note {
-    font-size: 0.85rem;
-    color: var(--muted);
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 10px;
-    padding: 9px 12px;
-    margin-top: 8px;
+
+  /* Mistakes Notebook */
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
   }
-  .empty-state {
+  .mistake-card.mastered { border-left-color: var(--emerald); }
+
+  /* Streaks & Stickers */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
     text-align: center;
-    padding: 28px 16px;
-    color: var(--muted);
+    box-shadow: var(--shadow);
   }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .sticker-card.locked { opacity: 0.58; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Settings */
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  /* Custom Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <div>
-      <h1>Chapter 2: Factors and Multiples (因数与倍数)</h1>
-      <p>Form 1 KSSM Mathematics • Bilingual Study App (双语复习与互动练习)</p>
+    <div class="brand">
+      <h1>Chapter 2: Factors and Multiples <span class="zh">(因数与倍数)</span></h1>
+      <p>Form 1 KSSM Mathematics • Bilingual Offline Study App <span class="zh">(双语互动复习)</span></p>
     </div>
-    <div class="score-pill">
-      <span>Score (得分):</span>
-      <span id="scoreText">0 / 0</span>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerScore">Score: 0 / 0</span>
     </div>
   </div>
 </header>
 
 <div class="container">
-  <div class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="summary">Summary (章节总结)</button>
-    <button class="tab-btn" data-tab="quiz">Quiz Mode (测验模式)</button>
-    <button class="tab-btn" data-tab="word">Word Problems (应用题)</button>
-  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
 
-  <!-- SUMMARY TAB -->
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
   <section id="tab-summary" class="view active">
     <div class="card">
-      <h2><span class="badge">2.1</span> Factors, Prime Factors and HCF (因数、质因数与最大公因数)</h2>
-      <ul class="notes-list">
-        <li><strong>Factors (因数):</strong> Whole numbers that divide a given number <em>completely</em> with no remainder (能整除的数). Remember: <strong>1 is a factor of all numbers</strong>.</li>
-        <li><strong>Prime Factors (质因数):</strong> Factors that are also <strong>prime numbers (质数)</strong> (e.g., 2, 3, 5, 7, 11, ...).</li>
-        <li><strong>Prime Factorisation (质因数分解):</strong> Expressing a number as a product of its prime factors, e.g., <code>60 = 2 × 2 × 3 × 5</code>.</li>
-        <li><strong>Common Factors (公因数) &amp; HCF (最大公因数):</strong> The greatest whole number that divides two or more numbers completely.</li>
+      <h2><span class="badge">2.1</span> Factors, Prime Factors &amp; HCF <span class="zh">(因数、质因数与最大公因数)</span></h2>
+      <ul class="notes">
+        <li><strong>Factor <span class="zh">(因数)</span>:</strong> A whole number that divides a given number <em>completely</em> with no remainder <span class="zh">(能整除)</span>. <strong>1 is a factor of all numbers.</strong></li>
+        <li><strong>Prime Factor <span class="zh">(质因数)</span>:</strong> A factor that is also a <strong>prime number <span class="zh">(质数)</span></strong> (e.g., 2, 3, 5, 7, 11, ...).</li>
+        <li><strong>Prime Factorisation <span class="zh">(质因数分解)</span>:</strong> Writing a number as a product of prime factors, e.g., <code>60 = 2 × 2 × 3 × 5</code>.</li>
+        <li><strong>Common Factor <span class="zh">(公因数)</span> &amp; Highest Common Factor / HCF <span class="zh">(最大公因数)</span>:</strong> The greatest whole number that divides two or more numbers completely.</li>
       </ul>
 
-      <div class="svg-grid">
-        <!-- Inline SVG: Factor Tree for 60 -->
-        <div class="svg-wrap">
-          <div class="svg-title">Factor Tree (因数树): 60 = 2 × 2 × 3 × 5</div>
-          <svg width="260" height="175" viewBox="0 0 260 175" role="img" aria-label="Factor tree for 60">
-            <line x1="130" y1="28" x2="75" y2="66" stroke="#64748b" stroke-width="2"/>
-            <line x1="130" y1="28" x2="185" y2="66" stroke="#64748b" stroke-width="2"/>
-            <line x1="185" y1="84" x2="140" y2="118" stroke="#64748b" stroke-width="2"/>
-            <line x1="185" y1="84" x2="220" y2="118" stroke="#64748b" stroke-width="2"/>
-            <line x1="220" y1="134" x2="192" y2="156" stroke="#64748b" stroke-width="2"/>
-            <line x1="220" y1="134" x2="242" y2="156" stroke="#64748b" stroke-width="2"/>
-            <!-- Nodes -->
-            <circle cx="130" cy="22" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-            <text x="130" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">60</text>
-            <circle cx="75" cy="74" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-            <text x="75" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">2</text>
-            <circle cx="185" cy="74" r="16" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-            <text x="185" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">30</text>
-            <circle cx="140" cy="122" r="15" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-            <text x="140" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">3</text>
-            <circle cx="220" cy="122" r="15" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-            <text x="220" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">10</text>
-            <circle cx="192" cy="158" r="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-            <text x="192" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">2</text>
-            <circle cx="242" cy="158" r="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-            <text x="242" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">5</text>
-          </svg>
+      <div class="grid-3">
+        <div class="info-box">
+          <strong>1. Listing Method <span class="zh">(列举法)</span></strong>
+          Factors of 18: <code>1, 2, 3, 6, 9, 18</code><br>
+          Factors of 24: <code>1, 2, 3, 4, 6, 8, 12, 24</code><br>
+          Common: <code>1, 2, 3, 6</code> → <strong>HCF = 6</strong>
         </div>
-
-        <!-- Inline SVG: Venn Diagram for Common Factors of 12 and 18 -->
-        <div class="svg-wrap">
-          <div class="svg-title">Venn Diagram: Factors of 12 &amp; 18 (HCF = 6)</div>
-          <svg width="260" height="175" viewBox="0 0 260 175" role="img" aria-label="Venn diagram of factors of 12 and 18">
-            <circle cx="96" cy="92" r="64" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/>
-            <circle cx="164" cy="92" r="64" fill="rgba(13,148,136,0.12)" stroke="#0d9488" stroke-width="2"/>
-            <text x="72" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Factors of 12</text>
-            <text x="188" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Factors of 18</text>
-            <!-- Left only -->
-            <text x="64" y="84" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">4</text>
-            <text x="64" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">12</text>
-            <!-- Middle common factors -->
-            <text x="130" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1, 2</text>
-            <text x="130" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3</text>
-            <rect x="108" y="102" width="44" height="24" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <text x="130" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">6</text>
-            <!-- Right only -->
-            <text x="196" y="84" text-anchor="middle" font-size="14" font-weight="600" fill="#0f766e">9</text>
-            <text x="196" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#0f766e">18</text>
-            <text x="130" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">HCF (最大公因数) = 6</text>
-          </svg>
-        </div>
-      </div>
-
-      <div class="method-grid">
-        <div class="method-box">
-          <strong>1. Listing (列举法) — HCF of 18 &amp; 24</strong>
-          Factors of 18: 1, 2, 3, 6, 9, 18<br>
-          Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24<br>
-          Common: 1, 2, 3, 6 → <strong>HCF = 6</strong>
-        </div>
-        <div class="method-box">
-          <strong>2. Repeated Division (短除法) — HCF of 36, 60, 72</strong>
-          2 | 36, 60, 72<br>
-          2 | 18, 30, 36<br>
-          3 | 9, 15, 18 → 3, 5, 6<br>
+        <div class="info-box">
+          <strong>2. Repeated Division <span class="zh">(短除法)</span></strong>
+          Divide by common prime factors until no common factor (&gt;1) remains.<br>
+          <code>36, 60, 72</code> ÷ <code>2</code> ÷ <code>2</code> ÷ <code>3</code> → <code>3, 5, 6</code><br>
           <strong>HCF = 2 × 2 × 3 = 12</strong>
         </div>
-        <div class="method-box">
-          <strong>3. Prime Factorisation (质因数分解)</strong>
-          48 = 2 × 2 × 2 × 2 × 3<br>
-          64 = 2 × 2 × 2 × 2 × 2 × 2<br>
-          80 = 2 × 2 × 2 × 2 × 5<br>
+        <div class="info-box">
+          <strong>3. Prime Factorisation <span class="zh">(质因数分解法)</span></strong>
+          <code>48 = 2 × 2 × 2 × 2 × 3</code><br>
+          <code>64 = 2 × 2 × 2 × 2 × 2 × 2</code><br>
+          <code>80 = 2 × 2 × 2 × 2 × 5</code><br>
           <strong>HCF = 2⁴ = 16</strong>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h2><span class="badge teal">2.2</span> Multiples, Common Multiples and LCM (倍数、公倍数与最小公倍数)</h2>
-      <ul class="notes-list">
-        <li><strong>Multiples (倍数):</strong> Products of a number multiplied by 1, 2, 3, ... (e.g., multiples of 9 are <code>9, 18, 27, ...</code>).</li>
-        <li><strong>Common Multiples (公倍数):</strong> Numbers that can be divided completely by two or more numbers. All common multiples are multiples of the <strong>first common multiple (LCM)</strong>.</li>
-        <li><strong>LCM (最小公倍数):</strong> The smallest common multiple of two or more numbers. Example: <code>6 &amp; 8</code> → Common multiples: <code>24, 48, 72, ...</code> → <strong>LCM = 24</strong>.</li>
-      </ul>
+      <!-- 3 INLINE SVG VISUALS -->
+      <div class="svg-grid">
+        <!-- SVG (a): Factor Tree for 60 -->
+        <div class="svg-wrap">
+          <div class="svg-title">(a) Factor Tree <span class="zh">(因数树)</span>: 60 = 2 × 2 × 3 × 5</div>
+          <svg width="240" height="175" viewBox="0 0 240 175" role="img" aria-label="Factor tree for 60">
+            <line x1="120" y1="26" x2="68" y2="66" stroke="#64748b" stroke-width="2"/>
+            <line x1="120" y1="26" x2="172" y2="66" stroke="#64748b" stroke-width="2"/>
+            <line x1="172" y1="78" x2="132" y2="114" stroke="#64748b" stroke-width="2"/>
+            <line x1="172" y1="78" x2="208" y2="114" stroke="#64748b" stroke-width="2"/>
+            <line x1="208" y1="126" x2="184" y2="152" stroke="#64748b" stroke-width="2"/>
+            <line x1="208" y1="126" x2="226" y2="152" stroke="#64748b" stroke-width="2"/>
+            <circle cx="120" cy="22" r="17" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="120" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">60</text>
+            <circle cx="68" cy="72" r="15" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+            <text x="68" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#064e3b">2</text>
+            <circle cx="172" cy="72" r="15" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <text x="172" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">30</text>
+            <circle cx="132" cy="118" r="14" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+            <text x="132" y="123" text-anchor="middle" font-size="13" font-weight="800" fill="#064e3b">3</text>
+            <circle cx="208" cy="118" r="14" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <text x="208" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">10</text>
+            <circle cx="184" cy="154" r="13" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+            <text x="184" y="159" text-anchor="middle" font-size="12" font-weight="800" fill="#064e3b">2</text>
+            <circle cx="226" cy="154" r="13" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+            <text x="226" y="159" text-anchor="middle" font-size="12" font-weight="800" fill="#064e3b">5</text>
+          </svg>
+        </div>
 
-      <div class="method-grid">
-        <div class="method-box">
-          <strong>Repeated Division (短除法) — LCM of 3, 6, 9</strong>
-          3 | 3, 6, 9<br>
-          2 | 1, 2, 3<br>
-          3 | 1, 1, 3 → 1, 1, 1<br>
-          <strong>LCM = 3 × 2 × 3 = 18</strong>
+        <!-- SVG (b): Venn Diagram for Factors of 12 and 18 -->
+        <div class="svg-wrap">
+          <div class="svg-title">(b) Venn Diagram <span class="zh">(维恩图)</span>: Factors of 12 &amp; 18</div>
+          <svg width="240" height="175" viewBox="0 0 240 175" role="img" aria-label="Venn diagram of factors of 12 and 18">
+            <circle cx="88" cy="88" r="60" fill="rgba(79,70,229,0.14)" stroke="#4f46e5" stroke-width="2"/>
+            <circle cx="152" cy="88" r="60" fill="rgba(15,118,110,0.14)" stroke="#0f766e" stroke-width="2"/>
+            <text x="68" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5">Factors of 12</text>
+            <text x="172" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Factors of 18</text>
+            <text x="58" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">4</text>
+            <text x="58" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">12</text>
+            <text x="120" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">1, 2</text>
+            <text x="120" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">3</text>
+            <rect x="102" y="96" width="36" height="22" rx="11" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="120" y="111" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">6</text>
+            <text x="182" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">9</text>
+            <text x="182" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">18</text>
+            <text x="120" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Common: {1, 2, 3, 6} • HCF = 6</text>
+          </svg>
         </div>
-        <div class="method-box">
-          <strong>Prime Factorisation — LCM of 3, 8, 12</strong>
-          3 = 3<br>
-          8 = 2 × 2 × 2<br>
-          12 = 2 × 2 × 3<br>
-          <strong>LCM = 2 × 2 × 2 × 3 = 24</strong>
+
+        <!-- SVG (c): Repeated Division for HCF of 36, 60, 72 -->
+        <div class="svg-wrap">
+          <div class="svg-title">(c) Repeated Division <span class="zh">(短除法)</span>: HCF(36, 60, 72)</div>
+          <svg width="240" height="175" viewBox="0 0 240 175" role="img" aria-label="Repeated division for HCF of 36, 60, 72">
+            <g font-family="ui-monospace, monospace" font-size="15" font-weight="700">
+              <!-- Divisors -->
+              <rect x="24" y="16" width="26" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="37" y="33" text-anchor="middle" fill="#b45309">2</text>
+              <rect x="24" y="50" width="26" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="37" y="67" text-anchor="middle" fill="#b45309">2</text>
+              <rect x="24" y="84" width="26" height="24" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="37" y="101" text-anchor="middle" fill="#b45309">3</text>
+              <!-- Bracket lines -->
+              <path d="M58 14 L58 42 L214 42" fill="none" stroke="#475569" stroke-width="2"/>
+              <path d="M58 48 L58 76 L214 76" fill="none" stroke="#475569" stroke-width="2"/>
+              <path d="M58 82 L58 110 L214 110" fill="none" stroke="#475569" stroke-width="2"/>
+              <!-- Rows -->
+              <text x="90" y="34" text-anchor="middle" fill="#334155">36</text>
+              <text x="140" y="34" text-anchor="middle" fill="#334155">60</text>
+              <text x="190" y="34" text-anchor="middle" fill="#334155">72</text>
+              <text x="90" y="68" text-anchor="middle" fill="#334155">18</text>
+              <text x="140" y="68" text-anchor="middle" fill="#334155">30</text>
+              <text x="190" y="68" text-anchor="middle" fill="#334155">36</text>
+              <text x="90" y="102" text-anchor="middle" fill="#334155">9</text>
+              <text x="140" y="102" text-anchor="middle" fill="#334155">15</text>
+              <text x="190" y="102" text-anchor="middle" fill="#334155">18</text>
+              <text x="90" y="132" text-anchor="middle" fill="#64748b">3</text>
+              <text x="140" y="132" text-anchor="middle" fill="#64748b">5</text>
+              <text x="190" y="132" text-anchor="middle" fill="#64748b">6</text>
+            </g>
+            <text x="120" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">HCF = 2 × 2 × 3 = 12</text>
+          </svg>
         </div>
-        <div class="method-box">
-          <strong>Tip for Word Problems (应用题秘诀)</strong>
-          • <strong>HCF (最大公因数):</strong> Divide equally, maximum packs/plates/tiles (平分、最大边长/最多份数).<br>
-          • <strong>LCM (最小公倍数):</strong> Repeat together, next time, shortest equal length (同时发生、下一次、最短长度).
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET (a): Factor & Prime Factor Explorer -->
+      <div class="widget-card">
+        <strong style="color:var(--primary);">Interactive Widget (a): Factor &amp; Prime Factor Explorer <span class="zh">(因数与质因数探索器)</span></strong>
+        <div class="widget-controls">
+          <label for="factorInput" style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">Whole number (2–500):</label>
+          <input type="number" id="factorInput" min="2" max="500" value="60">
+          <button class="btn btn-primary" id="analyzeBtn">Analyze <span class="zh">(分析)</span></button>
         </div>
+        <div class="widget-output" id="factorOutput"></div>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="badge amber">Word Link</span> Bilingual Vocabulary (双语词汇表)</h2>
+      <h2><span class="badge teal">2.2</span> Multiples, Common Multiples &amp; LCM <span class="zh">(倍数、公倍数与最小公倍数)</span></h2>
+      <ul class="notes">
+        <li><strong>Multiple <span class="zh">(倍数)</span>:</strong> The product of a number multiplied by 1, 2, 3, ... (e.g., multiples of 6 are <code>6, 12, 18, 24, ...</code>).</li>
+        <li><strong>Common Multiple <span class="zh">(公倍数)</span>:</strong> A number divisible completely by two or more numbers. Every common multiple is a multiple of the <strong>LCM</strong>.</li>
+        <li><strong>Lowest Common Multiple / LCM <span class="zh">(最小公倍数)</span>:</strong> The smallest common multiple (e.g., <code>LCM(6, 8) = 24</code>).</li>
+        <li><strong>LCM &amp; Adding Fractions <span class="zh">(最小公倍数与分数加法)</span>:</strong> To add fractions with different denominators, use the <strong>LCM</strong> as the common denominator <span class="zh">(公分母)</span>:
+          <br><code>1/6 + 1/8</code> → <code>LCM(6, 8) = 24</code> → <code>4/24 + 3/24 = 7/24</code>.
+        </li>
+      </ul>
+
+      <!-- INTERACTIVE MINI-WIDGET (b): HCF & LCM Calculator -->
+      <div class="widget-card teal">
+        <strong style="color:var(--teal);">Interactive Widget (b): HCF &amp; LCM Calculator <span class="zh">(最大公因数与最小公倍数计算器)</span></strong>
+        <div class="widget-controls">
+          <input type="number" id="calcA" min="1" max="500" value="18" aria-label="First number">
+          <input type="number" id="calcB" min="1" max="500" value="24" aria-label="Second number">
+          <input type="number" id="calcC" min="1" max="500" placeholder="Optional 3rd" aria-label="Optional third number">
+          <button class="btn btn-teal" id="calcBtn">Calculate <span class="zh">(计算)</span></button>
+        </div>
+        <div class="widget-output" id="calcOutput"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge amber">Word Link</span> Bilingual Vocabulary Table <span class="zh">(双语词汇表)</span></h2>
       <table class="vocab-table">
         <thead>
-          <tr><th>English Term</th><th>Bahasa Melayu</th><th>Chinese (中文)</th></tr>
+          <tr><th>English Term</th><th>Chinese <span class="zh">(中文)</span></th></tr>
         </thead>
         <tbody>
-          <tr><td>factor</td><td>faktor</td><td>因数</td></tr>
-          <tr><td>prime factor</td><td>faktor perdana</td><td>质因数</td></tr>
-          <tr><td>prime factorisation</td><td>pemfaktoran perdana</td><td>质因数分解</td></tr>
-          <tr><td>common factor</td><td>faktor sepunya</td><td>公因数</td></tr>
-          <tr><td>highest common factor (HCF) / GCD</td><td>faktor sepunya terbesar (FSTB)</td><td>最大公因数</td></tr>
-          <tr><td>multiple</td><td>gandaan</td><td>倍数</td></tr>
-          <tr><td>common multiple</td><td>gandaan sepunya</td><td>公倍数</td></tr>
-          <tr><td>lowest common multiple (LCM)</td><td>gandaan sepunya terkecil (GSTK)</td><td>最小公倍数</td></tr>
+          <tr><td>Factor</td><td>因数</td></tr>
+          <tr><td>Prime Number</td><td>质数</td></tr>
+          <tr><td>Prime Factor</td><td>质因数</td></tr>
+          <tr><td>Prime Factorisation</td><td>质因数分解</td></tr>
+          <tr><td>Common Factor</td><td>公因数</td></tr>
+          <tr><td>Highest Common Factor (HCF)</td><td>最大公因数</td></tr>
+          <tr><td>Multiple</td><td>倍数</td></tr>
+          <tr><td>Common Multiple</td><td>公倍数</td></tr>
+          <tr><td>Lowest Common Multiple (LCM)</td><td>最小公倍数</td></tr>
+          <tr><td>Completely Divided</td><td>整除</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- QUIZ TAB -->
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
   <section id="tab-quiz" class="view">
-    <div class="filter-bar" id="quizFilters">
-      <button class="filter-btn active" data-filter="all">All (50)</button>
-      <button class="filter-btn" data-filter="2.1ab">2.1 Factors &amp; Prime Factors</button>
-      <button class="filter-btn" data-filter="2.1cd">2.1 Common Factors &amp; HCF</button>
-      <button class="filter-btn" data-filter="2.2a">2.2 Multiples &amp; Common</button>
-      <button class="filter-btn" data-filter="2.2b">2.2 LCM</button>
-      <button class="filter-btn" data-filter="word">Word Problems (应用题)</button>
+    <div class="score-bar">
+      <span>Score: <strong id="qBarScore">0</strong></span>
+      <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+      <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All (40)</button>
+        <button class="filter-btn" data-filter="2.1a">2.1 Factors &amp; Prime</button>
+        <button class="filter-btn" data-filter="2.1b">2.1 Common &amp; HCF</button>
+        <button class="filter-btn" data-filter="2.2a">2.2 Multiples &amp; Common</button>
+        <button class="filter-btn" data-filter="2.2b">2.2 LCM</button>
+      </div>
+      <button class="btn btn-teal" id="startSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="sessionBanner" class="session-banner" style="display:none;">
+      <span id="sessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
     </div>
 
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="quizCounter">Question 1 of 50</span>
+        <span id="quizCounter">Question 1 of 40</span>
         <span id="quizAnsweredMeta">0 answered</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
@@ -590,18 +791,18 @@
     <div class="card" id="quizCard"></div>
   </section>
 
-  <!-- WORD PROBLEMS TAB -->
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
   <section id="tab-word" class="view">
-    <div class="card" style="background: var(--accent-soft); border-color: #99f6e4; padding: 14px 18px;">
-      <strong style="color: var(--accent);">Real-Life Word Problems (应用题专练 — 10 Textbook-Style Questions)</strong>
-      <p style="font-size: 0.9rem; margin-top: 4px; color: #134e4a;">
-        Decide first whether to use <strong>HCF (最大公因数)</strong> (splitting/packing equally, biggest size) or <strong>LCM (最小公倍数)</strong> (repeating events together, shortest common length). Click <strong>Show Next Hint (+1 Step)</strong> one step at a time!
+    <div class="card" style="background:var(--teal-soft);border-color:var(--teal-border);padding:14px 18px;">
+      <strong style="color:var(--teal);">Multi-Step Word Problems <span class="zh">(应用题专练 — Q41 to Q60)</span></strong>
+      <p style="font-size:0.9rem;margin-top:4px;color:var(--text);">
+        Tip: Use <strong>HCF <span class="zh">(最大公因数)</span></strong> for splitting/packing equally into the largest groups or square sizes. Use <strong>LCM <span class="zh">(最小公倍数)</span></strong> for repeating events meeting together or shortest equal lengths.
       </p>
     </div>
 
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="wordCounter">Word Problem 1 of 10</span>
+        <span id="wordCounter">Word Problem 1 of 20</span>
         <span id="wordAnsweredMeta">0 answered</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
@@ -609,579 +810,581 @@
 
     <div class="card" id="wordCard"></div>
   </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-rose" id="clearMasteredBtn">Clear Mastered <span class="zh">(清除已掌握)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese Translations <span class="zh">(显示中文提示与标签)</span></strong>
+          <span>Toggle bilingual English + Chinese labels across the app.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark academic themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Effects <span class="zh">(音效提示)</span></strong>
+          <span>Play a gentle Web Audio API chime when answering questions (default off).</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom Reset Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved quiz answers, streaks, stickers, and mistakes from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
 </div>
 
 <script>
-// Exact 50-Question Bank for Chapter 2: Factors and Multiples
+// ============================================================
+// 60-QUESTION VERIFIED BANK (Q1–Q40 Quiz, Q41–Q60 Word Problems)
+// ============================================================
 const QUESTIONS = [
-  // --- 2.1a & 2.1b: Factors & Prime Factors (14 questions) ---
-  { id: 1, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Is 12 a factor of 36?",
-    options: ["Yes (36 ÷ 12 = 3)", "No (36 ÷ 12 has a remainder)", "Yes (36 ÷ 12 = 4)", "No (12 is larger than 36)"],
-    ans: 0,
-    hints: [
-      "Step 1: A factor (因数) divides the number completely with NO remainder.",
-      "Step 2: Divide 36 by 12."
-    ],
-    exp: "36 ÷ 12 = 3 with no remainder, so 12 is a factor of 36."
-  },
-  { id: 2, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Is 9 a factor of 30?",
-    options: ["Yes (30 ÷ 9 = 3)", "No (30 ÷ 9 = 3 remainder 3)", "Yes (9 × 3 = 30)", "No (30 ÷ 9 = 4)"],
-    ans: 1,
-    hints: [
-      "Step 1: Check 9 × 3 = 27 and 9 × 4 = 36.",
-      "Step 2: Since 30 is between 27 and 36, there is a remainder."
-    ],
-    exp: "30 ÷ 9 = 3 remainder 3. Because it does not divide completely, 9 is not a factor of 30."
-  },
-  { id: 3, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Is 12 a factor of 40?",
-    options: ["Yes (40 ÷ 12 = 3)", "No (40 ÷ 12 = 3 remainder 4)", "Yes (12 × 4 = 40)", "No (40 ÷ 12 = 2 remainder 16)"],
-    ans: 1,
-    hints: [
-      "Step 1: Multiply 12 × 3 = 36.",
-      "Step 2: Subtract 40 − 36 to see the remainder."
-    ],
-    exp: "40 ÷ 12 = 3 remainder 4, so 12 is not a factor of 40."
-  },
-  { id: 4, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Is 6 a factor of 90?",
-    options: ["No (90 ÷ 6 = 14 remainder 6)", "Yes (90 ÷ 6 = 15)", "Yes (90 ÷ 6 = 12)", "No (90 is odd)"],
-    ans: 1,
-    hints: [
-      "Step 1: Divide 90 by 6: 60 ÷ 6 = 10 and 30 ÷ 6 = 5.",
-      "Step 2: Add 10 + 5."
-    ],
-    exp: "90 ÷ 6 = 15 with no remainder, so 6 is a factor of 90."
-  },
-  { id: 5, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Is 14 a factor of 56?",
-    options: ["Yes (56 ÷ 14 = 4)", "No (56 ÷ 14 = 3 remainder 14)", "Yes (56 ÷ 14 = 5)", "No (56 ÷ 14 = 4 remainder 2)"],
-    ans: 0,
-    hints: [
-      "Step 1: Try multiplying 14 × 4.",
-      "Step 2: 10 × 4 = 40 and 4 × 4 = 16; add them together."
-    ],
-    exp: "14 × 4 = 56, so 56 ÷ 14 = 4. Yes, 14 is a factor of 56."
-  },
-  { id: 6, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Is 18 a factor of 98?",
-    options: ["Yes (98 ÷ 18 = 5)", "No (98 ÷ 18 = 5 remainder 8)", "Yes (18 × 6 = 98)", "No (98 ÷ 18 = 4 remainder 18)"],
-    ans: 1,
-    hints: [
-      "Step 1: Multiply 18 × 5 = 90.",
-      "Step 2: Subtract 98 − 90 to find the remainder."
-    ],
-    exp: "98 ÷ 18 = 5 remainder 8, so 18 is not a factor of 98."
-  },
-  { id: 7, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Which list shows ALL factors of 18?",
-    options: ["1, 2, 3, 6, 9, 18", "1, 2, 3, 4, 6, 18", "2, 3, 6, 9", "1, 3, 6, 9, 18"],
-    ans: 0,
-    hints: [
-      "Step 1: Write factor pairs: 1 × 18, 2 × 9, 3 × 6.",
-      "Step 2: List all six numbers in ascending order."
-    ],
-    exp: "The factors of 18 are 1, 2, 3, 6, 9, and 18."
-  },
-  { id: 8, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Which list shows ALL factors of 15?",
-    options: ["1, 3, 5, 15", "3, 5", "1, 2, 3, 5, 15", "1, 5, 10, 15"],
-    ans: 0,
-    hints: [
-      "Step 1: Write factor pairs: 1 × 15 and 3 × 5.",
-      "Step 2: Remember to include 1 and the number itself (15)."
-    ],
-    exp: "The factors of 15 are 1, 3, 5, and 15."
-  },
-  { id: 9, topic: "2.1ab", label: "2.1a", isWord: false,
-    q: "Which list shows ALL factors of 32?",
-    options: ["1, 2, 4, 8, 16, 32", "1, 2, 4, 6, 8, 16, 32", "2, 4, 8, 16, 32", "1, 4, 8, 16, 32"],
-    ans: 0,
-    hints: [
-      "Step 1: Factor pairs of 32 are 1 × 32, 2 × 16, and 4 × 8.",
-      "Step 2: Combine them in order from smallest to largest."
-    ],
-    exp: "The factors of 32 are 1, 2, 4, 8, 16, and 32."
-  },
-  { id: 10, topic: "2.1ab", label: "2.1b", isWord: false,
+  // --- 2.1 Factors & Prime Factors (Q1–Q10) ---
+  { id: 1, type: "quiz", topic: "2.1a", label: "2.1 Factors",
+    q: "Is 12 a factor (因数) of 36?",
+    options: ["Yes, 36 ÷ 12 = 3", "No, there is a remainder", "Yes, 36 ÷ 12 = 4", "No, 12 is too big"], ans: 0,
+    hints: ["A factor divides a number completely with no remainder.", "Divide 36 by 12."],
+    exp: "36 ÷ 12 = 3 with no remainder, so 12 is a factor of 36." },
+  { id: 2, type: "quiz", topic: "2.1a", label: "2.1 Factors",
+    q: "Is 9 a factor (因数) of 30?",
+    options: ["Yes, 30 ÷ 9 = 3", "No, 30 ÷ 9 = 3 remainder 3", "Yes, 9 × 3 = 30", "No, 30 is even"], ans: 1,
+    hints: ["Multiply 9 × 3 = 27 and 9 × 4 = 36.", "Does 9 divide 30 evenly?"],
+    exp: "30 ÷ 9 = 3 remainder 3, so 9 is not a factor of 30." },
+  { id: 3, type: "quiz", topic: "2.1a", label: "2.1 Factors",
+    q: "Which list shows ALL factors (因数) of 18?",
+    options: ["1, 2, 3, 6, 9, 18", "1, 2, 3, 4, 6, 18", "2, 3, 6, 9", "1, 3, 6, 9, 18"], ans: 0,
+    hints: ["Find factor pairs: 1×18, 2×9, 3×6.", "List all six numbers in ascending order."],
+    exp: "The factors of 18 are 1, 2, 3, 6, 9, and 18." },
+  { id: 4, type: "quiz", topic: "2.1a", label: "2.1 Factors",
+    q: "Which list shows ALL factors (因数) of 32?",
+    options: ["1, 2, 4, 8, 16, 32", "1, 2, 4, 6, 8, 16, 32", "2, 4, 8, 16, 32", "1, 4, 8, 16, 32"], ans: 0,
+    hints: ["Factor pairs of 32: 1×32, 2×16, 4×8.", "Combine them from smallest to largest."],
+    exp: "The factors of 32 are 1, 2, 4, 8, 16, and 32." },
+  { id: 5, type: "quiz", topic: "2.1a", label: "2.1 Factors",
+    q: "Which whole number is a factor of ALL whole numbers?",
+    options: ["0", "1", "2", "10"], ans: 1,
+    hints: ["Every whole number divided by this number equals itself."],
+    exp: "1 is a factor of all whole numbers." },
+  { id: 6, type: "quiz", topic: "2.1a", label: "2.1 Prime Factors",
     q: "Which of the following is NOT a prime factor (质因数) of 84?",
-    options: ["2", "3", "5", "7"],
-    ans: 2,
-    hints: [
-      "Step 1: All four options (2, 3, 5, 7) are prime numbers.",
-      "Step 2: Check which one does NOT divide 84 evenly (84 ends in 4)."
-    ],
-    exp: "84 ÷ 5 = 16 remainder 4, so 5 is not a prime factor of 84."
-  },
-  { id: 11, topic: "2.1ab", label: "2.1b", isWord: false,
-    q: "List all the prime factors (质因数) of 72.",
-    options: ["2 and 3", "2, 3 and 4", "2, 3 and 6", "1, 2 and 3"],
-    ans: 0,
-    hints: [
-      "Step 1: 72 = 8 × 9 = (2 × 2 × 2) × (3 × 3).",
-      "Step 2: Remember: 1, 4, and 6 are NOT prime numbers."
-    ],
-    exp: "The prime factors of 72 are 2 and 3."
-  },
-  { id: 12, topic: "2.1ab", label: "2.1b", isWord: false,
-    q: "List all the prime factors (质因数) of 58.",
-    options: ["2 and 29", "2 and 19", "3 and 19", "2, 4 and 29"],
-    ans: 0,
-    hints: [
-      "Step 1: Divide 58 by the smallest prime number 2: 58 ÷ 2 = 29.",
-      "Step 2: Is 29 a prime number? Yes!"
-    ],
-    exp: "58 = 2 × 29, and both 2 and 29 are prime numbers."
-  },
-  { id: 13, topic: "2.1ab", label: "2.1b", isWord: false,
+    options: ["2", "3", "5", "7"], ans: 2,
+    hints: ["All four options are prime numbers.", "Check which one does not divide 84 evenly (84 ends in 4)."],
+    exp: "84 ÷ 5 = 16 remainder 4, so 5 is not a prime factor of 84." },
+  { id: 7, type: "quiz", topic: "2.1a", label: "2.1 Prime Factors",
+    q: "List all prime factors (质因数) of 72.",
+    options: ["2 and 3", "2, 3 and 4", "2, 3 and 6", "1, 2 and 3"], ans: 0,
+    hints: ["72 = 8 × 9 = 2³ × 3².", "Remember: 1, 4, and 6 are NOT prime numbers."],
+    exp: "The prime factors of 72 are 2 and 3." },
+  { id: 8, type: "quiz", topic: "2.1a", label: "2.1 Prime Factors",
+    q: "List all prime factors (质因数) of 58.",
+    options: ["2 and 29", "2 and 19", "3 and 19", "2, 4 and 29"], ans: 0,
+    hints: ["Divide 58 by 2 → 29.", "Is 29 a prime number? Yes!"],
+    exp: "58 = 2 × 29, so the prime factors are 2 and 29." },
+  { id: 9, type: "quiz", topic: "2.1a", label: "2.1 Prime Factorisation",
     q: "Express 60 in the form of prime factorisation (质因数分解).",
-    options: ["2 × 2 × 3 × 5", "4 × 3 × 5", "2 × 3 × 10", "2 × 2 × 15"],
-    ans: 0,
-    hints: [
-      "Step 1: Every factor in the product must be a prime number (质数).",
-      "Step 2: 60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5."
-    ],
-    exp: "60 = 2 × 2 × 3 × 5."
-  },
-  { id: 14, topic: "2.1ab", label: "2.1b", isWord: false,
+    options: ["2 × 2 × 3 × 5", "4 × 3 × 5", "2 × 3 × 10", "2 × 2 × 15"], ans: 0,
+    hints: ["Every factor must be a prime number.", "60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5."],
+    exp: "60 = 2 × 2 × 3 × 5." },
+  { id: 10, type: "quiz", topic: "2.1a", label: "2.1 Prime Factorisation",
     q: "Express 120 in the form of prime factorisation (质因数分解).",
-    options: ["2 × 2 × 2 × 3 × 5", "2 × 4 × 3 × 5", "2 × 2 × 3 × 10", "2 × 2 × 2 × 15"],
-    ans: 0,
-    hints: [
-      "Step 1: Since 120 = 2 × 60, take the prime factorisation of 60.",
-      "Step 2: Multiply by one more 2."
-    ],
-    exp: "120 = 2 × 2 × 2 × 3 × 5."
-  },
+    options: ["2 × 2 × 2 × 3 × 5", "2 × 4 × 3 × 5", "2 × 2 × 3 × 10", "2 × 2 × 2 × 15"], ans: 0,
+    hints: ["Since 120 = 2 × 60, multiply 2 by the prime factorisation of 60."],
+    exp: "120 = 2 × 2 × 2 × 3 × 5." },
 
-  // --- 2.1c & 2.1d: Common Factors & HCF (10 questions) ---
-  { id: 15, topic: "2.1cd", label: "2.1c", isWord: false,
+  // --- 2.1 Common Factors & HCF (Q11–Q20) ---
+  { id: 11, type: "quiz", topic: "2.1b", label: "2.1 Common Factors",
     q: "Is 6 a common factor (公因数) of 24 and 36?",
-    options: ["Yes (both divide evenly by 6)", "No (24 is not divisible by 6)", "No (36 is not divisible by 6)", "No (6 is too big)"],
-    ans: 0,
-    hints: [
-      "Step 1: Check 24 ÷ 6 = 4.",
-      "Step 2: Check 36 ÷ 6 = 6."
-    ],
-    exp: "Both 24 and 36 can be divided completely by 6, so 6 is a common factor."
-  },
-  { id: 16, topic: "2.1cd", label: "2.1c", isWord: false,
+    options: ["Yes, both divide evenly by 6", "No, 24 ÷ 6 has remainder", "No, 36 ÷ 6 has remainder", "No, 6 is too large"], ans: 0,
+    hints: ["Check 24 ÷ 6 = 4 and 36 ÷ 6 = 6."],
+    exp: "Both 24 and 36 divide completely by 6." },
+  { id: 12, type: "quiz", topic: "2.1b", label: "2.1 Common Factors",
     q: "Is 4 a common factor (公因数) of 30, 40 and 60?",
-    options: ["Yes", "No (30 is not divisible by 4)", "No (40 is not divisible by 4)", "No (60 is not divisible by 4)"],
-    ans: 1,
-    hints: [
-      "Step 1: Check 30 ÷ 4.",
-      "Step 2: 30 ÷ 4 = 7 remainder 2."
-    ],
-    exp: "30 cannot be divided completely by 4, so 4 is not a common factor of 30, 40, and 60."
-  },
-  { id: 17, topic: "2.1cd", label: "2.1c", isWord: false,
-    q: "Is 3 a common factor (公因数) of 12, 18 and 20?",
-    options: ["Yes", "No (12 is not divisible by 3)", "No (18 is not divisible by 3)", "No (20 is not divisible by 3)"],
-    ans: 3,
-    hints: [
-      "Step 1: 12 ÷ 3 = 4 and 18 ÷ 3 = 6.",
-      "Step 2: Check 20 ÷ 3."
-    ],
-    exp: "20 ÷ 3 = 6 remainder 2, so 3 is not a common factor of 12, 18, and 20."
-  },
-  { id: 18, topic: "2.1cd", label: "2.1c", isWord: false,
-    q: "List all common factors (公因数) of 18 and 24.",
-    options: ["1, 2, 3, 6", "1, 2, 3, 4, 6", "2, 3, 6", "1, 2, 6, 9"],
-    ans: 0,
-    hints: [
-      "Step 1: Factors of 18: 1, 2, 3, 6, 9, 18.",
-      "Step 2: Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24.",
-      "Step 3: Pick numbers that appear in BOTH lists."
-    ],
-    exp: "The common factors of 18 and 24 are 1, 2, 3, and 6."
-  },
-  { id: 19, topic: "2.1cd", label: "2.1c", isWord: false,
-    q: "Find the common factors (公因数) of 20, 44, 56 and 64.",
-    options: ["1, 2, 4", "1, 2, 4, 8", "2, 4", "1, 4"],
-    ans: 0,
-    hints: [
-      "Step 1: Factors of the smallest number (20): 1, 2, 4, 5, 10, 20.",
-      "Step 2: Check which of those divide 44, 56, and 64 evenly."
-    ],
-    exp: "1, 2, and 4 divide 20, 44, 56, and 64 evenly."
-  },
-  { id: 20, topic: "2.1cd", label: "2.1d", isWord: false,
+    options: ["Yes", "No, 30 is not divisible by 4", "No, 40 is not divisible by 4", "No, 60 is not divisible by 4"], ans: 1,
+    hints: ["Check 30 ÷ 4 = 7 remainder 2."],
+    exp: "30 is not divisible by 4, so 4 is not a common factor." },
+  { id: 13, type: "quiz", topic: "2.1b", label: "2.1 Common Factors",
+    q: "List all common factors (公因数) of 12 and 30.",
+    options: ["1, 2, 3, 6", "1, 2, 3, 4, 6", "2, 3, 6", "1, 3, 6, 12"], ans: 0,
+    hints: ["Factors of 12: 1, 2, 3, 4, 6, 12.", "Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30."],
+    exp: "Common factors of 12 and 30 are 1, 2, 3, and 6." },
+  { id: 14, type: "quiz", topic: "2.1b", label: "2.1 Common Factors",
+    q: "Find all common factors (公因数) of 20, 44, 56 and 64.",
+    options: ["1, 2, 4", "1, 2, 4, 8", "2, 4", "1, 4"], ans: 0,
+    hints: ["Check factors of 20: 1, 2, 4, 5, 10, 20.", "Only 1, 2, and 4 divide 44, 56, and 64 evenly."],
+    exp: "Common factors are 1, 2, and 4." },
+  { id: 15, type: "quiz", topic: "2.1b", label: "2.1 HCF",
     q: "Find the HCF (最大公因数) of 18 and 24.",
-    options: ["3", "6", "12", "72"],
-    ans: 1,
-    hints: [
-      "Step 1: Common factors of 18 and 24 are 1, 2, 3, 6.",
-      "Step 2: Choose the greatest (largest) one."
-    ],
-    exp: "The highest common factor (HCF) of 18 and 24 is 6."
-  },
-  { id: 21, topic: "2.1cd", label: "2.1d", isWord: false,
+    options: ["3", "6", "12", "72"], ans: 1,
+    hints: ["Common factors of 18 and 24: 1, 2, 3, 6.", "Choose the greatest one."],
+    exp: "HCF(18, 24) = 6." },
+  { id: 16, type: "quiz", topic: "2.1b", label: "2.1 HCF",
     q: "Find the HCF (最大公因数) of 36 and 96.",
-    options: ["6", "12", "18", "24"],
-    ans: 1,
-    hints: [
-      "Step 1: Repeated division: divide both by 2 → 18, 48.",
-      "Step 2: Divide by 2 → 9, 24. Divide by 3 → 3, 8.",
-      "Step 3: Multiply the divisors: 2 × 2 × 3."
-    ],
-    exp: "HCF of 36 and 96 = 2 × 2 × 3 = 12."
-  },
-  { id: 22, topic: "2.1cd", label: "2.1d", isWord: false,
+    options: ["6", "12", "18", "24"], ans: 1,
+    hints: ["Divide by 2 → 18, 48. Divide by 2 → 9, 24. Divide by 3 → 3, 8.", "Multiply 2 × 2 × 3."],
+    exp: "HCF(36, 96) = 2 × 2 × 3 = 12." },
+  { id: 17, type: "quiz", topic: "2.1b", label: "2.1 HCF",
     q: "Find the HCF (最大公因数) of 30 and 72.",
-    options: ["3", "6", "12", "15"],
-    ans: 1,
-    hints: [
-      "Step 1: Divide both by 2 → 15, 36.",
-      "Step 2: Divide both by 3 → 5, 12 (no more common factors).",
-      "Step 3: Multiply 2 × 3."
-    ],
-    exp: "HCF of 30 and 72 = 2 × 3 = 6."
-  },
-  { id: 23, topic: "2.1cd", label: "2.1d", isWord: false,
+    options: ["3", "6", "12", "15"], ans: 1,
+    hints: ["Divide by 2 → 15, 36. Divide by 3 → 5, 12.", "Multiply 2 × 3."],
+    exp: "HCF(30, 72) = 6." },
+  { id: 18, type: "quiz", topic: "2.1b", label: "2.1 HCF",
     q: "Find the HCF (最大公因数) of 36, 60 and 72.",
-    options: ["6", "12", "18", "36"],
-    ans: 1,
-    hints: [
-      "Step 1: Divide by 2 → 18, 30, 36. Divide by 2 → 9, 15, 18.",
-      "Step 2: Divide by 3 → 3, 5, 6.",
-      "Step 3: Multiply 2 × 2 × 3."
-    ],
-    exp: "HCF of 36, 60, and 72 = 2 × 2 × 3 = 12."
-  },
-  { id: 24, topic: "2.1cd", label: "2.1d", isWord: false,
+    options: ["6", "12", "18", "36"], ans: 1,
+    hints: ["Repeated division: ÷2 → 18, 30, 36; ÷2 → 9, 15, 18; ÷3 → 3, 5, 6.", "Multiply 2 × 2 × 3."],
+    exp: "HCF(36, 60, 72) = 12." },
+  { id: 19, type: "quiz", topic: "2.1b", label: "2.1 HCF",
     q: "Find the HCF (最大公因数) of 48, 64 and 80.",
-    options: ["8", "12", "16", "24"],
-    ans: 2,
-    hints: [
-      "Step 1: All three numbers are divisible by 8 → 6, 8, 10.",
-      "Step 2: 6, 8, and 10 are still divisible by 2 → 3, 4, 5.",
-      "Step 3: Multiply 8 × 2."
-    ],
-    exp: "HCF of 48, 64, and 80 = 8 × 2 = 16."
-  },
+    options: ["8", "12", "16", "24"], ans: 2,
+    hints: ["Divide all three by 8 → 6, 8, 10.", "Divide by 2 → 3, 4, 5. Multiply 8 × 2."],
+    exp: "HCF(48, 64, 80) = 16." },
+  { id: 20, type: "quiz", topic: "2.1b", label: "2.1 HCF",
+    q: "Find the HCF (最大公因数) of 12, 72 and 96.",
+    options: ["6", "12", "24", "36"], ans: 1,
+    hints: ["Check if the smallest number (12) divides both 72 and 96 evenly.", "72 ÷ 12 = 6, 96 ÷ 12 = 8."],
+    exp: "Since 12 divides both 72 and 96 evenly, HCF = 12." },
 
-  // --- 2.2a: Multiples & Common Multiples (8 questions) ---
-  { id: 25, topic: "2.2a", label: "2.2a", isWord: false,
+  // --- 2.2 Multiples & Common Multiples (Q21–Q30) ---
+  { id: 21, type: "quiz", topic: "2.2a", label: "2.2 Multiples",
     q: "Which of the following is a multiple (倍数) of 9?",
-    options: ["21", "27", "32", "40"],
-    ans: 1,
-    hints: [
-      "Step 1: List multiples of 9: 9 × 1 = 9, 9 × 2 = 18, 9 × 3 = 27...",
-      "Step 2: Match with the options."
-    ],
-    exp: "9 × 3 = 27, so 27 is a multiple of 9."
-  },
-  { id: 26, topic: "2.2a", label: "2.2a", isWord: false,
+    options: ["21", "27", "32", "40"], ans: 1,
+    hints: ["Multiples of 9: 9, 18, 27, 36, ..."],
+    exp: "9 × 3 = 27, so 27 is a multiple of 9." },
+  { id: 22, type: "quiz", topic: "2.2a", label: "2.2 Multiples",
+    q: "How many multiples does the number 5 have?",
+    options: ["5", "10", "100", "Infinitely many (无限多个)"], ans: 3,
+    hints: ["You can multiply 5 by 1, 2, 3, 4, ... forever."],
+    exp: "Every positive whole number has infinitely many multiples." },
+  { id: 23, type: "quiz", topic: "2.2a", label: "2.2 Common Multiples",
     q: "Is 32 a common multiple (公倍数) of 2 and 8?",
-    options: ["Yes (32 ÷ 2 = 16, 32 ÷ 8 = 4)", "No (32 ÷ 8 has remainder)", "No (32 ÷ 2 has remainder)", "No (32 is too small)"],
-    ans: 0,
-    hints: [
-      "Step 1: Check 32 ÷ 2 = 16.",
-      "Step 2: Check 32 ÷ 8 = 4."
-    ],
-    exp: "32 can be divided completely by both 2 and 8, so it is a common multiple."
-  },
-  { id: 27, topic: "2.2a", label: "2.2a", isWord: false,
+    options: ["Yes", "No, 32 ÷ 2 has remainder", "No, 32 ÷ 8 has remainder", "No"], ans: 0,
+    hints: ["32 ÷ 2 = 16 and 32 ÷ 8 = 4."],
+    exp: "32 divides evenly by both 2 and 8, so yes." },
+  { id: 24, type: "quiz", topic: "2.2a", label: "2.2 Common Multiples",
     q: "Is 60 a common multiple (公倍数) of 5, 15 and 24?",
-    options: ["Yes", "No (60 ÷ 24 = 2 remainder 12)", "No (60 ÷ 15 has remainder)", "No (60 ÷ 5 has remainder)"],
-    ans: 1,
-    hints: [
-      "Step 1: 60 ÷ 5 = 12 and 60 ÷ 15 = 4.",
-      "Step 2: Check 60 ÷ 24 (24 × 2 = 48, 24 × 3 = 72)."
-    ],
-    exp: "60 ÷ 24 = 2 remainder 12, so 60 is not a common multiple of 5, 15, and 24."
-  },
-  { id: 28, topic: "2.2a", label: "2.2a", isWord: false,
+    options: ["Yes", "No, 60 ÷ 24 has a remainder", "No, 60 ÷ 15 has a remainder", "No, 60 ÷ 5 has a remainder"], ans: 1,
+    hints: ["60 ÷ 5 = 12, 60 ÷ 15 = 4.", "Check 60 ÷ 24 = 2 remainder 12."],
+    exp: "60 is not divisible by 24, so it is not a common multiple." },
+  { id: 25, type: "quiz", topic: "2.2a", label: "2.2 Common Multiples",
     q: "Is 72 a common multiple (公倍数) of 8, 9, 18 and 24?",
-    options: ["Yes", "No (72 ÷ 18 has remainder)", "No (72 ÷ 24 has remainder)", "No (72 ÷ 8 has remainder)"],
-    ans: 0,
-    hints: [
-      "Step 1: 72 ÷ 8 = 9 and 72 ÷ 9 = 8.",
-      "Step 2: 72 ÷ 18 = 4 and 72 ÷ 24 = 3."
-    ],
-    exp: "72 divides evenly by 8, 9, 18, and 24. Yes, it is a common multiple."
-  },
-  { id: 29, topic: "2.2a", label: "2.2a", isWord: false,
-    q: "Is 168 a common multiple (公倍数) of 2 and 9?",
-    options: ["Yes", "No (168 ÷ 9 = 18 remainder 6)", "No (168 is odd)", "Yes (9 × 18 = 168)"],
-    ans: 1,
-    hints: [
-      "Step 1: Sum of digits rule for 9: 1 + 6 + 8 = 15.",
-      "Step 2: Is 15 divisible by 9?"
-    ],
-    exp: "168 ÷ 9 = 18 remainder 6, so 168 is not a common multiple of 2 and 9."
-  },
-  { id: 30, topic: "2.2a", label: "2.2a", isWord: false,
+    options: ["Yes", "No, fails 18", "No, fails 24", "No, fails 9"], ans: 0,
+    hints: ["72÷8=9, 72÷9=8, 72÷18=4, 72÷24=3."],
+    exp: "Yes, 72 divides evenly by 8, 9, 18, and 24." },
+  { id: 26, type: "quiz", topic: "2.2a", label: "2.2 Common Multiples",
     q: "What is the first common multiple of 3 and 5?",
-    options: ["8", "10", "15", "30"],
-    ans: 2,
-    hints: [
-      "Step 1: Multiples of 3: 3, 6, 9, 12, 15...",
-      "Step 2: Multiples of 5: 5, 10, 15..."
-    ],
-    exp: "The first common multiple of 3 and 5 is 15."
-  },
-  { id: 31, topic: "2.2a", label: "2.2a", isWord: false,
-    q: "List the first three common multiples of 2, 3 and 4.",
-    options: ["12, 24, 36", "6, 12, 18", "8, 16, 24", "12, 18, 24"],
-    ans: 0,
-    hints: [
-      "Step 1: Find the first common multiple of 2, 3, and 4 → 12.",
-      "Step 2: Take the first three multiples of 12."
-    ],
-    exp: "The first common multiple is 12, so the first three are 12, 24, and 36."
-  },
-  { id: 32, topic: "2.2a", label: "2.2a", isWord: false,
+    options: ["8", "10", "15", "30"], ans: 2,
+    hints: ["Multiples of 3: 3,6,9,12,15. Multiples of 5: 5,10,15."],
+    exp: "The first common multiple of 3 and 5 is 15." },
+  { id: 27, type: "quiz", topic: "2.2a", label: "2.2 Common Multiples",
+    q: "List the first three common multiples (公倍数) of 2, 3 and 4.",
+    options: ["12, 24, 36", "6, 12, 18", "8, 16, 24", "12, 18, 24"], ans: 0,
+    hints: ["First common multiple of 2, 3, 4 is 12.", "Take the first three multiples of 12."],
+    exp: "The first three common multiples are 12, 24, and 36." },
+  { id: 28, type: "quiz", topic: "2.2a", label: "2.2 Common Multiples",
     q: "What is the first common multiple of 6 and 8?",
-    options: ["12", "18", "24", "48"],
-    ans: 2,
-    hints: [
-      "Step 1: Multiples of 8: 8, 16, 24, 32...",
-      "Step 2: Which one is the first to also be a multiple of 6?"
-    ],
-    exp: "The first common multiple of 6 and 8 is 24."
-  },
+    options: ["12", "18", "24", "48"], ans: 2,
+    hints: ["Multiples of 8: 8, 16, 24, 32..."],
+    exp: "The first common multiple of 6 and 8 is 24." },
+  { id: 29, type: "quiz", topic: "2.2a", label: "2.2 Common Multiples",
+    q: "Is 168 a common multiple (公倍数) of 2 and 9?",
+    options: ["Yes", "No, 168 ÷ 9 has remainder 6", "No, 168 is odd", "Yes, 9×18=168"], ans: 1,
+    hints: ["Digit sum of 168: 1 + 6 + 8 = 15. Is 15 divisible by 9?"],
+    exp: "168 ÷ 9 = 18 remainder 6, so no." },
+  { id: 30, type: "quiz", topic: "2.2a", label: "2.2 Common Multiples",
+    q: "Which common multiple of 4 and 6 lies between 20 and 30?",
+    options: ["12", "20", "24", "36"], ans: 2,
+    hints: ["Common multiples of 4 and 6 are 12, 24, 36, ..."],
+    exp: "24 lies between 20 and 30." },
 
-  // --- 2.2b: Lowest Common Multiple (LCM) (8 questions) ---
-  { id: 33, topic: "2.2b", label: "2.2b", isWord: false,
+  // --- 2.2 LCM (Q31–Q40) ---
+  { id: 31, type: "quiz", topic: "2.2b", label: "2.2 LCM",
     q: "Find the LCM (最小公倍数) of 2 and 3.",
-    options: ["3", "5", "6", "12"],
-    ans: 2,
-    hints: [
-      "Step 1: Multiples of 2: 2, 4, 6...",
-      "Step 2: Multiples of 3: 3, 6..."
-    ],
-    exp: "The LCM of 2 and 3 is 6."
-  },
-  { id: 34, topic: "2.2b", label: "2.2b", isWord: false,
+    options: ["3", "5", "6", "12"], ans: 2,
+    hints: ["2 and 3 are both prime, so multiply 2 × 3."],
+    exp: "LCM(2, 3) = 6." },
+  { id: 32, type: "quiz", topic: "2.2b", label: "2.2 LCM",
     q: "Find the LCM (最小公倍数) of 3, 6 and 9.",
-    options: ["9", "18", "27", "54"],
-    ans: 1,
-    hints: [
-      "Step 1: List multiples of the largest number (9): 9, 18, 27...",
-      "Step 2: Check which first divides evenly by 3 and 6."
-    ],
-    exp: "18 is divisible by 3, 6, and 9, so the LCM is 18."
-  },
-  { id: 35, topic: "2.2b", label: "2.2b", isWord: false,
+    options: ["9", "18", "27", "54"], ans: 1,
+    hints: ["Multiples of 9: 9, 18, 27. Check which divides evenly by 6."],
+    exp: "LCM(3, 6, 9) = 18." },
+  { id: 33, type: "quiz", topic: "2.2b", label: "2.2 LCM",
     q: "Find the LCM (最小公倍数) of 3, 8 and 12.",
-    options: ["12", "24", "36", "48"],
-    ans: 1,
-    hints: [
-      "Step 1: Multiples of 12: 12, 24, 36...",
-      "Step 2: Is 12 divisible by 8? No. Is 24 divisible by 3 and 8? Yes!"
-    ],
-    exp: "LCM of 3, 8, and 12 is 24."
-  },
-  { id: 36, topic: "2.2b", label: "2.2b", isWord: false,
+    options: ["12", "24", "36", "48"], ans: 1,
+    hints: ["Multiples of 12: 12 (fails 8), 24 (passes 3, 8, 12)."],
+    exp: "LCM(3, 8, 12) = 24." },
+  { id: 34, type: "quiz", topic: "2.2b", label: "2.2 LCM",
     q: "Find the LCM (最小公倍数) of 16 and 18.",
-    options: ["72", "96", "144", "288"],
-    ans: 2,
-    hints: [
-      "Step 1: Prime factorisation: 16 = 2⁴, 18 = 2 × 3².",
-      "Step 2: Take highest powers: 2⁴ × 3² = 16 × 9."
-    ],
-    exp: "LCM of 16 and 18 = 16 × 9 = 144."
-  },
-  { id: 37, topic: "2.2b", label: "2.2b", isWord: false,
+    options: ["72", "96", "144", "288"], ans: 2,
+    hints: ["16 = 2⁴ and 18 = 2 × 3².", "LCM = 2⁴ × 3² = 16 × 9."],
+    exp: "LCM(16, 18) = 144." },
+  { id: 35, type: "quiz", topic: "2.2b", label: "2.2 LCM",
     q: "Find the LCM (最小公倍数) of 10 and 15.",
-    options: ["20", "30", "45", "60"],
-    ans: 1,
-    hints: [
-      "Step 1: Multiples of 15: 15, 30, 45...",
-      "Step 2: Which one ends in 0 (divisible by 10)?"
-    ],
-    exp: "LCM of 10 and 15 is 30."
-  },
-  { id: 38, topic: "2.2b", label: "2.2b", isWord: false,
+    options: ["20", "30", "45", "60"], ans: 1,
+    hints: ["Multiples of 15: 15, 30, 45..."],
+    exp: "LCM(10, 15) = 30." },
+  { id: 36, type: "quiz", topic: "2.2b", label: "2.2 LCM",
     q: "Find the LCM (最小公倍数) of 2, 3, 4, 5 and 6.",
-    options: ["30", "60", "120", "90"],
-    ans: 1,
-    hints: [
-      "Step 1: The number must end in 0 (divisible by 2 and 5).",
-      "Step 2: Check 30 (fails 4) and 60 (passes 2, 3, 4, 5, 6)."
-    ],
-    exp: "LCM of 2, 3, 4, 5, and 6 is 60."
-  },
-  { id: 39, topic: "2.2b", label: "2.2b", isWord: false,
-    q: "What is the smallest number that can be divided completely by 8 and 20?",
-    options: ["4", "20", "40", "80"],
-    ans: 2,
-    hints: [
-      "Step 1: 'Smallest number divided completely by...' means LCM (最小公倍数).",
-      "Step 2: Multiples of 20: 20, 40, 60..."
-    ],
-    exp: "LCM of 8 and 20 is 40."
-  },
-  { id: 40, topic: "2.2b", label: "2.2b", isWord: false,
-    q: "What is the smallest number that can be divided completely by 12 and 30?",
-    options: ["6", "30", "60", "120"],
-    ans: 2,
-    hints: [
-      "Step 1: Multiples of 30: 30, 60, 90...",
-      "Step 2: Check if 60 ÷ 12 has no remainder."
-    ],
-    exp: "LCM of 12 and 30 is 60."
-  },
+    options: ["30", "60", "90", "120"], ans: 1,
+    hints: ["Must be divisible by 2 and 5 (ends in 0).", "30 fails 4; 60 passes 2, 3, 4, 5, 6."],
+    exp: "LCM(2, 3, 4, 5, 6) = 60." },
+  { id: 37, type: "quiz", topic: "2.2b", label: "2.2 LCM",
+    q: "What is the smallest number divisible completely by 8 and 20?",
+    options: ["4", "20", "40", "80"], ans: 2,
+    hints: ["'Smallest number divisible by...' means LCM.", "Multiples of 20: 20, 40..."],
+    exp: "LCM(8, 20) = 40." },
+  { id: 38, type: "quiz", topic: "2.2b", label: "2.2 LCM",
+    q: "What is the smallest number divisible completely by 12 and 30?",
+    options: ["6", "30", "60", "120"], ans: 2,
+    hints: ["Multiples of 30: 30, 60, 90..."],
+    exp: "LCM(12, 30) = 60." },
+  { id: 39, type: "quiz", topic: "2.2b", label: "2.2 LCM",
+    q: "To add 1/6 + 1/8, we use LCM(6, 8) as the common denominator. What is 1/6 + 1/8?",
+    options: ["2/14", "7/24", "5/24", "1/12"], ans: 1,
+    hints: ["LCM(6, 8) = 24.", "Convert: 1/6 = 4/24 and 1/8 = 3/24.", "Add: 4/24 + 3/24."],
+    exp: "4/24 + 3/24 = 7/24." },
+  { id: 40, type: "quiz", topic: "2.2b", label: "2.2 LCM",
+    q: "If LCM(a, b) = 60 and HCF(a, b) = 6, what is a × b?",
+    options: ["66", "120", "360", "600"], ans: 2,
+    hints: ["For any two numbers: a × b = HCF(a, b) × LCM(a, b).", "Multiply 6 × 60."],
+    exp: "a × b = 6 × 60 = 360." },
 
-  // --- Word Problems / 应用题 (10 questions) ---
-  { id: 41, topic: "word", label: "HCF", isWord: true,
-    q: "Boy Scouts charity: 252 shirts, 180 pairs of trousers, and 108 pairs of socks are divided equally into packs. What is the maximum number of packs (最多份数)?",
-    options: ["18 packs", "24 packs", "36 packs", "72 packs"],
-    ans: 2,
-    hints: [
-      "Step 1: Dividing equally into the MAXIMUM number of packs → find HCF (最大公因数).",
-      "Step 2: Divide 252, 180, 108 by 12 → 21, 15, 9.",
-      "Step 3: Divide 21, 15, 9 by 3 → 7, 5, 3. Multiply 12 × 3."
-    ],
-    exp: "HCF of 252, 180, and 108 is 12 × 3 = 36 packs."
-  },
-  { id: 42, topic: "word", label: "HCF", isWord: true,
-    q: "Police Cadets flood relief: 60 sacks of rice, 78 bottles of cooking oil, and 90 bottles of mineral water are divided equally into boxes. Maximum number of boxes?",
-    options: ["6 boxes", "12 boxes", "15 boxes", "18 boxes"],
-    ans: 0,
-    hints: [
-      "Step 1: Find the HCF (最大公因数) of 60, 78, and 90.",
-      "Step 2: Divide by 2 → 30, 39, 45. Divide by 3 → 10, 13, 15.",
-      "Step 3: Multiply 2 × 3."
-    ],
-    exp: "HCF of 60, 78, and 90 = 2 × 3 = 6 boxes."
-  },
-  { id: 43, topic: "word", label: "HCF", isWord: true,
-    q: "Mak Minah's Hari Raya party: 45 kuih koci, 75 kuih tako, and 90 curry puffs are distributed equally on plates. Maximum number of plates?",
-    options: ["5 plates", "10 plates", "15 plates", "30 plates"],
-    ans: 2,
-    hints: [
-      "Step 1: Find the HCF (最大公因数) of 45, 75, and 90.",
-      "Step 2: Divide by 5 → 9, 15, 18. Divide by 3 → 3, 5, 6.",
-      "Step 3: Multiply 5 × 3."
-    ],
-    exp: "HCF of 45, 75, and 90 = 5 × 3 = 15 plates."
-  },
-  { id: 44, topic: "word", label: "HCF", isWord: true,
-    q: "Aishah's strings: Three pieces of string measure 192 cm, 242 cm, and 328 cm. Cut into equal number of segments with no extra string left. Maximum number of segments?",
-    options: ["2 segments", "4 segments", "6 segments", "8 segments"],
-    ans: 0,
-    hints: [
-      "Step 1: Find the HCF (最大公因数) of 192, 242, and 328.",
-      "Step 2: Divide all three by 2 → 96, 121, 164.",
-      "Step 3: Notice 121 = 11 × 11, which does not divide 96 or 164."
-    ],
-    exp: "HCF of 192, 242, and 328 is 2 segments."
-  },
-  { id: 45, topic: "word", label: "HCF", isWord: true,
-    q: "Anita's paper: Paper measuring 260 cm by 20 cm is cut into identical square pieces with no paper left. Biggest square side length?",
-    options: ["10 cm × 10 cm", "20 cm × 20 cm", "40 cm × 40 cm", "5 cm × 5 cm"],
-    ans: 1,
-    hints: [
-      "Step 1: The square side length must divide both 260 and 20 → find HCF.",
-      "Step 2: Check if 20 divides 260 evenly: 260 ÷ 20 = 13."
-    ],
-    exp: "HCF of 260 and 20 is 20, so the biggest square is 20 cm × 20 cm."
-  },
-  { id: 46, topic: "word", label: "LCM", isWord: true,
+  // --- 20 MULTI-STEP WORD PROBLEMS (Q41–Q60) ---
+  { id: 41, type: "word", topic: "word", label: "HCF",
+    q: "Aishah has three strings measuring 192 cm, 242 cm, and 328 cm. She cuts them into an equal number of segments with no string left over. What is the maximum number of segments?",
+    options: ["2", "4", "6", "8"], ans: 0,
+    hints: ["Find HCF(192, 242, 328).", "Divide all three by 2 → 96, 121, 164.", "Notice 121 = 11×11 does not divide 96 or 164."],
+    exp: "HCF(192, 242, 328) = 2 segments." },
+  { id: 42, type: "word", topic: "word", label: "HCF",
+    q: "Anita cuts a piece of paper measuring 260 cm × 20 cm into identical square pieces with no paper left. What is the largest possible side length of each square?",
+    options: ["10 cm", "20 cm", "26 cm", "40 cm"], ans: 1,
+    hints: ["The square side must divide both 260 and 20 → find HCF.", "260 ÷ 20 = 13 (no remainder)."],
+    exp: "HCF(260, 20) = 20 cm." },
+  { id: 43, type: "word", topic: "word", label: "LCM",
+    q: "Ainun buys canned coffee in boxes of 6 cans and canned tea in boxes of 9 cans. If she wants an EQUAL number of coffee and tea cans, what is the minimum number of cans of each?",
+    options: ["12 cans", "15 cans", "18 cans", "54 cans"], ans: 2,
+    hints: ["Equal minimum total → find LCM(6, 9).", "Multiples of 9: 9, 18, 27..."],
+    exp: "LCM(6, 9) = 18 cans (3 boxes of coffee, 2 boxes of tea)." },
+  { id: 44, type: "word", topic: "word", label: "LCM",
     q: "Sharif goes hill-climbing every 12 days and swimming every 8 days. If he does both today, after how many days will he do both on the same day again?",
-    options: ["16 days", "20 days", "24 days", "48 days"],
-    ans: 2,
-    hints: [
-      "Step 1: 'On the same day again' (再次同一天) → find LCM (最小公倍数).",
-      "Step 2: Multiples of 12: 12, 24, 36..."
-    ],
-    exp: "LCM of 12 and 8 is 24 days."
-  },
-  { id: 47, topic: "word", label: "LCM", isWord: true,
-    q: "Nurul, Hui Ling, and Gopal have ribbons of the same length, cut into 15 cm, 25 cm, and 30 cm pieces respectively with no remainder. Shortest possible length?",
-    options: ["75 cm", "120 cm", "150 cm", "300 cm"],
-    ans: 2,
-    hints: [
-      "Step 1: 'Shortest possible length' (最短长度) → find LCM (最小公倍数).",
-      "Step 2: Multiples of 30: 30, 60, 90, 120, 150...",
-      "Step 3: Which one is divisible by 25?"
-    ],
-    exp: "LCM of 15, 25, and 30 is 150 cm."
-  },
-  { id: 48, topic: "word", label: "LCM", isWord: true,
-    q: "One clock rings every 15 minutes, another every 25 minutes. Both ring together at 4:00 p.m. When will they ring together again?",
-    options: ["4:45 p.m.", "5:00 p.m.", "5:15 p.m.", "5:30 p.m."],
-    ans: 2,
-    hints: [
-      "Step 1: Find LCM (最小公倍数) of 15 and 25 → 75 minutes.",
-      "Step 2: Convert 75 minutes to 1 hour 15 minutes.",
-      "Step 3: Add 1 hr 15 min to 4:00 p.m."
-    ],
-    exp: "LCM of 15 and 25 is 75 min (1 hr 15 min). 4:00 p.m. + 1 hr 15 min = 5:15 p.m."
-  },
-  { id: 49, topic: "word", label: "HCF", isWord: true,
-    q: "Encik Zaki's room measures 7.5 m × 9.6 m (750 cm × 960 cm). Biggest square tile side length (in cm) to cover the floor with no cutting?",
-    options: ["15 cm", "20 cm", "30 cm", "60 cm"],
-    ans: 2,
-    hints: [
-      "Step 1: Convert to cm: 750 cm and 960 cm. Find HCF (最大公因数).",
-      "Step 2: Divide both by 10 → 75, 96.",
-      "Step 3: Divide both by 3 → 25, 32. Multiply 10 × 3."
-    ],
-    exp: "HCF of 750 and 960 = 10 × 3 = 30 cm."
-  },
-  { id: 50, topic: "word", label: "LCM", isWord: true,
+    options: ["16 days", "20 days", "24 days", "48 days"], ans: 2,
+    hints: ["Same day again → find LCM(12, 8).", "Multiples of 12: 12, 24, 36..."],
+    exp: "LCM(12, 8) = 24 days." },
+  { id: 45, type: "word", topic: "word", label: "LCM",
+    q: "Nurul, Hui Ling, and Gopal have ribbons of the same length cut into 15 cm, 25 cm, and 30 cm pieces respectively with no remainder. What is the shortest possible length of each ribbon?",
+    options: ["75 cm", "120 cm", "150 cm", "300 cm"], ans: 2,
+    hints: ["Shortest common length → find LCM(15, 25, 30).", "Multiples of 30: 30, 60, 90, 120, 150..."],
+    exp: "LCM(15, 25, 30) = 150 cm." },
+  { id: 46, type: "word", topic: "word", label: "LCM",
+    q: "A bakery packs 7 cakes into each box and has 12 boxes ready. If the bakery later repacks all the cakes into boxes of 4 cakes each, how many boxes will they get?",
+    options: ["18 boxes", "21 boxes", "24 boxes", "28 boxes"], ans: 1,
+    hints: ["Total cakes = 7 × 12 = 84.", "Divide 84 by 4."],
+    exp: "84 ÷ 4 = 21 boxes." },
+  { id: 47, type: "word", topic: "word", label: "LCM",
+    q: "Two clocks ring every 15 minutes and 25 minutes respectively. If both ring together at 4:00 p.m., when will they ring together again?",
+    options: ["4:45 p.m.", "5:00 p.m.", "5:15 p.m.", "5:30 p.m."], ans: 2,
+    hints: ["Find LCM(15, 25) = 75 minutes.", "75 minutes = 1 hour 15 minutes.", "Add to 4:00 p.m."],
+    exp: "4:00 p.m. + 1 hr 15 min = 5:15 p.m." },
+  { id: 48, type: "word", topic: "word", label: "HCF",
+    q: "Encik Zaki's room measures 750 cm × 960 cm (7.5 m × 9.6 m). What is the largest square tile size (cm) that covers the floor with no cutting?",
+    options: ["15 cm × 15 cm", "20 cm × 20 cm", "30 cm × 30 cm", "60 cm × 60 cm"], ans: 2,
+    hints: ["Find HCF(750, 960).", "Divide both by 10 → 75, 96.", "Divide both by 3 → 25, 32. Multiply 10 × 3."],
+    exp: "HCF(750, 960) = 30 cm, so 30 cm × 30 cm tiles." },
+  { id: 49, type: "word", topic: "word", label: "HCF",
+    q: "Boy Scouts pack 252 shirts, 180 trousers, and 108 pairs of socks equally into charity packs. What is the maximum number of packs?",
+    options: ["18", "24", "36", "72"], ans: 2,
+    hints: ["Find HCF(252, 180, 108).", "Divide by 12 → 21, 15, 9.", "Divide by 3 → 7, 5, 3. Multiply 12 × 3."],
+    exp: "HCF = 12 × 3 = 36 packs." },
+  { id: 50, type: "word", topic: "word", label: "HCF",
+    q: "Police Cadets pack 60 sacks of rice, 78 bottles of oil, and 90 bottles of water equally into relief boxes. Maximum number of boxes?",
+    options: ["6", "12", "15", "18"], ans: 0,
+    hints: ["Find HCF(60, 78, 90).", "Divide by 2 → 30, 39, 45.", "Divide by 3 → 10, 13, 15. Multiply 2 × 3."],
+    exp: "HCF = 2 × 3 = 6 boxes." },
+  { id: 51, type: "word", topic: "word", label: "HCF",
+    q: "Mak Minah puts 45 kuih koci, 75 kuih tako, and 90 curry puffs equally on plates. What is the maximum number of plates?",
+    options: ["5", "10", "15", "30"], ans: 2,
+    hints: ["Find HCF(45, 75, 90).", "Divide by 5 → 9, 15, 18. Divide by 3 → 3, 5, 6."],
+    exp: "HCF = 5 × 3 = 15 plates." },
+  { id: 52, type: "word", topic: "word", label: "HCF",
+    q: "A scrapbook holds 24 photographs and 42 newspaper cuttings divided equally across pages with none left. Maximum number of pages?",
+    options: ["4 pages", "6 pages", "8 pages", "12 pages"], ans: 1,
+    hints: ["Find HCF(24, 42).", "24 = 6 × 4 and 42 = 6 × 7."],
+    exp: "HCF(24, 42) = 6 pages (4 photos and 7 cuttings per page)." },
+  { id: 53, type: "word", topic: "word", label: "LCM",
     q: "A cafeteria serves groundnut cakes every 4 days and burgers every 6 days. If both are served on Monday, on which day will both be served together again?",
-    options: ["Friday", "Saturday", "Sunday", "Monday"],
-    ans: 1,
-    hints: [
-      "Step 1: Find LCM (最小公倍数) of 4 and 6 → 12 days.",
-      "Step 2: 12 days = 1 full week (7 days) + 5 days.",
-      "Step 3: Count 5 days forward from Monday."
-    ],
-    exp: "LCM of 4 and 6 is 12 days. Monday + 12 days (1 week + 5 days) = Saturday."
-  }
+    options: ["Friday", "Saturday", "Sunday", "Monday"], ans: 1,
+    hints: ["LCM(4, 6) = 12 days.", "12 days = 1 week + 5 days.", "Count 5 days after Monday."],
+    exp: "Monday + 12 days = Saturday." },
+  { id: 54, type: "word", topic: "word", label: "LCM",
+    q: "Three traffic lights flash green every 12 s, 18 s, and 24 s. If they flash together at 8:00:00 a.m., after how many seconds will they flash together again?",
+    options: ["36 s", "48 s", "72 s", "144 s"], ans: 2,
+    hints: ["Find LCM(12, 18, 24).", "Multiples of 24: 24, 48, 72..."],
+    exp: "LCM(12, 18, 24) = 72 seconds." },
+  { id: 55, type: "word", topic: "word", label: "HCF",
+    q: "A fruit seller packs 48 apples, 60 oranges, and 72 pears into identical baskets with no fruit left. How many apples are in each basket if he makes the MAXIMUM number of baskets?",
+    options: ["4 apples", "5 apples", "6 apples", "12 apples"], ans: 0,
+    hints: ["First find HCF(48, 60, 72) = 12 baskets.", "Divide apples by baskets: 48 ÷ 12."],
+    exp: "12 baskets maximum; 48 ÷ 12 = 4 apples per basket." },
+  { id: 56, type: "word", topic: "word", label: "LCM",
+    q: "Buses to Penang leave every 20 minutes and buses to Ipoh leave every 30 minutes. If both depart together at 9:15 a.m., when do they next depart together?",
+    options: ["9:45 a.m.", "10:00 a.m.", "10:15 a.m.", "10:30 a.m."], ans: 2,
+    hints: ["Find LCM(20, 30) = 60 minutes (1 hour).", "Add 1 hour to 9:15 a.m."],
+    exp: "9:15 a.m. + 60 min = 10:15 a.m." },
+  { id: 57, type: "word", topic: "word", label: "HCF",
+    q: "A carpenter has two wooden planks measuring 140 cm and 182 cm. He cuts both into equal-length pieces of maximum length. What is the length of each piece?",
+    options: ["7 cm", "14 cm", "21 cm", "28 cm"], ans: 1,
+    hints: ["Find HCF(140, 182).", "Divide by 2 → 70, 91. Divide by 7 → 10, 13.", "Multiply 2 × 7."],
+    exp: "HCF(140, 182) = 14 cm." },
+  { id: 58, type: "word", topic: "word", label: "LCM",
+    q: "Sarah waters her orchids every 3 days, ferns every 4 days, and cacti every 10 days. After how many days will she water all three plants on the same day again?",
+    options: ["30 days", "40 days", "60 days", "120 days"], ans: 2,
+    hints: ["Find LCM(3, 4, 10).", "Multiples of 10: 10, 20, 30, 40, 50, 60..."],
+    exp: "LCM(3, 4, 10) = 60 days." },
+  { id: 59, type: "word", topic: "word", label: "HCF",
+    q: "A teacher buys 84 chocolate biscuits and 126 butter biscuits to pack into identical gift bags (maximum bags). How many butter biscuits go into each bag?",
+    options: ["2", "3", "6", "42"], ans: 1,
+    hints: ["Find HCF(84, 126) = 42 bags.", "Divide butter biscuits: 126 ÷ 42."],
+    exp: "42 gift bags maximum; 126 ÷ 42 = 3 butter biscuits per bag." },
+  { id: 60, type: "word", topic: "word", label: "LCM",
+    q: "Two runners start together on a circular track. Runner A finishes a lap in 45 seconds and Runner B in 60 seconds. How many minutes until they meet at the starting line again?",
+    options: ["2 minutes", "3 minutes", "4 minutes", "5 minutes"], ans: 1,
+    hints: ["Find LCM(45, 60) = 180 seconds.", "Convert 180 seconds to minutes (÷ 60)."],
+    exp: "LCM(45, 60) = 180 s = 3 minutes." }
 ];
 
-const state = {
-  quizFilter: "all",
-  quizIndex: 0,
-  wordIndex: 0,
+// ============================================================
+// STICKERS (6 Inline SVG Badges)
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "First Step (初出茅庐)", desc: "Answer 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#4f46e5"/>`,
+    check: (s, stats) => stats.correct >= 1 },
+  { id: "factor", title: "Factor Finder (因数猎手)", desc: "Answer 5 questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><circle cx="22" cy="22" r="8" fill="none" stroke="#0f766e" stroke-width="3"/><line x1="28" y1="28" x2="35" y2="35" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>`,
+    check: (s, stats) => stats.correct >= 5 },
+  { id: "hcf", title: "HCF Hero (最大公因数达人)", desc: "Answer 15 questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M24 10l11 5v9c0 7-5 12-11 14-6-2-11-7-11-14v-9l11-5z" fill="#d97706"/>`,
+    check: (s, stats) => stats.correct >= 15 },
+  { id: "lcm", title: "LCM Legend (最小公倍数传奇)", desc: "Answer 30 questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fff1f2" stroke="#be123c" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#be123c"/>`,
+    check: (s, stats) => stats.correct >= 30 },
+  { id: "word", title: "Word Problem Solver (应用题大师)", desc: "Solve 5 word problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: (s, stats) => stats.wordCorrect >= 5 },
+  { id: "champ", title: "Chapter Champion (章节冠军)", desc: "Answer 50+ questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/><path d="M14 30l3-12 7 6 7-6 3 12H14z" fill="#6d28d9"/>`,
+    check: (s, stats) => stats.correct >= 50 }
+];
+
+// ============================================================
+// MATH HELPERS (for Interactive Mini-Widgets)
+// ============================================================
+function getFactors(n) {
+  const res = [];
+  for (let i = 1; i * i <= n; i++) {
+    if (n % i === 0) {
+      res.push(i);
+      if (i !== n / i) res.push(n / i);
+    }
+  }
+  return res.sort((a, b) => a - b);
+}
+function getPrimeFactorisation(n) {
+  const parts = [];
+  let d = 2, rem = n;
+  while (rem > 1) {
+    while (rem % d === 0) { parts.push(d); rem /= d; }
+    d++;
+  }
+  return parts;
+}
+function gcd(a, b) {
+  while (b !== 0) { const t = b; b = a % b; a = t; }
+  return a;
+}
+function lcm(a, b) { return (a * b) / gcd(a, b); }
+
+// ============================================================
+// WEB AUDIO API SOUND (Default Off)
+// ============================================================
+function playChime(isCorrect) {
+  if (!state.settings.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(isCorrect ? 660 : 280, ctx.currentTime);
+    if (isCorrect) osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.24);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE
+// ============================================================
+const STORAGE_KEY = "f1_ch2_factors_multiples_v2";
+const defaultState = {
   answers: {},
-  hintLevel: {}
+  hintLevel: {},
+  mistakes: {},       // qid -> { wrongIdx, mastered }
+  streak: 0,
+  bestStreak: 0,
+  settings: { bilingual: true, dark: false, sound: false }
 };
+let state = loadState();
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0, sessionIds: null };
 
-function getQuizPool() {
-  if (state.quizFilter === "all") return QUESTIONS;
-  return QUESTIONS.filter(q => q.topic === state.quizFilter);
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
 }
-function getWordPool() {
-  return QUESTIONS.filter(q => q.isWord);
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
-function updateGlobalScore() {
-  const answeredIds = Object.keys(state.answers);
+function getStats() {
+  const answeredIds = Object.keys(state.answers).map(Number);
+  const answered = answeredIds.length;
   const correct = answeredIds.filter(id => {
-    const q = QUESTIONS.find(x => x.id === Number(id));
+    const q = QUESTIONS.find(x => x.id === id);
     return q && state.answers[id] === q.ans;
   }).length;
-  document.getElementById("scoreText").textContent = `${correct} / ${answeredIds.length}`;
+  const wordCorrect = QUESTIONS.filter(q => q.type === "word" && state.answers[q.id] === q.ans).length;
+  const qAnswered = QUESTIONS.filter(q => q.type === "quiz" && state.answers[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => q.type === "quiz" && state.answers[q.id] === q.ans).length;
+  return { answered, correct, wordCorrect, qAnswered, qCorrect };
 }
 
-function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId) {
-  const el = document.getElementById(containerId);
-  if (!pool.length) {
-    el.innerHTML = `<div class="empty-state">No questions found for this filter.</div>`;
-    return;
-  }
-  if (state[indexKey] >= pool.length) state[indexKey] = 0;
-  if (state[indexKey] < 0) state[indexKey] = pool.length - 1;
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.bilingual);
+  document.body.classList.toggle("dark", state.settings.dark);
+  document.getElementById("optBilingual").checked = state.settings.bilingual;
+  document.getElementById("optDark").checked = state.settings.dark;
+  document.getElementById("optSound").checked = state.settings.sound;
+}
 
-  const q = pool[state[indexKey]];
+function updateHeaderAndStats() {
+  const st = getStats();
+  const activeMistakes = Object.values(state.mistakes).filter(m => !m.mastered).length;
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerScore").textContent = `Score: ${st.correct} / ${st.answered}`;
+  document.getElementById("mistakeBadge").textContent = activeMistakes;
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.answered}</div><div class="stat-lbl">Total Answered</div></div>
+    <div class="stat-card"><div class="stat-val">${st.correct}</div><div class="stat-lbl">Total Correct</div></div>
+  `;
+
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = sk.check(state, st);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (nav.sessionIds) return nav.sessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  const base = QUESTIONS.filter(q => q.type === "quiz");
+  return nav.quizFilter === "all" ? base : base.filter(q => q.topic === nav.quizFilter);
+}
+function getWordPool() { return QUESTIONS.filter(q => q.type === "word"); }
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
   const chosen = state.answers[q.id];
   const isAnswered = chosen !== undefined;
   const shownHints = state.hintLevel[q.id] || 0;
   const totalHints = q.hints.length;
-
   const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
-  document.getElementById(counterId).textContent = `${containerId === 'wordCard' ? 'Word Problem' : 'Question'} ${state[indexKey] + 1} of ${pool.length}`;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
   document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
-  document.getElementById(fillId).style.width = `${Math.round(((state[indexKey] + 1) / pool.length) * 100)}%`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  if (isQuizTab) {
+    const banner = document.getElementById("sessionBanner");
+    banner.style.display = nav.sessionIds ? "flex" : "none";
+    if (nav.sessionIds) {
+      const sCorrect = pool.filter(x => state.answers[x.id] === x.ans).length;
+      document.getElementById("sessionBannerText").textContent = poolAnswered === pool.length
+        ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+        : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+    }
+  }
 
   const letters = ["A", "B", "C", "D"];
   const optsHtml = q.options.map((opt, idx) => {
@@ -1190,105 +1393,273 @@ function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId) 
       if (idx === q.ans) cls += " correct";
       else if (idx === chosen) cls += " wrong";
     }
-    return `<button class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
       <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
     </button>`;
   }).join("");
 
   const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
-  const allHintsShown = shownHints >= totalHints;
-
+  const allShown = shownHints >= totalHints;
   const fbClass = isAnswered ? (chosen === q.ans ? "feedback show correct" : "feedback show wrong") : "feedback";
   const fbText = isAnswered
     ? (chosen === q.ans
-        ? `<strong>Correct! (答对了！)</strong> ${q.exp}`
-        : `<strong>Not quite (再接再厉).</strong> Correct answer: <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>. ${q.exp}`)
+        ? `<strong>Correct!</strong> ${q.exp}`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>. ${q.exp}`)
     : "";
 
   el.innerHTML = `
     <div class="q-meta">
       <span class="badge">${q.label}</span>
-      ${q.isWord ? `<span class="badge teal">Word Problem (应用题)</span>` : `<span class="badge amber">Practice (练习)</span>`}
-      <span style="margin-left:auto;font-size:0.8rem;color:var(--muted);">#${q.id}</span>
+      <span class="badge ${q.type === "word" ? "teal" : "amber"}">${q.type === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
     </div>
     <div class="q-text">${q.q}</div>
     <div class="options">${optsHtml}</div>
     <div class="hint-panel">
       <div class="hint-controls">
-        <button class="btn btn-hint" id="${containerId}-nextHint" ${allHintsShown ? "disabled" : ""}>
-          ${allHintsShown ? "All Hints Shown (已显示全部提示)" : "Show Next Hint (+1 Step)"}
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
         </button>
         <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
-          Reset Hints (重置提示)
+          Reset Hints <span class="zh">(重置提示)</span>
         </button>
         <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
       </div>
-      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Need help? Click <strong>Show Next Hint (+1 Step)</strong> to reveal one small step at a time! (需要提示吗？每次点击只显示一个小步骤。)</div>`}
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
     </div>
     <div class="${fbClass}">${fbText}</div>
     <div class="nav-row">
-      <button class="btn btn-secondary" id="${containerId}-prev">← Previous (上一题)</button>
-      <button class="btn btn-primary" id="${containerId}-next">Next (下一题) →</button>
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
     </div>
   `;
 
   el.querySelectorAll(".opt-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      state.answers[q.id] = Number(btn.dataset.idx);
-      updateGlobalScore();
+      const idx = Number(btn.dataset.idx);
+      const isRight = idx === q.ans;
+      state.answers[q.id] = idx;
+      if (isRight) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        if (state.mistakes[q.id]) state.mistakes[q.id].mastered = true;
+      } else {
+        state.streak = 0;
+        state.mistakes[q.id] = { wrongIdx: idx, mastered: false };
+      }
+      playChime(isRight);
+      saveState();
       renderAll();
     });
   });
 
-  const nextHintBtn = document.getElementById(`${containerId}-nextHint`);
-  if (nextHintBtn) {
-    nextHintBtn.addEventListener("click", () => {
-      state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
-      renderAll();
-    });
-  }
-  const resetHintBtn = document.getElementById(`${containerId}-resetHint`);
-  if (resetHintBtn) {
-    resetHintBtn.addEventListener("click", () => {
-      state.hintLevel[q.id] = 0;
-      renderAll();
-    });
-  }
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+    saveState();
+    renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = 0;
+    saveState();
+    renderAll();
+  });
   document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
-    state[indexKey] = (state[indexKey] - 1 + pool.length) % pool.length;
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length;
     renderAll();
   });
   document.getElementById(`${containerId}-next`).addEventListener("click", () => {
-    state[indexKey] = (state[indexKey] + 1) % pool.length;
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length;
     renderAll();
   });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  const ids = Object.keys(state.mistakes).map(Number);
+  if (!ids.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Keep going!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = ids.map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    const m = state.mistakes[id];
+    if (!q || !m) return "";
+    return `<div class="mistake-card ${m.mastered ? "mastered" : ""}">
+      <div class="q-meta">
+        <span class="badge">${q.label}</span>
+        <span class="badge ${m.mastered ? "emerald" : "rose"}">${m.mastered ? "Mastered (已掌握)" : "Needs Review (待重做)"}</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">${q.q}</div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:10px;">
+        Previous wrong choice: <strong>${letters[m.wrongIdx]}. ${q.options[m.wrongIdx]}</strong>
+      </div>
+      <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry (重做)</button>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answers[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.type === "word") {
+        switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        nav.sessionIds = null;
+        nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+}
+
+// ============================================================
+// INTERACTIVE MINI-WIDGETS
+// ============================================================
+function runFactorExplorer() {
+  const n = parseInt(document.getElementById("factorInput").value, 10);
+  const out = document.getElementById("factorOutput");
+  if (isNaN(n) || n < 2 || n > 500) {
+    out.innerHTML = `<span style="color:var(--rose);font-weight:700;">Please enter a whole number between 2 and 500.</span>`;
+    return;
+  }
+  const factors = getFactors(n);
+  const pf = getPrimeFactorisation(n);
+  const uniquePrimes = [...new Set(pf)];
+  const isPrime = factors.length === 2;
+  out.innerHTML = `
+    <div><strong>Number:</strong> ${n} — <span class="badge ${isPrime ? "emerald" : "amber"}">${isPrime ? "Prime (质数)" : "Composite (合数)"}</span></div>
+    <div><strong>All Factors <span class="zh">(全部因数)</span>:</strong> <code>${factors.join(", ")}</code> (${factors.length} factors)</div>
+    <div><strong>Prime Factors <span class="zh">(质因数)</span>:</strong> <code>${uniquePrimes.join(", ")}</code></div>
+    <div><strong>Prime Factorisation <span class="zh">(质因数分解)</span>:</strong> <code>${n} = ${pf.join(" × ")}</code></div>
+  `;
+}
+
+function runHcfLcmCalc() {
+  const a = parseInt(document.getElementById("calcA").value, 10);
+  const b = parseInt(document.getElementById("calcB").value, 10);
+  const cRaw = document.getElementById("calcC").value.trim();
+  const out = document.getElementById("calcOutput");
+  const nums = [a, b];
+  if (cRaw !== "") {
+    const c = parseInt(cRaw, 10);
+    if (!isNaN(c) && c >= 1 && c <= 500) nums.push(c);
+  }
+  if (nums.some(x => isNaN(x) || x < 1 || x > 500)) {
+    out.innerHTML = `<span style="color:var(--rose);font-weight:700;">Please enter whole numbers between 1 and 500.</span>`;
+    return;
+  }
+  const hcfVal = nums.reduce((acc, v) => gcd(acc, v));
+  const lcmVal = nums.reduce((acc, v) => lcm(acc, v));
+  const commonFactors = getFactors(hcfVal);
+  const firstMultiples = [1, 2, 3, 4].map(k => lcmVal * k);
+  out.innerHTML = `
+    <div><strong>Numbers:</strong> <code>${nums.join(", ")}</code></div>
+    <div><strong>Common Factors <span class="zh">(公因数)</span>:</strong> <code>${commonFactors.join(", ")}</code></div>
+    <div><strong>HCF <span class="zh">(最大公因数)</span>:</strong> <span class="badge amber" style="font-size:0.9rem;">${hcfVal}</span></div>
+    <div><strong>First 4 Common Multiples <span class="zh">(前4个公倍数)</span>:</strong> <code>${firstMultiples.join(", ")}</code></div>
+    <div><strong>LCM <span class="zh">(最小公倍数)</span>:</strong> <span class="badge teal" style="font-size:0.9rem;">${lcmVal}</span></div>
+  `;
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
 }
 
 function renderAll() {
-  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill");
-  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill");
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", false);
+  renderMistakes();
 }
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-  });
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
-
 document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
+    nav.sessionIds = null;
     document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    state.quizFilter = btn.dataset.filter;
-    state.quizIndex = 0;
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0;
     renderAll();
   });
 });
 
-updateGlobalScore();
+document.getElementById("startSessionBtn").addEventListener("click", () => {
+  const pool = QUESTIONS.filter(q => q.type === "quiz").map(q => q.id);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  nav.sessionIds = pool.slice(0, 5);
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("exitSessionBtn").addEventListener("click", () => {
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("clearMasteredBtn").addEventListener("click", () => {
+  Object.keys(state.mistakes).forEach(id => {
+    if (state.mistakes[id].mastered) delete state.mistakes[id];
+  });
+  saveState();
+  renderAll();
+});
+
+document.getElementById("analyzeBtn").addEventListener("click", runFactorExplorer);
+document.getElementById("calcBtn").addEventListener("click", runHcfLcmCalc);
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.bilingual = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.dark = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.sound = e.target.checked; saveState();
+});
+
+// Custom Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  nav.wordIndex = 0;
+  saveState();
+  modal.classList.remove("open");
+  renderAll();
+});
+
+// Init
+runFactorExplorer();
+runHcfLcmCalc();
 renderAll();
 </script>
 </body>

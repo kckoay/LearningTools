@@ -6,105 +6,137 @@
 <title>Chapter 1: Rational Numbers (有理数) — Form 1 Maths</title>
 <style>
   :root {
-    --bg: #f4f7fb;
+    --bg: #f1f5f9;
     --card: #ffffff;
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --primary-soft: #eff6ff;
-    --accent: #0f766e;
-    --accent-soft: #f0fdfa;
-    --warn: #b45309;
-    --warn-soft: #fffbeb;
-    --danger: #dc2626;
-    --danger-soft: #fef2f2;
-    --success: #15803d;
-    --success-soft: #f0fdf4;
-    --text: #1e293b;
-    --muted: #64748b;
+    --card-alt: #f8fafc;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --text: #0f172a;
+    --text-muted: #475569;
     --border: #e2e8f0;
-    --radius: 14px;
+    --radius: 16px;
     --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --font-scale: 1;
   }
+
+  body.text-large { --font-scale: 1.12; }
+  body.hide-zh .zh { display: none !important; }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    font-size: calc(15px * var(--font-scale));
     min-height: 100vh;
-    padding-bottom: 48px;
+    padding-bottom: 56px;
   }
+
+  /* Header */
   header {
-    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0d9488 100%);
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0f766e 100%);
     color: #fff;
-    padding: 20px 16px 18px;
-    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.2);
+    padding: 18px 16px;
+    box-shadow: 0 4px 18px rgba(49, 46, 129, 0.22);
+    position: sticky;
+    top: 0;
+    z-index: 40;
   }
   .header-inner {
-    max-width: 960px;
+    max-width: 1040px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
-  header h1 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  header p {
-    font-size: 0.9rem;
-    opacity: 0.92;
-  }
-  .score-pill {
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 0.88rem;
-    font-weight: 600;
+  .brand h1 { font-size: 1.25em; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.85em; opacity: 0.92; }
+  .header-stats {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 16px;
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82em;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
   }
+
+  /* Layout */
+  .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
+
   /* Tabs */
   .tabs {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     background: var(--card);
     padding: 6px;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    border: 1px solid var(--border);
     margin-bottom: 18px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .tab-btn {
     flex: 1;
-    min-width: 110px;
+    min-width: 112px;
     border: none;
     background: transparent;
-    color: var(--muted);
-    font-weight: 600;
-    font-size: 0.92rem;
-    padding: 11px 12px;
-    border-radius: 10px;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.86em;
+    padding: 10px 10px;
+    border-radius: 11px;
     cursor: pointer;
     transition: all 0.18s ease;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
   .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
   .tab-btn.active {
     background: var(--primary);
     color: #fff;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
   }
+  .tab-count {
+    font-size: 0.78em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
   .view { display: none; }
   .view.active { display: block; animation: fadeIn 0.2s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -119,144 +151,231 @@
     box-shadow: var(--shadow);
   }
   .card h2 {
-    font-size: 1.12rem;
-    color: #1e3a8a;
+    font-size: 1.12em;
+    color: #1e1b4b;
     margin-bottom: 10px;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
+  .card h3 { font-size: 0.98em; color: #312e81; margin: 12px 0 6px; }
   .badge {
     display: inline-block;
-    font-size: 0.74rem;
+    font-size: 0.75em;
     font-weight: 700;
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--primary-soft);
     color: var(--primary);
-    border: 1px solid #bfdbfe;
+    border: 1px solid var(--primary-border);
   }
-  .badge.teal {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: #99f6e4;
+  .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.95em; }
+  code {
+    background: #f1f5f9;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    color: #1e293b;
   }
-  .badge.amber {
-    background: var(--warn-soft);
-    color: var(--warn);
-    border-color: #fde68a;
-  }
-  ul.notes-list {
-    padding-left: 20px;
-    margin: 8px 0;
-  }
-  ul.notes-list li { margin-bottom: 6px; font-size: 0.94rem; }
   .svg-wrap {
-    margin: 12px 0 6px;
-    padding: 10px;
-    background: #f8fafc;
+    margin: 12px 0;
+    padding: 12px;
+    background: var(--card-alt);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     overflow-x: auto;
     text-align: center;
   }
-  .rule-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .rule-box {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 0.88rem;
-  }
-  .rule-box strong { color: #1e3a8a; display: block; margin-bottom: 3px; }
+  .svg-caption { font-size: 0.82em; color: var(--text-muted); font-weight: 600; margin-top: 6px; }
+
+  /* Tables & Grids */
   table.sign-table {
     width: 100%;
     border-collapse: collapse;
     margin: 10px 0;
-    font-size: 0.9rem;
+    font-size: 0.9em;
   }
   table.sign-table th, table.sign-table td {
     border: 1px solid var(--border);
     padding: 8px 10px;
     text-align: center;
   }
-  table.sign-table th { background: var(--primary-soft); color: #1e3a8a; }
-  .pos { color: var(--success); font-weight: 700; }
-  .neg { color: var(--danger); font-weight: 700; }
+  table.sign-table th { background: var(--primary-soft); color: #312e81; }
+  .pos { color: var(--emerald); font-weight: 700; }
+  .neg { color: var(--rose); font-weight: 700; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .info-box {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 0.9em;
+  }
+  .info-box strong { color: #312e81; display: block; margin-bottom: 3px; }
 
-  /* Filter Bar */
-  .filter-bar {
+  /* Mini-Widgets */
+  .widget-card {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1.5px solid var(--primary-border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 12px;
+  }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0 12px;
+  }
+  .widget-controls label {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .widget-controls select, .widget-controls input[type="number"] {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .eq-banner {
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    color: #312e81;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.05em;
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .chip-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 14px;
-    align-items: center;
+    margin: 10px 0;
   }
+  .chip-btn {
+    border: 2px solid var(--primary-border);
+    background: #fff;
+    color: #312e81;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip-btn:hover { background: var(--primary-soft); transform: translateY(-1px); }
+  .chip-btn.picked { opacity: 0.35; pointer-events: none; }
+  .slot-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px;
+    background: #f1f5f9;
+    border: 1px dashed #94a3b8;
+    border-radius: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .slot-chip {
+    background: var(--teal);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92em;
+    cursor: pointer;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #115e59; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+  .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: #f1f5f9; }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { background: #ffe4e6; }
+
+  /* Filter & Session bar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
   .filter-btn {
     border: 1px solid var(--border);
     background: var(--card);
-    color: var(--text);
-    padding: 7px 12px;
+    color: var(--text-muted);
+    padding: 6px 12px;
     border-radius: 999px;
-    font-size: 0.84rem;
-    font-weight: 600;
+    font-size: 0.82em;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
   }
   .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
-  .filter-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-  /* Progress Bar */
-  .progress-wrap {
-    margin-bottom: 14px;
-  }
+  /* Progress */
+  .progress-wrap { margin-bottom: 14px; }
   .progress-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 0.84rem;
-    color: var(--muted);
+    font-size: 0.84em;
+    color: var(--text-muted);
     margin-bottom: 5px;
-    font-weight: 600;
+    font-weight: 700;
   }
-  .progress-track {
-    width: 100%;
-    height: 10px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--primary), #0d9488);
-    transition: width 0.25s ease;
-  }
+  .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488); transition: width 0.25s ease; }
 
-  /* Quiz Question Card */
-  .q-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .q-text {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #0f172a;
-    margin-bottom: 14px;
-    line-height: 1.55;
-  }
+  /* Question Card */
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.06em; font-weight: 700; color: #0f172a; margin-bottom: 14px; line-height: 1.55; }
   .options {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -266,33 +385,21 @@
   .opt-btn {
     text-align: left;
     border: 2px solid var(--border);
-    background: #f8fafc;
+    background: var(--card-alt);
     color: var(--text);
     padding: 12px 14px;
     border-radius: 12px;
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: 0.95em;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
     display: flex;
     align-items: flex-start;
     gap: 10px;
   }
-  .opt-btn:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-  }
-  .opt-btn.correct {
-    border-color: var(--success);
-    background: var(--success-soft);
-    color: #14532d;
-    font-weight: 600;
-  }
-  .opt-btn.wrong {
-    border-color: var(--danger);
-    background: var(--danger-soft);
-    color: #7f1d1d;
-  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: #064e3b; }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: #881337; }
   .opt-letter {
     display: inline-flex;
     align-items: center;
@@ -302,257 +409,406 @@
     border-radius: 50%;
     background: #e2e8f0;
     color: #334155;
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: 0.8em;
+    font-weight: 800;
     flex-shrink: 0;
   }
-  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
-  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
 
-  /* Progressive Hint Box */
+  /* Progressive Hints */
   .hint-panel {
-    background: var(--warn-soft);
-    border: 1px solid #fde68a;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
     border-radius: 12px;
     padding: 12px 14px;
     margin-bottom: 14px;
   }
-  .hint-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 9px 14px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .btn-hint {
-    background: #d97706;
-    color: #fff;
-  }
-  .btn-hint:hover:not(:disabled) { background: #b45309; }
-  .btn-hint:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
-  .btn-secondary {
-    background: #fff;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-secondary:hover { background: #f1f5f9; }
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-  }
-  .btn-primary:hover { background: var(--primary-dark); }
-  .hint-counter {
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--warn);
-    margin-left: auto;
-  }
-  .hint-list {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84em; font-weight: 800; color: var(--amber); margin-left: auto; }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
   .hint-step {
     background: #fff;
     border-left: 4px solid #f59e0b;
     padding: 8px 10px;
     border-radius: 6px;
-    font-size: 0.9rem;
+    font-size: 0.9em;
     color: #451a03;
   }
+  .tip-note {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
 
-  /* Feedback Box */
+  /* Feedback */
   .feedback {
     padding: 12px 14px;
     border-radius: 12px;
-    font-size: 0.92rem;
+    font-size: 0.93em;
     margin-bottom: 14px;
     display: none;
   }
   .feedback.show { display: block; }
-  .feedback.correct {
-    background: var(--success-soft);
-    border: 1px solid #bbf7d0;
-    color: #14532d;
-  }
-  .feedback.wrong {
-    background: var(--danger-soft);
-    border: 1px solid #fecaca;
-    color: #7f1d1d;
-  }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: #064e3b; }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: #881337; }
+
   .nav-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    padding-top: 6px;
+    padding-top: 10px;
     border-top: 1px solid var(--border);
   }
-  .empty-state {
+
+  /* Session Banner */
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9em;
+    color: #134e4a;
+    font-weight: 700;
+  }
+
+  /* Mistakes Notebook */
+  .mistake-item {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .mistake-ans-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 10px;
+    font-size: 0.88em;
+  }
+
+  /* Streaks & Stickers */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
     text-align: center;
-    padding: 28px 16px;
-    color: var(--muted);
+    box-shadow: var(--shadow);
   }
-  .tip-note {
-    font-size: 0.85rem;
-    color: var(--muted);
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 10px;
-    padding: 9px 12px;
-    margin-top: 8px;
+  .stat-val { font-size: 1.65em; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8em; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
   }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+  }
+  .sticker-card.unlocked {
+    border-color: var(--teal);
+    background: linear-gradient(135deg, #f0fdfa 0%, #eef2ff 100%);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12);
+  }
+  .sticker-card.locked { opacity: 0.62; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94em; color: var(--text); }
+  .sticker-info p { font-size: 0.8em; color: var(--text-muted); }
+
+  /* Settings */
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.96em; }
+  .setting-desc span { font-size: 0.84em; color: var(--text-muted); }
+
+  /* Toggle Switch */
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #cbd5e1; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  /* Custom Modal (no alert/confirm) */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(15,23,42,0.25);
+  }
+  .modal h3 { margin-bottom: 8px; color: #1e1b4b; }
+  .modal p { font-size: 0.92em; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <div>
-      <h1>Chapter 1: Rational Numbers (有理数)</h1>
-      <p>Form 1 KSSM Mathematics • Bilingual Study App (双语复习与互动练习)</p>
+    <div class="brand">
+      <h1>Chapter 1: Rational Numbers <span class="zh">(有理数)</span></h1>
+      <p>Form 1 KSSM Mathematics • Bilingual Interactive Study App <span class="zh">(双语互动复习)</span></p>
     </div>
-    <div class="score-pill" id="globalScorePill">
-      <span>Score (得分):</span>
-      <span id="scoreText">0 / 0</span>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerScore">Score: 0 / 0</span>
     </div>
   </div>
 </header>
 
 <div class="container">
-  <div class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="summary">Summary (章节总结)</button>
-    <button class="tab-btn" data-tab="quiz">Quiz Mode (测验模式)</button>
-    <button class="tab-btn" data-tab="word">Word Problems (应用题)</button>
-  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
 
-  <!-- SUMMARY TAB -->
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
   <section id="tab-summary" class="view active">
     <div class="card">
-      <h2><span class="badge">1.1</span> Integers (整数)</h2>
-      <ul class="notes-list">
-        <li><strong>Positive numbers (正数):</strong> Written with <code>+</code> or no sign (more than zero). Example: lift up 2 floors = <code>+2</code>, desert <code>+45°C</code>, profit (盈利) RM1000 = <code>+RM1000</code>.</li>
-        <li><strong>Negative numbers (负数):</strong> Written with <code>−</code> (less than zero). Example: lift down 1 floor = <code>−1</code>, Antarctic record <code>−93°C</code>, loss (亏损) RM1000 = <code>−RM1000</code>, below sea level (海平面以下).</li>
-        <li><strong>Integers (整数):</strong> Whole numbers, zero, and negative whole numbers: <code>..., −3, −2, −1, 0, 1, 2, 3, ...</code></li>
-        <li><strong>Non-integers (非整数):</strong> Fractions (分数) and decimals (小数) such as <code>−3.4</code>, <code>½</code>, <code>0.88</code>, <code>−⅘</code>.</li>
-        <li><strong>Ordering (排列):</strong> <strong>Ascending Order (升序/从小到大)</strong> goes left to right; <strong>Descending Order (降序/从大到小)</strong> goes right to left.</li>
+      <h2><span class="badge">1.1</span> Integers <span class="zh">(整数)</span></h2>
+      <ul class="notes">
+        <li><strong>Positive integers <span class="zh">(正整数)</span>:</strong> Integers greater than zero, written with <code>+</code> or no sign (e.g., <code>1, 2, 3, 15, 301</code>). On a number line, further <strong>right</strong> = greater value.</li>
+        <li><strong>Negative integers <span class="zh">(负整数)</span>:</strong> Integers less than zero, written with <code>−</code> (e.g., <code>−1, −2, −3, −76, −239</code>). On a number line, further <strong>left</strong> = lesser value.</li>
+        <li><strong>Zero <span class="zh">(零, 0)</span>:</strong> Neither positive nor negative, and it is an <strong>integer</strong>.</li>
+        <li><strong>Textbook Example 2 Classification:</strong> From <code>15, 23, −3.4, −76, 0, ½, 6, 0.88, −⅘, 301, −239</code>:
+          <br>• <strong>Integers <span class="zh">(整数)</span>:</strong> <code>15, 23, −76, 0, 6, 301, −239</code>
+          <br>• <strong>Non-integers <span class="zh">(非整数)</span>:</strong> <code>−3.4, ½, 0.88, −⅘</code> (decimals &amp; fractions)
+        </li>
       </ul>
       <div class="svg-wrap">
-        <svg width="520" height="78" viewBox="0 0 520 78" role="img" aria-label="Integer Number Line from -4 to +4">
-          <line x1="26" y1="40" x2="494" y2="40" stroke="#1e293b" stroke-width="2.5"/>
-          <polygon points="494,40 484,34 484,46" fill="#1e293b"/>
-          <polygon points="26,40 36,34 36,46" fill="#1e293b"/>
-          <!-- ticks -4 to 4 -->
-          <g font-family="sans-serif" font-size="13" text-anchor="middle" font-weight="600">
-            <line x1="60" y1="32" x2="60" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="60" y="66" fill="#dc2626">−4</text>
-            <line x1="110" y1="32" x2="110" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="110" y="66" fill="#dc2626">−3</text>
-            <line x1="160" y1="32" x2="160" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="160" y="66" fill="#dc2626">−2</text>
-            <line x1="210" y1="32" x2="210" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="210" y="66" fill="#dc2626">−1</text>
-            <line x1="260" y1="30" x2="260" y2="50" stroke="#0f172a" stroke-width="3"/><text x="260" y="66" fill="#0f172a">0</text>
-            <line x1="310" y1="32" x2="310" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="310" y="66" fill="#15803d">+1</text>
-            <line x1="360" y1="32" x2="360" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="360" y="66" fill="#15803d">+2</text>
-            <line x1="410" y1="32" x2="410" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="410" y="66" fill="#15803d">+3</text>
-            <line x1="460" y1="32" x2="460" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="460" y="66" fill="#15803d">+4</text>
+        <svg width="560" height="96" viewBox="0 0 560 96" role="img" aria-label="Integer number line from -5 to +5">
+          <defs>
+            <marker id="arrE" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0f766e"/></marker>
+            <marker id="arrR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#be123c"/></marker>
+          </defs>
+          <!-- Jumps example: 2 + 2 = 4 (right) and -1 - 2 = -3 (left) -->
+          <path d="M 370 50 Q 414 14 458 48" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrE)"/>
+          <text x="414" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">+(+) move RIGHT (+2)</text>
+          <path d="M 238 50 Q 194 14 150 48" fill="none" stroke="#be123c" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrR)"/>
+          <text x="194" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">+(−) or −(+) move LEFT (−2)</text>
+
+          <line x1="28" y1="54" x2="532" y2="54" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="532,54 522,48 522,60" fill="#1e293b"/>
+          <polygon points="28,54 38,48 38,60" fill="#1e293b"/>
+          <g font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+            <line x1="60" y1="46" x2="60" y2="62" stroke="#be123c" stroke-width="2"/><text x="60" y="80" fill="#be123c">−5</text>
+            <line x1="104" y1="46" x2="104" y2="62" stroke="#be123c" stroke-width="2"/><text x="104" y="80" fill="#be123c">−4</text>
+            <line x1="148" y1="46" x2="148" y2="62" stroke="#be123c" stroke-width="2"/><text x="148" y="80" fill="#be123c">−3</text>
+            <line x1="192" y1="46" x2="192" y2="62" stroke="#be123c" stroke-width="2"/><text x="192" y="80" fill="#be123c">−2</text>
+            <line x1="236" y1="46" x2="236" y2="62" stroke="#be123c" stroke-width="2"/><text x="236" y="80" fill="#be123c">−1</text>
+            <line x1="280" y1="42" x2="280" y2="66" stroke="#0f172a" stroke-width="3"/><text x="280" y="80" fill="#0f172a">0</text>
+            <line x1="324" y1="46" x2="324" y2="62" stroke="#047857" stroke-width="2"/><text x="324" y="80" fill="#047857">+1</text>
+            <line x1="368" y1="46" x2="368" y2="62" stroke="#047857" stroke-width="2"/><text x="368" y="80" fill="#047857">+2</text>
+            <line x1="412" y1="46" x2="412" y2="62" stroke="#047857" stroke-width="2"/><text x="412" y="80" fill="#047857">+3</text>
+            <line x1="456" y1="46" x2="456" y2="62" stroke="#047857" stroke-width="2"/><text x="456" y="80" fill="#047857">+4</text>
+            <line x1="500" y1="46" x2="500" y2="62" stroke="#047857" stroke-width="2"/><text x="500" y="80" fill="#047857">+5</text>
           </g>
-          <text x="135" y="18" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="600">← Smaller (更小 / Negative 负数)</text>
-          <text x="385" y="18" font-size="11" fill="#15803d" text-anchor="middle" font-weight="600">Larger (更大 / Positive 正数) →</text>
         </svg>
+        <div class="svg-caption">Integer Number Line (整数数轴): −5 to +5 showing positive &amp; negative direction</div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 1: Integer Number Line Jumper -->
+      <div class="widget-card">
+        <strong style="color:#312e81;">Interactive Widget 1: Integer Number Line Jumper <span class="zh">(数轴跳跃模拟器)</span></strong>
+        <div class="widget-controls">
+          <label>Start <span class="zh">(起点)</span>:
+            <select id="jumpStart"></select>
+          </label>
+          <label>Op <span class="zh">(运算)</span>:
+            <select id="jumpOp">
+              <option value="+">+</option>
+              <option value="-">−</option>
+            </select>
+          </label>
+          <label>Step <span class="zh">(步数)</span>:
+            <select id="jumpStep"></select>
+          </label>
+          <button class="btn btn-primary" id="jumpBtn">Jump! <span class="zh">(跳跃)</span></button>
+        </div>
+        <div class="svg-wrap" style="margin:6px 0;">
+          <svg id="jumperSvg" width="580" height="96" viewBox="0 0 580 96" role="img" aria-label="Interactive integer jumper number line"></svg>
+        </div>
+        <div class="eq-banner" id="jumpEq">5 + (−2) = 3</div>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="badge">1.2</span> Basic Arithmetic Operations Involving Integers (整数的四则运算)</h2>
-      <ul class="notes-list">
-        <li><strong>Number Line (数轴) rules:</strong> Adding a positive number <code>+(+)</code> or subtracting a negative number <code>−(−)</code> moves <strong>RIGHT (向右)</strong>. Adding a negative <code>+(−)</code> or subtracting a positive <code>−(+)</code> moves <strong>LEFT (向左)</strong>.</li>
-        <li><strong>Order of Operations (运算顺序):</strong> <code>( )</code> Brackets (括号) → <code>×</code> or <code>÷</code> (乘或除) → <code>+</code> or <code>−</code> (加或减).</li>
-      </ul>
+      <h2><span class="badge">1.2</span> Basic Arithmetic Operations Involving Integers <span class="zh">(整数的基本运算)</span></h2>
       <table class="sign-table">
         <thead>
-          <tr><th>Sign Rule (符号规则)</th><th>Result (结果)</th><th>Example (例子)</th></tr>
+          <tr><th>Operation <span class="zh">(运算)</span></th><th>Same Signs <span class="zh">(同号)</span></th><th>Different Signs <span class="zh">(异号)</span></th></tr>
         </thead>
         <tbody>
-          <tr><td><code>(+) × (+)</code> or <code>(+) ÷ (+)</code></td><td class="pos">Positive (+)</td><td><code>6 × 2 = 12</code></td></tr>
-          <tr><td><code>(−) × (−)</code> or <code>(−) ÷ (−)</code></td><td class="pos">Positive (+)</td><td><code>(−6) × (−3) = 18</code></td></tr>
-          <tr><td><code>(+) × (−)</code> or <code>(+) ÷ (−)</code></td><td class="neg">Negative (−)</td><td><code>7 × (−2) = −14</code></td></tr>
-          <tr><td><code>(−) × (+)</code> or <code>(−) ÷ (+)</code></td><td class="neg">Negative (−)</td><td><code>(−32) ÷ 8 = −4</code></td></tr>
+          <tr><td><strong>+ / −</strong> (simplifying)</td><td><code>+(+) = +</code>, <code>−(−) = +</code></td><td><code>+(−) = −</code>, <code>−(+) = −</code></td></tr>
+          <tr><td><strong>×</strong> (Multiplication)</td><td class="pos"><code>(+)×(+) = +</code>, <code>(−)×(−) = +</code></td><td class="neg"><code>(+)×(−) = −</code>, <code>(−)×(+) = −</code></td></tr>
+          <tr><td><strong>÷</strong> (Division)</td><td class="pos"><code>(+)÷(+) = +</code>, <code>(−)÷(−) = +</code></td><td class="neg"><code>(+)÷(−) = −</code>, <code>(−)÷(+) = −</code></td></tr>
         </tbody>
       </table>
-      <div class="rule-grid">
-        <div class="rule-box"><strong>Commutative Law (交换律)</strong><code>a + b = b + a</code><br><code>a × b = b × a</code></div>
-        <div class="rule-box"><strong>Associative Law (结合律)</strong><code>(a + b) + c = a + (b + c)</code><br><code>(a × b) × c = a × (b × c)</code></div>
-        <div class="rule-box"><strong>Distributive Law (分配律)</strong><code>a × (b + c) = ab + ac</code><br><code>a × (b − c) = ab − ac</code></div>
-        <div class="rule-box"><strong>Identity Law (恒等律)</strong><code>a + 0 = a</code>, <code>a × 1 = a</code><br><code>a × 0 = 0</code>, <code>a + (−a) = 0</code></div>
-      </div>
-    </div>
 
-    <div class="card">
-      <h2><span class="badge">1.3</span> Positive and Negative Fractions (正分数与负分数)</h2>
-      <ul class="notes-list">
-        <li>Positive fractions lie to the <strong>right of 0</strong>; negative fractions lie to the <strong>left of 0</strong>.</li>
-        <li><strong>Comparing (比较大小):</strong> Convert to a <strong>common denominator (通分/公分母)</strong> first, then compare numerators. Remember: for negative numbers, <code>−¼ &gt; −¾</code>!</li>
-      </ul>
+      <h3>Order of Operations <span class="zh">(运算顺序 BODMAS)</span></h3>
       <div class="svg-wrap">
-        <svg width="520" height="82" viewBox="0 0 520 82" role="img" aria-label="Fraction Number Line from -1 to 1">
-          <line x1="26" y1="38" x2="494" y2="38" stroke="#1e293b" stroke-width="2.5"/>
-          <polygon points="494,38 484,32 484,44" fill="#1e293b"/>
-          <polygon points="26,38 36,32 36,44" fill="#1e293b"/>
-          <g font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="600">
-            <line x1="60" y1="28" x2="60" y2="48" stroke="#dc2626" stroke-width="2.5"/><text x="60" y="68" fill="#dc2626">−1</text>
-            <line x1="110" y1="32" x2="110" y2="44" stroke="#dc2626" stroke-width="2"/><text x="110" y="68" fill="#dc2626">−¾</text>
-            <line x1="160" y1="30" x2="160" y2="46" stroke="#dc2626" stroke-width="2.5"/><text x="160" y="68" fill="#dc2626">−½</text>
-            <line x1="210" y1="32" x2="210" y2="44" stroke="#dc2626" stroke-width="2"/><text x="210" y="68" fill="#dc2626">−¼</text>
-            <line x1="260" y1="26" x2="260" y2="50" stroke="#0f172a" stroke-width="3"/><text x="260" y="68" fill="#0f172a">0</text>
-            <line x1="310" y1="32" x2="310" y2="44" stroke="#15803d" stroke-width="2"/><text x="310" y="68" fill="#15803d">+¼</text>
-            <line x1="360" y1="30" x2="360" y2="46" stroke="#15803d" stroke-width="2.5"/><text x="360" y="68" fill="#15803d">+½</text>
-            <line x1="410" y1="32" x2="410" y2="44" stroke="#15803d" stroke-width="2"/><text x="410" y="68" fill="#15803d">+¾</text>
-            <line x1="460" y1="28" x2="460" y2="48" stroke="#15803d" stroke-width="2.5"/><text x="460" y="68" fill="#15803d">+1</text>
-          </g>
+        <svg width="520" height="72" viewBox="0 0 520 72" role="img" aria-label="Order of operations flow diagram">
+          <defs><marker id="arrFlow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#4f46e5"/></marker></defs>
+          <rect x="14" y="14" width="136" height="44" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+          <text x="82" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">1. Brackets ( )</text>
+          <text x="82" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#4f46e5">括号优先</text>
+          <line x1="152" y1="36" x2="186" y2="36" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+          <rect x="192" y="14" width="136" height="44" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+          <text x="260" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">2. × or ÷</text>
+          <text x="260" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#0f766e">从左到右乘除</text>
+          <line x1="330" y1="36" x2="364" y2="36" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrFlow)"/>
+          <rect x="370" y="14" width="136" height="44" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="438" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">3. + or −</text>
+          <text x="438" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">从左到右加减</text>
         </svg>
       </div>
+
+      <div class="grid-2">
+        <div class="info-box"><strong>Commutative Law <span class="zh">(交换律)</span></strong><code>a + b = b + a</code> &nbsp;|&nbsp; <code>a × b = b × a</code></div>
+        <div class="info-box"><strong>Associative Law <span class="zh">(结合律)</span></strong><code>(a+b)+c = a+(b+c)</code> &nbsp;|&nbsp; <code>(a×b)×c = a×(b×c)</code></div>
+        <div class="info-box"><strong>Distributive Law <span class="zh">(分配律)</span></strong><code>a×(b+c) = ab + ac</code> &nbsp;|&nbsp; <code>a×(b−c) = ab − ac</code></div>
+        <div class="info-box"><strong>Identity Law <span class="zh">(单位律)</span></strong><code>a+0 = a</code>, <code>a×1 = a</code>, <code>a×0 = 0</code>, <code>a+(−a) = 0</code></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2><span class="badge">1.4</span> Positive and Negative Decimals (正小数与负小数)</h2>
-      <ul class="notes-list">
-        <li>Represented on the number line (数轴) just like integers and fractions. For example, <code>−4.3 &gt; −4.5</code> because <code>−4.3</code> is further to the right.</li>
-        <li>Follow the exact same order of operations (运算顺序): <code>( )</code> → <code>× / ÷</code> → <code>+ / −</code>.</li>
+      <h2><span class="badge teal">1.3 &amp; 1.4</span> Positive &amp; Negative Fractions and Decimals <span class="zh">(正负分数与小数)</span></h2>
+      <ul class="notes">
+        <li><strong>Fractions <span class="zh">(分数)</span>:</strong> Equate denominators <span class="zh">(通分)</span> first before comparing or arranging in ascending <span class="zh">(升序)</span> or descending <span class="zh">(降序)</span> order.</li>
+        <li><strong>Decimals <span class="zh">(小数)</span>:</strong> Compare from left to right; for negative decimals, smaller magnitude means larger value (e.g., <code>−0.5 &gt; −1.3</code>).</li>
       </ul>
+      <div class="svg-wrap">
+        <svg width="520" height="72" viewBox="0 0 520 72" role="img" aria-label="Fraction number line from -2 to +2">
+          <line x1="28" y1="34" x2="492" y2="34" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="492,34 482,28 482,40" fill="#1e293b"/>
+          <polygon points="28,34 38,28 38,40" fill="#1e293b"/>
+          <g font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+            <line x1="60" y1="24" x2="60" y2="44" stroke="#be123c" stroke-width="2.5"/><text x="60" y="62" fill="#be123c">−2</text>
+            <line x1="110" y1="27" x2="110" y2="41" stroke="#be123c" stroke-width="2"/><text x="110" y="62" fill="#be123c">−1½</text>
+            <line x1="160" y1="24" x2="160" y2="44" stroke="#be123c" stroke-width="2.5"/><text x="160" y="62" fill="#be123c">−1</text>
+            <line x1="210" y1="27" x2="210" y2="41" stroke="#be123c" stroke-width="2"/><text x="210" y="62" fill="#be123c">−½</text>
+            <line x1="260" y1="22" x2="260" y2="46" stroke="#0f172a" stroke-width="3"/><text x="260" y="62" fill="#0f172a">0</text>
+            <line x1="310" y1="27" x2="310" y2="41" stroke="#047857" stroke-width="2"/><text x="310" y="62" fill="#047857">½</text>
+            <line x1="360" y1="24" x2="360" y2="44" stroke="#047857" stroke-width="2.5"/><text x="360" y="62" fill="#047857">1</text>
+            <line x1="410" y1="27" x2="410" y2="41" stroke="#047857" stroke-width="2"/><text x="410" y="62" fill="#047857">1½</text>
+            <line x1="460" y1="24" x2="460" y2="44" stroke="#047857" stroke-width="2.5"/><text x="460" y="62" fill="#047857">2</text>
+          </g>
+        </svg>
+        <div class="svg-caption">Fraction Number Line (分数数轴): −2 to +2 highlighting −1½, −½, 0, ½, 1½</div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg width="520" height="72" viewBox="0 0 520 72" role="img" aria-label="Decimal number line from -2.0 to +1.0">
+          <line x1="28" y1="34" x2="492" y2="34" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="492,34 482,28 482,40" fill="#1e293b"/>
+          <polygon points="28,34 38,28 38,40" fill="#1e293b"/>
+          <!-- Scale: -2.0 at x=60, +1.0 at x=460 -> 400px / 3.0 = 133.33px per unit -->
+          <g font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+            <line x1="60" y1="24" x2="60" y2="44" stroke="#64748b" stroke-width="2"/><text x="60" y="62" fill="#475569">−2.0</text>
+            <circle cx="153" cy="34" r="5" fill="#be123c"/><text x="153" y="18" fill="#be123c">−1.3</text>
+            <circle cx="220" cy="34" r="5" fill="#be123c"/><text x="220" y="62" fill="#be123c">−0.8</text>
+            <circle cx="260" cy="34" r="5" fill="#be123c"/><text x="260" y="18" fill="#be123c">−0.5</text>
+            <line x1="327" y1="22" x2="327" y2="46" stroke="#0f172a" stroke-width="3"/><text x="327" y="62" fill="#0f172a">0</text>
+            <circle cx="353" cy="34" r="5" fill="#047857"/><text x="353" y="18" fill="#047857">0.2</text>
+            <circle cx="420" cy="34" r="5" fill="#047857"/><text x="420" y="62" fill="#047857">0.7</text>
+            <line x1="460" y1="24" x2="460" y2="44" stroke="#64748b" stroke-width="2"/><text x="460" y="62" fill="#475569">+1.0</text>
+          </g>
+        </svg>
+        <div class="svg-caption">Decimal Number Line (小数数轴): −2.0 to +1.0 highlighting −1.3, −0.8, −0.5, 0, 0.2, 0.7</div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 2: Fraction & Decimal Sorter -->
+      <div class="widget-card">
+        <strong style="color:#0f766e;">Interactive Widget 2: Fraction &amp; Decimal Sorter <span class="zh">(分数与小数排序器)</span></strong>
+        <p style="font-size:0.86em;color:var(--text-muted);margin-top:3px;">Click the numbers below to arrange them in <strong>Ascending Order <span class="zh">(升序: 从小到大)</span></strong>. Click a placed chip to remove it.</p>
+        <div class="chip-row" id="sorterPool"></div>
+        <div class="slot-row" id="sorterSlots"><span style="color:#94a3b8;font-size:0.85em;">Your order appears here...</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="btn btn-teal" id="sorterCheck">Check Order <span class="zh">(检查答案)</span></button>
+          <button class="btn btn-secondary" id="sorterReset">Reset <span class="zh">(重置)</span></button>
+          <button class="btn btn-secondary" id="sorterNew">New Set <span class="zh">(换一组)</span></button>
+        </div>
+        <div id="sorterFeedback" class="feedback" style="margin-top:10px;margin-bottom:0;"></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2><span class="badge">1.5</span> Rational Numbers (有理数)</h2>
-      <ul class="notes-list">
-        <li><strong>Definition (定义):</strong> A number that can be written in fractional form <code>p/q</code>, where <code>p</code> and <code>q</code> are integers (整数) and <strong><code>q ≠ 0</code></strong> (because division by zero is undefined / 除数不能为0).</li>
-        <li><strong>Converting (转换):</strong> <code>3.5 = 35/10 = 7/2</code>, <code>−9 = −9/1</code>, <code>−2⅖ = −12/5</code>.</li>
-        <li><strong>Combined Operations (混合运算):</strong> Convert decimals to fractions (or vice versa) first, then follow <code>( )</code> → <code>× / ÷</code> → <code>+ / −</code>.</li>
+      <h2><span class="badge">1.5</span> Rational Numbers <span class="zh">(有理数)</span></h2>
+      <ul class="notes">
+        <li><strong>Definition <span class="zh">(定义)</span>:</strong> Any number that can be written as <code>a/b</code> where <code>a</code> and <code>b</code> are integers and <strong><code>b ≠ 0</code></strong>.</li>
+        <li><strong>Examples:</strong> Integers (<code>−9 = −9/1</code>), terminating decimals (<code>3.5 = 7/2</code>), fractions (<code>−2⅖ = −12/5</code>), and repeating decimals (<code>0.333... = ⅓</code>).</li>
+        <li><strong>Combined Operations <span class="zh">(混合运算)</span>:</strong> Convert all decimals to fractions (or fractions to decimals), then apply <code>( ) → ×/÷ → +/−</code>.</li>
       </ul>
     </div>
   </section>
 
-  <!-- QUIZ TAB -->
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
   <section id="tab-quiz" class="view">
-    <div class="filter-bar" id="quizFilters">
-      <button class="filter-btn active" data-filter="all">All (全部)</button>
-      <button class="filter-btn" data-filter="1.1">1.1 Integers</button>
-      <button class="filter-btn" data-filter="1.2">1.2 Operations</button>
-      <button class="filter-btn" data-filter="1.3">1.3 Fractions</button>
-      <button class="filter-btn" data-filter="1.4">1.4 Decimals</button>
-      <button class="filter-btn" data-filter="1.5">1.5 Rational</button>
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All (40)</button>
+        <button class="filter-btn" data-filter="1.1">1.1 Integers</button>
+        <button class="filter-btn" data-filter="1.2">1.2 Integer Ops</button>
+        <button class="filter-btn" data-filter="1.3">1.3 Fractions</button>
+        <button class="filter-btn" data-filter="1.4">1.4 Decimals</button>
+        <button class="filter-btn" data-filter="1.5">1.5 Rational Numbers</button>
+      </div>
+      <button class="btn btn-teal" id="startSessionBtn">Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+    </div>
+
+    <div id="sessionBanner" class="session-banner" style="display:none;">
+      <span id="sessionBannerText">5-Question Session in Progress (随机5题练习中)</span>
+      <button class="btn btn-secondary" id="exitSessionBtn" style="padding:5px 10px;font-size:0.8em;">Exit Session <span class="zh">(退出)</span></button>
     </div>
 
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="quizCounter">Question 1 of 50</span>
+        <span id="quizCounter">Question 1 of 40</span>
         <span id="quizAnsweredMeta">0 answered</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
@@ -561,18 +817,18 @@
     <div class="card" id="quizCard"></div>
   </section>
 
-  <!-- WORD PROBLEMS TAB -->
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
   <section id="tab-word" class="view">
-    <div class="card" style="background: var(--accent-soft); border-color: #99f6e4; padding: 14px 18px;">
-      <strong style="color: var(--accent);">Real-Life Word Problems (应用题专练 — 10 Textbook-Style Questions)</strong>
-      <p style="font-size: 0.9rem; margin-top: 4px; color: #134e4a;">
-        Read carefully, identify positive/negative keywords (e.g., drop 下降, profit 盈利, loss 亏损, below sea level 海平面以下), and use <strong>Show Next Hint (+1 Step)</strong> one step at a time!
+    <div class="card" style="background:var(--teal-soft);border-color:var(--teal-border);padding:14px 18px;">
+      <strong style="color:var(--teal);">Multi-Step Word Problems <span class="zh">(多步应用题 — 20 Textbook-Style Questions)</span></strong>
+      <p style="font-size:0.9em;margin-top:4px;color:#134e4a;">
+        Read each real-life scenario carefully. Identify positive/negative keywords (deposit 存入, profit 盈利, rise 上升 vs. debt 欠款, loss 亏损, drop 下降, below sea level 海平面以下) and use <strong>Show Next Hint (+1 Step)</strong> whenever you need guidance!
       </p>
     </div>
 
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="wordCounter">Word Problem 1 of 10</span>
+        <span id="wordCounter">Word Problem 1 of 20</span>
         <span id="wordAnsweredMeta">0 answered</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
@@ -580,645 +836,666 @@
 
     <div class="card" id="wordCard"></div>
   </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-rose" id="clearAllMistakesBtn">Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese <span class="zh">[中文]</span></strong>
+          <span>Display bilingual English + Chinese terms, hints, and labels.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Auto-save Wrong Answers to Mistakes Notebook</strong>
+          <span>Automatically record incorrect Quiz &amp; Word Problem attempts.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optAutoMistake" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Text Size</strong>
+          <span>Choose a comfortable reading size for desktop or mobile.</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="filter-btn active" id="sizeNormalBtn">Normal</button>
+          <button class="filter-btn" id="sizeLargeBtn">Large</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress</strong>
+          <span>Clear all quiz answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom Confirm Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3 id="modalTitle">Reset All Progress?</h3>
+    <p id="modalBody">This will permanently clear your score, streaks, stickers, and mistakes notebook.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
 </div>
 
 <script>
-// 50-Question Bank (1.1: 8, 1.2: 10, 1.3: 8, 1.4: 8, 1.5: 6, Word Problems: 10)
+// ============================================================
+// COMPLETE 60-QUESTION BANK (40 Quiz + 20 Multi-Step Word Problems)
+// ============================================================
 const QUESTIONS = [
-  // --- 1.1 INTEGERS (8 questions) ---
-  {
-    id: 1, topic: "1.1", isWord: false,
-    q: "Car A moves 40 m towards the right (向右) while Car B moves 50 m towards the left (向左). Represent both movements using positive and negative numbers.",
-    options: ["Car A: +40, Car B: −50", "Car A: −40, Car B: +50", "Car A: +40, Car B: +50", "Car A: −40, Car B: −50"],
+  // ---------- 1.1 INTEGERS (8 Quiz) ----------
+  { id: 1, type: "quiz", topic: "1.1",
+    q: "From the textbook list 15, 23, −3.4, −76, 0, ½, 6, 0.88, −⅘, 301, −239, which group contains ONLY integers (整数)?",
+    options: ["15, −76, 0, −239", "15, −3.4, 0, 6", "−76, ½, 301, −239", "0, 0.88, 6, 23"],
     ans: 0,
-    hints: [
-      "Step 1: Moving towards the right (向右) is represented as positive (+).",
-      "Step 2: Moving towards the left (向左) is represented as negative (−).",
-      "Step 3: Match 40 m right to +40 and 50 m left to −50."
-    ],
-    exp: "Right (向右) = positive (+40), Left (向左) = negative (−50)."
+    hints: ["Step 1: Integers (整数) have NO fraction or decimal part.", "Step 2: Cross out −3.4, ½, 0.88, and −⅘.", "Step 3: Pick the option that has only whole numbers (including 0 and negatives)."],
+    exp: "15, −76, 0, and −239 are all whole numbers (integers / 整数)."
   },
-  {
-    id: 2, topic: "1.1", isWord: false,
-    q: "A lift goes up 2 floors (上升2层) and later goes down 1 floor (下降1层). How are these two movements written?",
-    options: ["−2 and +1", "+2 and −1", "+2 and +1", "−2 and −1"],
+  { id: 2, type: "quiz", topic: "1.1",
+    q: "Which of the following is NOT an integer (非整数)?",
+    options: ["0", "−239", "−⅘", "301"],
+    ans: 2,
+    hints: ["Step 1: Check each option for a fraction bar or decimal point.", "Step 2: 0, −239, and 301 are all whole numbers."],
+    exp: "−⅘ is a negative fraction, so it is a non-integer (非整数)."
+  },
+  { id: 3, type: "quiz", topic: "1.1",
+    q: "On a number line (数轴), which integer lies furthest to the LEFT (最左边 / 最小)?",
+    options: ["−12", "−36", "−3", "0"],
     ans: 1,
-    hints: [
-      "Step 1: Going up (上升) means a positive change (+).",
-      "Step 2: Going down (下降) means a negative change (−)."
-    ],
-    exp: "Going up 2 floors is +2 (or 2), and going down 1 floor is −1."
+    hints: ["Step 1: Negative numbers are to the left of 0.", "Step 2: The larger the digit after the minus sign, the smaller the value."],
+    exp: "−36 is furthest to the left, so it has the least value."
   },
-  {
-    id: 3, topic: "1.1", isWord: false,
-    q: "From the list: 15, −3.4, ½, −76, 0, 0.88, −⅘ — which numbers are ALL integers (整数)?",
-    options: ["15, −3.4, 0", "15, −76, 0", "−76, ½, 0", "0, 0.88, −⅘"],
-    ans: 1,
-    hints: [
-      "Step 1: Integers (整数) have NO fractional part and NO decimal part.",
-      "Step 2: Eliminate −3.4 and 0.88 (decimals), and ½ and −⅘ (fractions).",
-      "Step 3: Zero (0), positive whole numbers, and negative whole numbers are integers."
-    ],
-    exp: "Integers (整数) are 15, −76, and 0. Decimals and fractions are non-integers (非整数)."
-  },
-  {
-    id: 4, topic: "1.1", isWord: false,
-    q: "Which of the following is a NON-integer (非整数)?",
-    options: ["−239", "301", "0", "−3.4"],
-    ans: 3,
-    hints: [
-      "Step 1: Check each option for decimals or fractions.",
-      "Step 2: −239, 301, and 0 are all whole numbers (integers)."
-    ],
-    exp: "−3.4 is a negative decimal, so it is a non-integer (非整数)."
-  },
-  {
-    id: 5, topic: "1.1", isWord: false,
-    q: "Which integer has the LEAST value (最小值) and is furthest to the left on a number line (数轴)?",
-    options: ["−30", "−36", "−12", "6"],
-    ans: 1,
-    hints: [
-      "Step 1: Positive numbers are always larger than negative numbers.",
-      "Step 2: Among negative numbers, the larger the digit, the smaller the value."
-    ],
-    exp: "−36 is furthest to the left on the number line, so it has the least value."
-  },
-  {
-    id: 6, topic: "1.1", isWord: false,
-    q: "Arrange the integers −6, 5, −4, 0, 3, −2, 1 in Ascending Order (升序/从小到大).",
+  { id: 4, type: "quiz", topic: "1.1",
+    q: "Arrange the integers −6, 5, −4, 0, 3, −2, 1 in Ascending Order (升序 / 从小到大).",
     options: ["−2, −4, −6, 0, 1, 3, 5", "5, 3, 1, 0, −2, −4, −6", "−6, −4, −2, 0, 1, 3, 5", "−6, −2, −4, 0, 1, 3, 5"],
     ans: 2,
-    hints: [
-      "Step 1: Ascending order (升序) means from smallest (leftmost) to largest (rightmost).",
-      "Step 2: Start with the smallest negative number: −6, then −4, then −2.",
-      "Step 3: Follow with 0, then the positive numbers 1, 3, 5."
-    ],
-    exp: "In ascending order (升序): −6, −4, −2, 0, 1, 3, 5."
+    hints: ["Step 1: Ascending order (升序) goes from smallest (left) to largest (right).", "Step 2: Negative integers first: −6, −4, −2.", "Step 3: Then 0, then positives: 1, 3, 5."],
+    exp: "Ascending order: −6, −4, −2, 0, 1, 3, 5."
   },
-  {
-    id: 7, topic: "1.1", isWord: false,
-    q: "The lowest temperature ever recorded in the Antarctic was about 93°C below zero. How is it written?",
-    options: ["+93°C", "−93°C", "−0.93°C", "93°C"],
-    ans: 1,
-    hints: [
-      "Step 1: 'Below zero' (零下) means less than 0.",
-      "Step 2: Use the negative sign (−) before 93."
-    ],
-    exp: "93°C below zero is represented as −93°C."
-  },
-  {
-    id: 8, topic: "1.1", isWord: false,
-    q: "If +RM800 represents RM800 credited into a savings account (存入), then RM800 debited (提取/支出) is represented as:",
-    options: ["+RM800", "RM0", "−RM800", "+RM1600"],
+  { id: 5, type: "quiz", topic: "1.1",
+    q: "What is the opposite number (相反数) of −18?",
+    options: ["−18", "0", "+18", "1/18"],
     ans: 2,
-    hints: [
-      "Step 1: Debit/withdrawal (提取) is the opposite of credit/deposit (存入).",
-      "Step 2: Opposite of +RM800 is negative."
-    ],
-    exp: "Credited is +RM800, so debited is −RM800."
+    hints: ["Step 1: Opposite numbers are the same distance from 0 on opposite sides.", "Step 2: Flip the sign of −18."],
+    exp: "The opposite of −18 is +18 (or 18)."
+  },
+  { id: 6, type: "quiz", topic: "1.1",
+    q: "Represent a submarine 45 m below sea level (海平面以下45米) using an integer.",
+    options: ["+45", "−45", "0", "−4.5"],
+    ans: 1,
+    hints: ["Step 1: Sea level is 0.", "Step 2: 'Below' (以下) is represented with a negative sign (−)."],
+    exp: "45 m below sea level is represented as −45."
+  },
+  { id: 7, type: "quiz", topic: "1.1",
+    q: "Arrange the temperatures −4°C, 2°C, −1°C, 4°C, 0°C in Descending Order (降序 / 从大到小).",
+    options: ["−4°C, −1°C, 0°C, 2°C, 4°C", "4°C, 2°C, 0°C, −1°C, −4°C", "4°C, 2°C, −4°C, −1°C, 0°C", "2°C, 4°C, 0°C, −1°C, −4°C"],
+    ans: 1,
+    hints: ["Step 1: Descending order (降序) starts from the warmest/largest number.", "Step 2: Start with +4°C, then +2°C, then 0°C."],
+    exp: "Descending order: 4°C, 2°C, 0°C, −1°C, −4°C."
+  },
+  { id: 8, type: "quiz", topic: "1.1",
+    q: "Which statement is TRUE about zero (0)?",
+    options: ["0 is a positive integer", "0 is a negative integer", "0 is an integer, neither positive nor negative", "0 is a non-integer"],
+    ans: 2,
+    hints: ["Step 1: Integers include positives, negatives, and 0.", "Step 2: Does 0 have a + or − sign? No!"],
+    exp: "Zero (0) is an integer (整数), and it is neither positive nor negative."
   },
 
-  // --- 1.2 BASIC ARITHMETIC OPERATIONS (10 questions) ---
-  {
-    id: 9, topic: "1.2", isWord: false,
-    q: "Evaluate (计算): 6 + (+2)",
-    options: ["4", "8", "−8", "−4"],
+  // ---------- 1.2 INTEGER OPERATIONS & LAWS (10 Quiz) ----------
+  { id: 9, type: "quiz", topic: "1.2",
+    q: "Evaluate (计算): 8 + (+3)",
+    options: ["5", "11", "−5", "−11"],
     ans: 1,
-    hints: [
-      "Step 1: Adding a positive number +(+2) means moving 2 units to the right (向右).",
-      "Step 2: Start at 6 and move 2 units right: 6 + 2."
-    ],
-    exp: "6 + (+2) = 6 + 2 = 8."
+    hints: ["Step 1: +(+3) means +3.", "Step 2: Compute 8 + 3."],
+    exp: "8 + (+3) = 8 + 3 = 11."
   },
-  {
-    id: 10, topic: "1.2", isWord: false,
-    q: "Evaluate (计算): −4 + (−3)",
-    options: ["−1", "1", "7", "−7"],
-    ans: 3,
-    hints: [
-      "Step 1: Adding a negative number +(−3) moves 3 units to the left (向左).",
-      "Step 2: Start at −4 and move 3 units left."
-    ],
-    exp: "−4 + (−3) = −4 − 3 = −7."
-  },
-  {
-    id: 11, topic: "1.2", isWord: false,
-    q: "Evaluate (计算): 3 − (+2)",
-    options: ["5", "1", "−1", "−5"],
+  { id: 10, type: "quiz", topic: "1.2",
+    q: "Evaluate (计算): 5 + (−2)",
+    options: ["7", "3", "−3", "−7"],
     ans: 1,
-    hints: [
-      "Step 1: Subtracting a positive number −(+2) moves 2 units to the left (向左).",
-      "Step 2: 3 − 2 = ?"
-    ],
-    exp: "3 − (+2) = 3 − 2 = 1."
+    hints: ["Step 1: +(−2) means moving 2 units left (−2).", "Step 2: Compute 5 − 2."],
+    exp: "5 + (−2) = 5 − 2 = 3."
   },
-  {
-    id: 12, topic: "1.2", isWord: false,
+  { id: 11, type: "quiz", topic: "1.2",
     q: "Evaluate (计算): −2 − (−4)",
     options: ["−6", "6", "2", "−2"],
     ans: 2,
-    hints: [
-      "Step 1: Two negative signs together −(−) become positive (+).",
-      "Step 2: Rewrite as −2 + 4.",
-      "Step 3: Move 4 units right from −2."
-    ],
+    hints: ["Step 1: −(−4) becomes +4 (move 4 units right).", "Step 2: Compute −2 + 4."],
     exp: "−2 − (−4) = −2 + 4 = 2."
   },
-  {
-    id: 13, topic: "1.2", isWord: false,
+  { id: 12, type: "quiz", topic: "1.2",
     q: "Evaluate (计算): −8 + (−2)",
-    options: ["−6", "6", "−10", "10"],
-    ans: 2,
-    hints: [
-      "Step 1: +(−2) becomes −2.",
-      "Step 2: Compute −8 − 2."
-    ],
+    options: ["−10", "−6", "6", "10"],
+    ans: 0,
+    hints: ["Step 1: +(−2) becomes −2.", "Step 2: Move 2 units left from −8."],
     exp: "−8 + (−2) = −8 − 2 = −10."
   },
-  {
-    id: 14, topic: "1.2", isWord: false,
-    q: "Evaluate (计算): 5 + (−2)",
-    options: ["3", "7", "−3", "−7"],
-    ans: 0,
-    hints: [
-      "Step 1: +(−2) is the same as subtracting 2.",
-      "Step 2: Compute 5 − 2."
-    ],
-    exp: "5 + (−2) = 5 − 2 = 3."
-  },
-  {
-    id: 15, topic: "1.2", isWord: false,
+  { id: 13, type: "quiz", topic: "1.2",
     q: "Evaluate (计算): (−6) × (−3)",
     options: ["−18", "18", "−9", "9"],
     ans: 1,
-    hints: [
-      "Step 1: Check the sign rule: (−) × (−) = (+).",
-      "Step 2: Multiply the numbers: 6 × 3."
-    ],
-    exp: "Same signs give positive: (−6) × (−3) = +18."
+    hints: ["Step 1: Sign rule: (−) × (−) = (+).", "Step 2: Multiply 6 × 3."],
+    exp: "Same signs give positive: (−6) × (−3) = 18."
   },
-  {
-    id: 16, topic: "1.2", isWord: false,
-    q: "Evaluate (计算): 7 × (−2)",
-    options: ["14", "−14", "5", "−5"],
+  { id: 14, type: "quiz", topic: "1.2",
+    q: "Evaluate (计算): (−32) ÷ 8",
+    options: ["4", "−4", "−24", "24"],
     ans: 1,
-    hints: [
-      "Step 1: Check the sign rule: (+) × (−) = (−).",
-      "Step 2: Multiply 7 × 2 and keep the negative sign."
-    ],
-    exp: "Different signs give negative: 7 × (−2) = −14."
+    hints: ["Step 1: Sign rule: (−) ÷ (+) = (−).", "Step 2: Divide 32 ÷ 8."],
+    exp: "Different signs give negative: (−32) ÷ 8 = −4."
   },
-  {
-    id: 17, topic: "1.2", isWord: false,
-    q: "Evaluate (计算): (−32) ÷ (−8)",
-    options: ["−4", "4", "−24", "24"],
+  { id: 15, type: "quiz", topic: "1.2",
+    q: "Evaluate (计算): −6 + (−8) × (−5)",
+    options: ["70", "34", "−46", "−34"],
     ans: 1,
-    hints: [
-      "Step 1: Check the sign rule: (−) ÷ (−) = (+).",
-      "Step 2: Divide 32 ÷ 8."
-    ],
-    exp: "Same signs give positive: (−32) ÷ (−8) = 4."
+    hints: ["Step 1: Multiply first (BODMAS): (−8) × (−5) = +40.", "Step 2: Add: −6 + 40."],
+    exp: "−6 + 40 = 34."
   },
-  {
-    id: 18, topic: "1.2", isWord: false,
-    q: "Which law of arithmetic operations is shown by: a × (b + c) = a × b + a × c ?",
-    options: ["Identity Law (恒等律)", "Commutative Law (交换律)", "Associative Law (结合律)", "Distributive Law (分配律)"],
-    ans: 3,
-    hints: [
-      "Step 1: Notice that 'a' is multiplied (distributed/分配) across both 'b' and 'c' inside the brackets.",
-      "Step 2: Match this pattern to the 4 laws in Section 1.2."
-    ],
-    exp: "a × (b + c) = a × b + a × c is the Distributive Law (分配律)."
+  { id: 16, type: "quiz", topic: "1.2",
+    q: "Evaluate (计算): (−6 + (−8) × (−5)) ÷ (−27 − (−38))",
+    options: ["34/11", "−34/11", "46/11", "34/65"],
+    ans: 0,
+    hints: ["Step 1: Numerator: −6 + 40 = 34.", "Step 2: Denominator: −27 − (−38) = −27 + 38 = 11.", "Step 3: Divide numerator by denominator."],
+    exp: "Numerator is 34 and denominator is 11, so the answer is 34/11."
+  },
+  { id: 17, type: "quiz", topic: "1.2",
+    q: "Which arithmetic law is shown by: 7 × (10 + 3) = 7 × 10 + 7 × 3 ?",
+    options: ["Commutative Law (交换律)", "Associative Law (结合律)", "Distributive Law (分配律)", "Identity Law (单位律)"],
+    ans: 2,
+    hints: ["Step 1: Notice 7 is distributed (分配) to both 10 and 3 inside the brackets."],
+    exp: "a × (b + c) = ab + ac is the Distributive Law (分配律)."
+  },
+  { id: 18, type: "quiz", topic: "1.2",
+    q: "Which expression uses the Commutative Law (交换律) for addition?",
+    options: ["(2+3)+4 = 2+(3+4)", "5 + (−8) = (−8) + 5", "6 + 0 = 6", "3×(2+4) = 6+12"],
+    ans: 1,
+    hints: ["Step 1: Commutative means swapping the order of two numbers: a + b = b + a."],
+    exp: "5 + (−8) = (−8) + 5 swaps the order, which is the Commutative Law (交换律)."
   },
 
-  // --- 1.3 POSITIVE & NEGATIVE FRACTIONS (8 questions) ---
-  {
-    id: 19, topic: "1.3", isWord: false,
-    q: "On a number line (数轴), where is the negative fraction −¾ located?",
-    options: ["To the right of 0", "Between 0 and −1, closer to −1", "Between 0 and −1, closer to 0", "To the left of −1"],
-    ans: 1,
-    hints: [
-      "Step 1: Negative fractions are to the left of 0.",
-      "Step 2: ¾ is 0.75, which is more than halfway (0.5) toward −1."
-    ],
-    exp: "−¾ = −0.75, which lies between 0 and −1, closer to −1."
-  },
-  {
-    id: 20, topic: "1.3", isWord: false,
+  // ---------- 1.3 FRACTIONS (8 Quiz) ----------
+  { id: 19, type: "quiz", topic: "1.3",
     q: "Compare −¾ and −½. Which statement is TRUE?",
-    options: ["−¾ > −½", "−¾ < −½", "−¾ = −½", "Cannot be compared"],
+    options: ["−¾ > −½", "−¾ < −½", "−¾ = −½", "−½ < −¾"],
     ans: 1,
-    hints: [
-      "Step 1: Find a common denominator (通分): −½ = −²⁄₄.",
-      "Step 2: Compare numerators: −3 < −2."
-    ],
-    exp: "−²⁄₄ is closer to 0 (further right) than −¾, so −¾ < −½."
+    hints: ["Step 1: Equate denominators: −½ = −²⁄₄.", "Step 2: Compare numerators: −3 < −2."],
+    exp: "−²⁄₄ is further right on the number line, so −¾ < −½."
   },
-  {
-    id: 21, topic: "1.3", isWord: false,
-    q: "Which fraction is the SMALLEST in the set: ⅛, −¾, −1¼, ½, −1⅝, −⅜ ?",
-    options: ["−¾", "−1¼", "−1⅝", "−⅜"],
-    ans: 2,
-    hints: [
-      "Step 1: Ignore the positive fractions (⅛ and ½).",
-      "Step 2: Convert −1¼ to eighths: −1²⁄₈.",
-      "Step 3: Compare −1²⁄₈ and −1⅝. Which is further left of 0?"
-    ],
-    exp: "−1⅝ is further to the left of zero than −1¼ (−1²⁄₈), so −1⅝ is the smallest."
-  },
-  {
-    id: 22, topic: "1.3", isWord: false,
-    q: "Arrange ⅛, −¾, −1¼, ½, −1⅝, −⅜ in Ascending Order (升序/从小到大).",
-    options: [
-      "−1⅝, −1¼, −¾, −⅜, ⅛, ½",
-      "−1¼, −1⅝, −¾, −⅜, ⅛, ½",
-      "½, ⅛, −⅜, −¾, −1¼, −1⅝",
-      "−1⅝, −¾, −1¼, −⅜, ⅛, ½"
-    ],
+  { id: 20, type: "quiz", topic: "1.3",
+    q: "Arrange ⅛, −¾, −1¼, ½, −1⅝, −⅜ in Ascending Order (升序).",
+    options: ["−1⅝, −1¼, −¾, −⅜, ⅛, ½", "−1¼, −1⅝, −¾, −⅜, ⅛, ½", "½, ⅛, −⅜, −¾, −1¼, −1⅝", "−1⅝, −¾, −1¼, −⅜, ⅛, ½"],
     ans: 0,
-    hints: [
-      "Step 1: Common denominator is 8: ⅛, −⁶⁄₈, −10⁄8, ⁴⁄₈, −13⁄8, −⅜.",
-      "Step 2: Order numerators from smallest to largest: −13, −10, −6, −3, 1, 4."
-    ],
-    exp: "Ascending order (升序): −1⅝, −1¼, −¾, −⅜, ⅛, ½."
+    hints: ["Step 1: Convert to denominator 8: ⅛, −⁶⁄₈, −10⁄8, ⁴⁄₈, −13⁄8, −⅜.", "Step 2: Order numerators: −13, −10, −6, −3, 1, 4."],
+    exp: "Ascending order: −1⅝, −1¼, −¾, −⅜, ⅛, ½."
   },
-  {
-    id: 23, topic: "1.3", isWord: false,
-    q: "Find the next fraction in the pattern (规律): −⅚, −½, −⅙, __ ?",
-    options: ["0", "⅙", "⅓", "½"],
+  { id: 21, type: "quiz", topic: "1.3",
+    q: "Arrange −⅓, ⅙, ½, −1⅔ in Descending Order (降序).",
+    options: ["−1⅔, −⅓, ⅙, ½", "½, ⅙, −⅓, −1⅔", "⅙, ½, −⅓, −1⅔", "½, −⅓, ⅙, −1⅔"],
     ans: 1,
-    hints: [
-      "Step 1: Rewrite with denominator 6: −⅚, −³⁄₆, −⅙.",
-      "Step 2: Each term increases by +²⁄₆ (+⅓).",
-      "Step 3: Add +²⁄₆ to −⅙."
-    ],
-    exp: "−⅙ + ²⁄₆ = +⅙."
+    hints: ["Step 1: Common denominator 6: −²⁄₆, ⅙, ³⁄₆, −10⁄6.", "Step 2: Order from largest to smallest: 3, 1, −2, −10."],
+    exp: "Descending order: ½, ⅙, −⅓, −1⅔."
   },
-  {
-    id: 24, topic: "1.3", isWord: false,
-    q: "Find the missing fraction: −⅓ − ⅚ = ½ × ( __ )",
-    options: ["−⁷⁄₃", "−⁷⁄₆", "⁷⁄₃", "−1"],
+  { id: 22, type: "quiz", topic: "1.3",
+    q: "Evaluate (计算): −⅓ − ⅚",
+    options: ["−⁷⁄₆", "−½", "⁷⁄₆", "−1"],
     ans: 0,
-    hints: [
-      "Step 1: Simplify the left side using denominator 6: −²⁄₆ − ⅚ = −⁷⁄₆.",
-      "Step 2: Divide −⁷⁄₆ by ½ (same as multiplying by 2)."
-    ],
-    exp: "−⁷⁄₆ ÷ ½ = −⁷⁄₆ × 2 = −⁷⁄₃."
+    hints: ["Step 1: Convert −⅓ to denominator 6 → −²⁄₆.", "Step 2: Compute −²⁄₆ − ⅚."],
+    exp: "−²⁄₆ − ⅚ = −⁷⁄₆."
   },
-  {
-    id: 25, topic: "1.3", isWord: false,
-    q: "Which value is larger (更大): ½ or 1/100 ?",
-    options: ["½", "1/100", "They are equal", "Both are negative"],
-    ans: 0,
-    hints: [
-      "Step 1: Both fractions are positive with the same numerator (1).",
-      "Step 2: A smaller denominator means a larger piece."
-    ],
-    exp: "½ (0.5) is much larger than 1/100 (0.01)."
-  },
-  {
-    id: 26, topic: "1.3", isWord: false,
+  { id: 23, type: "quiz", topic: "1.3",
     q: "Evaluate (计算): (−⅔) × (−¾)",
     options: ["−½", "½", "−⅚", "⅚"],
     ans: 1,
-    hints: [
-      "Step 1: (−) × (−) = (+).",
-      "Step 2: Multiply numerators and denominators: (2×3)/(3×4) = 6/12.",
-      "Step 3: Simplify 6/12."
-    ],
-    exp: "(−⅔) × (−¾) = +6/12 = ½."
+    hints: ["Step 1: (−) × (−) = (+).", "Step 2: Multiply: (2×3)/(3×4) = 6/12 = ½."],
+    exp: "(−⅔) × (−¾) = 6/12 = ½."
+  },
+  { id: 24, type: "quiz", topic: "1.3",
+    q: "Evaluate (计算): (−¾) ÷ ⅜",
+    options: ["−2", "2", "−⁹⁄₃₂", "−½"],
+    ans: 0,
+    hints: ["Step 1: Flip the second fraction and multiply: (−¾) × (8/3).", "Step 2: Simplify −24 / 12."],
+    exp: "(−¾) × (8/3) = −24/12 = −2."
+  },
+  { id: 25, type: "quiz", topic: "1.3",
+    q: "What is the next fraction in the pattern (规律): −⅚, −½, −⅙, ___ ?",
+    options: ["0", "⅙", "⅓", "½"],
+    ans: 1,
+    hints: ["Step 1: Write with denominator 6: −⅚, −³⁄₆, −⅙.", "Step 2: Each step adds +²⁄₆ (+⅓)."],
+    exp: "−⅙ + ²⁄₆ = +⅙."
+  },
+  { id: 26, type: "quiz", topic: "1.3",
+    q: "On a fraction number line, which fraction is closest to 0?",
+    options: ["−½", "−¾", "−⅛", "¼"],
+    ans: 2,
+    hints: ["Step 1: Compare the distance (absolute value) of each fraction from 0.", "Step 2: ⅛ = 0.125 is smaller than ¼ (0.25), ½ (0.5), and ¾ (0.75)."],
+    exp: "−⅛ is only 0.125 units from 0, so it is closest."
   },
 
-  // --- 1.4 POSITIVE & NEGATIVE DECIMALS (8 questions) ---
-  {
-    id: 27, topic: "1.4", isWord: false,
-    q: "Determine the number with the LARGER value (更大的数): −4.3 or −4.5",
-    options: ["−4.3", "−4.5", "They are equal", "−4.55"],
+  // ---------- 1.4 DECIMALS (7 Quiz) ----------
+  { id: 27, type: "quiz", topic: "1.4",
+    q: "Which decimal has the LARGER value (更大的数): −4.3 or −4.5 ?",
+    options: ["−4.3", "−4.5", "They are equal", "Cannot compare"],
     ans: 0,
-    hints: [
-      "Step 1: Imagine a number line (数轴).",
-      "Step 2: −4.3 is closer to 0 (further to the right) than −4.5."
-    ],
-    exp: "−4.3 > −4.5 because −4.3 is to the right of −4.5 on the number line."
+    hints: ["Step 1: −4.3 is further to the right on the number line than −4.5."],
+    exp: "−4.3 > −4.5."
   },
-  {
-    id: 28, topic: "1.4", isWord: false,
+  { id: 28, type: "quiz", topic: "1.4",
+    q: "Arrange −1.48, −1.23, −0.034, 0.34, 1.034 in Descending Order (降序).",
+    options: ["−1.48, −1.23, −0.034, 0.34, 1.034", "1.034, 0.34, −0.034, −1.23, −1.48", "1.034, 0.34, −1.48, −1.23, −0.034", "0.34, 1.034, −0.034, −1.23, −1.48"],
+    ans: 1,
+    hints: ["Step 1: Descending order goes from largest positive to smallest negative."],
+    exp: "Descending order: 1.034, 0.34, −0.034, −1.23, −1.48."
+  },
+  { id: 29, type: "quiz", topic: "1.4",
     q: "Evaluate (计算): 4.7 − 7.8 × 0.3",
     options: ["−0.93", "2.36", "7.04", "−2.36"],
     ans: 1,
-    hints: [
-      "Step 1: Follow order of operations: multiply first (7.8 × 0.3).",
-      "Step 2: 7.8 × 0.3 = 2.34.",
-      "Step 3: Subtract: 4.7 − 2.34."
-    ],
+    hints: ["Step 1: Multiply first: 7.8 × 0.3 = 2.34.", "Step 2: Subtract: 4.7 − 2.34."],
     exp: "4.7 − 2.34 = 2.36."
   },
-  {
-    id: 29, topic: "1.4", isWord: false,
+  { id: 30, type: "quiz", topic: "1.4",
     q: "Evaluate (计算): (8.36 + 3.89) ÷ (−0.28)",
     options: ["43.75", "−43.75", "−4.375", "−34.75"],
     ans: 1,
-    hints: [
-      "Step 1: Compute inside the brackets first: 8.36 + 3.89 = 12.25.",
-      "Step 2: Notice (+) ÷ (−) = (−).",
-      "Step 3: Divide 12.25 ÷ 0.28."
-    ],
+    hints: ["Step 1: Brackets first: 8.36 + 3.89 = 12.25.", "Step 2: (+) ÷ (−) = (−). Divide 12.25 ÷ 0.28."],
     exp: "12.25 ÷ (−0.28) = −43.75."
   },
-  {
-    id: 30, topic: "1.4", isWord: false,
+  { id: 31, type: "quiz", topic: "1.4",
     q: "Evaluate (计算): −3.48 + (7.36 + 1.24) × 0.6",
     options: ["1.68", "−1.68", "3.07", "8.64"],
     ans: 0,
-    hints: [
-      "Step 1: Brackets first: 7.36 + 1.24 = 8.60.",
-      "Step 2: Multiply next: 8.60 × 0.6 = 5.16.",
-      "Step 3: Add: −3.48 + 5.16."
-    ],
+    hints: ["Step 1: Brackets: 7.36 + 1.24 = 8.60.", "Step 2: Multiply: 8.60 × 0.6 = 5.16.", "Step 3: Add: −3.48 + 5.16."],
     exp: "−3.48 + 5.16 = 1.68."
   },
-  {
-    id: 31, topic: "1.4", isWord: false,
+  { id: 32, type: "quiz", topic: "1.4",
+    q: "Evaluate (计算): −2.65 − (1.44 ÷ (−1.2)) + 3.22",
+    options: ["1.77", "−0.63", "2.77", "0.57"],
+    ans: 0,
+    hints: ["Step 1: Divide first: 1.44 ÷ (−1.2) = −1.2.", "Step 2: −(−1.2) becomes +1.2.", "Step 3: Compute −2.65 + 1.2 + 3.22."],
+    exp: "−2.65 + 1.2 + 3.22 = 1.77."
+  },
+  { id: 33, type: "quiz", topic: "1.4",
     q: "Evaluate (计算): 2.34 + 3.1 × (−0.1) + 0.2",
     options: ["2.85", "2.23", "1.83", "2.45"],
     ans: 1,
-    hints: [
-      "Step 1: Multiply first: 3.1 × (−0.1) = −0.31.",
-      "Step 2: Compute 2.34 − 0.31 + 0.2."
-    ],
-    exp: "2.34 − 0.31 + 0.2 = 2.03 + 0.2 = 2.23."
-  },
-  {
-    id: 32, topic: "1.4", isWord: false,
-    q: "Complete the decimal number pattern (规律): −1.2, −0.9, __ , −0.3",
-    options: ["−0.5", "−0.6", "−0.7", "−1.5"],
-    ans: 1,
-    hints: [
-      "Step 1: Find the difference between −1.2 and −0.9: it increases by +0.3.",
-      "Step 2: Add +0.3 to −0.9."
-    ],
-    exp: "−0.9 + 0.3 = −0.6."
-  },
-  {
-    id: 33, topic: "1.4", isWord: false,
-    q: "Evaluate (计算): −2.65 − (1.44 ÷ −1.2) + 3.22",
-    options: ["1.77", "−0.63", "2.77", "0.57"],
-    ans: 0,
-    hints: [
-      "Step 1: Divide first: 1.44 ÷ (−1.2) = −1.2.",
-      "Step 2: −(−1.2) becomes +1.2.",
-      "Step 3: Compute −2.65 + 1.2 + 3.22."
-    ],
-    exp: "−2.65 + 1.2 + 3.22 = −1.45 + 3.22 = 1.77."
-  },
-  {
-    id: 34, topic: "1.4", isWord: false,
-    q: "Which value is larger (更大的数): 2⅖ or 2.5 ?",
-    options: ["2⅖", "2.5", "They are equal", "Cannot compare"],
-    ans: 1,
-    hints: [
-      "Step 1: Convert 2⅖ to a decimal: ⅖ = 0.4, so 2⅖ = 2.4.",
-      "Step 2: Compare 2.4 and 2.5."
-    ],
-    exp: "2.4 < 2.5, so 2.5 is larger."
+    hints: ["Step 1: Multiply: 3.1 × (−0.1) = −0.31.", "Step 2: Compute 2.34 − 0.31 + 0.2."],
+    exp: "2.34 − 0.31 + 0.2 = 2.23."
   },
 
-  // --- 1.5 RATIONAL NUMBERS (6 questions) ---
-  {
-    id: 35, topic: "1.5", isWord: false,
-    q: "A rational number (有理数) is any number that can be written in the form p/q where p and q are integers and:",
-    options: ["p ≠ 0", "q ≠ 0", "p > q", "q > 0"],
+  // ---------- 1.5 RATIONAL NUMBERS (7 Quiz) ----------
+  { id: 34, type: "quiz", topic: "1.5",
+    q: "A rational number (有理数) can be written as a/b where a and b are integers and:",
+    options: ["a ≠ 0", "b ≠ 0", "a > b", "b > 0"],
     ans: 1,
-    hints: [
-      "Step 1: Can the denominator (分母) of a fraction ever be zero?",
-      "Step 2: Division by 0 is undefined (无意义)."
-    ],
-    exp: "The denominator q cannot be 0 (q ≠ 0) because division by zero is undefined."
+    hints: ["Step 1: The denominator (分母) can never be zero because division by 0 is undefined."],
+    exp: "b ≠ 0 is required for a/b to be a rational number."
   },
-  {
-    id: 36, topic: "1.5", isWord: false,
-    q: "Convert 3.5 into fractional form (p/q) in simplest terms.",
+  { id: 35, type: "quiz", topic: "1.5",
+    q: "Convert 3.5 into fractional form (a/b) in simplest terms.",
     options: ["35/100", "7/2", "3/5", "5/2"],
     ans: 1,
-    hints: [
-      "Step 1: Write 3.5 as 35/10.",
-      "Step 2: Divide numerator and denominator by 5."
-    ],
+    hints: ["Step 1: 3.5 = 35/10.", "Step 2: Divide numerator and denominator by 5."],
     exp: "3.5 = 35/10 = 7/2."
   },
-  {
-    id: 37, topic: "1.5", isWord: false,
-    q: "Convert the mixed number −2⅖ into an improper fraction (假分数).",
+  { id: 36, type: "quiz", topic: "1.5",
+    q: "Convert −2⅖ into an improper fraction (假分数).",
     options: ["−10/5", "−12/5", "−7/5", "12/5"],
     ans: 1,
-    hints: [
-      "Step 1: Keep the negative sign outside.",
-      "Step 2: Multiply 2 × 5 = 10, then add numerator 2 → 12."
-    ],
-    exp: "−2⅖ = −(2×5 + 2)/5 = −12/5."
+    hints: ["Step 1: Keep the negative sign.", "Step 2: (2 × 5) + 2 = 12."],
+    exp: "−2⅖ = −12/5."
   },
-  {
-    id: 38, topic: "1.5", isWord: false,
+  { id: 37, type: "quiz", topic: "1.5",
+    q: "Convert −⅜ into a decimal (小数).",
+    options: ["−0.375", "−0.38", "−0.625", "−0.25"],
+    ans: 0,
+    hints: ["Step 1: Divide 3 ÷ 8 = 0.375.", "Step 2: Keep the negative sign."],
+    exp: "−⅜ = −0.375."
+  },
+  { id: 38, type: "quiz", topic: "1.5",
+    q: "Which of the following is NOT a rational number (无理数)?",
+    options: ["−9", "0.3", "3.14159265... (π)", "−2⅖"],
+    ans: 2,
+    hints: ["Step 1: Non-terminating, non-repeating decimals cannot be written as a/b."],
+    exp: "π is non-terminating and non-repeating, so it is not a rational number."
+  },
+  { id: 39, type: "quiz", topic: "1.5",
     q: "Evaluate (计算): −0.4 + 1½ × (−⅛)",
     options: ["−47/80", "47/80", "−17/80", "−37/80"],
     ans: 0,
-    hints: [
-      "Step 1: Convert to fractions: −0.4 = −4/10, 1½ = 3/2.",
-      "Step 2: Multiply first: (3/2) × (−⅛) = −3/16.",
-      "Step 3: Common denominator 80: −32/80 − 15/80."
-    ],
-    exp: "−32/80 − 15/80 = −47/80."
+    hints: ["Step 1: Convert: −0.4 = −⅖, 1½ = ³⁄₂.", "Step 2: Multiply: (³⁄₂)×(−⅛) = −³⁄₁₆.", "Step 3: Common denominator 80: −³²⁄₈₀ − ¹⁵⁄₈₀."],
+    exp: "−³²⁄₈₀ − ¹⁵⁄₈₀ = −⁴⁷⁄₈₀."
   },
-  {
-    id: 39, topic: "1.5", isWord: false,
+  { id: 40, type: "quiz", topic: "1.5",
     q: "Evaluate (计算): [18 × (−7/12) + 1.5] ÷ 0.3",
     options: ["30", "−30", "−9", "−27"],
     ans: 1,
-    hints: [
-      "Step 1: Inside brackets: 18 × (−7/12) = −21/2 = −10.5.",
-      "Step 2: Add 1.5: −10.5 + 1.5 = −9.",
-      "Step 3: Divide: −9 ÷ 0.3."
-    ],
+    hints: ["Step 1: 18 × (−7/12) = −21/2 = −10.5.", "Step 2: −10.5 + 1.5 = −9.", "Step 3: −9 ÷ 0.3 = −30."],
     exp: "[−10.5 + 1.5] ÷ 0.3 = −9 ÷ 0.3 = −30."
   },
-  {
-    id: 40, topic: "1.5", isWord: false,
-    q: "Which of the following is NOT a rational number (不是有理数)?",
-    options: ["−9", "0.3", "3.141592654... (non-repeating π)", "−2⅖"],
-    ans: 2,
-    hints: [
-      "Step 1: Rational numbers can be written as p/q (integers).",
-      "Step 2: π is a non-terminating, non-repeating decimal (无限不循环小数)."
-    ],
-    exp: "π (3.141592654...) cannot be written as p/q with integers p and q, so it is irrational."
-  },
 
-  // --- WORD PROBLEMS / 应用题 (10 questions) ---
-  {
-    id: 41, topic: "1.2", isWord: true,
-    q: "The temperature in a town was 12°C. It dropped until −6°C, then rose by 3°C, and finally dropped by 8°C. Find the final temperature (最终温度).",
-    options: ["−11°C", "−1°C", "5°C", "−17°C"],
+  // ---------- 20 MULTI-STEP WORD PROBLEMS (应用题) ----------
+  { id: 41, type: "word", topic: "1.2",
+    q: "Credit card (信用卡): Balance is −RM230 (debt). The holder buys 3 books at RM120 each, is charged RM3 interest, and makes a payment of RM400. What is the new balance?",
+    options: ["−RM193", "−RM187", "+RM193", "−RM207"],
     ans: 0,
-    hints: [
-      "Step 1: After dropping to −6°C, the temperature is −6°C.",
-      "Step 2: Rose by 3°C → −6 + 3 = −3°C.",
-      "Step 3: Dropped by 8°C → −3 − 8 = ?"
-    ],
-    exp: "−6 + 3 − 8 = −3 − 8 = −11°C."
+    hints: ["Step 1: Write the expression: −230 + 3×(−120) − 3 + 400.", "Step 2: Multiply: 3×(−120) = −360.", "Step 3: Add: −230 − 360 − 3 + 400 = −593 + 400."],
+    exp: "−230 − 360 − 3 + 400 = −193 (new balance is −RM193)."
   },
-  {
-    id: 42, topic: "1.2", isWord: true,
-    q: "A diver was at 50 m below sea level (海平面以下50米). He swam up 2 m every 5 seconds. After 2 minutes (120 s), has he reached the sea surface?",
-    options: ["Yes, reached +2 m", "No, he is at −2 m", "Yes, reached 0 m", "No, he is at −10 m"],
-    ans: 1,
-    hints: [
-      "Step 1: 2 minutes = 120 seconds. Number of 5-second intervals = 120 ÷ 5 = 24.",
-      "Step 2: Total distance swum up = 24 × 2 = 48 m.",
-      "Step 3: Final position = −50 + 48."
-    ],
-    exp: "He swam up 48 m, reaching −50 + 48 = −2 m. No, he is still 2 m below the surface."
-  },
-  {
-    id: 43, topic: "1.2", isWord: true,
-    q: "Encik Hafidz's account balance is RM1238. He signed two cheques for RM890 and RM1730. How much must he top up so BOTH cheques do not bounce (不跳票)?",
-    options: ["RM1382", "RM492", "RM890", "RM2620"],
-    ans: 0,
-    hints: [
-      "Step 1: Total amount of both cheques = RM890 + RM1730 = RM2620.",
-      "Step 2: Subtract his current balance: RM2620 − RM1238."
-    ],
-    exp: "Total cheques = RM2620. Top up needed = RM2620 − RM1238 = RM1382."
-  },
-  {
-    id: 44, topic: "1.3", isWord: true,
-    q: "In Mei Ling's 20-question quiz, +2 marks are given for each correct answer and −½ mark for each wrong answer. Her score for incorrect answers was −4. Find her total score (总分).",
-    options: ["16", "20", "24", "28"],
-    ans: 1,
-    hints: [
-      "Step 1: Number of wrong answers = (−4) ÷ (−½) = 8.",
-      "Step 2: Number of correct answers = 20 − 8 = 12.",
-      "Step 3: Score for correct = 12 × 2 = 24. Total = 24 + (−4)."
-    ],
-    exp: "8 wrong (−4 marks) and 12 correct (+24 marks). Total score = 24 − 4 = 20."
-  },
-  {
-    id: 45, topic: "1.3", isWord: true,
-    q: "A baker uses 3¾ cups of sugar for a regular sponge cake, and reduces it by 1½ cups for a less-sweet cake. A customer orders 3 regular and 5 less-sweet cakes. Total cups of sugar?",
-    options: ["20½ cups", "22½ cups", "18¼ cups", "24 cups"],
-    ans: 1,
-    hints: [
-      "Step 1: Less-sweet cake sugar = 3¾ − 1½ = 2¼ cups.",
-      "Step 2: 3 regular cakes = 3 × 3¾ = 11¼ cups.",
-      "Step 3: 5 less-sweet cakes = 5 × 2¼ = 11¼ cups. Add them together!"
-    ],
-    exp: "11¼ + 11¼ = 22½ cups of sugar."
-  },
-  {
-    id: 46, topic: "1.4", isWord: true,
-    q: "A company's stock price (股价) was RM2.05. It hiked (上涨) by RM0.32, then dropped (下跌) RM0.28 every hour for 3 hours. Find the final price.",
+  { id: 42, type: "word", topic: "1.4",
+    q: "Stock price (股价): A share started at RM2.05. It hiked by RM0.32, then dropped RM0.28 every hour for 3 hours. Find the final price.",
     options: ["RM1.53", "RM2.09", "RM1.21", "RM1.81"],
     ans: 0,
-    hints: [
-      "Step 1: After hike: 2.05 + 0.32 = RM2.37.",
-      "Step 2: Total drop in 3 hours: 3 × (−0.28) = −RM0.84.",
-      "Step 3: Final price = 2.37 − 0.84."
-    ],
-    exp: "2.05 + 0.32 + 3(−0.28) = 2.37 − 0.84 = RM1.53."
+    hints: ["Step 1: After hike: 2.05 + 0.32 = RM2.37.", "Step 2: Total drop: 3 × (−0.28) = −RM0.84.", "Step 3: 2.37 − 0.84 = ?"],
+    exp: "2.05 + 0.32 − 0.84 = RM1.53."
   },
-  {
-    id: 47, topic: "1.4", isWord: true,
-    q: "Aisah bought a shirt for RM19.90 and 2 identical pairs of trousers. She paid RM55 + RM10 = RM65 and received RM5.40 change (找零). Price of 1 pair of trousers?",
+  { id: 43, type: "word", topic: "1.4",
+    q: "Lift at level H: It went UP 2 floors for a height of 9.8 m. Then it went DOWN 5 floors. What is its signed distance from level H now?",
+    options: ["−14.7 m", "−24.5 m", "+14.7 m", "−9.8 m"],
+    ans: 0,
+    hints: ["Step 1: Height per floor = 9.8 ÷ 2 = 4.9 m.", "Step 2: Final floor relative to H = +2 − 5 = −3 floors.", "Step 3: Distance = −3 × 4.9 m."],
+    exp: "4.9 m/floor × (−3 floors) = −14.7 m (14.7 m below level H)."
+  },
+  { id: 44, type: "word", topic: "1.2",
+    q: "Temperature: A town was 12°C, dropped to −6°C, rose by 3°C, and dropped by 8°C. Find the final temperature.",
+    options: ["−11°C", "−1°C", "5°C", "−17°C"],
+    ans: 0,
+    hints: ["Step 1: Start from −6°C.", "Step 2: Rose 3°C → −6 + 3 = −3°C.", "Step 3: Dropped 8°C → −3 − 8."],
+    exp: "−6 + 3 − 8 = −11°C."
+  },
+  { id: 45, type: "word", topic: "1.2",
+    q: "Diver: Started at 50 m below sea level (−50 m). He swam up 2 m every 5 seconds for 2 minutes (120 s). Where is he now?",
+    options: ["+2 m", "−2 m", "0 m", "−10 m"],
+    ans: 1,
+    hints: ["Step 1: Intervals of 5 s in 120 s = 120 ÷ 5 = 24.", "Step 2: Swam up 24 × 2 = 48 m.", "Step 3: Final position = −50 + 48."],
+    exp: "−50 + 48 = −2 m (still 2 m below the sea surface)."
+  },
+  { id: 46, type: "word", topic: "1.2",
+    q: "Bank cheques: Encik Hafidz has RM1 238. He wrote two cheques for RM890 and RM1 730. How much must he top up so both cheques clear?",
+    options: ["RM1 382", "RM492", "RM890", "RM2 620"],
+    ans: 0,
+    hints: ["Step 1: Total cheques = 890 + 1 730 = RM2 620.", "Step 2: Top up = 2 620 − 1 238."],
+    exp: "RM2 620 − RM1 238 = RM1 382."
+  },
+  { id: 47, type: "word", topic: "1.2",
+    q: "Collinear puzzle: In a row, Circle A × Circle B = Middle Box. If the middle box is −60 and Circle A is −30, what is Circle B?",
+    options: ["−2", "+2", "−30", "+30"],
+    ans: 1,
+    hints: ["Step 1: Set up equation: (−30) × B = −60.", "Step 2: Divide: B = (−60) ÷ (−30)."],
+    exp: "(−60) ÷ (−30) = +2."
+  },
+  { id: 48, type: "word", topic: "1.3",
+    q: "Quiz scoring: 20 questions, +2 marks for correct, −½ mark for wrong. Mei Ling scored −4 marks from wrong answers. Find her total score.",
+    options: ["16", "20", "24", "28"],
+    ans: 1,
+    hints: ["Step 1: Wrong answers = (−4) ÷ (−½) = 8.", "Step 2: Correct answers = 20 − 8 = 12.", "Step 3: Total = 12×2 + (−4)."],
+    exp: "24 − 4 = 20 marks."
+  },
+  { id: 49, type: "word", topic: "1.3",
+    q: "Baking: A regular cake uses 3¾ cups of sugar. A less-sweet cake uses 1½ cups less. Total sugar for 3 regular and 5 less-sweet cakes?",
+    options: ["20½ cups", "22½ cups", "18¼ cups", "24 cups"],
+    ans: 1,
+    hints: ["Step 1: Less-sweet = 3¾ − 1½ = 2¼ cups.", "Step 2: 3 regular = 3×3¾ = 11¼. 5 less-sweet = 5×2¼ = 11¼.", "Step 3: Add 11¼ + 11¼."],
+    exp: "11¼ + 11¼ = 22½ cups."
+  },
+  { id: 50, type: "word", topic: "1.4",
+    q: "Shopping: Aisah bought a shirt (RM19.90) and 2 identical pairs of trousers. She paid RM65 and got RM5.40 change. Cost of 1 pair of trousers?",
     options: ["RM19.85", "RM39.70", "RM20.15", "RM18.85"],
     ans: 0,
-    hints: [
-      "Step 1: Total spent = RM65.00 − RM5.40 = RM59.60.",
-      "Step 2: Cost of 2 pairs of trousers = RM59.60 − RM19.90 = RM39.70.",
-      "Step 3: Divide by 2 to get 1 pair."
-    ],
-    exp: "(59.60 − 19.90) ÷ 2 = 39.70 ÷ 2 = RM19.85."
+    hints: ["Step 1: Total spent = 65.00 − 5.40 = RM59.60.", "Step 2: 2 pairs = 59.60 − 19.90 = RM39.70.", "Step 3: Divide by 2."],
+    exp: "RM39.70 ÷ 2 = RM19.85."
   },
-  {
-    id: 48, topic: "1.4", isWord: true,
-    q: "Ramesh bought 63 oranges for RM34.65 and packed them into packets of 3 oranges (21 packets). At what price per packet did he sell them if he incurred a loss (亏损) of RM19.95?",
-    options: ["RM0.70", "RM0.95", "RM1.65", "RM4.10"],
+  { id: 51, type: "word", topic: "1.4",
+    q: "Oranges: Ramesh bought 63 oranges for RM34.65 and packed them into bags of 3 (21 bags). He sold all at a loss of RM19.95. Selling price per bag?",
+    options: ["RM0.70", "RM0.95", "RM1.65", "RM1.47"],
     ans: 0,
-    hints: [
-      "Step 1: Number of packets = 63 ÷ 3 = 21 packets.",
-      "Step 2: Total sales with a loss = RM34.65 − RM19.95 = RM14.70.",
-      "Step 3: Price per packet = RM14.70 ÷ 21."
-    ],
-    exp: "Total sales = RM14.70. Price per packet = 14.70 ÷ 21 = RM0.70."
+    hints: ["Step 1: Total sales = 34.65 − 19.95 = RM14.70.", "Step 2: Price per bag = 14.70 ÷ 21."],
+    exp: "RM14.70 ÷ 21 = RM0.70 per bag."
   },
-  {
-    id: 49, topic: "1.4", isWord: true,
-    q: "A fish is at 1.34 m below sea level and a bird is at 4.32 m above sea level. A turtle is below sea level at twice the distance between the fish and the bird. Vertical distance between the bird and the turtle?",
+  { id: 52, type: "word", topic: "1.4",
+    q: "Sea & sky: A fish is at −1.34 m and a bird is at +4.32 m. A turtle is below sea level at twice the distance between them. Vertical distance from bird to turtle?",
     options: ["11.32 m", "15.64 m", "5.66 m", "13.98 m"],
     ans: 1,
-    hints: [
-      "Step 1: Distance between fish (−1.34) and bird (+4.32) = 4.32 − (−1.34) = 5.66 m.",
-      "Step 2: Turtle depth below sea level = 2 × 5.66 = 11.32 m (position −11.32 m).",
-      "Step 3: Distance between bird (+4.32) and turtle (−11.32) = 4.32 − (−11.32)."
-    ],
+    hints: ["Step 1: Fish-to-bird distance = 4.32 − (−1.34) = 5.66 m.", "Step 2: Turtle depth = 2 × 5.66 = 11.32 m (−11.32 m).", "Step 3: Bird-to-turtle = 4.32 − (−11.32)."],
     exp: "4.32 + 11.32 = 15.64 m."
   },
-  {
-    id: 50, topic: "1.1", isWord: true,
-    q: "A treasure chest was hidden in 56 B.C. (公元前56年, −56) and found in 292 A.D. (公元292年, +292). How many years was it hidden?",
+  { id: 53, type: "word", topic: "1.1",
+    q: "History: A treasure chest was buried in 56 B.C. (−56) and discovered in 292 A.D. (+292). How many years was it buried?",
     options: ["236 years", "348 years", "350 years", "248 years"],
     ans: 1,
-    hints: [
-      "Step 1: Represent 56 B.C. as −56 and 292 A.D. as +292.",
-      "Step 2: Subtract the earlier year from the later year: 292 − (−56)."
-    ],
-    exp: "292 − (−56) = 292 + 56 = 348 years."
+    hints: ["Step 1: Difference = later year − earlier year = 292 − (−56)."],
+    exp: "292 + 56 = 348 years."
+  },
+  { id: 54, type: "word", topic: "1.3",
+    q: "Ribbon: A ribbon is 5½ m long. Lina cuts off 3 pieces of 1¼ m each. How much ribbon is left?",
+    options: ["1¾ m", "2¼ m", "1½ m", "2 m"],
+    ans: 0,
+    hints: ["Step 1: Used = 3 × 1¼ = 3¾ m.", "Step 2: Left = 5½ − 3¾."],
+    exp: "5.5 − 3.75 = 1.75 m = 1¾ m."
+  },
+  { id: 55, type: "word", topic: "1.3",
+    q: "Water bottle: A 2.4 L bottle is ¾ full. Ali drinks ⅔ of the water inside. How many litres are left in the bottle?",
+    options: ["0.6 L", "1.2 L", "0.8 L", "0.4 L"],
+    ans: 0,
+    hints: ["Step 1: Water initially = ¾ × 2.4 = 1.8 L.", "Step 2: He drinks ⅔, leaving ⅓ of 1.8 L."],
+    exp: "⅓ × 1.8 L = 0.6 L left."
+  },
+  { id: 56, type: "word", topic: "1.4",
+    q: "Mountain elevation: A hiker starts at 1 250 m above sea level, descends 420.5 m, then climbs 185.75 m. Final elevation?",
+    options: ["1 015.25 m", "1 014.75 m", "985.25 m", "1 045.25 m"],
+    ans: 0,
+    hints: ["Step 1: 1 250 − 420.5 = 829.5 m.", "Step 2: 829.5 + 185.75 = ?"],
+    exp: "829.5 + 185.75 = 1 015.25 m."
+  },
+  { id: 57, type: "word", topic: "1.2",
+    q: "Submarine: It descends at 12 m/min for 6 minutes, then ascends at 8 m/min for 4 minutes. Starting at 0 m, what is its final position?",
+    options: ["−40 m", "−72 m", "−32 m", "+40 m"],
+    ans: 0,
+    hints: ["Step 1: Descend: 6 × (−12) = −72 m.", "Step 2: Ascend: 4 × (+8) = +32 m.", "Step 3: −72 + 32."],
+    exp: "−72 + 32 = −40 m."
+  },
+  { id: 58, type: "word", topic: "1.4",
+    q: "Discount: A pair of shoes costs RM120. After a 15% discount and an extra RM10 voucher, what is the final price?",
+    options: ["RM92", "RM102", "RM95", "RM88"],
+    ans: 0,
+    hints: ["Step 1: 15% of RM120 = RM18.", "Step 2: Subtract both: 120 − 18 − 10."],
+    exp: "120 − 18 − 10 = RM92."
+  },
+  { id: 59, type: "word", topic: "1.5",
+    q: "Average temperature: Over 5 days, the recorded temperatures were −4°C, −3°C, 1°C, 2°C, and 4°C. Find the average (mean) temperature.",
+    options: ["0°C", "1°C", "−1°C", "0.5°C"],
+    ans: 0,
+    hints: ["Step 1: Sum all 5 temperatures: −4 + (−3) + 1 + 2 + 4.", "Step 2: Divide the sum by 5."],
+    exp: "Sum = 0°C, so average = 0 ÷ 5 = 0°C."
+  },
+  { id: 60, type: "word", topic: "1.4",
+    q: "Profit & Loss: A trader earns +RM45.50 on Monday, loses RM28.75 on Tuesday, and earns +RM19.25 on Wednesday. Net profit or loss?",
+    options: ["+RM36.00", "−RM36.00", "+RM35.00", "+RM42.50"],
+    ans: 0,
+    hints: ["Step 1: Combine Monday & Wednesday: 45.50 + 19.25 = 64.75.", "Step 2: Subtract Tuesday's loss: 64.75 − 28.75."],
+    exp: "45.50 − 28.75 + 19.25 = +RM36.00."
   }
 ];
 
-// State
-const state = {
+// ============================================================
+// STICKERS DEFINITION (Inline SVGs)
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "First Step (第一步)", desc: "Answer 1 question", color: "#4f46e5",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#4f46e5"/>`,
+    check: s => Object.keys(s.answers).length >= 1 },
+  { id: "hint", title: "Hint Explorer (善用提示)", desc: "Use the progressive hint system", color: "#d97706",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><circle cx="24" cy="20" r="7" fill="#d97706"/><rect x="20" y="28" width="8" height="6" rx="2" fill="#b45309"/>`,
+    check: s => s.usedHint === true },
+  { id: "sprint", title: "5-Q Sprinter (五题达人)", desc: "Complete a randomized 5-Q session", color: "#0f766e",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#0f766e"/>`,
+    check: s => s.sessionsCompleted >= 1 },
+  { id: "streak5", title: "Hot Streak 5 (五连胜)", desc: "Get 5 correct answers in a row", color: "#be123c",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fff1f2" stroke="#be123c" stroke-width="2.5"/><path d="M24 10c4 5 8 8 8 14a8 8 0 0 1-16 0c0-4 2-7 4-9 0 3 2 4 2 4s2-4 2-9z" fill="#be123c"/>`,
+    check: s => s.bestStreak >= 5 },
+  { id: "wordhero", title: "Word Problem Hero (应用题高手)", desc: "Solve 5 word problems correctly", color: "#047857",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: s => QUESTIONS.filter(q => q.type === "word" && s.answers[q.id] === q.ans).length >= 5 },
+  { id: "master", title: "Rational Master (有理数大师)", desc: "Reach 25+ correct answers overall", color: "#6d28d9",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/><path d="M14 30l3-12 7 6 7-6 3 12H14z" fill="#6d28d9"/>`,
+    check: s => Object.keys(s.answers).filter(id => { const q = QUESTIONS.find(x => x.id === Number(id)); return q && s.answers[id] === q.ans; }).length >= 25 }
+];
+
+// ============================================================
+// PERSISTENT STATE (localStorage)
+// ============================================================
+const STORAGE_KEY = "f1_ch1_rational_numbers_v1";
+const defaultState = {
+  answers: {},
+  hintLevel: {},
+  mistakes: {},        // qid -> chosen wrong index
+  streak: 0,
+  bestStreak: 0,
+  usedHint: false,
+  sessionsCompleted: 0,
+  settings: { bilingual: true, autoMistake: true, textSize: "normal" }
+};
+
+let state = loadState();
+// Transient navigation state
+let nav = {
   quizFilter: "all",
   quizIndex: 0,
   wordIndex: 0,
-  answers: {},      // id -> selected option index
-  hintLevel: {}     // id -> number of hints revealed
+  sessionIds: null,    // array of 5 IDs when active
+  sessionAnswered: 0
 };
 
-function getQuizPool() {
-  if (state.quizFilter === "all") return QUESTIONS;
-  return QUESTIONS.filter(q => q.topic === state.quizFilter);
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const parsed = JSON.parse(raw);
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
 }
-function getWordPool() {
-  return QUESTIONS.filter(q => q.isWord);
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
-function updateGlobalScore() {
+// ============================================================
+// HELPER & SCORING
+// ============================================================
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.bilingual);
+  document.body.classList.toggle("text-large", state.settings.textSize === "large");
+  document.getElementById("optBilingual").checked = state.settings.bilingual;
+  document.getElementById("optAutoMistake").checked = state.settings.autoMistake;
+  document.getElementById("sizeNormalBtn").classList.toggle("active", state.settings.textSize === "normal");
+  document.getElementById("sizeLargeBtn").classList.toggle("active", state.settings.textSize === "large");
+}
+
+function updateHeaderAndStats() {
   const answeredIds = Object.keys(state.answers);
-  const correct = answeredIds.filter(id => {
+  const totalAnswered = answeredIds.length;
+  const totalCorrect = answeredIds.filter(id => {
     const q = QUESTIONS.find(x => x.id === Number(id));
     return q && state.answers[id] === q.ans;
   }).length;
-  document.getElementById("scoreText").textContent = `${correct} / ${answeredIds.length}`;
+  const mistakeCount = Object.keys(state.mistakes).length;
+
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerScore").textContent = `Score: ${totalCorrect} / ${totalAnswered}`;
+  document.getElementById("mistakeBadge").textContent = mistakeCount;
+
+  const acc = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${totalAnswered}</div><div class="stat-lbl">Total Answered</div></div>
+    <div class="stat-card"><div class="stat-val">${totalCorrect}</div><div class="stat-lbl">Total Correct</div></div>
+    <div class="stat-card"><div class="stat-val">${acc}%</div><div class="stat-lbl">Accuracy</div></div>
+    <div class="stat-card"><div class="stat-val">${state.sessionsCompleted}</div><div class="stat-lbl">5-Q Sessions</div></div>
+  `;
+
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(st => {
+    const ok = st.check(state);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${st.svg}</svg>
+      <div class="sticker-info">
+        <h4>${st.title}</h4>
+        <p>${st.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
 }
 
-function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId) {
-  const el = document.getElementById(containerId);
-  if (!pool.length) {
-    el.innerHTML = `<div class="empty-state">No questions found for this filter.</div>`;
-    return;
+// ============================================================
+// QUESTION RENDERER (Quiz Mode & Word Problems)
+// ============================================================
+function getQuizPool() {
+  if (nav.sessionIds) {
+    return nav.sessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
   }
-  if (state[indexKey] >= pool.length) state[indexKey] = 0;
-  if (state[indexKey] < 0) state[indexKey] = pool.length - 1;
+  const base = QUESTIONS.filter(q => q.type === "quiz");
+  if (nav.quizFilter === "all") return base;
+  return base.filter(q => q.topic === nav.quizFilter);
+}
+function getWordPool() {
+  return QUESTIONS.filter(q => q.type === "word");
+}
 
-  const q = pool[state[indexKey]];
+function renderQuestionCard(containerId, pool, indexKey, counterId, answeredId, fillId, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
   const chosen = state.answers[q.id];
   const isAnswered = chosen !== undefined;
   const shownHints = state.hintLevel[q.id] || 0;
   const totalHints = q.hints.length;
-
   const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
-  document.getElementById(counterId).textContent = `${containerId === 'wordCard' ? 'Word Problem' : 'Question'} ${state[indexKey] + 1} of ${pool.length}`;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
   document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
-  document.getElementById(fillId).style.width = `${Math.round(((state[indexKey] + 1) / pool.length) * 100)}%`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  const banner = document.getElementById("sessionBanner");
+  if (isQuizTab) {
+    banner.style.display = nav.sessionIds ? "flex" : "none";
+    if (nav.sessionIds) {
+      document.getElementById("sessionBannerText").textContent = `Randomized 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+    }
+  }
 
   const letters = ["A", "B", "C", "D"];
   const optsHtml = q.options.map((opt, idx) => {
@@ -1227,7 +1504,7 @@ function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId) 
       if (idx === q.ans) cls += " correct";
       else if (idx === chosen) cls += " wrong";
     }
-    return `<button class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
       <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
     </button>`;
   }).join("");
@@ -1238,101 +1515,360 @@ function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId) 
   const fbClass = isAnswered ? (chosen === q.ans ? "feedback show correct" : "feedback show wrong") : "feedback";
   const fbText = isAnswered
     ? (chosen === q.ans
-        ? `<strong>Correct! (答对了！)</strong> ${q.exp}`
-        : `<strong>Not quite (再接再厉).</strong> Correct answer: <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>. ${q.exp}`)
+        ? `<strong>Correct!</strong> ${q.exp}`
+        : `<strong>Not quite.</strong> Correct answer: <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>. ${q.exp}`)
     : "";
 
   el.innerHTML = `
     <div class="q-meta">
       <span class="badge">${q.topic}</span>
-      ${q.isWord ? `<span class="badge teal">Word Problem (应用题)</span>` : `<span class="badge amber">Practice (练习)</span>`}
-      <span style="margin-left:auto;font-size:0.8rem;color:var(--muted);">#${q.id}</span>
+      <span class="badge ${q.type === "word" ? "teal" : "amber"}">${q.type === "word" ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8em;color:var(--text-muted);font-weight:700;">#${q.id}</span>
     </div>
     <div class="q-text">${q.q}</div>
     <div class="options">${optsHtml}</div>
     <div class="hint-panel">
       <div class="hint-controls">
         <button class="btn btn-hint" id="${containerId}-nextHint" ${allHintsShown ? "disabled" : ""}>
-          ${allHintsShown ? "All Hints Shown (已显示全部提示)" : "Show Next Hint (+1 Step)"}
+          ${allHintsShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
         </button>
         <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
-          Reset Hints (重置提示)
+          Reset Hints <span class="zh">(重置提示)</span>
         </button>
         <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
       </div>
-      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Need help? Click <strong>Show Next Hint (+1 Step)</strong> to reveal one small step at a time! (需要提示吗？每次点击只显示一个小步骤。)</div>`}
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one small step at a time.</div>`}
     </div>
     <div class="${fbClass}">${fbText}</div>
     <div class="nav-row">
-      <button class="btn btn-secondary" id="${containerId}-prev">← Previous (上一题)</button>
-      <button class="btn btn-primary" id="${containerId}-next">Next (下一题) →</button>
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
     </div>
   `;
 
-  // Bind options
   el.querySelectorAll(".opt-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      state.answers[q.id] = Number(btn.dataset.idx);
-      updateGlobalScore();
+      const idx = Number(btn.dataset.idx);
+      state.answers[q.id] = idx;
+      if (idx === q.ans) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+        if (state.settings.autoMistake) state.mistakes[q.id] = idx;
+      }
+      if (isQuizTab && nav.sessionIds) {
+        const done = nav.sessionIds.every(id => state.answers[id] !== undefined);
+        if (done) { state.sessionsCompleted++; }
+      }
+      saveState();
       renderAll();
     });
   });
 
-  // Bind hint controls
-  const nextHintBtn = document.getElementById(`${containerId}-nextHint`);
-  if (nextHintBtn) {
-    nextHintBtn.addEventListener("click", () => {
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) {
+    nextHint.addEventListener("click", () => {
+      state.usedHint = true;
       state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+      saveState();
       renderAll();
     });
   }
-  const resetHintBtn = document.getElementById(`${containerId}-resetHint`);
-  if (resetHintBtn) {
-    resetHintBtn.addEventListener("click", () => {
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) {
+    resetHint.addEventListener("click", () => {
       state.hintLevel[q.id] = 0;
+      saveState();
       renderAll();
     });
   }
-
-  // Bind prev / next
   document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
-    state[indexKey] = (state[indexKey] - 1 + pool.length) % pool.length;
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length;
     renderAll();
   });
   document.getElementById(`${containerId}-next`).addEventListener("click", () => {
-    state[indexKey] = (state[indexKey] + 1) % pool.length;
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length;
     renderAll();
   });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  const ids = Object.keys(state.mistakes).map(Number);
+  if (!ids.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great job!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = ids.map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    if (!q) return "";
+    const wrongIdx = state.mistakes[id];
+    return `<div class="mistake-item">
+      <div class="q-meta">
+        <span class="badge">${q.topic}</span>
+        <span class="badge ${q.type === "word" ? "teal" : "amber"}">${q.type === "word" ? "Word Problem" : "Quiz"}</span>
+        <span style="margin-left:auto;font-size:0.8em;color:var(--text-muted);">#${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95em;">${q.q}</div>
+      <div class="mistake-ans-row">
+        <span class="badge rose">Your wrong choice: ${letters[wrongIdx]}. ${q.options[wrongIdx]}</span>
+        <span class="badge emerald">Correct: ${letters[q.ans]}. ${q.options[q.ans]}</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82em;">Retry Question</button>
+        <button class="btn btn-secondary" data-remove="${q.id}" style="padding:6px 12px;font-size:0.82em;">Clear Mistake</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-remove]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      delete state.mistakes[Number(btn.dataset.remove)];
+      saveState();
+      renderAll();
+    });
+  });
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answers[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.type === "word") {
+        switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        nav.sessionIds = null;
+        nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+}
+
+// ============================================================
+// INTERACTIVE WIDGET 1: Integer Number Line Jumper
+// ============================================================
+function initJumperWidget() {
+  const sSel = document.getElementById("jumpStart");
+  const stSel = document.getElementById("jumpStep");
+  for (let i = -6; i <= 6; i++) {
+    sSel.innerHTML += `<option value="${i}" ${i === 5 ? "selected" : ""}>${i}</option>`;
+  }
+  for (let i = -5; i <= 5; i++) {
+    stSel.innerHTML += `<option value="${i}" ${i === -2 ? "selected" : ""}>${i}</option>`;
+  }
+  drawJumper();
+  document.getElementById("jumpBtn").addEventListener("click", drawJumper);
+  sSel.addEventListener("change", drawJumper);
+  stSel.addEventListener("change", drawJumper);
+  document.getElementById("jumpOp").addEventListener("change", drawJumper);
+}
+function drawJumper() {
+  const start = Number(document.getElementById("jumpStart").value);
+  const op = document.getElementById("jumpOp").value;
+  const step = Number(document.getElementById("jumpStep").value);
+  const res = op === "+" ? start + step : start - step;
+  const minV = -10, maxV = 10;
+  const xOf = v => 30 + ((Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * 520;
+  const x1 = xOf(start), x2 = xOf(res);
+  const midX = (x1 + x2) / 2;
+  const arcColor = res >= start ? "#0f766e" : "#be123c";
+
+  let ticks = "";
+  for (let v = minV; v <= maxV; v++) {
+    const x = xOf(v);
+    const isZero = v === 0;
+    if (v % 2 === 0 || v === start || v === res) {
+      ticks += `<line x1="${x}" y1="${isZero ? 48 : 53}" x2="${x}" y2="${isZero ? 70 : 65}" stroke="${isZero ? "#0f172a" : "#64748b"}" stroke-width="${isZero ? 2.5 : 1.5}"/>`;
+      ticks += `<text x="${x}" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="${isZero ? "#0f172a" : "#475569"}">${v}</text>`;
+    }
+  }
+  const arrow = start === res ? "" : `<path d="M ${x1} 54 Q ${midX} 14 ${x2} 50" fill="none" stroke="${arcColor}" stroke-width="2.5" marker-end="url(#jmpArr)"/>`;
+  document.getElementById("jumperSvg").innerHTML = `
+    <defs><marker id="jmpArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="${arcColor}"/></marker></defs>
+    <line x1="20" y1="59" x2="560" y2="59" stroke="#1e293b" stroke-width="2"/>
+    ${ticks}
+    ${arrow}
+    <circle cx="${x1}" cy="59" r="5" fill="#4f46e5"/>
+    <circle cx="${x2}" cy="59" r="6" fill="${arcColor}"/>
+  `;
+  const stepFmt = step < 0 ? `(${step})` : step;
+  document.getElementById("jumpEq").textContent = `${start} ${op} ${stepFmt} = ${res}`;
+}
+
+// ============================================================
+// INTERACTIVE WIDGET 2: Fraction & Decimal Sorter
+// ============================================================
+const SORTER_SETS = [
+  [
+    { label: "−¾", val: -0.75 }, { label: "0.5", val: 0.5 }, { label: "−1.2", val: -1.2 },
+    { label: "⅛", val: 0.125 }, { label: "−⅜", val: -0.375 }
+  ],
+  [
+    { label: "−1½", val: -1.5 }, { label: "0.25", val: 0.25 }, { label: "−0.8", val: -0.8 },
+    { label: "⅖", val: 0.4 }, { label: "−⅕", val: -0.2 }
+  ]
+];
+let sorterIdx = 0;
+let sorterPicked = [];
+
+function renderSorter() {
+  const set = SORTER_SETS[sorterIdx];
+  document.getElementById("sorterPool").innerHTML = set.map((item, i) => {
+    const isPicked = sorterPicked.includes(i);
+    return `<button class="chip-btn ${isPicked ? "picked" : ""}" data-si="${i}">${item.label}</button>`;
+  }).join("");
+
+  const slotEl = document.getElementById("sorterSlots");
+  slotEl.innerHTML = sorterPicked.length
+    ? sorterPicked.map((si, pos) => `<span class="slot-chip" data-pos="${pos}">${set[si].label} ×</span>`).join("")
+    : `<span style="color:#94a3b8;font-size:0.85em;">Your order appears here...</span>`;
+
+  document.querySelectorAll("#sorterPool .chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sorterPicked.push(Number(btn.dataset.si));
+      document.getElementById("sorterFeedback").className = "feedback";
+      renderSorter();
+    });
+  });
+  document.querySelectorAll("#sorterSlots .slot-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      sorterPicked.splice(Number(chip.dataset.pos), 1);
+      renderSorter();
+    });
+  });
+}
+function initSorterWidget() {
+  renderSorter();
+  document.getElementById("sorterReset").addEventListener("click", () => {
+    sorterPicked = [];
+    document.getElementById("sorterFeedback").className = "feedback";
+    renderSorter();
+  });
+  document.getElementById("sorterNew").addEventListener("click", () => {
+    sorterIdx = (sorterIdx + 1) % SORTER_SETS.length;
+    sorterPicked = [];
+    document.getElementById("sorterFeedback").className = "feedback";
+    renderSorter();
+  });
+  document.getElementById("sorterCheck").addEventListener("click", () => {
+    const set = SORTER_SETS[sorterIdx];
+    const fb = document.getElementById("sorterFeedback");
+    if (sorterPicked.length !== set.length) {
+      fb.className = "feedback show wrong";
+      fb.textContent = "Please place all numbers before checking!";
+      return;
+    }
+    const vals = sorterPicked.map(i => set[i].val);
+    const ok = vals.every((v, i) => i === 0 || vals[i - 1] <= v);
+    const sorted = [...set].sort((a, b) => a.val - b.val).map(x => `${x.label} (${x.val})`).join(" < ");
+    fb.className = `feedback show ${ok ? "correct" : "wrong"}`;
+    fb.innerHTML = ok
+      ? `<strong>Correct Ascending Order!</strong> ${sorted}`
+      : `<strong>Not quite yet.</strong> Correct order: ${sorted}`;
+  });
+}
+
+// ============================================================
+// TABS, FILTERS, SESSION, SETTINGS
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
 }
 
 function renderAll() {
-  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill");
-  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill");
+  applySettings();
+  updateHeaderAndStats();
+  renderQuestionCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", true);
+  renderQuestionCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", false);
+  renderMistakes();
 }
 
-// Tabs
 document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-  });
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 
-// Quiz filters
 document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
+    nav.sessionIds = null;
     document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    state.quizFilter = btn.dataset.filter;
-    state.quizIndex = 0;
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0;
     renderAll();
   });
 });
 
+document.getElementById("startSessionBtn").addEventListener("click", () => {
+  const pool = QUESTIONS.filter(q => q.type === "quiz").map(q => q.id);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  nav.sessionIds = pool.slice(0, 5);
+  nav.quizIndex = 0;
+  renderAll();
+});
+
+document.getElementById("exitSessionBtn").addEventListener("click", () => {
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  renderAll();
+});
+
+document.getElementById("clearAllMistakesBtn").addEventListener("click", () => {
+  state.mistakes = {};
+  saveState();
+  renderAll();
+});
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.bilingual = e.target.checked;
+  saveState(); applySettings();
+});
+document.getElementById("optAutoMistake").addEventListener("change", e => {
+  state.settings.autoMistake = e.target.checked;
+  saveState();
+});
+document.getElementById("sizeNormalBtn").addEventListener("click", () => {
+  state.settings.textSize = "normal";
+  saveState(); applySettings();
+});
+document.getElementById("sizeLargeBtn").addEventListener("click", () => {
+  state.settings.textSize = "large";
+  saveState(); applySettings();
+});
+
+// Custom Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  nav.wordIndex = 0;
+  saveState();
+  modal.classList.remove("open");
+  renderAll();
+});
+
 // Init
-updateGlobalScore();
+initJumperWidget();
+initSorterWidget();
 renderAll();
 </script>
 </body>

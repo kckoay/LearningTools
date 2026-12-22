@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 Maths — Chapter 4: Ratios, Rates and Proportions (比、率与比例)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-alt: #f8fafc;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-border: #c7d2fe;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #0f172a;
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+    --primary-soft: #1e1b4b;
+    --primary-border: #3730a3;
+    --teal: #2dd4bf;
+    --teal-soft: #042f2e;
+    --teal-border: #115e59;
+    --amber: #fbbf24;
+    --amber-soft: #451a03;
+    --amber-border: #92400e;
+    --emerald: #34d399;
+    --emerald-soft: #064e3b;
+    --emerald-border: #065f46;
+    --rose: #fb7185;
+    --rose-soft: #4c0519;
+    --rose-border: #9f1239;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 56px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  header {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 16px;
+    box-shadow: 0 4px 18px rgba(49, 46, 129, 0.24);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.84rem; opacity: 0.92; }
+  .header-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 16px; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    margin: 10px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h2:first-child { margin-top: 0; }
+  .card h3 { font-size: 0.96rem; color: var(--teal); margin: 12px 0 6px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+  .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+
+  ul.notes { padding-left: 20px; margin: 6px 0 12px; }
+  ul.notes li { margin-bottom: 6px; font-size: 0.94rem; }
+  code {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text);
+  }
+
+  .svg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .svg-wrap {
+    padding: 12px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-title { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+
+  /* Vocabulary Table */
+  table.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+  table.vocab-table th, table.vocab-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.vocab-table th { background: var(--primary-soft); color: var(--primary); }
+  table.vocab-table tr:nth-child(even) td { background: var(--card-alt); }
+
+  /* Interactive Mini-Widgets */
+  .widget-card {
+    background: var(--card-alt);
+    border: 1.5px solid var(--primary-border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .widget-card.teal { border-color: var(--teal-border); }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .widget-controls input[type="number"] {
+    width: 88px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  .widget-output {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: #115e59; }
+  .btn-hint { background: #d97706; color: #fff; }
+  .btn-hint:hover:not(:disabled) { background: #b45309; }
+  .btn-hint:disabled { background: #94a3b8; color: #e2e8f0; cursor: not-allowed; }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--card-alt); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .btn-rose:hover { opacity: 0.9; }
+
+  /* Toolbar & Filters */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .score-bar strong { color: var(--primary); }
+
+  .session-banner {
+    background: var(--teal-soft);
+    border: 1.5px solid var(--teal-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .progress-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #0d9488); transition: width 0.25s ease; }
+
+  /* Question Cards */
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-text { font-size: 1.04rem; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.55; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-letter { background: var(--emerald); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--rose); color: #fff; }
+
+  /* Progressive Hints */
+  .hint-panel {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .hint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hint-counter { font-size: 0.84rem; font-weight: 800; color: var(--amber); margin-left: auto; }
+  .hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .hint-step {
+    background: var(--card);
+    border-left: 4px solid #f59e0b;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+  .feedback.wrong { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Mistakes Notebook */
+  .mistake-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rose);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--card-alt);
+  }
+  .mistake-card.mastered { border-left-color: var(--emerald); }
+
+  /* Streaks & Stickers */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .sticker-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--card-alt);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sticker-card.unlocked { border-color: var(--teal); background: var(--teal-soft); }
+  .sticker-card.locked { opacity: 0.58; filter: grayscale(0.85); }
+  .sticker-info h4 { font-size: 0.94rem; color: var(--text); }
+  .sticker-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Settings */
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-desc strong { display: block; font-size: 0.95rem; }
+  .setting-desc span { font-size: 0.83rem; color: var(--text-muted); }
+
+  .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: #94a3b8; border-radius: 999px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 20px; width: 20px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  /* Custom Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal h3 { margin-bottom: 8px; color: var(--primary); }
+  .modal p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Form 1 Maths — Chapter 4: Ratios, Rates and Proportions <span class="zh">(比、率与比例)</span></h1>
+      <p>KSSM Mathematics • Standalone Offline Study App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="header-stats">
+      <span class="pill" id="headerStreak">Streak: 0</span>
+      <span class="pill" id="headerScore">Score: 0 / 0</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">Summary <span class="zh">(章节总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">Quiz Mode <span class="zh">(测验模式)</span></button>
+    <button class="tab-btn" data-tab="word">Word Problems <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">Mistakes <span class="zh">(错题本)</span> <span class="tab-count" id="mistakeBadge">0</span></button>
+    <button class="tab-btn" data-tab="stickers">Streaks &amp; Stickers <span class="zh">(连续记录与贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">Settings <span class="zh">(设置)</span></button>
+  </nav>
+
+  <!-- ==================== 1. SUMMARY TAB ==================== -->
+  <section id="tab-summary" class="view active">
+    <div class="card">
+      <h2><span class="badge">4.1</span> Ratios <span class="zh">(比)</span></h2>
+      <ul class="notes">
+        <li>Compares quantities of the <strong>same kind</strong> in the <strong>same unit</strong>, written as <code>a : b</code> or <code>a : b : c</code> (<strong>no units</strong> in the final ratio).</li>
+        <li>Equivalent ratios are obtained by multiplying or dividing all terms by the same non-zero number.</li>
+        <li><strong>Example:</strong> <code>0.02 m : 3 cm : 4.6 cm</code> → convert to cm: <code>2 : 3 : 4.6</code> → multiply by 10: <code>20 : 30 : 46</code> → divide by 2: <code>10 : 15 : 23</code>.</li>
+      </ul>
+
+      <h2><span class="badge teal">4.2</span> Rates <span class="zh">(率)</span></h2>
+      <ul class="notes">
+        <li>Compares <strong>two quantities with different units</strong> (e.g., speed in <code>km/h</code>, unit price in <code>RM/kg</code>, flow rate in <code>L/min</code>).</li>
+        <li><strong>Cannot</strong> be expressed as a percentage because the units are different.</li>
+      </ul>
+
+      <h2><span class="badge amber">4.3</span> Proportions <span class="zh">(比例)</span></h2>
+      <ul class="notes">
+        <li>A relationship stating that two ratios or rates are equal: <code>a₁ / a₂ = b₁ / b₂</code>.</li>
+        <li>Solved using the <strong>unitary method <span class="zh">(归一法)</span></strong>, <strong>proportion method</strong>, or <strong>cross-multiplication <span class="zh">(交叉相乘)</span></strong>.</li>
+      </ul>
+
+      <h2><span class="badge">4.4</span> Ratios, Rates &amp; Proportions <span class="zh">(复合比与综合应用)</span></h2>
+      <ul class="notes">
+        <li>To combine two ratios <code>a : b</code> and <code>b : c</code>, make the common term <code>b</code> equal using the <strong>LCM</strong>.</li>
+        <li><strong>Example:</strong> <code>x : y = 2 : 5</code> and <code>y : z = 3 : 2</code> → LCM(5, 3) = 15 → <code>x : y = 6 : 15</code> and <code>y : z = 15 : 10</code> → <code>x : y : z = 6 : 15 : 10</code>.</li>
+      </ul>
+
+      <h2><span class="badge emerald">4.5</span> Relationship with Percentages, Fractions &amp; Decimals <span class="zh">(百分比、分数与小数)</span></h2>
+      <ul class="notes">
+        <li>A <strong>percentage <span class="zh">(百分比)</span></strong> is a fraction with denominator 100 (“per 100”).</li>
+        <li><strong>Example:</strong> 2 blue ribbons out of 8 total → <code>x / 100 = 2 / 8</code> → <code>x = 25%</code>.</li>
+      </ul>
+
+      <!-- 3 INLINE SVG VISUALS -->
+      <div class="svg-grid">
+        <!-- SVG 1: Ratio Bar Model 2:3:5 -->
+        <div class="svg-wrap">
+          <div class="svg-title">(1) Ratio Bar Model <span class="zh">(条形比例图)</span>: 2 : 3 : 5</div>
+          <svg width="260" height="120" viewBox="0 0 260 120" role="img" aria-label="Ratio bar model 2 to 3 to 5">
+            <g transform="translate(10, 30)">
+              <!-- 10 equal parts, width 24 each -->
+              <rect x="0" y="0" width="48" height="38" fill="#818cf8" stroke="#312e81" stroke-width="1.5"/>
+              <rect x="48" y="0" width="72" height="38" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+              <rect x="120" y="0" width="120" height="38" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+              <!-- inner dividers -->
+              <line x1="24" y1="0" x2="24" y2="38" stroke="#312e81" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="72" y1="0" x2="72" y2="38" stroke="#0f766e" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="96" y1="0" x2="96" y2="38" stroke="#0f766e" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="144" y1="0" x2="144" y2="38" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="168" y1="0" x2="168" y2="38" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="192" y1="0" x2="192" y2="38" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="216" y1="0" x2="216" y2="38" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/>
+              <!-- labels -->
+              <text x="24" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#1e1b4b">2</text>
+              <text x="84" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#042f2e">3</text>
+              <text x="180" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#451a03">5</text>
+              <text x="120" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Total = 2 + 3 + 5 = 10 equal parts</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Proportion Cross-Multiplication Diagram -->
+        <div class="svg-wrap">
+          <div class="svg-title">(2) Cross-Multiplication <span class="zh">(交叉相乘)</span></div>
+          <svg width="240" height="120" viewBox="0 0 240 120" role="img" aria-label="Cross multiplication diagram">
+            <text x="64" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#4f46e5">a₁</text>
+            <line x1="42" y1="44" x2="86" y2="44" stroke="#334155" stroke-width="2.5"/>
+            <text x="64" y="70" text-anchor="middle" font-size="20" font-weight="800" fill="#0f766e">a₂</text>
+
+            <text x="120" y="51" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">=</text>
+
+            <text x="176" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#0f766e">b₁</text>
+            <line x1="154" y1="44" x2="198" y2="44" stroke="#334155" stroke-width="2.5"/>
+            <text x="176" y="70" text-anchor="middle" font-size="20" font-weight="800" fill="#4f46e5">b₂</text>
+
+            <!-- Crossing arrows -->
+            <line x1="80" y1="28" x2="160" y2="62" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="80" y1="62" x2="160" y2="28" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,3"/>
+
+            <text x="120" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">a₁ × b₂ = a₂ × b₁</text>
+          </svg>
+        </div>
+
+        <!-- SVG 3: 10x10 Shaded Grid (25% = 25/100 = 1:3) -->
+        <div class="svg-wrap">
+          <div class="svg-title">(3) 10×10 Grid <span class="zh">(百格图)</span>: 25% = 25/100 = 1 : 3</div>
+          <svg id="hundredGridSvg" width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="10 by 10 grid with 25 shaded squares"></svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 1: Ratio Simplifier -->
+      <div class="widget-card">
+        <strong style="color:var(--primary);">Interactive Widget 1: Ratio Simplifier <span class="zh">(简化比器)</span></strong>
+        <div class="widget-controls">
+          <input type="number" id="rsA" min="1" value="24" aria-label="Ratio a">
+          <strong>:</strong>
+          <input type="number" id="rsB" min="1" value="36" aria-label="Ratio b">
+          <strong>:</strong>
+          <input type="number" id="rsC" min="1" placeholder="Optional c" aria-label="Ratio c">
+          <button class="btn btn-primary" id="rsBtn">Simplify <span class="zh">(简化)</span></button>
+        </div>
+        <div class="widget-output" id="rsOutput"></div>
+      </div>
+
+      <!-- INTERACTIVE MINI-WIDGET 2: Proportion Solver -->
+      <div class="widget-card teal">
+        <strong style="color:var(--teal);">Interactive Widget 2: Proportion Solver <span class="zh">(比例求解器)</span>: a / b = c / x</strong>
+        <div class="widget-controls">
+          <input type="number" id="psA" step="any" value="5" aria-label="a">
+          <strong>/</strong>
+          <input type="number" id="psB" step="any" value="8" aria-label="b">
+          <strong>=</strong>
+          <input type="number" id="psC" step="any" value="15" aria-label="c">
+          <strong>/ x</strong>
+          <button class="btn btn-teal" id="psBtn">Solve for x <span class="zh">(求 x)</span></button>
+        </div>
+        <div class="widget-output" id="psOutput"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge amber">Word Link</span> Bilingual Vocabulary Table <span class="zh">(三语词汇表)</span></h2>
+      <table class="vocab-table">
+        <thead>
+          <tr><th>English</th><th>Chinese <span class="zh">(中文)</span></th><th>Bahasa Melayu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ratio</td><td>比</td><td>nisbah</td></tr>
+          <tr><td>Equivalent ratio</td><td>等比</td><td>nisbah setara</td></tr>
+          <tr><td>Rate</td><td>率</td><td>kadar</td></tr>
+          <tr><td>Proportion</td><td>比例</td><td>kadaran</td></tr>
+          <tr><td>Percentage</td><td>百分比</td><td>peratusan</td></tr>
+          <tr><td>Unitary method</td><td>归一法</td><td>kaedah unitari</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 2. QUIZ MODE TAB ==================== -->
+  <section id="tab-quiz" class="view">
+    <div class="score-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span>Score: <strong id="qBarScore">0</strong></span>
+        <span>Answered: <strong id="qBarAnswered">0</strong> / 40</span>
+        <span>Remaining: <strong id="qBarRemaining">40</strong></span>
+      </div>
+      <button class="btn btn-rose" id="resetQuizBtn" style="padding:6px 12px;font-size:0.8rem;">Reset Quiz</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-bar" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">All (40)</button>
+        <button class="filter-btn" data-filter="4.1">4.1 Ratios (10)</button>
+        <button class="filter-btn" data-filter="4.2">4.2 Rates (8)</button>
+        <button class="filter-btn" data-filter="4.3">4.3 Proportions (8)</button>
+        <button class="filter-btn" data-filter="4.4">4.4 Combined (7)</button>
+        <button class="filter-btn" data-filter="4.5">4.5 % &amp; Ratios (7)</button>
+      </div>
+      <button class="btn btn-teal" id="startSessionBtn">Start Random 5-Q Session <span class="zh">(随机5题练习)</span></button>
+    </div>
+
+    <div id="sessionBanner" class="session-banner" style="display:none;">
+      <span id="sessionBannerText">Random 5-Q Session</span>
+      <button class="btn btn-secondary" id="exitSessionBtn" style="padding:5px 10px;font-size:0.8rem;">Exit Session</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="quizCounter">Question 1 of 40</span>
+        <span id="quizAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 3. WORD PROBLEMS TAB ==================== -->
+  <section id="tab-word" class="view">
+    <div class="card" style="background:var(--teal-soft);border-color:var(--teal-border);padding:14px 18px;">
+      <strong style="color:var(--teal);">Multi-Step Word Problems <span class="zh">(应用题 — Q41 to Q60)</span></strong>
+      <p style="font-size:0.9rem;margin-top:4px;color:var(--text);">
+        Real-world multi-step problems covering baking, currency exchange, capture-recapture, rent ratios, discounts, shadow proportions, map scales, and sharing amounts.
+      </p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="wordCounter">Word Problem 1 of 20</span>
+        <span id="wordAnsweredMeta">0 answered</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="wordProgressFill"></div></div>
+    </div>
+
+    <div class="card" id="wordCard"></div>
+  </section>
+
+  <!-- ==================== 4. MISTAKES NOTEBOOK TAB ==================== -->
+  <section id="tab-mistakes" class="view">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-rose" id="clearMasteredBtn">Clear Mastered <span class="zh">(清除已掌握)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STREAKS & STICKERS TAB ==================== -->
+  <section id="tab-stickers" class="view">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="card">
+      <h2>Unlockable Sticker Badges <span class="zh">(成就贴纸)</span></h2>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SETTINGS TAB ==================== -->
+  <section id="tab-settings" class="view">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Show Chinese Terms <span class="zh">(显示中文术语)</span></strong>
+          <span>Toggle Chinese translations in brackets across the app.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optBilingual" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <span>Switch between light and dark themes.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optDark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Sound Effects <span class="zh">(音效)</span></strong>
+          <span>Play a gentle Web Audio API chime on answers.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="optSound"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="setting-desc">
+          <strong>Reset All Progress <span class="zh">(重置所有进度)</span></strong>
+          <span>Clear all answers, streaks, stickers, and mistakes notebook.</span>
+        </div>
+        <button class="btn btn-rose" id="openResetModalBtn">Reset All Progress <span class="zh">(重置所有进度)</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom Reset Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(重置所有进度？)</span></h3>
+    <p>This will permanently clear all saved quiz answers, streaks, stickers, and mistakes from this browser.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+      <button class="btn btn-rose" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 60-QUESTION VERIFIED BANK (Q1–Q40 Quiz, Q41–Q60 Word Problems)
+// ============================================================
+const QUESTIONS = [
+  // --- Subtopic 4.1 Ratios (Q1–Q10) ---
+  { id: 1, subtopic: "4.1", isWordProblem: false,
+    prompt: "Simplify 5000 g : 9 kg. <span class='zh'>(化简 5000 克 : 9 千克)</span>",
+    options: ["5 : 9", "500 : 9", "50 : 9", "5 : 90"], answerIndex: 0,
+    hints: ["Convert 9 kg to grams: 9 kg = 9000 g.", "Divide both 5000 and 9000 by 1000."],
+    explanation: "5000 g : 9000 g = 5 : 9. <span class='zh'>(统一单位为克后再除以 1000。)</span>" },
+  { id: 2, subtopic: "4.1", isWordProblem: false,
+    prompt: "Express 0.02 m : 3 cm : 4.6 cm in simplest form. <span class='zh'>(化简为最简比)</span>",
+    options: ["10 : 15 : 23", "2 : 3 : 46", "1 : 15 : 23", "20 : 30 : 46"], answerIndex: 0,
+    hints: ["Convert 0.02 m to cm: 0.02 × 100 = 2 cm.", "Multiply 2 : 3 : 4.6 by 10 → 20 : 30 : 46.", "Divide all three terms by 2."],
+    explanation: "2 : 3 : 4.6 = 20 : 30 : 46 = 10 : 15 : 23. <span class='zh'>(换算成厘米、去小数点后约简。)</span>" },
+  { id: 3, subtopic: "4.1", isWordProblem: false,
+    prompt: "Simplify 2 weeks : 16 days : 1 week. <span class='zh'>(化简 2周 : 16天 : 1周)</span>",
+    options: ["14 : 16 : 7", "2 : 16 : 1", "7 : 8 : 3", "14 : 8 : 7"], answerIndex: 0,
+    hints: ["1 week = 7 days, so 2 weeks = 14 days.", "Check if 14, 16, and 7 share a common factor greater than 1."],
+    explanation: "14 : 16 : 7 (GCD is 1, already simplest form). <span class='zh'>(全部换算成天即可。)</span>" },
+  { id: 4, subtopic: "4.1", isWordProblem: false,
+    prompt: "Simplify 0.1 kg : 50 g : 0.25 kg. <span class='zh'>(化简 0.1千克 : 50克 : 0.25千克)</span>",
+    options: ["2 : 1 : 5", "1 : 5 : 25", "2 : 5 : 10", "4 : 2 : 5"], answerIndex: 0,
+    hints: ["Convert to grams: 100 g : 50 g : 250 g.", "Divide all three terms by 50."],
+    explanation: "100 : 50 : 250 = 2 : 1 : 5. <span class='zh'>(统一为克后除以 50。)</span>" },
+  { id: 5, subtopic: "4.1", isWordProblem: false,
+    prompt: "Simplify 4 minutes : 120 seconds : 1.6 hours. <span class='zh'>(化简 4分钟 : 120秒 : 1.6小时)</span>",
+    options: ["2 : 1 : 48", "4 : 2 : 96", "1 : 2 : 48", "2 : 1 : 24"], answerIndex: 0,
+    hints: ["Convert all to minutes: 120 s = 2 min, 1.6 h = 96 min.", "Divide 4 : 2 : 96 by 2."],
+    explanation: "4 : 2 : 96 = 2 : 1 : 48. <span class='zh'>(全部换算成分钟后除以 2。)</span>" },
+  { id: 6, subtopic: "4.1", isWordProblem: false,
+    prompt: "Simplify 3 1/5 m : 480 cm : 6400 mm. <span class='zh'>(化简 3 1/5米 : 480厘米 : 6400毫米)</span>",
+    options: ["2 : 3 : 4", "3 : 4 : 6", "1 : 2 : 3", "4 : 6 : 8"], answerIndex: 0,
+    hints: ["Convert all to cm: 3.2 m = 320 cm, 6400 mm = 640 cm.", "Divide 320 : 480 : 640 by 160."],
+    explanation: "320 : 480 : 640 = 2 : 3 : 4. <span class='zh'>(统一为厘米后除以 160。)</span>" },
+  { id: 7, subtopic: "4.1", isWordProblem: false,
+    prompt: "Tahir pays RM5.60 for nasi beriani, RM1.20 for tea, and 30 sen for kuih. Find the ratio. <span class='zh'>(求价格比)</span>",
+    options: ["56 : 12 : 3", "56 : 12 : 30", "28 : 6 : 3", "5.6 : 1.2 : 3"], answerIndex: 0,
+    hints: ["Convert all to sen: 560 : 120 : 30.", "Divide all three terms by 10."],
+    explanation: "560 : 120 : 30 = 56 : 12 : 3. <span class='zh'>(全部换算成仙后除以 10。)</span>" },
+  { id: 8, subtopic: "4.1", isWordProblem: false,
+    prompt: "Which ratio is equivalent to 4 : 6? <span class='zh'>(哪个比与 4 : 6 等价？)</span>",
+    options: ["10 : 15", "8 : 10", "6 : 8", "12 : 16"], answerIndex: 0,
+    hints: ["Simplify 4 : 6 by dividing by 2 → 2 : 3.", "Find the option that also simplifies to 2 : 3."],
+    explanation: "4 : 6 = 2 : 3, and 10 : 15 = 2 : 3. <span class='zh'>(两者最简比均为 2 : 3。)</span>" },
+  { id: 9, subtopic: "4.1", isWordProblem: false,
+    prompt: "Simplify 24 : 36 : 60. <span class='zh'>(化简 24 : 36 : 60)</span>",
+    options: ["2 : 3 : 5", "4 : 6 : 10", "3 : 4 : 5", "2 : 3 : 6"], answerIndex: 0,
+    hints: ["Find GCD(24, 36, 60) = 12.", "Divide each term by 12."],
+    explanation: "24÷12 : 36÷12 : 60÷12 = 2 : 3 : 5. <span class='zh'>(最大公因数为 12。)</span>" },
+  { id: 10, subtopic: "4.1", isWordProblem: false,
+    prompt: "If a : b = 3 : 4 and a = 15, find b. <span class='zh'>(若 a:b=3:4 且 a=15，求 b)</span>",
+    options: ["20", "18", "16", "24"], answerIndex: 0,
+    hints: ["15 ÷ 3 = 5, so 1 part = 5.", "Multiply 4 × 5."],
+    explanation: "b = 4 × 5 = 20. <span class='zh'>(1份 = 5，故 b = 4×5 = 20。)</span>" },
+
+  // --- Subtopic 4.2 Rates (Q11–Q18) ---
+  { id: 11, subtopic: "4.2", isWordProblem: false,
+    prompt: "A car travels 240 km in 3 hours. Find its speed (rate). <span class='zh'>(求速度/率)</span>",
+    options: ["80 km/h", "70 km/h", "90 km/h", "120 km/h"], answerIndex: 0,
+    hints: ["Speed = Distance ÷ Time.", "Compute 240 ÷ 3."],
+    explanation: "240 km ÷ 3 h = 80 km/h. <span class='zh'>(速度 = 距离 ÷ 时间。)</span>" },
+  { id: 12, subtopic: "4.2", isWordProblem: false,
+    prompt: "6 cartons of lime juice cost RM12.60. What is the unit price? <span class='zh'>(求单价)</span>",
+    options: ["RM2.10 per carton", "RM2.20 per carton", "RM1.90 per carton", "RM3.10 per carton"], answerIndex: 0,
+    hints: ["Unit price = Total cost ÷ Number of cartons.", "Compute 12.60 ÷ 6."],
+    explanation: "RM12.60 ÷ 6 = RM2.10 per carton. <span class='zh'>(每盒 RM2.10。)</span>" },
+  { id: 13, subtopic: "4.2", isWordProblem: false,
+    prompt: "A tap fills 45 litres of water in 5 minutes. What is the rate of flow? <span class='zh'>(求水流率)</span>",
+    options: ["9 L/min", "8 L/min", "10 L/min", "5 L/min"], answerIndex: 0,
+    hints: ["Rate = Volume ÷ Time.", "Compute 45 ÷ 5."],
+    explanation: "45 L ÷ 5 min = 9 L/min. <span class='zh'>(每分钟 9 升。)</span>" },
+  { id: 14, subtopic: "4.2", isWordProblem: false,
+    prompt: "A worker earns RM120 for 8 hours. What is the hourly wage rate? <span class='zh'>(求时薪)</span>",
+    options: ["RM15/hour", "RM12/hour", "RM16/hour", "RM20/hour"], answerIndex: 0,
+    hints: ["Hourly rate = Total pay ÷ Hours.", "Compute 120 ÷ 8."],
+    explanation: "RM120 ÷ 8 h = RM15/hour. <span class='zh'>(每小时 RM15。)</span>" },
+  { id: 15, subtopic: "4.2", isWordProblem: false,
+    prompt: "Which of these is a rate (different units)? <span class='zh'>(以下哪项是“率”？)</span>",
+    options: ["60 km/h", "3 : 5", "25%", "2 cm : 5 cm"], answerIndex: 0,
+    hints: ["A rate compares two quantities with DIFFERENT units."],
+    explanation: "60 km/h compares distance (km) and time (h). <span class='zh'>(不同单位的比较才是率。)</span>" },
+  { id: 16, subtopic: "4.2", isWordProblem: false,
+    prompt: "Amir does 60 push-ups in 3 minutes. Find his rate per minute. <span class='zh'>(求每分钟俯卧撑数)</span>",
+    options: ["20 push-ups/min", "15 push-ups/min", "30 push-ups/min", "18 push-ups/min"], answerIndex: 0,
+    hints: ["Compute 60 ÷ 3."],
+    explanation: "60 ÷ 3 = 20 push-ups/min. <span class='zh'>(每分钟 20 次。)</span>" },
+  { id: 17, subtopic: "4.2", isWordProblem: false,
+    prompt: "Exchange rate is USD 1 = RM3.90. How much RM for USD 10? <span class='zh'>(汇率换算)</span>",
+    options: ["RM39.00", "RM3.90", "RM390.00", "RM13.90"], answerIndex: 0,
+    hints: ["Multiply 3.90 × 10."],
+    explanation: "10 × RM3.90 = RM39.00. <span class='zh'>(10美元 = RM39.00。)</span>" },
+  { id: 18, subtopic: "4.2", isWordProblem: false,
+    prompt: "RON95 petrol costs RM1.75 per litre. Cost of 20 litres? <span class='zh'>(求20升汽油费用)</span>",
+    options: ["RM35.00", "RM30.00", "RM37.50", "RM40.00"], answerIndex: 0,
+    hints: ["Multiply 1.75 × 20."],
+    explanation: "20 × RM1.75 = RM35.00. <span class='zh'>(20 × 1.75 = RM35.00。)</span>" },
+
+  // --- Subtopic 4.3 Proportions (Q19–Q26) ---
+  { id: 19, subtopic: "4.3", isWordProblem: false,
+    prompt: "Solve x / 4 = 9 / 12. <span class='zh'>(解比例方程)</span>",
+    options: ["3", "4", "6", "9"], answerIndex: 0,
+    hints: ["Simplify 9/12 = 3/4.", "Or cross-multiply: 12x = 36."],
+    explanation: "x = 36 ÷ 12 = 3. <span class='zh'>(交叉相乘得 x = 3。)</span>" },
+  { id: 20, subtopic: "4.3", isWordProblem: false,
+    prompt: "Solve 5 / 8 = 15 / x. <span class='zh'>(解比例方程)</span>",
+    options: ["24", "20", "18", "30"], answerIndex: 0,
+    hints: ["5 × 3 = 15.", "Multiply denominator 8 × 3."],
+    explanation: "x = 8 × 3 = 24. <span class='zh'>(分子乘以3，分母也乘以3。)</span>" },
+  { id: 21, subtopic: "4.3", isWordProblem: false,
+    prompt: "Solve 3 / x = 12 / 20. <span class='zh'>(解比例方程)</span>",
+    options: ["5", "4", "6", "8"], answerIndex: 0,
+    hints: ["Cross-multiply: 12x = 3 × 20 = 60."],
+    explanation: "x = 60 ÷ 12 = 5. <span class='zh'>(12x = 60 → x = 5。)</span>" },
+  { id: 22, subtopic: "4.3", isWordProblem: false,
+    prompt: "200 players are in 8 rugby teams. How many in 2 teams? <span class='zh'>(按比例求人数)</span>",
+    options: ["50", "40", "25", "100"], answerIndex: 0,
+    hints: ["1 team = 200 ÷ 8 = 25 players.", "2 teams = 2 × 25."],
+    explanation: "2 × 25 = 50 players. <span class='zh'>(每队25人，2队共50人。)</span>" },
+  { id: 23, subtopic: "4.3", isWordProblem: false,
+    prompt: "Amir does 60 push-ups in 3 min. At the same rate, how many in 5 min? <span class='zh'>(同速率计算)</span>",
+    options: ["100", "90", "80", "120"], answerIndex: 0,
+    hints: ["Rate = 60 ÷ 3 = 20 push-ups/min.", "Multiply 20 × 5."],
+    explanation: "20 × 5 = 100 push-ups. <span class='zh'>(5分钟做100个。)</span>" },
+  { id: 24, subtopic: "4.3", isWordProblem: false,
+    prompt: "A farmer plants 3 chilli plants per 0.5 m². How many in 85 m²? <span class='zh'>(求辣椒苗总数)</span>",
+    options: ["510", "425", "255", "600"], answerIndex: 0,
+    hints: ["Per 1 m² = 3 × 2 = 6 plants.", "Multiply 6 × 85."],
+    explanation: "6 × 85 = 510 plants. <span class='zh'>(每平方米6株，85平方米共510株。)</span>" },
+  { id: 25, subtopic: "4.3", isWordProblem: false,
+    prompt: "If 4 pens cost RM10, how much do 10 pens cost? <span class='zh'>(求10支笔价格)</span>",
+    options: ["RM25", "RM20", "RM24", "RM30"], answerIndex: 0,
+    hints: ["1 pen = RM10 ÷ 4 = RM2.50.", "Multiply RM2.50 × 10."],
+    explanation: "10 × RM2.50 = RM25. <span class='zh'>(每支RM2.50，10支RM25。)</span>" },
+  { id: 26, subtopic: "4.3", isWordProblem: false,
+    prompt: "Solve 7 / 10 = x / 50. <span class='zh'>(解比例方程)</span>",
+    options: ["35", "30", "40", "45"], answerIndex: 0,
+    hints: ["10 × 5 = 50, so multiply 7 × 5."],
+    explanation: "x = 7 × 5 = 35. <span class='zh'>(x = 35。)</span>" },
+
+  // --- Subtopic 4.4 Combined Ratios (Q27–Q33) ---
+  { id: 27, subtopic: "4.4", isWordProblem: false,
+    prompt: "If p : q = 2 : 9 and q : r = 9 : 7, find p : q : r. <span class='zh'>(合并连比)</span>",
+    options: ["2 : 9 : 7", "2 : 7 : 9", "9 : 2 : 7", "14 : 9 : 7"], answerIndex: 0,
+    hints: ["The common term q is already 9 in both ratios."],
+    explanation: "Since q = 9 in both, p : q : r = 2 : 9 : 7. <span class='zh'>(公共项 q 相同，直接合并。)</span>" },
+  { id: 28, subtopic: "4.4", isWordProblem: false,
+    prompt: "If x : y = 2 : 5 and y : z = 3 : 2, find x : y : z. <span class='zh'>(合并连比)</span>",
+    options: ["6 : 15 : 10", "2 : 15 : 2", "6 : 5 : 10", "3 : 15 : 10"], answerIndex: 0,
+    hints: ["LCM of 5 and 3 is 15.", "x:y = 6:15 and y:z = 15:10."],
+    explanation: "x : y : z = 6 : 15 : 10. <span class='zh'>(将公共项 y 通分为 15。)</span>" },
+  { id: 29, subtopic: "4.4", isWordProblem: false,
+    prompt: "If a : b = 1 : 2 and b : c = 4 : 5, find a : b : c. <span class='zh'>(合并连比)</span>",
+    options: ["2 : 4 : 5", "1 : 4 : 5", "4 : 8 : 5", "2 : 4 : 10"], answerIndex: 0,
+    hints: ["Multiply a:b by 2 so b = 4 → 2 : 4."],
+    explanation: "a : b : c = 2 : 4 : 5. <span class='zh'>(将 a:b 乘以2使 b = 4。)</span>" },
+  { id: 30, subtopic: "4.4", isWordProblem: false,
+    prompt: "If m : n = 3 : 4 and n : p = 6 : 5, find m : n : p. <span class='zh'>(合并连比)</span>",
+    options: ["9 : 12 : 10", "6 : 12 : 10", "9 : 12 : 5", "3 : 12 : 5"], answerIndex: 0,
+    hints: ["LCM of 4 and 6 is 12.", "m:n = 9:12 and n:p = 12:10."],
+    explanation: "m : n : p = 9 : 12 : 10. <span class='zh'>(将公共项 n 统一为 12。)</span>" },
+  { id: 31, subtopic: "4.4", isWordProblem: false,
+    prompt: "Given x : y = 2 : 3 and y : z = 5 : 4, find x : z. <span class='zh'>(求 x : z)</span>",
+    options: ["5 : 6", "10 : 15", "2 : 4", "6 : 5"], answerIndex: 0,
+    hints: ["Combine: x:y:z = 10 : 15 : 12.", "Simplify x:z = 10 : 12."],
+    explanation: "10 : 12 = 5 : 6. <span class='zh'>(x:y:z = 10:15:12，故 x:z = 5:6。)</span>" },
+  { id: 32, subtopic: "4.4", isWordProblem: false,
+    prompt: "Given a : b : c = 2 : 3 : 5 and sum is 50, find b. <span class='zh'>(按比分配求 b)</span>",
+    options: ["15", "10", "25", "20"], answerIndex: 0,
+    hints: ["Total parts = 2 + 3 + 5 = 10.", "1 part = 50 ÷ 10 = 5; b = 3 × 5."],
+    explanation: "b = 3 × 5 = 15. <span class='zh'>(1份 = 5，b = 15。)</span>" },
+  { id: 33, subtopic: "4.4", isWordProblem: false,
+    prompt: "Six cartons of juice cost RM12.25. Price for 24 cartons? <span class='zh'>(求24盒果汁价格)</span>",
+    options: ["RM49.00", "RM36.75", "RM48.00", "RM50.00"], answerIndex: 0,
+    hints: ["24 ÷ 6 = 4.", "Multiply RM12.25 × 4."],
+    explanation: "4 × RM12.25 = RM49.00. <span class='zh'>(24盒是6盒的4倍。)</span>" },
+
+  // --- Subtopic 4.5 Percentages & Ratios (Q34–Q40) ---
+  { id: 34, subtopic: "4.5", isWordProblem: false,
+    prompt: "Express the ratio 2 : 8 as a percentage. <span class='zh'>(将 2:8 化为百分比)</span>",
+    options: ["25%", "20%", "40%", "80%"], answerIndex: 0,
+    hints: ["2 / 8 = 1 / 4.", "Multiply by 100%."],
+    explanation: "(2/8) × 100% = 25%. <span class='zh'>(2/8 = 25%。)</span>" },
+  { id: 35, subtopic: "4.5", isWordProblem: false,
+    prompt: "Puan Jorana has RM300 and spends RM15. What % does she spend? <span class='zh'>(求花费百分比)</span>",
+    options: ["5%", "10%", "15%", "20%"], answerIndex: 0,
+    hints: ["(15 / 300) × 100%."],
+    explanation: "15/300 = 1/20 = 5%. <span class='zh'>(花费了 5%。)</span>" },
+  { id: 36, subtopic: "4.5", isWordProblem: false,
+    prompt: "Express 35% as a ratio in simplest form. <span class='zh'>(将 35% 化为最简比)</span>",
+    options: ["7 : 20", "35 : 10", "7 : 10", "3 : 5"], answerIndex: 0,
+    hints: ["35% = 35 : 100.", "Divide both by 5."],
+    explanation: "35 : 100 = 7 : 20. <span class='zh'>(除以5得 7 : 20。)</span>" },
+  { id: 37, subtopic: "4.5", isWordProblem: false,
+    prompt: "If shaded : unshaded squares is 3 : 2, what % is shaded? <span class='zh'>(求阴影部分百分比)</span>",
+    options: ["60%", "40%", "30%", "75%"], answerIndex: 0,
+    hints: ["Total parts = 3 + 2 = 5.", "(3 / 5) × 100%."],
+    explanation: "3/5 = 60%. <span class='zh'>(总份数为5，阴影占 3/5 = 60%。)</span>" },
+  { id: 38, subtopic: "4.5", isWordProblem: false,
+    prompt: "Convert 0.45 to a percentage. <span class='zh'>(将 0.45 化为百分比)</span>",
+    options: ["45%", "4.5%", "450%", "0.45%"], answerIndex: 0,
+    hints: ["Multiply 0.45 × 100%."],
+    explanation: "0.45 × 100% = 45%. <span class='zh'>(小数点向右移两位。)</span>" },
+  { id: 39, subtopic: "4.5", isWordProblem: false,
+    prompt: "A shirt is RM85, sold at RM57.80. What % of the original price is RM57.80? <span class='zh'>(求现价占原价百分比)</span>",
+    options: ["68%", "32%", "65%", "72%"], answerIndex: 0,
+    hints: ["(57.80 / 85) × 100%."],
+    explanation: "57.80 ÷ 85 = 0.68 = 68%. <span class='zh'>(售价是原价的 68%。)</span>" },
+  { id: 40, subtopic: "4.5", isWordProblem: false,
+    prompt: "From Q39 (RM85 sold at RM57.80), what is the actual percentage discount? <span class='zh'>(求实际折扣百分比)</span>",
+    options: ["32%", "68%", "27%", "35%"], answerIndex: 0,
+    hints: ["Discount % = 100% − 68%."],
+    explanation: "100% − 68% = 32%. <span class='zh'>(折扣为 32%。)</span>" },
+
+  // --- 20 MULTI-STEP WORD PROBLEMS (Q41–Q60) ---
+  { id: 41, subtopic: "Word", isWordProblem: true,
+    prompt: "Anis uses 8 cups of flour for 60 biscuits. How many cups for 15 biscuits? <span class='zh'>(求15块饼干所需面粉)</span>",
+    options: ["2 cups", "3 cups", "4 cups", "1.5 cups"], answerIndex: 0,
+    hints: ["60 ÷ 15 = 4 (15 is 1/4 of 60).", "Compute 8 ÷ 4."],
+    explanation: "8 ÷ 4 = 2 cups. <span class='zh'>(15块是60块的1/4，需2杯面粉。)</span>" },
+  { id: 42, subtopic: "Word", isWordProblem: true,
+    prompt: "USD 1 = RM3.90. Ahmad gives RM200 and gets RM5 change. How many USD does he receive? <span class='zh'>(求兑换美元数)</span>",
+    options: ["USD 50", "USD 45", "USD 52", "USD 60"], answerIndex: 0,
+    hints: ["Amount spent = RM200 − RM5 = RM195.", "Divide 195 ÷ 3.90."],
+    explanation: "195 ÷ 3.90 = USD 50. <span class='zh'>(实际支付 RM195，可换 50 美元。)</span>" },
+  { id: 43, subtopic: "Word", isWordProblem: true,
+    prompt: "Snail capture-recapture: 24 marked &amp; released; later 30 recaptured with 5 marked. Estimate population. <span class='zh'>(标志重捕法估算总数)</span>",
+    options: ["144 snails", "120 snails", "150 snails", "180 snails"], answerIndex: 0,
+    hints: ["Set up proportion: 24 / N = 5 / 30.", "Cross-multiply: 5N = 720."],
+    explanation: "N = 720 ÷ 5 = 144 snails. <span class='zh'>(估算蜗牛总数为 144 只。)</span>" },
+  { id: 44, subtopic: "Word", isWordProblem: true,
+    prompt: "Ben rents a 2-room apt (RM450/mo, 1 mo deposit); Farid rents a 3-room apt (RM550/mo, 2 mo deposit). Ratio of Ben's to Farid's initial payment? <span class='zh'>(求初始付款比)</span>",
+    options: ["6 : 11", "9 : 11", "4 : 11", "3 : 5"], answerIndex: 0,
+    hints: ["Ben initial = 450 × 2 = RM900.", "Farid initial = 550 × 3 = RM1650.", "Simplify 900 : 1650 (divide by 150)."],
+    explanation: "900 : 1650 = 6 : 11. <span class='zh'>(900 : 1650 约简为 6 : 11。)</span>" },
+  { id: 45, subtopic: "Word", isWordProblem: true,
+    prompt: "Ben's salary is RM3750, rent RM450. What % of salary is rent? <span class='zh'>(求房租占薪水百分比)</span>",
+    options: ["12%", "10%", "15%", "11%"], answerIndex: 0,
+    hints: ["(450 / 3750) × 100%."],
+    explanation: "450 ÷ 3750 = 0.12 = 12%. <span class='zh'>(房租占 12%。)</span>" },
+  { id: 46, subtopic: "Word", isWordProblem: true,
+    prompt: "Farid's salary is RM5000, rent RM550. What % of salary is rent? <span class='zh'>(求房租占薪水百分比)</span>",
+    options: ["11%", "12%", "10%", "13%"], answerIndex: 0,
+    hints: ["(550 / 5000) × 100%."],
+    explanation: "550 ÷ 5000 = 0.11 = 11%. <span class='zh'>(房租占 11%。)</span>" },
+  { id: 47, subtopic: "Word", isWordProblem: true,
+    prompt: "A bus has 40 passengers. 8 get off, 18 get on. Ratio of initial to final passengers? <span class='zh'>(求前后乘客比)</span>",
+    options: ["4 : 5", "5 : 4", "2 : 3", "4 : 6"], answerIndex: 0,
+    hints: ["Final passengers = 40 − 8 + 18 = 50.", "Simplify 40 : 50."],
+    explanation: "40 : 50 = 4 : 5. <span class='zh'>(最后有50人，比值为 4 : 5。)</span>" },
+  { id: 48, subtopic: "Word", isWordProblem: true,
+    prompt: "Bookshop sells a RM25 book at 30% discount; online sells a RM20 book at 15% discount. Which is cheaper and by how much? <span class='zh'>(比较哪家更便宜)</span>",
+    options: ["Online (RM17.00 vs RM17.50, cheaper by RM0.50)", "Bookshop (RM17.00 vs RM17.50, cheaper by RM0.50)", "Online (cheaper by RM1.00)", "Same price"], answerIndex: 0,
+    hints: ["Bookshop = 25 × 0.70 = RM17.50.", "Online = 20 × 0.85 = RM17.00."],
+    explanation: "Online is cheaper by RM0.50 (RM17.00 vs RM17.50). <span class='zh'>(网购便宜 RM0.50。)</span>" },
+  { id: 49, subtopic: "Word", isWordProblem: true,
+    prompt: "Group P (Chong:Rahim:Hassan = 5:4:7) total score = 144. Find Rahim's score. <span class='zh'>(求拉欣得分)</span>",
+    options: ["36", "45", "63", "32"], answerIndex: 0,
+    hints: ["Total parts = 5 + 4 + 7 = 16.", "1 part = 144 ÷ 16 = 9; Rahim = 4 × 9."],
+    explanation: "Rahim's score = 4 × 9 = 36. <span class='zh'>(1份 = 9，拉欣 4×9 = 36。)</span>" },
+  { id: 50, subtopic: "Word", isWordProblem: true,
+    prompt: "Group Q (Nurin:Bala:Shanthy = 3:2:1) total score = 168. Find Bala's score. <span class='zh'>(求巴拉得分)</span>",
+    options: ["56", "28", "84", "48"], answerIndex: 0,
+    hints: ["Total parts = 3 + 2 + 1 = 6.", "1 part = 168 ÷ 6 = 28; Bala = 2 × 28."],
+    explanation: "Bala's score = 2 × 28 = 56. <span class='zh'>(1份 = 28，巴拉 2×28 = 56。)</span>" },
+  { id: 51, subtopic: "Word", isWordProblem: true,
+    prompt: "Using Q49 (Hassan = 7×9 = 63) &amp; Q50 (Bala = 56), find the ratio of Hassan's score to Bala's score. <span class='zh'>(求哈山与巴拉得分比)</span>",
+    options: ["9 : 8", "8 : 9", "7 : 6", "3 : 2"], answerIndex: 0,
+    hints: ["Simplify 63 : 56 by dividing by 7."],
+    explanation: "63 : 56 = 9 : 8. <span class='zh'>(除以 7 得 9 : 8。)</span>" },
+  { id: 52, subtopic: "Word", isWordProblem: true,
+    prompt: "Using Q49 &amp; Q50, who got the highest score overall and what is it? <span class='zh'>(谁总分最高？)</span>",
+    options: ["Nurin (84)", "Hassan (63)", "Bala (56)", "Chong (45)"], answerIndex: 0,
+    hints: ["Group P max: Hassan = 7 × 9 = 63.", "Group Q max: Nurin = 3 × 28 = 84."],
+    explanation: "Nurin has the highest score overall: 84. <span class='zh'>(Nurin 得分最高，为 84 分。)</span>" },
+  { id: 53, subtopic: "Word", isWordProblem: true,
+    prompt: "Atong is 1.55 m tall with a 0.93 m shadow. A tree casts a 6 m shadow. Find the tree height. <span class='zh'>(利用影子比例求树高)</span>",
+    options: ["10 m", "9 m", "12 m", "8.5 m"], answerIndex: 0,
+    hints: ["h / 6 = 1.55 / 0.93.", "Compute (1.55 × 6) ÷ 0.93 = 9.3 ÷ 0.93."],
+    explanation: "h = 9.3 ÷ 0.93 = 10 m. <span class='zh'>(树高为 10 米。)</span>" },
+  { id: 54, subtopic: "Word", isWordProblem: true,
+    prompt: "Petrol price changed from RM1.75/L to RM1.60/L. How much is saved on 40 litres? <span class='zh'>(求40升汽油节省金额)</span>",
+    options: ["RM6.00", "RM4.00", "RM8.00", "RM5.50"], answerIndex: 0,
+    hints: ["Saving per litre = 1.75 − 1.60 = RM0.15.", "Multiply 0.15 × 40."],
+    explanation: "40 × RM0.15 = RM6.00. <span class='zh'>(共节省 RM6.00。)</span>" },
+  { id: 55, subtopic: "Word", isWordProblem: true,
+    prompt: "Divide RM240 among Ali, Bala, and Chong in the ratio 2 : 3 : 5. How much does Chong get? <span class='zh'>(求 Chong 分得金额)</span>",
+    options: ["RM120", "RM72", "RM48", "RM100"], answerIndex: 0,
+    hints: ["Total parts = 2 + 3 + 5 = 10.", "Chong gets 5/10 = 1/2 of RM240."],
+    explanation: "Chong gets RM120. <span class='zh'>(Chong 占一半，得 RM120。)</span>" },
+  { id: 56, subtopic: "Word", isWordProblem: true,
+    prompt: "A map has scale 1 cm : 5 km. Two towns are 4.5 cm apart on the map. Actual distance? <span class='zh'>(求实际距离)</span>",
+    options: ["22.5 km", "20 km", "25 km", "18 km"], answerIndex: 0,
+    hints: ["Multiply 4.5 × 5 km."],
+    explanation: "4.5 × 5 = 22.5 km. <span class='zh'>(实际距离 22.5 公里。)</span>" },
+  { id: 57, subtopic: "Word", isWordProblem: true,
+    prompt: "A car uses 8 L of petrol for 100 km. How many litres for 250 km? <span class='zh'>(求250公里耗油量)</span>",
+    options: ["20 L", "16 L", "24 L", "18 L"], answerIndex: 0,
+    hints: ["250 km is 2.5 × 100 km.", "Multiply 8 × 2.5."],
+    explanation: "8 × 2.5 = 20 L. <span class='zh'>(需要 20 升汽油。)</span>" },
+  { id: 58, subtopic: "Word", isWordProblem: true,
+    prompt: "A jacket originally costs RM120. After a 25% discount, what is the selling price? <span class='zh'>(求折后售价)</span>",
+    options: ["RM90", "RM95", "RM85", "RM100"], answerIndex: 0,
+    hints: ["Discount = 25% of 120 = RM30.", "Selling price = 120 − 30."],
+    explanation: "RM120 − RM30 = RM90. <span class='zh'>(折后价 RM90。)</span>" },
+  { id: 59, subtopic: "Word", isWordProblem: true,
+    prompt: "Two numbers are in the ratio 3 : 7 and their difference is 24. Find the larger number. <span class='zh'>(已知比与差求较大数)</span>",
+    options: ["42", "36", "48", "56"], answerIndex: 0,
+    hints: ["Difference in parts = 7 − 3 = 4 parts.", "1 part = 24 ÷ 4 = 6; larger = 7 × 6."],
+    explanation: "Larger number = 7 × 6 = 42. <span class='zh'>(较大数为 42。)</span>" },
+  { id: 60, subtopic: "Word", isWordProblem: true,
+    prompt: "A recipe needs sugar and flour in ratio 2 : 5. If 350 g of flour is used, how much sugar is needed? <span class='zh'>(求所需糖的质量)</span>",
+    options: ["140 g", "120 g", "150 g", "175 g"], answerIndex: 0,
+    hints: ["5 parts = 350 g → 1 part = 70 g.", "Sugar = 2 × 70 g."],
+    explanation: "2 × 70 = 140 g. <span class='zh'>(需要 140 克糖。)</span>" }
+];
+
+// ============================================================
+// STICKERS (6 Inline SVG Badges)
+// ============================================================
+const STICKERS = [
+  { id: "first", title: "First Step (初次尝试)", desc: "Answer 1 question correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><path d="M24 12l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#4f46e5"/>`,
+    check: (s, st) => st.correct >= 1 },
+  { id: "streak5", title: "Streak 5 (五连胜)", desc: "Reach a streak of 5",
+    svg: `<circle cx="24" cy="24" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><path d="M26 11L14 26h9l-2 11 13-15h-9l1-11z" fill="#d97706"/>`,
+    check: (s, st) => s.bestStreak >= 5 },
+  { id: "ratio", title: "Ratio Ranger (比值游侠)", desc: "Answer 10 questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><rect x="13" y="19" width="22" height="10" rx="5" fill="#4f46e5"/>`,
+    check: (s, st) => st.correct >= 10 },
+  { id: "prop", title: "Proportion Pro (比例专家)", desc: "Answer 25 questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">=</text>`,
+    check: (s, st) => st.correct >= 25 },
+  { id: "word", title: "Word Problem Ace (应用题高手)", desc: "Solve 5 word problems correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/><path d="M16 24l6 6 10-12" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    check: (s, st) => st.wordCorrect >= 5 },
+  { id: "champ", title: "Chapter Champion (章节冠军)", desc: "Answer 50+ questions correctly",
+    svg: `<circle cx="24" cy="24" r="20" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/><path d="M14 30l3-12 7 6 7-6 3 12H14z" fill="#6d28d9"/>`,
+    check: (s, st) => st.correct >= 50 }
+];
+
+// ============================================================
+// BUILD 10x10 SHADED GRID SVG
+// ============================================================
+(function buildHundredGrid() {
+  const svg = document.getElementById("hundredGridSvg");
+  let html = "";
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 10; c++) {
+      const idx = r * 10 + c;
+      const shaded = idx < 25;
+      html += `<rect x="${10 + c * 12}" y="${10 + r * 12}" width="11" height="11" rx="2" fill="${shaded ? "#4f46e5" : "#e2e8f0"}"/>`;
+    }
+  }
+  svg.innerHTML = html;
+})();
+
+// ============================================================
+// MATH HELPERS & INTERACTIVE MINI-WIDGETS
+// ============================================================
+function gcd(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b !== 0) { const t = b; b = a % b; a = t; }
+  return a;
+}
+
+function runRatioSimplifier() {
+  const a = parseInt(document.getElementById("rsA").value, 10);
+  const b = parseInt(document.getElementById("rsB").value, 10);
+  const cRaw = document.getElementById("rsC").value.trim();
+  const out = document.getElementById("rsOutput");
+  const nums = [a, b];
+  if (cRaw !== "") {
+    const c = parseInt(cRaw, 10);
+    if (!isNaN(c) && c > 0) nums.push(c);
+  }
+  if (nums.some(x => isNaN(x) || x <= 0)) {
+    out.innerHTML = `<span style="color:var(--rose);font-weight:700;">Please enter positive integers.</span>`;
+    return;
+  }
+  const g = nums.reduce((acc, v) => gcd(acc, v));
+  const simplified = nums.map(v => v / g);
+  out.innerHTML = `
+    <div><strong>Original:</strong> <code>${nums.join(" : ")}</code></div>
+    <div><strong>GCD <span class="zh">(最大公因数)</span>:</strong> <code>${g}</code></div>
+    <div><strong>Step-by-step:</strong> <code>${nums.map(v => `${v}÷${g}`).join(" : ")}</code></div>
+    <div><strong>Simplified Ratio <span class="zh">(最简比)</span>:</strong> <span class="badge" style="font-size:0.9rem;">${simplified.join(" : ")}</span></div>
+  `;
+}
+
+function runProportionSolver() {
+  const a = parseFloat(document.getElementById("psA").value);
+  const b = parseFloat(document.getElementById("psB").value);
+  const c = parseFloat(document.getElementById("psC").value);
+  const out = document.getElementById("psOutput");
+  if ([a, b, c].some(isNaN) || a === 0) {
+    out.innerHTML = `<span style="color:var(--rose);font-weight:700;">Please enter valid numbers (a cannot be 0).</span>`;
+    return;
+  }
+  const bc = +(b * c).toFixed(4);
+  const x = +((b * c) / a).toFixed(4);
+  out.innerHTML = `
+    <div><strong>Equation:</strong> <code>${a} / ${b} = ${c} / x</code></div>
+    <div><strong>Cross-multiply <span class="zh">(交叉相乘)</span>:</strong> <code>${a} · x = ${b} · ${c} = ${bc}</code></div>
+    <div><strong>Divide by ${a}:</strong> <code>x = ${bc} / ${a}</code> = <span class="badge teal" style="font-size:0.92rem;">x = ${x}</span></div>
+  `;
+}
+
+// ============================================================
+// WEB AUDIO API SOUND
+// ============================================================
+function playChime(isCorrect) {
+  if (!state.settings.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(isCorrect ? 660 : 280, ctx.currentTime);
+    if (isCorrect) osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.24);
+  } catch (e) {}
+}
+
+// ============================================================
+// PERSISTENT STATE
+// ============================================================
+const STORAGE_KEY = "f1_ch4_ratios_rates_proportions_v1";
+const defaultState = {
+  answers: {},
+  hintLevel: {},
+  mistakes: {},
+  streak: 0,
+  bestStreak: 0,
+  settings: { bilingual: true, dark: false, sound: false }
+};
+let state = loadState();
+let nav = { quizFilter: "all", quizIndex: 0, wordIndex: 0, sessionIds: null };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    const p = JSON.parse(raw);
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getStats() {
+  const ids = Object.keys(state.answers).map(Number);
+  const answered = ids.length;
+  const correct = ids.filter(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    return q && state.answers[id] === q.answerIndex;
+  }).length;
+  const qAnswered = QUESTIONS.filter(q => !q.isWordProblem && state.answers[q.id] !== undefined).length;
+  const qCorrect = QUESTIONS.filter(q => !q.isWordProblem && state.answers[q.id] === q.answerIndex).length;
+  const wordCorrect = QUESTIONS.filter(q => q.isWordProblem && state.answers[q.id] === q.answerIndex).length;
+  return { answered, correct, qAnswered, qCorrect, wordCorrect };
+}
+
+function applySettings() {
+  document.body.classList.toggle("hide-zh", !state.settings.bilingual);
+  document.body.classList.toggle("dark", state.settings.dark);
+  document.getElementById("optBilingual").checked = state.settings.bilingual;
+  document.getElementById("optDark").checked = state.settings.dark;
+  document.getElementById("optSound").checked = state.settings.sound;
+}
+
+function updateHeaderAndStats() {
+  const st = getStats();
+  const activeMistakes = Object.values(state.mistakes).filter(m => !m.mastered).length;
+  document.getElementById("headerStreak").textContent = `Streak: ${state.streak}`;
+  document.getElementById("headerScore").textContent = `Score: ${st.correct} / ${st.answered}`;
+  document.getElementById("mistakeBadge").textContent = activeMistakes;
+  document.getElementById("qBarScore").textContent = st.qCorrect;
+  document.getElementById("qBarAnswered").textContent = st.qAnswered;
+  document.getElementById("qBarRemaining").textContent = 40 - st.qAnswered;
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Current Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${state.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-card"><div class="stat-val">${st.answered}</div><div class="stat-lbl">Total Answered</div></div>
+    <div class="stat-card"><div class="stat-val">${st.correct}</div><div class="stat-lbl">Total Correct</div></div>
+  `;
+
+  document.getElementById("stickerGrid").innerHTML = STICKERS.map(sk => {
+    const ok = sk.check(state, st);
+    return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+      <svg width="48" height="48" viewBox="0 0 48 48" style="flex-shrink:0;">${sk.svg}</svg>
+      <div class="sticker-info">
+        <h4>${sk.title}</h4>
+        <p>${sk.desc}</p>
+        <span class="badge ${ok ? "emerald" : ""}" style="margin-top:4px;">${ok ? "Unlocked" : "Locked"}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ============================================================
+// QUESTION RENDERER
+// ============================================================
+function getQuizPool() {
+  if (nav.sessionIds) return nav.sessionIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  const base = QUESTIONS.filter(q => !q.isWordProblem);
+  return nav.quizFilter === "all" ? base : base.filter(q => q.subtopic === nav.quizFilter);
+}
+function getWordPool() { return QUESTIONS.filter(q => q.isWordProblem); }
+
+function renderCard(containerId, pool, indexKey, counterId, answeredId, fillId, isQuizTab) {
+  const el = document.getElementById(containerId);
+  if (!pool.length) return;
+  if (nav[indexKey] >= pool.length) nav[indexKey] = 0;
+  if (nav[indexKey] < 0) nav[indexKey] = pool.length - 1;
+
+  const q = pool[nav[indexKey]];
+  const chosen = state.answers[q.id];
+  const isAnswered = chosen !== undefined;
+  const shownHints = state.hintLevel[q.id] || 0;
+  const totalHints = q.hints.length;
+  const poolAnswered = pool.filter(x => state.answers[x.id] !== undefined).length;
+
+  document.getElementById(counterId).textContent = `${isQuizTab ? "Question" : "Word Problem"} ${nav[indexKey] + 1} of ${pool.length}`;
+  document.getElementById(answeredId).textContent = `${poolAnswered} answered`;
+  document.getElementById(fillId).style.width = `${Math.round(((nav[indexKey] + 1) / pool.length) * 100)}%`;
+
+  if (isQuizTab) {
+    const banner = document.getElementById("sessionBanner");
+    banner.style.display = nav.sessionIds ? "flex" : "none";
+    if (nav.sessionIds) {
+      const sCorrect = pool.filter(x => state.answers[x.id] === x.answerIndex).length;
+      document.getElementById("sessionBannerText").textContent = poolAnswered === pool.length
+        ? `Session Complete! Score: ${sCorrect} / ${pool.length}`
+        : `Random 5-Q Session: ${poolAnswered} / ${pool.length} answered`;
+    }
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (isAnswered) {
+      if (idx === q.answerIndex) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span>
+    </button>`;
+  }).join("");
+
+  const hintsHtml = q.hints.slice(0, shownHints).map(h => `<div class="hint-step">${h}</div>`).join("");
+  const allShown = shownHints >= totalHints;
+  const fbClass = isAnswered ? (chosen === q.answerIndex ? "feedback show correct" : "feedback show wrong") : "feedback";
+  const fbText = isAnswered
+    ? (chosen === q.answerIndex
+        ? `<strong>Correct!</strong> ${q.explanation}`
+        : `<strong>Not quite.</strong> Answer: <strong>${letters[q.answerIndex]}. ${q.options[q.answerIndex]}</strong>. ${q.explanation}`)
+    : "";
+
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="badge">${q.subtopic}</span>
+      <span class="badge ${q.isWordProblem ? "teal" : "amber"}">${q.isWordProblem ? "Word Problem" : "Quiz"}</span>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);font-weight:700;">Q${q.id}</span>
+    </div>
+    <div class="q-text">${q.prompt}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="hint-panel">
+      <div class="hint-controls">
+        <button class="btn btn-hint" id="${containerId}-nextHint" ${allShown ? "disabled" : ""}>
+          ${allShown ? "All Hints Shown" : "Show Next Hint (+1 Step)"}
+        </button>
+        <button class="btn btn-secondary" id="${containerId}-resetHint" ${shownHints === 0 ? "disabled" : ""}>
+          Reset Hints <span class="zh">(重置提示)</span>
+        </button>
+        <span class="hint-counter">Hint ${shownHints} / ${totalHints}</span>
+      </div>
+      ${shownHints > 0 ? `<div class="hint-list">${hintsHtml}</div>` : `<div class="tip-note">Click <strong>Show Next Hint (+1 Step)</strong> to reveal one step at a time.</div>`}
+    </div>
+    <div class="${fbClass}">${fbText}</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="${containerId}-prev">← Previous</button>
+      <button class="btn btn-primary" id="${containerId}-next">Next →</button>
+    </div>
+  `;
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const isRight = idx === q.answerIndex;
+      state.answers[q.id] = idx;
+      if (isRight) {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        if (state.mistakes[q.id]) state.mistakes[q.id].mastered = true;
+      } else {
+        state.streak = 0;
+        state.mistakes[q.id] = { wrongIdx: idx, mastered: false };
+      }
+      playChime(isRight);
+      saveState();
+      renderAll();
+    });
+  });
+
+  const nextHint = document.getElementById(`${containerId}-nextHint`);
+  if (nextHint) nextHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = Math.min((state.hintLevel[q.id] || 0) + 1, totalHints);
+    saveState();
+    renderAll();
+  });
+  const resetHint = document.getElementById(`${containerId}-resetHint`);
+  if (resetHint) resetHint.addEventListener("click", () => {
+    state.hintLevel[q.id] = 0;
+    saveState();
+    renderAll();
+  });
+  document.getElementById(`${containerId}-prev`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] - 1 + pool.length) % pool.length;
+    renderAll();
+  });
+  document.getElementById(`${containerId}-next`).addEventListener("click", () => {
+    nav[indexKey] = (nav[indexKey] + 1) % pool.length;
+    renderAll();
+  });
+}
+
+// ============================================================
+// MISTAKES NOTEBOOK
+// ============================================================
+function renderMistakes() {
+  const el = document.getElementById("mistakesList");
+  const ids = Object.keys(state.mistakes).map(Number);
+  if (!ids.length) {
+    el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--text-muted);">No mistakes recorded yet! Great work!</div>`;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  el.innerHTML = ids.map(id => {
+    const q = QUESTIONS.find(x => x.id === id);
+    const m = state.mistakes[id];
+    if (!q || !m) return "";
+    return `<div class="mistake-card ${m.mastered ? "mastered" : ""}">
+      <div class="q-meta">
+        <span class="badge">${q.subtopic}</span>
+        <span class="badge ${m.mastered ? "emerald" : "rose"}">${m.mastered ? "Mastered (已掌握)" : "Needs Review (待重做)"}</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">Q${q.id}</span>
+      </div>
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">${q.prompt}</div>
+      <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:10px;">
+        Wrong choice: <strong>${letters[m.wrongIdx]}. ${q.options[m.wrongIdx]}</strong>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" data-retry="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Retry <span class="zh">(重做)</span></button>
+        <button class="btn btn-secondary" data-clear="${q.id}" style="padding:6px 12px;font-size:0.82rem;">Clear Mistake <span class="zh">(清除)</span></button>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-retry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.retry);
+      const q = QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      delete state.answers[id];
+      state.hintLevel[id] = 0;
+      saveState();
+      if (q.isWordProblem) {
+        switchTab("word");
+        nav.wordIndex = getWordPool().findIndex(x => x.id === id);
+      } else {
+        nav.sessionIds = null;
+        nav.quizFilter = "all";
+        document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        switchTab("quiz");
+        nav.quizIndex = getQuizPool().findIndex(x => x.id === id);
+      }
+      renderAll();
+    });
+  });
+
+  el.querySelectorAll("[data-clear]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      delete state.mistakes[Number(btn.dataset.clear)];
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `tab-${tabName}`));
+}
+
+function renderAll() {
+  applySettings();
+  updateHeaderAndStats();
+  renderCard("quizCard", getQuizPool(), "quizIndex", "quizCounter", "quizAnsweredMeta", "quizProgressFill", true);
+  renderCard("wordCard", getWordPool(), "wordIndex", "wordCounter", "wordAnsweredMeta", "wordProgressFill", false);
+  renderMistakes();
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+document.querySelectorAll("#quizFilters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    nav.sessionIds = null;
+    document.querySelectorAll("#quizFilters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    nav.quizFilter = btn.dataset.filter;
+    nav.quizIndex = 0;
+    renderAll();
+  });
+});
+
+document.getElementById("startSessionBtn").addEventListener("click", () => {
+  const pool = QUESTIONS.filter(q => !q.isWordProblem).map(q => q.id);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  nav.sessionIds = pool.slice(0, 5);
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("exitSessionBtn").addEventListener("click", () => {
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  renderAll();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  QUESTIONS.filter(q => !q.isWordProblem).forEach(q => {
+    delete state.answers[q.id];
+    delete state.hintLevel[q.id];
+  });
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  saveState();
+  renderAll();
+});
+document.getElementById("clearMasteredBtn").addEventListener("click", () => {
+  Object.keys(state.mistakes).forEach(id => {
+    if (state.mistakes[id].mastered) delete state.mistakes[id];
+  });
+  saveState();
+  renderAll();
+});
+
+// Mini-widgets
+document.getElementById("rsBtn").addEventListener("click", runRatioSimplifier);
+document.getElementById("psBtn").addEventListener("click", runProportionSolver);
+
+// Settings
+document.getElementById("optBilingual").addEventListener("change", e => {
+  state.settings.bilingual = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optDark").addEventListener("change", e => {
+  state.settings.dark = e.target.checked; saveState(); applySettings();
+});
+document.getElementById("optSound").addEventListener("change", e => {
+  state.settings.sound = e.target.checked; saveState();
+});
+
+// Custom Reset Modal
+const modal = document.getElementById("confirmModal");
+document.getElementById("openResetModalBtn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modalConfirm").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(defaultState));
+  nav.sessionIds = null;
+  nav.quizIndex = 0;
+  nav.wordIndex = 0;
+  saveState();
+  modal.classList.remove("open");
+  renderAll();
+});
+
+// Init
+runRatioSimplifier();
+runProportionSolver();
+renderAll();
+</script>
+</body>
+</html>
