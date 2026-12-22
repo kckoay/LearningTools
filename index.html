@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LearningTools — Form 1 Mathematics</title>
+  <title>LearningTools — Interactive Study Hub</title>
   <style>
     :root {
       --bg: #f4f7fb;
       --surface: #ffffff;
+      --surface-alt: #f8fafc;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --accent-green: #10b981;
       --accent-purple: #7c3aed;
+      --accent-amber: #d97706;
+      --accent-teal: #0f766e;
       --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       --radius: 16px;
     }
@@ -27,22 +31,22 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 56px;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .badge {
@@ -59,7 +63,7 @@
     }
 
     h1 {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
@@ -70,19 +74,63 @@
       font-size: 0.98rem;
     }
 
+    /* Breadcrumb navigation */
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+    }
+
+    .crumb-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .crumb-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .crumb-current {
+      color: var(--text);
+      font-weight: 700;
+      padding: 4px 6px;
+    }
+
+    .crumb-sep {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .section-title {
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--muted);
-      margin: 24px 0 12px;
+      margin: 8px 0 14px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 16px;
     }
 
@@ -97,7 +145,10 @@
       color: inherit;
       box-shadow: var(--shadow);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      min-height: 150px;
+      min-height: 152px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
     }
 
     .card:hover,
@@ -112,14 +163,27 @@
       transform: scale(0.98);
     }
 
+    .card.locked {
+      opacity: 0.72;
+      cursor: default;
+      background: var(--surface-alt);
+    }
+
+    .card.locked:hover {
+      transform: none;
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
+      width: 100%;
     }
 
-    .chapter-pill {
+    .pill {
       font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 10px;
@@ -130,6 +194,9 @@
     .pill-blue { background: var(--primary); }
     .pill-purple { background: var(--accent-purple); }
     .pill-green { background: var(--accent-green); }
+    .pill-amber { background: var(--accent-amber); }
+    .pill-teal { background: var(--accent-teal); }
+    .pill-muted { background: #94a3b8; }
 
     .arrow {
       font-size: 1.2rem;
@@ -138,7 +205,7 @@
     }
 
     .card h2 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -158,17 +225,15 @@
       color: var(--primary);
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
+      width: 100%;
     }
 
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 0.84rem;
+    .card.locked .card-meta {
       color: var(--muted);
     }
 
-    /* Tip for iPad/Phone users */
     .tip {
       margin-top: 28px;
       background: #eff6ff;
@@ -178,46 +243,370 @@
       font-size: 0.88rem;
       color: #1e40af;
     }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="badge">Interactive Study Hub</div>
-      <h1>Form 1 Mathematics</h1>
-      <p>Tap a chapter below to start studying with visual summaries, quizzes, and step-by-step hints.</p>
+      <h1 id="hubTitle">LearningTools Study Hub</h1>
+      <p id="hubSubtitle">Select a Year, Subject, and Chapter to launch an offline study app.</p>
     </header>
 
-    <div class="section-title">📚 Chapters</div>
-    <div class="grid">
-      <a class="card" href="./Form%201%20Mathematics/chapter_1_rational_numbers_study_app.html">
-        <div class="card-top">
-          <span class="chapter-pill pill-blue">Chapter 1</span>
-          <span class="arrow">→</span>
-        </div>
-        <h2>Rational Numbers</h2>
-        <p>有理数 — Integers, arithmetic operations, number lines, comparing &amp; ordering, and word problems.</p>
-        <div class="card-meta">Open Study App • Offline Ready</div>
-      </a>
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
 
-      <a class="card" href="./Form%201%20Mathematics/chapter_2_factors_and_multiples_study_app.html">
-        <div class="card-top">
-          <span class="chapter-pill pill-purple">Chapter 2</span>
-          <span class="arrow">→</span>
-        </div>
-        <h2>Factors and Multiples</h2>
-        <p>因数与倍数 — Prime factors, HCF (最大公因数), LCM (最小公倍数), and application word problems.</p>
-        <div class="card-meta">Open Study App • Offline Ready</div>
-      </a>
-    </div>
+    <div class="section-title" id="sectionTitle"></div>
+    <main class="grid" id="grid"></main>
 
     <div class="tip">
       <strong>📱 iPad &amp; Phone Tip:</strong> Open this page in Safari or Chrome, tap <strong>Share → Add to Home Screen</strong> so it opens like a native study app.
     </div>
 
     <footer>
-      LearningTools • Add new chapters anytime by uploading the HTML file and adding a card above.
+      LearningTools • Structure: Year → Subject → Chapter • Offline Ready
     </footer>
   </div>
+
+  <script>
+    const CURRICULUM = {
+      years: [
+        {
+          id: "primary-5",
+          label: "Primary 5",
+          zh: "小学五年级",
+          tag: "KSSR Semakan",
+          colorClass: "pill-muted",
+          desc: "Coming soon — add Primary 5 subjects and chapters when ready.",
+          available: false,
+          subjects: []
+        },
+        {
+          id: "primary-6",
+          label: "Primary 6",
+          zh: "小学六年级",
+          tag: "KSSR Semakan",
+          colorClass: "pill-muted",
+          desc: "Coming soon — add Primary 6 subjects and chapters when ready.",
+          available: false,
+          subjects: []
+        },
+        {
+          id: "form-1",
+          label: "Form 1",
+          zh: "中一",
+          tag: "KSSM • 13 Chapters",
+          colorClass: "pill-blue",
+          desc: "Mathematics ready (Chapters 1–13). Other subjects can be added anytime.",
+          available: true,
+          subjects: [
+            {
+              id: "mathematics",
+              label: "Mathematics",
+              zh: "数学",
+              tag: "13 Chapters Ready",
+              colorClass: "pill-blue",
+              desc: "Rational numbers, factors & multiples, squares/cubes, ratios, algebra, equations, inequalities, geometry, sets & data handling.",
+              available: true,
+              chapters: [
+                {
+                  num: 1,
+                  title: "Rational Numbers",
+                  zh: "有理数",
+                  colorClass: "pill-blue",
+                  desc: "Integers, arithmetic operations, number lines, comparing & ordering, and word problems.",
+                  href: "./Form%201/Mathematics/chapter_1_rational_numbers_study_app.html"
+                },
+                {
+                  num: 2,
+                  title: "Factors and Multiples",
+                  zh: "因数与倍数",
+                  colorClass: "pill-purple",
+                  desc: "Prime factors, HCF (最大公因数), LCM (最小公倍数), and application word problems.",
+                  href: "./Form%201/Mathematics/chapter_2_factors_and_multiples_study_app.html"
+                },
+                {
+                  num: 3,
+                  title: "Squares, Square Roots, Cubes and Cube Roots",
+                  zh: "平方、平方根、立方与立方根",
+                  colorClass: "pill-green",
+                  desc: "Perfect squares & cubes, estimation, order of operations, and real-world word problems.",
+                  href: "./Form%201/Mathematics/chapter_3_squares_square_roots_cubes_and_cube_roots_study_app.html"
+                },
+                {
+                  num: 4,
+                  title: "Ratios, Rates and Proportions",
+                  zh: "比、率与比例",
+                  colorClass: "pill-teal",
+                  desc: "Equivalent ratios, unit rates, sharing in a ratio, direct & inverse proportions.",
+                  href: "./Form%201/Mathematics/chapter_4_ratios_rates_and_proportions_study_app.html"
+                },
+                {
+                  num: 5,
+                  title: "Algebraic Expressions",
+                  zh: "代数式",
+                  colorClass: "pill-amber",
+                  desc: "Variables, coefficients, like & unlike terms, substitution, brackets, and word problems.",
+                  href: "./Form%201/Mathematics/chapter_5_algebraic_expressions_study_app.html"
+                },
+                {
+                  num: 6,
+                  title: "Linear Equations",
+                  zh: "线性方程",
+                  colorClass: "pill-blue",
+                  desc: "One-variable & two-variable linear equations, balancing, simultaneous setup, and word problems.",
+                  href: "./Form%201/Mathematics/chapter_6_linear_equations_study_app.html"
+                },
+                {
+                  num: 7,
+                  title: "Linear Inequalities",
+                  zh: "线性不等式",
+                  colorClass: "pill-purple",
+                  desc: "Inequality symbols, number lines, solving inequalities, and application word problems.",
+                  href: "./Form%201/Mathematics/chapter_7_linear_inequalities_study_app.html"
+                },
+                {
+                  num: 8,
+                  title: "Lines and Angles",
+                  zh: "直线与角",
+                  colorClass: "pill-green",
+                  desc: "Intersecting & parallel lines, complementary, supplementary, alternate & corresponding angles.",
+                  href: "./Form%201/Mathematics/form_1_maths_chapter_8_lines_and_angles.html"
+                },
+                {
+                  num: 9,
+                  title: "Basic Polygons",
+                  zh: "基本多边形",
+                  colorClass: "pill-teal",
+                  desc: "Triangles, quadrilaterals, interior & exterior angles, symmetry, and word problems.",
+                  href: "./Form%201/Mathematics/form_1_maths_chapter_9_basic_polygons.html"
+                },
+                {
+                  num: 10,
+                  title: "Perimeter and Area",
+                  zh: "周长与面积",
+                  colorClass: "pill-amber",
+                  desc: "Composite shapes, triangles, parallelograms, trapezia, kites, and area word problems.",
+                  href: "./Form%201/Mathematics/form_1_maths_chapter_10_perimeter_and_area.html"
+                },
+                {
+                  num: 11,
+                  title: "Introduction of Set",
+                  zh: "集合简介",
+                  colorClass: "pill-blue",
+                  desc: "Set notation, elements, universal sets, complements, subsets, and Venn diagrams.",
+                  href: "./Form%201/Mathematics/form_1_maths_chapter_11_introduction_of_set.html"
+                },
+                {
+                  num: 12,
+                  title: "Data Handling",
+                  zh: "数据处理",
+                  colorClass: "pill-purple",
+                  desc: "Data collection, frequency tables, bar charts, pie charts, line graphs, and interpretation.",
+                  href: "./Form%201/Mathematics/form_1_maths_chapter_12_data_handling.html"
+                },
+				{
+                  num: 13,
+                  title: "The Pythagoras' Theorem",
+                  zh: "勾股定理",
+                  colorClass: "pill-purple",
+                  desc: "The Pythagoras' Theorem, The Converse of Pythagoras’ Theorem",
+                  href: "./Form%201/Mathematics/form_1_maths_chapter_13_the_pythagoras_theorem.html"
+                }
+              ]
+            },
+            {
+              id: "sciences",
+              label: "Sciences",
+              zh: "科学",
+              tag: "Coming Soon",
+              colorClass: "pill-muted",
+              desc: "Not uploaded yet — ready to add when you share Science HTML files.",
+              available: false,
+              chapters: []
+            }
+          ]
+        },
+        {
+          id: "form-2",
+          label: "Form 2",
+          zh: "中二",
+          tag: "KSSM",
+          colorClass: "pill-muted",
+          desc: "Coming soon — add Form 2 subjects and chapters when ready.",
+          available: false,
+          subjects: []
+        }
+      ]
+    };
+
+    const state = {
+      yearId: "form-1",
+      subjectId: "mathematics"
+    };
+
+    function getYear() {
+      return CURRICULUM.years.find(y => y.id === state.yearId) || null;
+    }
+
+    function getSubject() {
+      const yr = getYear();
+      if (!yr) return null;
+      return yr.subjects.find(s => s.id === state.subjectId) || null;
+    }
+
+    function render() {
+      const yr = getYear();
+      const subj = getSubject();
+
+      const titleEl = document.getElementById("hubTitle");
+      const subEl = document.getElementById("hubSubtitle");
+      const bcEl = document.getElementById("breadcrumb");
+      const secEl = document.getElementById("sectionTitle");
+      const gridEl = document.getElementById("grid");
+
+      // Breadcrumb
+      const crumbs = [
+        `<button class="crumb-btn" type="button" data-nav="years">🏠 Years</button>`
+      ];
+      if (yr) {
+        crumbs.push(`<span class="crumb-sep">/</span>`);
+        if (subj) {
+          crumbs.push(`<button class="crumb-btn" type="button" data-nav="subjects" data-year="${yr.id}">${yr.label}</button>`);
+          crumbs.push(`<span class="crumb-sep">/</span>`);
+          crumbs.push(`<span class="crumb-current">${subj.label}</span>`);
+        } else {
+          crumbs.push(`<span class="crumb-current">${yr.label}</span>`);
+        }
+      }
+      bcEl.innerHTML = crumbs.join("");
+
+      // View 3: Chapters
+      if (yr && subj) {
+        titleEl.textContent = `${yr.label} ${subj.label}`;
+        subEl.textContent = `${subj.zh} • Tap a chapter below to open its standalone offline study app.`;
+        secEl.innerHTML = `<span>📚 Chapters (${subj.chapters.length})</span>`;
+
+        gridEl.innerHTML = subj.chapters.map(ch => `
+          <a class="card" href="${ch.href}">
+            <div class="card-top">
+              <span class="chapter-pill pill ${ch.colorClass}">Chapter ${ch.num}</span>
+              <span class="arrow">→</span>
+            </div>
+            <h2>${ch.title}</h2>
+            <p>${ch.zh} — ${ch.desc}</p>
+            <div class="card-meta">
+              <span>Open Study App • Offline Ready</span>
+              <span>60 Qs</span>
+            </div>
+          </a>
+        `).join("");
+      }
+      // View 2: Subjects
+      else if (yr) {
+        titleEl.textContent = `${yr.label} Subjects`;
+        subEl.textContent = `${yr.zh} • Choose a subject to view available chapters.`;
+        secEl.innerHTML = `<span>📖 Subjects</span>`;
+
+        gridEl.innerHTML = yr.subjects.map(s => {
+          if (!s.available) {
+            return `
+              <div class="card locked">
+                <div class="card-top">
+                  <span class="pill ${s.colorClass}">${s.tag}</span>
+                  <span class="arrow">•••</span>
+                </div>
+                <h2>${s.label}</h2>
+                <p>${s.zh} — ${s.desc}</p>
+                <div class="card-meta"><span>Pending upload</span></div>
+              </div>
+            `;
+          }
+          return `
+            <button class="card" type="button" data-open-subject="${s.id}">
+              <div class="card-top">
+                <span class="pill ${s.colorClass}">${s.tag}</span>
+                <span class="arrow">→</span>
+              </div>
+              <h2>${s.label}</h2>
+              <p>${s.zh} — ${s.desc}</p>
+              <div class="card-meta"><span>View Chapters</span><span>${s.chapters.length} Chapters</span></div>
+            </button>
+          `;
+        }).join("");
+      }
+      // View 1: Years
+      else {
+        titleEl.textContent = "LearningTools Study Hub";
+        subEl.textContent = "Select a Year level to browse subjects and chapters.";
+        secEl.innerHTML = `<span>🎓 Years</span>`;
+
+        gridEl.innerHTML = CURRICULUM.years.map(y => {
+          if (!y.available) {
+            return `
+              <div class="card locked">
+                <div class="card-top">
+                  <span class="pill ${y.colorClass}">${y.tag}</span>
+                  <span class="arrow">•••</span>
+                </div>
+                <h2>${y.label}</h2>
+                <p>${y.zh} — ${y.desc}</p>
+                <div class="card-meta"><span>Coming soon</span></div>
+              </div>
+            `;
+          }
+          return `
+            <button class="card" type="button" data-open-year="${y.id}">
+              <div class="card-top">
+                <span class="pill ${y.colorClass}">${y.tag}</span>
+                <span class="arrow">→</span>
+              </div>
+              <h2>${y.label}</h2>
+              <p>${y.zh} — ${y.desc}</p>
+              <div class="card-meta"><span>Browse Subjects</span><span>${y.subjects.length} Subjects</span></div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      // Wire breadcrumb
+      bcEl.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nav = btn.dataset.nav;
+          if (nav === "years") {
+            state.yearId = null;
+            state.subjectId = null;
+          } else if (nav === "subjects") {
+            state.yearId = btn.dataset.year;
+            state.subjectId = null;
+          }
+          render();
+        });
+      });
+
+      // Wire cards
+      gridEl.querySelectorAll("[data-open-year]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.yearId = btn.dataset.openYear;
+          state.subjectId = null;
+          render();
+        });
+      });
+      gridEl.querySelectorAll("[data-open-subject]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.subjectId = btn.dataset.openSubject;
+          render();
+        });
+      });
+    }
+
+    render();
+  </script>
 </body>
 </html>
