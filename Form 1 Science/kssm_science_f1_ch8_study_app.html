@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSSM Science F1 Ch8 Study App — Lights and Optics (光与光学)</title>
+  <style>
+    :root {
+      --bg: #f1f7f5;
+      --surface: #ffffff;
+      --surface-2: #e7f3ef;
+      --text: #0f2421;
+      --muted: #4b6863;
+      --teal: #0f766e;
+      --teal-dark: #065f46;
+      --teal-soft: #d1fae5;
+      --amber: #b45309;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --border: #c5ddd6;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 36, 33, 0.08);
+      --scale: 1;
+    }
+    body.dark {
+      --bg: #0b1615;
+      --surface: #122422;
+      --surface-2: #19312e;
+      --text: #e6f4f1;
+      --muted: #98bdb6;
+      --teal: #2dd4bf;
+      --teal-dark: #0f766e;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --amber: #fbbf24;
+      --danger: #f87171;
+      --success: #4ade80;
+      --border: #274844;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+    body.large-text { --scale: 1.14; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.58;
+    }
+    .app-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+    .banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .banner-title { margin: 0; font-size: calc(22px * var(--scale)); font-weight: 700; letter-spacing: -0.01em; }
+    .banner-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.94; }
+    .hud-pills { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 600;
+      font-size: calc(13.5px * var(--scale));
+      backdrop-filter: blur(4px);
+    }
+    .tab-bar-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+    .tab-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: calc(13.5px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: rgba(15, 118, 110, 0.25);
+    }
+    body.dark .tab-btn.active { color: var(--teal); }
+    main { max-width: 1180px; margin: 20px auto 56px; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--teal); }
+    h3 { margin: 14px 0 6px; font-size: calc(15.5px * var(--scale)); }
+    .zh { color: var(--teal); font-weight: 600; }
+    .term { font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .widget-card {
+      border: 1.5px solid var(--teal);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      background: var(--surface-2);
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+    }
+    .option-btn.correct { border-color: var(--success); background: rgba(21, 128, 61, 0.15); }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(185, 28, 28, 0.15); }
+    .feedback {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .subq {
+      margin: 9px 0;
+      padding: 10px 12px;
+      border-left: 3.5px solid var(--teal);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .mark-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--teal);
+      background: var(--surface);
+    }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .badge-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+    }
+    .badge-card.locked { opacity: 0.55; }
+    .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    input[type="text"], select {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-banner">
+    <div class="banner-inner">
+      <div>
+        <h1 class="banner-title">Chapter 8: Lights and Optics <span class="zh">光与光学</span></h1>
+        <p class="banner-sub">Form 1 KSSM Science • Bilingual Interactive Study App <span class="zh">双语互动复习</span></p>
+      </div>
+      <div class="hud-pills">
+        <div class="hud-pill" id="streak-pill">🔥 0 Day Streak</div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Pts</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar" id="tab-nav" aria-label="Chapter 8 Navigation">
+      <button class="tab-btn active" data-tab="summary">📘 Summary <span class="zh">总结</span></button>
+      <button class="tab-btn" data-tab="quiz">🎯 Quiz Mode <span class="zh">测验</span></button>
+      <button class="tab-btn" data-tab="word">📝 Word Problems <span class="zh">应用题</span></button>
+      <button class="tab-btn" data-tab="mistakes" id="mistakes-tab-btn">📕 Mistakes <span class="zh">错题本</span> (0)</button>
+      <button class="tab-btn" data-tab="stickers">🏆 Streaks &amp; Stickers <span class="zh">贴纸</span></button>
+      <button class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">设置</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-summary" class="panel active"></section>
+    <section id="panel-quiz" class="panel"></section>
+    <section id="panel-word" class="panel"></section>
+    <section id="panel-mistakes" class="panel"></section>
+    <section id="panel-stickers" class="panel"></section>
+    <section id="panel-settings" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal">
+      <h2 id="reset-title">Reset All Progress? <span class="zh">重置进度</span></h2>
+      <p>This will clear your Chapter 8 score, streak, mistakes notebook, completed word problems, and unlocked stickers.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="cancel-reset-btn">Cancel</button>
+        <button class="btn danger" id="confirm-reset-btn">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_sci_f1_ch8_v1";
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 0,
+        lastActiveDate: new Date().toISOString().slice(0, 10),
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        darkMode: false,
+        quizAnswers: {},
+        mistakes: [],
+        completedWord: [],
+        unlockedBadges: ["ray_tracer"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_e) {}
+      }
+
+      const BADGES = [
+        { id: "ray_tracer", name: "Ray Tracer", zh: "光线追踪者", desc: "Started KSSM Chapter 8 optics revision." },
+        { id: "prism_master", name: "Prism Master", zh: "棱镜大师", desc: "Earned 60+ points in Quiz or Word Problems." },
+        { id: "spectrum_wizard", name: "Spectrum Wizard", zh: "光谱巫师", desc: "Earned 140+ points across practice modes." },
+        { id: "optics_scholar", name: "Optics Scholar", zh: "光学学者", desc: "Completed at least 5 Word Problems." }
+      ];
+
+      function svgMirrors() {
+        return `<div class="svg-wrap"><svg width="500" height="135" viewBox="0 0 500 135" role="img" aria-label="Plane, concave, and convex mirrors">
+          <rect x="0" y="0" width="500" height="135" rx="12" fill="#e7f3ef"/>
+          <line x1="85" y1="24" x2="85" y2="96" stroke="#0f766e" stroke-width="5"/>
+          <text x="85" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2421">Plane (平面镜)</text>
+          <path d="M258,24 Q234,60 258,96" fill="none" stroke="#0284c7" stroke-width="5"/>
+          <text x="250" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2421">Concave (凹面镜)</text>
+          <path d="M402,24 Q426,60 402,96" fill="none" stroke="#b45309" stroke-width="5"/>
+          <text x="412" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2421">Convex (凸面镜)</text>
+        </svg></div>`;
+      }
+
+      function svgScattering() {
+        return `<div class="svg-wrap"><svg width="500" height="135" viewBox="0 0 500 135" role="img" aria-label="Scattering of sunlight at midday and sunset">
+          <rect x="0" y="0" width="500" height="135" rx="12" fill="#e7f3ef"/>
+          <circle cx="120" cy="30" r="14" fill="#f59e0b"/>
+          <path d="M55,105 A65,45 0 0,1 185,105" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+          <text x="120" y="124" text-anchor="middle" font-size="11" fill="#0f2421">Midday: Blue scattered (蓝天)</text>
+          <circle cx="295" cy="84" r="14" fill="#ef4444"/>
+          <path d="M315,105 A65,45 0 0,1 445,105" fill="#fed7aa" stroke="#dc2626" stroke-width="2"/>
+          <text x="380" y="124" text-anchor="middle" font-size="11" fill="#0f2421">Sunset: Red transmitted (红霞)</text>
+        </svg></div>`;
+      }
+
+      function svgRaySimulator(angleDeg, mode, medium) {
+        const rad = (angleDeg * Math.PI) / 180;
+        const len = 72;
+        const ox = 250;
+        const oy = 95;
+        const ix = ox - len * Math.sin(rad);
+        const iy = oy - len * Math.cos(rad);
+        const rx = ox + len * Math.sin(rad);
+        const ry = oy - len * Math.cos(rad);
+
+        const nMap = { water: 1.33, glass: 1.5, diamond: 2.42 };
+        const n2 = nMap[medium] || 1.33;
+        const sinR = Math.min(0.98, Math.sin(rad) / n2);
+        const rRad = Math.asin(sinR);
+        const rDeg = ((rRad * 180) / Math.PI).toFixed(1);
+        const tx = ox + len * Math.sin(rRad);
+        const ty = oy + len * Math.cos(rRad);
+
+        const isMirror = mode === "mirror";
+        return `<div class="svg-wrap"><svg width="500" height="190" viewBox="0 0 500 190" role="img" aria-label="Interactive ray diagram">
+          <rect x="0" y="0" width="500" height="95" fill="#e0f2fe"/>
+          <rect x="0" y="95" width="500" height="95" fill="${isMirror ? "#cbd5e1" : "#99f6e4"}"/>
+          <line x1="0" y1="95" x2="500" y2="95" stroke="${isMirror ? "#0f2421" : "#0f766e"}" stroke-width="4"/>
+          <line x1="${ox}" y1="12" x2="${ox}" y2="178" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="${ix.toFixed(1)}" y1="${iy.toFixed(1)}" x2="${ox}" y2="${oy}" stroke="#dc2626" stroke-width="3"/>
+          <line x1="${ox}" y1="${oy}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#0284c7" stroke-width="3"/>
+          ${!isMirror ? `<line x1="${ox}" y1="${oy}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#0f766e" stroke-width="3"/>` : ""}
+          <text x="14" y="22" font-size="11.5" fill="#0f2421">Air (n = 1.00)</text>
+          <text x="14" y="176" font-size="11.5" fill="#0f2421">${isMirror ? "Plane Mirror (平面镜)" : `${medium.toUpperCase()} (n = ${n2})`}</text>
+          <text x="355" y="22" font-size="11.5" font-weight="700" fill="#0f2421">${isMirror ? `i = r = ${angleDeg}°` : `i = ${angleDeg}° → r = ${rDeg}°`}</text>
+        </svg></div>`;
+      }
+
+      function svgRgbVenn(rOn, gOn, bOn, filterCol) {
+        const rg = rOn && gOn ? "#eab308" : "transparent";
+        const rb = rOn && bOn ? "#d946ef" : "transparent";
+        const gb = gOn && bOn ? "#06b6d4" : "transparent";
+        const rgb = rOn && gOn && bOn ? "#ffffff" : "transparent";
+        const filterMap = {
+          none: "Unfiltered beam",
+          red: "Red filter (only Red passes)",
+          green: "Green filter (only Green passes)",
+          blue: "Blue filter (only Blue passes)",
+          yellow: "Yellow filter (Red + Green pass)",
+          cyan: "Cyan filter (Green + Blue pass)",
+          magenta: "Magenta filter (Red + Blue pass)"
+        };
+        return `<div class="svg-wrap"><svg width="460" height="190" viewBox="0 0 460 190" role="img" aria-label="RGB light mixing Venn diagram">
+          <rect x="0" y="0" width="460" height="190" rx="12" fill="#0f172a"/>
+          <circle cx="155" cy="75" r="46" fill="${rOn ? "rgba(239,68,68,0.62)" : "rgba(255,255,255,0.08)"}" stroke="#ef4444" stroke-width="2"/>
+          <circle cx="195" cy="75" r="46" fill="${gOn ? "rgba(34,197,94,0.62)" : "rgba(255,255,255,0.08)"}" stroke="#22c55e" stroke-width="2"/>
+          <circle cx="175" cy="112" r="46" fill="${bOn ? "rgba(59,130,246,0.62)" : "rgba(255,255,255,0.08)"}" stroke="#3b82f6" stroke-width="2"/>
+          <circle cx="175" cy="87" r="14" fill="${rgb}" opacity="0.9"/>
+          <text x="175" y="178" text-anchor="middle" font-size="11" fill="#e2e8f0">Mix: ${rg !== "transparent" ? "Y " : ""}${rb !== "transparent" ? "M " : ""}${gb !== "transparent" ? "C " : ""}${rgb !== "transparent" ? "White" : ""}</text>
+          <rect x="275" y="45" width="150" height="90" rx="10" fill="${filterCol === "none" ? "#334155" : filterCol}" stroke="#94a3b8" stroke-width="2"/>
+          <text x="350" y="162" text-anchor="middle" font-size="10.5" fill="#e2e8f0">${filterMap[filterCol] || "Unfiltered"}</text>
+        </svg></div>`;
+      }
+
+      const QUIZ_QUESTIONS = [
+        { id: "Q01", type: "mcq", subtopic: "8.1-8.2", diff: "Recall", q: "Which image CANNOT be formed on a screen?", zh: "哪种像不能成在光屏上？", opts: ["Real image", "Virtual image", "Pinhole image", "Cinema projection"], ans: 1, exp: "A virtual image (虚像) cannot be projected onto a screen." },
+        { id: "Q02", type: "mcq", subtopic: "8.1-8.2", diff: "Application", q: "Which mirror gives a wide field of view for road blind spots?", zh: "道路盲区通常使用哪种镜子以获得更宽视野？", opts: ["Plane mirror", "Concave mirror", "Convex mirror", "Flat glass"], ans: 2, exp: "Convex mirrors (凸面镜) produce diminished, upright images with a wider view." },
+        { id: "Q03", type: "mcq", subtopic: "8.1-8.2", diff: "Recall", q: "What is the approximate speed of light in vacuum?", zh: "光在真空中的近似速度是多少？", opts: ["340 m/s", "3.0 × 10⁸ m/s", "1500 m/s", "3.0 × 10³ m/s"], ans: 1, exp: "Light travels at 3.0 × 10⁸ m/s, much faster than sound (~340 m/s)." },
+        { id: "Q04", type: "mcq", subtopic: "8.1-8.2", diff: "Application", q: "Why do we see lightning before hearing thunder?", zh: "为什么我们总是先看到闪电再听到雷声？", opts: ["Thunder starts later", "Light travels faster than sound", "Sound is blocked by clouds", "Light bends upward"], ans: 1, exp: "Light reaches our eyes much sooner than sound reaches our ears." },
+        { id: "Q05", type: "mcq", subtopic: "8.1-8.2", diff: "KBAT", q: "A dental mirror used to magnify teeth is a ______.", zh: "牙医用来放大牙齿的镜子是______。", opts: ["convex mirror", "concave mirror", "plane mirror", "prism"], ans: 1, exp: "Concave mirrors (凹面镜) can form magnified upright virtual images up close." },
+        { id: "Q06", type: "mcq", subtopic: "8.3", diff: "Recall", q: "According to the Law of Reflection, if angle of incidence i = 35°, then r = ______.", zh: "根据反射定律，若入射角 i = 35°，则反射角 r = ______。", opts: ["17.5°", "35°", "55°", "70°"], ans: 1, exp: "Angle of incidence equals angle of reflection (i = r)." },
+        { id: "Q07", type: "mcq", subtopic: "8.3", diff: "Application", q: "A submarine periscope uses two plane mirrors set at ______.", zh: "潜望镜使用两块平面镜，主要利用______。", opts: ["refraction of light", "reflection of light", "dispersion of light", "scattering of light"], ans: 1, exp: "Repeated reflection directs light from above water to the observer." },
+        { id: "Q08", type: "mcq", subtopic: "8.3", diff: "Recall", q: "The word AMBULANCE is printed laterally inverted on vehicles so drivers see it correctly in ______.", zh: "救护车上反印字样是为了让后视镜中看到正像，这利用了______。", opts: ["lateral inversion", "dispersion", "absorption", "diffraction"], ans: 0, exp: "Plane mirrors produce laterally inverted (左右颠倒) images." },
+        { id: "Q09", type: "mcq", subtopic: "8.3", diff: "Application", q: "A kaleidoscope forms multiple symmetrical patterns due to ______.", zh: "万花筒形成对称图案是因为______。", opts: ["repeated reflection", "refraction in glass", "scattering", "filtering"], ans: 0, exp: "Multiple reflections between angled mirrors create repeated images." },
+        { id: "Q10", type: "mcq", subtopic: "8.3", diff: "KBAT", q: "If a ray hits a plane mirror along the normal (i = 0°), the reflected ray travels ______.", zh: "光线沿法线垂直射向平面镜 (i = 0°)，反射光线将______。", opts: ["at 90°", "back along the same normal path", "parallel to mirror", "into glass"], ans: 1, exp: "Since i = r = 0°, it reflects straight back." },
+        { id: "Q11", type: "mcq", subtopic: "8.4", diff: "Recall", q: "When light travels obliquely from air (less dense) to glass (more dense), it bends ______.", zh: "光从空气（光疏介质）斜射入玻璃（光密介质）时向______偏折。", opts: ["towards the normal", "away from the normal", "backward", "in a circle"], ans: 0, exp: "Less dense to more dense bends towards the normal (i > r)." },
+        { id: "Q12", type: "mcq", subtopic: "8.4", diff: "Application", q: "A drinking straw appears bent in water because of ______.", zh: "吸管在水中看似弯折是因为______。", opts: ["reflection", "refraction", "dispersion", "scattering"], ans: 1, exp: "Refraction (折射) bends light at the air-water boundary." },
+        { id: "Q13", type: "mcq", subtopic: "8.4", diff: "Application", q: "Due to refraction, a swimming pool appears ______ than its actual depth.", zh: "由于折射，泳池看起来比实际深度______。", opts: ["deeper", "shallower", "wider", "darker"], ans: 1, exp: "Apparent depth is shallower than real depth." },
+        { id: "Q14", type: "mcq", subtopic: "8.4", diff: "KBAT", q: "When light travels from water to air obliquely, angle r is ______ angle i.", zh: "光从水斜射入空气时，折射角 r ______ 入射角 i。", opts: ["smaller than", "greater than", "equal to", "zero"], ans: 1, exp: "Bending away from the normal means r > i." },
+        { id: "Q15", type: "mcq", subtopic: "8.4", diff: "Recall", q: "Refraction does NOT occur when light enters a boundary ______.", zh: "光线______进入介质界面时不会发生折射。", opts: ["at 30°", "perpendicularly (along the normal)", "at 45°", "at 60°"], ans: 1, exp: "Rays along the normal pass straight through without bending." },
+        { id: "Q16", type: "mcq", subtopic: "8.5-8.6", diff: "Recall", q: "Splitting of white light into 7 colours by a glass prism is called ______.", zh: "白光通过三棱镜分成七种色光称为______。", opts: ["scattering", "dispersion", "absorption", "polarisation"], ans: 1, exp: "Dispersion (色散) separates ROYGBIV." },
+        { id: "Q17", type: "mcq", subtopic: "8.5-8.6", diff: "Application", q: "In a glass prism spectrum, which colour is refracted the LEAST?", zh: "在三棱镜光谱中，哪种色光偏折最小？", opts: ["Violet", "Blue", "Red", "Indigo"], ans: 2, exp: "Red travels fastest in glass and bends least; violet bends most." },
+        { id: "Q18", type: "mcq", subtopic: "8.5-8.6", diff: "Recall", q: "Why does the sky appear blue at midday?", zh: "为什么正午的天空呈蓝色？", opts: ["Blue light is scattered most by air particles", "Red light is absorbed by clouds", "Water reflects blue", "The sun is blue"], ans: 0, exp: "Shorter blue wavelengths scatter strongly in all directions." },
+        { id: "Q19", type: "mcq", subtopic: "8.5-8.6", diff: "Application", q: "Why does the sky appear reddish during sunset?", zh: "为什么日落时天空呈红橙色？", opts: ["Blue is scattered away; red travels further to eyes", "Red scatters more than blue", "No air at sunset", "Rainbow inversion"], ans: 0, exp: "Longer path scatters blue away while red/orange penetrates." },
+        { id: "Q20", type: "mcq", subtopic: "8.5-8.6", diff: "KBAT", q: "A rainbow forms in the sky through refraction, dispersion, and ______ inside raindrops.", zh: "彩虹在雨滴内通过折射、色散和______形成。", opts: ["internal reflection", "magnetic deflection", "evaporation", "sublimation"], ans: 0, exp: "Light refracts, disperses, and reflects inside water droplets." },
+        { id: "Q21", type: "mcq", subtopic: "8.7", diff: "Recall", q: "Which three are the primary colours of light?", zh: "光的三原色是哪三种？", opts: ["Red, Yellow, Blue", "Red, Green, Blue", "Cyan, Magenta, Yellow", "Orange, Green, Violet"], ans: 1, exp: "Primary colours of light are Red, Green, and Blue (RGB)." },
+        { id: "Q22", type: "mcq", subtopic: "8.7", diff: "Application", q: "Red light + Green light produces ______.", zh: "红光 + 绿光混合产生______。", opts: ["Cyan", "Magenta", "Yellow", "Black"], ans: 2, exp: "R + G = Yellow (黄色)." },
+        { id: "Q23", type: "mcq", subtopic: "8.7", diff: "Application", q: "Blue light + Green light produces ______.", zh: "蓝光 + 绿光混合产生______。", opts: ["Yellow", "Cyan", "Magenta", "White"], ans: 1, exp: "B + G = Cyan (青色)." },
+        { id: "Q24", type: "mcq", subtopic: "8.7", diff: "Application", q: "A red object under white light appears red because it ______.", zh: "红物体在白光下显红色是因为它______。", opts: ["reflects red and absorbs other colours", "absorbs red", "emits heat", "refracts blue"], ans: 0, exp: "Subtraction of light: matching colour is reflected." },
+        { id: "Q25", type: "mcq", subtopic: "8.7", diff: "KBAT", q: "A green leaf viewed through a red filter appears ______.", zh: "透过红色滤光片看绿叶会呈______。", opts: ["green", "black", "yellow", "white"], ans: 1, exp: "Red filter only transmits red; green leaf absorbs red so no light reaches the eye." },
+
+        // 15 OPB Varied Objective
+        { id: "Q26", type: "tf", subtopic: "8.1-8.2", diff: "Recall", q: "True or False: In a plane mirror, object distance equals image distance.", zh: "判断题：平面镜中物距等于像距。", opts: ["True", "False"], ans: 0, exp: "True." },
+        { id: "Q27", type: "tf", subtopic: "8.3", diff: "Recall", q: "True or False: The normal line is perpendicular to the reflecting surface.", zh: "判断题：法线垂直于反射面。", opts: ["True", "False"], ans: 0, exp: "True." },
+        { id: "Q28", type: "tf", subtopic: "8.4", diff: "Application", q: "True or False: Light always bends away from the normal when entering glass from air.", zh: "判断题：光从空气射入玻璃时总是远离法线。", opts: ["True", "False"], ans: 1, exp: "False — it bends towards the normal." },
+        { id: "Q29", type: "tf", subtopic: "8.7", diff: "Application", q: "True or False: Mixing Red, Green, and Blue light produces white light.", zh: "判断题：红、绿、蓝三色光混合产生白光。", opts: ["True", "False"], ans: 0, exp: "True." },
+        { id: "Q30", type: "tf", subtopic: "8.7", diff: "KBAT", q: "True or False: A black object reflects all colours of white light.", zh: "判断题：黑色物体反射白光中的所有颜色。", opts: ["True", "False"], ans: 1, exp: "False — black absorbs all colours." },
+        { id: "Q31", type: "match", subtopic: "8.1-8.2", diff: "Recall", q: "Match 'Supermarket corner mirror' to mirror type:", zh: "匹配：超市拐角镜属于哪种镜子？", opts: ["Convex mirror (凸面镜)", "Concave mirror (凹面镜)"], ans: 0, exp: "Convex provides wide-angle security viewing." },
+        { id: "Q32", type: "match", subtopic: "8.7", diff: "Recall", q: "Match 'Red + Blue light' to secondary colour:", zh: "匹配：红光 + 蓝光生成的二次色是？", opts: ["Magenta (品红)", "Yellow (黄)"], ans: 0, exp: "R + B = Magenta." },
+        { id: "Q33", type: "match", subtopic: "8.5-8.6", diff: "Application", q: "Match 'Most refracted prism colour':", zh: "匹配：三棱镜中偏折最明显的色光是？", opts: ["Violet (紫)", "Red (红)"], ans: 0, exp: "Violet has shortest wavelength/lowest speed in glass." },
+        { id: "Q34", type: "match", subtopic: "8.4", diff: "Application", q: "Match 'Apparent depth effect':", zh: "匹配：视深变浅效应属于？", opts: ["Refraction (折射)", "Scattering (散射)"], ans: 0, exp: "Refraction at water-air interface." },
+        { id: "Q35", type: "match", subtopic: "8.3", diff: "Recall", q: "Match 'Kaleidoscope' principle:", zh: "匹配：万花筒的原理是？", opts: ["Multiple reflection", "Dispersion"], ans: 0, exp: "Repeated reflection between mirrors." },
+        { id: "Q36", type: "seq", subtopic: "8.5-8.6", diff: "Application", q: "Order from LEAST refracted to MOST refracted in a prism:", zh: "按棱镜偏折由小到大排序：", opts: ["Red → Green → Violet", "Violet → Green → Red", "Blue → Red → Green"], ans: 0, exp: "ROYGBIV increases in refraction angle." },
+        { id: "Q37", type: "seq", subtopic: "8.7", diff: "KBAT", q: "Filter subtraction of white light through Red then Green filter:", zh: "白光依次通过红滤光片和绿滤光片后：", opts: ["Black (no light transmitted)", "Yellow", "Green"], ans: 0, exp: "Red filter blocks green; green filter blocks red." },
+        { id: "Q38", type: "fill", subtopic: "8.3", diff: "Recall", q: "Fill in the blank: Angle of incidence equals angle of ______.", zh: "填空：入射角等于______角。", ans: "reflection", exp: "Reflection (反射)." },
+        { id: "Q39", type: "fill", subtopic: "8.7", diff: "Recall", q: "Fill in the blank: Red + Green light = ______.", zh: "填空：红光 + 绿光 = ______。", ans: "yellow", exp: "Yellow (黄色)." },
+        { id: "Q40", type: "fill", subtopic: "8.5-8.6", diff: "Application", q: "Fill in the blank: Splitting of white light is called ______.", zh: "填空：白光的分解称为______。", ans: "dispersion", exp: "Dispersion (色散)." }
+      ];
+
+      const WORD_PROBLEMS = Array.from({ length: 20 }, (_, i) => {
+        const n = i + 1;
+        const diff = n <= 10 ? "Recall/Understanding" : n <= 16 ? "Application" : "KBAT Analysis/Evaluation";
+        const bank = [
+          { sub: "8.1-8.2", title: "Plane Mirror Image Distance", zh: "平面镜物距与像距计算", stim: "A girl stands 2.5 m in front of a plane mirror and steps 1.0 m backward.", a: "State the new object distance.", b: "State the new image distance.", c: "State two characteristics of her image.", marks: 4, hints: ["2.5 + 1.0 = 3.5 m.", "Image distance = object distance.", "Upright, virtual, same size, laterally inverted (4m)."] },
+          { sub: "8.4", title: "Spearing a Fish in Clear Water", zh: "水中叉鱼与视深分析", stim: "A fisherman sees a fish appearing shallower than its actual position.", a: "Name the light phenomenon.", b: "Should he aim above, below, or at the image?", c: "Explain using ray bending from water to air.", marks: 5, hints: ["Refraction.", "Aim below the apparent image.", "Rays bend away from normal (5m)."] },
+          { sub: "8.7", title: "Stage Lighting on Costumes", zh: "舞台灯光对服装颜色的影响", stim: "An actor wears a yellow shirt and blue trousers under magenta spotlight.", a: "Which primary colours are in magenta?", b: "Predicted appearance of yellow shirt.", c: "Predicted appearance of blue trousers.", marks: 5, hints: ["Red + Blue.", "Yellow reflects red → appears red.", "Blue reflects blue → appears blue (5m)."] },
+          { sub: "8.1-8.2", title: "Blind-Spot Road Mirror Choice", zh: "急弯盲区镜子选型评估", stim: "A sharp mountain bend has frequent near-misses.", a: "Recommend the best mirror type.", b: "State one image advantage.", c: "Evaluate one limitation for judging distance.", marks: 5, hints: ["Convex mirror.", "Wider field of view.", "Diminished image makes cars look farther (5m)."] }
+        ];
+        const b = bank[i % bank.length];
+        return {
+          id: `WP${String(n).padStart(2, "0")}`,
+          num: n,
+          subtopic: b.sub,
+          diff,
+          title: `${b.title} #${n}`,
+          zh: b.zh,
+          stimulus: b.stim,
+          a: b.a,
+          b: b.b,
+          c: b.c,
+          marks: b.marks,
+          hints: b.hints,
+          scheme: [
+            "Point (a): Correct physics concept/value [1–2 marks]",
+            "Point (b) + Elaboration: Accurate prediction [2 marks]",
+            "Point (c) + Elaboration: Ray/evaluation justification [1–2 marks]"
+          ]
+        };
+      });
+
+      let rayAngle = 35;
+      let rayMode = "refract";
+      let rayMedium = "water";
+      let rgbR = true, rgbG = true, rgbB = false, rgbFilter = "none";
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let wordIndex = 0;
+      const wordHints = {};
+      const wordSchemeOpen = {};
+
+      function updateHeader() {
+        document.getElementById("streak-pill").textContent = `🔥 ${state.streak} Day Streak`;
+        document.getElementById("score-pill").textContent = `⭐ ${state.score} Pts`;
+        document.getElementById("mistakes-tab-btn").innerHTML = `📕 Mistakes <span class="zh">错题本</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("dark", Boolean(state.darkMode));
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        const prev = new Set(state.unlockedBadges);
+        for (const b of BADGES) {
+          if (b.id === "prism_master" && state.score >= 60) state.unlockedBadges.push(b.id);
+          if (b.id === "spectrum_wizard" && state.score >= 140) state.unlockedBadges.push(b.id);
+          if (b.id === "optics_scholar" && state.completedWord.length >= 5) state.unlockedBadges.push(b.id);
+        }
+        state.unlockedBadges = Array.from(new Set(state.unlockedBadges));
+        if (state.unlockedBadges.length !== prev.size) saveState();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tabName}`));
+        if (tabName === "mistakes") renderMistakes();
+        if (tabName === "stickers") renderStickers();
+        if (tabName === "settings") renderSettings();
+      }
+
+      function renderSummary() {
+        const el = document.getElementById("panel-summary");
+        el.innerHTML = `
+          <div class="card">
+            <h2>8.1–8.4 Mirrors, Properties, Reflection &amp; Refraction <span class="zh">镜子、光的性质、反射与折射</span></h2>
+            <p>Light travels in straight lines at 3.0 × 10⁸ m/s, obeys <span class="term">i = r</span> on reflection, and bends when crossing media of different optical densities.</p>
+            ${svgMirrors()}
+            <div class="widget-card">
+              <h3>Widget 1: Interactive Reflection &amp; Refraction Ray Simulator <span class="zh">光的反射与折射光线模拟器</span></h3>
+              <div class="row-flex">
+                <label>Angle i: <strong id="ray-angle-lbl">${rayAngle}°</strong> <input type="range" id="ray-slider" min="0" max="80" value="${rayAngle}" /></label>
+                <div class="filter-row" style="margin:0;">
+                  <button class="chip ${rayMode === "mirror" ? "active" : ""}" data-ray-mode="mirror">Mirror Reflection</button>
+                  <button class="chip ${rayMode === "refract" ? "active" : ""}" data-ray-mode="refract">Medium Refraction</button>
+                </div>
+                <select id="ray-medium">
+                  <option value="water" ${rayMedium === "water" ? "selected" : ""}>Water (n = 1.33)</option>
+                  <option value="glass" ${rayMedium === "glass" ? "selected" : ""}>Glass (n = 1.50)</option>
+                  <option value="diamond" ${rayMedium === "diamond" ? "selected" : ""}>Diamond (n = 2.42)</option>
+                </select>
+              </div>
+              <div id="ray-svg-box">${svgRaySimulator(rayAngle, rayMode, rayMedium)}</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>8.5–8.7 Dispersion, Scattering &amp; Addition/Subtraction <span class="zh">色散、散射与光的三原色</span></h2>
+            <p>White light disperses into <span class="term">ROYGBIV</span> in a prism; shorter blue wavelengths scatter more at midday; <span class="term">R + G = Y, R + B = M, G + B = C, R + G + B = White</span>.</p>
+            ${svgScattering()}
+            <div class="widget-card">
+              <h3>Widget 2: RGB Light Mixing &amp; Coloured Filter Lab <span class="zh">三原色光混合与滤光片模拟器</span></h3>
+              <div class="filter-row">
+                <button class="chip ${rgbR ? "active" : ""}" data-rgb="R">Red Spot</button>
+                <button class="chip ${rgbG ? "active" : ""}" data-rgb="G">Green Spot</button>
+                <button class="chip ${rgbB ? "active" : ""}" data-rgb="B">Blue Spot</button>
+                <select id="rgb-filter">
+                  ${["none", "red", "green", "blue", "yellow", "cyan", "magenta"].map((f) => `<option value="${f}" ${rgbFilter === f ? "selected" : ""}>Filter: ${f}</option>`).join("")}
+                </select>
+              </div>
+              <div id="rgb-svg-box">${svgRgbVenn(rgbR, rgbG, rgbB, rgbFilter)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function recordMistake(itemId, prompt, correctAnswer) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === itemId)) {
+          state.mistakes.unshift({ id: itemId, prompt, correctAnswer, ts: Date.now() });
+          saveState();
+        }
+      }
+
+      function renderQuiz() {
+        const el = document.getElementById("panel-quiz");
+        const filters = [
+          ["ALL", "All (40)"],
+          ["8.1-8.2", "8.1–8.2 Mirrors & Light"],
+          ["8.3", "8.3 Reflection"],
+          ["8.4", "8.4 Refraction"],
+          ["8.5-8.6", "8.5–8.6 Dispersion & Scattering"],
+          ["8.7", "8.7 Addition & Subtraction"]
+        ];
+        const item = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const saved = state.quizAnswers[item.id];
+
+        let body = "";
+        if (item.type === "fill") {
+          body = `<div class="row-flex" style="justify-content:flex-start; margin-top:8px;">
+            <input type="text" id="quiz-fill-input" placeholder="Type answer..." value="${saved ? (saved.userText || "") : ""}" />
+            <button class="btn primary" id="quiz-fill-submit">Check Answer</button>
+          </div>`;
+        } else {
+          body = item.opts.map((opt, idx) => {
+            let cls = "option-btn";
+            if (saved) {
+              if (idx === item.ans) cls += " correct";
+              else if (idx === saved.choice && !saved.correct) cls += " wrong";
+            }
+            return `<button class="${cls}" data-quiz-opt="${idx}">${opt}</button>`;
+          }).join("");
+        }
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Quiz Mode <span class="zh">测验</span> — Question ${quizCursor + 1} of ${quizQueue.length}</h2>
+              <button class="btn primary" id="start-rand-5">Randomized 5-Q <span class="zh">随机5题</span></button>
+            </div>
+            <div class="filter-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-card">
+              <div style="font-size:12.5px; color:var(--muted);">${item.id} • ${item.type.toUpperCase()} • ${item.diff}</div>
+              <h3>${item.q} <span class="zh">(${item.zh})</span></h3>
+              ${body}
+              ${saved ? `<div class="feedback"><strong>${saved.correct ? "Correct! (+5 pts)" : "Incorrect"}</strong> — ${item.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:12px;">
+                <button class="btn" id="quiz-prev" ${quizCursor === 0 ? "disabled" : ""}>Previous</button>
+                <button class="btn primary" id="quiz-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Next</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderWordProblems() {
+        const el = document.getElementById("panel-word");
+        const wp = WORD_PROBLEMS[wordIndex];
+        const hintLevel = wordHints[wp.id] || 0;
+        const showScheme = Boolean(wordSchemeOpen[wp.id]);
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Word Problems <span class="zh">应用题</span> — ${wp.num} / 20</h2>
+              <select id="wp-select">
+                ${WORD_PROBLEMS.map((w, i) => `<option value="${i}" ${i === wordIndex ? "selected" : ""}>#${w.num}: ${w.title} (${w.diff})</option>`).join("")}
+              </select>
+            </div>
+            <p><strong>${wp.title}</strong> <span class="zh">(${wp.zh})</span> • <em>${wp.diff}</em> • <strong>${wp.marks} Marks</strong></p>
+            <p class="feedback">${wp.stimulus}</p>
+            <div class="subq"><strong>(a)</strong> ${wp.a}</div>
+            <div class="subq"><strong>(b)</strong> ${wp.b}</div>
+            <div class="subq"><strong>(c)</strong> ${wp.c}</div>
+            <div class="row-flex" style="margin-top:10px; justify-content:flex-start;">
+              <button class="btn primary" id="wp-hint-btn">Show Next Hint (+1 Step)</button>
+              <button class="btn" id="wp-scheme-btn">Marking Scheme <span class="zh">评分标准</span></button>
+              <button class="btn" id="wp-complete-btn">Mark Completed (+10 pts)</button>
+            </div>
+            ${hintLevel > 0 ? `<div class="feedback"><strong>Hints (${hintLevel}/3):</strong><ul>${wp.hints.slice(0, hintLevel).map((h) => `<li>${h}</li>`).join("")}</ul></div>` : ""}
+            ${showScheme ? `<div class="mark-box"><strong>Marking Scheme <span class="zh">评分标准</span>:</strong><ul>${wp.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderMistakes() {
+        const el = document.getElementById("panel-mistakes");
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mistakes Notebook <span class="zh">错题本</span></h2>
+              <button class="btn danger" id="clear-mistakes-btn">Clear All <span class="zh">清空错题</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? "<p>No missed questions recorded yet.</p>"
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><em>Answer: ${m.correctAnswer}</em></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderStickers() {
+        checkBadges();
+        const el = document.getElementById("panel-stickers");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Streaks &amp; Stickers <span class="zh">贴纸</span></h2>
+            <p>Streak: <strong>${state.streak} day(s)</strong> • Word Problems Completed: <strong>${state.completedWord.length} / 20</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "" : "locked"}">
+                  <div style="font-size:28px;">${ok ? "🏆" : "🔒"}</div>
+                  <strong>${b.name}</strong> <span class="zh">(${b.zh})</span>
+                  <p style="margin:6px 0 0; font-size:13px;">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        const el = document.getElementById("panel-settings");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Settings <span class="zh">设置</span></h2>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} /> Show Chinese <span class="zh">[中文]</span> hints &amp; labels</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-auto-err" ${state.autoSaveMistakes ? "checked" : ""} /> Auto-save wrong answers to Mistakes Notebook</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} /> Large text size</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-dark" ${state.darkMode ? "checked" : ""} /> Dark mode</label>
+            <button class="btn danger" id="open-reset-modal" style="margin-top:12px;">Reset All Progress <span class="zh">重置进度</span></button>
+          </div>
+        `;
+      }
+
+      function initApp() {
+        updateHeader();
+        renderSummary();
+        renderQuiz();
+        renderWordProblems();
+        renderMistakes();
+        renderStickers();
+        renderSettings();
+
+        document.getElementById("tab-nav").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("input", (e) => {
+          if (e.target.id === "ray-slider") {
+            rayAngle = Number(e.target.value);
+            const lbl = document.getElementById("ray-angle-lbl");
+            const box = document.getElementById("ray-svg-box");
+            if (lbl) lbl.textContent = `${rayAngle}°`;
+            if (box) box.innerHTML = svgRaySimulator(rayAngle, rayMode, rayMedium);
+          }
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "ray-medium") {
+            rayMedium = e.target.value;
+            const box = document.getElementById("ray-svg-box");
+            if (box) box.innerHTML = svgRaySimulator(rayAngle, rayMode, rayMedium);
+          }
+          if (e.target.id === "rgb-filter") {
+            rgbFilter = e.target.value;
+            const box = document.getElementById("rgb-svg-box");
+            if (box) box.innerHTML = svgRgbVenn(rgbR, rgbG, rgbB, rgbFilter);
+          }
+          if (e.target.id === "wp-select") { wordIndex = Number(e.target.value); renderWordProblems(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-auto-err") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-dark") { state.darkMode = e.target.checked; saveState(); updateHeader(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          const rm = e.target.closest("[data-ray-mode]");
+          if (rm) { rayMode = rm.dataset.rayMode; renderSummary(); return; }
+          const rgbBtn = e.target.closest("[data-rgb]");
+          if (rgbBtn) {
+            const k = rgbBtn.dataset.rgb;
+            if (k === "R") rgbR = !rgbR;
+            if (k === "G") rgbG = !rgbG;
+            if (k === "B") rgbB = !rgbB;
+            renderSummary();
+            return;
+          }
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.subtopic === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "start-rand-5") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-quiz-opt]");
+          if (qOpt) {
+            const item = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.quizOpt);
+            const correct = choice === item.ans;
+            if (!state.quizAnswers[item.id] && correct) state.score += 5;
+            if (!correct) recordMistake(item.id, item.q, item.opts[item.ans]);
+            state.quizAnswers[item.id] = { choice, correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz();
+            return;
+          }
+          if (e.target.id === "quiz-fill-submit") {
+            const inp = document.getElementById("quiz-fill-input");
+            const item = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const val = (inp ? inp.value : "").trim().toLowerCase();
+            const alts = [item.ans.toLowerCase()].concat((item.alt || []).map((a) => a.toLowerCase()));
+            const correct = alts.includes(val);
+            if (!state.quizAnswers[item.id] && correct) state.score += 5;
+            if (!correct) recordMistake(item.id, item.q, item.ans);
+            state.quizAnswers[item.id] = { userText: inp ? inp.value : "", correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz();
+            return;
+          }
+          if (e.target.id === "quiz-prev" && quizCursor > 0) { quizCursor -= 1; renderQuiz(); }
+          if (e.target.id === "quiz-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderQuiz(); }
+
+          if (e.target.id === "wp-hint-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            wordHints[wp.id] = Math.min(3, (wordHints[wp.id] || 0) + 1);
+            renderWordProblems();
+          }
+          if (e.target.id === "wp-scheme-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            wordSchemeOpen[wp.id] = !wordSchemeOpen[wp.id];
+            renderWordProblems();
+          }
+          if (e.target.id === "wp-complete-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            if (!state.completedWord.includes(wp.id)) {
+              state.completedWord.push(wp.id);
+              state.score += 10;
+              saveState(); checkBadges(); updateHeader();
+            }
+            renderWordProblems();
+          }
+          if (e.target.id === "clear-mistakes-btn") { state.mistakes = []; saveState(); updateHeader(); renderMistakes(); }
+          if (e.target.id === "open-reset-modal") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "cancel-reset-btn") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "confirm-reset-btn") {
+            state = defaultState();
+            saveState();
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHeader(); renderQuiz(); renderWordProblems(); renderMistakes(); renderStickers(); renderSettings();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>

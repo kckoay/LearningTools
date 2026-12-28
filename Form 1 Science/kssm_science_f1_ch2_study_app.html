@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KSSM Science Form 1 — Chapter 2: Cell as the Basic Unit of Life</title>
+<style>
+  :root {
+    --bg: #f0fdf4;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #d1fae5;
+    --border-neutral: #e2e8f0;
+    --primary: #059669;
+    --primary-light: #d1fae5;
+    --primary-dark: #047857;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --indigo: #4f46e5;
+    --indigo-light: #e0e7ff;
+    --shadow: 0 2px 12px rgba(6, 78, 59, 0.08);
+    --radius: 14px;
+    --base-size: 15.5px;
+  }
+
+  body.dark {
+    --bg: #0b1411;
+    --card: #13221d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #1e3a30;
+    --border-neutral: #264037;
+    --primary: #34d399;
+    --primary-light: rgba(52, 211, 153, 0.14);
+    --primary-dark: #10b981;
+    --accent: #2dd4bf;
+    --accent-light: rgba(45, 212, 191, 0.14);
+    --warn: #fbbf24;
+    --warn-light: rgba(251, 191, 36, 0.14);
+    --danger: #f87171;
+    --danger-light: rgba(248, 113, 113, 0.14);
+    --success: #4ade80;
+    --success-light: rgba(74, 222, 128, 0.14);
+    --indigo: #818cf8;
+    --indigo-light: rgba(129, 140, 248, 0.16);
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  body.large-text { --base-size: 18px; }
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: var(--base-size); }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 44px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  header {
+    background: linear-gradient(135deg, #047857, #0d9488);
+    color: #ffffff;
+    padding: 15px 16px 13px;
+    box-shadow: var(--shadow);
+  }
+  .hdr-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hdr-title h1 { margin: 0; font-size: 1.16rem; font-weight: 800; letter-spacing: -0.01em; }
+  .hdr-title p { margin: 2px 0 0; font-size: 0.79rem; opacity: 0.94; }
+  .hdr-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill-stat {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  nav.top-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+  }
+  .tab-btn:hover { background: var(--bg); color: var(--text); }
+  .tab-btn.active { background: var(--primary-light); color: var(--primary-dark); }
+  body.dark .tab-btn.active { color: var(--primary); }
+
+  .zh { color: var(--accent); font-weight: 500; }
+  header .zh, .btn-primary .zh, .btn-accent .zh, .pill.active .zh { color: inherit; opacity: 0.92; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 14px; }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-h {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  body.dark .card-h { color: var(--primary); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 700px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.84rem; }
+  th, td { border: 1px solid var(--border-neutral); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); font-weight: 700; }
+
+  .table-wrap { overflow-x: auto; }
+
+  .btn {
+    border: 1px solid var(--border-neutral);
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.08s, background 0.15s;
+    min-height: 38px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-warn { background: var(--warn-light); color: var(--warn); border-color: rgba(217,119,6,0.35); }
+  .btn-danger { background: var(--danger-light); color: var(--danger); border-color: rgba(220,38,38,0.35); }
+  .btn-success { background: var(--success-light); color: var(--success); border-color: rgba(22,163,74,0.35); }
+  .btn-sm { padding: 5px 10px; font-size: 0.77rem; min-height: 32px; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pill {
+    border: 1px solid var(--border-neutral);
+    background: var(--bg);
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tag {
+    font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--primary-light); color: var(--primary-dark);
+  }
+  body.dark .tag { color: var(--primary); }
+  .tag.opb { background: var(--accent-light); color: var(--accent); }
+  .tag.kbat { background: var(--warn-light); color: var(--warn); }
+  .tag.app { background: var(--indigo-light); color: var(--indigo); }
+  .tag.marks { background: var(--success-light); color: var(--success); }
+
+  .svg-box {
+    background: var(--bg);
+    border: 1px solid var(--border-neutral);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    overflow-x: auto;
+  }
+  .mini-card {
+    background: var(--bg);
+    border: 1px solid var(--border-neutral);
+    border-radius: 12px;
+    padding: 9px;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+  .mini-card b { display: block; margin-top: 4px; }
+
+  .widget-box {
+    border: 2px dashed var(--primary);
+    background: var(--primary-light);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .widget-box.teal { border-color: var(--accent); background: var(--accent-light); }
+
+  .organelle-hit { cursor: pointer; transition: filter 0.15s, opacity 0.15s; }
+  .organelle-hit:hover { filter: brightness(1.08); }
+  .organelle-selected { stroke: #f59e0b !important; stroke-width: 4px !important; }
+
+  .eq-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 8px 0;
+  }
+
+  .step-flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+  .step-chip {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid rgba(5,150,105,0.28);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  body.dark .step-chip { color: var(--primary); }
+
+  .opt-btn {
+    width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 7px;
+    border-radius: 11px; border: 1.5px solid var(--border-neutral); background: var(--card);
+    color: var(--text); font-size: 0.9rem; cursor: pointer; display: flex; gap: 9px; align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); }
+  .opt-k {
+    width: 24px; height: 24px; border-radius: 7px; background: var(--bg);
+    border: 1px solid var(--border-neutral); font-weight: 800; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-k { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong .opt-k { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    margin-top: 8px;
+  }
+  .callout.hint { border-left-color: var(--warn); background: var(--warn-light); }
+  .callout.ok { border-left-color: var(--success); background: var(--success-light); }
+  .callout.bad { border-left-color: var(--danger); background: var(--danger-light); }
+  .callout.scheme { border-left-color: var(--accent); background: var(--accent-light); }
+
+  .seq-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border: 1px solid var(--border-neutral); border-radius: 9px;
+    background: var(--bg); margin-bottom: 6px; font-size: 0.85rem;
+  }
+  .match-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 7px; font-size: 0.85rem;
+  }
+  select, input[type="text"] {
+    padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-neutral);
+    background: var(--card); color: var(--text); font-size: 0.86rem;
+  }
+
+  .chip-bank { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .order-slot {
+    min-height: 44px; padding: 8px; border: 2px dashed var(--border-neutral);
+    border-radius: 10px; background: var(--bg); display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+
+  .prog-track { height: 9px; background: var(--border-neutral); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s; }
+
+  .badge-card {
+    border: 1.5px solid var(--border-neutral); border-radius: 13px; padding: 12px 8px; text-align: center;
+    background: var(--bg); opacity: 0.48; filter: grayscale(0.85); transition: all 0.2s;
+  }
+  .badge-card.unlocked { opacity: 1; filter: none; background: var(--card); border-color: var(--primary); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border-neutral);
+  }
+  .setting-row:last-child { border-bottom: none; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; max-width: 390px; width: 100%; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #064e3b; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700; z-index: 120; display: none;
+  }
+  .toast.show { display: block; animation: fadeIn 0.2s; }
+  .sys-chip {
+    background: var(--bg); border: 1px solid var(--border-neutral); border-radius: 9px;
+    padding: 5px 8px; font-size: 0.76rem; font-weight: 600; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div class="hdr-title">
+      <h1>Chapter 2: Cell as the Basic Unit of Life</h1>
+      <p>Form 1 KSSM Science • Bilingual Interactive Study App <span class="zh">双语互动复习</span></p>
+    </div>
+    <div class="hdr-stats">
+      <div class="pill-stat">🔥 <span id="hdr-streak">0</span> Day Streak</div>
+      <div class="pill-stat">⭐ <span id="hdr-score">0</span> Pts</div>
+    </div>
+  </div>
+</header>
+
+<nav class="top-tabs" aria-label="Main Tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="summary">📘 Summary <span class="zh">总结</span></button>
+    <button class="tab-btn" data-tab="quiz">🎯 Quiz Mode <span class="zh">测验</span></button>
+    <button class="tab-btn" data-tab="words">📝 Word Problems <span class="zh">应用题</span></button>
+    <button class="tab-btn" data-tab="mistakes">📓 Mistakes <span class="zh">错题本</span> (<span id="tab-m-cnt">0</span>)</button>
+    <button class="tab-btn" data-tab="stickers">🏆 Streaks &amp; Stickers <span class="zh">贴纸</span></button>
+    <button class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">设置</span></button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: SUMMARY ==================== -->
+  <section id="tab-summary" class="panel active">
+    <div class="card">
+      <div class="card-h">2.1 Cell — Structure, Function and Organisation <span class="zh">细胞——结构、功能与组织</span></div>
+      <p style="margin-top:0;">A <b>cell (<span class="zh">细胞</span>)</b> is the basic unit of life that carries out life functions (growth, respiration, reproduction, excretion) and undergoes <b>cell division (<span class="zh">细胞分裂</span>)</b> to form new cells and replace damaged ones.</p>
+      <div class="grid-2">
+        <div class="mini-card" style="text-align:left;">
+          <b>Robert Hooke (1665)</b>
+          Invented a simple optical microscope to observe cork cells (<span class="zh">软木细胞</span>) and named the small box-shaped structures "cells".
+        </div>
+        <div class="mini-card" style="text-align:left;">
+          <b>Antonie van Leeuwenhoek (1674)</b>
+          Invented a powerful microscope and observed moving microorganisms (<span class="zh">微生物</span>) in a drop of rainwater.
+        </div>
+      </div>
+
+      <p style="margin:12px 0 6px;font-size:0.88rem;"><b>Preparing Slides under a Light Microscope (<span class="zh">制作显微玻片</span>):</b></p>
+      <div class="grid-2">
+        <div class="callout" style="margin-top:0;">
+          <b>Cheek Cell Slide <span class="zh">口腔上皮细胞</span>:</b><br>
+          1. Add a drop of distilled water on a glass slide.<br>
+          2. Scrape inside of cheek gently with a toothpick.<br>
+          3. Add a drop of <b>methylene blue solution (<span class="zh">亚甲蓝溶液</span>)</b>.<br>
+          4. Lower cover glass at <b>45°</b> using a mounting needle (no air bubbles).<br>
+          5. Absorb excess stain with <b>filter paper (<span class="zh">滤纸</span>)</b>.<br>
+          6. Observe under low power, then high power lens.
+        </div>
+        <div class="callout scheme" style="margin-top:0;">
+          <b>Onion Epidermal Cell Slide <span class="zh">洋葱表皮细胞</span>:</b><br>
+          1. Peel a thin epidermis layer from an onion bulb.<br>
+          2. Place it flat on a glass slide with distilled water.<br>
+          3. Add a drop of <b>iodine solution (<span class="zh">碘液</span>)</b> to stain the cell structures.<br>
+          4. Lower cover glass slowly at <b>45°</b> using a mounting needle.<br>
+          5. Absorb excess iodine with <b>filter paper (<span class="zh">滤纸</span>)</b>.<br>
+          6. Observe under low power, then high power lens.
+        </div>
+      </div>
+
+      <p style="margin:12px 0 6px;font-size:0.88rem;"><b>Animal Cell vs. Plant Cell Comparison (<span class="zh">动物细胞与植物细胞比较</span>):</b></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Structure <span class="zh">结构</span></th><th>Function <span class="zh">功能</span></th><th>Animal <span class="zh">动物</span></th><th>Plant <span class="zh">植物</span></th></tr></thead>
+          <tbody>
+            <tr><td><b>Nucleus <span class="zh">细胞核</span></b></td><td>Controls all cell activities; contains chromosomes (DNA) carrying genetic info</td><td>✅ Present</td><td>✅ Present</td></tr>
+            <tr><td><b>Cytoplasm <span class="zh">细胞质</span></b></td><td>Medium where chemical reactions occur</td><td>✅ Present</td><td>✅ Present</td></tr>
+            <tr><td><b>Cell membrane <span class="zh">细胞膜</span></b></td><td>Controls movement of materials in and out of the cell</td><td>✅ Present</td><td>✅ Present</td></tr>
+            <tr><td><b>Mitochondria <span class="zh">线粒体</span></b></td><td>Produces energy for chemical reactions (cell respiration)</td><td>✅ Present</td><td>✅ Present</td></tr>
+            <tr><td><b>Cell wall <span class="zh">细胞壁</span></b></td><td>Provides support, protection, and fixed shape</td><td>❌ Absent</td><td>✅ Present</td></tr>
+            <tr><td><b>Chloroplast <span class="zh">叶绿体</span></b></td><td>Absorbs light energy for photosynthesis</td><td>❌ Absent</td><td>✅ Present</td></tr>
+            <tr><td><b>Vacuole <span class="zh">液泡</span></b></td><td>Provides support when filled with cell sap</td><td>❌ Absent*</td><td>✅ Present (large)</td></tr>
+            <tr><td><b>Shape <span class="zh">形状</span></b></td><td>Overall cell outline</td><td>No fixed shape</td><td>Fixed shape</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:0.75rem;color:var(--muted);">*Note: Some animal cells contain tiny temporary vacuoles whose contents differ from plant cell vacuoles.</div>
+
+      <!-- INTERACTIVE WIDGET 1: CELL EXPLORER -->
+      <div class="widget-box" id="widget-1">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <b>Interactive Widget 1: Animal &amp; Plant Cell Explorer <span class="zh">动植物细胞结构模拟器</span></b>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" id="w1-type-plant">Plant Cell 植物</button>
+            <button class="btn btn-sm" id="w1-type-animal">Animal Cell 动物</button>
+            <button class="btn btn-sm btn-accent" id="w1-mode-explore">Explore Mode</button>
+            <button class="btn btn-sm" id="w1-mode-label">Label Quiz Mode</button>
+          </div>
+        </div>
+        <div id="w1-prompt" style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">Click any organelle in the diagram below to inspect its name and function.</div>
+        <div class="svg-box" id="w1-svg" style="background:var(--card);"></div>
+        <div class="callout" id="w1-info" style="background:var(--card);">
+          <b>Selected:</b> Tap an organelle above!
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">Unicellular vs. Multicellular Organisms &amp; Specialised Cells <span class="zh">单细胞生物、多细胞生物与特化细胞</span></div>
+      <div class="grid-2">
+        <div class="mini-card" style="text-align:left;">
+          <b>Unicellular Organisms <span class="zh">单细胞生物</span> (1 cell)</b>
+          Carry out all life processes in a single cell:<br>
+          • Animal-like: <i>Amoeba</i> (变形虫), <i>Paramecium</i> (草履虫)<br>
+          • Plant-like: <i>Chlamydomonas</i> (衣藻)<br>
+          • Both traits: <i>Euglena</i> (眼虫 — has chloroplast &amp; flagellum)<br>
+          • Fungus: <i>Yeast</i> (酵母菌)
+        </div>
+        <div class="mini-card" style="text-align:left;">
+          <b>Multicellular Organisms <span class="zh">多细胞生物</span> (many cells)</b>
+          Consist of many cells with specialised functions:<br>
+          • Plant-like: <i>Spirogyra</i> (水绵)<br>
+          • Animal-like: <i>Hydra</i> (水螅), Human, Cat<br>
+          • Fungus: <i>Mucor</i> (毛霉)<br>
+          • Plants: Hibiscus, Fern, Grass
+        </div>
+      </div>
+      <div class="svg-box" id="summary-uni-svg"></div>
+
+      <p style="margin:10px 0 6px;font-size:0.86rem;"><b>Specialised Human &amp; Plant Cells (<span class="zh">特化细胞</span>):</b></p>
+      <div class="grid-2">
+        <div class="mini-card" style="text-align:left;">
+          <b>Human Cells <span class="zh">人体细胞</span>:</b><br>
+          • <b>Red blood cell 红细胞:</b> No nucleus, biconcave disc, haemoglobin carries O₂<br>
+          • <b>White blood cell 白细胞:</b> Changes shape to surround &amp; destroy foreign particles<br>
+          • <b>Nerve cell 神经细胞:</b> Long fibres carry electrical impulses<br>
+          • <b>Muscle cell 肌肉细胞:</b> Contracts &amp; relaxes for movement<br>
+          • <b>Sperm 精子 / Ovum 卵子:</b> Carry male / female genetic material<br>
+          • <b>Epithelial cell 上皮细胞:</b> Lines organs &amp; protects surfaces
+        </div>
+        <div class="mini-card" style="text-align:left;">
+          <b>Plant Cells <span class="zh">植物细胞</span>:</b><br>
+          • <b>Palisade cell 栅栏细胞:</b> Packed with chlorophyll for photosynthesis<br>
+          • <b>Guard cell 保卫细胞:</b> Controls opening &amp; closing of stoma (<span class="zh">气孔</span>)<br>
+          • <b>Epidermal cell 表皮细胞:</b> Reduces water loss, allows gas exchange<br>
+          • <b>Root hair cell 根毛细胞:</b> Large surface area to absorb water &amp; minerals
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">Hierarchy of Cell Organisation <span class="zh">细胞组织层次</span></div>
+      <div class="step-flow">
+        <span class="step-chip">Cell 细胞</span>→
+        <span class="step-chip">Tissue 组织</span>→
+        <span class="step-chip">Organ 器官</span>→
+        <span class="step-chip">System 系统</span>→
+        <span class="step-chip">Organism 生物体</span>
+      </div>
+      <p style="font-size:0.84rem;margin:6px 0 8px;"><b>11 Major Human Systems (<span class="zh">人体主要系统</span>):</b></p>
+      <div class="grid-4">
+        <div class="sys-chip">Excretory 排泄</div>
+        <div class="sys-chip">Skeletal 骨骼</div>
+        <div class="sys-chip">Lymphatic 淋巴</div>
+        <div class="sys-chip">Digestive 消化</div>
+        <div class="sys-chip">Muscular 肌肉</div>
+        <div class="sys-chip">Integumentary 皮肤</div>
+        <div class="sys-chip">Nervous 神经</div>
+        <div class="sys-chip">Blood Circulatory 循环</div>
+        <div class="sys-chip">Respiratory 呼吸</div>
+        <div class="sys-chip">Endocrine 内分泌</div>
+        <div class="sys-chip">Reproductive 生殖</div>
+        <div class="sys-chip" style="background:var(--accent-light);">Plant: Root / Shoot / Transport</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">2.2 Cellular Respiration and Photosynthesis <span class="zh">细胞呼吸与光合作用</span></div>
+      <div class="eq-box">
+        <b>Cellular Respiration <span class="zh">细胞呼吸</span> (in Mitochondria):</b><br>
+        Glucose + Oxygen → Carbon dioxide + Water + Energy
+      </div>
+      <div class="eq-box" style="background:var(--primary-light);">
+        <b>Photosynthesis <span class="zh">光合作用</span> (in Chloroplast):</b><br>
+        Carbon dioxide + Water <span style="font-size:0.78rem;">—[Light energy, Chlorophyll]→</span> Glucose + Oxygen
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>Cell Respiration <span class="zh">细胞呼吸</span></th><th>Photosynthesis <span class="zh">光合作用</span></th></tr></thead>
+          <tbody>
+            <tr><td>Site</td><td>Mitochondria <span class="zh">线粒体</span></td><td>Chloroplast <span class="zh">叶绿体</span></td></tr>
+            <tr><td>Energy</td><td><b>Releases</b> energy</td><td><b>Absorbs</b> light energy</td></tr>
+            <tr><td>Glucose</td><td>Breaks down glucose</td><td>Synthesises glucose (stored as starch)</td></tr>
+            <tr><td>Gas used → produced</td><td>O₂ → CO₂</td><td>CO₂ → O₂</td></tr>
+            <tr><td>Occurs in</td><td>All living things (animals, plants, microbes)</td><td>Plants &amp; green microorganisms</td></tr>
+            <tr><td>Time</td><td><b>At all times</b> (day &amp; night)</td><td><b>Only in presence of light</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout ok">
+        <b>Gas Balance (<span class="zh">气体平衡</span>):</b> Both processes complement each other! Respiration releases <b>CO₂</b> needed for photosynthesis, while photosynthesis releases <b>O₂</b> needed for respiration.
+      </div>
+
+      <!-- INTERACTIVE WIDGET 2: PHOTOSYNTHESIS & STARCH TEST -->
+      <div class="widget-box teal" id="widget-2">
+        <b>Interactive Widget 2: Photosynthesis &amp; Starch Test Lab Simulator <span class="zh">光合作用与淀粉测试模拟器</span></b>
+        <div class="grid-3" style="margin-top:8px;">
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Light Intensity <span class="zh">光照强度</span></label>
+            <select id="w2-light" style="width:100%;">
+              <option value="dark">Dark 黑暗 (No light)</option>
+              <option value="low">Low 弱光</option>
+              <option value="high" selected>High 强光 (Sunlight)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">CO₂ Presence <span class="zh">二氧化碳</span></label>
+            <select id="w2-co2" style="width:100%;">
+              <option value="absent">Absent (with KOH 氢氧化钾)</option>
+              <option value="present" selected>Present (Normal air)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Chlorophyll <span class="zh">叶绿素</span></label>
+            <select id="w2-chloro" style="width:100%;">
+              <option value="absent">Absent (White part)</option>
+              <option value="present" selected>Present (Green leaf)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">
+          <button class="btn btn-sm btn-primary" id="w2-s1">1. Boil in Water</button>
+          <button class="btn btn-sm" id="w2-s2">2. Ethanol Water Bath</button>
+          <button class="btn btn-sm" id="w2-s3">3. Rinse in Hot Water</button>
+          <button class="btn btn-sm btn-accent" id="w2-s4">4. Add Iodine Solution</button>
+          <button class="btn btn-sm" id="w2-reset">Reset Leaf</button>
+        </div>
+        <div class="svg-box" id="w2-svg" style="background:var(--card);"></div>
+        <div class="callout" id="w2-out" style="background:var(--card);">Adjust the conditions above, then click steps 1 → 4 to run the starch test!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: QUIZ MODE (40 QS) ==================== -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <b style="font-size:0.96rem;">Quiz Mode <span class="zh">测验模式 (25 MCQ + 15 Varied)</span></b>
+        <button class="btn btn-primary btn-sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">随机5题</span></button>
+      </div>
+      <div class="pills" id="quiz-pills">
+        <button class="pill active" data-f="all">All (40)</button>
+        <button class="pill" data-f="2.1a">2.1a Cell Structures</button>
+        <button class="pill" data-f="2.1b">2.1b Unicellular &amp; Multicellular</button>
+        <button class="pill" data-f="2.1c">2.1c Cell Organisation</button>
+        <button class="pill" data-f="2.2a">2.2a Respiration &amp; Photosynthesis</button>
+        <button class="pill" data-f="2.2b">2.2b Starch Test &amp; Gas Balance</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted);">
+        <span id="q-prog-lbl">Question 1 of 40</span>
+        <span id="q-mode-lbl">Full Bank</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill" style="width:2.5%;"></div></div>
+    </div>
+
+    <div class="card" id="quiz-card"></div>
+
+    <div style="display:flex;justify-content:space-between;gap:8px;">
+      <button class="btn" id="q-prev-btn">← Previous</button>
+      <button class="btn btn-primary" id="q-next-btn">Next →</button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: WORD PROBLEMS (20 QS) ==================== -->
+  <section id="tab-words" class="panel">
+    <div class="card">
+      <div class="card-h" style="margin-bottom:4px;">Word Problems <span class="zh">应用题 (20 UASA / KBAT Questions)</span></div>
+      <p style="margin:0;font-size:0.84rem;color:var(--muted);">
+        5:3:2 difficulty ratio (10 Recall/Understanding • 6 Application • 4 KBAT). Use <b>Show Next Hint (+1 Step)</b> before opening the <b>Marking Scheme (<span class="zh">评分标准</span>)</b>.
+      </p>
+    </div>
+    <div id="wp-container"></div>
+  </section>
+
+  <!-- ==================== TAB 4: MISTAKES NOTEBOOK ==================== -->
+  <section id="tab-mistakes" class="panel">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div>
+        <div class="card-h" style="margin:0;">Mistakes Notebook <span class="zh">错题本</span></div>
+        <p style="margin:2px 0 0;font-size:0.82rem;color:var(--muted);">Missed Quiz &amp; Word Problem items are saved here automatically.</p>
+      </div>
+      <button class="btn btn-danger btn-sm" id="btn-clear-mistakes">Clear All <span class="zh">清空错题</span></button>
+    </div>
+    <div id="mistakes-container"></div>
+  </section>
+
+  <!-- ==================== TAB 5: STREAKS & STICKERS ==================== -->
+  <section id="tab-stickers" class="panel">
+    <div class="card">
+      <div class="card-h">Practice Stats <span class="zh">学习记录</span></div>
+      <div class="grid-3">
+        <div class="mini-card"><div style="font-size:1.5rem;font-weight:800;color:var(--warn);" id="st-streak">0</div><b>Day Streak <span class="zh">连续天数</span></b></div>
+        <div class="mini-card"><div style="font-size:1.5rem;font-weight:800;color:var(--primary);" id="st-answered">0</div><b>Answered <span class="zh">已答题数</span></b></div>
+        <div class="mini-card"><div style="font-size:1.5rem;font-weight:800;color:var(--success);" id="st-score">0</div><b>Score Pts <span class="zh">总分</span></b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">Biology Achievement Stickers <span class="zh">生物成就贴纸</span></div>
+      <div class="grid-3" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: SETTINGS ==================== -->
+  <section id="tab-settings" class="panel">
+    <div class="card">
+      <div class="card-h">Settings <span class="zh">设置</span></div>
+      <div class="setting-row">
+        <div><b>Show Chinese [中文]</b><div style="font-size:0.78rem;color:var(--muted);">Display bilingual terms and hints</div></div>
+        <input type="checkbox" id="set-zh" checked style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Auto-save Wrong Answers <span class="zh">自动保存错题</span></b><div style="font-size:0.78rem;color:var(--muted);">Record missed Quiz items to Mistakes Notebook</div></div>
+        <input type="checkbox" id="set-autosave" checked style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Text Size <span class="zh">字体大小</span></b><div style="font-size:0.78rem;color:var(--muted);">Switch between Normal and Large</div></div>
+        <select id="set-size">
+          <option value="normal">Normal</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><b>Dark Mode <span class="zh">深色模式</span></b><div style="font-size:0.78rem;color:var(--muted);">Comfortable viewing in low light</div></div>
+        <input type="checkbox" id="set-dark" style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Reset All Progress <span class="zh">重置进度</span></b><div style="font-size:0.78rem;color:var(--muted);">Clears score, streak, badges &amp; mistakes</div></div>
+        <button class="btn btn-danger btn-sm" id="btn-open-reset">Reset All Progress</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">Reset All Progress? <span class="zh">确认重置？</span></h3>
+    <p style="margin:0 0 16px;font-size:0.88rem;color:var(--muted);">This will permanently clear your score, daily streak, unlocked stickers, and Mistakes Notebook.</p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-sm" id="btn-cancel-reset">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =====================================================================
+     INLINE SVG ASSETS
+     ===================================================================== */
+  const SVG = {
+    plantCell: `<svg width="160" height="120" viewBox="0 0 160 120"><rect x="10" y="10" width="140" height="100" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="5"/><rect x="18" y="18" width="124" height="84" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-dasharray="4 2"/><ellipse cx="96" cy="60" rx="34" ry="26" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><circle cx="44" cy="48" r="14" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/><ellipse cx="42" cy="82" rx="10" ry="5" fill="#16a34a"/><ellipse cx="118" cy="28" rx="9" ry="5" fill="#16a34a"/><ellipse cx="64" cy="28" rx="8" ry="4" fill="#f97316"/></svg>`,
+    animalCell: `<svg width="150" height="120" viewBox="0 0 150 120"><path d="M75 12c38 0 62 22 60 48-2 28-28 48-62 48-34 0-58-18-58-46 0-30 22-50 60-50z" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><circle cx="72" cy="58" r="17" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/><ellipse cx="42" cy="42" rx="9" ry="4.5" fill="#f97316"/><ellipse cx="106" cy="76" rx="9" ry="4.5" fill="#f97316"/><circle cx="52" cy="84" r="3" fill="#0d9488"/><circle cx="96" cy="36" r="3" fill="#0d9488"/></svg>`,
+    amoeba: `<svg width="100" height="80" viewBox="0 0 100 80"><path d="M50 12c14-4 28 8 24 20 12 4 16 18 6 26-2 12-18 14-28 8-12 6-26 0-26-12-14-6-12-22 2-26-2-14 10-20 22-16z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><circle cx="50" cy="42" r="8" fill="#a855f7"/><text x="50" y="76" font-size="9" text-anchor="middle" fill="#334155" font-weight="700">Amoeba</text></svg>`,
+    paramecium: `<svg width="100" height="80" viewBox="0 0 100 80"><ellipse cx="50" cy="38" rx="32" ry="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/><circle cx="44" cy="38" r="7" fill="#a855f7"/><circle cx="62" cy="36" r="3.5" fill="#0284c7"/><text x="50" y="76" font-size="9" text-anchor="middle" fill="#334155" font-weight="700">Paramecium</text></svg>`,
+    euglena: `<svg width="110" height="84" viewBox="0 0 110 84"><ellipse cx="50" cy="40" rx="28" ry="13" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/><path d="M78 40c10-6 18 4 24-4" fill="none" stroke="#0f172a" stroke-width="2"/><circle cx="46" cy="40" r="6" fill="#a855f7"/><circle cx="34" cy="37" r="3" fill="#16a34a"/><circle cx="58" cy="36" r="3" fill="#16a34a"/><circle cx="70" cy="37" r="2.2" fill="#dc2626"/><text x="52" y="76" font-size="9" text-anchor="middle" fill="#334155" font-weight="700">Euglena (chloroplast+flagellum)</text></svg>`,
+    chlamy: `<svg width="100" height="80" viewBox="0 0 100 80"><circle cx="50" cy="42" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><path d="M44 26c-8-10-16-8-22-4M56 26c8-10 16-8 22-4" fill="none" stroke="#0f172a" stroke-width="2"/><circle cx="50" cy="46" r="5" fill="#a855f7"/><text x="50" y="76" font-size="9" text-anchor="middle" fill="#334155" font-weight="700">Chlamydomonas</text></svg>`,
+    leafCross: `<svg width="240" height="100" viewBox="0 0 240 100"><rect x="10" y="10" width="220" height="12" fill="#fef08a" stroke="#ca8a04"/><rect x="10" y="22" width="220" height="28" fill="#86efac" stroke="#15803d"/><line x1="40" y1="22" x2="40" y2="50" stroke="#15803d"/><line x1="70" y1="22" x2="70" y2="50" stroke="#15803d"/><line x1="100" y1="22" x2="100" y2="50" stroke="#15803d"/><line x1="130" y1="22" x2="130" y2="50" stroke="#15803d"/><line x1="160" y1="22" x2="160" y2="50" stroke="#15803d"/><line x1="190" y1="22" x2="190" y2="50" stroke="#15803d"/><rect x="10" y="50" width="220" height="24" fill="#ecfdf5" stroke="#059669"/><rect x="10" y="74" width="90" height="12" fill="#fef08a" stroke="#ca8a04"/><rect x="140" y="74" width="90" height="12" fill="#fef08a" stroke="#ca8a04"/><ellipse cx="106" cy="80" rx="8" ry="6" fill="#16a34a"/><ellipse cx="134" cy="80" rx="8" ry="6" fill="#16a34a"/><text x="120" y="96" font-size="9" text-anchor="middle" fill="#334155" font-weight="700">Palisade cells (top) • Guard cells &amp; Stoma (bottom)</text></svg>`,
+    waterBath: `<svg width="200" height="110" viewBox="0 0 200 110"><rect x="52" y="34" width="96" height="62" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><rect x="82" y="10" width="36" height="72" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><rect x="85" y="42" width="30" height="36" fill="#86efac" opacity="0.8"/><text x="100" y="106" font-size="9" text-anchor="middle" fill="#334155" font-weight="700">Hot Water Bath (Ethanol tube)</text></svg>`,
+    bellJar: `<svg width="220" height="110" viewBox="0 0 220 110"><path d="M50 88V48a60 40 0 0 1 120 0v40z" fill="#f0fdf4" stroke="#334155" stroke-width="2.5"/><rect x="42" y="88" width="136" height="8" rx="2" fill="#64748b"/><rect x="74" y="64" width="26" height="24" fill="#b45309"/><circle cx="87" cy="48" r="14" fill="#22c55e"/><rect x="122" y="68" width="30" height="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="137" y="82" font-size="8.5" text-anchor="middle" fill="#0369a1" font-weight="700">KOH</text><text x="110" y="106" font-size="9" text-anchor="middle" fill="#334155" font-weight="700">KOH absorbs CO₂ in Bell Jar A</text></svg>`,
+    variegated: `<svg width="160" height="90" viewBox="0 0 160 90"><path d="M20 45C45 10 115 10 140 45C115 80 45 80 20 45Z" fill="#f8fafc" stroke="#15803d" stroke-width="3"/><path d="M40 45C58 24 102 24 120 45C102 66 58 66 40 45Z" fill="#22c55e"/><text x="80" y="86" font-size="9" text-anchor="middle" fill="#334155" font-weight="700">Green centre • White edge</text></svg>`
+  };
+
+  /* =====================================================================
+     ORGANELLE DATA FOR INTERACTIVE WIDGET 1
+     ===================================================================== */
+  const ORGANELLES = {
+    nucleus: { name:"Nucleus", zh:"细胞核", fn:"Controls all cell activities; contains chromosomes (DNA) carrying genetic information.", animal:true, plant:true },
+    cytoplasm: { name:"Cytoplasm", zh:"细胞质", fn:"Jelly-like medium where chemical reactions occur.", animal:true, plant:true },
+    membrane: { name:"Cell Membrane", zh:"细胞膜", fn:"Controls the movement of materials in and out of the cell.", animal:true, plant:true },
+    mitochondria: { name:"Mitochondria", zh:"线粒体", fn:"Produces energy for chemical reactions (site of cell respiration).", animal:true, plant:true },
+    cellwall: { name:"Cell Wall", zh:"细胞壁", fn:"Provides support, protection, and a fixed shape to the plant cell.", animal:false, plant:true },
+    chloroplast: { name:"Chloroplast", zh:"叶绿体", fn:"Absorbs light energy for photosynthesis.", animal:false, plant:true },
+    vacuole: { name:"Vacuole", zh:"液泡", fn:"Filled with cell sap; provides support to the plant cell.", animal:false, plant:true }
+  };
+
+  /* =====================================================================
+     40 COMPLETE QUIZ QUESTIONS (25 MCQ + 15 VARIED OBJECTIVE)
+     ===================================================================== */
+  const QUIZ_BANK = [
+    // --- 25 MCQs ---
+    { id:"q1", type:"MCQ", sub:"2.1a", grp:"2.1a",
+      q:`Who was the first scientist to observe cork cells and coin the term "cell" in 1665?`,
+      opts:["Antonie van Leeuwenhoek","Robert Hooke","Isaac Newton","Louis Pasteur"], ans:1,
+      h:["He wrote the book Micrographia.","He looked at a thin piece of cork."],
+      exp:`<b>Robert Hooke (1665)</b> discovered cork cells using a simple optical microscope.` },
+    { id:"q2", type:"MCQ", sub:"2.1a", grp:"2.1a",
+      q:`Which solution is used to stain <b>human cheek cells</b> (<span class="zh">口腔上皮细胞</span>) on a slide?`,
+      opts:["Iodine solution (碘液)","Methylene blue solution (亚甲蓝溶液)","Ethanol (乙醇)","Potassium hydroxide (氢氧化钾)"], ans:1,
+      h:["Iodine is for onion cells; animal cheek cells use a blue stain.","Starts with 'Methylene'."],
+      exp:`<b>Methylene blue solution</b> stains animal cheek cells so the nucleus and membrane are clear.` },
+    { id:"q3", type:"MCQ", sub:"2.1a", grp:"2.1a",
+      q:`Why must the cover glass be lowered slowly at <b>45°</b> using a mounting needle?`,
+      opts:["To break the cell wall","To avoid trapping air bubbles (避免气泡)","To cool the stain","To evaporate water"], ans:1,
+      h:["Air bubbles look like dark circles under a microscope.","Lowering at an angle pushes air out."],
+      exp:`Lowering the cover glass slowly at 45° prevents <b>air bubbles</b> from getting trapped.` },
+    { id:"q4", type:"MCQ", sub:"2.1a", grp:"2.1a",
+      q:`Which organelle <b>controls all activities in the cell</b> and contains DNA?`,
+      opts:["Cytoplasm (细胞质)","Cell wall (细胞壁)","Nucleus (细胞核)","Vacuole (液泡)"], ans:2,
+      h:["It acts like the 'brain' of the cell.","Contains chromosomes carrying genetic info."],
+      exp:`The <b>Nucleus</b> (<span class="zh">细胞核</span>) controls all cell activities and carries genetic information.` },
+    { id:"q5", type:"MCQ", sub:"2.1a", grp:"2.1a",
+      q:`Which structure controls the <b>flow of materials in and out</b> of the cell?`,
+      opts:["Cell membrane (细胞膜)","Cell wall (细胞壁)","Chloroplast (叶绿体)","Mitochondria (线粒体)"], ans:0,
+      h:["It is a thin selective layer found in both animal and plant cells."],
+      exp:`The <b>Cell membrane</b> (<span class="zh">细胞膜</span>) controls movement of substances in and out.` },
+    { id:"q6", type:"MCQ", sub:"2.1a", grp:"2.1a", svg:"plantCell",
+      q:`Which structures are found ONLY in a <b>plant cell</b> (<span class="zh">植物细胞</span>) and NOT in a typical animal cell?`,
+      opts:["Nucleus, cytoplasm, membrane","Cell wall, chloroplast, large vacuole","Mitochondria, nucleus, membrane","Cytoplasm, vacuole, nucleus"], ans:1,
+      h:["Plants need rigid shape, sunlight trapping, and cell sap support."],
+      exp:`Plant cells have a <b>cell wall, chloroplast, and large vacuole</b> giving them a fixed shape.` },
+    { id:"q7", type:"MCQ", sub:"2.1a", grp:"2.1a",
+      q:`Which organelle is the site where <b>energy is produced</b> for chemical reactions?`,
+      opts:["Mitochondria (线粒体)","Chloroplast (叶绿体)","Vacuole (液泡)","Cell wall (细胞壁)"], ans:0,
+      h:["Often called the powerhouse of the cell.","Site of cellular respiration."],
+      exp:`<b>Mitochondria</b> (<span class="zh">线粒体</span>) produce energy during cellular respiration.` },
+    { id:"q8", type:"MCQ", sub:"2.1a", grp:"2.1a", svg:"animalCell",
+      q:`Why does an <b>animal cell</b> (<span class="zh">动物细胞</span>) have <b>no fixed shape</b>?`,
+      opts:["It has no nucleus","It has no cell wall (没有细胞壁)","It has no cytoplasm","It has no mitochondria"], ans:1,
+      h:["What gives plant cells their rigid rectangular shape?"],
+      exp:`Animal cells lack a rigid <b>cell wall</b> (<span class="zh">细胞壁</span>), so they have no fixed shape.` },
+    { id:"q9", type:"MCQ", sub:"2.1a", grp:"2.1a",
+      q:`What is the function of <b>cytoplasm</b> (<span class="zh">细胞质</span>)?`,
+      opts:["Absorbs sunlight","Acts as a medium for chemical reactions (化学反应的介质)","Controls DNA","Stores cell sap"], ans:1,
+      h:["It is the jelly-like fluid filling the cell."],
+      exp:`<b>Cytoplasm</b> acts as a medium where chemical reactions occur.` },
+    { id:"q10", type:"MCQ", sub:"2.1b", grp:"2.1b", svg:"euglena",
+      q:`Why is <b>Euglena</b> (<span class="zh">眼虫</span>) said to have characteristics of both plants and animals?`,
+      opts:["It is multicellular","It has chloroplast to make food AND a flagellum to move","It has a cell wall and legs","It lives only on land"], ans:1,
+      h:["Check the green dots (chloroplast) and tail (flagellum) in the SVG."],
+      exp:`<i>Euglena</i> makes food via <b>chloroplast</b> (plant trait) and moves with a <b>flagellum</b> (animal trait).` },
+    { id:"q11", type:"MCQ", sub:"2.1b", grp:"2.1b", svg:"amoeba",
+      q:`Which of the following is a <b>unicellular organism</b> (<span class="zh">单细胞生物</span>)?`,
+      opts:["Hydra (水螅)","Mucor (毛霉)","Amoeba (变形虫)","Spirogyra (水绵)"], ans:2,
+      h:["'Uni' means one. Hydras, Mucor, and Spirogyra are multicellular."],
+      exp:`<i>Amoeba</i> consists of only <b>one cell</b>.` },
+    { id:"q12", type:"MCQ", sub:"2.1b", grp:"2.1b",
+      q:`Which of the following is a <b>multicellular plant-like organism</b> (<span class="zh">多细胞植物类生物</span>)?`,
+      opts:["Spirogyra (水绵)","Paramecium (草履虫)","Yeast (酵母菌)","Chlamydomonas (衣藻)"], ans:0,
+      h:["It forms long green filaments in pond water."],
+      exp:`<i>Spirogyra</i> (<span class="zh">水绵</span>) is a multicellular organism.` },
+    { id:"q13", type:"MCQ", sub:"2.1b", grp:"2.1b",
+      q:`Which human cell has <b>no nucleus</b> and is <b>biconcave disc-shaped</b> to carry oxygen?`,
+      opts:["Nerve cell (神经细胞)","White blood cell (白细胞)","Red blood cell (红细胞)","Muscle cell (肌肉细胞)"], ans:2,
+      h:["Contains haemoglobin to transport O₂."],
+      exp:`<b>Red blood cells</b> (<span class="zh">红细胞</span>) lack a nucleus and are biconcave to maximise surface area for O₂.` },
+    { id:"q14", type:"MCQ", sub:"2.1b", grp:"2.1b",
+      q:`Which cell contracts and relaxes to enable <b>movement</b> (such as heart pumping)?`,
+      opts:["Muscle cell (肌肉细胞)","Epithelial cell (上皮细胞)","Ovum (卵子)","Nerve cell (神经细胞)"], ans:0,
+      h:["Found in limbs and the heart wall."],
+      exp:`<b>Muscle cells</b> (<span class="zh">肌肉细胞</span>) contract and relax to produce movement.` },
+    { id:"q15", type:"MCQ", sub:"2.1b", grp:"2.1b", svg:"leafCross",
+      q:`Which plant cell controls the <b>opening and closing of the stoma</b> (<span class="zh">气孔</span>)?`,
+      opts:["Root hair cell (根毛细胞)","Palisade cell (栅栏细胞)","Guard cell (保卫细胞)","Xylem (木质部)"], ans:2,
+      h:["A pair of bean-shaped cells surrounds each stoma."],
+      exp:`<b>Guard cells</b> (<span class="zh">保卫细胞</span>) control the opening and closing of stoma.` },
+    { id:"q16", type:"MCQ", sub:"2.1b", grp:"2.1b",
+      q:`How are <b>root hair cells</b> (<span class="zh">根毛细胞</span>) adapted for their function?`,
+      opts:["They have many chloroplasts","Long projection increases surface area to absorb water & nutrients","They carry impulses","They have no cell wall"], ans:1,
+      h:["Soil is dark, so roots do not need chloroplasts."],
+      exp:`Root hair cells increase <b>surface area</b> to absorb more water and mineral salts.` },
+    { id:"q17", type:"MCQ", sub:"2.1c", grp:"2.1c",
+      q:`What is the correct sequence of <b>cell organisation</b> (<span class="zh">细胞组织层次</span>) in a multicellular organism?`,
+      opts:["Tissue → Cell → Organ → System → Organism","Cell → Tissue → Organ → System → Organism","Organ → Tissue → Cell → System → Organism","Cell → Organ → Tissue → Organism → System"], ans:1,
+      h:["Starts from the smallest basic unit (Cell) to the whole living thing (Organism)."],
+      exp:`<b>Cell → Tissue → Organ → System → Organism</b>.` },
+    { id:"q18", type:"MCQ", sub:"2.1c", grp:"2.1c",
+      q:`A group of <b>different tissues</b> joined together to perform a specific function forms an:`,
+      opts:["Organ (器官)","Cell (细胞)","System (系统)","Organism (生物体)"], ans:0,
+      h:["Examples: heart, lungs, kidneys, stomach, skin."],
+      exp:`An <b>organ</b> (<span class="zh">器官</span>) is formed from different tissues working together.` },
+    { id:"q19", type:"MCQ", sub:"2.1c", grp:"2.1c",
+      q:`Which of the following is the <b>largest organ</b> in the human body?`,
+      opts:["Heart (心脏)","Brain (大脑)","Skin (皮肤)","Liver (肝脏)"], ans:2,
+      h:["It covers the entire outside of our body."],
+      exp:`<b>Skin</b> (<span class="zh">皮肤</span>) is the largest organ in the human body.` },
+    { id:"q20", type:"MCQ", sub:"2.2a", grp:"2.2a",
+      q:`What are the <b>products</b> (<span class="zh">生成物</span>) of <b>cellular respiration</b> (<span class="zh">细胞呼吸</span>)?`,
+      opts:["Glucose + Oxygen","Carbon dioxide + Water + Energy","Starch + Light","Oxygen + Water"], ans:1,
+      h:["Respiration breaks down glucose to release energy."],
+      exp:`Glucose + Oxygen → <b>Carbon dioxide + Water + Energy</b>.` },
+    { id:"q21", type:"MCQ", sub:"2.2a", grp:"2.2a",
+      q:`Which of the following is <b>NOT required</b> for photosynthesis?`,
+      opts:["Light energy (光能)","Chlorophyll (叶绿素)","Oxygen (氧气)","Carbon dioxide (二氧化碳)"], ans:2,
+      h:["Oxygen is a PRODUCT of photosynthesis, not an ingredient."],
+      exp:`Photosynthesis requires light, chlorophyll, CO₂, and water. <b>Oxygen</b> is released.` },
+    { id:"q22", type:"MCQ", sub:"2.2a", grp:"2.2a",
+      q:`When does <b>cellular respiration</b> (<span class="zh">细胞呼吸</span>) occur in living organisms?`,
+      opts:["Only during the day","Only at night","At all times (无时无刻)","Only in plants"], ans:2,
+      h:["Your cells need energy even while you sleep."],
+      exp:`Cell respiration occurs <b>at all times</b> in all living cells.` },
+    { id:"q23", type:"MCQ", sub:"2.2b", grp:"2.2b", svg:"waterBath",
+      q:`In the starch test, why is the leaf heated in <b>ethanol using a water bath</b> (<span class="zh">水浴加热酒精</span>)?`,
+      opts:["To add starch","To remove chlorophyll safely (ethanol is flammable)","To absorb CO₂","To turn iodine brown"], ans:1,
+      h:["Ethanol dissolves chlorophyll, and ethanol catches fire near an open flame."],
+      exp:`Ethanol removes <b>chlorophyll</b>; a water bath prevents fire since ethanol is flammable.` },
+    { id:"q24", type:"MCQ", sub:"2.2b", grp:"2.2b",
+      q:`What colour does <b>iodine solution</b> (<span class="zh">碘液</span>) turn when starch is <b>present</b> in a leaf?`,
+      opts:["Brown (棕色)","Blue-black (蓝黑色)","Green (绿色)","Red (红色)"], ans:1,
+      h:["Brown means NO starch; positive starch test is dark."],
+      exp:`Iodine turns <b>blue-black</b> (<span class="zh">蓝黑色</span>) in the presence of starch.` },
+    { id:"q25", type:"MCQ", sub:"2.2b", grp:"2.2b", svg:"bellJar",
+      q:`What is the function of <b>potassium hydroxide (KOH)</b> solution in Bell Jar A?`,
+      opts:["Produces oxygen","Absorbs carbon dioxide (吸收二氧化碳)","Adds water to the leaf","Removes chlorophyll"], ans:1,
+      h:["Experiment 2.3 tests whether CO₂ is needed for photosynthesis."],
+      exp:`<b>Potassium hydroxide</b> absorbs CO₂ from the air inside the bell jar.` },
+
+    // --- 15 VARIED OBJECTIVE QUESTIONS ---
+    { id:"opb1", type:"OPB", kind:"tf", sub:"2.1a", grp:"2.1a",
+      q:`<b>True or False:</b> Both animal cells and plant cells contain <b>mitochondria</b> and a <b>cell membrane</b>.`,
+      opts:["True (正确)","False (错误)"], ans:0,
+      h:["Both need energy and need to control what enters/exits."],
+      exp:`True. Both share nucleus, cytoplasm, cell membrane, and mitochondria.` },
+    { id:"opb2", type:"OPB", kind:"tf", sub:"2.1a", grp:"2.1a",
+      q:`<b>True or False:</b> <b>Iodine solution</b> is used to stain human cheek cells.`,
+      opts:["True (正确)","False (错误)"], ans:1,
+      h:["Cheek cells use methylene blue; onion cells use iodine."],
+      exp:`False. <b>Methylene blue</b> is used for cheek cells; iodine is for onion cells.` },
+    { id:"opb3", type:"OPB", kind:"match", sub:"2.1a", grp:"2.1a",
+      q:`<b>Matching:</b> Match each organelle to its function (<span class="zh">配对细胞器与功能</span>).`,
+      pairs:[
+        { left:"Chloroplast 叶绿体", right:"Absorbs light for photosynthesis" },
+        { left:"Nucleus 细胞核", right:"Controls all cell activities" },
+        { left:"Vacuole 液泡", right:"Provides support with cell sap" }
+      ],
+      h:["Chloroplast = sunlight; Nucleus = DNA/control; Vacuole = cell sap."],
+      exp:`Chloroplast absorbs light; Nucleus controls activities; Vacuole holds cell sap.` },
+    { id:"opb4", type:"OPB", kind:"match", sub:"2.1b", grp:"2.1b",
+      q:`<b>Matching:</b> Match each specialised cell to its function.`,
+      pairs:[
+        { left:"Nerve cell 神经细胞", right:"Carries electrical impulses" },
+        { left:"White blood cell 白细胞", right:"Destroys foreign particles" },
+        { left:"Palisade cell 栅栏细胞", right:"Carries out photosynthesis" }
+      ],
+      h:["Nerve = impulse; WBC = immunity; Palisade = chlorophyll."],
+      exp:`Each specialised cell is matched to its exact function.` },
+    { id:"opb5", type:"OPB", kind:"tf", sub:"2.1b", grp:"2.1b", svg:"chlamy",
+      q:`<b>True or False:</b> <i>Chlamydomonas</i> is a <b>unicellular</b> organism in the plant kingdom.`,
+      opts:["True (正确)","False (错误)"], ans:0,
+      h:["It has one cell and a chloroplast."],
+      exp:`True. <i>Chlamydomonas</i> (<span class="zh">衣藻</span>) is a unicellular plant-like organism.` },
+    { id:"opb6", type:"OPB", kind:"tf", sub:"2.1b", grp:"2.1b",
+      q:`<b>True or False:</b> <i>Hydra</i> and <i>Mucor</i> are unicellular organisms.`,
+      opts:["True (正确)","False (错误)"], ans:1,
+      h:["Hydra (水螅) and Mucor (毛霉) have many cells."],
+      exp:`False. <i>Hydra</i> and <i>Mucor</i> are <b>multicellular</b> organisms.` },
+    { id:"opb7", type:"OPB", kind:"chips", sub:"2.1c", grp:"2.1c",
+      q:`<b>Order the Chips:</b> Tap the 5 levels of cell organisation from simplest to most complex (<span class="zh">从简单到复杂排序</span>).`,
+      order:["Cell 细胞","Tissue 组织","Organ 器官","System 系统","Organism 生物体"],
+      h:["Cell → Tissue → Organ → System → Organism."],
+      exp:`Correct hierarchy: Cell → Tissue → Organ → System → Organism.` },
+    { id:"opb8", type:"OPB", kind:"tf", sub:"2.1c", grp:"2.1c",
+      q:`<b>True or False:</b> A group of similar cells performing the same function is called a <b>tissue</b> (<span class="zh">组织</span>).`,
+      opts:["True (正确)","False (错误)"], ans:0,
+      h:["Cells combine to form tissues."],
+      exp:`True. A <b>tissue</b> is formed by similar cells working together.` },
+    { id:"opb9", type:"OPB", kind:"seq", sub:"2.1a", grp:"2.1a",
+      q:`<b>Sequencing:</b> Arrange the steps to prepare an <b>onion cell slide</b> (<span class="zh">制作洋葱表皮玻片步骤</span>).`,
+      order:[
+        "Peel a thin onion epidermis layer",
+        "Add a drop of iodine solution on the slide",
+        "Lower cover glass at 45° with mounting needle",
+        "Absorb excess iodine with filter paper"
+      ],
+      h:["Peel → Stain → Cover glass → Filter paper."],
+      exp:`Peel → Iodine stain → Lower cover glass at 45° → Blot excess with filter paper.` },
+    { id:"opb10", type:"OPB", kind:"tf", sub:"2.2a", grp:"2.2a",
+      q:`<b>True or False:</b> Photosynthesis absorbs <b>energy from light</b> and occurs only in the presence of light.`,
+      opts:["True (正确)","False (错误)"], ans:0,
+      h:["'Photo' means light."],
+      exp:`True. Photosynthesis requires light energy.` },
+    { id:"opb11", type:"OPB", kind:"tf", sub:"2.2a", grp:"2.2a",
+      q:`<b>True or False:</b> Plants do <b>NOT</b> carry out cellular respiration.`,
+      opts:["True (正确)","False (错误)"], ans:1,
+      h:["All living cells (including plants) need energy to live."],
+      exp:`False. Plants carry out <b>both</b> photosynthesis (in light) and respiration (at all times).` },
+    { id:"opb12", type:"OPB", kind:"seq", sub:"2.2b", grp:"2.2b",
+      q:`<b>Sequencing:</b> Arrange the 4 steps of the <b>starch test</b> (<span class="zh">淀粉测试4步骤</span>).`,
+      order:[
+        "Boil leaf in water (soften & break cell wall)",
+        "Heat leaf in ethanol using a hot water bath",
+        "Rinse leaf in hot water to soften it",
+        "Add drops of iodine solution on white tile"
+      ],
+      h:["Boil water → Ethanol water bath → Rinse → Iodine."],
+      exp:`Boil in water → Ethanol water bath → Rinse in hot water → Add iodine solution.` },
+    { id:"opb13", type:"OPB", kind:"tf", sub:"2.2b", grp:"2.2b",
+      q:`<b>True or False:</b> Before testing the effect of sunlight on photosynthesis, potted plants are kept in the <b>dark for 2 days</b> to remove existing starch.`,
+      opts:["True (正确)","False (错误)"], ans:0,
+      h:["This is called destarching (<span class='zh'>脱淀粉</span>)."],
+      exp:`True. Keeping plants in the dark ensures any starch found later was made during the experiment.` },
+    { id:"opb14", type:"OPB", kind:"match", sub:"2.2a", grp:"2.2a",
+      q:`<b>Matching:</b> Match the process to its main gas &amp; organelle.`,
+      pairs:[
+        { left:"Cell Respiration 细胞呼吸", right:"Uses O₂ (Mitochondria)" },
+        { left:"Photosynthesis 光合作用", right:"Uses CO₂ (Chloroplast)" },
+        { left:"Starch Test 淀粉测试", right:"Iodine turns blue-black" }
+      ],
+      h:["Respiration = O₂/Mitochondria; Photosynthesis = CO₂/Chloroplast."],
+      exp:`Each process is matched to its correct organelle or indicator.` },
+    { id:"opb15", type:"OPB", kind:"tf", sub:"2.2b", grp:"2.2b",
+      q:`<b>True or False:</b> Respiration and photosynthesis complement each other to maintain the balance of <b>O₂ and CO₂</b> in the atmosphere.`,
+      opts:["True (正确)","False (错误)"], ans:0,
+      h:["One releases what the other uses."],
+      exp:`True. They form a balanced cycle of oxygen and carbon dioxide.` }
+  ];
+
+  /* =====================================================================
+     20 WORD PROBLEMS (UASA / KBAT — 10 Recall, 6 App, 4 KBAT)
+     ===================================================================== */
+  const WORD_PROBLEMS = [
+    { id:"wp1", sub:"2.1a", diff:"Recall", title:"Microscope Discovery History", marks:4,
+      stim:`In 1665, Robert Hooke observed a thin slice of cork under a simple microscope and saw tiny box-shaped compartments.`,
+      subs:["(a) What name did he give to these box-shaped structures? [1 mark]","(b) Name the scientist who observed living microorganisms in rainwater in 1674. [1 mark]","(c) State two life functions carried out by a cell. [2 marks]"],
+      h:["He named them 'cells'.","Antonie van Leeuwenhoek.","Growth, respiration, reproduction, or excretion."],
+      scheme:`(a) Cells (细胞) [1m].<br>(b) Antonie van Leeuwenhoek [1m].<br>(c) Any two: growth, respiration, reproduction, excretion [2m].` },
+    { id:"wp2", sub:"2.1a", diff:"Recall", title:"Comparing Cheek & Onion Cells", marks:5, svg:"plantCell",
+      stim:`A student observes stained human cheek cells and onion epidermal cells under a light microscope.`,
+      subs:["(a) Name the stain used for (i) cheek cells and (ii) onion cells. [2 marks]","(b) State three structures present in the onion cell that are absent in the cheek cell. [3 marks]"],
+      h:["Cheek = methylene blue; Onion = iodine.","Cell wall, chloroplast (in green plant cells), large vacuole."],
+      scheme:`(a)(i) Methylene blue [1m]; (ii) Iodine solution [1m].<br>(b) Cell wall [1m], chloroplast [1m], large vacuole [1m].` },
+    { id:"wp3", sub:"2.1a", diff:"Application", title:"Avoiding Air Bubbles in Slide Prep", marks:4,
+      stim:`During Activity 2.1, Hafiz drops the cover glass straight down onto his cheek cell slide and sees big black circles.`,
+      subs:["(a) What are the black circles Hafiz sees? [1 mark]","(b) Explain the correct technique to lower the cover glass. [2 marks]","(c) Why is filter paper used after placing the cover glass? [1 mark]"],
+      h:["Trapped air bubbles.","Lower slowly at 45° using a mounting needle.","Absorb excess stain/solution."],
+      scheme:`(a) Air bubbles [1m].<br>(b) Lower slowly at 45° [1m] using a mounting needle [1m].<br>(c) To absorb excess methylene blue solution [1m].` },
+    { id:"wp4", sub:"2.1a", diff:"Recall", title:"Cell Organelle Functions", marks:4, svg:"animalCell",
+      stim:`A cell acts like a microscopic factory where thousands of chemical reactions take place.`,
+      subs:["(a) Which organelle acts as the 'control centre' carrying DNA? [1 mark]","(b) State the function of mitochondria. [1 mark]","(c) What would happen if a cell had no cell membrane? [2 marks]"],
+      h:["Nucleus.","Produces energy for reactions.","Materials could not be controlled in/out; cell dies."],
+      scheme:`(a) Nucleus (细胞核) [1m].<br>(b) Produces energy for reactions [1m].<br>(c) Uncontrolled flow of substances [1m]; cell cannot function/dies [1m].` },
+    { id:"wp5", sub:"2.1b", diff:"Recall", title:"Red Blood Cell Adaptation", marks:4,
+      stim:`Red blood cells in humans are biconcave disc-shaped and contain haemoglobin, but have no nucleus.`,
+      subs:["(a) State the main function of red blood cells. [1 mark]","(b) Explain how the biconcave shape helps this function. [2 marks]","(c) Why is haemoglobin important? [1 mark]"],
+      h:["Transport oxygen (and CO₂).","Increases surface area for faster oxygen absorption.","Binds and carries oxygen."],
+      scheme:`(a) Transport oxygen around the body [1m].<br>(b) Increases surface area [1m] to carry more oxygen efficiently [1m].<br>(c) Haemoglobin binds with oxygen [1m].` },
+    { id:"wp6", sub:"2.1b", diff:"Recall", title:"Root Hair Cell Absorption", marks:4,
+      stim:`Root hair cells grow out from the roots of plants into the surrounding soil.`,
+      subs:["(a) State the main function of root hair cells. [1 mark]","(b) How does their shape help them perform this job? [2 marks]","(c) Why do root hair cells NOT have chloroplasts? [1 mark]"],
+      h:["Absorb water and mineral salts.","Long thin hair increases surface area.","Roots are underground with no sunlight."],
+      scheme:`(a) Absorb water and nutrients/minerals from soil [1m].<br>(b) Increases surface area [1m] for faster absorption [1m].<br>(c) No sunlight underground for photosynthesis [1m].` },
+    { id:"wp7", sub:"2.1b", diff:"Application", title:"Guard Cells & Stoma on a Hot Day", marks:5, svg:"leafCross",
+      stim:`At noon on a very hot sunny day, the pores (stoma) on the lower surface of a hibiscus leaf close tightly.`,
+      subs:["(a) Name the cells that control the opening and closing of the stoma. [1 mark]","(b) Explain why the stoma closes on a very hot day. [2 marks]","(c) Which leaf cells above are packed with chlorophyll? [2 marks]"],
+      h:["Guard cells.","To prevent excessive water loss (wilting).","Palisade cells."],
+      scheme:`(a) Guard cells (保卫细胞) [1m].<br>(b) To reduce excessive water loss by evaporation/transpiration [1m] and prevent wilting [1m].<br>(c) Palisade cells [1m] which absorb sunlight for photosynthesis [1m].` },
+    { id:"wp8", sub:"2.1b", diff:"KBAT", title:"Pond Water Euglena Observation (SP2 Q9)", marks:5, svg:"euglena",
+      stim:`Amirah thinks a pond organism with a <b>chloroplast and flagellum</b> is an animal, while Azma thinks it is a plant.`,
+      subs:["(a) Name this organism. [1 mark]","(b) Explain why both students have a valid point. [2 marks]","(c) Is it a unicellular or multicellular organism? [2 marks]"],
+      h:["Euglena (眼虫).","Moves like an animal (flagellum) AND makes food like a plant (chloroplast).","Unicellular — consists of only one cell."],
+      scheme:`(a) Euglena (眼虫) [1m].<br>(b) Chloroplast allows photosynthesis (plant trait) [1m]; flagellum allows movement (animal trait) [1m].<br>(c) Unicellular [1m] because it consists of only one cell [1m].` },
+    { id:"wp9", sub:"2.1b", diff:"Application", title:"Heart Muscle Cell Identification (SP2 Q10)", marks:4,
+      stim:`Zuliha investigates three cells: P (long nerve fibre), Q (biconcave red blood cell), and R (elongated striated muscle cell).`,
+      subs:["(a) Which cell assists in the contraction and relaxation of the heart? [1 mark]","(b) Explain why the heart needs this cell. [2 marks]","(c) State the function of cell P. [1 mark]"],
+      h:["Cell R (muscle cell).","To pump blood continuously throughout the body.","Carries electrical impulses."],
+      scheme:`(a) Cell R (muscle cell) [1m].<br>(b) Muscle cells contract and relax [1m] to pump blood around the body [1m].<br>(c) Carries information in the form of impulses [1m].` },
+    { id:"wp10", sub:"2.1c", diff:"Recall", title:"Hierarchy of Human Systems", marks:4,
+      stim:`White blood cells and red blood cells combine to form blood tissue, which works with the heart and blood vessels.`,
+      subs:["(a) Name the organ mentioned above. [1 mark]","(b) Name the human system formed. [1 mark]","(c) State two functions of this system. [2 marks]"],
+      h:["Heart.","Blood circulatory system.","Transports oxygen, nutrients, hormones, and removes wastes."],
+      scheme:`(a) Heart [1m].<br>(b) Blood circulatory system [1m].<br>(c) Transports O₂/nutrients [1m]; removes waste like CO₂ [1m].` },
+    { id:"wp11", sub:"2.1c", diff:"Application", title:"Why Is Skin an Organ? (SP2 Q5)", marks:4,
+      stim:`A student claims that human skin is only a tissue because it forms a single outer layer.`,
+      subs:["(a) Is the student correct? [1 mark]","(b) Explain why skin is classified as an organ. [2 marks]","(c) Name one organ system that includes the skin. [1 mark]"],
+      h:["No, it is an organ.","Made of different tissues (epithelial, nerve, blood, muscle) working together.","Integumentary system (皮肤系统)."],
+      scheme:`(a) No [1m].<br>(b) Skin consists of different tissues [1m] working together for specific functions (protection, sensation, heat regulation) [1m].<br>(c) Integumentary system [1m].` },
+    { id:"wp12", sub:"2.1c", diff:"KBAT", title:"Unicellular vs Multicellular Debate (SP2 Q11)", marks:5,
+      stim:`<b>Mei Foong:</b> All organisms have 1 cell.<br><b>Keetha:</b> Some have 1 cell, others have many cells.<br><b>Hidayah:</b> All living things have many cells.`,
+      subs:["(a) Which student is correct? [1 mark]","(b) Give two examples of unicellular organisms. [2 marks]","(c) Give two examples of multicellular organisms. [2 marks]"],
+      h:["Keetha is correct.","Amoeba, Paramecium, Euglena, Chlamydomonas, Yeast.","Human, Hydra, Mucor, Spirogyra, Hibiscus."],
+      scheme:`(a) Keetha [1m].<br>(b) Any two: Amoeba, Paramecium, Euglena, Chlamydomonas, Yeast [2m].<br>(c) Any two: Human, Hydra, Mucor, Spirogyra, Cat [2m].` },
+    { id:"wp13", sub:"2.2a", diff:"Recall", title:"Cell Respiration Word Equation", marks:4,
+      stim:`When you jog in the morning, your muscle cells need a lot of energy to keep moving.`,
+      subs:["(a) Name the process that releases energy inside cells. [1 mark]","(b) Write the word equation for this process. [2 marks]","(c) Where in the cell does this occur? [1 mark]"],
+      h:["Cellular respiration.","Glucose + Oxygen → Carbon dioxide + Water + Energy.","Mitochondria."],
+      scheme:`(a) Cellular respiration [1m].<br>(b) Glucose + Oxygen → [1m] Carbon dioxide + Water + Energy [1m].<br>(c) Mitochondria (线粒体) [1m].` },
+    { id:"wp14", sub:"2.2a", diff:"Recall", title:"Photosynthesis Requirements", marks:4,
+      stim:`Green plants make their own food in the form of glucose, which is stored as starch.`,
+      subs:["(a) Write the word equation for photosynthesis. [2 marks]","(b) State two raw materials absorbed from the environment. [2 marks]"],
+      h:["CO₂ + Water --[Light, Chlorophyll]--> Glucose + O₂.","Carbon dioxide and water."],
+      scheme:`(a) Carbon dioxide + Water --[Light energy, Chlorophyll]--> [1m] Glucose + Oxygen [1m].<br>(b) Carbon dioxide [1m] and Water [1m].` },
+    { id:"wp15", sub:"2.2a", diff:"Recall", title:"Respiration vs Photosynthesis Table", marks:4,
+      stim:`Both cellular respiration and photosynthesis are vital chemical reactions involving gases.`,
+      subs:["(a) State one difference in energy change between the two. [2 marks]","(b) State one difference in when they occur. [2 marks]"],
+      h:["Respiration releases energy; photosynthesis absorbs light energy.","Respiration: all times; Photosynthesis: only in light."],
+      scheme:`(a) Respiration releases energy [1m]; Photosynthesis absorbs light energy [1m].<br>(b) Respiration occurs at all times [1m]; Photosynthesis only occurs in light [1m].` },
+    { id:"wp16", sub:"2.2b", diff:"Application", title:"Variegated Leaf Starch Test (Exp 2.2)", marks:5, svg:"variegated",
+      stim:`A variegated leaf (green centre, white edge) is exposed to sunlight for 4 hours and then tested with iodine solution.`,
+      subs:["(a) Predict the iodine colour on the green part and white part. [2 marks]","(b) Explain your observation for the white part. [2 marks]","(c) What variable is manipulated here? [1 mark]"],
+      h:["Green → blue-black; White → brown.","White part has no chlorophyll.","Presence of chlorophyll."],
+      scheme:`(a) Green: blue-black [1m]; White: brown [1m].<br>(b) No chlorophyll [1m] so no photosynthesis/starch [1m].<br>(c) Presence of chlorophyll [1m].` },
+    { id:"wp17", sub:"2.2b", diff:"Application", title:"Bell Jar KOH CO₂ Experiment (Exp 2.3)", marks:5, svg:"bellJar",
+      stim:`Two destarched plants are placed in sunlight. Bell Jar A contains potassium hydroxide (KOH) solution; Bell Jar B has no KOH.`,
+      subs:["(a) What is the function of KOH solution? [1 mark]","(b) Predict the starch test result for a leaf from A and B. [2 marks]","(c) State the conclusion of this experiment. [2 marks]"],
+      h:["Absorbs CO₂.","A: brown (no starch); B: blue-black (starch).","Carbon dioxide is required for photosynthesis."],
+      scheme:`(a) Absorbs carbon dioxide [1m].<br>(b) Jar A: brown [1m]; Jar B: blue-black [1m].<br>(c) Carbon dioxide is needed [1m] for photosynthesis [1m].` },
+    { id:"wp18", sub:"2.2b", diff:"Recall", title:"Destarching in the Dark (Exp 2.1)", marks:4,
+      stim:`Before testing if sunlight is needed for photosynthesis, a student places two similar potted plants in a dark cupboard for 2 days.`,
+      subs:["(a) Why are the plants kept in the dark for 2 days? [2 marks]","(b) Name one safety precaution when heating ethanol during the starch test. [2 marks]"],
+      h:["To remove existing starch so test results are valid.","Use a water bath because ethanol is flammable."],
+      scheme:`(a) To remove/destarch existing starch [1m] so any starch found was made during the test [1m].<br>(b) Heat ethanol in a hot water bath [1m] away from open flames [1m].` },
+    { id:"wp19", sub:"2.2b", diff:"KBAT", title:"Cow & Grass Interdependence (SP2 Q8)", marks:5,
+      stim:`A cow eats grass in a field. Energy from the grass reaches the cow and returns to the grass cycle.`,
+      subs:["(a) How does grass trap energy from the Sun? [1 mark]","(b) How does the cow release carbon dioxide back to the grass? [2 marks]","(c) Predict what happens to animals if all green plants die. [2 marks]"],
+      h:["Photosynthesis using chlorophyll.","Cellular respiration.","No oxygen and no food → animals die."],
+      scheme:`(a) Photosynthesis [1m].<br>(b) Through cellular respiration [1m] which releases CO₂ into the air [1m].<br>(c) Lack of food and oxygen [1m]; animals eventually die [1m].` },
+    { id:"wp20", sub:"2.2b", diff:"KBAT", title:"Water-Deprived Plant Experiment (Exp 2.4)", marks:5,
+      stim:`Plant A is watered every day while Plant B is not watered for a week. Both are placed in sunlight and tested for starch.`,
+      subs:["(a) State the manipulated variable and constant variable. [2 marks]","(b) Predict which plant's leaf turns blue-black with iodine. [1 mark]","(c) Explain your answer in (b). [2 marks]"],
+      h:["Manipulated: presence of water. Constant: type of plant / sunlight.","Plant A.","Water is a raw material required for photosynthesis."],
+      scheme:`(a) MV: presence of water [1m]; CV: type of plant / sunlight [1m].<br>(b) Plant A [1m].<br>(c) Plant A received water [1m] to carry out photosynthesis and produce starch [1m].` }
+  ];
+
+  /* =====================================================================
+     STATE, STREAKS & STICKERS (localStorage key: kssm_sci_f1_ch2_v1)
+     ===================================================================== */
+  const STORE_KEY = "kssm_sci_f1_ch2_v1";
+  const DEF_STATE = {
+    score: 0, streak: 0, lastDate: "",
+    answered: [], correct: [],
+    mistakes: [],
+    settings: { zh: true, autosave: true, size: "normal", dark: false }
+  };
+
+  let state = (() => {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? Object.assign(JSON.parse(JSON.stringify(DEF_STATE)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEF_STATE));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEF_STATE));
+    }
+  })();
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function bumpStreak() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastDate === today) return;
+    const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    state.streak = (state.lastDate === yest) ? state.streak + 1 : 1;
+    state.lastDate = today;
+  }
+
+  const STICKERS = [
+    { name:"Microscope Master", desc:"Answer 5 questions", col:"#059669", ok: s => s.answered.length >= 5, p:"M6 19h12v2H6v-2zm6-17l4 4-6 6-4-4 6-6zm-2 10l4 4-2 2H8v-4l2-2z" },
+    { name:"Cell Architect", desc:"Get 5 correct", col:"#0d9488", ok: s => s.correct.length >= 5, p:"M4 4h16v16H4V4zm2 2v12h12V6H6zm6 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" },
+    { name:"Chloroplast Champion", desc:"Score 50+ pts", col:"#16a34a", ok: s => s.score >= 50, p:"M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" },
+    { name:"Quiz Explorer", desc:"Answer 20 questions", col:"#4f46e5", ok: s => s.answered.length >= 20, p:"M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm2.07-7.75l-.9.92C13.45 10.9 13 11.5 13 13h-2v-.5a3 3 0 0 1 .88-2.12l1.24-1.26A1.5 1.5 0 1 0 10.5 8H8.5a3.5 3.5 0 1 1 6.57 1.25z" },
+    { name:"Starch Test Pro", desc:"Score 100+ pts", col:"#d97706", ok: s => s.score >= 100, p:"M9 3h6v6l4 9a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18l4-9V3z" },
+    { name:"Word Problem Hero", desc:"Score 200+ pts", col:"#dc2626", ok: s => s.score >= 200, p:"M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" }
+  ];
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2100);
+  }
+
+  function updateHeader() {
+    document.getElementById("hdr-streak").textContent = state.streak;
+    document.getElementById("hdr-score").textContent = state.score;
+    document.getElementById("tab-m-cnt").textContent = state.mistakes.length;
+  }
+
+  function switchTab(t) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab-" + t).classList.add("active");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+    if (t === "mistakes") renderMistakes();
+    if (t === "stickers") renderStickers();
+    window.scrollTo(0, 0);
+  }
+
+  /* =====================================================================
+     WIDGET 1: INTERACTIVE ANIMAL & PLANT CELL EXPLORER
+     ===================================================================== */
+  let w1Cell = "plant";
+  let w1Mode = "explore";
+  let w1Target = "nucleus";
+
+  function renderW1() {
+    document.getElementById("w1-type-plant").classList.toggle("btn-primary", w1Cell === "plant");
+    document.getElementById("w1-type-animal").classList.toggle("btn-primary", w1Cell === "animal");
+    document.getElementById("w1-mode-explore").classList.toggle("btn-accent", w1Mode === "explore");
+    document.getElementById("w1-mode-label").classList.toggle("btn-accent", w1Mode === "label");
+
+    const box = document.getElementById("w1-svg");
+    if (w1Cell === "plant") {
+      box.innerHTML = `<svg width="300" height="210" viewBox="0 0 300 210">
+        <rect class="organelle-hit" data-org="cellwall" x="14" y="14" width="272" height="182" rx="22" fill="#d1fae5" stroke="#047857" stroke-width="8"/>
+        <rect class="organelle-hit" data-org="membrane" x="28" y="28" width="244" height="154" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="4" stroke-dasharray="6 3"/>
+        <rect class="organelle-hit" data-org="cytoplasm" x="34" y="34" width="232" height="142" rx="12" fill="#ecfdf5" stroke="none"/>
+        <ellipse class="organelle-hit" data-org="vacuole" cx="182" cy="108" rx="68" ry="48" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+        <text x="182" y="112" font-size="11" text-anchor="middle" fill="#0369a1" font-weight="700" pointer-events="none">${w1Mode==="explore"?"Vacuole":""}</text>
+        <circle class="organelle-hit" data-org="nucleus" cx="80" cy="84" r="28" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>
+        <text x="80" y="88" font-size="10" text-anchor="middle" fill="#fff" font-weight="800" pointer-events="none">${w1Mode==="explore"?"Nucleus":""}</text>
+        <ellipse class="organelle-hit" data-org="chloroplast" cx="76" cy="144" rx="22" ry="11" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+        <ellipse class="organelle-hit" data-org="chloroplast" cx="222" cy="48" rx="20" ry="10" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+        <ellipse class="organelle-hit" data-org="mitochondria" cx="118" cy="48" rx="18" ry="9" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+        <ellipse class="organelle-hit" data-org="mitochondria" cx="136" cy="156" rx="16" ry="8" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+      </svg>`;
+    } else {
+      box.innerHTML = `<svg width="280" height="200" viewBox="0 0 280 200">
+        <path class="organelle-hit" data-org="membrane" d="M140 18c70 0 116 38 114 82-2 46-52 82-116 82-64 0-112-32-112-80 0-50 44-84 114-84z" fill="#fef3c7" stroke="#d97706" stroke-width="6"/>
+        <path class="organelle-hit" data-org="cytoplasm" d="M140 28c62 0 104 32 102 72-2 40-46 72-104 72-56 0-100-28-100-70 0-44 38-74 102-74z" fill="#fffbeb" stroke="none"/>
+        <circle class="organelle-hit" data-org="nucleus" cx="138" cy="98" r="32" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>
+        <text x="138" y="102" font-size="11" text-anchor="middle" fill="#fff" font-weight="800" pointer-events="none">${w1Mode==="explore"?"Nucleus":""}</text>
+        <ellipse class="organelle-hit" data-org="mitochondria" cx="76" cy="72" rx="20" ry="10" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+        <ellipse class="organelle-hit" data-org="mitochondria" cx="204" cy="126" rx="20" ry="10" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+      </svg>`;
+    }
+
+    box.querySelectorAll(".organelle-hit").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        handleOrgClick(el.dataset.org);
+      });
+    });
+
+    if (w1Mode === "label") {
+      pickW1Target();
+    } else {
+      document.getElementById("w1-prompt").textContent = "Click any organelle in the diagram above to inspect its name and function.";
+    }
+  }
+
+  function pickW1Target() {
+    const keys = Object.keys(ORGANELLES).filter(k => w1Cell === "plant" ? ORGANELLES[k].plant : ORGANELLES[k].animal);
+    w1Target = keys[Math.floor(Math.random() * keys.length)];
+    const o = ORGANELLES[w1Target];
+    document.getElementById("w1-prompt").innerHTML = `Label Quiz: Click the <b>${o.name} (<span class="zh">${o.zh}</span>)</b> on the diagram!`;
+  }
+
+  function handleOrgClick(key) {
+    const o = ORGANELLES[key];
+    if (!o) return;
+    const info = document.getElementById("w1-info");
+    if (w1Mode === "explore") {
+      info.className = "callout";
+      info.innerHTML = `<b>${o.name} (<span class="zh">${o.zh}</span>)</b><br>${o.fn}<br><span style="font-size:0.78rem;color:var(--muted);">Animal Cell: ${o.animal?"✅ Yes":"❌ No"} • Plant Cell: ${o.plant?"✅ Yes":"❌ No"}</span>`;
+    } else {
+      if (key === w1Target) {
+        info.className = "callout ok";
+        info.innerHTML = `✅ Correct! You found the <b>${o.name} (<span class="zh">${o.zh}</span>)</b>: ${o.fn}`;
+        setTimeout(pickW1Target, 900);
+      } else {
+        info.className = "callout bad";
+        info.innerHTML = `❌ Not quite — you clicked <b>${o.name}</b>. Try again to find <b>${ORGANELLES[w1Target].name}</b>!`;
+      }
+    }
+  }
+
+  /* =====================================================================
+     WIDGET 2: PHOTOSYNTHESIS & STARCH TEST SIMULATOR
+     ===================================================================== */
+  let w2Step = 0;
+
+  function renderW2() {
+    const light = document.getElementById("w2-light").value;
+    const co2 = document.getElementById("w2-co2").value;
+    const chloro = document.getElementById("w2-chloro").value;
+    const hasStarch = (light !== "dark" && co2 === "present" && chloro === "present");
+
+    let leafFill = chloro === "present" ? "#22c55e" : "#f1f5f9";
+    let note = "Ready! Adjust conditions and click Step 1 → Step 4.";
+    let badge = "Fresh Leaf";
+    if (w2Step === 1) {
+      leafFill = chloro === "present" ? "#16a34a" : "#e2e8f0";
+      badge = "Step 1: Boiled in Water";
+      note = "Boiling water softens the leaf and breaks down cell walls so ethanol & iodine can enter.";
+    } else if (w2Step === 2) {
+      leafFill = "#fef9c3";
+      badge = "Step 2: Ethanol Water Bath";
+      note = "Hot ethanol dissolves chlorophyll so the leaf turns pale yellow/white. (Safety: water bath prevents fire!)";
+    } else if (w2Step === 3) {
+      leafFill = "#fefce8";
+      badge = "Step 3: Rinsed in Hot Water";
+      note = "Rinsing in hot water softens the brittle leaf after ethanol treatment.";
+    } else if (w2Step === 4) {
+      leafFill = hasStarch ? "#1e1b4b" : "#92400e";
+      badge = hasStarch ? "Result: BLUE-BLACK (Starch Present!)" : "Result: BROWN (No Starch)";
+      note = hasStarch
+        ? "✅ <b>Iodine turns BLUE-BLACK (<span class='zh'>蓝黑色</span>)!</b> Light, CO₂, and chlorophyll were all present, so photosynthesis produced glucose stored as starch."
+        : "❌ <b>Iodine stays BROWN (<span class='zh'>棕色</span>).</b> Missing at least one requirement (light, CO₂, or chlorophyll) prevented photosynthesis.";
+    }
+
+    document.getElementById("w2-svg").innerHTML = `<svg width="260" height="110" viewBox="0 0 260 110">
+      <rect x="18" y="10" width="224" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <path d="M60 50C88 18 172 18 200 50C172 82 88 82 60 50Z" fill="${leafFill}" stroke="#334155" stroke-width="2.5"/>
+      <line x1="62" y1="50" x2="198" y2="50" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+      <text x="130" y="104" font-size="10.5" text-anchor="middle" fill="#0f172a" font-weight="800">${badge}</text>
+    </svg>`;
+    document.getElementById("w2-out").className = w2Step === 4 ? (hasStarch ? "callout ok" : "callout bad") : "callout";
+    document.getElementById("w2-out").innerHTML = note;
+  }
+
+  /* =====================================================================
+     TAB 2: QUIZ MODE ENGINE (40 QS)
+     ===================================================================== */
+  let qPool = QUIZ_BANK.slice();
+  let qIdx = 0, qHintIdx = 0, qModeName = "Full Bank";
+  let qSeqOrder = [];
+  let qChipsChosen = [];
+
+  function filterQuiz(grp) {
+    document.querySelectorAll("#quiz-pills .pill").forEach(p => p.classList.toggle("active", p.dataset.f === grp));
+    qPool = grp === "all" ? QUIZ_BANK.slice() : QUIZ_BANK.filter(q => q.grp === grp);
+    qIdx = 0; qModeName = grp === "all" ? "Full Bank" : `Subtopic ${grp}`;
+    renderQuiz();
+  }
+
+  function startRandom5() {
+    const a = QUIZ_BANK.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    qPool = a.slice(0, 5);
+    qIdx = 0; qModeName = "Random 5-Q Session";
+    renderQuiz();
+    toast("Randomized 5-Q session started!");
+  }
+
+  function stepQuiz(d) {
+    qIdx = Math.max(0, Math.min(qPool.length - 1, qIdx + d));
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const q = qPool[qIdx];
+    qHintIdx = 0;
+    document.getElementById("q-prog-lbl").textContent = `Question ${qIdx + 1} of ${qPool.length}`;
+    document.getElementById("q-mode-lbl").textContent = qModeName;
+    document.getElementById("q-prog-fill").style.width = `${((qIdx + 1) / qPool.length) * 100}%`;
+    document.getElementById("q-prev-btn").disabled = qIdx === 0;
+    document.getElementById("q-next-btn").disabled = qIdx === qPool.length - 1;
+
+    const svgHtml = q.svg ? `<div class="svg-box">${SVG[q.svg]}</div>` : "";
+    let bodyHtml = "";
+
+    if (q.type === "MCQ" || q.kind === "tf") {
+      const ks = ["A","B","C","D"];
+      bodyHtml = q.opts.map((o, i) => `<button class="opt-btn" data-opt="${i}"><span class="opt-k">${ks[i]}</span><span>${o}</span></button>`).join("");
+    } else if (q.kind === "match") {
+      const rights = q.pairs.map(p => p.right).slice().sort(() => Math.random() - 0.5);
+      bodyHtml = q.pairs.map((p, i) => `<div class="match-row"><b>${p.left}</b><select id="qm-${i}"><option value="">-- Select --</option>${rights.map(r => `<option value="${r}">${r}</option>`).join("")}</select></div>`).join("") + `<button class="btn btn-primary btn-sm" id="btn-check-match">Check Matches</button>`;
+    } else if (q.kind === "seq") {
+      qSeqOrder = q.order.slice().sort(() => Math.random() - 0.5);
+      bodyHtml = `<div id="q-seq-box"></div><button class="btn btn-primary btn-sm" id="btn-check-seq">Check Order</button>`;
+    } else if (q.kind === "chips") {
+      qChipsChosen = [];
+      bodyHtml = `<div style="font-size:0.78rem;color:var(--muted);">Your order:</div><div class="order-slot" id="q-chip-slot"></div><div class="chip-bank" id="q-chip-bank"></div><div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" id="btn-check-chips">Check Order</button><button class="btn btn-sm" id="btn-reset-chips">Reset Chips</button></div>`;
+    }
+
+    const card = document.getElementById("quiz-card");
+    card.innerHTML = `
+      <div class="tags"><span class="tag">${q.sub}</span><span class="tag ${q.type==="OPB"?"opb":""}">${q.type}</span></div>
+      <div style="font-size:0.97rem;font-weight:700;margin-bottom:8px;">${q.q}</div>
+      ${svgHtml}
+      ${bodyHtml}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+        <button class="btn btn-warn btn-sm" id="q-hint-btn">Show Next Hint (+1 Step)</button>
+        <span style="font-size:0.78rem;color:var(--muted);" id="q-hint-cnt">Hint 0 / ${q.h.length}</span>
+        <button class="btn btn-sm" id="q-hint-reset">Reset Hints</button>
+      </div>
+      <div id="q-hints"></div>
+      <div id="q-fb"></div>
+    `;
+
+    card.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chosen = parseInt(btn.dataset.opt, 10);
+        const ok = chosen === q.ans;
+        card.querySelectorAll(".opt-btn").forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.ans) b.classList.add("correct");
+          else if (idx === chosen && !ok) b.classList.add("wrong");
+        });
+        gradeQuiz(q, ok);
+      });
+    });
+
+    const bm = document.getElementById("btn-check-match");
+    if (bm) bm.addEventListener("click", () => gradeQuiz(q, q.pairs.every((p, i) => document.getElementById("qm-" + i).value === p.right)));
+
+    if (q.kind === "seq") {
+      drawSeq();
+      document.getElementById("btn-check-seq").addEventListener("click", () => gradeQuiz(q, q.order.every((v, i) => v === qSeqOrder[i])));
+    }
+
+    if (q.kind === "chips") {
+      drawChips(q);
+      document.getElementById("btn-reset-chips").addEventListener("click", () => { qChipsChosen = []; drawChips(q); });
+      document.getElementById("btn-check-chips").addEventListener("click", () => {
+        if (qChipsChosen.length < q.order.length) return toast("Select all 5 chips first!");
+        gradeQuiz(q, q.order.every((v, i) => v === qChipsChosen[i]));
+      });
+    }
+
+    document.getElementById("q-hint-btn").addEventListener("click", () => {
+      if (qHintIdx >= q.h.length) return;
+      document.getElementById("q-hints").innerHTML += `<div class="callout hint"><b>Hint ${qHintIdx + 1}:</b> ${q.h[qHintIdx]}</div>`;
+      qHintIdx++;
+      document.getElementById("q-hint-cnt").textContent = `Hint ${qHintIdx} / ${q.h.length}`;
+      if (qHintIdx >= q.h.length) document.getElementById("q-hint-btn").disabled = true;
+    });
+    document.getElementById("q-hint-reset").addEventListener("click", () => {
+      qHintIdx = 0;
+      document.getElementById("q-hints").innerHTML = "";
+      document.getElementById("q-hint-cnt").textContent = `Hint 0 / ${q.h.length}`;
+      document.getElementById("q-hint-btn").disabled = false;
+    });
+  }
+
+  function drawSeq() {
+    const box = document.getElementById("q-seq-box");
+    box.innerHTML = qSeqOrder.map((t, i) => `<div class="seq-row"><span><b>${i + 1}.</b> ${t}</span><span><button class="btn btn-sm" data-mv="${i}" data-dir="-1">↑</button> <button class="btn btn-sm" data-mv="${i}" data-dir="1">↓</button></span></div>`).join("");
+    box.querySelectorAll("button[data-mv]").forEach(b => {
+      b.addEventListener("click", () => {
+        const i = parseInt(b.dataset.mv, 10), d = parseInt(b.dataset.dir, 10);
+        const j = i + d;
+        if (j < 0 || j >= qSeqOrder.length) return;
+        const tmp = qSeqOrder[i]; qSeqOrder[i] = qSeqOrder[j]; qSeqOrder[j] = tmp;
+        drawSeq();
+      });
+    });
+  }
+
+  function drawChips(q) {
+    const slot = document.getElementById("q-chip-slot");
+    const bank = document.getElementById("q-chip-bank");
+    slot.innerHTML = qChipsChosen.map((c, i) => `<span class="step-chip">${i+1}. ${c}</span>`).join("");
+    const rem = q.order.filter(x => !qChipsChosen.includes(x)).sort(() => Math.random() - 0.5);
+    bank.innerHTML = rem.map(c => `<button class="btn btn-sm" data-chip="${c}">${c}</button>`).join("");
+    bank.querySelectorAll("button[data-chip]").forEach(b => {
+      b.addEventListener("click", () => { qChipsChosen.push(b.dataset.chip); drawChips(q); });
+    });
+  }
+
+  function gradeQuiz(q, ok) {
+    bumpStreak();
+    if (!state.answered.includes(q.id)) state.answered.push(q.id);
+    if (ok) {
+      if (!state.correct.includes(q.id)) { state.correct.push(q.id); state.score += 10; }
+      state.mistakes = state.mistakes.filter(m => m.id !== q.id);
+    } else if (state.settings.autosave && !state.mistakes.some(m => m.id === q.id)) {
+      state.mistakes.push({ id: q.id, kind: "quiz", sub: q.sub, prompt: q.q.replace(/<[^>]+>/g, "") });
+    }
+    save();
+    updateHeader();
+    document.getElementById("q-fb").innerHTML = `<div class="callout ${ok ? "ok" : "bad"}"><b>${ok ? "✅ Correct! 做得好！" : "❌ Incorrect! 再试一次！"}</b><br>${q.exp}</div>`;
+  }
+
+  /* =====================================================================
+     TAB 3: WORD PROBLEMS (20 QS)
+     ===================================================================== */
+  const wpHintState = {};
+  function renderWordProblems() {
+    const box = document.getElementById("wp-container");
+    box.innerHTML = WORD_PROBLEMS.map((w, i) => `
+      <div class="card">
+        <div class="tags"><span class="tag">${w.sub}</span><span class="tag ${w.diff==="KBAT"?"kbat":w.diff==="Application"?"app":""}">${w.diff}</span><span class="tag marks">${w.marks} marks</span></div>
+        <div class="card-h" style="margin-bottom:6px;">${i + 1}. ${w.title}</div>
+        <div style="font-size:0.9rem;margin-bottom:6px;">${w.stim}</div>
+        ${w.svg ? `<div class="svg-box">${SVG[w.svg]}</div>` : ""}
+        <div style="background:var(--bg);padding:10px 12px;border-radius:10px;font-size:0.87rem;margin-bottom:8px;">
+          ${w.subs.map(s => `<div>${s}</div>`).join("")}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-warn btn-sm" data-wph="${w.id}">Show Next Hint (+1 Step)</button>
+          <button class="btn btn-accent btn-sm" data-wps="${w.id}">Marking Scheme <span class="zh">评分标准</span></button>
+          <button class="btn btn-success btn-sm" data-wpok="${w.id}">Mark Correct</button>
+          <button class="btn btn-danger btn-sm" data-wpno="${w.id}">Need Review</button>
+        </div>
+        <div id="wph-${w.id}"></div>
+        <div id="wps-${w.id}" style="display:none;" class="callout scheme"><b>Marking Scheme (<span class="zh">评分标准</span>):</b><br>${w.scheme}</div>
+      </div>`).join("");
+
+    box.querySelectorAll("button[data-wph]").forEach(b => {
+      b.addEventListener("click", () => {
+        const id = b.dataset.wph;
+        const w = WORD_PROBLEMS.find(x => x.id === id);
+        const c = wpHintState[id] || 0;
+        if (c >= w.h.length) return toast("All hints shown!");
+        document.getElementById("wph-" + id).innerHTML += `<div class="callout hint"><b>Hint ${c + 1}:</b> ${w.h[c]}</div>`;
+        wpHintState[id] = c + 1;
+      });
+    });
+    box.querySelectorAll("button[data-wps]").forEach(b => {
+      b.addEventListener("click", () => {
+        const el = document.getElementById("wps-" + b.dataset.wps);
+        el.style.display = el.style.display === "none" ? "block" : "none";
+      });
+    });
+    box.querySelectorAll("button[data-wpok]").forEach(b => {
+      b.addEventListener("click", () => wpSelfCheck(b.dataset.wpok, true));
+    });
+    box.querySelectorAll("button[data-wpno]").forEach(b => {
+      b.addEventListener("click", () => wpSelfCheck(b.dataset.wpno, false));
+    });
+  }
+
+  function wpSelfCheck(id, ok) {
+    const w = WORD_PROBLEMS.find(x => x.id === id);
+    bumpStreak();
+    if (!state.answered.includes(id)) state.answered.push(id);
+    if (ok) {
+      if (!state.correct.includes(id)) { state.correct.push(id); state.score += 15; }
+      state.mistakes = state.mistakes.filter(m => m.id !== id);
+      toast("Great job! +15 pts");
+    } else if (state.settings.autosave && !state.mistakes.some(m => m.id === id)) {
+      state.mistakes.push({ id, kind: "wp", sub: w.sub, prompt: w.title });
+      toast("Added to Mistakes Notebook");
+    }
+    save();
+    updateHeader();
+  }
+
+  /* =====================================================================
+     TAB 4: MISTAKES NOTEBOOK
+     ===================================================================== */
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-container");
+    if (!state.mistakes.length) {
+      el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No mistakes recorded yet! Keep it up 🎉</div>`;
+      return;
+    }
+    el.innerHTML = state.mistakes.map(m => `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <span class="tag">${m.sub}</span>
+          <div style="font-size:0.9rem;font-weight:600;margin-top:4px;">${m.prompt}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-primary btn-sm" data-retry="${m.id}" data-kind="${m.kind}">Retry</button>
+          <button class="btn btn-sm" data-rm="${m.id}">Remove</button>
+        </div>
+      </div>`).join("");
+
+    el.querySelectorAll("button[data-retry]").forEach(b => {
+      b.addEventListener("click", () => {
+        if (b.dataset.kind === "wp") { switchTab("words"); return; }
+        const q = QUIZ_BANK.find(x => x.id === b.dataset.retry);
+        if (!q) return;
+        qPool = [q]; qIdx = 0; qModeName = "Mistake Retry";
+        switchTab("quiz");
+        renderQuiz();
+      });
+    });
+    el.querySelectorAll("button[data-rm]").forEach(b => {
+      b.addEventListener("click", () => {
+        state.mistakes = state.mistakes.filter(m => m.id !== b.dataset.rm);
+        save(); updateHeader(); renderMistakes();
+      });
+    });
+  }
+
+  /* =====================================================================
+     TAB 5: STREAKS & STICKERS
+     ===================================================================== */
+  function renderStickers() {
+    document.getElementById("st-streak").textContent = state.streak;
+    document.getElementById("st-answered").textContent = state.answered.length;
+    document.getElementById("st-score").textContent = state.score;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(b => {
+      const un = b.ok(state);
+      return `<div class="badge-card ${un ? "unlocked" : ""}">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="${un ? b.col : "#94a3b8"}"><path d="${b.p}"/></svg>
+        <div style="font-size:0.82rem;font-weight:800;margin-top:4px;">${b.name}</div>
+        <div style="font-size:0.72rem;color:var(--muted);">${b.desc}</div>
+      </div>`;
+    }).join("");
+  }
+
+  /* =====================================================================
+     TAB 6: SETTINGS
+     ===================================================================== */
+  function loadSettingsUI() {
+    document.getElementById("set-zh").checked = state.settings.zh;
+    document.getElementById("set-autosave").checked = state.settings.autosave;
+    document.getElementById("set-size").value = state.settings.size;
+    document.getElementById("set-dark").checked = state.settings.dark;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("large-text", state.settings.size === "large");
+    document.body.classList.toggle("dark", state.settings.dark);
+  }
+
+  function applyAndSaveSettings() {
+    state.settings.zh = document.getElementById("set-zh").checked;
+    state.settings.autosave = document.getElementById("set-autosave").checked;
+    state.settings.size = document.getElementById("set-size").value;
+    state.settings.dark = document.getElementById("set-dark").checked;
+    save();
+    loadSettingsUI();
+    toast("Settings saved!");
+  }
+
+  /* =====================================================================
+     APP INITIALIZATION (addEventListener ONLY)
+     ===================================================================== */
+  function initApp() {
+    try {
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Summary SVGs
+      document.getElementById("summary-uni-svg").innerHTML = SVG.amoeba + SVG.paramecium + SVG.euglena + SVG.chlamy;
+
+      // Widget 1
+      document.getElementById("w1-type-plant").addEventListener("click", () => { w1Cell = "plant"; renderW1(); });
+      document.getElementById("w1-type-animal").addEventListener("click", () => { w1Cell = "animal"; renderW1(); });
+      document.getElementById("w1-mode-explore").addEventListener("click", () => { w1Mode = "explore"; renderW1(); });
+      document.getElementById("w1-mode-label").addEventListener("click", () => { w1Mode = "label"; renderW1(); });
+      renderW1();
+
+      // Widget 2
+      ["w2-light", "w2-co2", "w2-chloro"].forEach(id => {
+        document.getElementById(id).addEventListener("change", () => { w2Step = 0; renderW2(); });
+      });
+      document.getElementById("w2-s1").addEventListener("click", () => { w2Step = 1; renderW2(); });
+      document.getElementById("w2-s2").addEventListener("click", () => { w2Step = 2; renderW2(); });
+      document.getElementById("w2-s3").addEventListener("click", () => { w2Step = 3; renderW2(); });
+      document.getElementById("w2-s4").addEventListener("click", () => { w2Step = 4; renderW2(); });
+      document.getElementById("w2-reset").addEventListener("click", () => { w2Step = 0; renderW2(); });
+      renderW2();
+
+      // Quiz controls
+      document.querySelectorAll("#quiz-pills .pill").forEach(p => {
+        p.addEventListener("click", () => filterQuiz(p.dataset.f));
+      });
+      document.getElementById("btn-rand5").addEventListener("click", startRandom5);
+      document.getElementById("q-prev-btn").addEventListener("click", () => stepQuiz(-1));
+      document.getElementById("q-next-btn").addEventListener("click", () => stepQuiz(1));
+
+      // Mistakes
+      document.getElementById("btn-clear-mistakes").addEventListener("click", () => {
+        state.mistakes = []; save(); updateHeader(); renderMistakes(); toast("Mistakes cleared!");
+      });
+
+      // Settings & Modal
+      ["set-zh", "set-autosave", "set-size", "set-dark"].forEach(id => {
+        document.getElementById(id).addEventListener("change", applyAndSaveSettings);
+      });
+      document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+      document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(DEF_STATE));
+        save();
+        document.getElementById("reset-modal").classList.remove("open");
+        loadSettingsUI(); updateHeader(); renderStickers(); renderMistakes();
+        toast("All progress reset!");
+      });
+
+      loadSettingsUI();
+      updateHeader();
+      renderQuiz();
+      renderWordProblems();
+    } catch (err) {
+      console.error("Init error:", err);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
+</body>
+</html>

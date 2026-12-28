@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chapter 3: Coordination and Response — KSSM Science Form 1</title>
+<style>
+  :root {
+    --bg: #eff6ff;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #dbeafe;
+    --border-neutral: #e2e8f0;
+    --primary: #0284c7;
+    --primary-light: #e0f2fe;
+    --primary-dark: #0369a1;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --indigo: #4f46e5;
+    --indigo-light: #e0e7ff;
+    --shadow: 0 2px 12px rgba(3, 105, 161, 0.08);
+    --radius: 14px;
+    --base-size: 15.5px;
+  }
+
+  body.dark {
+    --bg: #09131d;
+    --card: #112030;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #1e3a52;
+    --border-neutral: #233b52;
+    --primary: #38bdf8;
+    --primary-light: rgba(56, 189, 248, 0.14);
+    --primary-dark: #0ea5e9;
+    --accent: #2dd4bf;
+    --accent-light: rgba(45, 212, 191, 0.14);
+    --warn: #fbbf24;
+    --warn-light: rgba(251, 191, 36, 0.14);
+    --danger: #f87171;
+    --danger-light: rgba(248, 113, 113, 0.14);
+    --success: #4ade80;
+    --success-light: rgba(74, 222, 128, 0.14);
+    --indigo: #818cf8;
+    --indigo-light: rgba(129, 140, 248, 0.16);
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+  }
+
+  body.large-text { --base-size: 18px; }
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: var(--base-size); }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 44px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0369a1, #0d9488);
+    color: #ffffff;
+    padding: 15px 16px 13px;
+    box-shadow: var(--shadow);
+  }
+  .hdr-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hdr-title h1 { margin: 0; font-size: 1.16rem; font-weight: 800; letter-spacing: -0.01em; }
+  .hdr-title p { margin: 2px 0 0; font-size: 0.79rem; opacity: 0.94; }
+  .hdr-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill-stat {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  nav.top-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+  }
+  .tab-btn:hover { background: var(--bg); color: var(--text); }
+  .tab-btn.active { background: var(--primary-light); color: var(--primary-dark); }
+  body.dark .tab-btn.active { color: var(--primary); }
+
+  .zh { color: var(--accent); font-weight: 500; }
+  header .zh, .btn-primary .zh, .btn-accent .zh, .pill.active .zh { color: inherit; opacity: 0.92; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 14px; }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-h {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  body.dark .card-h { color: var(--primary); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 700px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.84rem; }
+  th, td { border: 1px solid var(--border-neutral); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+
+  .btn {
+    border: 1px solid var(--border-neutral);
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.08s, background 0.15s;
+    min-height: 38px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-warn { background: var(--warn-light); color: var(--warn); border-color: rgba(217,119,6,0.35); }
+  .btn-danger { background: var(--danger-light); color: var(--danger); border-color: rgba(220,38,38,0.35); }
+  .btn-success { background: var(--success-light); color: var(--success); border-color: rgba(22,163,74,0.35); }
+  .btn-sm { padding: 5px 10px; font-size: 0.77rem; min-height: 32px; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pill {
+    border: 1px solid var(--border-neutral);
+    background: var(--bg);
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tag {
+    font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--primary-light); color: var(--primary-dark);
+  }
+  body.dark .tag { color: var(--primary); }
+  .tag.opb { background: var(--accent-light); color: var(--accent); }
+  .tag.kbat { background: var(--warn-light); color: var(--warn); }
+  .tag.app { background: var(--indigo-light); color: var(--indigo); }
+  .tag.marks { background: var(--success-light); color: var(--success); }
+
+  .svg-box {
+    background: var(--bg);
+    border: 1px solid var(--border-neutral);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    overflow-x: auto;
+  }
+  .mini-card {
+    background: var(--bg);
+    border: 1px solid var(--border-neutral);
+    border-radius: 12px;
+    padding: 9px;
+    text-align: center;
+    font-size: 0.79rem;
+  }
+  .mini-card b { display: block; margin-top: 4px; }
+
+  .widget-box {
+    border: 2px dashed var(--primary);
+    background: var(--primary-light);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .widget-box.teal { border-color: var(--accent); background: var(--accent-light); }
+
+  .step-flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+  .step-chip {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid rgba(2,132,199,0.28);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  body.dark .step-chip { color: var(--primary); }
+
+  .opt-btn {
+    width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 7px;
+    border-radius: 11px; border: 1.5px solid var(--border-neutral); background: var(--card);
+    color: var(--text); font-size: 0.9rem; cursor: pointer; display: flex; gap: 9px; align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); }
+  .opt-k {
+    width: 24px; height: 24px; border-radius: 7px; background: var(--bg);
+    border: 1px solid var(--border-neutral); font-weight: 800; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-k { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong .opt-k { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    margin-top: 8px;
+  }
+  .callout.hint { border-left-color: var(--warn); background: var(--warn-light); }
+  .callout.ok { border-left-color: var(--success); background: var(--success-light); }
+  .callout.bad { border-left-color: var(--danger); background: var(--danger-light); }
+  .callout.scheme { border-left-color: var(--accent); background: var(--accent-light); }
+
+  .seq-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border: 1px solid var(--border-neutral); border-radius: 9px;
+    background: var(--bg); margin-bottom: 6px; font-size: 0.85rem;
+  }
+  .match-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 7px; font-size: 0.85rem;
+  }
+  select, input[type="text"] {
+    padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-neutral);
+    background: var(--card); color: var(--text); font-size: 0.86rem;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+  .prog-track { height: 9px; background: var(--border-neutral); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s; }
+
+  .badge-card {
+    border: 1.5px solid var(--border-neutral); border-radius: 13px; padding: 12px 8px; text-align: center;
+    background: var(--bg); opacity: 0.48; filter: grayscale(0.85); transition: all 0.2s;
+  }
+  .badge-card.unlocked { opacity: 1; filter: none; background: var(--card); border-color: var(--primary); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border-neutral);
+  }
+  .setting-row:last-child { border-bottom: none; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; max-width: 390px; width: 100%; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0369a1; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700; z-index: 120; display: none;
+  }
+  .toast.show { display: block; animation: fadeIn 0.2s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div class="hdr-title">
+      <h1>Chapter 3: Coordination and Response <span class="zh">协调与反应</span></h1>
+      <p>Form 1 KSSM Science • Bilingual Interactive Study App <span class="zh">双语互动复习</span></p>
+    </div>
+    <div class="hdr-stats">
+      <div class="pill-stat">🔥 <span id="hdr-streak">0</span> Day Streak</div>
+      <div class="pill-stat">⭐ <span id="hdr-score">0</span> Pts</div>
+    </div>
+  </div>
+</header>
+
+<nav class="top-tabs" aria-label="Main Tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="summary">📘 Summary <span class="zh">总结</span></button>
+    <button class="tab-btn" data-tab="quiz">🎯 Quiz Mode <span class="zh">测验</span></button>
+    <button class="tab-btn" data-tab="words">📝 Word Problems <span class="zh">应用题</span></button>
+    <button class="tab-btn" data-tab="mistakes">📓 Mistakes <span class="zh">错题本</span> (<span id="tab-m-cnt">0</span>)</button>
+    <button class="tab-btn" data-tab="stickers">🏆 Streaks &amp; Stickers <span class="zh">贴纸</span></button>
+    <button class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">设置</span></button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: SUMMARY ==================== -->
+  <section id="tab-summary" class="panel active">
+    <div class="card">
+      <div class="card-h">3.1 Homeostasis in Living Things <span class="zh">生物体内的体内平衡</span></div>
+      <p style="margin-top:0;"><b>Homeostasis (<span class="zh">体内平衡</span>)</b> is the maintenance of the internal environment of an organism (body temperature around <b>37°C</b>, water content, pH, blood pressure) in a balanced and stable condition so <b>enzymes</b> and cells function optimally. Body temperature exceeding normal by more than 6°C can cause death.</p>
+      <div class="step-flow">
+        <span class="step-chip">Receptor <span class="zh">感受器</span></span>→
+        <span class="step-chip">Control Centre / Brain <span class="zh">控制中心/大脑</span></span>→
+        <span class="step-chip">Effector <span class="zh">效应器</span></span>→
+        <span class="step-chip">Corrective Mechanism <span class="zh">纠正机制</span></span>
+      </div>
+      <p style="font-size:0.86rem;margin:8px 0 0;"><b>Water Content Regulation (<span class="zh">水分调节</span>):</b> Brain, endocrine system, and kidneys work together. High water intake → less hormone → kidneys produce <b>large volume of dilute urine (<span class="zh">大量稀尿</span>)</b>. Low water intake / heavy sweating → more hormone → kidneys produce <b>small volume of concentrated urine (<span class="zh">少量浓尿</span>)</b> + thirst.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h">Temperature Regulation in Humans (37°C) <span class="zh">人体体温调节</span></div>
+      <div class="svg-box" id="summary-skin-svg"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature <span class="zh">特征</span></th><th>Hot Day / Exercise <span class="zh">炎热/运动</span></th><th>Cold Day <span class="zh">寒冷天气</span></th></tr></thead>
+          <tbody>
+            <tr><td>Blood vessels <span class="zh">血管</span></td><td><b>Vasodilation <span class="zh">舒张</span></b> (more heat lost)</td><td><b>Vasoconstriction <span class="zh">收缩</span></b> (less heat lost)</td></tr>
+            <tr><td>Sweat glands <span class="zh">汗腺</span></td><td>Active (more sweat → cooling)</td><td>Inactive (less/no sweat)</td></tr>
+            <tr><td>Erector muscle &amp; hair <span class="zh">立毛肌/体毛</span></td><td>Relaxed; hair lies flat</td><td>Contracted; hair stands erect (traps air)</td></tr>
+            <tr><td>Skeletal muscles &amp; metabolism</td><td>Reduced activity; lower metabolism</td><td><b>Shivering <span class="zh">颤抖</span></b>; higher metabolism</td></tr>
+            <tr><td>Behavioural action <span class="zh">行为调节</span></td><td>Seek shade, drink water, light clothes</td><td>Wear thick/layered clothes, warm drinks</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box" id="widget-1">
+        <b>Interactive Widget 1: Human Body Temperature &amp; Water Homeostasis Simulator <span class="zh">人体体温与水分平衡模拟器</span></b>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;">
+          <button class="btn btn-sm btn-danger" id="w1-hot">Hot 38°C <span class="zh">炎热</span></button>
+          <button class="btn btn-sm btn-primary" id="w1-norm">Normal 25°C <span class="zh">正常</span></button>
+          <button class="btn btn-sm btn-accent" id="w1-cold">Cold 10°C <span class="zh">寒冷</span></button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Water Intake <span class="zh">饮水量</span>: <span id="w1-water-lbl">Normal</span></label>
+            <input type="range" id="w1-water" min="0" max="2" value="1">
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Exercise Level <span class="zh">运动强度</span>: <span id="w1-ex-lbl">Rest</span></label>
+            <input type="range" id="w1-ex" min="0" max="2" value="0">
+          </div>
+        </div>
+        <div class="svg-box" id="w1-svg" style="background:var(--card);"></div>
+        <div class="callout" id="w1-out" style="background:var(--card);"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">Homeostasis in Animals &amp; Plants <span class="zh">动物与植物的体内平衡</span></div>
+      <div class="grid-2">
+        <div class="mini-card" style="text-align:left;">
+          <b>Animals <span class="zh">动物</span></b>
+          • Horses: sweating <span class="zh">出汗</span><br>
+          • Dogs: panting <span class="zh">喘气</span><br>
+          • Buffaloes: wallowing in mud <span class="zh">泥浆打滚</span><br>
+          • Cats: licking fur <span class="zh">舔毛</span><br>
+          • Cold-blooded: hibernation / aestivation <span class="zh">冬眠/夏眠</span>
+        </div>
+        <div class="mini-card" style="text-align:left;">
+          <b>Plants <span class="zh">植物</span></b>
+          • <b>Transpiration <span class="zh">蒸腾作用</span></b> pulls water from roots to leaves and cools the plant.<br>
+          • <b>Stomata <span class="zh">气孔</span></b> open during the day (gas exchange &amp; cooling) and close at night or in extreme heat to save water.
+        </div>
+      </div>
+      <div class="svg-box" id="summary-stoma-svg"></div>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box teal" id="widget-2">
+        <b>Interactive Widget 2: Plant Stomata &amp; Transpiration Lab Simulator <span class="zh">植物气孔与蒸腾作用模拟器</span></b>
+        <div class="grid-3" style="margin-top:8px;">
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Sunlight <span class="zh">光照</span>: <span id="w2-sun-lbl">High</span></label>
+            <input type="range" id="w2-sun" min="0" max="2" value="2">
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Temperature <span class="zh">温度</span>: <span id="w2-temp-lbl">30°C</span></label>
+            <input type="range" id="w2-temp" min="0" max="2" value="1">
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Soil Water <span class="zh">土壤水分</span>: <span id="w2-soil-lbl">Adequate</span></label>
+            <input type="range" id="w2-soil" min="0" max="2" value="2">
+          </div>
+        </div>
+        <div class="svg-box" id="w2-svg" style="background:var(--card);"></div>
+        <div class="callout" id="w2-out" style="background:var(--card);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: QUIZ MODE (40 QS) ==================== -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <b style="font-size:0.96rem;">Quiz Mode <span class="zh">测验模式 (25 MCQ + 15 Varied)</span></b>
+        <button class="btn btn-primary btn-sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">随机5题</span></button>
+      </div>
+      <div class="pills" id="quiz-pills">
+        <button class="pill active" data-f="all">All (40)</button>
+        <button class="pill" data-f="3.1a">3.1a Homeostasis &amp; Control Loop</button>
+        <button class="pill" data-f="3.1b">3.1b Water Regulation</button>
+        <button class="pill" data-f="3.1c">3.1c Temperature Regulation</button>
+        <button class="pill" data-f="3.1d">3.1d Animal Homeostasis</button>
+        <button class="pill" data-f="3.1e">3.1e Plant Transpiration &amp; Stomata</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted);">
+        <span id="q-prog-lbl">Question 1 of 40</span>
+        <span id="q-mode-lbl">Full Bank</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill" style="width:2.5%;"></div></div>
+    </div>
+    <div class="card" id="quiz-card"></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;">
+      <button class="btn" id="q-prev-btn">← Previous</button>
+      <button class="btn btn-primary" id="q-next-btn">Next →</button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: WORD PROBLEMS (20 QS) ==================== -->
+  <section id="tab-words" class="panel">
+    <div class="card">
+      <div class="card-h" style="margin-bottom:4px;">Word Problems <span class="zh">应用题 (20 UASA / KBAT Questions)</span></div>
+      <p style="margin:0;font-size:0.84rem;color:var(--muted);">5:3:2 difficulty ratio (10 Recall • 6 Application • 4 KBAT). Use <b>Show Next Hint (+1 Step)</b> before opening the <b>Marking Scheme (<span class="zh">评分标准</span>)</b>.</p>
+    </div>
+    <div id="wp-container"></div>
+  </section>
+
+  <!-- ==================== TAB 4: MISTAKES NOTEBOOK ==================== -->
+  <section id="tab-mistakes" class="panel">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div>
+        <div class="card-h" style="margin:0;">Mistakes Notebook <span class="zh">错题本</span></div>
+        <p style="margin:2px 0 0;font-size:0.82rem;color:var(--muted);">Missed Quiz &amp; Word Problem items are saved here automatically.</p>
+      </div>
+      <button class="btn btn-danger btn-sm" id="btn-clear-mistakes">Clear All <span class="zh">清空错题</span></button>
+    </div>
+    <div id="mistakes-container"></div>
+  </section>
+
+  <!-- ==================== TAB 5: STREAKS & STICKERS ==================== -->
+  <section id="tab-stickers" class="panel">
+    <div class="card">
+      <div class="card-h">Practice Stats <span class="zh">学习记录</span></div>
+      <div class="grid-3">
+        <div class="mini-card"><div style="font-size:1.5rem;font-weight:800;color:var(--warn);" id="st-streak">0</div><b>Day Streak <span class="zh">连续天数</span></b></div>
+        <div class="mini-card"><div style="font-size:1.5rem;font-weight:800;color:var(--primary);" id="st-answered">0</div><b>Answered <span class="zh">已答题数</span></b></div>
+        <div class="mini-card"><div style="font-size:1.5rem;font-weight:800;color:var(--success);" id="st-score">0</div><b>Score Pts <span class="zh">总分</span></b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">Biology Achievement Stickers <span class="zh">生物成就贴纸</span></div>
+      <div class="grid-3" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: SETTINGS ==================== -->
+  <section id="tab-settings" class="panel">
+    <div class="card">
+      <div class="card-h">Settings <span class="zh">设置</span></div>
+      <div class="setting-row">
+        <div><b>Show Chinese [中文]</b><div style="font-size:0.78rem;color:var(--muted);">Display bilingual terms and hints</div></div>
+        <input type="checkbox" id="set-zh" checked style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Auto-save Wrong Answers <span class="zh">自动保存错题</span></b><div style="font-size:0.78rem;color:var(--muted);">Record missed Quiz items to Mistakes Notebook</div></div>
+        <input type="checkbox" id="set-autosave" checked style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Text Size <span class="zh">字体大小</span></b><div style="font-size:0.78rem;color:var(--muted);">Switch between Normal and Large</div></div>
+        <select id="set-size">
+          <option value="normal">Normal</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><b>Dark Mode <span class="zh">深色模式</span></b><div style="font-size:0.78rem;color:var(--muted);">Comfortable viewing in low light</div></div>
+        <input type="checkbox" id="set-dark" style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Reset All Progress <span class="zh">重置进度</span></b><div style="font-size:0.78rem;color:var(--muted);">Clears score, streak, badges &amp; mistakes</div></div>
+        <button class="btn btn-danger btn-sm" id="btn-open-reset">Reset All Progress</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">Reset All Progress? <span class="zh">确认重置？</span></h3>
+    <p style="margin:0 0 16px;font-size:0.88rem;color:var(--muted);">This will permanently clear your score, daily streak, unlocked stickers, and Mistakes Notebook.</p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-sm" id="btn-cancel-reset">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =====================================================================
+     INLINE SVG LIBRARY
+     ===================================================================== */
+  const SVG = {
+    skinBoth: `<svg width="310" height="126" viewBox="0 0 310 126">
+      <rect x="8" y="8" width="140" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="78" y="23" font-size="10.5" text-anchor="middle" fill="#b91c1c" font-weight="800">Hot Day (Vasodilation)</text>
+      <line x1="36" y1="42" x2="26" y2="56" stroke="#334155" stroke-width="2"/>
+      <line x1="78" y1="42" x2="78" y2="56" stroke="#334155" stroke-width="2"/>
+      <line x1="120" y1="42" x2="130" y2="56" stroke="#334155" stroke-width="2"/>
+      <rect x="16" y="56" width="124" height="54" rx="6" fill="#fed7aa"/>
+      <rect x="20" y="76" width="116" height="12" rx="6" fill="#dc2626"/>
+      <circle cx="52" cy="36" r="3" fill="#0284c7"/><circle cx="104" cy="34" r="3" fill="#0284c7"/>
+      <rect x="162" y="8" width="140" height="110" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+      <text x="232" y="23" font-size="10.5" text-anchor="middle" fill="#0369a1" font-weight="800">Cold Day (Vasoconstriction)</text>
+      <line x1="190" y1="30" x2="190" y2="56" stroke="#334155" stroke-width="2"/>
+      <line x1="232" y1="30" x2="232" y2="56" stroke="#334155" stroke-width="2"/>
+      <line x1="274" y1="30" x2="274" y2="56" stroke="#334155" stroke-width="2"/>
+      <rect x="170" y="56" width="124" height="54" rx="6" fill="#bae6fd"/>
+      <rect x="174" y="80" width="116" height="4.5" rx="2" fill="#2563eb"/>
+    </svg>`,
+    stomaBoth: `<svg width="310" height="122" viewBox="0 0 310 122">
+      <rect x="8" y="8" width="140" height="106" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="78" y="24" font-size="10.5" text-anchor="middle" fill="#15803d" font-weight="800">Open Stoma (Day)</text>
+      <path d="M72 36C44 42 44 86 72 92C60 76 60 52 72 36Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+      <path d="M84 36C112 42 112 86 84 92C96 76 96 52 84 36Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+      <ellipse cx="78" cy="64" rx="7" ry="20" fill="#ecfeff" stroke="#0284c7" stroke-width="1.5"/>
+      <rect x="162" y="8" width="140" height="106" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="232" y="24" font-size="10.5" text-anchor="middle" fill="#b45309" font-weight="800">Closed Stoma (Heat/Night)</text>
+      <path d="M230 36C202 42 202 86 230 92C234 74 234 54 230 36Z" fill="#86efac" stroke="#14532d" stroke-width="2"/>
+      <path d="M234 36C262 42 262 86 234 92C230 74 230 54 234 36Z" fill="#86efac" stroke="#14532d" stroke-width="2"/>
+      <line x1="232" y1="42" x2="232" y2="86" stroke="#334155" stroke-width="2"/>
+    </svg>`,
+    feedbackLoop: `<svg width="310" height="92" viewBox="0 0 310 92">
+      <rect x="6" y="26" width="82" height="40" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="47" y="44" font-size="9.5" text-anchor="middle" font-weight="800" fill="#0369a1">Receptor</text>
+      <text x="47" y="57" font-size="8.5" text-anchor="middle" fill="#0d9488">感受器</text>
+      <path d="M88 46h20" stroke="#0f172a" stroke-width="2.5"/>
+      <rect x="108" y="26" width="94" height="40" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+      <text x="155" y="44" font-size="9.5" text-anchor="middle" font-weight="800" fill="#0f766e">Brain / Centre</text>
+      <text x="155" y="57" font-size="8.5" text-anchor="middle" fill="#0369a1">控制中心</text>
+      <path d="M202 46h20" stroke="#0f172a" stroke-width="2.5"/>
+      <rect x="222" y="26" width="82" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="263" y="44" font-size="9.5" text-anchor="middle" font-weight="800" fill="#15803d">Effector</text>
+      <text x="263" y="57" font-size="8.5" text-anchor="middle" fill="#0d9488">效应器</text>
+    </svg>`,
+    animalCooling: `<svg width="290" height="90" viewBox="0 0 290 90">
+      <rect x="8" y="10" width="84" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="50" y="42" font-size="10" text-anchor="middle" font-weight="800">🐕 Dog</text>
+      <text x="50" y="58" font-size="9" text-anchor="middle" fill="#b45309">Panting 喘气</text>
+      <rect x="103" y="10" width="84" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="145" y="42" font-size="10" text-anchor="middle" font-weight="800">🐃 Buffalo</text>
+      <text x="145" y="58" font-size="9" text-anchor="middle" fill="#0369a1">Wallowing</text>
+      <rect x="198" y="10" width="84" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="240" y="42" font-size="10" text-anchor="middle" font-weight="800">🐎 Horse</text>
+      <text x="240" y="58" font-size="9" text-anchor="middle" fill="#15803d">Sweating 出汗</text>
+    </svg>`
+  };
+
+  /* =====================================================================
+     40 QUIZ QUESTIONS (25 MCQ + 15 VARIED OBJECTIVE)
+     ===================================================================== */
+  const QUIZ_BANK = [
+    // --- 25 MCQs ---
+    { id:"q1", type:"MCQ", sub:"3.1a", grp:"3.1a",
+      q:`What is the meaning of <b>homeostasis</b> (<span class="zh">体内平衡</span>)?`,
+      opts:["Growth of new cells","Maintenance of internal environment in a balanced, stable state","Breathing in oxygen only","Digestion of starch"], ans:1,
+      h:["'Homeo' = similar, 'stasis' = stable.","Covers temperature, water, pH, and blood pressure."],
+      exp:`Homeostasis maintains the internal environment in a <b>balanced and stable condition</b>.` },
+    { id:"q2", type:"MCQ", sub:"3.1a", grp:"3.1a", svg:"feedbackLoop",
+      q:`In a homeostatic control loop, which part detects changes and triggers a corrective mechanism?`,
+      opts:["Effector (效应器)","Control centre / Brain (控制中心/大脑)","Sweat pore","Stoma"], ans:1,
+      h:["Receptor → ? → Effector.","The brain acts as the control centre."],
+      exp:`The <b>brain / control centre</b> detects changes and coordinates the corrective mechanism.` },
+    { id:"q3", type:"MCQ", sub:"3.1a", grp:"3.1a",
+      q:`Why is homeostasis vital for <b>enzymes</b> (<span class="zh">酶</span>) inside living cells?`,
+      opts:["Enzymes only work in boiling water","Enzymes are sensitive to temperature/pH and need optimum conditions","Enzymes stop respiration","Enzymes dissolve DNA"], ans:1,
+      h:["Extreme heat or imbalance damages enzyme activity."],
+      exp:`Homeostasis keeps optimum conditions so <b>enzymes</b> and metabolism work efficiently.` },
+    { id:"q4", type:"MCQ", sub:"3.1a", grp:"3.1a",
+      q:`Body temperature exceeding normal by more than <b>6°C</b> will cause:`,
+      opts:["Faster growth","Death (死亡)","Extra sweating only","Stronger bones"], ans:1,
+      h:["Textbook warning on fever and overheating."],
+      exp:`Body temperature exceeding normal by &gt; 6°C can cause <b>death</b>.` },
+    { id:"q5", type:"MCQ", sub:"3.1a", grp:"3.1a",
+      q:`Which appliance works on a principle similar to homeostasis in the human body?`,
+      opts:["Oven with a thermostat (恒温器)","Wooden ruler","Glass beaker","Magnifying lens"], ans:0,
+      h:["Switches heating off when too hot, on when too cold."],
+      exp:`A <b>thermostat</b> regulates temperature using negative feedback like homeostasis.` },
+    { id:"q6", type:"MCQ", sub:"3.1b", grp:"3.1b",
+      q:`Which two systems are mainly involved in regulating <b>water content</b> (<span class="zh">水分调节</span>) in humans?`,
+      opts:["Digestive & skeletal","Excretory & endocrine (排泄与内分泌系统)","Respiratory & muscular","Lymphatic & reproductive"], ans:1,
+      h:["Involves kidneys (excretory) and hormones (endocrine)."],
+      exp:`The <b>excretory system</b> (kidneys) and <b>endocrine system</b> (hormones) regulate water.` },
+    { id:"q7", type:"MCQ", sub:"3.1b", grp:"3.1b",
+      q:`After drinking a large amount of water, the kidneys produce:`,
+      opts:["Small volume of concentrated urine","Large volume of dilute urine (大量稀尿)","No urine at all","Solid salt crystals"], ans:1,
+      h:["Excess water must be removed."],
+      exp:`High water intake leads to a <b>large volume of dilute urine</b>.` },
+    { id:"q8", type:"MCQ", sub:"3.1b", grp:"3.1b",
+      q:`During heavy sweating on a hot day, urine produced by the kidneys becomes:`,
+      opts:["More dilute and abundant","Less in volume and more concentrated (少量浓尿)","Bright green","Twice as acidic"], ans:1,
+      h:["Body conserves water when sweating heavily."],
+      exp:`Kidneys produce a <b>small volume of concentrated urine</b> to conserve water.` },
+    { id:"q9", type:"MCQ", sub:"3.1b", grp:"3.1b",
+      q:`Why should athletes drink water <b>before feeling thirsty</b> during a marathon?`,
+      opts:["Thirst appears after dehydration has already begun","Water stops heartbeats","Sweat turns into glucose","Kidneys stop working"], ans:0,
+      h:["Thirst is a late warning sign."],
+      exp:`Drinking early prevents dehydration before significant water loss occurs.` },
+    { id:"q10", type:"MCQ", sub:"3.1b", grp:"3.1b",
+      q:`Which organ filters excess water and wastes from blood to form urine?`,
+      opts:["Lungs","Kidneys (肾脏)","Stomach","Heart"], ans:1,
+      h:["Pair of bean-shaped organs in the excretory system."],
+      exp:`The <b>kidneys</b> regulate blood water content and excrete urine.` },
+    { id:"q11", type:"MCQ", sub:"3.1c", grp:"3.1c",
+      q:`What is the normal human body temperature (<span class="zh">正常体温</span>)?`,
+      opts:["35°C","37°C","40°C","42°C"], ans:1,
+      h:["Standard textbook value in KSSM Science."],
+      exp:`Normal human body temperature is <b>37°C</b>.` },
+    { id:"q12", type:"MCQ", sub:"3.1c", grp:"3.1c", svg:"skinBoth",
+      q:`On a hot day, <b>vasodilation</b> (<span class="zh">血管舒张</span>) helps cool the body by:`,
+      opts:["Blocking blood flow to skin","Allowing more blood near skin surface to lose heat","Stopping sweat glands","Making hair stand erect"], ans:1,
+      h:["Wider vessels bring warm blood closer to the surface."],
+      exp:`Vasodilation increases heat loss from blood near the skin surface.` },
+    { id:"q13", type:"MCQ", sub:"3.1c", grp:"3.1c",
+      q:`Why does a person <b>shiver</b> (<span class="zh">颤抖</span>) in very cold weather?`,
+      opts:["To dry their clothes","Muscle contraction & relaxation generates heat to raise body temperature","To lower blood pressure","To release CO₂ only"], ans:1,
+      h:["Skeletal muscles produce thermal energy when contracting."],
+      exp:`Shivering generates heat to restore body temperature back to 37°C.` },
+    { id:"q14", type:"MCQ", sub:"3.1c", grp:"3.1c",
+      q:`On a cold day, why do hairs stand erect (<span class="zh">立毛</span>)?`,
+      opts:["To trap a thicker layer of insulating air","To increase evaporation","To let sunlight enter bones","To open sweat pores"], ans:0,
+      h:["Air is a poor conductor (heat insulator)."],
+      exp:`Erect hairs trap a layer of air that acts as a <b>heat insulator</b>.` },
+    { id:"q15", type:"MCQ", sub:"3.1c", grp:"3.1c",
+      q:`Why does our face look <b>red</b> after vigorous exercise?`,
+      opts:["Blood vessels constrict","Blood vessels dilate (vasodilation) near the skin","Sweat is red","Oxygen disappears"], ans:1,
+      h:["More blood flows close to the skin surface to release heat."],
+      exp:`<b>Vasodilation</b> brings more blood near the surface, making skin look flushed/red.` },
+    { id:"q16", type:"MCQ", sub:"3.1d", grp:"3.1d", svg:"animalCooling",
+      q:`How does a <b>dog</b> (<span class="zh">狗</span>) mainly cool down when it has few sweat glands?`,
+      opts:["Hibernation","Panting (喘气)","Shedding scales","Growing thick fur"], ans:1,
+      h:["Evaporation of water from tongue/mouth cools the dog."],
+      exp:`Dogs cool down by <b>panting</b> (<span class="zh">喘气</span>).` },
+    { id:"q17", type:"MCQ", sub:"3.1d", grp:"3.1d",
+      q:`Why do <b>buffaloes</b> (<span class="zh">水牛</span>) wallow in mud on hot afternoons?`,
+      opts:["To hide from predators","Mud evaporates and cools the body; protects from sun","To find food","To breathe underwater"], ans:1,
+      h:["Cooling by evaporation + sun protection."],
+      exp:`Wallowing in mud cools the buffalo and protects its skin from heat.` },
+    { id:"q18", type:"MCQ", sub:"3.1d", grp:"3.1d",
+      q:`What is <b>aestivation</b> (<span class="zh">夏眠</span>)?`,
+      opts:["Sleeping during extreme winter cold","Dormancy during extreme heat/drought to conserve water & energy","Flying south","Sweating heavily"], ans:1,
+      h:["Compare hibernation (cold/winter) vs aestivation (hot/dry)."],
+      exp:`<b>Aestivation</b> helps animals survive extreme heat and drought.` },
+    { id:"q19", type:"MCQ", sub:"3.1d", grp:"3.1d",
+      q:`How do <b>cats</b> (<span class="zh">猫</span>) help regulate body temperature on warm days?`,
+      opts:["Licking their fur so saliva evaporates","Growing antlers","Closing spiracles","Hibernating"], ans:0,
+      h:["Evaporation of saliva absorbs heat from the body."],
+      exp:`Licking fur cools cats as saliva evaporates.` },
+    { id:"q20", type:"MCQ", sub:"3.1d", grp:"3.1d",
+      q:`How do <b>insects (like bees)</b> reduce water loss?`,
+      opts:["Sweating through gills","Waxy skin layer and closing spiracles","Drinking seawater","Panting"], ans:1,
+      h:["Spiracles are tiny breathing pores on insects."],
+      exp:`Waxy cuticle and closing spiracles minimise water loss.` },
+    { id:"q21", type:"MCQ", sub:"3.1e", grp:"3.1e",
+      q:`What is <b>transpiration</b> (<span class="zh">蒸腾作用</span>)?`,
+      opts:["Absorption of glucose by roots","Loss of water vapour from plants mainly through stomata","Photosynthesis in roots","Seed germination"], ans:1,
+      h:["About 90% of water absorbed by roots is lost this way."],
+      exp:`Transpiration is the evaporation/loss of water vapour from leaves.` },
+    { id:"q22", type:"MCQ", sub:"3.1e", grp:"3.1e", svg:"stomaBoth",
+      q:`Which cells control the <b>opening and closing of stomata</b> (<span class="zh">气孔</span>)?`,
+      opts:["Root hair cells","Guard cells (保卫细胞)","Red blood cells","Nerve cells"], ans:1,
+      h:["Paired cells flanking each stoma."],
+      exp:`<b>Guard cells</b> control stomatal opening and closing.` },
+    { id:"q23", type:"MCQ", sub:"3.1e", grp:"3.1e",
+      q:`During <b>extreme heat / water shortage</b>, stomata close mainly to:`,
+      opts:["Increase water loss","Reduce water loss via transpiration (减少水分流失)","Stop respiration","Block sunlight"], ans:1,
+      h:["Prevents wilting and dehydration."],
+      exp:`Closing stomata reduces transpiration and conserves water.` },
+    { id:"q24", type:"MCQ", sub:"3.1e", grp:"3.1e",
+      q:`How does transpiration help water reach the top of a tall tree?`,
+      opts:["Pushes water down from leaves","Creates a pulling force (transpiration pull) drawing water up","Turns water into sugar","Uses a heart"], ans:1,
+      h:["Evaporation at leaves draws water up through stems."],
+      exp:`Transpiration creates a pulling force that draws water and minerals upward.` },
+    { id:"q25", type:"MCQ", sub:"3.1e", grp:"3.1e",
+      q:`During a <b>hot day</b>, evaporation of water from leaves also helps:`,
+      opts:["Cool the plant (给植物降温)","Freeze the roots","Destroy chlorophyll","Stop gas exchange"], ans:0,
+      h:["Evaporation absorbs heat energy."],
+      exp:`Evaporation of water cools the leaves during hot weather.` },
+
+    // --- 15 VARIED OBJECTIVE QUESTIONS ---
+    { id:"opb1", type:"OPB", kind:"tf", sub:"3.1a", grp:"3.1a",
+      q:`<b>True or False:</b> Homeostasis only regulates body temperature and does not affect pH or water.`,
+      opts:["True (正确)","False (错误)"], ans:1,
+      h:["Homeostasis regulates temperature, water, pH, blood pressure, etc."],
+      exp:`False. Homeostasis maintains multiple internal parameters.` },
+    { id:"opb2", type:"OPB", kind:"match", sub:"3.1c", grp:"3.1c",
+      q:`<b>Matching:</b> Match each corrective mechanism to the condition (<span class="zh">配对调节机制与条件</span>).`,
+      pairs:[
+        { left:"Vasodilation + sweating", right:"Body temperature too high" },
+        { left:"Vasoconstriction + shivering", right:"Body temperature too low" },
+        { left:"Hair stands erect", right:"Trap insulating air layer" }
+      ],
+      h:["High heat → dilate & sweat; Cold → constrict & shiver."],
+      exp:`Each mechanism matches its physiological condition.` },
+    { id:"opb3", type:"OPB", kind:"seq", sub:"3.1a", grp:"3.1a",
+      q:`<b>Sequencing:</b> Arrange the homeostatic control loop in order.`,
+      order:[
+        "Change occurs in internal environment",
+        "Receptor detects change & signals brain",
+        "Brain triggers corrective mechanism via effector",
+        "Internal level returns to normal range"
+      ],
+      h:["Change → Receptor/Brain → Effector → Normal."],
+      exp:`Negative feedback restores normal balance step by step.` },
+    { id:"opb4", type:"OPB", kind:"fill", sub:"3.1c", grp:"3.1c",
+      q:`<b>Fill in the blank:</b> Normal human body temperature is ____ °C.`,
+      answer:"37", unit:"°C",
+      h:["Standard human body temperature."],
+      exp:`Normal body temperature is <b>37°C</b>.` },
+    { id:"opb5", type:"OPB", kind:"tf", sub:"3.1b", grp:"3.1b",
+      q:`<b>True or False:</b> When water intake is high, kidneys produce a smaller volume of concentrated urine.`,
+      opts:["True (正确)","False (错误)"], ans:1,
+      h:["Excess water → dilute, larger volume of urine."],
+      exp:`False. High water intake produces a <b>larger volume of dilute urine</b>.` },
+    { id:"opb6", type:"OPB", kind:"seq", sub:"3.1b", grp:"3.1b",
+      q:`<b>Sequencing:</b> Arrange the response when body water decreases (dehydration).`,
+      order:[
+        "Water content in body decreases",
+        "Detected by the brain",
+        "Hormone stimulates kidneys to reduce urine",
+        "Small volume of concentrated urine + thirst"
+      ],
+      h:["Decrease → Brain → Less urine → Thirst."],
+      exp:`Body conserves water by reducing urine output and triggering thirst.` },
+    { id:"opb7", type:"OPB", kind:"fill", sub:"3.1b", grp:"3.1b",
+      q:`<b>Fill in the blank:</b> Low water intake causes kidneys to produce ____ urine (dilute / concentrated).`,
+      answer:"concentrated", unit:"",
+      h:["More solutes per unit water = concentrated."],
+      exp:`<b>Concentrated</b> urine conserves water.` },
+    { id:"opb8", type:"OPB", kind:"tf", sub:"3.1c", grp:"3.1c",
+      q:`<b>True or False:</b> Vasoconstriction narrows blood vessels near the skin to reduce heat loss.`,
+      opts:["True (正确)","False (错误)"], ans:0,
+      h:["'Constrict' means narrow."],
+      exp:`True. Vasoconstriction reduces heat loss in cold conditions.` },
+    { id:"opb9", type:"OPB", kind:"match", sub:"3.1d", grp:"3.1d",
+      q:`<b>Matching:</b> Match each animal with its cooling/survival adaptation.`,
+      pairs:[
+        { left:"Dog 狗", right:"Panting 喘气" },
+        { left:"Buffalo 水牛", right:"Wallowing in mud" },
+        { left:"Horse 马", right:"Sweating 出汗" }
+      ],
+      h:["Check the 3.1d summary notes."],
+      exp:`Dog → panting; Buffalo → wallowing; Horse → sweating.` },
+    { id:"opb10", type:"OPB", kind:"tf", sub:"3.1d", grp:"3.1d",
+      q:`<b>True or False:</b> Hibernation is a state of inactivity during extreme heat.`,
+      opts:["True (正确)","False (错误)"], ans:1,
+      h:["Hibernation = cold/winter; Aestivation = heat/dry."],
+      exp:`False. <b>Aestivation</b> occurs in extreme heat; hibernation in extreme cold.` },
+    { id:"opb11", type:"OPB", kind:"fill", sub:"3.1d", grp:"3.1d",
+      q:`<b>Fill in the blank:</b> Inactivity in extreme hot/dry conditions is called ____.`,
+      answer:"aestivation", unit:"",
+      h:["Starts with 'ae-'."],
+      exp:`<b>Aestivation</b> (<span class="zh">夏眠</span>).` },
+    { id:"opb12", type:"OPB", kind:"tf", sub:"3.1e", grp:"3.1e",
+      q:`<b>True or False:</b> Stomata usually open during the day to allow gas exchange and transpiration.`,
+      opts:["True (正确)","False (错误)"], ans:0,
+      h:["Photosynthesis needs CO₂ during daytime."],
+      exp:`True. Open stomata allow CO₂ entry and water vapour loss.` },
+    { id:"opb13", type:"OPB", kind:"match", sub:"3.1e", grp:"3.1e",
+      q:`<b>Matching:</b> Match plant homeostasis concepts.`,
+      pairs:[
+        { left:"Transpiration 蒸腾作用", right:"Pulls water from roots to leaves" },
+        { left:"Guard cells 保卫细胞", right:"Control stoma opening/closing" },
+        { left:"Closed stoma", right:"Reduces water loss in heat" }
+      ],
+      h:["Water pull, guard cells, conservation."],
+      exp:`Each concept is matched accurately.` },
+    { id:"opb14", type:"OPB", kind:"fill", sub:"3.1e", grp:"3.1e",
+      q:`<b>Fill in the blank:</b> Approximately ____% of water absorbed by roots is lost through transpiration.`,
+      answer:"90", unit:"%",
+      h:["Close to 90%."],
+      exp:`About <b>90%</b> of absorbed water is lost via transpiration.` },
+    { id:"opb15", type:"OPB", kind:"tf", sub:"3.1e", grp:"3.1e",
+      q:`<b>True or False:</b> Closing stomata at night has no effect on water conservation.`,
+      opts:["True (正确)","False (错误)"], ans:1,
+      h:["Closing stomata prevents unnecessary water loss."],
+      exp:`False. Closing stomata helps conserve water when photosynthesis is not occurring.` }
+  ];
+
+  /* =====================================================================
+     20 WORD PROBLEMS (10 Recall, 6 Application, 4 KBAT)
+     ===================================================================== */
+  const WORD_PROBLEMS = [
+    { id:"wp1", sub:"3.1a", diff:"Recall", title:"Definition & Importance of Homeostasis", marks:4,
+      stim:`A biology poster states: "Homeostasis keeps our internal environment stable."`,
+      subs:["(a) State two internal factors regulated by homeostasis. [2 marks]","(b) Explain why homeostasis is important for enzymes. [2 marks]"],
+      h:["Temperature, water, pH, blood pressure.","Enzymes work best at optimum conditions."],
+      scheme:`(a) Any two: temperature, water content, pH, blood pressure [2m].<br>(b) Maintains optimum conditions [1m] so enzymes/cells function efficiently [1m].` },
+    { id:"wp2", sub:"3.1a", diff:"Recall", title:"Control Loop Components", marks:4, svg:"feedbackLoop",
+      stim:`When body temperature rises above 37°C, a feedback loop restores it.`,
+      subs:["(a) Name the control centre in humans. [1 mark]","(b) Complete the pathway: Receptor → ___ → Effector. [1 mark]","(c) State what happens if temperature exceeds normal by &gt; 6°C. [2 marks]"],
+      h:["Brain.","Control centre.","Cells cannot function; may cause death."],
+      scheme:`(a) Brain [1m].<br>(b) Control centre / brain [1m].<br>(c) Cells fail to function efficiently [1m] and death may occur [1m].` },
+    { id:"wp3", sub:"3.1b", diff:"Recall", title:"Marathon Runner Dehydration", marks:5,
+      stim:`During a 10 km run in warm weather, Amir sweats heavily and drinks little water.`,
+      subs:["(a) State the volume and concentration of urine produced. [2 marks]","(b) Name the two systems involved in water regulation. [2 marks]","(c) Why should Amir drink water before feeling thirsty? [1 mark]"],
+      h:["Small volume, concentrated.","Excretory and endocrine.","Thirst appears after water loss begins."],
+      scheme:`(a) Small volume [1m] of concentrated urine [1m].<br>(b) Excretory system [1m] and endocrine system [1m].<br>(c) Prevents dehydration early [1m].` },
+    { id:"wp4", sub:"3.1b", diff:"Application", title:"Three-Day Urine Log", marks:5,
+      stim:`<table><tr><th>Day</th><th>Water Intake</th><th>Urine Volume</th></tr><tr><td>Mon</td><td>High</td><td>1 800 ml (dilute)</td></tr><tr><td>Tue</td><td>Moderate</td><td>1 200 ml</td></tr><tr><td>Wed</td><td>Low / Heavy sweat</td><td>550 ml (concentrated)</td></tr></table>`,
+      subs:["(a) On which day was water conservation highest? [1 mark]","(b) Explain the role of the brain and kidneys on Wednesday. [2 marks]","(c) Why must intake be controlled to compare fairly? [2 marks]"],
+      h:["Wednesday.","Hormone reduces urine output.","Constant variable for fair test."],
+      scheme:`(a) Wednesday [1m].<br>(b) Brain stimulates hormone secretion [1m] so kidneys reduce urine production [1m].<br>(c) Acts as a constant variable [1m] for a fair comparison [1m].` },
+    { id:"wp5", sub:"3.1c", diff:"Recall", title:"Fever & Hypothermia Monitoring", marks:4,
+      stim:`A child has a fever of 39.5°C while a hiker in a cold mountain mist drops to 35.0°C.`,
+      subs:["(a) State the normal human body temperature. [1 mark]","(b) State one physiological response for the child. [1 mark]","(c) State two physiological responses for the hiker. [2 marks]"],
+      h:["37°C.","Sweating / vasodilation.","Vasoconstriction, shivering, hair standing erect."],
+      scheme:`(a) 37°C [1m].<br>(b) Increased sweating / vasodilation [1m].<br>(c) Any two: vasoconstriction, shivering, erector muscles contract [2m].` },
+    { id:"wp6", sub:"3.1c", diff:"Application", title:"Red Face vs Pale Skin", marks:4, svg:"skinBoth",
+      stim:`After sprinting, Farah's face is red. After sitting in an air-conditioned room at 16°C, her skin looks pale.`,
+      subs:["(a) Name the blood vessel change causing Farah's red face. [1 mark]","(b) Name the blood vessel change causing pale skin. [1 mark]","(c) Explain how both changes help homeostasis. [2 marks]"],
+      h:["Vasodilation.","Vasoconstriction.","Heat loss in heat; heat conservation in cold."],
+      scheme:`(a) Vasodilation [1m].<br>(b) Vasoconstriction [1m].<br>(c) Dilates to release excess heat [1m]; constricts to reduce heat loss [1m].` },
+    { id:"wp7", sub:"3.1c", diff:"KBAT", title:"Layered Thin Clothes vs One Thick Coat", marks:4,
+      stim:`Two students debate the best way to stay warm outdoors in winter.`,
+      subs:["(a) Why is wearing layers of thin clothes better than one thick coat? [2 marks]","(b) Name one other behavioural adaptation in cold weather. [2 marks]"],
+      h:["Multiple layers trap more insulating air.","Warm drinks / curling up / shelter."],
+      scheme:`(a) Traps more layers of air [1m] which acts as a heat insulator [1m].<br>(b) Drinking warm fluids / seeking shelter [2m].` },
+    { id:"wp8", sub:"3.1d", diff:"Recall", title:"Animal Cooling Mechanisms", marks:4, svg:"animalCooling",
+      stim:`Different animals use distinct mechanisms to regulate body temperature.`,
+      subs:["(a) State how a horse cools down. [1 mark]","(b) State how a dog cools down. [1 mark]","(c) Explain why buffaloes wallow in mud. [2 marks]"],
+      h:["Sweating.","Panting.","Evaporation cools + sun protection."],
+      scheme:`(a) Sweating [1m].<br>(b) Panting [1m].<br>(c) Mud evaporates to cool body [1m] and protects from heat/sun [1m].` },
+    { id:"wp9", sub:"3.1d", diff:"Application", title:"Desert & Cold Dormancy", marks:4,
+      stim:`Some animals become dormant during extreme seasons.`,
+      subs:["(a) Distinguish hibernation and aestivation. [2 marks]","(b) State one benefit of dormancy. [2 marks]"],
+      h:["Winter/cold vs summer/heat.","Conserves water and energy."],
+      scheme:`(a) Hibernation = extreme cold [1m]; aestivation = extreme heat/drought [1m].<br>(b) Conserves energy [1m] and water [1m].` },
+    { id:"wp10", sub:"3.1e", diff:"Recall", title:"Transpiration & Water Transport", marks:4,
+      stim:`A potted plant absorbs water through its roots and releases water vapour through its leaves.`,
+      subs:["(a) Name this process. [1 mark]","(b) State two functions of transpiration. [2 marks]","(c) State the approximate percentage of water lost this way. [1 mark]"],
+      h:["Transpiration.","Pulls water up; cools plant.","~90%."],
+      scheme:`(a) Transpiration [1m].<br>(b) Draws water/minerals up [1m]; cools the plant [1m].<br>(c) About 90% [1m].` },
+    { id:"wp11", sub:"3.1e", diff:"Application", title:"Potted Plant Weight-Loss Experiment", marks:5,
+      stim:`<table><tr><th>Setup</th><th>Condition</th><th>Mass Loss (g)</th></tr><tr><td>A</td><td>Bright sunlight, fan on</td><td>28 g</td></tr><tr><td>B</td><td>Dark cupboard, no fan</td><td>4 g</td></tr></table>`,
+      subs:["(a) Which setup has a higher transpiration rate? [1 mark]","(b) Explain your answer. [2 marks]","(c) Why is oil placed on the water surface in the beaker? [2 marks]"],
+      h:["Setup A.","Sunlight & air movement increase evaporation.","Prevents direct evaporation from water."],
+      scheme:`(a) Setup A [1m].<br>(b) Sunlight and moving air increase evaporation rate [2m].<br>(c) Prevents direct evaporation of water [1m] so mass loss reflects transpiration [1m].` },
+    { id:"wp12", sub:"3.1e", diff:"KBAT", title:"Noontime Stomata Closure", marks:5, svg:"stomaBoth",
+      stim:`On a scorching afternoon, leaf stomata are mostly closed.`,
+      subs:["(a) Which cells control stomatal opening? [1 mark]","(b) Explain the advantage of closing stomata in extreme heat. [2 marks]","(c) State one possible trade-off of prolonged closure. [2 marks]"],
+      h:["Guard cells.","Reduces water loss/wilting.","Less CO₂ enters for photosynthesis."],
+      scheme:`(a) Guard cells [1m].<br>(b) Reduces transpiration [1m] and prevents wilting [1m].<br>(c) Limits CO₂ intake [1m], reducing photosynthesis [1m].` },
+    { id:"wp13", sub:"3.1b", diff:"Application", title:"High Salt Meal & Thirst", marks:4,
+      stim:`After eating very salty snacks, Hakim feels thirsty.`,
+      subs:["(a) Which organ detects the body's water imbalance? [1 mark]","(b) Describe the kidneys' response. [2 marks]","(c) What is the behavioural response? [1 mark]"],
+      h:["Brain.","Less urine, more concentrated.","Drink water."],
+      scheme:`(a) Brain [1m].<br>(b) Decreases urine volume [1m]; produces concentrated urine [1m].<br>(c) Drinking water [1m].` },
+    { id:"wp14", sub:"3.1c", diff:"Recall", title:"Sweat Evaporation Cooling", marks:4,
+      stim:`A student wipes sweat off their forehead with a dry towel instead of letting it evaporate.`,
+      subs:["(a) What is the main cooling effect of sweating? [1 mark]","(b) How does wiping immediately affect cooling? [2 marks]","(c) Name one other cooling response in hot weather. [1 mark]"],
+      h:["Evaporation absorbs heat.","Reduces evaporative cooling.","Vasodilation / hair flat."],
+      scheme:`(a) Heat is absorbed when sweat evaporates [1m].<br>(b) Reduces cooling effect [1m] because less sweat evaporates on skin [1m].<br>(c) Vasodilation [1m].` },
+    { id:"wp15", sub:"3.1d", diff:"Recall", title:"Insect Water Conservation", marks:4,
+      stim:`Bees live in warm habitats and must prevent excessive water loss.`,
+      subs:["(a) State one structural feature that reduces water loss in bees. [1 mark]","(b) State one behavioural/physiological action. [1 mark]","(c) Why do snails seek humid places? [2 marks]"],
+      h:["Waxy skin.","Closing spiracles.","Reduce skin evaporation."],
+      scheme:`(a) Waxy skin layer [1m].<br>(b) Closing spiracles [1m].<br>(c) Reduces water evaporation [1m] from moist skin [1m].` },
+    { id:"wp16", sub:"3.1a", diff:"KBAT", title:"Thermostat Analogy Evaluation", marks:4,
+      stim:`A teacher compares the human brain to an air-conditioner thermostat.`,
+      subs:["(a) State one similarity. [2 marks]","(b) State one limitation of the analogy. [2 marks]"],
+      h:["Both detect change & trigger correction.","Living systems use hormones/nerves/cells, not electricity."],
+      scheme:`(a) Both detect deviations and trigger corrective action [2m].<br>(b) Biological systems use nerves/hormones/living cells rather than electrical circuits [2m].` },
+    { id:"wp17", sub:"3.1e", diff:"Recall", title:"Day vs Night Stomata", marks:4,
+      stim:`Compare stomata during daytime and nighttime in a typical green plant.`,
+      subs:["(a) State when stomata are usually open. [1 mark]","(b) Explain why daytime opening supports plant survival. [2 marks]","(c) What happens at night? [1 mark]"],
+      h:["Daytime.","CO₂ for photosynthesis.","Usually close."],
+      scheme:`(a) During the day [1m].<br>(b) Allows CO₂ entry for photosynthesis [1m] and transpiration pull [1m].<br>(c) Usually close to reduce water loss [1m].` },
+    { id:"wp18", sub:"3.1c", diff:"Application", title:"Cold Shower After Jogging", marks:4,
+      stim:`After jogging, a student takes a cool shower.`,
+      subs:["(a) How does this affect skin temperature? [1 mark]","(b) Explain the link to homeostasis. [2 marks]","(c) State one precaution if overheated. [1 mark]"],
+      h:["Lowers skin temperature.","Helps return body toward 37°C.","Hydrate / rest in shade."],
+      scheme:`(a) Lowers skin temperature [1m].<br>(b) Accelerates heat loss [1m] to restore 37°C [1m].<br>(c) Drink water / rest in shade [1m].` },
+    { id:"wp19", sub:"3.1b", diff:"KBAT", title:"Urine vs Temperature Graph", marks:5,
+      stim:`As external temperature rises from 15°C to 35°C, sweat volume rises while urine volume falls.`,
+      subs:["(a) State the relationship between temperature and urine volume. [2 marks]","(b) Explain why urine volume decreases. [2 marks]","(c) Predict urine volume if water intake doubles. [1 mark]"],
+      h:["Inverse relationship.","More water lost via sweat.","Increases (more dilute)."],
+      scheme:`(a) Higher temperature → lower urine volume [2m].<br>(b) More water is lost through sweating [1m], so kidneys conserve water [1m].<br>(c) Increases (more dilute urine) [1m].` },
+    { id:"wp20", sub:"3.1a", diff:"Application", title:"Designing a Fair Experiment on Sweat", marks:5,
+      stim:`Two students test sweating at 25°C and 35°C.`,
+      subs:["(a) State the manipulated variable. [1 mark]","(b) State the responding variable. [1 mark]","(c) State two constant variables. [2 marks]","(d) State one safety/ethical consideration. [1 mark]"],
+      h:["Surrounding temperature.","Presence/amount of sweat.","Same person, same duration/activity.","Avoid heat exhaustion; provide water."],
+      scheme:`(a) Surrounding temperature [1m].<br>(b) Presence/amount of sweat [1m].<br>(c) Same individual [1m], same duration/activity [1m].<br>(d) Monitor for dizziness / provide water [1m].` }
+  ];
+
+  /* =====================================================================
+     STATE, STREAKS & STICKERS (kssm_sci_f1_ch3_v1)
+     ===================================================================== */
+  const STORE_KEY = "kssm_sci_f1_ch3_v1";
+  const DEF_STATE = {
+    score: 0, streak: 0, lastDate: "",
+    answered: [], correct: [],
+    mistakes: [],
+    settings: { zh: true, autosave: true, size: "normal", dark: false }
+  };
+
+  let state = (() => {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? Object.assign(JSON.parse(JSON.stringify(DEF_STATE)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEF_STATE));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEF_STATE));
+    }
+  })();
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function bumpStreak() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastDate === today) return;
+    const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    state.streak = (state.lastDate === yest) ? state.streak + 1 : 1;
+    state.lastDate = today;
+  }
+
+  const STICKERS = [
+    { name:"Balance Keeper", desc:"Answer 5 questions", col:"#0284c7", ok: s => s.answered.length >= 5, p:"M12 3v18M5 8h14l-3 6H8L5 8z" },
+    { name:"Thermostat Pro", desc:"Get 5 correct", col:"#dc2626", ok: s => s.correct.length >= 5, p:"M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" },
+    { name:"Stomata Specialist", desc:"Score 50+ pts", col:"#16a34a", ok: s => s.score >= 50, p:"M12 2C7 7 5 11 5 15a7 7 0 0 0 14 0c0-4-2-8-7-13z" },
+    { name:"Feedback Explorer", desc:"Answer 20 questions", col:"#0d9488", ok: s => s.answered.length >= 20, p:"M12 4a8 8 0 1 0 7.75 6h-2.1A6 6 0 1 1 12 6v3l4-4-4-4v3z" },
+    { name:"Hydration Ace", desc:"Score 100+ pts", col:"#4f46e5", ok: s => s.score >= 100, p:"M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" },
+    { name:"Chapter 3 Champion", desc:"Score 200+ pts", col:"#d97706", ok: s => s.score >= 200, p:"M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 3h14v2H5v-2z" }
+  ];
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2100);
+  }
+
+  function updateHeader() {
+    document.getElementById("hdr-streak").textContent = state.streak;
+    document.getElementById("hdr-score").textContent = state.score;
+    document.getElementById("tab-m-cnt").textContent = state.mistakes.length;
+  }
+
+  function switchTab(t) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab-" + t).classList.add("active");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+    if (t === "mistakes") renderMistakes();
+    if (t === "stickers") renderStickers();
+    window.scrollTo(0, 0);
+  }
+
+  /* =====================================================================
+     WIDGET 1: HUMAN BODY TEMPERATURE & WATER HOMEOSTASIS SIMULATOR
+     ===================================================================== */
+  let w1Temp = 25;
+
+  function renderW1() {
+    const wVal = parseInt(document.getElementById("w1-water").value, 10);
+    const eVal = parseInt(document.getElementById("w1-ex").value, 10);
+    const wNames = ["Low 少", "Normal 正常", "High 多"];
+    const eNames = ["Rest 休息", "Jogging 慢跑", "Sprint 冲刺"];
+    document.getElementById("w1-water-lbl").textContent = wNames[wVal];
+    document.getElementById("w1-ex-lbl").textContent = eNames[eVal];
+
+    const isHot = w1Temp >= 35 || eVal === 2;
+    const isCold = w1Temp <= 15 && eVal === 0;
+    const vesselH = isHot ? 14 : isCold ? 4 : 9;
+    const vesselCol = isHot ? "#dc2626" : isCold ? "#2563eb" : "#0284c7";
+    const hairAngle = isCold ? -26 : 0;
+    const sweatDots = isHot ? `<circle cx="70" cy="24" r="3.5" fill="#38bdf8"/><circle cx="130" cy="22" r="3.5" fill="#38bdf8"/><circle cx="190" cy="25" r="3.5" fill="#38bdf8"/>` : "";
+
+    document.getElementById("w1-svg").innerHTML = `<svg width="280" height="116" viewBox="0 0 280 116">
+      <rect x="10" y="8" width="260" height="100" rx="10" fill="${isHot?"#fef2f2":isCold?"#eff6ff":"#f8fafc"}" stroke="#cbd5e1"/>
+      <line x1="70" y1="54" x2="${70 + hairAngle*0.4}" y2="30" stroke="#334155" stroke-width="2.5"/>
+      <line x1="140" y1="54" x2="${140 + hairAngle*0.4}" y2="30" stroke="#334155" stroke-width="2.5"/>
+      <line x1="210" y1="54" x2="${210 + hairAngle*0.4}" y2="30" stroke="#334155" stroke-width="2.5"/>
+      ${sweatDots}
+      <rect x="16" y="54" width="248" height="46" rx="6" fill="${isHot?"#fed7aa":isCold?"#bae6fd":"#e0f2fe"}"/>
+      <rect x="24" y="${77 - vesselH/2}" width="232" height="${vesselH}" rx="${vesselH/2}" fill="${vesselCol}"/>
+      <text x="140" y="104" font-size="9.5" text-anchor="middle" fill="#0f172a" font-weight="700">${isHot?"Vasodilation + Sweating":isCold?"Vasoconstriction + Erect Hair":"Balanced Skin Response"}</text>
+    </svg>`;
+
+    const urine = (wVal === 2 && eVal === 0) ? "Large volume, DILUTE urine (大量稀尿)"
+      : (wVal === 0 || eVal === 2) ? "Small volume, CONCENTRATED urine (少量浓尿)"
+      : "Normal volume, moderate urine (正常尿量)";
+    const tempNote = isHot ? "Brain triggers vasodilation & sweating to release heat."
+      : isCold ? "Brain triggers vasoconstriction, shivering & hair erection to retain heat."
+      : "Body temperature remains balanced around 37°C.";
+    document.getElementById("w1-out").innerHTML = `<b>Ambient: ${w1Temp}°C</b> • <b>Urine:</b> ${urine}<br><b>Feedback:</b> Receptor → Brain → Effector: ${tempNote}`;
+  }
+
+  /* =====================================================================
+     WIDGET 2: PLANT STOMATA & TRANSPIRATION SIMULATOR
+     ===================================================================== */
+  function renderW2() {
+    const sun = parseInt(document.getElementById("w2-sun").value, 10);
+    const temp = parseInt(document.getElementById("w2-temp").value, 10);
+    const soil = parseInt(document.getElementById("w2-soil").value, 10);
+
+    document.getElementById("w2-sun-lbl").textContent = ["Dark 暗", "Medium 中", "High 强"][sun];
+    document.getElementById("w2-temp-lbl").textContent = ["18°C", "30°C", "42°C"][temp];
+    document.getElementById("w2-soil-lbl").textContent = ["Dry 干", "Moderate 中", "Adequate 足"][soil];
+
+    const isOpen = (sun >= 1 && temp <= 1 && soil >= 1);
+    const gapRx = isOpen ? (sun === 2 ? 10 : 6) : 0;
+    const rate = !isOpen ? "Low (Stomata Closed)" : (sun === 2 && temp === 1 ? "High (Active Transpiration)" : "Moderate");
+
+    document.getElementById("w2-svg").innerHTML = `<svg width="260" height="114" viewBox="0 0 260 114">
+      <rect x="12" y="8" width="236" height="98" rx="10" fill="${isOpen?"#f0fdf4":"#fef3c7"}" stroke="#cbd5e1"/>
+      <path d="M122 24C84 32 84 82 122 90C108 70 108 44 122 24Z" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+      <path d="M138 24C176 32 176 82 138 90C152 70 152 44 138 24Z" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+      ${gapRx > 0 ? `<ellipse cx="130" cy="57" rx="${gapRx}" ry="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>` : `<line x1="130" y1="30" x2="130" y2="84" stroke="#334155" stroke-width="2.5"/>`}
+      <text x="130" y="102" font-size="10" text-anchor="middle" fill="#0f172a" font-weight="800">${isOpen?"OPEN Stoma (气孔张开)":"CLOSED Stoma (气孔关闭)"}</text>
+    </svg>`;
+
+    const exp = isOpen
+      ? "Guard cells are turgid (swollen with water), opening the stoma for gas exchange and transpiration."
+      : (soil === 0 || temp === 2)
+        ? "Extreme heat or dry soil causes guard cells to lose water and close the stoma to prevent wilting."
+        : "Low light / darkness keeps stomata closed to conserve water.";
+    document.getElementById("w2-out").innerHTML = `<b>Transpiration Rate:</b> ${rate}<br>${exp}`;
+  }
+
+  /* =====================================================================
+     TAB 2: QUIZ MODE ENGINE
+     ===================================================================== */
+  let qPool = QUIZ_BANK.slice();
+  let qIdx = 0, qHintIdx = 0, qModeName = "Full Bank";
+  let qSeqOrder = [];
+
+  function filterQuiz(grp) {
+    document.querySelectorAll("#quiz-pills .pill").forEach(p => p.classList.toggle("active", p.dataset.f === grp));
+    qPool = grp === "all" ? QUIZ_BANK.slice() : QUIZ_BANK.filter(q => q.grp === grp);
+    qIdx = 0; qModeName = grp === "all" ? "Full Bank" : `Subtopic ${grp}`;
+    renderQuiz();
+  }
+
+  function startRandom5() {
+    const a = QUIZ_BANK.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    qPool = a.slice(0, 5);
+    qIdx = 0; qModeName = "Random 5-Q Session";
+    renderQuiz();
+    toast("Randomized 5-Q session started!");
+  }
+
+  function stepQuiz(d) {
+    qIdx = Math.max(0, Math.min(qPool.length - 1, qIdx + d));
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const q = qPool[qIdx];
+    qHintIdx = 0;
+    document.getElementById("q-prog-lbl").textContent = `Question ${qIdx + 1} of ${qPool.length}`;
+    document.getElementById("q-mode-lbl").textContent = qModeName;
+    document.getElementById("q-prog-fill").style.width = `${((qIdx + 1) / qPool.length) * 100}%`;
+    document.getElementById("q-prev-btn").disabled = qIdx === 0;
+    document.getElementById("q-next-btn").disabled = qIdx === qPool.length - 1;
+
+    const svgHtml = q.svg ? `<div class="svg-box">${SVG[q.svg]}</div>` : "";
+    let bodyHtml = "";
+
+    if (q.type === "MCQ" || q.kind === "tf") {
+      const ks = ["A","B","C","D"];
+      bodyHtml = q.opts.map((o, i) => `<button class="opt-btn" data-opt="${i}"><span class="opt-k">${ks[i]}</span><span>${o}</span></button>`).join("");
+    } else if (q.kind === "fill") {
+      bodyHtml = `<div style="display:flex;gap:8px;align-items:center;"><input type="text" id="q-fill" placeholder="Enter answer..."><b style="white-space:nowrap;">${q.unit||""}</b><button class="btn btn-primary" id="btn-check-fill">Check</button></div>`;
+    } else if (q.kind === "match") {
+      const rights = q.pairs.map(p => p.right).slice().sort(() => Math.random() - 0.5);
+      bodyHtml = q.pairs.map((p, i) => `<div class="match-row"><b>${p.left}</b><select id="qm-${i}"><option value="">-- Select --</option>${rights.map(r => `<option value="${r}">${r}</option>`).join("")}</select></div>`).join("") + `<button class="btn btn-primary btn-sm" id="btn-check-match">Check Matches</button>`;
+    } else if (q.kind === "seq") {
+      qSeqOrder = q.order.slice().sort(() => Math.random() - 0.5);
+      bodyHtml = `<div id="q-seq-box"></div><button class="btn btn-primary btn-sm" id="btn-check-seq">Check Order</button>`;
+    }
+
+    const card = document.getElementById("quiz-card");
+    card.innerHTML = `
+      <div class="tags"><span class="tag">${q.sub}</span><span class="tag ${q.type==="OPB"?"opb":""}">${q.type}</span></div>
+      <div style="font-size:0.97rem;font-weight:700;margin-bottom:8px;">${q.q}</div>
+      ${svgHtml}
+      ${bodyHtml}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+        <button class="btn btn-warn btn-sm" id="q-hint-btn">Show Next Hint (+1 Step)</button>
+        <span style="font-size:0.78rem;color:var(--muted);" id="q-hint-cnt">Hint 0 / ${q.h.length}</span>
+        <button class="btn btn-sm" id="q-hint-reset">Reset Hints</button>
+      </div>
+      <div id="q-hints"></div>
+      <div id="q-fb"></div>
+    `;
+
+    card.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chosen = parseInt(btn.dataset.opt, 10);
+        const ok = chosen === q.ans;
+        card.querySelectorAll(".opt-btn").forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.ans) b.classList.add("correct");
+          else if (idx === chosen && !ok) b.classList.add("wrong");
+        });
+        gradeQuiz(q, ok);
+      });
+    });
+
+    const bf = document.getElementById("btn-check-fill");
+    if (bf) bf.addEventListener("click", () => {
+      const v = document.getElementById("q-fill").value.trim().toLowerCase();
+      if (!v) return toast("Enter an answer first.");
+      gradeQuiz(q, v === q.answer.toLowerCase());
+    });
+
+    const bm = document.getElementById("btn-check-match");
+    if (bm) bm.addEventListener("click", () => gradeQuiz(q, q.pairs.every((p, i) => document.getElementById("qm-" + i).value === p.right)));
+
+    if (q.kind === "seq") {
+      drawSeq();
+      document.getElementById("btn-check-seq").addEventListener("click", () => gradeQuiz(q, q.order.every((v, i) => v === qSeqOrder[i])));
+    }
+
+    document.getElementById("q-hint-btn").addEventListener("click", () => {
+      if (qHintIdx >= q.h.length) return;
+      document.getElementById("q-hints").innerHTML += `<div class="callout hint"><b>Hint ${qHintIdx + 1}:</b> ${q.h[qHintIdx]}</div>`;
+      qHintIdx++;
+      document.getElementById("q-hint-cnt").textContent = `Hint ${qHintIdx} / ${q.h.length}`;
+      if (qHintIdx >= q.h.length) document.getElementById("q-hint-btn").disabled = true;
+    });
+    document.getElementById("q-hint-reset").addEventListener("click", () => {
+      qHintIdx = 0;
+      document.getElementById("q-hints").innerHTML = "";
+      document.getElementById("q-hint-cnt").textContent = `Hint 0 / ${q.h.length}`;
+      document.getElementById("q-hint-btn").disabled = false;
+    });
+  }
+
+  function drawSeq() {
+    const box = document.getElementById("q-seq-box");
+    box.innerHTML = qSeqOrder.map((t, i) => `<div class="seq-row"><span><b>${i + 1}.</b> ${t}</span><span><button class="btn btn-sm" data-mv="${i}" data-dir="-1">↑</button> <button class="btn btn-sm" data-mv="${i}" data-dir="1">↓</button></span></div>`).join("");
+    box.querySelectorAll("button[data-mv]").forEach(b => {
+      b.addEventListener("click", () => {
+        const i = parseInt(b.dataset.mv, 10), d = parseInt(b.dataset.dir, 10), j = i + d;
+        if (j < 0 || j >= qSeqOrder.length) return;
+        const tmp = qSeqOrder[i]; qSeqOrder[i] = qSeqOrder[j]; qSeqOrder[j] = tmp;
+        drawSeq();
+      });
+    });
+  }
+
+  function gradeQuiz(q, ok) {
+    bumpStreak();
+    if (!state.answered.includes(q.id)) state.answered.push(q.id);
+    if (ok) {
+      if (!state.correct.includes(q.id)) { state.correct.push(q.id); state.score += 10; }
+      state.mistakes = state.mistakes.filter(m => m.id !== q.id);
+    } else if (state.settings.autosave && !state.mistakes.some(m => m.id === q.id)) {
+      state.mistakes.push({ id: q.id, kind: "quiz", sub: q.sub, prompt: q.q.replace(/<[^>]+>/g, "") });
+    }
+    save();
+    updateHeader();
+    document.getElementById("q-fb").innerHTML = `<div class="callout ${ok ? "ok" : "bad"}"><b>${ok ? "✅ Correct! 做得好！" : "❌ Incorrect! 再试一次！"}</b><br>${q.exp}</div>`;
+  }
+
+  /* =====================================================================
+     TAB 3: WORD PROBLEMS (20 QS)
+     ===================================================================== */
+  const wpHintState = {};
+  function renderWordProblems() {
+    const box = document.getElementById("wp-container");
+    box.innerHTML = WORD_PROBLEMS.map((w, i) => `
+      <div class="card">
+        <div class="tags"><span class="tag">${w.sub}</span><span class="tag ${w.diff==="KBAT"?"kbat":w.diff==="Application"?"app":""}">${w.diff}</span><span class="tag marks">${w.marks} marks</span></div>
+        <div class="card-h" style="margin-bottom:6px;">${i + 1}. ${w.title}</div>
+        <div style="font-size:0.9rem;margin-bottom:6px;">${w.stim}</div>
+        ${w.svg ? `<div class="svg-box">${SVG[w.svg]}</div>` : ""}
+        <div style="background:var(--bg);padding:10px 12px;border-radius:10px;font-size:0.87rem;margin-bottom:8px;">
+          ${w.subs.map(s => `<div>${s}</div>`).join("")}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-warn btn-sm" data-wph="${w.id}">Show Next Hint (+1 Step)</button>
+          <button class="btn btn-accent btn-sm" data-wps="${w.id}">Marking Scheme <span class="zh">评分标准</span></button>
+          <button class="btn btn-success btn-sm" data-wpok="${w.id}">Mark Correct</button>
+          <button class="btn btn-danger btn-sm" data-wpno="${w.id}">Need Review</button>
+        </div>
+        <div id="wph-${w.id}"></div>
+        <div id="wps-${w.id}" style="display:none;" class="callout scheme"><b>Marking Scheme (<span class="zh">评分标准</span>):</b><br>${w.scheme}</div>
+      </div>`).join("");
+
+    box.querySelectorAll("button[data-wph]").forEach(b => {
+      b.addEventListener("click", () => {
+        const id = b.dataset.wph, w = WORD_PROBLEMS.find(x => x.id === id), c = wpHintState[id] || 0;
+        if (c >= w.h.length) return toast("All hints shown!");
+        document.getElementById("wph-" + id).innerHTML += `<div class="callout hint"><b>Hint ${c + 1}:</b> ${w.h[c]}</div>`;
+        wpHintState[id] = c + 1;
+      });
+    });
+    box.querySelectorAll("button[data-wps]").forEach(b => {
+      b.addEventListener("click", () => {
+        const el = document.getElementById("wps-" + b.dataset.wps);
+        el.style.display = el.style.display === "none" ? "block" : "none";
+      });
+    });
+    box.querySelectorAll("button[data-wpok]").forEach(b => b.addEventListener("click", () => wpSelfCheck(b.dataset.wpok, true)));
+    box.querySelectorAll("button[data-wpno]").forEach(b => b.addEventListener("click", () => wpSelfCheck(b.dataset.wpno, false)));
+  }
+
+  function wpSelfCheck(id, ok) {
+    const w = WORD_PROBLEMS.find(x => x.id === id);
+    bumpStreak();
+    if (!state.answered.includes(id)) state.answered.push(id);
+    if (ok) {
+      if (!state.correct.includes(id)) { state.correct.push(id); state.score += 15; }
+      state.mistakes = state.mistakes.filter(m => m.id !== id);
+      toast("Great job! +15 pts");
+    } else if (state.settings.autosave && !state.mistakes.some(m => m.id === id)) {
+      state.mistakes.push({ id, kind: "wp", sub: w.sub, prompt: w.title });
+      toast("Added to Mistakes Notebook");
+    }
+    save(); updateHeader();
+  }
+
+  /* =====================================================================
+     TAB 4, 5, 6: MISTAKES, STICKERS, SETTINGS
+     ===================================================================== */
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-container");
+    if (!state.mistakes.length) {
+      el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No mistakes recorded yet! Keep it up 🎉</div>`;
+      return;
+    }
+    el.innerHTML = state.mistakes.map(m => `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;"><span class="tag">${m.sub}</span><div style="font-size:0.9rem;font-weight:600;margin-top:4px;">${m.prompt}</div></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-primary btn-sm" data-retry="${m.id}" data-kind="${m.kind}">Retry</button>
+          <button class="btn btn-sm" data-rm="${m.id}">Remove</button>
+        </div>
+      </div>`).join("");
+
+    el.querySelectorAll("button[data-retry]").forEach(b => {
+      b.addEventListener("click", () => {
+        if (b.dataset.kind === "wp") { switchTab("words"); return; }
+        const q = QUIZ_BANK.find(x => x.id === b.dataset.retry);
+        if (!q) return;
+        qPool = [q]; qIdx = 0; qModeName = "Mistake Retry";
+        switchTab("quiz"); renderQuiz();
+      });
+    });
+    el.querySelectorAll("button[data-rm]").forEach(b => {
+      b.addEventListener("click", () => {
+        state.mistakes = state.mistakes.filter(m => m.id !== b.dataset.rm);
+        save(); updateHeader(); renderMistakes();
+      });
+    });
+  }
+
+  function renderStickers() {
+    document.getElementById("st-streak").textContent = state.streak;
+    document.getElementById("st-answered").textContent = state.answered.length;
+    document.getElementById("st-score").textContent = state.score;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(b => {
+      const un = b.ok(state);
+      return `<div class="badge-card ${un ? "unlocked" : ""}">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="${un ? b.col : "#94a3b8"}"><path d="${b.p}"/></svg>
+        <div style="font-size:0.82rem;font-weight:800;margin-top:4px;">${b.name}</div>
+        <div style="font-size:0.72rem;color:var(--muted);">${b.desc}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function loadSettingsUI() {
+    document.getElementById("set-zh").checked = state.settings.zh;
+    document.getElementById("set-autosave").checked = state.settings.autosave;
+    document.getElementById("set-size").value = state.settings.size;
+    document.getElementById("set-dark").checked = state.settings.dark;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("large-text", state.settings.size === "large");
+    document.body.classList.toggle("dark", state.settings.dark);
+  }
+
+  function applyAndSaveSettings() {
+    state.settings.zh = document.getElementById("set-zh").checked;
+    state.settings.autosave = document.getElementById("set-autosave").checked;
+    state.settings.size = document.getElementById("set-size").value;
+    state.settings.dark = document.getElementById("set-dark").checked;
+    save(); loadSettingsUI(); toast("Settings saved!");
+  }
+
+  function initApp() {
+    try {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      document.getElementById("summary-skin-svg").innerHTML = SVG.skinBoth;
+      document.getElementById("summary-stoma-svg").innerHTML = SVG.stomaBoth;
+
+      document.getElementById("w1-hot").addEventListener("click", () => { w1Temp = 38; renderW1(); });
+      document.getElementById("w1-norm").addEventListener("click", () => { w1Temp = 25; renderW1(); });
+      document.getElementById("w1-cold").addEventListener("click", () => { w1Temp = 10; renderW1(); });
+      ["w1-water", "w1-ex"].forEach(id => document.getElementById(id).addEventListener("input", renderW1));
+      renderW1();
+
+      ["w2-sun", "w2-temp", "w2-soil"].forEach(id => document.getElementById(id).addEventListener("input", renderW2));
+      renderW2();
+
+      document.querySelectorAll("#quiz-pills .pill").forEach(p => p.addEventListener("click", () => filterQuiz(p.dataset.f)));
+      document.getElementById("btn-rand5").addEventListener("click", startRandom5);
+      document.getElementById("q-prev-btn").addEventListener("click", () => stepQuiz(-1));
+      document.getElementById("q-next-btn").addEventListener("click", () => stepQuiz(1));
+
+      document.getElementById("btn-clear-mistakes").addEventListener("click", () => {
+        state.mistakes = []; save(); updateHeader(); renderMistakes(); toast("Mistakes cleared!");
+      });
+
+      ["set-zh", "set-autosave", "set-size", "set-dark"].forEach(id => document.getElementById(id).addEventListener("change", applyAndSaveSettings));
+      document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+      document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(DEF_STATE));
+        save();
+        document.getElementById("reset-modal").classList.remove("open");
+        loadSettingsUI(); updateHeader(); renderStickers(); renderMistakes();
+        toast("All progress reset!");
+      });
+
+      loadSettingsUI(); updateHeader(); renderQuiz(); renderWordProblems();
+    } catch (err) {
+      console.error("Init error:", err);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
+</body>
+</html>

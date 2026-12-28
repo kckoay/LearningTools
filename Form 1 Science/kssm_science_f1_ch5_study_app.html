@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSSM Science Form 1 — Chapter 5: Matter (物质)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --text: #132238;
+      --muted: #52647a;
+      --primary: #0f6cbd;
+      --primary-dark: #094c87;
+      --accent: #0d9488;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --border: #d4dfec;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 34, 56, 0.08);
+      --font-scale: 1;
+    }
+    body.dark {
+      --bg: #0c1420;
+      --surface: #142033;
+      --surface-2: #1c2c44;
+      --text: #e8f0fa;
+      --muted: #9eb2c9;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #2dd4bf;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --border: #2a3f5d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    body.large-text { --font-scale: 1.14; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.55;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 { margin: 0; font-size: calc(18px * var(--font-scale)); }
+    .brand p { margin: 2px 0 0; font-size: calc(12.5px * var(--font-scale)); color: var(--muted); }
+    .counters { display: flex; gap: 8px; align-items: center; }
+    .pill-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 600;
+      font-size: calc(13px * var(--font-scale));
+    }
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 12px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 600;
+      font-size: calc(13px * var(--font-scale));
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main { max-width: 1120px; margin: 18px auto 48px; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--font-scale)); color: var(--primary); }
+    h3 { margin: 14px 0 6px; font-size: calc(15.5px * var(--font-scale)); }
+    .zh { color: var(--accent); font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(13.5px * var(--font-scale)); }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-weight: 600;
+      font-size: calc(13px * var(--font-scale));
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: calc(12.5px * var(--font-scale));
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--font-scale));
+    }
+    .option-btn.correct { border-color: var(--success); background: rgba(21, 128, 61, 0.14); }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(185, 28, 28, 0.14); }
+    .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); }
+    .widget-box { border: 1.5px solid var(--primary); border-radius: 12px; padding: 14px; margin-top: 12px; background: var(--surface-2); }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .badge-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+    }
+    .badge-card.locked { opacity: 0.55; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 420px; width: 100%; padding: 20px; }
+    .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    input[type="text"], select {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: calc(13.5px * var(--font-scale));
+    }
+    .subq { margin: 10px 0; padding: 10px; border-left: 3px solid var(--primary); background: var(--surface-2); border-radius: 0 8px 8px 0; }
+    .mark-box { margin-top: 10px; padding: 12px; border-radius: 10px; border: 1px dashed var(--accent); background: var(--surface); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>KSSM Science Form 1 — Chapter 5: Matter <span class="zh">(物质)</span></h1>
+        <p>Form 1 KSSM Science • Bilingual Interactive Study App <span class="zh">双语互动复习</span></p>
+      </div>
+      <div class="counters">
+        <div class="pill-stat" id="streak-pill">Streak: 0d</div>
+        <div class="pill-stat" id="score-pill">Score: 0</div>
+      </div>
+    </div>
+    <nav id="tab-nav" aria-label="Main Tabs">
+      <button class="tab-btn active" data-tab="summary">1. Summary <span class="zh">(总结)</span></button>
+      <button class="tab-btn" data-tab="quiz">2. Quiz Mode <span class="zh">(测验)</span></button>
+      <button class="tab-btn" data-tab="word">3. Word Problems <span class="zh">(应用题)</span></button>
+      <button class="tab-btn" data-tab="mistakes">4. Mistakes <span class="zh">(错题本)</span></button>
+      <button class="tab-btn" data-tab="stickers">5. Streaks &amp; Stickers <span class="zh">(贴纸)</span></button>
+      <button class="tab-btn" data-tab="settings">6. Settings <span class="zh">(设置)</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="panel-summary" class="panel active"></section>
+    <section id="panel-quiz" class="panel"></section>
+    <section id="panel-word" class="panel"></section>
+    <section id="panel-mistakes" class="panel"></section>
+    <section id="panel-stickers" class="panel"></section>
+    <section id="panel-settings" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal">
+      <h2 id="reset-title">Reset All Progress? <span class="zh">(重置进度)</span></h2>
+      <p>This clears your score, streak, unlocked stickers, mistakes notebook, and saved answers for Chapter 5.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:14px;">
+        <button class="btn" id="cancel-reset-btn">Cancel</button>
+        <button class="btn danger" id="confirm-reset-btn">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_sci_f1_ch5_v1";
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        lastActiveDate: new Date().toISOString().slice(0, 10),
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        darkMode: false,
+        quizAnswers: {},
+        mistakes: [],
+        completedWord: [],
+        unlockedBadges: ["matter_starter"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed);
+        } catch (_err) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Ignore storage quota errors offline
+        }
+      }
+
+      const BADGES = [
+        { id: "matter_starter", name: "Matter Explorer", zh: "物质探索者", desc: "Opened Chapter 5 revision notes.", reqScore: 0 },
+        { id: "particle_pioneer", name: "Particle Pioneer", zh: "微粒先锋", desc: "Reach 50 points in Quiz or Word Problems.", reqScore: 50 },
+        { id: "phase_master", name: "Phase Shift Master", zh: "物态变化达人", desc: "Reach 120 points across practice modes.", reqScore: 120 },
+        { id: "diffusion_detective", name: "Diffusion Detective", zh: "扩散侦探", desc: "Complete at least 5 Word Problems.", reqWord: 5 }
+      ];
+
+      function svgBalloonBeaker() {
+        return `<div class="svg-wrap"><svg width="460" height="145" viewBox="0 0 460 145" role="img" aria-label="Balloon lever balance and inverted beaker">
+          <rect x="0" y="0" width="460" height="145" rx="10" fill="#eef3f9"/>
+          <line x1="65" y1="70" x2="195" y2="70" stroke="#132238" stroke-width="4"/>
+          <polygon points="130,70 118,118 142,118" fill="#0f6cbd"/>
+          <ellipse cx="65" cy="52" rx="14" ry="18" fill="#ef4444" opacity="0.45"/>
+          <ellipse cx="195" cy="48" rx="22" ry="26" fill="#0f6cbd" opacity="0.8"/>
+          <text x="130" y="135" text-anchor="middle" font-size="11" fill="#132238">Air has mass (质量)</text>
+          <rect x="275" y="75" width="145" height="52" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+          <path d="M312,116 L312,50 Q312,40 322,40 L373,40 Q383,40 383,50 L383,116 Z" fill="#ffffff" stroke="#132238" stroke-width="2.5"/>
+          <text x="347" y="84" text-anchor="middle" font-size="11" fill="#094c87">Trapped Air</text>
+          <text x="347" y="138" text-anchor="middle" font-size="11" fill="#132238">Air occupies space (占据空间)</text>
+        </svg></div>`;
+      }
+
+      function svgParticlesStatic() {
+        return `<div class="svg-wrap"><svg width="480" height="135" viewBox="0 0 480 135" role="img" aria-label="Solid, liquid, and gas particle diagrams">
+          <rect x="0" y="0" width="480" height="135" rx="10" fill="#eef3f9"/>
+          <rect x="25" y="18" width="110" height="86" fill="#fff" stroke="#132238" stroke-width="2"/>
+          <g fill="#0f6cbd">
+            <circle cx="45" cy="38" r="8"/><circle cx="67" cy="38" r="8"/><circle cx="89" cy="38" r="8"/><circle cx="111" cy="38" r="8"/>
+            <circle cx="45" cy="61" r="8"/><circle cx="67" cy="61" r="8"/><circle cx="89" cy="61" r="8"/><circle cx="111" cy="61" r="8"/>
+            <circle cx="45" cy="84" r="8"/><circle cx="67" cy="84" r="8"/><circle cx="89" cy="84" r="8"/><circle cx="111" cy="84" r="8"/>
+          </g>
+          <text x="80" y="122" text-anchor="middle" font-size="12" fill="#132238">Solid (固体)</text>
+          <rect x="185" y="18" width="110" height="86" fill="#fff" stroke="#132238" stroke-width="2"/>
+          <g fill="#0d9488">
+            <circle cx="206" cy="54" r="8"/><circle cx="228" cy="58" r="8"/><circle cx="252" cy="52" r="8"/><circle cx="275" cy="59" r="8"/>
+            <circle cx="212" cy="77" r="8"/><circle cx="236" cy="82" r="8"/><circle cx="261" cy="76" r="8"/><circle cx="282" cy="85" r="8"/>
+            <circle cx="220" cy="96" r="8"/><circle cx="247" cy="95" r="8"/><circle cx="271" cy="96" r="8"/>
+          </g>
+          <text x="240" y="122" text-anchor="middle" font-size="12" fill="#132238">Liquid (液体)</text>
+          <rect x="345" y="18" width="110" height="86" fill="#fff" stroke="#132238" stroke-width="2"/>
+          <g fill="#d97706">
+            <circle cx="364" cy="34" r="7"/><circle cx="432" cy="32" r="7"/><circle cx="401" cy="52" r="7"/>
+            <circle cx="368" cy="88" r="7"/><circle cx="438" cy="79" r="7"/><circle cx="412" cy="95" r="7"/>
+          </g>
+          <text x="400" y="122" text-anchor="middle" font-size="12" fill="#132238">Gas (气体)</text>
+        </svg></div>`;
+      }
+
+      const QUIZ_QUESTIONS = [
+        // 25 MCQs (OAP)
+        { id: "Q01", type: "mcq", subtopic: "5.1a", diff: "Recall", q: "Which of the following is NOT matter?", zh: "以下哪一项不是物质？", opts: ["Air inside a balloon", "Sound from a bell", "Water in a beaker", "Soil in a pot"], ans: 1, exp: "Sound is a form of energy; it has no mass and does not occupy space." },
+        { id: "Q02", type: "mcq", subtopic: "5.1a", diff: "Application", q: "An inflated balloon tips a lever balance downward compared to a deflated balloon. This proves air has ______.", zh: "充气气球使杠杆天平下倾，这证明空气具有______。", opts: ["volume only", "mass", "high density", "solubility"], ans: 1, exp: "The extra air adds mass (质量) to that side of the balance." },
+        { id: "Q03", type: "mcq", subtopic: "5.1a", diff: "Application", q: "Water cannot enter an inverted beaker pushed straight into a basin because air ______.", zh: "倒扣的烧杯压入水中时水进不去，因为空气______。", opts: ["dissolves in water", "occupies space", "has zero mass", "is a solid"], ans: 1, exp: "Trapped air occupies space (占据空间) inside the beaker." },
+        { id: "Q04", type: "mcq", subtopic: "5.1a", diff: "Recall", q: "Which pair contains ONLY non-matter?", zh: "哪一组全是非物质？", opts: ["Light and heat", "Steam and shadow", "Electricity and ice", "Sound and salt"], ans: 0, exp: "Light (光) and heat (热) are forms of energy, not matter." },
+        { id: "Q05", type: "mcq", subtopic: "5.1a", diff: "KBAT", q: "A student claims a shadow is matter because it changes size. Why is this incorrect?", zh: "学生认为影子会变大所以是物质，为什么不对？", opts: ["Shadows move too fast", "Shadows have no mass and occupy no 3D space", "Shadows are liquids", "Shadows melt easily"], ans: 1, exp: "Matter must both have mass and occupy space." },
+        { id: "Q06", type: "mcq", subtopic: "5.1b", diff: "Recall", q: "Which property is a CHEMICAL property of matter?", zh: "以下哪一项是物质的化学性质？", opts: ["Melting point", "Density", "Flammability", "Solubility"], ans: 2, exp: "Flammability (可燃性) describes how a substance reacts chemically with oxygen/fire." },
+        { id: "Q07", type: "mcq", subtopic: "5.1b", diff: "Application", q: "Cooking oil floats on water because cooking oil ______.", zh: "食用油浮在水面上是因为食用油______。", opts: ["is a solid", "has a lower density than water", "has a higher boiling point", "is insoluble in air"], ans: 1, exp: "Less dense liquids float above denser liquids." },
+        { id: "Q08", type: "mcq", subtopic: "5.1b", diff: "Recall", q: "Salt is recovered from seawater by evaporation because water and salt have different ______.", zh: "通过蒸发从海水中回收盐是因为水和盐具有不同的______。", opts: ["colours", "boiling points", "shapes", "charges"], ans: 1, exp: "Water evaporates at a much lower temperature than salt." },
+        { id: "Q09", type: "mcq", subtopic: "5.1b", diff: "Application", q: "Which substance is classified as soluble in water at room temperature?", zh: "在室温下哪种物质可溶于水？", opts: ["Glass marble", "Sand", "Sugar crystals", "Cork"], ans: 2, exp: "Sugar dissolves in water to form a homogeneous solution." },
+        { id: "Q10", type: "mcq", subtopic: "5.1b", diff: "KBAT", q: "Rusting of an iron key is a chemical property because ______.", zh: "铁钥匙生锈是化学性质，因为______。", opts: ["it changes shape", "a new substance (iron oxide) is formed", "it is reversible by cooling", "its mass becomes zero"], ans: 1, exp: "Chemical reactions produce new substances with different properties." },
+        { id: "Q11", type: "mcq", subtopic: "5.2a", diff: "Recall", q: "According to the kinetic theory of matter, particles in matter ______.", zh: "根据物质微粒动力学说，物质中的微粒______。", opts: ["are stationary", "are constantly moving and colliding", "can be seen with a naked eye", "merge into one block"], ans: 1, exp: "Discrete particles move continuously and collide with one another." },
+        { id: "Q12", type: "mcq", subtopic: "5.2a", diff: "Application", q: "Which order shows diffusion rate from SLOWEST to FASTEST?", zh: "哪种顺序表示扩散速率从最慢到最快？", opts: ["Gas < Liquid < Solid", "Solid < Liquid < Gas", "Liquid < Solid < Gas", "Solid < Gas < Liquid"], ans: 1, exp: "Particles move slowest in solids and fastest in gases." },
+        { id: "Q13", type: "mcq", subtopic: "5.2a", diff: "Recall", q: "Why is a gas easily compressed in a syringe compared to a solid?", zh: "与固体相比，注射器中的气体为何容易被压缩？", opts: ["Gas particles are large", "Large spaces exist between gas particles", "Gas has no particles", "Gas particles attract strongly"], ans: 1, exp: "Large inter-particle spaces allow gas particles to be pushed closer." },
+        { id: "Q14", type: "mcq", subtopic: "5.2a", diff: "Application", q: "In Experiment 5.1, copper(II) sulphate diffuses faster in water than in agar gel because ______.", zh: "硫酸铜在水中的扩散比在琼脂凝胶中快，因为______。", opts: ["water is hotter", "liquid particles are less tightly packed than solid gel", "agar destroys particles", "water has no gravity"], ans: 1, exp: "Particles move more freely in liquids than in solids." },
+        { id: "Q15", type: "mcq", subtopic: "5.2a", diff: "KBAT", q: "Perfume sprayed in one corner spreads across a room mainly by ______.", zh: "角落喷洒的香水扩散到整个房间主要依靠______。", opts: ["condensation", "diffusion", "freezing", "sublimation"], ans: 1, exp: "Particles move randomly from regions of high to low concentration." },
+        { id: "Q16", type: "mcq", subtopic: "5.2b", diff: "Recall", q: "Which change of state releases heat (exothermic)?", zh: "哪种物态变化会放热？", opts: ["Melting", "Boiling", "Condensation", "Sublimation of dry ice"], ans: 2, exp: "Gas condensing into liquid releases heat energy." },
+        { id: "Q17", type: "mcq", subtopic: "5.2b", diff: "Recall", q: "Moth balls becoming smaller without leaving liquid is an example of ______.", zh: "樟脑丸变小且不留液体属于______。", opts: ["freezing", "sublimation", "evaporation", "boiling"], ans: 1, exp: "Sublimation (升华) is direct transition from solid to gas." },
+        { id: "Q18", type: "mcq", subtopic: "5.2b", diff: "Application", q: "Dew droplets forming on grass in the early morning occur through ______.", zh: "清晨草叶上的露珠是通过______形成的。", opts: ["melting", "condensation", "boiling", "deposition"], ans: 1, exp: "Water vapour cools and condenses into liquid droplets." },
+        { id: "Q19", type: "mcq", subtopic: "5.2b", diff: "Application", q: "During physical melting of ice into water, the total mass ______.", zh: "冰熔化成水的物理变化中，总质量______。", opts: ["doubles", "decreases to zero", "remains unchanged", "becomes negative"], ans: 2, exp: "Mass is conserved during physical changes." },
+        { id: "Q20", type: "mcq", subtopic: "5.2b", diff: "KBAT", q: "Why does evaporation occur at room temperature whereas boiling needs a fixed point?", zh: "为什么蒸发可在室温发生，而沸腾需要固定温度？", opts: ["Evaporation only happens at the surface", "Evaporation needs no energy", "Boiling stops particles", "Evaporation is a chemical change"], ans: 0, exp: "Surface particles with enough energy can escape during evaporation." },
+        { id: "Q21", type: "mcq", subtopic: "5.2c", diff: "Recall", q: "On a heating curve of pure water at sea level, the boiling plateau occurs at ______.", zh: "在海平面纯水的加热曲线上，沸腾平台出现在______。", opts: ["0 °C", "25 °C", "100 °C", "150 °C"], ans: 2, exp: "Pure water boils at 100 °C under standard atmospheric pressure." },
+        { id: "Q22", type: "mcq", subtopic: "5.2c", diff: "Application", q: "Why does temperature stay constant during melting?", zh: "熔化过程中温度为何保持不变？", opts: ["The heater turns off", "Heat overcomes attraction forces between particles", "Ice loses mass", "Air cools the beaker"], ans: 1, exp: "Absorbed heat goes into overcoming inter-particle forces rather than raising kinetic energy." },
+        { id: "Q23", type: "mcq", subtopic: "5.2c", diff: "Application", q: "In a cooling curve of naphthalene, a horizontal flat segment represents ______.", zh: "萘的冷却曲线中，水平段表示______。", opts: ["constant mass loss", "freezing (liquid + solid coexisting)", "gas expansion", "thermometer error"], ans: 1, exp: "Heat released balances freezing as liquid turns into solid." },
+        { id: "Q24", type: "mcq", subtopic: "5.2c", diff: "KBAT", q: "If a substance has melting point -117 °C and boiling point 78 °C, what is its state at 25 °C?", zh: "某物质熔点-117 °C、沸点78 °C，它在25 °C时是什么状态？", opts: ["Solid", "Liquid", "Gas", "Plasma"], ans: 1, exp: "25 °C lies between -117 °C and 78 °C, so it is a liquid (like ethanol)." },
+        { id: "Q25", type: "mcq", subtopic: "5.2c", diff: "KBAT", q: "Adding salt impurities to water generally ______.", zh: "向水中加入盐分杂质通常会______。", opts: ["keeps boiling point strictly at 100 °C", "raises boiling point and lowers freezing point", "stops particles from moving", "turns water into a solid immediately"], ans: 1, exp: "Impurities broaden/shift phase-change temperatures." },
+
+        // 15 Varied Objective Questions (OPB: tf, match, seq, fill)
+        { id: "Q26", type: "tf", subtopic: "5.1a", diff: "Recall", q: "True or False: Light and shadow are examples of matter.", zh: "判断题：光和影子都是物质。", opts: ["True", "False"], ans: 1, exp: "False — neither light nor shadow has mass or occupies space." },
+        { id: "Q27", type: "tf", subtopic: "5.2a", diff: "Recall", q: "True or False: Solid particles vibrate and rotate at fixed positions.", zh: "判断题：固体微粒在固定位置振动和转动。", opts: ["True", "False"], ans: 0, exp: "True — particles in solids are tightly packed." },
+        { id: "Q28", type: "tf", subtopic: "5.2b", diff: "Application", q: "True or False: Freezing absorbs heat from the surroundings.", zh: "判断题：凝固过程从周围吸收热量。", opts: ["True", "False"], ans: 1, exp: "False — freezing releases heat (放热)." },
+        { id: "Q29", type: "tf", subtopic: "5.2b", diff: "Application", q: "True or False: Mass remains constant when sugar dissolves in water.", zh: "判断题：糖溶于水时质量保持不变。", opts: ["True", "False"], ans: 0, exp: "True — conservation of mass applies during dissolving." },
+        { id: "Q30", type: "tf", subtopic: "5.2c", diff: "KBAT", q: "True or False: During boiling, both liquid and gas are present at the plateau.", zh: "判断题：沸腾平台期液态和气态同时存在。", opts: ["True", "False"], ans: 0, exp: "True — phase transition occurs at constant temperature." },
+        { id: "Q31", type: "match", subtopic: "5.2b", diff: "Recall", q: "Match 'Melting' to its thermal effect:", zh: "匹配：'熔化'对应的热效应是？", opts: ["Heat absorbed (吸热)", "Heat released (放热)"], ans: 0, exp: "Melting requires heat absorption to overcome attraction forces." },
+        { id: "Q32", type: "match", subtopic: "5.2b", diff: "Recall", q: "Match 'Condensation' to its thermal effect:", zh: "匹配：'凝结'对应的热效应是？", opts: ["Heat absorbed (吸热)", "Heat released (放热)"], ans: 1, exp: "Condensation releases heat as gas becomes liquid." },
+        { id: "Q33", type: "match", subtopic: "5.1b", diff: "Application", q: "Match 'Rusting of iron' to property category:", zh: "匹配：'铁生锈'属于哪类性质？", opts: ["Physical property (物理性质)", "Chemical property (化学性质)"], ans: 1, exp: "Rusting forms a new substance (iron oxide)." },
+        { id: "Q34", type: "match", subtopic: "5.1b", diff: "Application", q: "Match 'Density of cork' to property category:", zh: "匹配：'软木密度'属于哪类性质？", opts: ["Physical property (物理性质)", "Chemical property (化学性质)"], ans: 0, exp: "Density is a physical property." },
+        { id: "Q35", type: "seq", subtopic: "5.2a", diff: "Application", q: "Select the correct sequence of increasing particle kinetic energy:", zh: "排序：微粒动能由小到大的正确顺序是？", opts: ["Solid → Liquid → Gas", "Gas → Liquid → Solid", "Liquid → Solid → Gas"], ans: 0, exp: "Kinetic energy increases from solid to liquid to gas." },
+        { id: "Q36", type: "seq", subtopic: "5.2c", diff: "Application", q: "Heating ice from -10 °C to 120 °C passes through:", zh: "冰从-10 °C加热到120 °C依次经过：", opts: ["Solid → Melting → Liquid → Boiling → Gas", "Gas → Boiling → Liquid → Solid", "Solid → Gas → Liquid"], ans: 0, exp: "Standard heating sequence from below freezing to above boiling." },
+        { id: "Q37", type: "seq", subtopic: "5.2a", diff: "KBAT", q: "Fastest medium for diffusion of particles:", zh: "微粒扩散最快的介质是：", opts: ["Air (Gas)", "Water (Liquid)", "Agar gel (Solid)"], ans: 0, exp: "Large spaces and high speeds make diffusion fastest in gases." },
+        { id: "Q38", type: "fill", subtopic: "5.1a", diff: "Recall", q: "Fill in the blank: Matter has mass and occupies ______.", zh: "填空：物质具有质量和______。", ans: "space", alt: ["volume"], exp: "Definition of matter: has mass and occupies space (占据空间)." },
+        { id: "Q39", type: "fill", subtopic: "5.2a", diff: "Recall", q: "Fill in the blank: Movement of particles from high to low concentration is ______.", zh: "填空：微粒从高浓度向低浓度运动称为______。", ans: "diffusion", exp: "Diffusion (扩散)." },
+        { id: "Q40", type: "fill", subtopic: "5.2c", diff: "Application", q: "Fill in the blank: Pure water boils at ______ °C at sea level.", zh: "填空：海平面纯水的沸点是______ °C。", ans: "100", exp: "100 °C." }
+      ];
+
+      const WORD_PROBLEMS = Array.from({ length: 20 }, (_, idx) => {
+        const n = idx + 1;
+        const diff = n <= 10 ? "Recall/Understanding" : n <= 16 ? "Application" : "KBAT Analysis/Evaluation";
+        const scenarios = [
+          { sub: "5.1a", title: "Balloon Balance & Inverted Beaker", zh: "气球天平与倒扣烧杯", stim: "A lever balance holds a deflated balloon on the left and an inflated balloon on the right. In a second test, an inverted beaker is pushed straight into water.", a: "State the two characteristics of matter shown.", b: "Explain why the inflated side tilts downward.", c: "Evaluate why water does not fill the beaker.", marks: 4, hints: ["Recall: mass & space.", "More air particles = greater mass.", "Trapped air occupies space (2m) + explanation (2m)."] },
+          { sub: "5.1b", title: "Unknown Liquids X, Y, Z at 25 °C", zh: "25 °C下的未知液体X、Y、Z", stim: "Data: X (m.p. -117 °C, b.p. 78 °C), Y (m.p. 0 °C, b.p. 100 °C), Z (m.p. 1085 °C, b.p. 2562 °C).", a: "Identify the state of X and Y at 25 °C.", b: "Determine the state of Z at room temperature.", c: "Predict which floats on water if immiscible and less dense.", marks: 5, hints: ["Compare 25 °C to m.p./b.p.", "X & Y are liquids; Z is solid.", "Lower density floats (3m) + justification (2m)."] },
+          { sub: "5.2c", title: "Heating Curve Plateau Analysis", zh: "加热曲线平台期分析", stim: "A student heats solid naphthalene; temperature stays at 80 °C for 6 minutes before rising again.", a: "Name the process occurring at 80 °C.", b: "Explain why temperature remains constant.", c: "Suggest one way to verify purity.", marks: 5, hints: ["80 °C = melting point.", "Heat overcomes attraction forces.", "Sharp fixed m.p. vs broad range (2m+3m)."] },
+          { sub: "5.2a", title: "Syringe Compressibility Test", zh: "注射器压缩性实验", stim: "Two sealed syringes contain 50 cm³ of air and 50 cm³ of water respectively.", a: "Which syringe plunger moves in further?", b: "Relate your answer to particle spacing.", c: "Explain a safety risk of over-inflating bicycle tyres.", marks: 4, hints: ["Gases are compressible.", "Large spaces in gas.", "Thermal expansion increases pressure (4m)."] }
+        ];
+        const s = scenarios[idx % scenarios.length];
+        return {
+          id: `WP${String(n).padStart(2, "0")}`,
+          num: n,
+          subtopic: s.sub,
+          diff,
+          title: `${s.title} #${n}`,
+          zh: s.zh,
+          stimulus: s.stim,
+          a: s.a,
+          b: s.b,
+          c: s.c,
+          marks: s.marks,
+          hints: s.hints,
+          scheme: [
+            `Point (a): Correct identification of property/state [1 mark]`,
+            `Point (b) + Elaboration: Kinetic theory / density reasoning [2 marks]`,
+            `Point (c) + Elaboration: Evaluation / safety conclusion [1–2 marks]`
+          ]
+        };
+      });
+
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let wordIndex = 0;
+      const wordHints = {};
+      const wordSchemeOpen = {};
+
+      function updateHeader() {
+        document.getElementById("streak-pill").textContent = `Streak: ${state.streak}d`;
+        document.getElementById("score-pill").textContent = `Score: ${state.score}`;
+        document.body.classList.toggle("dark", Boolean(state.darkMode));
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        const prev = new Set(state.unlockedBadges);
+        for (const b of BADGES) {
+          if (b.reqScore !== undefined && state.score >= b.reqScore) state.unlockedBadges.push(b.id);
+          if (b.reqWord !== undefined && state.completedWord.length >= b.reqWord) state.unlockedBadges.push(b.id);
+        }
+        state.unlockedBadges = Array.from(new Set(state.unlockedBadges));
+        if (state.unlockedBadges.length !== prev.size) saveState();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `panel-${tabName}`);
+        });
+        if (tabName === "mistakes") renderMistakes();
+        if (tabName === "stickers") renderStickers();
+        if (tabName === "settings") renderSettings();
+      }
+
+      function renderSummary() {
+        const el = document.getElementById("panel-summary");
+        el.innerHTML = `
+          <div class="card">
+            <h2>5.1 Matter in Nature <span class="zh">自然界中的物质</span></h2>
+            <p><strong>Matter (物质)</strong> has mass (质量) and occupies space (占据空间). Non-matter includes light, heat, sound, and shadows[cite: 2].</p>
+            ${svgBalloonBeaker()}
+            <table>
+              <thead><tr><th>Property Type</th><th>Examples</th><th>Key Idea</th></tr></thead>
+              <tbody>
+                <tr><td>Physical <span class="zh">物理性质</span></td><td>Melting point, boiling point, density, solubility</td><td>Observed without forming a new substance</td></tr>
+                <tr><td>Chemical <span class="zh">化学性质</span></td><td>Flammability, rusting, reactivity</td><td>Involves forming new substances[cite: 2]</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h2>5.2 Three States of Matter <span class="zh">物质的三种状态</span></h2>
+            <p>Kinetic theory: matter consists of discrete particles constantly moving and colliding. Diffusion rate: <strong>Solid &lt; Liquid &lt; Gas</strong>[cite: 2].</p>
+            ${svgParticlesStatic()}
+            <div class="widget-box">
+              <h3>Widget 1: States of Matter &amp; Particle Motion Simulator <span class="zh">物态变化与微粒运动模拟器</span></h3>
+              <div class="row-flex">
+                <label>Temp (°C): <strong id="w1-temp-val">25 °C</strong> <input type="range" id="w1-slider" min="-20" max="120" value="25" /></label>
+                <div class="filter-row" style="margin:0;">
+                  <button class="chip" data-w1-preset="-10">Solid (-10°C)</button>
+                  <button class="chip active" data-w1-preset="25">Liquid (25°C)</button>
+                  <button class="chip" data-w1-preset="110">Gas (110°C)</button>
+                </div>
+              </div>
+              <p id="w1-readout" style="margin:8px 0 0; font-weight:600;"></p>
+            </div>
+            <div class="widget-box">
+              <h3>Widget 2: Heating &amp; Cooling Curve Lab Explorer <span class="zh">加热与冷却曲线实验模拟器</span></h3>
+              <div class="filter-row" id="w2-segs">
+                <button class="chip active" data-seg="AB">AB (Solid heating)</button>
+                <button class="chip" data-seg="BC">BC (Melting plateau)</button>
+                <button class="chip" data-seg="CD">CD (Liquid heating)</button>
+                <button class="chip" data-seg="DE">DE (Boiling plateau)</button>
+                <button class="chip" data-seg="EF">EF (Gas heating)</button>
+              </div>
+              <div id="w2-info" class="feedback"></div>
+            </div>
+          </div>
+        `;
+        updateW1(25);
+        updateW2("AB");
+      }
+
+      function updateW1(temp) {
+        const slider = document.getElementById("w1-slider");
+        const valEl = document.getElementById("w1-temp-val");
+        const outEl = document.getElementById("w1-readout");
+        if (!slider || !valEl || !outEl) return;
+        slider.value = String(temp);
+        valEl.textContent = `${temp} °C`;
+        let stateName = "Liquid (液体)";
+        let heat = "Heat absorbed between 0°C and 100°C";
+        if (temp <= 0) { stateName = "Solid (固体)"; heat = "Heat released below 0°C"; }
+        else if (temp >= 100) { stateName = "Gas (气体)"; heat = "Heat absorbed above 100°C"; }
+        outEl.textContent = `State: ${stateName} • ${heat}`;
+      }
+
+      const W2_DATA = {
+        AB: "AB: Solid warms up; particles vibrate faster (吸热升温).",
+        BC: "BC: Melting point plateau — temperature stays constant as heat overcomes attraction forces.",
+        CD: "CD: Liquid warms up; particles glide faster.",
+        DE: "DE: Boiling point plateau — temperature stays constant while liquid turns to gas.",
+        EF: "EF: Gas heats up; particles move rapidly with highest kinetic energy."
+      };
+
+      function updateW2(seg) {
+        const box = document.getElementById("w2-info");
+        if (!box) return;
+        box.textContent = W2_DATA[seg] || W2_DATA.AB;
+      }
+
+      function recordMistake(itemId, prompt, correctAnswer) {
+        if (!state.autoSaveMistakes) return;
+        const exists = state.mistakes.some((m) => m.id === itemId);
+        if (!exists) {
+          state.mistakes.unshift({ id: itemId, prompt, correctAnswer, ts: Date.now() });
+          saveState();
+        }
+      }
+
+      function renderQuiz() {
+        const el = document.getElementById("panel-quiz");
+        const filters = [
+          ["ALL", "All (40)"],
+          ["5.1a", "5.1a Matter vs Non-Matter"],
+          ["5.1b", "5.1b Properties"],
+          ["5.2a", "5.2a Particles & Diffusion"],
+          ["5.2b", "5.2b Changes of State"],
+          ["5.2c", "5.2c Curves"]
+        ];
+        const qIdx = quizQueue[quizCursor] ?? 0;
+        const item = QUIZ_QUESTIONS[qIdx];
+        const saved = state.quizAnswers[item.id];
+
+        let inputHtml = "";
+        if (item.type === "fill") {
+          inputHtml = `
+            <div class="row-flex" style="justify-content:flex-start; margin-top:8px;">
+              <input type="text" id="quiz-fill-input" placeholder="Type answer..." value="${saved ? (saved.userText || "") : ""}" />
+              <button class="btn primary" id="quiz-fill-submit">Check Answer</button>
+            </div>`;
+        } else {
+          inputHtml = item.opts.map((opt, idx) => {
+            let cls = "option-btn";
+            if (saved) {
+              if (idx === item.ans) cls += " correct";
+              else if (idx === saved.choice && !saved.correct) cls += " wrong";
+            }
+            return `<button class="${cls}" data-quiz-opt="${idx}">${opt}</button>`;
+          }).join("");
+        }
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Quiz Mode <span class="zh">(测验)</span> — Question ${quizCursor + 1} of ${quizQueue.length}</h2>
+              <button class="btn accent" id="start-rand-5">Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+            </div>
+            <div class="filter-row" id="quiz-filters">
+              ${filters.map(([k, label]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${label}</button>`).join("")}
+            </div>
+            <div class="widget-box">
+              <div style="font-size:12.5px; color:var(--muted);">${item.id} • ${item.type.toUpperCase()} • ${item.diff}</div>
+              <h3>${item.q} <span class="zh">(${item.zh})</span></h3>
+              ${inputHtml}
+              ${saved ? `<div class="feedback"><strong>${saved.correct ? "Correct! (+5 pts)" : "Incorrect"}</strong> — ${item.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:12px;">
+                <button class="btn" id="quiz-prev" ${quizCursor === 0 ? "disabled" : ""}>Previous</button>
+                <button class="btn primary" id="quiz-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Next</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderWordProblems() {
+        const el = document.getElementById("panel-word");
+        const wp = WORD_PROBLEMS[wordIndex];
+        const hintLevel = wordHints[wp.id] || 0;
+        const showScheme = Boolean(wordSchemeOpen[wp.id]);
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Word Problems <span class="zh">(应用题)</span> — ${wp.num} / 20</h2>
+              <select id="wp-select">
+                ${WORD_PROBLEMS.map((w, i) => `<option value="${i}" ${i === wordIndex ? "selected" : ""}>#${w.num}: ${w.title} (${w.diff})</option>`).join("")}
+              </select>
+            </div>
+            <p><strong>${wp.title}</strong> <span class="zh">(${wp.zh})</span> • <em>${wp.diff}</em> • <strong>${wp.marks} Marks</strong></p>
+            <p class="feedback">${wp.stimulus}</p>
+            <div class="subq"><strong>(a)</strong> ${wp.a}</div>
+            <div class="subq"><strong>(b)</strong> ${wp.b}</div>
+            <div class="subq"><strong>(c)</strong> ${wp.c}</div>
+            <div class="row-flex" style="margin-top:10px; justify-content:flex-start;">
+              <button class="btn primary" id="wp-hint-btn">Show Next Hint (+1 Step)</button>
+              <button class="btn accent" id="wp-scheme-btn">Toggle Marking Scheme <span class="zh">(评分标准)</span></button>
+              <button class="btn" id="wp-complete-btn">Mark Completed (+10 pts)</button>
+            </div>
+            ${hintLevel > 0 ? `<div class="feedback"><strong>Hints (${hintLevel}/3):</strong><ul>${wp.hints.slice(0, hintLevel).map((h) => `<li>${h}</li>`).join("")}</ul></div>` : ""}
+            ${showScheme ? `<div class="mark-box"><strong>Skema Pemarkahan / Marking Scheme:</strong><ul>${wp.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderMistakes() {
+        const el = document.getElementById("panel-mistakes");
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mistakes Notebook <span class="zh">(错题本)</span></h2>
+              <button class="btn danger" id="clear-mistakes-btn">Clear All <span class="zh">(清空错题)</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? "<p>No missed questions recorded yet. Great job!</p>"
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><em>Answer: ${m.correctAnswer}</em></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderStickers() {
+        checkBadges();
+        const el = document.getElementById("panel-stickers");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Streaks &amp; Stickers <span class="zh">(贴纸)</span></h2>
+            <p>Current Streak: <strong>${state.streak} day(s)</strong> • Word Problems Completed: <strong>${state.completedWord.length} / 20</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const unlocked = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${unlocked ? "" : "locked"}">
+                  <div style="font-size:28px;">${unlocked ? "🏅" : "🔒"}</div>
+                  <strong>${b.name}</strong> <span class="zh">(${b.zh})</span>
+                  <p style="margin:6px 0 0; font-size:13px;">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        const el = document.getElementById("panel-settings");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Settings <span class="zh">(设置)</span></h2>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} /> Show Chinese <span class="zh">[中文]</span> hints &amp; labels</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-auto-err" ${state.autoSaveMistakes ? "checked" : ""} /> Auto-save wrong answers to Mistakes Notebook</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} /> Large text size</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-dark" ${state.darkMode ? "checked" : ""} /> Dark mode</label>
+            <button class="btn danger" id="open-reset-modal" style="margin-top:12px;">Reset All Progress <span class="zh">(重置进度)</span></button>
+          </div>
+        `;
+      }
+
+      function initApp() {
+        updateHeader();
+        renderSummary();
+        renderQuiz();
+        renderWordProblems();
+        renderMistakes();
+        renderStickers();
+        renderSettings();
+
+        document.getElementById("tab-nav").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("input", (e) => {
+          if (e.target.id === "w1-slider") updateW1(Number(e.target.value));
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "wp-select") { wordIndex = Number(e.target.value); renderWordProblems(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-auto-err") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-dark") { state.darkMode = e.target.checked; saveState(); updateHeader(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          const preset = e.target.closest("[data-w1-preset]");
+          if (preset) {
+            document.querySelectorAll("[data-w1-preset]").forEach((c) => c.classList.remove("active"));
+            preset.classList.add("active");
+            updateW1(Number(preset.dataset.w1Preset));
+            return;
+          }
+          const seg = e.target.closest("[data-seg]");
+          if (seg) {
+            document.querySelectorAll("[data-seg]").forEach((c) => c.classList.remove("active"));
+            seg.classList.add("active");
+            updateW2(seg.dataset.seg);
+            return;
+          }
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.subtopic === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "start-rand-5") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-quiz-opt]");
+          if (qOpt) {
+            const item = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.quizOpt);
+            const correct = choice === item.ans;
+            if (!state.quizAnswers[item.id] && correct) state.score += 5;
+            if (!correct) recordMistake(item.id, item.q, item.opts[item.ans]);
+            state.quizAnswers[item.id] = { choice, correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz();
+            return;
+          }
+          if (e.target.id === "quiz-fill-submit") {
+            const inp = document.getElementById("quiz-fill-input");
+            const item = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const val = (inp ? inp.value : "").trim().toLowerCase();
+            const alts = [item.ans.toLowerCase()].concat((item.alt || []).map((a) => a.toLowerCase()));
+            const correct = alts.includes(val);
+            if (!state.quizAnswers[item.id] && correct) state.score += 5;
+            if (!correct) recordMistake(item.id, item.q, item.ans);
+            state.quizAnswers[item.id] = { userText: inp ? inp.value : "", correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz();
+            return;
+          }
+          if (e.target.id === "quiz-prev" && quizCursor > 0) { quizCursor -= 1; renderQuiz(); }
+          if (e.target.id === "quiz-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderQuiz(); }
+
+          if (e.target.id === "wp-hint-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            wordHints[wp.id] = Math.min(3, (wordHints[wp.id] || 0) + 1);
+            renderWordProblems();
+          }
+          if (e.target.id === "wp-scheme-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            wordSchemeOpen[wp.id] = !wordSchemeOpen[wp.id];
+            renderWordProblems();
+          }
+          if (e.target.id === "wp-complete-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            if (!state.completedWord.includes(wp.id)) {
+              state.completedWord.push(wp.id);
+              state.score += 10;
+              saveState(); checkBadges(); updateHeader();
+            }
+            renderWordProblems();
+          }
+          if (e.target.id === "clear-mistakes-btn") { state.mistakes = []; saveState(); renderMistakes(); }
+          if (e.target.id === "open-reset-modal") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "cancel-reset-btn") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "confirm-reset-btn") {
+            state = defaultState();
+            saveState();
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHeader(); renderQuiz(); renderWordProblems(); renderMistakes(); renderStickers(); renderSettings();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>

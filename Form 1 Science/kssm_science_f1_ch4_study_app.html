@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KSSM Science Form 1 — Chapter 4: Reproduction</title>
+<style>
+  :root {
+    --bg: #fdf2f8;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #fbcfe8;
+    --border-neutral: #e2e8f0;
+    --primary: #db2777;
+    --primary-light: #fce7f3;
+    --primary-dark: #9d174d;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --indigo: #4f46e5;
+    --indigo-light: #e0e7ff;
+    --shadow: 0 2px 12px rgba(157, 23, 77, 0.08);
+    --radius: 14px;
+    --base-size: 15.5px;
+  }
+
+  body.dark {
+    --bg: #160b14;
+    --card: #241322;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --border: #4a1d3d;
+    --border-neutral: #3a2338;
+    --primary: #f472b6;
+    --primary-light: rgba(244, 114, 182, 0.16);
+    --primary-dark: #ec4899;
+    --accent: #2dd4bf;
+    --accent-light: rgba(45, 212, 191, 0.15);
+    --warn: #fbbf24;
+    --warn-light: rgba(251, 191, 36, 0.15);
+    --danger: #f87171;
+    --danger-light: rgba(248, 113, 113, 0.15);
+    --success: #4ade80;
+    --success-light: rgba(74, 222, 128, 0.15);
+    --indigo: #818cf8;
+    --indigo-light: rgba(129, 140, 248, 0.16);
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  body.large-text { --base-size: 18px; }
+  body.hide-zh .zh { display: none !important; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: var(--base-size); }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 48px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  header {
+    background: linear-gradient(135deg, #9d174d, #0d9488);
+    color: #ffffff;
+    padding: 15px 16px 13px;
+    box-shadow: var(--shadow);
+  }
+  .hdr-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hdr-title h1 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; }
+  .hdr-title p { margin: 2px 0 0; font-size: 0.79rem; opacity: 0.95; }
+  .hdr-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill-stat {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.34);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  nav.top-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+  }
+  .tab-btn:hover { background: var(--bg); color: var(--text); }
+  .tab-btn.active { background: var(--primary-light); color: var(--primary-dark); }
+  body.dark .tab-btn.active { color: var(--primary); }
+
+  .zh { color: var(--accent); font-weight: 500; }
+  header .zh, .btn-primary .zh, .btn-accent .zh, .pill.active .zh { color: inherit; opacity: 0.94; }
+
+  main { max-width: 1000px; margin: 0 auto; padding: 14px; }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-h {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  body.dark .card-h { color: var(--primary); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 760px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.84rem; }
+  th, td { border: 1px solid var(--border-neutral); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+
+  .btn {
+    border: 1px solid var(--border-neutral);
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.08s, background 0.15s;
+    min-height: 38px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-warn { background: var(--warn-light); color: var(--warn); border-color: rgba(217,119,6,0.35); }
+  .btn-danger { background: var(--danger-light); color: var(--danger); border-color: rgba(220,38,38,0.35); }
+  .btn-success { background: var(--success-light); color: var(--success); border-color: rgba(22,163,74,0.35); }
+  .btn-sm { padding: 5px 10px; font-size: 0.77rem; min-height: 32px; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pill {
+    border: 1px solid var(--border-neutral);
+    background: var(--bg);
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tag {
+    font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--primary-light); color: var(--primary-dark);
+  }
+  body.dark .tag { color: var(--primary); }
+  .tag.opb { background: var(--accent-light); color: var(--accent); }
+  .tag.kbat { background: var(--warn-light); color: var(--warn); }
+  .tag.app { background: var(--indigo-light); color: var(--indigo); }
+  .tag.marks { background: var(--success-light); color: var(--success); }
+
+  .svg-box {
+    background: var(--bg);
+    border: 1px solid var(--border-neutral);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    overflow-x: auto;
+  }
+  .mini-card {
+    background: var(--bg);
+    border: 1px solid var(--border-neutral);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 0.81rem;
+  }
+  .mini-card b { display: block; margin-bottom: 3px; }
+
+  .widget-box {
+    border: 2px dashed var(--primary);
+    background: var(--primary-light);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .widget-box.teal { border-color: var(--accent); background: var(--accent-light); }
+
+  .step-flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+  .step-chip {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid rgba(219,39,119,0.28);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  body.dark .step-chip { color: var(--primary); }
+
+  .opt-btn {
+    width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 7px;
+    border-radius: 11px; border: 1.5px solid var(--border-neutral); background: var(--card);
+    color: var(--text); font-size: 0.9rem; cursor: pointer; display: flex; gap: 9px; align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); }
+  .opt-k {
+    width: 24px; height: 24px; border-radius: 7px; background: var(--bg);
+    border: 1px solid var(--border-neutral); font-weight: 800; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-k { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong .opt-k { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    margin-top: 8px;
+  }
+  .callout.hint { border-left-color: var(--warn); background: var(--warn-light); }
+  .callout.ok { border-left-color: var(--success); background: var(--success-light); }
+  .callout.bad { border-left-color: var(--danger); background: var(--danger-light); }
+  .callout.scheme { border-left-color: var(--accent); background: var(--accent-light); }
+
+  .seq-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border: 1px solid var(--border-neutral); border-radius: 9px;
+    background: var(--bg); margin-bottom: 6px; font-size: 0.85rem;
+  }
+  .match-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 7px; font-size: 0.85rem;
+  }
+  select, input[type="text"] {
+    padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-neutral);
+    background: var(--card); color: var(--text); font-size: 0.86rem;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+  .prog-track { height: 9px; background: var(--border-neutral); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s; }
+
+  .badge-card {
+    border: 1.5px solid var(--border-neutral); border-radius: 13px; padding: 12px 8px; text-align: center;
+    background: var(--bg); opacity: 0.48; filter: grayscale(0.85); transition: all 0.2s;
+  }
+  .badge-card.unlocked { opacity: 1; filter: none; background: var(--card); border-color: var(--primary); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border-neutral);
+  }
+  .setting-row:last-child { border-bottom: none; }
+
+  .tube-card {
+    background: var(--card);
+    border: 1.5px solid var(--border-neutral);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .tube-card.germ { border-color: var(--success); background: var(--success-light); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.58); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; max-width: 390px; width: 100%; box-shadow: 0 12px 32px rgba(0,0,0,0.38);
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #9d174d; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700; z-index: 120; display: none;
+  }
+  .toast.show { display: block; animation: fadeIn 0.2s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div class="hdr-title">
+      <h1>KSSM Science Form 1 — Chapter 4: Reproduction <span class="zh">生殖</span></h1>
+      <p>Form 1 KSSM Science • Bilingual Interactive Study App <span class="zh">双语互动复习</span></p>
+    </div>
+    <div class="hdr-stats">
+      <div class="pill-stat">🔥 <span id="hdr-streak">0</span> Day Streak</div>
+      <div class="pill-stat">⭐ <span id="hdr-score">0</span> Pts</div>
+    </div>
+  </div>
+</header>
+
+<nav class="top-tabs" aria-label="Main Navigation">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="summary">📘 Summary <span class="zh">总结</span></button>
+    <button class="tab-btn" data-tab="quiz">🎯 Quiz Mode <span class="zh">测验</span></button>
+    <button class="tab-btn" data-tab="words">📝 Word Problems <span class="zh">应用题</span></button>
+    <button class="tab-btn" data-tab="mistakes">📓 Mistakes <span class="zh">错题本</span> (<span id="tab-m-cnt">0</span>)</button>
+    <button class="tab-btn" data-tab="stickers">🏆 Streaks &amp; Stickers <span class="zh">贴纸</span></button>
+    <button class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">设置</span></button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: SUMMARY ==================== -->
+  <section id="tab-summary" class="panel active">
+    <!-- 4.1 -->
+    <div class="card">
+      <div class="card-h">4.1 Sexual and Asexual Reproduction <span class="zh">有性生殖与无性生殖</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature <span class="zh">特征</span></th><th>Sexual Reproduction <span class="zh">有性生殖</span></th><th>Asexual Reproduction <span class="zh">无性生殖</span></th></tr></thead>
+          <tbody>
+            <tr><td>Parents &amp; Gametes</td><td>Two parents; involves gametes (sperm &amp; ovum)</td><td>One parent; no gametes involved</td></tr>
+            <tr><td>Fertilisation</td><td>Usually occurs (internal or external)</td><td>Does not occur</td></tr>
+            <tr><td>Offspring variation</td><td>Genetic variation (adaptable)</td><td>Genetically identical to parent</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem;margin:6px 0;"><b>Fertilisation:</b> <b>Internal fertilisation (<span class="zh">体内受精</span>)</b> occurs inside the female body (humans, birds, reptiles); <b>External fertilisation (<span class="zh">体外受精</span>)</b> occurs outside (fish, amphibians).</p>
+      <div class="svg-box" id="svg-asexual"></div>
+      <div class="grid-3" style="font-size:0.8rem;">
+        <div class="mini-card"><b>1. Binary fission <span class="zh">二分裂</span></b>Amoeba, Paramecium, bacteria</div>
+        <div class="mini-card"><b>2. Budding <span class="zh">出芽生殖</span></b>Hydra, yeast</div>
+        <div class="mini-card"><b>3. Spore formation <span class="zh">孢子生殖</span></b>Ferns, Mucor</div>
+        <div class="mini-card"><b>4. Vegetative <span class="zh">营养繁殖</span></b>Bulb (onion), tuber (potato), stem (ginger), leaf (Bryophyllum)</div>
+        <div class="mini-card"><b>5. Regeneration <span class="zh">再生</span></b>Planaria, starfish, flatworm</div>
+      </div>
+    </div>
+
+    <!-- 4.2 -->
+    <div class="card">
+      <div class="card-h">4.2 Human Reproductive System <span class="zh">人类生殖系统</span></div>
+      <div class="svg-box" id="svg-repro"></div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <b>Male System <span class="zh">男性生殖系统</span></b>
+          • <b>Testis <span class="zh">睾丸</span>:</b> produces sperms &amp; male hormones<br>
+          • <b>Scrotum <span class="zh">阴囊</span>:</b> holds &amp; protects testes<br>
+          • <b>Sperm duct <span class="zh">输精管</span>:</b> transports sperms<br>
+          • <b>Seminal vesicle &amp; prostate:</b> nutritional fluid<br>
+          • <b>Urethra <span class="zh">尿道</span> &amp; penis:</b> discharges semen/urine; transfers sperms
+        </div>
+        <div class="mini-card">
+          <b>Female System <span class="zh">女性生殖系统</span></b>
+          • <b>Ovary <span class="zh">卵巢</span>:</b> produces ova &amp; female hormones<br>
+          • <b>Fallopian tube <span class="zh">输卵管</span>:</b> site of fertilisation<br>
+          • <b>Uterus <span class="zh">子宫</span>:</b> embryo/foetus develops<br>
+          • <b>Cervix <span class="zh">宫颈</span> &amp; vagina <span class="zh">阴道</span>:</b> receives sperms &amp; birth canal
+        </div>
+      </div>
+      <p style="font-size:0.85rem;margin:8px 0 0;"><b>Puberty <span class="zh">青春期</span>:</b> Growth spurt, body hair, acne, voice deepening/breast development, menstruation starts. <b>Sperm <span class="zh">精子</span></b> (smallest male cell, motile tadpole shape) vs. <b>Ovum <span class="zh">卵子</span></b> (largest female cell, ~0.1 mm, non-motile).</p>
+    </div>
+
+    <!-- 4.3 + Widget 1 -->
+    <div class="card">
+      <div class="card-h">4.3 The Menstrual Cycle <span class="zh">月经周期</span></div>
+      <p style="margin:0 0 8px;font-size:0.86rem;"><b>28-day cycle:</b> Menstruation (Days 1–5) → Repair (Days 6–11) → Fertile / Ovulation (Days 12–17, ovulation on Day 14) → Premenstrual (Days 18–28). Hygiene: change sanitary pads 3–4 times daily and bathe regularly to prevent UTI.</p>
+      <div class="widget-box" id="widget-cycle">
+        <b>Interactive Widget 1: Interactive 28-Day Menstrual Cycle Explorer <span class="zh">28天月经周期模拟器</span></b>
+        <div style="margin:8px 0;">
+          <label style="font-size:0.84rem;font-weight:700;">Cycle Day: <span id="cyc-day-lbl">Day 14</span></label>
+          <input type="range" id="cyc-slider" min="1" max="28" value="14">
+        </div>
+        <div class="svg-box" id="cyc-svg" style="background:var(--card);"></div>
+        <div class="callout" id="cyc-out" style="background:var(--card);"></div>
+      </div>
+    </div>
+
+    <!-- 4.4 -->
+    <div class="card">
+      <div class="card-h">4.4 Fertilisation and Pregnancy <span class="zh">受精与怀孕</span></div>
+      <div class="step-flow">
+        <span class="step-chip">Fertilisation (Fallopian tube)</span>→
+        <span class="step-chip">Zygote <span class="zh">受精卵</span></span>→
+        <span class="step-chip">Embryo <span class="zh">胚胎</span> (implanted in uterus)</span>→
+        <span class="step-chip">Foetus <span class="zh">胎儿</span></span>→
+        <span class="step-chip">Baby <span class="zh">婴儿</span></span>
+      </div>
+      <div class="svg-box" id="svg-pregnancy"></div>
+      <p style="font-size:0.85rem;margin:4px 0 0;"><b>Placenta <span class="zh">胎盘</span>:</b> gas, nutrient &amp; waste exchange. <b>Umbilical cord <span class="zh">脐带</span>:</b> connects foetus to placenta. <b>Amnion &amp; amniotic fluid <span class="zh">羊膜与羊水</span>:</b> cushions &amp; protects foetus.</p>
+    </div>
+
+    <!-- 4.5 -->
+    <div class="card">
+      <div class="card-h">4.5 Factors Affecting the Development of a Foetus and Baby <span class="zh">影响胎儿与婴儿发育的因素</span></div>
+      <p style="font-size:0.86rem;margin:0 0 6px;"><b>Nutrients:</b> Protein (cell growth), iron (haemoglobin), calcium &amp; phosphorus (bones/teeth), folic acid (nervous system), vitamin C (immunity), fibre (prevents constipation). <b>Avoid:</b> Cigarettes (low birth weight, miscarriage), alcohol (Foetal Alcohol Syndrome), drugs (defects). <b>Breast milk <span class="zh">母乳</span></b> has antibodies, better digestion, and stronger bonding than formula.</p>
+    </div>
+
+    <!-- 4.6 -->
+    <div class="card">
+      <div class="card-h">4.6 Infertility and Contraception <span class="zh">不孕不育与避孕</span></div>
+      <p style="font-size:0.86rem;margin:0 0 6px;"><b>Infertility causes:</b> Low sperm count/quality, blocked Fallopian tubes, hormone imbalance, uterine abnormalities. <b>Treatments:</b> Hormone therapy, surgery, <b>IVF <span class="zh">体外受精</span></b> (fertilisation in glass dish). <b>Contraception:</b> Rhythm, condom, pills, implant, IUCD, spermicide, <b>vasectomy <span class="zh">输精管结扎</span></b>, <b>ligation <span class="zh">输卵管结扎</span></b>. Annual health screening aids early detection.</p>
+    </div>
+
+    <!-- 4.7 + Widget 2 -->
+    <div class="card">
+      <div class="card-h">4.7 Plant Reproduction <span class="zh">植物生殖</span></div>
+      <div class="svg-box" id="svg-flower"></div>
+      <p style="font-size:0.85rem;margin:4px 0 8px;"><b>Flower parts:</b> Sepal (protects bud), petal (attracts pollinators), stamen (anther + filament = male), pistil (stigma, style, ovary + ovule = female). <b>Pollination:</b> Self vs. cross (genetic variation). Insect flowers (bright, scented, sticky pollen) vs. wind flowers (pale, feathery stigma, light pollen). <b>Germination <span class="zh">萌发</span>:</b> water, oxygen, suitable temperature (epigeal vs. hypogeal).</p>
+
+      <div class="widget-box teal" id="widget-germ">
+        <b>Interactive Widget 2: Seed Germination &amp; Flower Pollination Lab Simulator <span class="zh">种子萌发与传粉实验模拟器</span></b>
+        <div class="grid-4" style="margin-top:8px;" id="tube-controls">
+          <div class="tube-card" id="tube-A"><b>Tube A</b><br>Wet cotton, 28°C<br><label><input type="checkbox" id="chk-A" checked> Active</label></div>
+          <div class="tube-card" id="tube-B"><b>Tube B</b><br>Dry cotton, 28°C<br><label><input type="checkbox" id="chk-B" checked> Active</label></div>
+          <div class="tube-card" id="tube-C"><b>Tube C</b><br>Boiled water + oil<br><label><input type="checkbox" id="chk-C" checked> Active</label></div>
+          <div class="tube-card" id="tube-D"><b>Tube D</b><br>Wet cotton, 10°C<br><label><input type="checkbox" id="chk-D" checked> Active</label></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+          <button class="btn btn-accent btn-sm" id="btn-run-germ">▶ Run 5-Day Simulation</button>
+          <button class="btn btn-sm" id="btn-poll-mode">Pollination Mode: Insect <span class="zh">昆虫传粉</span></button>
+        </div>
+        <div id="germ-results" style="margin-top:8px;"></div>
+        <div class="callout" id="poll-note" style="background:var(--card);">Insect-pollinated flowers have bright petals, nectar, and sticky pollen; wind-pollinated flowers have pale petals, feathery stigmas, and light pollen.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: QUIZ MODE (40 QS) ==================== -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <b style="font-size:0.96rem;">Quiz Mode <span class="zh">测验模式 (25 MCQ + 15 Varied)</span></b>
+        <button class="btn btn-primary btn-sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">随机5题</span></button>
+      </div>
+      <div class="pills" id="quiz-pills">
+        <button class="pill active" data-f="all">All (40)</button>
+        <button class="pill" data-f="4.1">4.1 Asexual &amp; Sexual</button>
+        <button class="pill" data-f="4.2">4.2 Reproductive Systems</button>
+        <button class="pill" data-f="4.3">4.3 Menstrual Cycle</button>
+        <button class="pill" data-f="4.4-4.5">4.4–4.5 Pregnancy &amp; Foetus</button>
+        <button class="pill" data-f="4.6">4.6 Infertility &amp; Contraception</button>
+        <button class="pill" data-f="4.7">4.7 Plant Reproduction</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted);">
+        <span id="q-prog-lbl">Question 1 of 40</span>
+        <span id="q-mode-lbl">Full Bank</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill" style="width:2.5%;"></div></div>
+    </div>
+    <div class="card" id="quiz-card"></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;">
+      <button class="btn" id="q-prev-btn">← Previous</button>
+      <button class="btn btn-primary" id="q-next-btn">Next →</button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: WORD PROBLEMS (20 QS) ==================== -->
+  <section id="tab-words" class="panel">
+    <div class="card">
+      <div class="card-h" style="margin-bottom:4px;">Word Problems <span class="zh">应用题 (20 Multi-Step &amp; KBAT)</span></div>
+      <p style="margin:0;font-size:0.84rem;color:var(--muted);">5:3:2 difficulty ratio (10 Recall • 6 Application • 4 KBAT). Use <b>Show Next Hint (+1 Step)</b> then toggle <b>Marking Scheme (<span class="zh">评分标准</span>)</b>.</p>
+    </div>
+    <div id="wp-container"></div>
+  </section>
+
+  <!-- ==================== TAB 4: MISTAKES NOTEBOOK ==================== -->
+  <section id="tab-mistakes" class="panel">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div>
+        <div class="card-h" style="margin:0;">Mistakes Notebook <span class="zh">错题本</span></div>
+        <p style="margin:2px 0 0;font-size:0.82rem;color:var(--muted);">Missed Quiz &amp; Word Problem items are saved here automatically.</p>
+      </div>
+      <button class="btn btn-danger btn-sm" id="btn-clear-mistakes">Clear All <span class="zh">清空错题</span></button>
+    </div>
+    <div id="mistakes-container"></div>
+  </section>
+
+  <!-- ==================== TAB 5: STREAKS & STICKERS ==================== -->
+  <section id="tab-stickers" class="panel">
+    <div class="card">
+      <div class="card-h">Practice Stats <span class="zh">学习记录</span></div>
+      <div class="grid-3">
+        <div class="mini-card" style="text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:var(--warn);" id="st-streak">0</div><b>Day Streak <span class="zh">连续天数</span></b></div>
+        <div class="mini-card" style="text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:var(--primary);" id="st-answered">0</div><b>Answered <span class="zh">已答题数</span></b></div>
+        <div class="mini-card" style="text-align:center;"><div style="font-size:1.5rem;font-weight:800;color:var(--success);" id="st-score">0</div><b>Score Pts <span class="zh">总分</span></b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">Biology Achievement Stickers <span class="zh">生物成就贴纸</span></div>
+      <div class="grid-3" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: SETTINGS ==================== -->
+  <section id="tab-settings" class="panel">
+    <div class="card">
+      <div class="card-h">Settings <span class="zh">设置</span></div>
+      <div class="setting-row">
+        <div><b>Show Chinese [中文]</b><div style="font-size:0.78rem;color:var(--muted);">Display bilingual terms and hints</div></div>
+        <input type="checkbox" id="set-zh" checked style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Auto-save Wrong Answers <span class="zh">自动保存错题</span></b><div style="font-size:0.78rem;color:var(--muted);">Record missed items to Mistakes Notebook</div></div>
+        <input type="checkbox" id="set-autosave" checked style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Text Size <span class="zh">字体大小</span></b><div style="font-size:0.78rem;color:var(--muted);">Normal or Large</div></div>
+        <select id="set-size">
+          <option value="normal">Normal</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><b>Dark Mode <span class="zh">深色模式</span></b><div style="font-size:0.78rem;color:var(--muted);">Low-glare theme for phones &amp; tablets</div></div>
+        <input type="checkbox" id="set-dark" style="width:20px;height:20px;">
+      </div>
+      <div class="setting-row">
+        <div><b>Reset All Progress <span class="zh">重置进度</span></b><div style="font-size:0.78rem;color:var(--muted);">Clears score, streak, badges &amp; mistakes</div></div>
+        <button class="btn btn-danger btn-sm" id="btn-open-reset">Reset All Progress</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;">Reset All Progress? <span class="zh">确认重置？</span></h3>
+    <p style="margin:0 0 16px;font-size:0.88rem;color:var(--muted);">This will permanently clear your score, daily streak, unlocked stickers, and Mistakes Notebook.</p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-sm" id="btn-cancel-reset">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =====================================================================
+     INLINE SVG DIAGRAMS
+     ===================================================================== */
+  const SVG = {
+    asexual: `<svg width="340" height="86" viewBox="0 0 340 86">
+      <rect x="4" y="6" width="62" height="74" rx="8" fill="#fce7f3" stroke="#db2777"/><circle cx="35" cy="36" r="11" fill="#f472b6"/><text x="35" y="68" font-size="8.5" text-anchor="middle" font-weight="700">Fission</text>
+      <rect x="72" y="6" width="62" height="74" rx="8" fill="#ccfbf1" stroke="#0d9488"/><circle cx="100" cy="40" r="10" fill="#2dd4bf"/><circle cx="116" cy="34" r="5" fill="#0d9488"/><text x="103" y="68" font-size="8.5" text-anchor="middle" font-weight="700">Budding</text>
+      <rect x="140" y="6" width="62" height="74" rx="8" fill="#fef3c7" stroke="#d97706"/><circle cx="171" cy="36" r="11" fill="#fbbf24"/><circle cx="164" cy="24" r="2.5" fill="#92400e"/><circle cx="178" cy="23" r="2.5" fill="#92400e"/><text x="171" y="68" font-size="8.5" text-anchor="middle" font-weight="700">Spores</text>
+      <rect x="208" y="6" width="62" height="74" rx="8" fill="#dcfce7" stroke="#16a34a"/><path d="M222 48Q239 22 256 48" fill="none" stroke="#16a34a" stroke-width="3"/><text x="239" y="68" font-size="8.5" text-anchor="middle" font-weight="700">Vegetative</text>
+      <rect x="276" y="6" width="60" height="74" rx="8" fill="#e0e7ff" stroke="#4f46e5"/><path d="M306 20L311 34L325 34L314 42L318 56L306 47L294 56L298 42L287 34L301 34Z" fill="#818cf8"/><text x="306" y="68" font-size="8.5" text-anchor="middle" font-weight="700">Regen.</text>
+    </svg>`,
+    repro: `<svg width="320" height="96" viewBox="0 0 320 96">
+      <rect x="8" y="8" width="146" height="80" rx="10" fill="#eff6ff" stroke="#0284c7"/>
+      <text x="81" y="24" font-size="10" text-anchor="middle" font-weight="800" fill="#0369a1">Male System</text>
+      <ellipse cx="64" cy="56" rx="10" ry="15" fill="#93c5fd" stroke="#1d4ed8"/>
+      <ellipse cx="98" cy="56" rx="10" ry="15" fill="#93c5fd" stroke="#1d4ed8"/>
+      <text x="81" y="82" font-size="8.5" text-anchor="middle">Testes • Sperm duct • Penis</text>
+      <rect x="166" y="8" width="146" height="80" rx="10" fill="#fdf2f8" stroke="#db2777"/>
+      <text x="239" y="24" font-size="10" text-anchor="middle" font-weight="800" fill="#9d174d">Female System</text>
+      <ellipse cx="239" cy="52" rx="18" ry="13" fill="#fbcfe8" stroke="#db2777"/>
+      <circle cx="204" cy="52" r="7" fill="#f472b6"/><circle cx="274" cy="52" r="7" fill="#f472b6"/>
+      <text x="239" y="82" font-size="8.5" text-anchor="middle">Ovaries • Oviduct • Uterus</text>
+    </svg>`,
+    pregnancy: `<svg width="310" height="106" viewBox="0 0 310 106">
+      <ellipse cx="155" cy="53" rx="115" ry="44" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+      <ellipse cx="155" cy="53" rx="92" ry="33" fill="#e0f2fe" stroke="#0284c7" stroke-dasharray="4 3"/>
+      <circle cx="148" cy="54" r="17" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+      <path d="M165 54Q215 52 248 34" fill="none" stroke="#dc2626" stroke-width="4"/>
+      <ellipse cx="254" cy="30" rx="14" ry="9" fill="#f87171"/>
+      <text x="155" y="96" font-size="9" text-anchor="middle" font-weight="700">Amniotic Fluid • Foetus • Umbilical Cord • Placenta</text>
+    </svg>`,
+    flower: `<svg width="310" height="114" viewBox="0 0 310 114">
+      <path d="M90 88Q155 18 220 88" fill="none" stroke="#db2777" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="155" cy="84" rx="18" ry="15" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+      <rect x="151" y="42" width="8" height="28" fill="#86efac" stroke="#15803d"/>
+      <ellipse cx="155" cy="38" rx="14" ry="6" fill="#4ade80" stroke="#15803d"/>
+      <line x1="115" y1="74" x2="105" y2="38" stroke="#ca8a04" stroke-width="2.5"/>
+      <ellipse cx="105" cy="34" rx="8" ry="5" fill="#facc15" stroke="#854d0e"/>
+      <line x1="195" y1="74" x2="205" y2="38" stroke="#ca8a04" stroke-width="2.5"/>
+      <ellipse cx="205" cy="34" rx="8" ry="5" fill="#facc15" stroke="#854d0e"/>
+      <path d="M115 92L135 104L155 96L175 104L195 92" fill="none" stroke="#16a34a" stroke-width="4"/>
+      <text x="52" y="40" font-size="9" font-weight="700">Anther</text>
+      <text x="235" y="40" font-size="9" font-weight="700">Stamen</text>
+      <text x="235" y="84" font-size="9" font-weight="700">Ovary</text>
+      <text x="235" y="104" font-size="9" font-weight="700">Sepal</text>
+    </svg>`
+  };
+
+  /* =====================================================================
+     40 QUIZ QUESTIONS (25 MCQ + 15 VARIED OBJECTIVE)
+     ===================================================================== */
+  const QUIZ_BANK = [
+    // 25 MCQs
+    { id:"q1", type:"MCQ", sub:"4.1", grp:"4.1",
+      q:`Which statement best describes <b>asexual reproduction</b> (<span class="zh">无性生殖</span>)?`,
+      opts:["Involves two parents and fertilisation","Involves one parent; offspring are genetically identical","Requires pollen and ovule fusion","Always produces variation"], ans:1,
+      h:["No gametes or fertilisation."], exp:`Asexual reproduction uses one parent and produces genetically identical offspring.` },
+    { id:"q2", type:"MCQ", sub:"4.1", grp:"4.1", svg:"asexual",
+      q:`Which organism reproduces by <b>binary fission</b> (<span class="zh">二分裂</span>)?`,
+      opts:["Hydra","Amoeba","Fern","Potato"], ans:1,
+      h:["Single cell divides into two daughter cells."], exp:`<b>Amoeba</b> (and Paramecium/bacteria) reproduces by binary fission.` },
+    { id:"q3", type:"MCQ", sub:"4.1", grp:"4.1",
+      q:`Which plant part is used for vegetative reproduction in <b>Bryophyllum</b>?`,
+      opts:["Bulb","Leaf","Tuber","Runner"], ans:1,
+      h:["Check the 4.1 vegetative examples."], exp:`Bryophyllum reproduces vegetatively via its <b>leaf</b>.` },
+    { id:"q4", type:"MCQ", sub:"4.1", grp:"4.1",
+      q:`<b>External fertilisation</b> (<span class="zh">体外受精</span>) is common in:`,
+      opts:["Humans","Birds","Frogs and fish","Mammals"], ans:2,
+      h:["Occurs in water outside the female body."], exp:`Frogs (amphibians) and fish use external fertilisation.` },
+    { id:"q5", type:"MCQ", sub:"4.1", grp:"4.1",
+      q:`Which organism can regenerate a complete individual from body fragments?`,
+      opts:["Planaria / starfish","Rabbit","Mango tree","Human"], ans:0,
+      h:["Regeneration <span class="zh">再生</span>."], exp:`<b>Planaria</b> and starfish exhibit regeneration.` },
+    { id:"q6", type:"MCQ", sub:"4.2", grp:"4.2", svg:"repro",
+      q:`Where are <b>sperms</b> (<span class="zh">精子</span>) produced in the male reproductive system?`,
+      opts:["Scrotum","Testis (睾丸)","Prostate gland","Urethra"], ans:1,
+      h:["Male gonad."], exp:`The <b>testis</b> produces sperms and male sex hormones.` },
+    { id:"q7", type:"MCQ", sub:"4.2", grp:"4.2",
+      q:`Which part of the female reproductive system is the site of <b>fertilisation</b>?`,
+      opts:["Cervix","Fallopian tube (输卵管)","Vagina","Ovary"], ans:1,
+      h:["Also called oviduct."], exp:`Fertilisation occurs in the <b>Fallopian tube</b>.` },
+    { id:"q8", type:"MCQ", sub:"4.2", grp:"4.2",
+      q:`How does a <b>sperm</b> differ from an <b>ovum</b>?`,
+      opts:["Sperm is larger and non-motile","Sperm is smaller and has a tail to swim","Ovum has a tail","Both have the same size"], ans:1,
+      h:["Sperm is the smallest male cell; ovum is largest female cell."], exp:`Sperm is motile (tadpole-shaped); ovum is larger and cannot move on its own.` },
+    { id:"q9", type:"MCQ", sub:"4.2", grp:"4.2",
+      q:`What is the function of the <b>scrotum</b> (<span class="zh">阴囊</span>)?`,
+      opts:["Produces ovum","Holds and protects the testes","Implantation","Secretes milk"], ans:1,
+      h:["External sac."], exp:`The scrotum holds and protects the testes.` },
+    { id:"q10", type:"MCQ", sub:"4.3", grp:"4.3",
+      q:`In a typical 28-day menstrual cycle, <b>ovulation</b> (<span class="zh">排卵</span>) occurs around:`,
+      opts:["Day 2","Day 14","Day 21","Day 28"], ans:1,
+      h:["Mid-cycle release of mature ovum."], exp:`Ovulation usually occurs on <b>Day 14</b>.` },
+    { id:"q11", type:"MCQ", sub:"4.3", grp:"4.3",
+      q:`During the <b>menstruation phase</b> (Days 1–5), what happens?`,
+      opts:["Uterine lining thickens for birth","Uterine lining breaks down and is discharged","Ovum fuses with sperm","Placenta forms"], ans:1,
+      h:["Period flow."], exp:`The uterine lining breaks down and leaves with blood and mucus.` },
+    { id:"q12", type:"MCQ", sub:"4.3", grp:"4.3",
+      q:`Why should sanitary pads be changed 3–4 times daily during menstruation?`,
+      opts:["To stop ovulation","To prevent bacterial infection / UTI","To thicken the uterus","To reduce height"], ans:1,
+      h:["Personal hygiene."], exp:`Prevents bacterial growth and urinary tract infections (UTI).` },
+    { id:"q13", type:"MCQ", sub:"4.4", grp:"4.4-4.5", svg:"pregnancy",
+      q:`Which structure exchanges oxygen, nutrients, and wastes between mother and foetus?`,
+      opts:["Amnion","Placenta (胎盘)","Cervix","Ovary"], ans:1,
+      h:["Disc-like tissue organ."], exp:`The <b>placenta</b> mediates exchange between mother and foetus.` },
+    { id:"q14", type:"MCQ", sub:"4.4", grp:"4.4-4.5",
+      q:`What is the main function of <b>amniotic fluid</b> (<span class="zh">羊水</span>)?`,
+      opts:["Produces sperms","Cushions and protects the foetus from shock","Digests starch","Carries pollen"], ans:1,
+      h:["Shock absorber."], exp:`Amniotic fluid cushions and protects the foetus.` },
+    { id:"q15", type:"MCQ", sub:"4.4", grp:"4.4-4.5",
+      q:`Where does the embryo <b>implant</b> (<span class="zh">着床</span>) to develop?`,
+      opts:["Fallopian tube","Uterine wall (子宫壁)","Vagina","Testis"], ans:1,
+      h:["Inside the womb."], exp:`The embryo implants on the thickened <b>uterine wall</b>.` },
+    { id:"q16", type:"MCQ", sub:"4.5", grp:"4.4-4.5",
+      q:`Which nutrient is most essential for building new cells in a growing foetus?`,
+      opts:["Protein (蛋白质)","Wax","Iodine","Sand"], ans:0,
+      h:["Growth nutrient."], exp:`<b>Protein</b> is essential for growth and new cell formation.` },
+    { id:"q17", type:"MCQ", sub:"4.5", grp:"4.4-4.5",
+      q:`Alcohol consumption during pregnancy can cause:`,
+      opts:["Stronger bones","Foetal Alcohol Syndrome (胎儿酒精综合征)","Faster photosynthesis","Taller height"], ans:1,
+      h:["Developmental disorder."], exp:`Alcohol can cause <b>Foetal Alcohol Syndrome</b>.` },
+    { id:"q18", type:"MCQ", sub:"4.5", grp:"4.4-4.5",
+      q:`One major advantage of <b>breast milk</b> (<span class="zh">母乳</span>) over formula milk is:`,
+      opts:["Contains antibodies to protect against disease","Higher sugar crystals","No nutrients","Cannot be digested"], ans:0,
+      h:["Immunity protection."], exp:`Breast milk contains antibodies and aids immunity and bonding.` },
+    { id:"q19", type:"MCQ", sub:"4.6", grp:"4.6",
+      q:`What is <b>IVF</b> (<span class="zh">体外受精</span>)?`,
+      opts:["Cutting the sperm duct","Fertilising ovum and sperm outside the body then placing embryo in uterus","Taking vitamins","Removing the ovary"], ans:1,
+      h:["In vitro = in glass."], exp:`IVF fertilises gametes outside the body and transfers the embryo into the uterus.` },
+    { id:"q20", type:"MCQ", sub:"4.6", grp:"4.6",
+      q:`Which contraception method cuts and ties the <b>sperm ducts</b>?`,
+      opts:["Ligation","Vasectomy (输精管结扎)","IUCD","Rhythm method"], ans:1,
+      h:["Male surgical method."], exp:`<b>Vasectomy</b> cuts and ties the sperm ducts.` },
+    { id:"q21", type:"MCQ", sub:"4.6", grp:"4.6",
+      q:`Which device is inserted into the uterus to prevent implantation?`,
+      opts:["IUCD (宫内节育器)","Condom","Stethoscope","Thermometer"], ans:0,
+      h:["Intrauterine Contraceptive Device."], exp:`<b>IUCD</b> prevents implantation in the uterus.` },
+    { id:"q22", type:"MCQ", sub:"4.7", grp:"4.7", svg:"flower",
+      q:`Which flower parts form the <b>stamen</b> (male organ)?`,
+      opts:["Stigma and style","Anther and filament (花药和花丝)","Sepal and petal","Ovary and ovule"], ans:1,
+      h:["Produces pollen."], exp:`Stamen consists of <b>anther</b> and <b>filament</b>.` },
+    { id:"q23", type:"MCQ", sub:"4.7", grp:"4.7",
+      q:`Which feature is typical of an <b>insect-pollinated</b> flower?`,
+      opts:["Pale petals & no scent","Bright petals, nectar & sticky pollen","Very long feathery stigma","No ovules"], ans:1,
+      h:["Attracts pollinators."], exp:`Insect-pollinated flowers have bright petals, nectar, and sticky pollen.` },
+    { id:"q24", type:"MCQ", sub:"4.7", grp:"4.7",
+      q:`Why is <b>cross-pollination</b> (<span class="zh">异花传粉</span>) advantageous?`,
+      opts:["Eliminates all seeds","Combines genetic traits for healthier, more adaptable offspring","Prevents fruit formation","Stops photosynthesis"], ans:1,
+      h:["Genetic variation."], exp:`Cross-pollination brings variation, disease resistance, and adaptability.` },
+    { id:"q25", type:"MCQ", sub:"4.7", grp:"4.7",
+      q:`Which three conditions are required for <b>seed germination</b> (<span class="zh">种子萌发</span>)?`,
+      opts:["Water, air (oxygen), suitable temperature","Light, sand, salt","Fertiliser, oil, ice","CO₂, darkness, vinegar"], ans:0,
+      h:["Three basic factors."], exp:`Seeds need <b>water, air (oxygen), and suitable temperature</b>.` },
+
+    // 15 Varied Objective Questions
+    { id:"opb1", type:"OPB", kind:"tf", sub:"4.1", grp:"4.1",
+      q:`<b>True or False:</b> Sexual reproduction always produces offspring identical to the parents.`,
+      opts:["True (正确)","False (错误)"], ans:1, h:["Gametes combine traits."], exp:`False. Sexual reproduction produces genetic variation.` },
+    { id:"opb2", type:"OPB", kind:"match", sub:"4.1", grp:"4.1",
+      q:`<b>Matching:</b> Match each organism to its asexual reproduction type.`,
+      pairs:[
+        { left:"Yeast 酵母菌", right:"Budding 出芽生殖" },
+        { left:"Fern 蕨类", right:"Spore formation 孢子生殖" },
+        { left:"Starfish 海星", right:"Regeneration 再生" }
+      ], h:["Check 4.1 notes."], exp:`Yeast → budding; Fern → spores; Starfish → regeneration.` },
+    { id:"opb3", type:"OPB", kind:"seq", sub:"4.4", grp:"4.4-4.5",
+      q:`<b>Sequencing:</b> Arrange the stages from fertilisation to birth.`,
+      order:["Fertilisation","Zygote","Embryo","Foetus","Baby"],
+      h:["Fusion → single cell → ball of cells → resembles baby → birth."], exp:`Fertilisation → Zygote → Embryo → Foetus → Baby.` },
+    { id:"opb4", type:"OPB", kind:"fill", sub:"4.3", grp:"4.3",
+      q:`<b>Fill in the blank:</b> Ovulation in a 28-day cycle usually occurs on Day ____.`,
+      answer:"14", unit:"", h:["Halfway through 28 days."], exp:`Day <b>14</b>.` },
+    { id:"opb5", type:"OPB", kind:"tf", sub:"4.2", grp:"4.2",
+      q:`<b>True or False:</b> The ovum is capable of swimming on its own like a sperm.`,
+      opts:["True (正确)","False (错误)"], ans:1, h:["No tail."], exp:`False. The ovum cannot move on its own.` },
+    { id:"opb6", type:"OPB", kind:"match", sub:"4.6", grp:"4.6",
+      q:`<b>Matching:</b> Match each contraception method to its action.`,
+      pairs:[
+        { left:"Condom", right:"Prevents sperm entering vagina" },
+        { left:"Tubal ligation", right:"Cuts & ties Fallopian tubes" },
+        { left:"IUCD", right:"Prevents implantation in uterus" }
+      ], h:["Barrier, surgical, uterine."], exp:`Each method matches its mechanism.` },
+    { id:"opb7", type:"OPB", kind:"fill", sub:"4.4", grp:"4.4-4.5",
+      q:`<b>Fill in the blank:</b> The tube connecting the foetus to the placenta is the ____ cord.`,
+      answer:"umbilical", unit:"", h:["Starts with u-."], exp:`<b>Umbilical</b> cord (<span class="zh">脐带</span>).` },
+    { id:"opb8", type:"OPB", kind:"tf", sub:"4.5", grp:"4.4-4.5",
+      q:`<b>True or False:</b> Smoking during pregnancy increases the risk of low birth weight.`,
+      opts:["True (正确)","False (错误)"], ans:0, h:["Nicotine restricts blood flow."], exp:`True. Smoking harms foetal growth.` },
+    { id:"opb9", type:"OPB", kind:"seq", sub:"4.3", grp:"4.3",
+      q:`<b>Sequencing:</b> Order the four phases of the 28-day menstrual cycle.`,
+      order:["Menstruation (Days 1–5)","Repair (Days 6–11)","Fertile / Ovulation (Days 12–17)","Premenstrual (Days 18–28)"],
+      h:["Start with bleeding/breakdown."], exp:`Menstruation → Repair → Fertile → Premenstrual.` },
+    { id:"opb10", type:"OPB", kind:"match", sub:"4.7", grp:"4.7",
+      q:`<b>Matching:</b> Match each flower part to its function.`,
+      pairs:[
+        { left:"Sepal 萼片", right:"Protects flower bud" },
+        { left:"Petal 花瓣", right:"Attracts insects" },
+        { left:"Ovary 子房", right:"Contains ovules" }
+      ], h:["Bud, attraction, ovules."], exp:`Sepal → bud; Petal → attract; Ovary → ovules.` },
+    { id:"opb11", type:"OPB", kind:"fill", sub:"4.7", grp:"4.7",
+      q:`<b>Fill in the blank:</b> The transfer of pollen grains from anther to stigma is called ____.`,
+      answer:"pollination", unit:"", h:["Starts with p-."], exp:`<b>Pollination</b> (<span class="zh">传粉</span>).` },
+    { id:"opb12", type:"OPB", kind:"tf", sub:"4.6", grp:"4.6",
+      q:`<b>True or False:</b> Infertility can only occur in females.`,
+      opts:["True (正确)","False (错误)"], ans:1, h:["Both males and females can have fertility issues."], exp:`False. Both partners can be affected.` },
+    { id:"opb13", type:"OPB", kind:"seq", sub:"4.7", grp:"4.7",
+      q:`<b>Sequencing:</b> Order the steps of plant fertilisation.`,
+      order:["Pollen lands on stigma","Pollen tube grows down style","Male gamete fuses with ovule","Seed & fruit develop"],
+      h:["Landing → tube → fusion → seed."], exp:`Landing → tube growth → fusion → seed/fruit.` },
+    { id:"opb14", type:"OPB", kind:"fill", sub:"4.1", grp:"4.1",
+      q:`<b>Fill in the blank:</b> A potato tuber is a modified underground ____.`,
+      answer:"stem", unit:"", h:["Not a root."], exp:`<b>Stem</b> (<span class="zh">茎</span>).` },
+    { id:"opb15", type:"OPB", kind:"tf", sub:"4.7", grp:"4.7",
+      q:`<b>True or False:</b> Seeds kept in a refrigerator at 10°C germinate normally even with water and air.`,
+      opts:["True (正确)","False (错误)"], ans:1, h:["Needs suitable temperature."], exp:`False. Too cold slows/prevents germination.` }
+  ];
+
+  /* =====================================================================
+     20 WORD PROBLEMS (10 Recall, 6 Application, 4 KBAT)
+     ===================================================================== */
+  const WORD_PROBLEMS = [
+    { id:"wp1", sub:"4.1", diff:"Recall", title:"Sexual vs Asexual Reproduction", marks:4, svg:"asexual",
+      stim:`Compare sexual and asexual reproduction in organisms.`,
+      subs:["(a) State two differences involving gametes/parents. [2m]","(b) Name one organism for binary fission and one for budding. [2m]"],
+      h:["Two parents/gametes vs one parent.","Amoeba; Hydra."],
+      scheme:`(a) Sexual uses 2 parents & gametes; asexual uses 1 parent & no gametes [2m].<br>(b) Amoeba [1m]; Hydra [1m].` },
+    { id:"wp2", sub:"4.2", diff:"Recall", title:"Gamete Comparison", marks:4,
+      stim:`Sperm and ovum are human reproductive cells.`,
+      subs:["(a) State one similarity. [1m]","(b) State two differences (size, mobility). [2m]","(c) Where is each produced? [1m]"],
+      h:["Both carry genetic info.","Sperm smaller & motile; ovum larger & non-motile.","Testis; ovary."],
+      scheme:`(a) Both carry genetic information [1m].<br>(b) Smaller/motile vs larger/non-motile [2m].<br>(c) Testis & ovary [1m].` },
+    { id:"wp3", sub:"4.3", diff:"Application", title:"Fertile Window Calendar", marks:5,
+      stim:`Aisha's menstrual cycle started on 1 March (Day 1) and lasts 28 days.`,
+      subs:["(a) Predict the date of ovulation. [1m]","(b) State her fertile window dates. [2m]","(c) Explain why hygiene is vital during Days 1–5. [2m]"],
+      h:["Day 14 = 14 March.","Days 12–17.","Prevents UTI/infection."],
+      scheme:`(a) 14 March [1m].<br>(b) 12–17 March [2m].<br>(c) Prevents bacteria & UTI [2m].` },
+    { id:"wp4", sub:"4.4", diff:"Recall", title:"Placenta & Amniotic Fluid", marks:4, svg:"pregnancy",
+      stim:`Ultrasound scans show a foetus surrounded by fluid inside the uterus.`,
+      subs:["(a) Name the fluid. [1m]","(b) State its function. [1m]","(c) State two functions of the placenta. [2m]"],
+      h:["Amniotic fluid.","Cushions foetus.","Gas/nutrient exchange & waste removal."],
+      scheme:`(a) Amniotic fluid [1m].<br>(b) Cushions/protects foetus [1m].<br>(c) Exchanges O₂/nutrients & removes waste [2m].` },
+    { id:"wp5", sub:"4.5", diff:"Application", title:"Pregnant Mother Diet Analysis", marks:5,
+      stim:`<table><tr><th>Nutrient</th><th>Role</th></tr><tr><td>Iron</td><td>Red blood cells / haemoglobin</td></tr><tr><td>Calcium</td><td>Bones &amp; teeth</td></tr><tr><td>Folic acid</td><td>Neural development</td></tr></table>`,
+      subs:["(a) Why does a pregnant woman need extra iron? [2m]","(b) Why can a mother's teeth decay if calcium is low? [2m]","(c) Name one substance to avoid. [1m]"],
+      h:["Prevents anaemia.","Foetus draws calcium.","Smoking/alcohol/drugs."],
+      scheme:`(a) Prevents anaemia & carries oxygen [2m].<br>(b) Foetus absorbs calcium from mother [2m].<br>(c) Cigarettes/alcohol/drugs [1m].` },
+    { id:"wp6", sub:"4.6", diff:"Recall", title:"Overcoming Infertility", marks:4,
+      stim:`A couple has blocked Fallopian tubes in the wife.`,
+      subs:["(a) Suggest a medical method. [1m]","(b) Briefly explain how it works. [2m]","(c) State one benefit of annual health screening. [1m]"],
+      h:["IVF.","Fertilisation outside body, embryo transferred.","Early cancer detection."],
+      scheme:`(a) IVF [1m].<br>(b) Ovum fertilised in dish, embryo placed in uterus [2m].<br>(c) Early detection/treatment [1m].` },
+    { id:"wp7", sub:"4.7", diff:"Application", title:"4-Tube Germination Experiment", marks:5,
+      stim:`<table><tr><th>Tube</th><th>Conditions</th><th>Result</th></tr><tr><td>A</td><td>Wet cotton, 28°C</td><td>Germinated</td></tr><tr><td>B</td><td>Dry cotton, 28°C</td><td>No</td></tr><tr><td>C</td><td>Boiled water + oil, 28°C</td><td>No</td></tr><tr><td>D</td><td>Wet cotton, 10°C</td><td>No</td></tr></table>`,
+      subs:["(a) Why did Tube B fail? [1m]","(b) Why did Tube C fail? [2m]","(c) Why did Tube D fail? [2m]"],
+      h:["No water.","Oil blocks oxygen.","Too cold."],
+      scheme:`(a) No water [1m].<br>(b) Oil layer blocks oxygen [2m].<br>(c) Temperature too low [2m].` },
+    { id:"wp8", sub:"4.7", diff:"KBAT", title:"Wind vs Insect Pollination", marks:5, svg:"flower",
+      stim:`Flower X has bright petals and nectar; Flower Y has pale petals and feathery stigmas.`,
+      subs:["(a) Identify pollinators for X and Y. [2m]","(b) Explain how pollen structure suits each. [2m]","(c) Why is cross-pollination preferred in crops? [1m]"],
+      h:["Insect; wind.","Sticky vs light.","Variation/disease resistance."],
+      scheme:`(a) X: insect; Y: wind [2m].<br>(b) Sticky clings to insects; light floats in wind [2m].<br>(c) Better adaptation/yield [1m].` },
+    { id:"wp9", sub:"4.1", diff:"Recall", title:"Internal vs External Fertilisation", marks:4,
+      stim:`Compare fertilisation in birds and frogs.`,
+      subs:["(a) Which uses internal fertilisation? [1m]","(b) State one risk of external fertilisation. [2m]","(c) State one similarity. [1m]"],
+      h:["Birds.","Predation/washed away.","Fusion of gametes."],
+      scheme:`(a) Birds [1m].<br>(b) High predation / low survival [2m].<br>(c) Male & female gametes fuse [1m].` },
+    { id:"wp10", sub:"4.2", diff:"Recall", title:"Puberty Changes", marks:4,
+      stim:`Adolescents undergo physical changes during puberty.`,
+      subs:["(a) Define puberty. [1m]","(b) State two physical changes. [2m]","(c) Name the female sex organ. [1m]"],
+      h:["Reproductive maturity.","Growth spurt, acne, hair.","Ovary."],
+      scheme:`(a) Stage of reproductive maturity [1m].<br>(b) Any two valid changes [2m].<br>(c) Ovary [1m].` },
+    { id:"wp11", sub:"4.3", diff:"Recall", title:"Irregular Menstruation", marks:4,
+      stim:`A teenager reports irregular menstrual cycles.`,
+      subs:["(a) State two possible causes. [2m]","(b) Name one health risk of prolonged bleeding. [1m]","(c) Which systems control the cycle? [1m]"],
+      h:["Stress, weight, hormones.","Anaemia.","Brain/endocrine."],
+      scheme:`(a) Stress/hormonal imbalance/weight [2m].<br>(b) Anaemia [1m].<br>(c) Nervous & endocrine [1m].` },
+    { id:"wp12", sub:"4.4", diff:"Application", title:"Zygote to Foetus", marks:4,
+      stim:`Trace development after fertilisation.`,
+      subs:["(a) Complete: Zygote → ___ → ___ → Baby. [2m]","(b) Where does implantation occur? [1m]","(c) What triggers birth contractions? [1m]"],
+      h:["Embryo; foetus.","Uterine wall.","Hormones/muscle contraction."],
+      scheme:`(a) Embryo, foetus [2m].<br>(b) Uterine wall [1m].<br>(c) Strong uterine contraction [1m].` },
+    { id:"wp13", sub:"4.5", diff:"KBAT", title:"Nicotine Study Evaluation", marks:5,
+      stim:`Lab rats exposed to nicotine during pregnancy had smaller pups with lower survival.`,
+      subs:["(a) State the manipulated variable. [1m]","(b) Explain the link to human smoking. [2m]","(c) Suggest one public-health measure. [2m]"],
+      h:["Nicotine exposure.","Low birth weight/premature.","Warnings/support."],
+      scheme:`(a) Nicotine exposure [1m].<br>(b) Restricts oxygen/nutrients to foetus [2m].<br>(c) Education & cessation support [2m].` },
+    { id:"wp14", sub:"4.6", diff:"Recall", title:"Permanent Contraception", marks:4,
+      stim:`Compare vasectomy and tubal ligation.`,
+      subs:["(a) Which duct is cut in vasectomy? [1m]","(b) Which tube is cut in ligation? [1m]","(c) Why are both considered permanent? [2m]"],
+      h:["Sperm duct.","Fallopian tube.","Prevents gamete transport."],
+      scheme:`(a) Sperm duct [1m].<br>(b) Fallopian tube [1m].<br>(c) Blocks gamete meeting [2m].` },
+    { id:"wp15", sub:"4.7", diff:"Recall", title:"Flower Structure", marks:4,
+      stim:`Identify parts of a bisexual flower.`,
+      subs:["(a) Function of sepal. [1m]","(b) Function of petal. [1m]","(c) Parts of pistil. [2m]"],
+      h:["Protects bud.","Attracts insects.","Stigma, style, ovary."],
+      scheme:`(a) Protects bud [1m].<br>(b) Attracts pollinators [1m].<br>(c) Stigma, style, ovary [2m].` },
+    { id:"wp16", sub:"4.7", diff:"Application", title:"Seedless Fruit Trade-Off", marks:4,
+      stim:`Farmers grow seedless varieties for convenience.`,
+      subs:["(a) State one advantage for consumers. [1m]","(b) State one challenge for propagation. [2m]","(c) Suggest an alternative method. [1m]"],
+      h:["Easier to eat.","No seeds to sow.","Vegetative/tissue culture."],
+      scheme:`(a) Easier eating [1m].<br>(b) Cannot grow from seeds [2m].<br>(c) Vegetative propagation [1m].` },
+    { id:"wp17", sub:"4.1", diff:"Application", title:"Ginger vs Onion", marks:4,
+      stim:`Both ginger and onion survive underground.`,
+      subs:["(a) Classify ginger's organ. [1m]","(b) Classify onion's organ. [1m]","(c) Why are offspring identical? [2m]"],
+      h:["Rhizome/stem.","Bulb.","Asexual mitosis."],
+      scheme:`(a) Stem/rhizome [1m].<br>(b) Bulb [1m].<br>(c) Single parent, no gamete fusion [2m].` },
+    { id:"wp18", sub:"4.3", diff:"KBAT", title:"Missed Period Check", marks:4,
+      stim:`A 22-year-old woman with regular 28-day cycles misses her period by 2 weeks.`,
+      subs:["(a) Give one biological explanation. [2m]","(b) Give one non-pregnancy explanation. [2m]"],
+      h:["Pregnancy.","Stress/illness."],
+      scheme:`(a) Possible pregnancy (implantation) [2m].<br>(b) Stress, illness, hormonal change [2m].` },
+    { id:"wp19", sub:"4.5", diff:"Recall", title:"Breast Milk Benefits", marks:4,
+      stim:`Newborns lack teeth and rely on milk.`,
+      subs:["(a) State two benefits of breast milk. [2m]","(b) How does it support bonding? [2m]"],
+      h:["Antibodies, nutrients.","Skin-to-skin contact."],
+      scheme:`(a) Antibodies & balanced nutrients [2m].<br>(b) Close contact aids emotional bond [2m].` },
+    { id:"wp20", sub:"4.7", diff:"KBAT", title:"Drought & Germination", marks:5,
+      stim:`Seeds sown in dry soil after a heatwave fail to sprout.`,
+      subs:["(a) Which factor is missing? [1m]","(b) Explain how water activates germination. [2m]","(c) What happens after rain returns? [2m]"],
+      h:["Water.","Softens testa & activates enzymes.","Germination resumes."],
+      scheme:`(a) Water [1m].<br>(b) Softens seed coat & enables metabolism [2m].<br>(c) Seeds imbibe water and germinate [2m].` }
+  ];
+
+  /* =====================================================================
+     STATE, STREAKS & STICKERS (kssm_sci_f1_ch4_v1)
+     ===================================================================== */
+  const STORE_KEY = "kssm_sci_f1_ch4_v1";
+  const DEF_STATE = {
+    score: 0, streak: 0, lastDate: "",
+    answered: [], correct: [], mistakes: [],
+    settings: { zh: true, autosave: true, size: "normal", dark: false }
+  };
+
+  let state = (() => {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? Object.assign(JSON.parse(JSON.stringify(DEF_STATE)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEF_STATE));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEF_STATE));
+    }
+  })();
+
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function bumpStreak() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastDate === today) return;
+    const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    state.streak = (state.lastDate === yest) ? state.streak + 1 : 1;
+    state.lastDate = today;
+  }
+
+  const STICKERS = [
+    { name:"Life Cycle Master", desc:"Answer 5 questions", col:"#db2777", ok: s => s.answered.length >= 5, p:"M12 4a8 8 0 1 0 7.75 6h-2.1A6 6 0 1 1 12 6v3l4-4-4-4v3z" },
+    { name:"Botany Explorer", desc:"Get 5 correct", col:"#16a34a", ok: s => s.correct.length >= 5, p:"M12 2C7 7 5 11 5 15a7 7 0 0 0 14 0c0-4-2-8-7-13z" },
+    { name:"Germination Pro", desc:"Score 50+ pts", col:"#0d9488", ok: s => s.score >= 50, p:"M12 22V12m0 0C12 6 7 4 4 7c3 4 6 5 8 5zm0 0c0-6 5-8 8-5-3 4-6 5-8 5z" },
+    { name:"Cycle Tracker", desc:"Answer 20 questions", col:"#4f46e5", ok: s => s.answered.length >= 20, p:"M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" },
+    { name:"Health Advocate", desc:"Score 100+ pts", col:"#d97706", ok: s => s.score >= 100, p:"M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z" },
+    { name:"Chapter 4 Champion", desc:"Score 200+ pts", col:"#9d174d", ok: s => s.score >= 200, p:"M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 3h14v2H5v-2z" }
+  ];
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2100);
+  }
+
+  function updateHeader() {
+    document.getElementById("hdr-streak").textContent = state.streak;
+    document.getElementById("hdr-score").textContent = state.score;
+    document.getElementById("tab-m-cnt").textContent = state.mistakes.length;
+  }
+
+  function switchTab(t) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab-" + t).classList.add("active");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+    if (t === "mistakes") renderMistakes();
+    if (t === "stickers") renderStickers();
+    window.scrollTo(0, 0);
+  }
+
+  /* =====================================================================
+     WIDGET 1: 28-DAY MENSTRUAL CYCLE EXPLORER
+     ===================================================================== */
+  function renderCycleWidget() {
+    const day = parseInt(document.getElementById("cyc-slider").value, 10);
+    document.getElementById("cyc-day-lbl").textContent = `Day ${day}`;
+
+    let phase = "", note = "", liningH = 10, ovul = false;
+    if (day <= 5) {
+      phase = "Menstruation Phase (月经期)"; liningH = 8;
+      note = "Uterine lining breaks down and is discharged with blood & mucus. Change pads 3–4 times daily.";
+    } else if (day <= 11) {
+      phase = "Repair Phase (修复期)"; liningH = 18;
+      note = "Uterine lining rebuilds and thickens; follicle matures in the ovary.";
+    } else if (day <= 17) {
+      phase = "Fertile Phase / Ovulation (排卵期/易受孕期)"; liningH = 26; ovul = (day === 14);
+      note = ovul ? "OVULATION (Day 14): Mature ovum released! Highest chance of fertilisation." : "Fertile window: fertilisation is most likely if sperm is present.";
+    } else {
+      phase = "Premenstrual Phase (月经前期)"; liningH = 34;
+      note = "Lining richly supplied with blood vessels for implantation; repeats if no fertilisation.";
+    }
+
+    document.getElementById("cyc-svg").innerHTML = `<svg width="300" height="94" viewBox="0 0 300 94">
+      <rect x="8" y="8" width="284" height="78" rx="10" fill="#fdf2f8" stroke="#fbcfe8"/>
+      <rect x="20" y="${74 - liningH}" width="170" height="${liningH}" rx="5" fill="#db2777"/>
+      <text x="105" y="24" font-size="9.5" text-anchor="middle" font-weight="800">Uterine Lining (${liningH} mm eq.)</text>
+      <circle cx="242" cy="48" r="${ovul ? 20 : 15}" fill="${ovul ? "#facc15" : "#f472b6"}" stroke="#9d174d" stroke-width="2"/>
+      <text x="242" y="80" font-size="9" text-anchor="middle" font-weight="700">${ovul ? "OVULATION!" : "Ovary"}</text>
+    </svg>`;
+    document.getElementById("cyc-out").innerHTML = `<b>${phase}</b> — ${note}`;
+  }
+
+  /* =====================================================================
+     WIDGET 2: SEED GERMINATION & POLLINATION SIMULATOR
+     ===================================================================== */
+  let pollMode = "insect";
+  function runGerminationSim() {
+    const tubes = [
+      { id:"A", cond:"Wet cotton, 28°C", ok: document.getElementById("chk-A").checked, reason:"Water, air & warmth present → Germinates!" },
+      { id:"B", cond:"Dry cotton, 28°C", ok: false, reason:"No water → Fails to germinate." },
+      { id:"C", cond:"Boiled water + oil", ok: false, reason:"Oil blocks oxygen → Fails to germinate." },
+      { id:"D", cond:"Wet cotton, 10°C", ok: false, reason:"Too cold → Fails to germinate." }
+    ];
+    tubes.forEach(t => {
+      const card = document.getElementById("tube-" + t.id);
+      card.classList.toggle("germ", t.ok);
+    });
+    document.getElementById("germ-results").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Tube</th><th>Condition</th><th>Day 5 Result</th><th>Explanation</th></tr></thead><tbody>${
+      tubes.map(t => `<tr><td><b>${t.id}</b></td><td>${t.cond}</td><td>${t.ok ? "✅ Germinated" : "❌ No"}</td><td>${t.reason}</td></tr>`).join("")
+    }</tbody></table></div>`;
+    toast("5-Day germination simulation complete!");
+  }
+
+  function togglePollMode() {
+    pollMode = pollMode === "insect" ? "wind" : "insect";
+    const btn = document.getElementById("btn-poll-mode");
+    const note = document.getElementById("poll-note");
+    if (pollMode === "insect") {
+      btn.innerHTML = `Pollination Mode: Insect <span class="zh">昆虫传粉</span>`;
+      note.textContent = "Insect-pollinated flowers have bright petals, nectar, and sticky pollen that clings to insects.";
+    } else {
+      btn.innerHTML = `Pollination Mode: Wind <span class="zh">风力传粉</span>`;
+      note.textContent = "Wind-pollinated flowers have pale petals, long feathery stigmas, and light, smooth pollen grains.";
+    }
+  }
+
+  /* =====================================================================
+     QUIZ ENGINE
+     ===================================================================== */
+  let qPool = QUIZ_BANK.slice(), qIdx = 0, qHintIdx = 0, qModeName = "Full Bank", qSeqOrder = [];
+
+  function filterQuiz(grp) {
+    document.querySelectorAll("#quiz-pills .pill").forEach(p => p.classList.toggle("active", p.dataset.f === grp));
+    qPool = grp === "all" ? QUIZ_BANK.slice() : QUIZ_BANK.filter(q => q.grp === grp);
+    qIdx = 0; qModeName = grp === "all" ? "Full Bank" : `Subtopic ${grp}`;
+    renderQuiz();
+  }
+
+  function startRandom5() {
+    const a = QUIZ_BANK.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    qPool = a.slice(0, 5); qIdx = 0; qModeName = "Random 5-Q Session";
+    renderQuiz(); toast("Randomized 5-Q session started!");
+  }
+
+  function stepQuiz(d) { qIdx = Math.max(0, Math.min(qPool.length - 1, qIdx + d)); renderQuiz(); }
+
+  function renderQuiz() {
+    const q = qPool[qIdx]; qHintIdx = 0;
+    document.getElementById("q-prog-lbl").textContent = `Question ${qIdx + 1} of ${qPool.length}`;
+    document.getElementById("q-mode-lbl").textContent = qModeName;
+    document.getElementById("q-prog-fill").style.width = `${((qIdx + 1) / qPool.length) * 100}%`;
+    document.getElementById("q-prev-btn").disabled = qIdx === 0;
+    document.getElementById("q-next-btn").disabled = qIdx === qPool.length - 1;
+
+    const svgHtml = q.svg ? `<div class="svg-box">${SVG[q.svg]}</div>` : "";
+    let bodyHtml = "";
+    if (q.type === "MCQ" || q.kind === "tf") {
+      const ks = ["A","B","C","D"];
+      bodyHtml = q.opts.map((o, i) => `<button class="opt-btn" data-opt="${i}"><span class="opt-k">${ks[i]}</span><span>${o}</span></button>`).join("");
+    } else if (q.kind === "fill") {
+      bodyHtml = `<div style="display:flex;gap:8px;align-items:center;"><input type="text" id="q-fill" placeholder="Enter answer..."><b style="white-space:nowrap;">${q.unit||""}</b><button class="btn btn-primary" id="btn-check-fill">Check</button></div>`;
+    } else if (q.kind === "match") {
+      const rights = q.pairs.map(p => p.right).slice().sort(() => Math.random() - 0.5);
+      bodyHtml = q.pairs.map((p, i) => `<div class="match-row"><b>${p.left}</b><select id="qm-${i}"><option value="">-- Select --</option>${rights.map(r => `<option value="${r}">${r}</option>`).join("")}</select></div>`).join("") + `<button class="btn btn-primary btn-sm" id="btn-check-match">Check Matches</button>`;
+    } else if (q.kind === "seq") {
+      qSeqOrder = q.order.slice().sort(() => Math.random() - 0.5);
+      bodyHtml = `<div id="q-seq-box"></div><button class="btn btn-primary btn-sm" id="btn-check-seq">Check Order</button>`;
+    }
+
+    const card = document.getElementById("quiz-card");
+    card.innerHTML = `
+      <div class="tags"><span class="tag">${q.sub}</span><span class="tag ${q.type==="OPB"?"opb":""}">${q.type}</span></div>
+      <div style="font-size:0.97rem;font-weight:700;margin-bottom:8px;">${q.q}</div>
+      ${svgHtml}${bodyHtml}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+        <button class="btn btn-warn btn-sm" id="q-hint-btn">Show Next Hint (+1 Step)</button>
+        <span style="font-size:0.78rem;color:var(--muted);" id="q-hint-cnt">Hint 0 / ${q.h.length}</span>
+        <button class="btn btn-sm" id="q-hint-reset">Reset Hints</button>
+      </div>
+      <div id="q-hints"></div><div id="q-fb"></div>
+    `;
+
+    card.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chosen = parseInt(btn.dataset.opt, 10), ok = chosen === q.ans;
+        card.querySelectorAll(".opt-btn").forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.ans) b.classList.add("correct");
+          else if (idx === chosen && !ok) b.classList.add("wrong");
+        });
+        gradeQuiz(q, ok);
+      });
+    });
+
+    const bf = document.getElementById("btn-check-fill");
+    if (bf) bf.addEventListener("click", () => {
+      const v = document.getElementById("q-fill").value.trim().toLowerCase();
+      if (!v) return toast("Enter an answer first.");
+      gradeQuiz(q, v === q.answer.toLowerCase());
+    });
+    const bm = document.getElementById("btn-check-match");
+    if (bm) bm.addEventListener("click", () => gradeQuiz(q, q.pairs.every((p, i) => document.getElementById("qm-" + i).value === p.right)));
+    if (q.kind === "seq") {
+      drawSeq();
+      document.getElementById("btn-check-seq").addEventListener("click", () => gradeQuiz(q, q.order.every((v, i) => v === qSeqOrder[i])));
+    }
+    document.getElementById("q-hint-btn").addEventListener("click", () => {
+      if (qHintIdx >= q.h.length) return;
+      document.getElementById("q-hints").innerHTML += `<div class="callout hint"><b>Hint ${qHintIdx + 1}:</b> ${q.h[qHintIdx]}</div>`;
+      qHintIdx++; document.getElementById("q-hint-cnt").textContent = `Hint ${qHintIdx} / ${q.h.length}`;
+      if (qHintIdx >= q.h.length) document.getElementById("q-hint-btn").disabled = true;
+    });
+    document.getElementById("q-hint-reset").addEventListener("click", () => {
+      qHintIdx = 0; document.getElementById("q-hints").innerHTML = "";
+      document.getElementById("q-hint-cnt").textContent = `Hint 0 / ${q.h.length}`;
+      document.getElementById("q-hint-btn").disabled = false;
+    });
+  }
+
+  function drawSeq() {
+    const box = document.getElementById("q-seq-box");
+    box.innerHTML = qSeqOrder.map((t, i) => `<div class="seq-row"><span><b>${i + 1}.</b> ${t}</span><span><button class="btn btn-sm" data-mv="${i}" data-dir="-1">↑</button> <button class="btn btn-sm" data-mv="${i}" data-dir="1">↓</button></span></div>`).join("");
+    box.querySelectorAll("button[data-mv]").forEach(b => b.addEventListener("click", () => {
+      const i = parseInt(b.dataset.mv, 10), j = i + parseInt(b.dataset.dir, 10);
+      if (j < 0 || j >= qSeqOrder.length) return;
+      const tmp = qSeqOrder[i]; qSeqOrder[i] = qSeqOrder[j]; qSeqOrder[j] = tmp; drawSeq();
+    }));
+  }
+
+  function gradeQuiz(q, ok) {
+    bumpStreak();
+    if (!state.answered.includes(q.id)) state.answered.push(q.id);
+    if (ok) {
+      if (!state.correct.includes(q.id)) { state.correct.push(q.id); state.score += 10; }
+      state.mistakes = state.mistakes.filter(m => m.id !== q.id);
+    } else if (state.settings.autosave && !state.mistakes.some(m => m.id === q.id)) {
+      state.mistakes.push({ id: q.id, kind: "quiz", sub: q.sub, prompt: q.q.replace(/<[^>]+>/g, "") });
+    }
+    save(); updateHeader();
+    document.getElementById("q-fb").innerHTML = `<div class="callout ${ok ? "ok" : "bad"}"><b>${ok ? "✅ Correct! 做得好！" : "❌ Incorrect! 再试一次！"}</b><br>${q.exp}</div>`;
+  }
+
+  /* =====================================================================
+     WORD PROBLEMS (20 QS)
+     ===================================================================== */
+  const wpHintState = {};
+  function renderWordProblems() {
+    const box = document.getElementById("wp-container");
+    box.innerHTML = WORD_PROBLEMS.map((w, i) => `
+      <div class="card">
+        <div class="tags"><span class="tag">${w.sub}</span><span class="tag ${w.diff==="KBAT"?"kbat":w.diff==="Application"?"app":""}">${w.diff}</span><span class="tag marks">${w.marks} marks</span></div>
+        <div class="card-h" style="margin-bottom:6px;">${i + 1}. ${w.title}</div>
+        <div style="font-size:0.9rem;margin-bottom:6px;">${w.stim}</div>
+        ${w.svg ? `<div class="svg-box">${SVG[w.svg]}</div>` : ""}
+        <div style="background:var(--bg);padding:10px 12px;border-radius:10px;font-size:0.87rem;margin-bottom:8px;">${w.subs.map(s => `<div>${s}</div>`).join("")}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-warn btn-sm" data-wph="${w.id}">Show Next Hint (+1 Step)</button>
+          <button class="btn btn-accent btn-sm" data-wps="${w.id}">Marking Scheme <span class="zh">评分标准</span></button>
+          <button class="btn btn-success btn-sm" data-wpok="${w.id}">Mark Correct</button>
+          <button class="btn btn-danger btn-sm" data-wpno="${w.id}">Need Review</button>
+        </div>
+        <div id="wph-${w.id}"></div>
+        <div id="wps-${w.id}" style="display:none;" class="callout scheme"><b>Marking Scheme (<span class="zh">评分标准</span>):</b><br>${w.scheme}</div>
+      </div>`).join("");
+
+    box.querySelectorAll("button[data-wph]").forEach(b => b.addEventListener("click", () => {
+      const id = b.dataset.wph, w = WORD_PROBLEMS.find(x => x.id === id), c = wpHintState[id] || 0;
+      if (c >= w.h.length) return toast("All hints shown!");
+      document.getElementById("wph-" + id).innerHTML += `<div class="callout hint"><b>Hint ${c + 1}:</b> ${w.h[c]}</div>`;
+      wpHintState[id] = c + 1;
+    }));
+    box.querySelectorAll("button[data-wps]").forEach(b => b.addEventListener("click", () => {
+      const el = document.getElementById("wps-" + b.dataset.wps);
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }));
+    box.querySelectorAll("button[data-wpok]").forEach(b => b.addEventListener("click", () => wpSelfCheck(b.dataset.wpok, true)));
+    box.querySelectorAll("button[data-wpno]").forEach(b => b.addEventListener("click", () => wpSelfCheck(b.dataset.wpno, false)));
+  }
+
+  function wpSelfCheck(id, ok) {
+    const w = WORD_PROBLEMS.find(x => x.id === id);
+    bumpStreak();
+    if (!state.answered.includes(id)) state.answered.push(id);
+    if (ok) {
+      if (!state.correct.includes(id)) { state.correct.push(id); state.score += 15; }
+      state.mistakes = state.mistakes.filter(m => m.id !== id);
+      toast("Great job! +15 pts");
+    } else if (state.settings.autosave && !state.mistakes.some(m => m.id === id)) {
+      state.mistakes.push({ id, kind: "wp", sub: w.sub, prompt: w.title });
+      toast("Added to Mistakes Notebook");
+    }
+    save(); updateHeader();
+  }
+
+  /* =====================================================================
+     MISTAKES, STICKERS & SETTINGS
+     ===================================================================== */
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-container");
+    if (!state.mistakes.length) {
+      el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No mistakes recorded yet! Keep it up 🎉</div>`;
+      return;
+    }
+    el.innerHTML = state.mistakes.map(m => `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;"><span class="tag">${m.sub}</span><div style="font-size:0.9rem;font-weight:600;margin-top:4px;">${m.prompt}</div></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-primary btn-sm" data-retry="${m.id}" data-kind="${m.kind}">Retry</button>
+          <button class="btn btn-sm" data-rm="${m.id}">Remove</button>
+        </div>
+      </div>`).join("");
+
+    el.querySelectorAll("button[data-retry]").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.kind === "wp") { switchTab("words"); return; }
+      const q = QUIZ_BANK.find(x => x.id === b.dataset.retry);
+      if (!q) return;
+      qPool = [q]; qIdx = 0; qModeName = "Mistake Retry";
+      switchTab("quiz"); renderQuiz();
+    }));
+    el.querySelectorAll("button[data-rm]").forEach(b => b.addEventListener("click", () => {
+      state.mistakes = state.mistakes.filter(m => m.id !== b.dataset.rm);
+      save(); updateHeader(); renderMistakes();
+    }));
+  }
+
+  function renderStickers() {
+    document.getElementById("st-streak").textContent = state.streak;
+    document.getElementById("st-answered").textContent = state.answered.length;
+    document.getElementById("st-score").textContent = state.score;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(b => {
+      const un = b.ok(state);
+      return `<div class="badge-card ${un ? "unlocked" : ""}">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="${un ? b.col : "#94a3b8"}"><path d="${b.p}"/></svg>
+        <div style="font-size:0.82rem;font-weight:800;margin-top:4px;">${b.name}</div>
+        <div style="font-size:0.72rem;color:var(--muted);">${b.desc}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function loadSettingsUI() {
+    document.getElementById("set-zh").checked = state.settings.zh;
+    document.getElementById("set-autosave").checked = state.settings.autosave;
+    document.getElementById("set-size").value = state.settings.size;
+    document.getElementById("set-dark").checked = state.settings.dark;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("large-text", state.settings.size === "large");
+    document.body.classList.toggle("dark", state.settings.dark);
+  }
+
+  function applyAndSaveSettings() {
+    state.settings.zh = document.getElementById("set-zh").checked;
+    state.settings.autosave = document.getElementById("set-autosave").checked;
+    state.settings.size = document.getElementById("set-size").value;
+    state.settings.dark = document.getElementById("set-dark").checked;
+    save(); loadSettingsUI(); toast("Settings saved!");
+  }
+
+  function initApp() {
+    try {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      document.getElementById("svg-asexual").innerHTML = SVG.asexual;
+      document.getElementById("svg-repro").innerHTML = SVG.repro;
+      document.getElementById("svg-pregnancy").innerHTML = SVG.pregnancy;
+      document.getElementById("svg-flower").innerHTML = SVG.flower;
+
+      document.getElementById("cyc-slider").addEventListener("input", renderCycleWidget);
+      renderCycleWidget();
+
+      document.getElementById("btn-run-germ").addEventListener("click", runGerminationSim);
+      document.getElementById("btn-poll-mode").addEventListener("click", togglePollMode);
+      runGerminationSim();
+
+      document.querySelectorAll("#quiz-pills .pill").forEach(p => p.addEventListener("click", () => filterQuiz(p.dataset.f)));
+      document.getElementById("btn-rand5").addEventListener("click", startRandom5);
+      document.getElementById("q-prev-btn").addEventListener("click", () => stepQuiz(-1));
+      document.getElementById("q-next-btn").addEventListener("click", () => stepQuiz(1));
+
+      document.getElementById("btn-clear-mistakes").addEventListener("click", () => {
+        state.mistakes = []; save(); updateHeader(); renderMistakes(); toast("Mistakes cleared!");
+      });
+
+      ["set-zh", "set-autosave", "set-size", "set-dark"].forEach(id => document.getElementById(id).addEventListener("change", applyAndSaveSettings));
+      document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+      document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(DEF_STATE));
+        save();
+        document.getElementById("reset-modal").classList.remove("open");
+        loadSettingsUI(); updateHeader(); renderStickers(); renderMistakes();
+        toast("All progress reset!");
+      });
+
+      loadSettingsUI(); updateHeader(); renderQuiz(); renderWordProblems();
+    } catch (err) {
+      console.error("Init error:", err);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
+</body>
+</html>

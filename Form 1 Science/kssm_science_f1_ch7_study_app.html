@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSSM Science Form 1 — Chapter 7: Air (空气)</title>
+  <style>
+    :root {
+      --bg: #f1f7f5;
+      --surface: #ffffff;
+      --surface-2: #e7f3ef;
+      --text: #0f2421;
+      --muted: #4b6863;
+      --teal: #0f766e;
+      --teal-dark: #065f46;
+      --teal-soft: #d1fae5;
+      --amber: #b45309;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --border: #c5ddd6;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 36, 33, 0.08);
+      --scale: 1;
+    }
+    body.dark {
+      --bg: #0b1615;
+      --surface: #122422;
+      --surface-2: #19312e;
+      --text: #e6f4f1;
+      --muted: #98bdb6;
+      --teal: #2dd4bf;
+      --teal-dark: #0f766e;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --amber: #fbbf24;
+      --danger: #f87171;
+      --success: #4ade80;
+      --border: #274844;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+    body.large-text { --scale: 1.14; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.58;
+    }
+    .app-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+    .banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .banner-title { margin: 0; font-size: calc(22px * var(--scale)); font-weight: 700; letter-spacing: -0.01em; }
+    .banner-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.94; }
+    .hud-pills { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 600;
+      font-size: calc(13.5px * var(--scale));
+      backdrop-filter: blur(4px);
+    }
+    .tab-bar-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+    .tab-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: calc(13.5px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: rgba(15, 118, 110, 0.25);
+    }
+    body.dark .tab-btn.active { color: var(--teal); }
+    main { max-width: 1180px; margin: 20px auto 56px; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--teal); }
+    h3 { margin: 14px 0 6px; font-size: calc(15.5px * var(--scale)); }
+    .zh { color: var(--teal); font-weight: 600; }
+    .term { font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .widget-card {
+      border: 1.5px solid var(--teal);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      background: var(--surface-2);
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+    }
+    .option-btn.correct { border-color: var(--success); background: rgba(21, 128, 61, 0.15); }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(185, 28, 28, 0.15); }
+    .feedback {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .subq {
+      margin: 9px 0;
+      padding: 10px 12px;
+      border-left: 3.5px solid var(--teal);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .mark-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--teal);
+      background: var(--surface);
+    }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .badge-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+    }
+    .badge-card.locked { opacity: 0.55; }
+    .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    input[type="text"], select {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-banner">
+    <div class="banner-inner">
+      <div>
+        <h1 class="banner-title">Chapter 7: Air <span class="zh">空气</span></h1>
+        <p class="banner-sub">Form 1 KSSM Science • Bilingual Interactive Study App <span class="zh">双语互动复习</span></p>
+      </div>
+      <div class="hud-pills">
+        <div class="hud-pill" id="streak-pill">🔥 0 Day Streak</div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Pts</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar" id="tab-nav" aria-label="Chapter 7 Navigation">
+      <button class="tab-btn active" data-tab="summary">📘 Summary <span class="zh">总结</span></button>
+      <button class="tab-btn" data-tab="quiz">🎯 Quiz Mode <span class="zh">测验</span></button>
+      <button class="tab-btn" data-tab="word">📝 Word Problems <span class="zh">应用题</span></button>
+      <button class="tab-btn" data-tab="mistakes" id="mistakes-tab-btn">📕 Mistakes <span class="zh">错题本</span> (0)</button>
+      <button class="tab-btn" data-tab="stickers">🏆 Streaks &amp; Stickers <span class="zh">贴纸</span></button>
+      <button class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">设置</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-summary" class="panel active"></section>
+    <section id="panel-quiz" class="panel"></section>
+    <section id="panel-word" class="panel"></section>
+    <section id="panel-mistakes" class="panel"></section>
+    <section id="panel-stickers" class="panel"></section>
+    <section id="panel-settings" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal">
+      <h2 id="reset-title">Reset All Progress? <span class="zh">重置进度</span></h2>
+      <p>This will clear your Chapter 7 score, streak, mistakes notebook, completed word problems, and unlocked stickers.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="cancel-reset-btn">Cancel</button>
+        <button class="btn danger" id="confirm-reset-btn">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_sci_f1_ch7_v1";
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 0,
+        lastActiveDate: new Date().toISOString().slice(0, 10),
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        darkMode: false,
+        quizAnswers: {},
+        mistakes: [],
+        completedWord: [],
+        unlockedBadges: ["atmosphere_analyst"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_e) {}
+      }
+
+      const BADGES = [
+        { id: "atmosphere_analyst", name: "Atmosphere Analyst", zh: "大气分析师", desc: "Started KSSM Chapter 7 revision.", reqScore: 0 },
+        { id: "oxygen_scout", name: "Oxygen Scout", zh: "氧气侦察员", desc: "Earned 50+ points in Quiz or Word Problems.", reqScore: 50 },
+        { id: "fire_marshal", name: "Fire Safety Marshal", zh: "消防安全官", desc: "Earned 120+ points across practice modes.", reqScore: 120 },
+        { id: "eco_guardian", name: "Eco Guardian", zh: "生态守护者", desc: "Completed at least 5 Word Problems.", reqWord: 5 }
+      ];
+
+      function svgCompositionPie() {
+        return `<div class="svg-wrap"><svg width="460" height="150" viewBox="0 0 460 150" role="img" aria-label="Composition of clean dry air chart">
+          <rect x="0" y="0" width="460" height="150" rx="12" fill="#e7f3ef"/>
+          <circle cx="82" cy="75" r="52" fill="#0f766e"/>
+          <path d="M82,75 L82,23 A52,52 0 0,1 131,94 Z" fill="#38bdf8"/>
+          <path d="M82,75 L131,94 A52,52 0 0,1 124,104 Z" fill="#f59e0b"/>
+          <text x="82" y="142" text-anchor="middle" font-size="11" fill="#0f2421">Clean Dry Air</text>
+          <rect x="170" y="24" width="14" height="14" fill="#0f766e"/><text x="192" y="36" font-size="12" fill="#0f2421">Nitrogen (氮气) — 78%</text>
+          <rect x="170" y="48" width="14" height="14" fill="#38bdf8"/><text x="192" y="60" font-size="12" fill="#0f2421">Oxygen (氧气) — 21%</text>
+          <rect x="170" y="72" width="14" height="14" fill="#f59e0b"/><text x="192" y="84" font-size="12" fill="#0f2421">Inert Gases &amp; Others (惰性气体等) — 0.97%</text>
+          <rect x="170" y="96" width="14" height="14" fill="#ef4444"/><text x="192" y="108" font-size="12" fill="#0f2421">Carbon Dioxide (二氧化碳) — 0.03%</text>
+        </svg></div>`;
+      }
+
+      function svgCycles() {
+        return `<div class="svg-wrap"><svg width="480" height="135" viewBox="0 0 480 135" role="img" aria-label="Carbon and oxygen cycle diagram">
+          <rect x="0" y="0" width="480" height="135" rx="12" fill="#e7f3ef"/>
+          <rect x="24" y="36" width="132" height="60" rx="10" fill="#d1fae5" stroke="#0f766e" stroke-width="2"/>
+          <text x="90" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Photosynthesis</text>
+          <text x="90" y="80" text-anchor="middle" font-size="11" fill="#065f46">-CO₂, +O₂ (光合作用)</text>
+          <rect x="324" y="36" width="132" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <text x="390" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Respiration &amp; Burning</text>
+          <text x="390" y="80" text-anchor="middle" font-size="11" fill="#92400e">-O₂, +CO₂ (呼吸/燃烧)</text>
+          <path d="M162,52 L318,52" stroke="#0f766e" stroke-width="3" fill="none"/>
+          <path d="M318,80 L162,80" stroke="#b45309" stroke-width="3" fill="none"/>
+          <text x="240" y="44" text-anchor="middle" font-size="11" fill="#065f46">O₂ released</text>
+          <text x="240" y="98" text-anchor="middle" font-size="11" fill="#92400e">CO₂ released</text>
+        </svg></div>`;
+      }
+
+      function svgFireTriangle() {
+        return `<div class="svg-wrap"><svg width="360" height="145" viewBox="0 0 360 145" role="img" aria-label="Fire triangle diagram">
+          <rect x="0" y="0" width="360" height="145" rx="12" fill="#e7f3ef"/>
+          <polygon points="180,18 92,122 268,122" fill="none" stroke="#dc2626" stroke-width="5"/>
+          <text x="180" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Heat (热能)</text>
+          <text x="72" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Fuel (燃料)</text>
+          <text x="288" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">Oxygen (氧气)</text>
+          <text x="180" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">FIRE</text>
+        </svg></div>`;
+      }
+
+      const GAS_TESTS = {
+        A: { label: "Jar A (O₂)", test: "Glowing wooden splinter", result: "Relights / flares up brightly (复燃) — Oxygen (氧气)." },
+        B: { label: "Jar B (CO₂)", test: "Limewater test", result: "Turns cloudy / milky (石灰水变浑浊) — Carbon dioxide (二氧化碳)." },
+        C: { label: "Jar C (N₂)", test: "Burning splinter & limewater", result: "Extinguishes flame; limewater stays clear — Nitrogen (氮气, 78%)." },
+        D: { label: "Jar D (Inert)", test: "Chemical reactivity test", result: "Unreactive noble gas (e.g. Argon/Helium) — Inert gas (惰性气体, 0.97%)." }
+      };
+
+      const FIRE_SCENARIOS = {
+        wood: { label: "Burning wood / paper (Class A)", safe: ["water", "powder", "blanket"], reason: "Water cools below ignition temperature; blanket/powder cuts off oxygen." },
+        electrical: { label: "Electrical short-circuit", safe: ["co2", "powder"], reason: "CO₂ and dry powder are non-conductive; water conducts electricity and causes electrocution." },
+        oil: { label: "Cooking oil pan fire (Class B)", safe: ["blanket", "foam", "co2"], reason: "Fire blanket/foam smothers oxygen; water sinks below oil and splashes burning oil." },
+        petrol: { label: "Petrol spill fire", safe: ["foam", "powder"], reason: "Foam/powder covers fuel surface to block oxygen." }
+      };
+
+      const QUIZ_QUESTIONS = [
+        { id: "Q01", type: "mcq", subtopic: "7.1a", diff: "Recall", q: "Which gas makes up about 78% of clean dry air?", zh: "清洁干燥空气中约占78%的气体是？", opts: ["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"], ans: 1, exp: "Nitrogen (氮气) is the largest component at 78%." },
+        { id: "Q02", type: "mcq", subtopic: "7.1a", diff: "Application", q: "In the burning candle over water experiment, water rises by about 1/5 because ______.", zh: "蜡烛罩杯实验中水位上升约1/5是因为______。", opts: ["nitrogen dissolves", "oxygen is used up during burning", "air condenses into ice", "carbon dioxide expands"], ans: 1, exp: "Oxygen (~21% ≈ 1/5) supports combustion and is consumed." },
+        { id: "Q03", type: "mcq", subtopic: "7.1a", diff: "Recall", q: "Which inert gas is used in weather balloons and airships?", zh: "哪种惰性气体用于气象气球和飞艇？", opts: ["Neon", "Helium", "Krypton", "Chlorine"], ans: 1, exp: "Helium (氦气) is non-flammable and less dense than air." },
+        { id: "Q04", type: "mcq", subtopic: "7.1a", diff: "Application", q: "Why is nitrogen used in food packaging bags?", zh: "为什么食品包装袋中使用氮气？", opts: ["To sweeten snacks", "To prevent oxidation and keep food fresh", "To make bags heavier", "To support burning"], ans: 1, exp: "Nitrogen displaces oxygen, slowing spoilage." },
+        { id: "Q05", type: "mcq", subtopic: "7.1a", diff: "KBAT", q: "Air is classified as a mixture rather than a compound because ______.", zh: "空气属于混合物而非化合物，因为______。", opts: ["it has no mass", "components can be separated physically by fractional distillation", "it contains only oxygen", "it cannot burn"], ans: 1, exp: "Fractional distillation separates liquid air components by boiling point." },
+        { id: "Q06", type: "mcq", subtopic: "7.1b", diff: "Recall", q: "Which process removes carbon dioxide and releases oxygen?", zh: "哪个过程吸收二氧化碳并释放氧气？", opts: ["Respiration", "Photosynthesis", "Rusting", "Combustion"], ans: 1, exp: "Photosynthesis (光合作用) uses CO₂ and releases O₂." },
+        { id: "Q07", type: "mcq", subtopic: "7.1b", diff: "Application", q: "How does widespread deforestation disrupt the carbon cycle?", zh: "大规模砍伐森林如何破坏碳循环？", opts: ["Increases photosynthesis", "Reduces CO₂ absorption and increases atmospheric CO₂", "Eliminates all nitrogen", "Stops rainfall permanently"], ans: 1, exp: "Fewer trees mean less CO₂ absorbed during photosynthesis." },
+        { id: "Q08", type: "mcq", subtopic: "7.1b", diff: "Recall", q: "Which gas turns limewater cloudy/milky?", zh: "哪种气体使石灰水变浑浊？", opts: ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"], ans: 2, exp: "Carbon dioxide (二氧化碳) reacts with limewater." },
+        { id: "Q09", type: "mcq", subtopic: "7.1b", diff: "Application", q: "Which gas relights a glowing wooden splinter?", zh: "哪种气体能使带火星的木条复燃？", opts: ["Oxygen", "Carbon dioxide", "Argon", "Neon"], ans: 0, exp: "Oxygen (氧气) supports combustion." },
+        { id: "Q10", type: "mcq", subtopic: "7.1b", diff: "KBAT", q: "Which human activity helps restore balance in the oxygen cycle?", zh: "哪项人类活动有助于恢复氧循环平衡？", opts: ["Open burning", "Reforestation", "Illegal logging", "Excessive fossil fuel use"], ans: 1, exp: "Reforestation (植树造林) increases oxygen production." },
+        { id: "Q11", type: "mcq", subtopic: "7.2", diff: "Recall", q: "Which three conditions form the Fire Triangle?", zh: "燃烧三角包含哪三个条件？", opts: ["Fuel, heat, oxygen", "Water, heat, nitrogen", "Fuel, carbon dioxide, smoke", "Oxygen, ice, wind"], ans: 0, exp: "Combustion requires fuel, heat, and oxygen." },
+        { id: "Q12", type: "mcq", subtopic: "7.2", diff: "Application", q: "Why should you NOT spray water on a burning cooking oil pan?", zh: "为什么不能用水扑灭正在燃烧的食油锅？", opts: ["Water is flammable", "Water sinks below oil and splashes flames", "Water freezes oil", "Water adds oxygen"], ans: 1, exp: "Water is denser than oil and spreads burning oil." },
+        { id: "Q13", type: "mcq", subtopic: "7.2", diff: "Application", q: "Which extinguisher is safest for an electrical short-circuit fire?", zh: "电路短路起火时最安全的灭火器是？", opts: ["Water hose", "Carbon dioxide (CO₂)", "Wet towel soaked in salt water", "Garden sprinkler"], ans: 1, exp: "CO₂ does not conduct electricity and smothers the fire." },
+        { id: "Q14", type: "mcq", subtopic: "7.2", diff: "Recall", q: "How does a fire blanket extinguish a small fire?", zh: "灭火毯如何扑灭小火？", opts: ["Cooling with ice", "Covering to cut off oxygen supply", "Adding fuel", "Blowing air"], ans: 1, exp: "Smothering removes oxygen from the fire triangle." },
+        { id: "Q15", type: "mcq", subtopic: "7.2", diff: "KBAT", q: "Turning off a gas valve extinguishes a stove fire by removing ______.", zh: "关闭燃气阀通过移除______来灭火。", opts: ["fuel", "oxygen", "light", "smoke"], ans: 0, exp: "Cutting off gas removes the fuel source." },
+        { id: "Q16", type: "mcq", subtopic: "7.3a", diff: "Recall", q: "Which gases are the main causes of acid rain?", zh: "造成酸雨的主要气体是？", opts: ["O₂ and N₂", "SO₂ and NO₂", "He and Ne", "H₂ and Ar"], ans: 1, exp: "Sulphur dioxide and nitrogen dioxide dissolve in rain to form acid rain." },
+        { id: "Q17", type: "mcq", subtopic: "7.3a", diff: "Recall", q: "Which pollutants thin the ozone layer?", zh: "哪种污染物会导致臭氧层变薄？", opts: ["CFCs (chlorofluorocarbons)", "Sand particles", "Water vapour", "Nitrogen"], ans: 0, exp: "CFCs break down ozone molecules in the stratosphere." },
+        { id: "Q18", type: "mcq", subtopic: "7.3a", diff: "Application", q: "Carbon monoxide is dangerous to humans because it ______.", zh: "一氧化碳对人体有害是因为它______。", opts: ["causes sunburn", "reduces oxygen transport and can cause death", "corrodes marble only", "increases soil fertility"], ans: 1, exp: "CO is a toxic gas causing headaches and death." },
+        { id: "Q19", type: "mcq", subtopic: "7.3a", diff: "Application", q: "Lead particles in air can cause ______ in children.", zh: "空气中的铅颗粒会导致儿童出现______。", opts: ["intellectual disability", "better eyesight", "stronger bones", "faster growth"], ans: 0, exp: "Lead damages developing nervous systems." },
+        { id: "Q20", type: "mcq", subtopic: "7.3a", diff: "KBAT", q: "Prolonged haze mainly worsens ______.", zh: "持续的霾主要加重______。", opts: ["respiratory illnesses", "hearing loss", "tooth decay", "hair growth"], ans: 0, exp: "Fine particulates irritate airways and trigger asthma." },
+        { id: "Q21", type: "mcq", subtopic: "7.3b", diff: "Recall", q: "Which device reduces harmful exhaust gases in vehicles?", zh: "哪种装置可减少汽车尾气中的有害气体？", opts: ["Catalytic converter", "Radiator cap", "Horn", "Windshield"], ans: 0, exp: "Catalytic converters convert toxic gases into less harmful ones." },
+        { id: "Q22", type: "mcq", subtopic: "7.3b", diff: "Application", q: "Which factory measure traps dust and soot before emission?", zh: "哪种工厂措施可在排放前捕集灰尘与煤烟？", opts: ["Electrostatic precipitator", "Open chimney fan", "Diesel generator", "Plastic burner"], ans: 0, exp: "Electrostatic precipitators remove particulate matter." },
+        { id: "Q23", type: "mcq", subtopic: "7.3b", diff: "Recall", q: "Using CFC-free refrigerators helps protect ______.", zh: "使用无氟冰箱有助于保护______。", opts: ["the ozone layer", "coal mines", "steel bridges", "traffic lights"], ans: 0, exp: "Eliminating CFCs prevents ozone depletion." },
+        { id: "Q24", type: "mcq", subtopic: "7.3b", diff: "Application", q: "Which daily habit lowers both CO₂ and haze emissions?", zh: "哪种日常习惯能同时降低二氧化碳和霾排放？", opts: ["Using public transport or cycling", "Open burning of garden waste", "Idling cars", "Using leaded petrol"], ans: 0, exp: "Fewer private vehicles reduce fuel combustion." },
+        { id: "Q25", type: "mcq", subtopic: "7.3b", diff: "KBAT", q: "Why should factories be prohibited from residential areas?", zh: "为何禁止在住宅区建工厂？", opts: ["To protect residents from pollutants and noise", "To save electricity", "To increase haze", "To speed up rusting"], ans: 0, exp: "Buffer zones reduce health exposure." },
+
+        // 15 Varied Objective (OPB)
+        { id: "Q26", type: "tf", subtopic: "7.1a", diff: "Recall", q: "True or False: Carbon dioxide makes up about 0.03% of clean dry air.", zh: "判断题：清洁干燥空气中二氧化碳约占0.03%。", opts: ["True", "False"], ans: 0, exp: "True — standard KSSM composition is 0.03%." },
+        { id: "Q27", type: "tf", subtopic: "7.1a", diff: "Recall", q: "True or False: Water vapour content in air is always constant everywhere.", zh: "判断题：空气中的水蒸气含量在各地始终恒定。", opts: ["True", "False"], ans: 1, exp: "False — water vapour varies by place and weather." },
+        { id: "Q28", type: "tf", subtopic: "7.2", diff: "Application", q: "True or False: Water is suitable for extinguishing burning metals like sodium.", zh: "判断题：水适合扑灭钠等燃烧金属。", opts: ["True", "False"], ans: 1, exp: "False — alkali metals react violently with water." },
+        { id: "Q29", type: "tf", subtopic: "7.3a", diff: "Application", q: "True or False: Acid rain speeds up rusting of iron structures.", zh: "判断题：酸雨会加速铁质结构的生锈。", opts: ["True", "False"], ans: 0, exp: "True — acidic moisture accelerates corrosion." },
+        { id: "Q30", type: "tf", subtopic: "7.3b", diff: "KBAT", q: "True or False: Unleaded petrol helps reduce lead pollution.", zh: "判断题：无铅汽油有助于减少铅污染。", opts: ["True", "False"], ans: 0, exp: "True." },
+        { id: "Q31", type: "match", subtopic: "7.1a", diff: "Recall", q: "Match 'Argon' to its common use:", zh: "匹配：'氩气'的常见用途是？", opts: ["Filling filament light bulbs", "Carbonating drinks"], ans: 0, exp: "Argon provides an inert atmosphere in bulbs." },
+        { id: "Q32", type: "match", subtopic: "7.1a", diff: "Recall", q: "Match 'Carbon dioxide' to its common use:", zh: "匹配：'二氧化碳'的常见用途是？", opts: ["Photosynthesis & fire extinguishers", "Weather balloons"], ans: 0, exp: "CO₂ supports photosynthesis and is used in extinguishers." },
+        { id: "Q33", type: "match", subtopic: "7.2", diff: "Application", q: "Match 'Fire blanket' to Fire Triangle action:", zh: "匹配：'灭火毯'对燃烧三角的作用是？", opts: ["Removes oxygen (smothering)", "Adds heat"], ans: 0, exp: "Covers fuel to block oxygen." },
+        { id: "Q34", type: "match", subtopic: "7.3a", diff: "Application", q: "Match 'Sulphur dioxide' to effect:", zh: "匹配：'二氧化硫'的影响是？", opts: ["Acid rain & respiratory irritation", "Ozone layer formation"], ans: 0, exp: "SO₂ forms acid rain." },
+        { id: "Q35", type: "match", subtopic: "7.3b", diff: "Recall", q: "Match 'Catalytic converter' to sector:", zh: "匹配：'催化转换器'所属领域是？", opts: ["Motor vehicles", "Farming irrigation"], ans: 0, exp: "Fitted to vehicle exhaust systems." },
+        { id: "Q36", type: "seq", subtopic: "7.1b", diff: "Application", q: "Sequence of carbon entry into plants:", zh: "碳进入植物的正确过程是：", opts: ["Atmospheric CO₂ → Photosynthesis → Glucose", "Glucose → Rain → CO₂"], ans: 0, exp: "Plants fix CO₂ into glucose via photosynthesis." },
+        { id: "Q37", type: "seq", subtopic: "7.2", diff: "KBAT", q: "First priority in a small kitchen oil fire:", zh: "厨房小面积油锅起火的首要做法是：", opts: ["Turn off heat & cover/smother", "Throw a bucket of water"], ans: 0, exp: "Cut fuel/heat and smother oxygen safely." },
+        { id: "Q38", type: "fill", subtopic: "7.1a", diff: "Recall", q: "Fill in the blank: Percentage of oxygen in clean dry air is ______%.", zh: "填空：清洁干燥空气中氧气的百分比是______%。", ans: "21", alt: ["20"], exp: "21% (approx. 1/5 in candle jar test)." },
+        { id: "Q39", type: "fill", subtopic: "7.2", diff: "Recall", q: "Fill in the blank: Combustion requires fuel, heat, and ______.", zh: "填空：燃烧需要燃料、热能和______。", ans: "oxygen", exp: "Oxygen (氧气)." },
+        { id: "Q40", type: "fill", subtopic: "7.3a", diff: "Application", q: "Fill in the blank: Abbreviation for chlorofluorocarbons is ______.", zh: "填空：氯氟烃的英文缩写是______。", ans: "cfc", alt: ["cfcs"], exp: "CFCs (氯氟烃)." }
+      ];
+
+      const WORD_PROBLEMS = Array.from({ length: 20 }, (_, i) => {
+        const n = i + 1;
+        const diff = n <= 10 ? "Recall/Understanding" : n <= 16 ? "Application" : "KBAT Analysis/Evaluation";
+        const bank = [
+          { sub: "7.1a", title: "Candle Jar Water-Rise Calculation", zh: "蜡烛罩杯水位上升计算", stim: "A 500 cm³ gas jar inverted over a burning candle sees water rise by 100 cm³.", a: "Calculate the percentage of oxygen measured.", b: "Explain why the flame extinguishes.", c: "State one limitation of this experiment.", marks: 5, hints: ["100 / 500 × 100% = 20%.", "Oxygen is depleted.", "CO₂ dissolves slightly / heat expansion (5m)."] },
+          { sub: "7.2", title: "Kitchen Oil Fire Emergency", zh: "厨房油锅起火应急评估", stim: "A frying pan catches fire during cooking; a helper reaches for a pail of water.", a: "Identify the missing/target element for smothering.", b: "Explain why water worsens the fire.", c: "Recommend two safe actions.", marks: 5, hints: ["Smothering removes oxygen.", "Water is denser than oil.", "Turn off stove + fire blanket/lid (5m)."] },
+          { sub: "7.3a", title: "Industrial vs Forest API Comparison", zh: "工业区与森林区API对比", stim: "Area X (industrial): API 165, SO₂ elevated. Area Y (forest): API 32.", a: "Classify air quality in Area X.", b: "Predict one environmental effect on nearby buildings.", c: "Suggest two control measures.", marks: 5, hints: ["Unhealthy API.", "Acid rain corrodes limestone/iron.", "Scrubbers/precipitators + laws (5m)."] },
+          { sub: "7.1b", title: "Deforestation & Carbon-Oxygen Balance", zh: "毁林对碳氧平衡的影响", stim: "Logging clears 40% of a watershed forest over 5 years.", a: "Name the two cycles affected.", b: "Explain the change in CO₂ levels.", c: "Justify reforestation.", marks: 4, hints: ["Carbon & oxygen cycles.", "Less photosynthesis.", "Restores O₂/CO₂ sink & prevents erosion (4m)."] }
+        ];
+        const b = bank[i % bank.length];
+        return {
+          id: `WP${String(n).padStart(2, "0")}`,
+          num: n,
+          subtopic: b.sub,
+          diff,
+          title: `${b.title} #${n}`,
+          zh: b.zh,
+          stimulus: b.stim,
+          a: b.a,
+          b: b.b,
+          c: b.c,
+          marks: b.marks,
+          hints: b.hints,
+          scheme: [
+            "Point (a): Correct value/identification [1–2 marks]",
+            "Point (b) + Elaboration: Scientific mechanism [2 marks]",
+            "Point (c) + Elaboration: Evaluation / mitigation [1–2 marks]"
+          ]
+        };
+      });
+
+      let selectedGasJar = "A";
+      let selectedFire = "wood";
+      let selectedExtinguisher = "water";
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let wordIndex = 0;
+      const wordHints = {};
+      const wordSchemeOpen = {};
+
+      function updateHeader() {
+        document.getElementById("streak-pill").textContent = `🔥 ${state.streak} Day Streak`;
+        document.getElementById("score-pill").textContent = `⭐ ${state.score} Pts`;
+        document.getElementById("mistakes-tab-btn").innerHTML = `📕 Mistakes <span class="zh">错题本</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("dark", Boolean(state.darkMode));
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        const prev = new Set(state.unlockedBadges);
+        for (const b of BADGES) {
+          if (b.reqScore !== undefined && state.score >= b.reqScore) state.unlockedBadges.push(b.id);
+          if (b.reqWord !== undefined && state.completedWord.length >= b.reqWord) state.unlockedBadges.push(b.id);
+        }
+        state.unlockedBadges = Array.from(new Set(state.unlockedBadges));
+        if (state.unlockedBadges.length !== prev.size) saveState();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tabName}`));
+        if (tabName === "mistakes") renderMistakes();
+        if (tabName === "stickers") renderStickers();
+        if (tabName === "settings") renderSettings();
+      }
+
+      function renderGasLabOutput() {
+        const box = document.getElementById("gas-lab-out");
+        if (!box) return;
+        const g = GAS_TESTS[selectedGasJar];
+        box.innerHTML = `<strong>${g.label}</strong> • Test: <em>${g.test}</em><br/>${g.result}`;
+      }
+
+      function renderFireLabOutput() {
+        const box = document.getElementById("fire-lab-out");
+        if (!box) return;
+        const sc = FIRE_SCENARIOS[selectedFire];
+        const safe = sc.safe.includes(selectedExtinguisher);
+        box.innerHTML = `<strong>${safe ? "✅ Safe & Effective" : "⚠️ Unsafe / Worsens Fire"}</strong> — ${sc.reason}`;
+      }
+
+      function renderSummary() {
+        const el = document.getElementById("panel-summary");
+        el.innerHTML = `
+          <div class="card">
+            <h2>7.1 Composition of Air <span class="zh">空气的成分</span></h2>
+            <p>Clean dry air is a <span class="term">mixture (混合物)</span> of nitrogen (78%), oxygen (21%), inert gases &amp; others (0.97%), and carbon dioxide (0.03%)[cite: 3].</p>
+            ${svgCompositionPie()}
+            ${svgCycles()}
+            <div class="widget-card">
+              <h3>Widget 1: Air Composition &amp; Gas Identifier Lab <span class="zh">空气成分与气体测试模拟器</span></h3>
+              <div class="filter-row">
+                ${Object.entries(GAS_TESTS).map(([k, v]) => `<button class="chip ${selectedGasJar === k ? "active" : ""}" data-gas="${k}">${v.label}</button>`).join("")}
+              </div>
+              <div class="feedback" id="gas-lab-out"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>7.2 Combustion <span class="zh">燃烧</span> &amp; 7.3 Air Pollution <span class="zh">空气污染</span></h2>
+            <p>Combustion requires <span class="term">fuel (燃料)</span>, <span class="term">oxygen (氧气)</span>, and <span class="term">heat (热能)</span>[cite: 3].</p>
+            ${svgFireTriangle()}
+            <div class="widget-card">
+              <h3>Widget 2: Fire Triangle &amp; Fire Extinguisher Simulator <span class="zh">燃烧三角与灭火器模拟器</span></h3>
+              <div class="filter-row">
+                ${Object.entries(FIRE_SCENARIOS).map(([k, v]) => `<button class="chip ${selectedFire === k ? "active" : ""}" data-fire="${k}">${v.label}</button>`).join("")}
+              </div>
+              <div class="filter-row">
+                ${[["water", "Water 水"], ["foam", "Foam 泡沫"], ["co2", "CO₂ 二氧化碳"], ["powder", "Dry Powder 干粉"], ["blanket", "Fire Blanket 灭火毯"]].map(([k, lbl]) => `<button class="chip ${selectedExtinguisher === k ? "active" : ""}" data-ext="${k}">${lbl}</button>`).join("")}
+              </div>
+              <div class="feedback" id="fire-lab-out"></div>
+            </div>
+            <table>
+              <thead><tr><th>Pollutant <span class="zh">污染物</span></th><th>Main Source</th><th>Effect</th></tr></thead>
+              <tbody>
+                <tr><td>SO₂ &amp; NO₂</td><td>Fossil fuel burning, factories</td><td>Acid rain, respiratory irritation[cite: 3]</td></tr>
+                <tr><td>CO &amp; Lead</td><td>Vehicle exhaust</td><td>Toxicity, reduced O₂ transport, neurological harm[cite: 3]</td></tr>
+                <tr><td>CFCs</td><td>Old aerosols, cooling units</td><td>Ozone layer thinning[cite: 3]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+        renderGasLabOutput();
+        renderFireLabOutput();
+      }
+
+      function recordMistake(itemId, prompt, correctAnswer) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === itemId)) {
+          state.mistakes.unshift({ id: itemId, prompt, correctAnswer, ts: Date.now() });
+          saveState();
+        }
+      }
+
+      function renderQuiz() {
+        const el = document.getElementById("panel-quiz");
+        const filters = [
+          ["ALL", "All (40)"],
+          ["7.1a", "7.1a Composition & Uses"],
+          ["7.1b", "7.1b Cycles"],
+          ["7.2", "7.2 Combustion"],
+          ["7.3a", "7.3a Pollutants"],
+          ["7.3b", "7.3b Prevention"]
+        ];
+        const item = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const saved = state.quizAnswers[item.id];
+
+        let body = "";
+        if (item.type === "fill") {
+          body = `<div class="row-flex" style="justify-content:flex-start; margin-top:8px;">
+            <input type="text" id="quiz-fill-input" placeholder="Type answer..." value="${saved ? (saved.userText || "") : ""}" />
+            <button class="btn primary" id="quiz-fill-submit">Check Answer</button>
+          </div>`;
+        } else {
+          body = item.opts.map((opt, idx) => {
+            let cls = "option-btn";
+            if (saved) {
+              if (idx === item.ans) cls += " correct";
+              else if (idx === saved.choice && !saved.correct) cls += " wrong";
+            }
+            return `<button class="${cls}" data-quiz-opt="${idx}">${opt}</button>`;
+          }).join("");
+        }
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Quiz Mode <span class="zh">测验</span> — Question ${quizCursor + 1} of ${quizQueue.length}</h2>
+              <button class="btn primary" id="start-rand-5">Randomized 5-Q <span class="zh">随机5题</span></button>
+            </div>
+            <div class="filter-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-card">
+              <div style="font-size:12.5px; color:var(--muted);">${item.id} • ${item.type.toUpperCase()} • ${item.diff}</div>
+              <h3>${item.q} <span class="zh">(${item.zh})</span></h3>
+              ${body}
+              ${saved ? `<div class="feedback"><strong>${saved.correct ? "Correct! (+5 pts)" : "Incorrect"}</strong> — ${item.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:12px;">
+                <button class="btn" id="quiz-prev" ${quizCursor === 0 ? "disabled" : ""}>Previous</button>
+                <button class="btn primary" id="quiz-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Next</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderWordProblems() {
+        const el = document.getElementById("panel-word");
+        const wp = WORD_PROBLEMS[wordIndex];
+        const hintLevel = wordHints[wp.id] || 0;
+        const showScheme = Boolean(wordSchemeOpen[wp.id]);
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Word Problems <span class="zh">应用题</span> — ${wp.num} / 20</h2>
+              <select id="wp-select">
+                ${WORD_PROBLEMS.map((w, i) => `<option value="${i}" ${i === wordIndex ? "selected" : ""}>#${w.num}: ${w.title} (${w.diff})</option>`).join("")}
+              </select>
+            </div>
+            <p><strong>${wp.title}</strong> <span class="zh">(${wp.zh})</span> • <em>${wp.diff}</em> • <strong>${wp.marks} Marks</strong></p>
+            <p class="feedback">${wp.stimulus}</p>
+            <div class="subq"><strong>(a)</strong> ${wp.a}</div>
+            <div class="subq"><strong>(b)</strong> ${wp.b}</div>
+            <div class="subq"><strong>(c)</strong> ${wp.c}</div>
+            <div class="row-flex" style="margin-top:10px; justify-content:flex-start;">
+              <button class="btn primary" id="wp-hint-btn">Show Next Hint (+1 Step)</button>
+              <button class="btn" id="wp-scheme-btn">Marking Scheme <span class="zh">评分标准</span></button>
+              <button class="btn" id="wp-complete-btn">Mark Completed (+10 pts)</button>
+            </div>
+            ${hintLevel > 0 ? `<div class="feedback"><strong>Hints (${hintLevel}/3):</strong><ul>${wp.hints.slice(0, hintLevel).map((h) => `<li>${h}</li>`).join("")}</ul></div>` : ""}
+            ${showScheme ? `<div class="mark-box"><strong>Marking Scheme <span class="zh">评分标准</span>:</strong><ul>${wp.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderMistakes() {
+        const el = document.getElementById("panel-mistakes");
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mistakes Notebook <span class="zh">错题本</span></h2>
+              <button class="btn danger" id="clear-mistakes-btn">Clear All <span class="zh">清空错题</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? "<p>No missed questions recorded yet.</p>"
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><em>Answer: ${m.correctAnswer}</em></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderStickers() {
+        checkBadges();
+        const el = document.getElementById("panel-stickers");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Streaks &amp; Stickers <span class="zh">贴纸</span></h2>
+            <p>Streak: <strong>${state.streak} day(s)</strong> • Word Problems Completed: <strong>${state.completedWord.length} / 20</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "" : "locked"}">
+                  <div style="font-size:28px;">${ok ? "🏆" : "🔒"}</div>
+                  <strong>${b.name}</strong> <span class="zh">(${b.zh})</span>
+                  <p style="margin:6px 0 0; font-size:13px;">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        const el = document.getElementById("panel-settings");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Settings <span class="zh">设置</span></h2>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} /> Show Chinese <span class="zh">[中文]</span> hints &amp; labels</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-auto-err" ${state.autoSaveMistakes ? "checked" : ""} /> Auto-save wrong answers to Mistakes Notebook</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} /> Large text size</label>
+            <label style="display:block; margin:10px 0;"><input type="checkbox" id="opt-dark" ${state.darkMode ? "checked" : ""} /> Dark mode</label>
+            <button class="btn danger" id="open-reset-modal" style="margin-top:12px;">Reset All Progress <span class="zh">重置进度</span></button>
+          </div>
+        `;
+      }
+
+      function initApp() {
+        updateHeader();
+        renderSummary();
+        renderQuiz();
+        renderWordProblems();
+        renderMistakes();
+        renderStickers();
+        renderSettings();
+
+        document.getElementById("tab-nav").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "wp-select") { wordIndex = Number(e.target.value); renderWordProblems(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-auto-err") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-dark") { state.darkMode = e.target.checked; saveState(); updateHeader(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          const gas = e.target.closest("[data-gas]");
+          if (gas) { selectedGasJar = gas.dataset.gas; renderSummary(); return; }
+          const fire = e.target.closest("[data-fire]");
+          if (fire) { selectedFire = fire.dataset.fire; renderSummary(); return; }
+          const ext = e.target.closest("[data-ext]");
+          if (ext) { selectedExtinguisher = ext.dataset.ext; renderSummary(); return; }
+
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.subtopic === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "start-rand-5") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-quiz-opt]");
+          if (qOpt) {
+            const item = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.quizOpt);
+            const correct = choice === item.ans;
+            if (!state.quizAnswers[item.id] && correct) state.score += 5;
+            if (!correct) recordMistake(item.id, item.q, item.opts[item.ans]);
+            state.quizAnswers[item.id] = { choice, correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz();
+            return;
+          }
+          if (e.target.id === "quiz-fill-submit") {
+            const inp = document.getElementById("quiz-fill-input");
+            const item = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const val = (inp ? inp.value : "").trim().toLowerCase();
+            const alts = [item.ans.toLowerCase()].concat((item.alt || []).map((a) => a.toLowerCase()));
+            const correct = alts.includes(val);
+            if (!state.quizAnswers[item.id] && correct) state.score += 5;
+            if (!correct) recordMistake(item.id, item.q, item.ans);
+            state.quizAnswers[item.id] = { userText: inp ? inp.value : "", correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz();
+            return;
+          }
+          if (e.target.id === "quiz-prev" && quizCursor > 0) { quizCursor -= 1; renderQuiz(); }
+          if (e.target.id === "quiz-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderQuiz(); }
+
+          if (e.target.id === "wp-hint-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            wordHints[wp.id] = Math.min(3, (wordHints[wp.id] || 0) + 1);
+            renderWordProblems();
+          }
+          if (e.target.id === "wp-scheme-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            wordSchemeOpen[wp.id] = !wordSchemeOpen[wp.id];
+            renderWordProblems();
+          }
+          if (e.target.id === "wp-complete-btn") {
+            const wp = WORD_PROBLEMS[wordIndex];
+            if (!state.completedWord.includes(wp.id)) {
+              state.completedWord.push(wp.id);
+              state.score += 10;
+              saveState(); checkBadges(); updateHeader();
+            }
+            renderWordProblems();
+          }
+          if (e.target.id === "clear-mistakes-btn") { state.mistakes = []; saveState(); updateHeader(); renderMistakes(); }
+          if (e.target.id === "open-reset-modal") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "cancel-reset-btn") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "confirm-reset-btn") {
+            state = defaultState();
+            saveState();
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHeader(); renderQuiz(); renderWordProblems(); renderMistakes(); renderStickers(); renderSettings();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
