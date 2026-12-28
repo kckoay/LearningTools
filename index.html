@@ -204,6 +204,86 @@
   <script>
     const STUDY_DATA = {
       "Form 1": {
+        "Mathematics": [
+          {
+            ch: "Chapter 1",
+            title: "Rational Numbers",
+            zh: "有理数",
+            path: "Form 1 Mathematics/chapter_1_rational_numbers_study_app.html"
+          },
+          {
+            ch: "Chapter 2",
+            title: "Factors and Multiples",
+            zh: "因数与倍数",
+            path: "Form 1 Mathematics/chapter_2_factors_and_multiples_study_app.html"
+          },
+          {
+            ch: "Chapter 3",
+            title: "Squares, Square Roots, Cubes and Cube Roots",
+            zh: "平方、平方根、立方与立方根",
+            path: "Form 1 Mathematics/chapter_3_squares_square_roots_cubes_and_cube_roots_study_app.html"
+          },
+          {
+            ch: "Chapter 4",
+            title: "Ratios, Rates and Proportions",
+            zh: "比、率与比例",
+            path: "Form 1 Mathematics/chapter_4_ratios_rates_and_proportions_study_app.html"
+          },
+          {
+            ch: "Chapter 5",
+            title: "Algebraic Expressions",
+            zh: "代数式",
+            path: "Form 1 Mathematics/chapter_5_algebraic_expressions_study_app.html"
+          },
+          {
+            ch: "Chapter 6",
+            title: "Linear Equations",
+            zh: "线性方程",
+            path: "Form 1 Mathematics/chapter_6_linear_equations_study_app.html"
+          },
+          {
+            ch: "Chapter 7",
+            title: "Linear Inequalities",
+            zh: "线性不等式",
+            path: "Form 1 Mathematics/chapter_7_linear_inequalities_study_app.html"
+          },
+          {
+            ch: "Chapter 8",
+            title: "Lines and Angles",
+            zh: "线与角",
+            path: "Form 1 Mathematics/form_1_maths_chapter_8_lines_and_angles.html"
+          },
+          {
+            ch: "Chapter 9",
+            title: "Basic Polygons",
+            zh: "基本多边形",
+            path: "Form 1 Mathematics/form_1_maths_chapter_9_basic_polygons.html"
+          },
+          {
+            ch: "Chapter 10",
+            title: "Perimeter and Area",
+            zh: "周长与面积",
+            path: "Form 1 Mathematics/form_1_maths_chapter_10_perimeter_and_area.html"
+          },
+          {
+            ch: "Chapter 11",
+            title: "Introduction of Set",
+            zh: "集合简介",
+            path: "Form 1 Mathematics/form_1_maths_chapter_11_introduction_of_set.html"
+          },
+          {
+            ch: "Chapter 12",
+            title: "Data Handling",
+            zh: "数据处理",
+            path: "Form 1 Mathematics/form_1_maths_chapter_12_data_handling.html"
+          },
+          {
+            ch: "Chapter 13",
+            title: "The Pythagoras' Theorem",
+            zh: "毕达哥拉斯定理（勾股定理）",
+            path: "Form 1 Mathematics/form_1_maths_chapter_13_the_pythagoras_theorem.html"
+          }
+        ],
         "Science": [
           {
             ch: "Chapter 1",
@@ -259,14 +339,6 @@
             zh: "地球",
             path: "Form 1 Science/kssm_science_f1_ch9_study_app.html"
           }
-        ],
-        "Mathematics": [
-          {
-            ch: "Chapter 1",
-            title: "Rational Numbers (Add your Maths files here)",
-            zh: "有理数",
-            path: "#"
-          }
         ]
       }
     };
@@ -313,7 +385,7 @@
       chapters.forEach(item => {
         const card = document.createElement("a");
         card.className = "chapter-card";
-        card.href = item.path === "#" ? "#" : encodeURI(item.path);
+        card.href = encodeURI(item.path);
         card.innerHTML = `
           <div>
             <span class="ch-num">${item.ch}</span>
