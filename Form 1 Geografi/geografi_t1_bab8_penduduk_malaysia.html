@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 8: Penduduk di Malaysia 马来西亚人口 — KSSM Geografi Tingkatan 1</title>
+<style>
+  :root {
+    --bg: #f1f7f6;
+    --surface: #ffffff;
+    --surface-alt: #e8f3f1;
+    --ink: #0f2924;
+    --muted: #4b6862;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --padat: #dc2626;
+    --padat-bg: #fee2e2;
+    --sederhana: #d97706;
+    --sederhana-bg: #fef3c7;
+    --jarang: #15803d;
+    --jarang-bg: #dcfce7;
+    --info: #0284c7;
+    --info-bg: #e0f2fe;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --border: #c5ded9;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
+    --font-scale: 1;
+  }
+  body.large-text { --font-scale: 1.15; }
+  body.hide-zh .zh-text { display: none !important; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 14px 18px 10px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+  }
+  .header-top {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-block h1 { margin: 0; font-size: calc(1.35rem * var(--font-scale)); font-weight: 800; }
+  .title-block p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); color: #dbeafe; }
+  .counters { display: flex; gap: 10px; align-items: center; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: calc(0.88rem * var(--font-scale));
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  nav.tabs {
+    max-width: 1120px;
+    margin: 10px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #eff6ff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: calc(0.85rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: #fff; color: var(--primary-dark); border-color: #fff; }
+  main.container { max-width: 1120px; margin: 20px auto 48px; padding: 0 16px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: calc(1.2rem * var(--font-scale));
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 6px;
+  }
+  .zh-note { color: var(--muted); font-weight: 600; }
+  .formula-box {
+    background: var(--info-bg);
+    border: 1.5px solid #7dd3fc;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    text-align: center;
+    font-weight: 700;
+    color: #0c4a6e;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+  .info-box { background: var(--surface-alt); border-left: 4px solid var(--primary); border-radius: 10px; padding: 12px 14px; }
+  .info-box strong { color: var(--primary-dark); display: block; margin-bottom: 4px; }
+  table.compare-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: calc(0.9rem * var(--font-scale)); }
+  table.compare-table th, table.compare-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  table.compare-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+  .svg-frame { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin: 12px 0; text-align: center; overflow-x: auto; }
+  .svg-frame svg { max-width: 100%; height: auto; }
+  .widget-box { background: #f0f9ff; border: 2px solid #93c5fd; border-radius: var(--radius); padding: 16px; margin: 16px 0; }
+  .widget-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .widget-badge { background: #1d4ed8; color: #fff; font-size: calc(0.76rem * var(--font-scale)); font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .pill-btn {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: calc(0.84rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn { background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 9px 15px; font-size: calc(0.88rem * var(--font-scale)); font-weight: 700; cursor: pointer; }
+  .btn-secondary { background: var(--surface); color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-accent { background: var(--sederhana); color: #fff; }
+  .btn-danger { background: var(--err); color: #fff; }
+  .marker-dot { cursor: pointer; }
+  .marker-dot:hover { opacity: 0.8; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+  .calc-grid input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: calc(0.92rem * var(--font-scale)); }
+  .quiz-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0 16px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #1d4ed8); width: 0%; }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .tag { background: var(--primary-light); color: var(--primary-dark); font-size: calc(0.76rem * var(--font-scale)); font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+  .tag-diff-r { background: #dcfce7; color: #166534; }
+  .tag-diff-s { background: #fef3c7; color: #92400e; }
+  .tag-diff-t { background: #fee2e2; color: #991b1b; }
+  .option-list { display: grid; gap: 9px; margin: 12px 0; }
+  .option-btn { text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: calc(0.92rem * var(--font-scale)); color: var(--ink); cursor: pointer; }
+  .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+  .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; font-weight: 700; }
+  .feedback-box { border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback-ok { background: var(--ok-bg); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--err-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .hint-list { margin: 8px 0 0; padding-left: 20px; }
+  .hint-list li { margin-bottom: 5px; background: var(--sederhana-bg); padding: 6px 10px; border-radius: 8px; }
+  .scheme-box { background: #f8fafc; border: 1px dashed var(--primary); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+  .subq-block { background: var(--surface-alt); border-radius: 10px; padding: 12px; margin-top: 10px; }
+  .subq-block input, .match-item select, .opb-row input[type="text"] { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: calc(0.9rem * var(--font-scale)); margin-top: 6px; background: #fff; }
+  .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+  .match-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .badge-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; background: var(--surface); }
+  .badge-card.unlocked { border-color: var(--primary); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+  .badge-card.locked { opacity: 0.58; filter: grayscale(0.75); }
+  .setting-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { background: #fff; border-radius: 16px; padding: 22px; max-width: 420px; width: 100%; }
+  .nav-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="title-block">
+      <h1>Bab 8: Penduduk di Malaysia 马来西亚人口</h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa 双语互动复习</p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="hdrStreak">1</span> <span class="zh-text">连续天数</span></div>
+      <div class="counter-pill">⭐ <span id="hdrScore">0</span> <span class="zh-text">分数</span></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh-text">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh-text">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh-text">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh-text">(错题本)</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh-text">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh-text">(设置)</span></button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: RINGKASAN -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <div class="card">
+      <h2>8.1 Taburan Penduduk di Malaysia <span class="zh-note zh-text">(马来西亚人口分布)</span></h2>
+      <p>Taburan penduduk merujuk kepada sebaran penduduk di sesuatu kawasan di muka bumi yang <strong>tidak sekata</strong> <span class="zh-text">(分布不均)</span>.</p>
+      <div class="formula-box">
+        Kepadatan Penduduk <span class="zh-text">(人口密度)</span> = Jumlah Penduduk (orang) ÷ Keluasan Kawasan (km²)
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Kategori <span class="zh-text">(类别)</span></th>
+            <th>Kepadatan <span class="zh-text">(密度)</span></th>
+            <th>Ciri Kawasan &amp; Contoh <span class="zh-text">(特征与例子)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--padat);">Padat 稠密</strong></td>
+            <td>&gt; 200 orang/km²</td>
+            <td>Tanah pamah rata, bandar utama, perindustrian &amp; pertanian padi: Lembah Klang (KL, PJ, Shah Alam), George Town, Ipoh, Johor Bahru, Seremban, Bandaraya Melaka, Kuching, Kota Kinabalu, Dataran Kedah–Perlis &amp; Dataran Kelantan.</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--sederhana);">Sederhana 中等</strong></td>
+            <td>50 – 200 orang/km²</td>
+            <td>Pertanian getah &amp; kelapa sawit (FELDA), kaki bukit beralun &amp; pesisir pantai: Segamat, Kluang, Temerloh, Jengka, Tumpat, Dungun, Tawau, Sandakan, Sibu &amp; Miri.</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--jarang);">Jarang 稀疏</strong></td>
+            <td>&lt; 50 orang/km²</td>
+            <td>Pedalaman bergunung-ganang, hutan tebal &amp; paya: Banjaran Titiwangsa, Banjaran Crocker, Banjaran Tama Abu, Kapit, Belaga, Tasik Banding, Kuala Tahan &amp; Tasik Chini.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div><strong>Widget 1: Peta Interaktif Taburan Penduduk &amp; Kalkulator Kepadatan</strong> <span class="zh-note zh-text">(人口分布互动地图与人口密度计算器)</span></div>
+          <span class="widget-badge">Interaktif 互动</span>
+        </div>
+        <div class="pill-row" id="mapLayerBtns">
+          <button class="pill-btn active" data-mlayer="all">Semua 全部</button>
+          <button class="pill-btn" data-mlayer="padat">Padat (&gt;200)</button>
+          <button class="pill-btn" data-mlayer="sederhana">Sederhana (50–200)</button>
+          <button class="pill-btn" data-mlayer="jarang">Jarang (&lt;50)</button>
+        </div>
+        <div class="svg-frame">
+          <svg id="popMapSvg" viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="Peta Taburan Penduduk Malaysia">
+            <rect x="0" y="0" width="640" height="250" rx="10" fill="#e0f2fe"/>
+            <path d="M95 45 L145 55 L178 125 L208 188 L188 205 L142 152 L112 95 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <path d="M315 178 L420 135 L465 112 L490 128 L435 178 L345 208 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <path d="M465 112 L515 58 L572 78 L555 128 L490 128 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <text x="275" y="130" fill="#0369a1" font-size="11" font-weight="700">Laut China Selatan</text>
+            <g id="mapMarkers"></g>
+          </svg>
+        </div>
+        <div id="mapDetail" class="info-box" style="margin-bottom:12px;">Klik penanda pada peta untuk melihat kategori kepadatan dan ciri kawasan.</div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <strong>Kalkulator Kepadatan Penduduk <span class="zh-text">(人口密度计算器)</span></strong>
+          <div class="calc-grid">
+            <div><label>Jumlah Penduduk (orang)</label><input type="number" id="calcPop" value="180000" min="0"></div>
+            <div><label>Keluasan Kawasan (km²)</label><input type="number" id="calcArea" value="600" min="1"></div>
+          </div>
+          <button class="btn" id="btnCalcDensity">Kira Kepadatan <span class="zh-text">(计算)</span></button>
+          <div id="calcResult" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>8.2 Faktor-faktor yang Mempengaruhi Taburan Penduduk <span class="zh-note zh-text">(影响人口分布的因素)</span></h2>
+      <div class="grid-2">
+        <div class="info-box"><strong>1. Faktor Fizikal <span class="zh-text">(自然因素)</span></strong>Tanah pamah rata (padat) vs tanah tinggi curam (jarang). Tanih aluvium (冲积土 — padi) vs laterit (红壤 — getah/sawit). Saliran membekalkan air & pengangkutan.</div>
+        <div class="info-box"><strong>2. Faktor Ekonomi <span class="zh-text">(经济因素)</span></strong>Perindustrian (Lembah Klang, Bayan Lepas, Pasir Gudang), pertanian FELDA (Jengka, Sahabat), perlombongan (Kerteh, Miri, Bintulu) & pelancongan (Langkawi).</div>
+        <div class="info-box"><strong>3. Faktor Sosial <span class="zh-text">(社会因素)</span></strong>Infrastruktur lengkap (air, elektrik, lebuh raya, LRT/MRT, hospital) dan pendidikan tinggi (UKM Bangi, UUM Sintok, UTM Skudai, UPSI Tanjung Malim).</div>
+        <div class="info-box"><strong>4. Faktor Dasar Kerajaan <span class="zh-text">(政府政策因素)</span></strong>Putrajaya (pusat pentadbiran), zon perindustrian bebas (FTZ), FELDA, serta pewartaan hutan simpan/taman negara (Taman Negara Pahang, Royal Belum) yang berpenduduk jarang.</div>
+      </div>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div><strong>Widget 2: Simulator Analisis Faktor Taburan Penduduk</strong> <span class="zh-note zh-text">(人口分布因素分析模拟器)</span></div>
+          <span class="widget-badge">Simulator 模拟</span>
+        </div>
+        <div class="pill-row" id="factorLocBtns">
+          <button class="pill-btn active" data-loc="klang">Lembah Klang</button>
+          <button class="pill-btn" data-loc="kedah">Dataran Kedah–Perlis</button>
+          <button class="pill-btn" data-loc="taman">Taman Negara Pahang</button>
+          <button class="pill-btn" data-loc="jengka">FELDA Jengka</button>
+          <button class="pill-btn" data-loc="kerteh">Kerteh &amp; Bintulu</button>
+        </div>
+        <div id="factorPrompt" class="info-box" style="margin-bottom:10px;"></div>
+        <div class="pill-row" id="factorChoices"></div>
+        <div id="factorFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Mod Kuiz <span class="zh-note zh-text">(测验 — 40 Soalan OAP &amp; OPB)</span></h2>
+          <div id="quizProgressText" class="zh-note">Soalan 1 daripada 40</div>
+        </div>
+        <button class="btn btn-accent" id="btnRandom5">Mula Sesi Rawak 5 Soalan <span class="zh-text">(随机5题)</span></button>
+      </div>
+      <div class="pill-row" id="quizFilterRow">
+        <button class="pill-btn active" data-filter="all">Semua (40)</button>
+        <button class="pill-btn" data-filter="8.1a">8.1a Padat &amp; Sederhana</button>
+        <button class="pill-btn" data-filter="8.1b">8.1b Jarang &amp; Kepadatan</button>
+        <button class="pill-btn" data-filter="8.2a">8.2a Fizikal &amp; Ekonomi</button>
+        <button class="pill-btn" data-filter="8.2b">8.2b Sosial &amp; Dasar Kerajaan</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="quizProgressBar"></div></div>
+      <div id="quizContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="quizPrev">← Sebelumnya</button>
+        <button class="btn" id="quizNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Soalan Subjektif / KBAT <span class="zh-note zh-text">(应用题 — 20 Soalan Nisbah 5:3:2)</span></h2>
+          <div id="subProgressText" class="zh-note">Soalan 1 daripada 20</div>
+        </div>
+        <div class="pill-row" id="subDiffRow">
+          <button class="pill-btn active" data-diff="all">Semua (20)</button>
+          <button class="pill-btn" data-diff="R">Rendah (10)</button>
+          <button class="pill-btn" data-diff="S">Sederhana (6)</button>
+          <button class="pill-btn" data-diff="T">Tinggi / KBAT (4)</button>
+        </div>
+      </div>
+      <div id="subContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="subPrev">← Sebelumnya</button>
+        <button class="btn" id="subNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Buku Kesilapan <span class="zh-note zh-text">(错题本)</span></h2>
+          <div class="zh-note">Rekod automatik jawapan salah untuk ulang kaji dan cuba semula.</div>
+        </div>
+        <button class="btn btn-danger" id="btnClearMistakes">Padam Semua <span class="zh-text">(清空错题)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh-note zh-text">(贴纸与成就徽章)</span></h2>
+      <p id="achievementSummary"></p>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh-note zh-text">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Papar Terjemahan 华语 [中文]</strong><div class="zh-note">Tunjukkan istilah dwibahasa Bahasa Melayu + 华语.</div></div>
+        <input type="checkbox" id="toggleZh" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><div class="zh-note">自动将错题存入错题本。</div></div>
+        <input type="checkbox" id="toggleAutoSave" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div><strong>Saiz Teks <span class="zh-text">(字体大小)</span></strong><div class="zh-note">Pilih Biasa atau Besar.</div></div>
+        <div class="pill-row" style="margin:0;">
+          <button class="pill-btn active" id="fontNormal">Biasa</button>
+          <button class="pill-btn" id="fontLarge">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border:none;">
+        <div><strong>Set Semula Semua Kemajuan <span class="zh-text">(重置进度)</span></strong><div class="zh-note">Padam skor, buku kesilapan dan lencana.</div></div>
+        <button class="btn btn-danger" id="btnOpenReset">Set Semula <span class="zh-text">(重置)</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 style="margin-top:0;">Sahkan Set Semula <span class="zh-text">(确认重置)</span></h3>
+    <p>Adakah anda pasti mahu memadamkan semua skor, rekod Buku Kesilapan dan lencana pencapaian?</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-secondary" id="btnCancelReset">Batal <span class="zh-text">(取消)</span></button>
+      <button class="btn btn-danger" id="btnConfirmReset">Ya, Padam Semua <span class="zh-text">(确认清空)</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'kssm_geo_t1_bab8_state_v1';
+  const defaultState = { streak: 1, score: 0, showZh: true, autoSaveMistakes: true, largeText: false, answeredQuiz: {}, mistakes: [], completedSub: [], unlockedBadges: [] };
+  let state = loadState();
+  function loadState() {
+    try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState); }
+    catch (e) { return Object.assign({}, defaultState); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateHeader(); checkBadges();
+  }
+  function updateHeader() {
+    document.getElementById('hdrStreak').textContent = state.streak;
+    document.getElementById('hdrScore').textContent = state.score;
+    document.body.classList.toggle('hide-zh', !state.showZh);
+    document.body.classList.toggle('large-text', !!state.largeText);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'kesilapan') renderMistakes();
+      if (btn.dataset.tab === 'pelekat') renderBadges();
+    });
+  });
+
+  // Widget 1: Population Map + Density Calculator
+  const markers = [
+    { x: 138, y: 122, type: 'padat', color: '#dc2626', label: 'Lembah Klang', info: '<strong>Lembah Klang (Padat &gt;200):</strong> Kuala Lumpur, Petaling Jaya & Shah Alam — pusat perindustrian, perdagangan & pentadbiran.' },
+    { x: 108, y: 78, type: 'padat', color: '#dc2626', label: 'George Town', info: '<strong>George Town & Bayan Lepas (Padat &gt;200):</strong> Pusat pelabuhan, perindustrian & perniagaan di Pulau Pinang.' },
+    { x: 106, y: 58, type: 'padat', color: '#dc2626', label: 'Dataran Kedah-Perlis', info: '<strong>Dataran Kedah-Perlis (Padat &gt;200):</strong> Tanih aluvium subur untuk tanaman padi.' },
+    { x: 342, y: 186, type: 'padat', color: '#dc2626', label: 'Kuching', info: '<strong>Kuching (Padat &gt;200):</strong> Ibu negeri Sarawak; pusat pentadbiran & perkhidmatan.' },
+    { x: 505, y: 76, type: 'padat', color: '#dc2626', label: 'Kota Kinabalu', info: '<strong>Kota Kinabalu (Padat &gt;200):</strong> Ibu negeri Sabah; tanah pamah pantai barat.' },
+    { x: 175, y: 158, type: 'sederhana', color: '#d97706', label: 'Segamat / Kluang', info: '<strong>Segamat & Kluang (Sederhana 50–200):</strong> Pertanian getah & kelapa sawit.' },
+    { x: 152, y: 105, type: 'sederhana', color: '#d97706', label: 'FELDA Jengka', info: '<strong>FELDA Jengka (Sederhana 50–200):</strong> Rancangan kemajuan tanah persekutuan.' },
+    { x: 425, y: 145, type: 'sederhana', color: '#d97706', label: 'Miri', info: '<strong>Miri (Sederhana 50–200):</strong> Perlombongan petroleum & gas asli.' },
+    { x: 155, y: 88, type: 'jarang', color: '#15803d', label: 'Banjaran Titiwangsa', info: '<strong>Banjaran Titiwangsa / Kuala Tahan (Jarang &lt;50):</strong> Tanah tinggi, hutan tebal & Taman Negara.' },
+    { x: 405, y: 168, type: 'jarang', color: '#15803d', label: 'Kapit / Belaga', info: '<strong>Kapit & Belaga (Jarang &lt;50):</strong> Pedalaman Sarawak bergunung-ganang & kurang jaringan pengangkutan.' }
+  ];
+  function renderMarkers(filter) {
+    const g = document.getElementById('mapMarkers');
+    const list = filter === 'all' ? markers : markers.filter(m => m.type === filter);
+    g.innerHTML = list.map(m => `<g class="marker-dot" data-idx="${markers.indexOf(m)}">
+      <circle cx="${m.x}" cy="${m.y}" r="8" fill="${m.color}" stroke="#fff" stroke-width="2"/><title>${m.label}</title></g>`).join('');
+    g.querySelectorAll('.marker-dot').forEach(el => {
+      el.addEventListener('click', () => { document.getElementById('mapDetail').innerHTML = markers[Number(el.dataset.idx)].info; });
+    });
+  }
+  document.querySelectorAll('#mapLayerBtns .pill-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#mapLayerBtns .pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderMarkers(b.dataset.mlayer);
+    });
+  });
+  renderMarkers('all');
+
+  document.getElementById('btnCalcDensity').addEventListener('click', () => {
+    const p = Number(document.getElementById('calcPop').value || 0);
+    const a = Number(document.getElementById('calcArea').value || 0);
+    if (a <= 0) { document.getElementById('calcResult').innerHTML = '<div class="feedback-box feedback-err">Keluasan mesti lebih daripada 0 km².</div>'; return; }
+    const d = p / a;
+    const cat = d > 200 ? ['Berpenduduk Padat (人口稠密区)', 'feedback-err'] : (d >= 50 ? ['Berpenduduk Sederhana (人口中等区)', 'hint-list'] : ['Berpenduduk Jarang (人口稀疏区)', 'feedback-ok']);
+    document.getElementById('calcResult').innerHTML = `<div class="feedback-box ${cat[1]}"><strong>Kepadatan = ${d.toFixed(1)} orang/km²</strong> → Kategori: <strong>${cat[0]}</strong></div>`;
+  });
+
+  // Widget 2: Factor Analysis Simulator
+  const factorLocs = {
+    klang: { q: 'Lokasi: <strong>Lembah Klang (Padat)</strong> — Apakah faktor utama penarikan penduduk?', opts: ['Perindustrian, perdagangan & infrastruktur lengkap', 'Hutan simpan & taman negara', 'Tanih gambut berpaya'], ans: 0, exp: 'Tanah pamah rata + industri + LRT/MRT + universiti menjadikan Lembah Klang paling padat.' },
+    kedah: { q: 'Lokasi: <strong>Dataran Kedah–Perlis (Padat)</strong> — Apakah faktor fizikal utama?', opts: ['Tanah tinggi bercerun curam', 'Tanih aluvium subur untuk padi', 'Perlombongan petroleum'], ans: 1, exp: 'Tanih aluvium yang subur dan rata sesuai untuk penanaman padi.' },
+    taman: { q: 'Lokasi: <strong>Taman Negara Pahang (Jarang)</strong> — Mengapakah berpenduduk jarang?', opts: ['Zon perindustrian bebas', 'Dasar kerajaan mewartakan hutan simpan & tanah tinggi', 'Pelabuhan antarabangsa'], ans: 1, exp: 'Pewartaan hutan simpan/taman negara serta bentuk muka bumi bergunung mengehadkan petempatan.' },
+    jengka: { q: 'Lokasi: <strong>FELDA Jengka (Sederhana)</strong> — Faktor penggerak utama ialah:', opts: ['Rancangan kemajuan tanah (FELDA) — kelapa sawit & getah', 'Pusat kewangan antarabangsa', 'Banjaran gunung lipat'], ans: 0, exp: 'Dasar kerajaan membuka tanah rancangan pertanian mewujudkan kawasan sederhana padat.' },
+    kerteh: { q: 'Lokasi: <strong>Kerteh & Bintulu (Sederhana/Padat)</strong> — Faktor ekonomi utama ialah:', opts: ['Perlombongan petroleum & gas asli', 'Penanaman teh hawa sederhana', 'Hutan simpan kekal'], ans: 0, exp: 'Industri petroleum dan gas asli menawarkan banyak peluang pekerjaan.' }
+  };
+  function renderFactorLoc(k) {
+    document.querySelectorAll('#factorLocBtns .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.loc === k));
+    const z = factorLocs[k];
+    document.getElementById('factorPrompt').innerHTML = z.q;
+    document.getElementById('factorFeedback').innerHTML = '';
+    const ch = document.getElementById('factorChoices');
+    ch.innerHTML = z.opts.map((o, i) => `<button class="btn btn-secondary" data-fi="${i}">${o}</button>`).join('');
+    ch.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+      const ok = Number(btn.dataset.fi) === z.ans;
+      document.getElementById('factorFeedback').innerHTML = `<div class="feedback-box ${ok ? 'feedback-ok' : 'feedback-err'}"><strong>${ok ? 'Tepat! 正确' : 'Cuba lagi 再试一次'}</strong> — ${z.exp}</div>`;
+    }));
+  }
+  document.querySelectorAll('#factorLocBtns .pill-btn').forEach(b => b.addEventListener('click', () => renderFactorLoc(b.dataset.loc)));
+  renderFactorLoc('klang');
+
+  // 40 Quiz Questions (25 OAP + 15 OPB)
+  const subtopicLabels = { '8.1a': '8.1a Padat & Sederhana', '8.1b': '8.1b Jarang & Kepadatan', '8.2a': '8.2a Fizikal & Ekonomi', '8.2b': '8.2b Sosial & Dasar Kerajaan' };
+  const oapBank = [
+    ['8.1a', 'Kawasan berpenduduk padat mempunyai kepadatan penduduk ___.', ['Kurang 50 orang/km²', '50–200 orang/km²', 'Melebihi 200 orang/km²', 'Tiada penduduk'], 2, 'Padat: > 200 orang/km².'],
+    ['8.1a', 'Antara berikut, kawasan manakah berpenduduk padat di Malaysia?', ['Kapit', 'Lembah Klang', 'Kuala Tahan', 'Belaga'], 1, 'Lembah Klang (KL, PJ, Shah Alam) ialah kawasan paling padat.'],
+    ['8.1a', 'Dataran Kedah–Perlis dan Dataran Kelantan berpenduduk padat kerana ___.', ['Perlombongan emas', 'Pertanian padi di tanih aluvium', 'Taman negara', 'Kawasan paya gambut'], 1, 'Tanah pamah aluvium subur untuk padi.'],
+    ['8.1a', 'Julat kepadatan bagi kawasan berpenduduk sederhana ialah ___.', ['< 50 orang/km²', '50–200 orang/km²', '> 200 orang/km²', '> 500 orang/km²'], 1, 'Sederhana: 50 hingga 200 orang/km².'],
+    ['8.1a', 'Contoh kawasan berpenduduk sederhana ialah ___.', ['Kuala Lumpur', 'FELDA Jengka dan Kluang', 'Banjaran Titiwangsa', 'Taman Negara'], 1, 'Kawasan pertanian FELDA berpenduduk sederhana.'],
+    ['8.1a', 'Ibu negeri Sarawak yang berpenduduk padat ialah ___.', ['Kuching', 'Kapit', 'Belaga', 'Mulu'], 0, 'Kuching ialah pusat pentadbiran dan bandar utama Sarawak.'],
+    ['8.1b', 'Formula kepadatan penduduk ialah ___.', ['Luas ÷ Jumlah Penduduk', 'Jumlah Penduduk ÷ Keluasan Kawasan', 'Jumlah Penduduk × Luas', 'Kadar Kelahiran − Kematian'], 1, 'Kepadatan = Jumlah Penduduk (orang) ÷ Keluasan (km²).'],
+    ['8.1b', 'Jika sebuah daerah mempunyai 20,000 orang dan luas 500 km², kepadatannya ialah ___.', ['20 orang/km²', '40 orang/km²', '100 orang/km²', '400 orang/km²'], 1, '20,000 ÷ 500 = 40 orang/km² (Jarang).'],
+    ['8.1b', 'Kawasan berpenduduk jarang mempunyai kepadatan ___.', ['Kurang daripada 50 orang/km²', '50–200 orang/km²', '200–500 orang/km²', 'Lebih daripada 500 orang/km²'], 0, 'Jarang: < 50 orang/km².'],
+    ['8.1b', 'Contoh kawasan berpenduduk jarang di Sarawak ialah ___.', ['Kuching', 'Sibu', 'Kapit dan Belaga', 'Miri'], 2, 'Pedalaman Sarawak bergunung-ganang & berhutan tebal.'],
+    ['8.1b', 'Taburan penduduk di Malaysia adalah ___.', ['Sekata di semua negeri', 'Tidak sekata', 'Padat di pedalaman sahaja', 'Jarang di pantai barat'], 1, 'Sebaran penduduk Malaysia tidak sekata.'],
+    ['8.1b', 'Kawasan paya sekitar Tasik Chini dan Tasik Bera tergolong sebagai kawasan ___.', ['Padat', 'Jarang', 'Megakota', 'Perindustrian bebas'], 1, 'Kawasan berpaya berpenduduk jarang.'],
+    ['8.2a', 'Tanih yang paling sesuai untuk penanaman padi di Dataran Kelantan ialah ___.', ['Tanih laterit', 'Tanih aluvium', 'Tanih pasir', 'Tanih gambut'], 1, 'Tanih aluvium (冲积土) sangat subur untuk padi.'],
+    ['8.2a', 'Tanih laterit sesuai untuk tanaman ___.', ['Padi sawah', 'Getah dan kelapa sawit', 'Sayur hawa sederhana', 'Lumut'], 1, 'Tanih laterit di kawasan beralun sesuai untuk getah & sawit.'],
+    ['8.2a', 'Kawasan perindustrian Bayan Lepas terletak di ___.', ['Johor', 'Pulau Pinang', 'Selangor', 'Melaka'], 1, 'Bayan Lepas, Pulau Pinang menarik banyak pekerja.'],
+    ['8.2a', 'Kerteh, Miri dan Bintulu berkembang maju akibat kegiatan ___.', ['Pelancongan gunung', 'Perlombongan petroleum dan gas asli', 'Penanaman padi', 'Hutan simpan'], 1, 'Industri petroleum dan gas asli.'],
+    ['8.2a', 'Mengapakah kawasan tanah tinggi seperti Banjaran Crocker berpenduduk jarang?', ['Suhu terlalu panas', 'Cerun curam, hutan tebal & darjah ketersampaian rendah', 'Terlalu banyak kilang', 'Berdekatan pelabuhan'], 1, 'Sukar membina jalan raya dan petempatan di kawasan curam.'],
+    ['8.2a', 'Kawasan perindustrian Pasir Gudang terletak di negeri ___.', ['Perak', 'Johor', 'Pahang', 'Kedah'], 1, 'Pasir Gudang, Johor.'],
+    ['8.2b', 'Pusat pengajian tinggi UKM terletak di ___.', ['Bangi, Selangor', 'Sintok, Kedah', 'Skudai, Johor', 'Tanjung Malim, Perak'], 0, 'UKM di Bangi (Selangor).'],
+    ['8.2b', 'UPSI yang memajukan faktor pendidikan terletak di ___.', ['Tanjung Malim, Perak', 'Bangi, Selangor', 'Kerteh, Terengganu', 'Putrajaya'], 0, 'Universiti Pendidikan Sultan Idris, Tanjung Malim.'],
+    ['8.2b', 'Perpindahan pusat pentadbiran persekutuan ke Putrajaya merupakan faktor ___.', ['Fizikal', 'Dasar kerajaan / governan', 'Pertanian', 'Perlombongan'], 1, 'Dasar kerajaan membuka bandar baharu.'],
+    ['8.2b', 'Pewartaan Hutan Simpan Royal Belum menjadikan kawasan itu ___.', ['Padat', 'Jarang penduduk', 'Pusat perindustrian', 'Pelabuhan utama'], 1, 'Langkah kelestarian alam mengehadkan petempatan.'],
+    ['8.2b', 'Antara berikut, contoh infrastruktur pengangkutan moden di bandar ialah ___.', ['LRT/MRT dan lebuh raya', 'Sawah padi', 'Hutan tebal', 'Paya gambut'], 0, 'Memudahkan mobiliti penduduk bandar.'],
+    ['8.2b', 'Pembukaan tanah rancangan FELDA Sahabat terletak di negeri ___.', ['Pahang', 'Sabah', 'Perlis', 'Melaka'], 1, 'FELDA Sahabat di Sabah.'],
+    ['8.2b', 'Faktor yang mendorong pelajar berhijrah ke Sintok dan Skudai ialah ___.', ['Perlombongan', 'Pendidikan tinggi (universiti)', 'Perikanan', 'Tanah tinggi'], 1, 'UUM Sintok & UTM Skudai ialah pusat pendidikan tinggi.']
+  ];
+  const quizQuestions = oapBank.map((item, idx) => ({
+    id: 'Q' + (idx + 1), type: 'OAP', subtopic: item[0], diff: idx % 5 === 4 ? 'T' : 'R',
+    prompt: item[1], options: item[2], answer: item[3], explanation: item[4],
+    hints: ['Kenal pasti kata kunci dalam ' + subtopicLabels[item[0]] + '.', 'Rujuk nota atau kalkulator di Tab Ringkasan.']
+  }));
+  const opbBank = [
+    ['8.1a', 'TF', 'Betul atau Salah: Taburan penduduk di Malaysia adalah sekata di semua negeri.', ['Betul', 'Salah'], 1, 'Taburan penduduk Malaysia tidak sekata.'],
+    ['8.1a', 'TF', 'Betul atau Salah: George Town dan Johor Bahru ialah kawasan berpenduduk padat.', ['Betul', 'Salah'], 0, 'Kedua-duanya bandar utama padat (>200 orang/km²).'],
+    ['8.1b', 'FILL', 'Lengkapkan: Daerah dengan 150,000 orang dan luas 500 km² mempunyai kepadatan ___ orang/km².', '300', '150,000 ÷ 500 = 300 orang/km².'],
+    ['8.1b', 'FILL', 'Lengkapkan: Kawasan kurang daripada 50 orang/km² dipanggil berpenduduk ___.', 'jarang', 'Jarang (<50 orang/km²).'],
+    ['8.1a', 'MATCH', 'Kelaskan lokasi mengikut kategori taburan penduduk:', [
+      { left: 'Lembah Klang', opts: ['Pilih...', 'Padat', 'Sederhana', 'Jarang'], ans: 'Padat' },
+      { left: 'FELDA Jengka', opts: ['Pilih...', 'Padat', 'Sederhana', 'Jarang'], ans: 'Sederhana' },
+      { left: 'Kapit (Sarawak)', opts: ['Pilih...', 'Padat', 'Sederhana', 'Jarang'], ans: 'Jarang' }
+    ], 'Lembah Klang (Padat), FELDA Jengka (Sederhana), Kapit (Jarang).'],
+    ['8.2a', 'MATCH', 'Padankan bandar dengan faktor ekonomi utamanya:', [
+      { left: 'Kerteh', opts: ['Pilih...', 'Perlombongan petroleum', 'Perindustrian elektronik', 'Pertanian padi'], ans: 'Perlombongan petroleum' },
+      { left: 'Bayan Lepas', opts: ['Pilih...', 'Perlombongan petroleum', 'Perindustrian elektronik', 'Pertanian padi'], ans: 'Perindustrian elektronik' }
+    ], 'Kerteh (petroleum); Bayan Lepas (perindustrian).'],
+    ['8.2b', 'MATCH', 'Padankan tempat dengan faktor utamanya:', [
+      { left: 'Putrajaya', opts: ['Pilih...', 'Dasar kerajaan', 'Pendidikan tinggi'], ans: 'Dasar kerajaan' },
+      { left: 'Bangi (UKM)', opts: ['Pilih...', 'Dasar kerajaan', 'Pendidikan tinggi'], ans: 'Pendidikan tinggi' }
+    ], 'Putrajaya (Dasar kerajaan); Bangi (Pendidikan tinggi).'],
+    ['8.2a', 'TF', 'Betul atau Salah: Tanih aluvium sesuai untuk penanaman getah dan kelapa sawit.', ['Betul', 'Salah'], 1, 'Tanih aluvium sesuai untuk padi; tanih laterit untuk getah/sawit.'],
+    ['8.2b', 'TF', 'Betul atau Salah: Taman Negara Pahang diwartakan untuk kelestarian alam dan berpenduduk jarang.', ['Betul', 'Salah'], 0, 'Pewartaan hutan simpan mengehadkan petempatan.'],
+    ['8.1b', 'FILL', 'Lengkapkan: 12,000 orang ÷ 100 km² = ___ orang/km².', '120', '120 orang/km² (Sederhana).'],
+    ['8.2a', 'TF', 'Betul atau Salah: Darjah ketersampaian yang rendah menyebabkan pedalaman Sarawak berpenduduk jarang.', ['Betul', 'Salah'], 0, 'Jalan raya terhad menyukarkan pembangunan.'],
+    ['8.2b', 'TF', 'Betul atau Salah: Putrajaya ialah Pusat Pentadbiran Kerajaan Persekutuan.', ['Betul', 'Salah'], 0, 'Berperanan sebagai pusat pentadbiran persekutuan.'],
+    ['8.1a', 'FILL', 'Lengkapkan: Kawasan berpenduduk padat melebihi ___ orang/km².', '200', 'Melebihi 200 orang/km².'],
+    ['8.2a', 'TF', 'Betul atau Salah: Miri dan Bintulu berkembang kerana industri perikanan semata-mata.', ['Betul', 'Salah'], 1, 'Miri dan Bintulu berkembang kerana petroleum & gas asli.'],
+    ['8.2b', 'FILL', 'Lengkapkan: Rancangan Tanah Persekutuan untuk pertanian dikenali sebagai ___.', 'FELDA', 'FELDA (Lembaga Kemajuan Tanah Persekutuan).']
+  ];
+  opbBank.forEach((item, idx) => {
+    quizQuestions.push({
+      id: 'Q' + (26 + idx), type: 'OPB', format: item[1], subtopic: item[0], diff: idx % 4 === 3 ? 'T' : 'S',
+      prompt: item[2], options: item[3], answer: item[4], explanation: item[5],
+      hints: ['Semak formula atau kategori dalam ' + subtopicLabels[item[0]] + '.']
+    });
+  });
+
+  // 20 Subjective / KBAT (10 R, 6 S, 4 T)
+  const subSeeds = [
+    ['R', '8.1a', 'Tiga Kategori Taburan', 'Namakan tiga kategori taburan penduduk di Malaysia berserta julat kepadatannya.', '3m', ['Padat, Sederhana, Jarang.'], 'Padat >200 (1m), Sederhana 50–200 (1m), Jarang <50 (1m).'],
+    ['R', '8.1b', 'Formula Kepadatan', 'Nyatakan formula untuk mengira kepadatan penduduk.', '2m', ['Jumlah penduduk dibahagi luas.'], 'Kepadatan = Jumlah Penduduk ÷ Keluasan Kawasan (km²) (2m).'],
+    ['R', '8.1a', 'Kawasan Padat', 'Senaraikan 3 kawasan berpenduduk padat di Malaysia.', '3m', ['KL, George Town, Johor Bahru.'], 'Mana-mana tiga bandar/dataran padat (3m).'],
+    ['R', '8.1a', 'Kawasan Sederhana', 'Senaraikan 2 contoh kawasan berpenduduk sederhana.', '2m', ['Segamat, Kluang, Jengka, Tumpat.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '8.1b', 'Kawasan Jarang', 'Senaraikan 2 contoh kawasan berpenduduk jarang.', '2m', ['Kapit, Belaga, Kuala Tahan.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '8.2a', 'Faktor Fizikal', 'Nyatakan 2 jenis tanih yang mempengaruhi pertanian dan taburan penduduk.', '2m', ['Aluvium dan laterit.'], 'Tanih aluvium (1m), tanih laterit (1m).'],
+    ['R', '8.2a', 'Bandar Petroleum', 'Namakan 2 bandar yang maju akibat perlombongan petroleum dan gas asli.', '2m', ['Kerteh, Miri, Bintulu.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '8.2b', 'Bandar Pendidikan', 'Namakan 2 lokasi pusat pengajian tinggi awam di Malaysia.', '2m', ['Bangi (UKM), Sintok (UUM), Tanjung Malim (UPSI).'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '8.2b', 'Dasar Kerajaan', 'Berikan 2 contoh bandar atau kawasan hasil dasar kerajaan.', '2m', ['Putrajaya, FELDA Jengka.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '8.2b', 'Hutan Simpan', 'Namakan 2 kawasan taman negara/hutan simpan yang berpenduduk jarang.', '2m', ['Taman Negara Pahang, Royal Belum.'], 'Mana-mana dua yang betul (2m).'],
+    ['S', '8.1b', 'Pengiraan Kepadatan KL vs Sarawak', 'Kuala Lumpur (1.8 juta, 243 km²) vs Sarawak (2.8 juta, 124,450 km²). Kira dan bandingkan kepadatannya.', '6m', ['Bahagikan penduduk dengan luas.'], 'KL ≈ 7,407 orang/km² (2m). Sarawak ≈ 22.5 orang/km² (2m). KL padat, Sarawak jarang (2m).'],
+    ['S', '8.2a', 'Mengapa Lembah Klang Padat?', 'Jelaskan 3 faktor yang menyebabkan Lembah Klang berpenduduk padat.', '6m', ['Bentuk muka bumi, ekonomi, sosial.'], 'Tanah pamah rata (2m), peluang kerja industri/perniagaan (2m), infrastruktur moden (2m).'],
+    ['S', '8.2a', 'Mengapa Pedalaman Sarawak Jarang?', 'Huraikan 3 sebab pedalaman Sarawak berpenduduk jarang.', '6m', ['Tanah tinggi, hutan tebal, pengangkutan.'], 'Bergunung-ganang & berhutan tebal (2m), darjah ketersampaian rendah (2m), kurang kemudahan asas (2m).'],
+    ['S', '8.2b', 'Kesan Dasar Kerajaan (FELDA)', 'Jelaskan bagaimana rancangan FELDA mengubah taburan penduduk luar bandar.', '4m', ['Penghijrahan & pekerjaan baharu.'], 'Membuka kawasan pertanian baharu (2m), menarik peneroka menjadikan kawasan sederhana padat (2m).'],
+    ['S', '8.2a', 'Tanih Aluvium vs Laterit', 'Bandingkan kepentingan tanih aluvium dan tanih laterit terhadap taburan penduduk.', '4m', ['Padi vs getah/kelapa sawit.'], 'Aluvium: sawah padi padat (2m). Laterit: getah/sawit sederhana padat (2m).'],
+    ['S', '8.2b', 'Peranan Infrastruktur', 'Bagaimanakah lebuh raya dan LRT/MRT mempengaruhi taburan penduduk bandar?', '4m', ['Meningkatkan ketersampaian.'], 'Memudahkan perjalanan & kerja (2m), menarik pembinaan taman perumahan (2m).'],
+    ['T', '8.2b', 'KBAT — Kesesakan Lalu Lintas', 'Cadangkan 3 langkah untuk mengurangkan kesesakan lalu lintas di bandar berpenduduk padat.', '6m', ['Pengangkutan awam, kerja fleksibel, bandar satelit.'], 'Naik taraf LRT/MRT/bas (2m), galakkan kongsi kereta/kerja dari rumah (2m), bina bandar satelit (2m).'],
+    ['T', '8.2b', 'KBAT — Kekurangan Perumahan', 'Bagaimanakah kerajaan boleh mengatasi masalah kekurangan rumah mampu milik di bandar besar?', '6m', ['Rumah mampu milik, perumahan menegak, bandar baharu.'], 'Bina rumah mampu milik (2m), pangsapuri bertingkat jimat tanah (2m), bangunkan bandar baharu di pinggir (2m).'],
+    ['T', '8.2a', 'KBAT — Penghijrahan Belia', 'Nilaikan kesan penghijrahan belia luar bandar ke bandar besar terhadap kawasan kampung.', '6m', ['Tenaga kerja berkurang, tanah terbiar.'], 'Kekurangan tenaga kerja pertanian (2m), tanah terbiar (2m), warga emas tinggal bersendirian (2m).'],
+    ['T', '8.2b', 'KBAT — Teknologi di Pedalaman', 'Sejauh manakah kemajuan teknologi dapat memajukan kawasan berpenduduk jarang?', '6m', ['Internet, tenaga solar, jalan raya.'], 'Capaian internet & e-dagang (2m), tenaga solar luar grid (2m), namun perlu jaga kelestarian hutan (2m).']
+  ];
+  const subQuestions = subSeeds.map((s, idx) => ({ id: 'S' + (idx + 1), diff: s[0], subtopic: s[1], title: s[2], prompt: s[3], marks: s[4], hints: s[5], scheme: s[6] }));
+
+  let quizFilter = 'all', quizList = [...quizQuestions], quizIndex = 0, quizHintStep = 0;
+  function applyQuizFilter(filter, randomFive = false) {
+    quizFilter = filter;
+    document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    let base = filter === 'all' ? [...quizQuestions] : quizQuestions.filter(q => q.subtopic === filter);
+    if (randomFive) base = base.sort(() => Math.random() - 0.5).slice(0, 5);
+    quizList = base; quizIndex = 0; quizHintStep = 0; renderQuiz();
+  }
+  function recordMistake(id, sourceType, prompt, correctText) {
+    if (!state.autoSaveMistakes) return;
+    if (!state.mistakes.some(m => m.id === id)) { state.mistakes.push({ id, sourceType, prompt, correctText }); saveState(); }
+  }
+  function renderQuiz() {
+    const q = quizList[quizIndex]; if (!q) return;
+    document.getElementById('quizProgressText').textContent = `Soalan ${quizIndex + 1} daripada ${quizList.length} (${q.id} • ${q.type})`;
+    document.getElementById('quizProgressBar').style.width = `${((quizIndex + 1) / quizList.length) * 100}%`;
+    const saved = state.answeredQuiz[q.id];
+    let html = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag">${q.type}</span></div><p><strong>${q.prompt}</strong></p>`;
+    if (q.type === 'OAP' || q.format === 'TF') {
+      html += `<div class="option-list">`;
+      q.options.forEach((opt, i) => {
+        let cls = 'option-btn';
+        if (saved !== undefined) { if (i === q.answer) cls += ' correct'; else if (i === saved.chosen && !saved.isCorrect) cls += ' wrong'; }
+        const pre = q.type === 'OAP' ? ['A','B','C','D'][i] + '. ' : '';
+        html += `<button class="${cls}" data-opt="${i}" ${saved !== undefined ? 'disabled' : ''}>${pre}${opt}</button>`;
+      });
+      html += `</div>`;
+    } else if (q.format === 'FILL') {
+      html += `<div class="opb-row"><input type="text" id="fillInput" placeholder="Taip jawapan..." value="${saved ? (saved.val || '') : ''}" ${saved ? 'disabled' : ''}><button class="btn" id="btnCheckFill" style="margin-top:8px;" ${saved ? 'disabled' : ''}>Semak</button></div>`;
+    } else if (q.format === 'MATCH') {
+      html += `<div class="match-grid">` + q.options.map((r, rIdx) => `<div class="match-item"><strong>${r.left}</strong><select class="match-sel" data-row="${rIdx}" ${saved ? 'disabled' : ''}>` + r.opts.map(o => `<option value="${o}" ${saved && saved.vals && saved.vals[rIdx] === o ? 'selected' : ''}>${o}</option>`).join('') + `</select></div>`).join('') + `</div><button class="btn" id="btnCheckMatch" ${saved ? 'disabled' : ''}>Semak Padanan</button>`;
+    }
+    html += `<div class="pill-row"><button class="btn btn-secondary" id="btnNextHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${quizHintStep}/${q.hints.length}</button><button class="btn btn-secondary" id="btnResetHint">Set Semula Pembayang</button></div>`;
+    if (quizHintStep > 0) html += `<ol class="hint-list">` + q.hints.slice(0, quizHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>`;
+    if (saved !== undefined) html += `<div class="feedback-box ${saved.isCorrect ? 'feedback-ok' : 'feedback-err'}"><strong>${saved.isCorrect ? 'Betul! 正确 (+10)' : 'Kurang tepat. 再接再厉'}</strong> — ${q.explanation}</div>`;
+    const c = document.getElementById('quizContainer'); c.innerHTML = html;
+    c.querySelectorAll('.option-btn').forEach(btn => btn.addEventListener('click', () => {
+      const chosen = Number(btn.dataset.opt), ok = chosen === q.answer;
+      state.answeredQuiz[q.id] = { chosen, isCorrect: ok };
+      if (ok) state.score += 10; else recordMistake(q.id, 'Kuiz', q.prompt, q.options[q.answer]);
+      saveState(); renderQuiz();
+    }));
+    const fb = document.getElementById('btnCheckFill');
+    if (fb) fb.addEventListener('click', () => {
+      const val = document.getElementById('fillInput').value.trim(), ok = val.toLowerCase() === q.answer.toLowerCase();
+      state.answeredQuiz[q.id] = { val, isCorrect: ok };
+      if (ok) state.score += 10; else recordMistake(q.id, 'Kuiz', q.prompt, q.answer);
+      saveState(); renderQuiz();
+    });
+    const mb = document.getElementById('btnCheckMatch');
+    if (mb) mb.addEventListener('click', () => {
+      const vals = Array.from(c.querySelectorAll('.match-sel')).map(s => s.value), ok = q.options.every((r, i) => vals[i] === r.ans);
+      state.answeredQuiz[q.id] = { vals, isCorrect: ok };
+      if (ok) state.score += 15; else recordMistake(q.id, 'Kuiz', q.prompt, q.options.map(r => `${r.left} → ${r.ans}`).join('; '));
+      saveState(); renderQuiz();
+    });
+    document.getElementById('btnNextHint').addEventListener('click', () => { if (quizHintStep < q.hints.length) { quizHintStep++; renderQuiz(); } });
+    document.getElementById('btnResetHint').addEventListener('click', () => { quizHintStep = 0; renderQuiz(); });
+  }
+  document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.addEventListener('click', () => applyQuizFilter(b.dataset.filter, false)));
+  document.getElementById('btnRandom5').addEventListener('click', () => applyQuizFilter(quizFilter, true));
+  document.getElementById('quizPrev').addEventListener('click', () => { if (quizIndex > 0) { quizIndex--; quizHintStep = 0; renderQuiz(); } });
+  document.getElementById('quizNext').addEventListener('click', () => { if (quizIndex < quizList.length - 1) { quizIndex++; quizHintStep = 0; renderQuiz(); } });
+
+  let subDiff = 'all', subList = [...subQuestions], subIndex = 0, subHintStep = 0, showScheme = false;
+  function applySubDiff(d) {
+    subDiff = d;
+    document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === d));
+    subList = d === 'all' ? [...subQuestions] : subQuestions.filter(q => q.diff === d);
+    subIndex = 0; subHintStep = 0; showScheme = false; renderSub();
+  }
+  function renderSub() {
+    const q = subList[subIndex]; if (!q) return;
+    const dc = q.diff === 'R' ? 'tag-diff-r' : (q.diff === 'S' ? 'tag-diff-s' : 'tag-diff-t');
+    const dn = q.diff === 'R' ? 'Rendah 低阶' : (q.diff === 'S' ? 'Sederhana 中阶' : 'Tinggi / KBAT 高阶');
+    document.getElementById('subProgressText').textContent = `Soalan ${subIndex + 1} daripada ${subList.length} (${q.id} • ${q.marks})`;
+    const c = document.getElementById('subContainer');
+    c.innerHTML = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag ${dc}">${dn}</span><span class="tag">${q.marks}</span></div>
+      <h3>${q.title}</h3><p>${q.prompt}</p>
+      <div class="subq-block"><label><strong>(a) Jawapan anda 你的作答:</strong></label><input type="text" id="subAnsInput" placeholder="Tulis isi utama jawapan anda..."></div>
+      <div class="pill-row">
+        <button class="btn" id="btnSubDone">Tanda Selesai &amp; +20 Skor</button>
+        <button class="btn btn-secondary" id="btnSubHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${subHintStep}/${q.hints.length}</button>
+        <button class="btn btn-secondary" id="btnSubResetHint">Set Semula Pembayang</button>
+        <button class="btn btn-secondary" id="btnToggleScheme">${showScheme ? 'Sembunyi' : 'Lihat'} Skema Pemarkahan 评分标准</button>
+      </div>
+      ${subHintStep > 0 ? `<ol class="hint-list">` + q.hints.slice(0, subHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>` : ''}
+      ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan 评分标准:</strong><br>${q.scheme}</div>` : ''}`;
+    document.getElementById('btnSubDone').addEventListener('click', () => {
+      if (!document.getElementById('subAnsInput').value.trim()) { recordMistake(q.id, 'Subjektif', q.prompt, q.scheme); alert('Sila tulis jawapan ringkas terlebih dahulu.'); return; }
+      if (!state.completedSub.includes(q.id)) { state.completedSub.push(q.id); state.score += 20; saveState(); }
+      showScheme = true; renderSub();
+    });
+    document.getElementById('btnSubHint').addEventListener('click', () => { if (subHintStep < q.hints.length) { subHintStep++; renderSub(); } });
+    document.getElementById('btnSubResetHint').addEventListener('click', () => { subHintStep = 0; renderSub(); });
+    document.getElementById('btnToggleScheme').addEventListener('click', () => { showScheme = !showScheme; renderSub(); });
+  }
+  document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.addEventListener('click', () => applySubDiff(b.dataset.diff)));
+  document.getElementById('subPrev').addEventListener('click', () => { if (subIndex > 0) { subIndex--; subHintStep = 0; showScheme = false; renderSub(); } });
+  document.getElementById('subNext').addEventListener('click', () => { if (subIndex < subList.length - 1) { subIndex++; subHintStep = 0; showScheme = false; renderSub(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById('mistakesList');
+    if (!state.mistakes.length) { el.innerHTML = '<div class="info-box">Tiada rekod kesilapan buat masa ini. 暂无错题记录。</div>'; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="info-box" style="margin-bottom:10px;"><strong>[${m.sourceType} • ${m.id}] ${m.prompt}</strong><div style="margin-top:4px;color:var(--ok);">Jawapan / Skema: ${m.correctText}</div></div>`).join('');
+  }
+  document.getElementById('btnClearMistakes').addEventListener('click', () => { state.mistakes = []; saveState(); renderMistakes(); });
+
+  const badges = [
+    { id: 'demografi', title: 'Pakar Demografi', zh: '人口统计达人', req: 50, color: '#0f766e' },
+    { id: 'peta', title: 'Penganalisis Peta Taburan', zh: '人口分布分析师', req: 120, color: '#1d4ed8' },
+    { id: 'bandar', title: 'Perancang Bandar', zh: '城市规划师', req: 220, color: '#d97706' }
+  ];
+  function checkBadges() { badges.forEach(b => { if (state.score >= b.req && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id); }); }
+  function renderBadges() {
+    checkBadges();
+    document.getElementById('achievementSummary').textContent = `Lencana dibuka: ${state.unlockedBadges.length} / ${badges.length} • Skor semasa: ${state.score}`;
+    document.getElementById('badgeGrid').innerHTML = badges.map(b => {
+      const ok = state.unlockedBadges.includes(b.id);
+      return `<div class="badge-card ${ok ? 'unlocked' : 'locked'}"><svg viewBox="0 0 80 80" width="68" height="68"><circle cx="40" cy="40" r="34" fill="${ok ? b.color : '#94a3b8'}" opacity="0.18"/><polygon points="40,10 49,29 70,32 54,47 58,68 40,58 22,68 26,47 10,32 31,29" fill="${ok ? b.color : '#94a3b8'}"/></svg><div><strong>${b.title}</strong></div><div class="zh-note">${b.zh}</div><div style="font-size:0.82rem;margin-top:4px;">${ok ? '✓ Diperoleh' : `Perlukan ${b.req} skor`}</div></div>`;
+    }).join('');
+  }
+
+  const toggleZh = document.getElementById('toggleZh'), toggleAutoSave = document.getElementById('toggleAutoSave');
+  const fontNormal = document.getElementById('fontNormal'), fontLarge = document.getElementById('fontLarge'), resetModal = document.getElementById('resetModal');
+  toggleZh.checked = !!state.showZh; toggleAutoSave.checked = !!state.autoSaveMistakes;
+  fontNormal.classList.toggle('active', !state.largeText); fontLarge.classList.toggle('active', !!state.largeText);
+  toggleZh.addEventListener('change', () => { state.showZh = toggleZh.checked; saveState(); });
+  toggleAutoSave.addEventListener('change', () => { state.autoSaveMistakes = toggleAutoSave.checked; saveState(); });
+  fontNormal.addEventListener('click', () => { state.largeText = false; fontNormal.classList.add('active'); fontLarge.classList.remove('active'); saveState(); });
+  fontLarge.addEventListener('click', () => { state.largeText = true; fontLarge.classList.add('active'); fontNormal.classList.remove('active'); saveState(); });
+  document.getElementById('btnOpenReset').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('btnConfirmReset').addEventListener('click', () => { state = Object.assign({}, defaultState); saveState(); resetModal.classList.remove('open'); renderQuiz(); renderSub(); renderMistakes(); renderBadges(); });
+
+  updateHeader(); renderQuiz(); renderSub(); renderMistakes(); renderBadges();
+})();
+</script>
+</body>
+</html>

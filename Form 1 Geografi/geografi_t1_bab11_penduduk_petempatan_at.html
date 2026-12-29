@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSSM Geografi Tingkatan 1 — Bab 11: Penduduk dan Petempatan di Asia Tenggara (东南亚的人口与聚落)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #065f46;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.15; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.6;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #0284c7 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-title { margin: 0; font-size: calc(21px * var(--scale)); font-weight: 800; letter-spacing: -0.01em; }
+    .app-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.94; }
+    .hud { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+    }
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: rgba(15,118,110,0.3);
+    }
+    main { max-width: 1180px; margin: 18px auto 60px; padding: 0 14px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--primary-dark); }
+    h3 { margin: 14px 0 8px; font-size: calc(15.5px * var(--scale)); color: var(--text); }
+    .zh { color: var(--primary); font-weight: 600; }
+    .term { font-weight: 700; color: var(--primary-dark); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .widget-box {
+      background: #f0fdfa;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .svg-container {
+      background: #f0f9ff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    svg { max-width: 100%; height: auto; display: inline-block; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn.sm { padding: 6px 11px; font-size: calc(12px * var(--scale)); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+      font-weight: 500;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .feedback.ok { border-color: var(--success); background: var(--success-soft); }
+    .feedback.err { border-color: var(--danger); background: var(--danger-soft); }
+    .subq {
+      margin: 9px 0;
+      padding: 11px 13px;
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      border-radius: 0 10px 10px 0;
+    }
+    .scheme-box {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--primary);
+      background: #f0fdfa;
+    }
+    .hint-item {
+      margin: 6px 0;
+      padding: 8px 11px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(13.5px * var(--scale));
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #e2e8f0; font-weight: 700; color: var(--text); }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .tag.high { background: var(--danger-soft); color: #991b1b; }
+    .tag.mid { background: #e0f2fe; color: #075985; }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .badge-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .badge-card.unlocked { border-color: var(--primary); background: #f0fdfa; }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.6); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    select, input[type="text"] {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .map-node { cursor: pointer; transition: opacity 0.12s ease; }
+    .map-node:hover { opacity: 0.85; }
+    .classify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
+    .classify-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="app-title">Bab 11: Penduduk dan Petempatan di Asia Tenggara <span class="zh" style="color:#ccfbf1;">东南亚的人口与聚落</span></h1>
+        <p class="app-sub">Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa <span class="zh" style="color:#ccfbf1;">双语互动复习</span></p>
+      </div>
+      <div class="hud">
+        <div class="hud-pill" id="streak-pill">🔥 0 Hari <span class="zh" style="color:#fef08a;">连续天数</span></div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Mata <span class="zh" style="color:#fef08a;">分数</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="ringkasan">📘 Ringkasan <span class="zh">总结</span></button>
+      <button class="tab-btn" data-tab="kuiz">🎯 Mod Kuiz <span class="zh">测验</span></button>
+      <button class="tab-btn" data-tab="kbat">📝 Soalan Subjektif / KBAT <span class="zh">应用题</span></button>
+      <button class="tab-btn" data-tab="kesilapan" id="tab-btn-kesilapan">📕 Buku Kesilapan <span class="zh">错题本</span> (0)</button>
+      <button class="tab-btn" data-tab="pelekat">🏆 Pelekat &amp; Pencapaian <span class="zh">贴纸</span></button>
+      <button class="tab-btn" data-tab="tetapan">⚙️ Tetapan <span class="zh">设置</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-ringkasan" class="panel active"></section>
+    <section id="panel-kuiz" class="panel"></section>
+    <section id="panel-kbat" class="panel"></section>
+    <section id="panel-kesilapan" class="panel"></section>
+    <section id="panel-pelekat" class="panel"></section>
+    <section id="panel-tetapan" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Set Semula Semua Kemajuan? <span class="zh">重置进度</span></h2>
+      <p>Tindakan ini akan memadam semua skor, hari berturut-turut, buku kesilapan, rekod soalan selesai dan pelekat anda bagi Bab 11.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="btn-cancel-reset">Batal <span class="zh">取消</span></button>
+        <button class="btn danger" id="btn-confirm-reset">Set Semula <span class="zh">确认重置</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_geo_f1_bab11_v1";
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        lastDate: new Date().toISOString().slice(0, 10),
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        quizResults: {},
+        mistakes: [],
+        completedKbat: [],
+        unlockedBadges: ["pakar_demografi"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+      }
+
+      const POP_ZONES = [
+        { id: "Z1", zone: "padat", name: "Pulau Jawa", zh: "爪哇岛", x: 248, y: 316, driver: "Tanih lava bes (gunung berapi) sangat subur untuk pertanian intensif & ibu negara Jakarta (~60% penduduk Indonesia)." },
+        { id: "Z2", zone: "padat", name: "Delta Mekong", zh: "湄公河三角洲", x: 232, y: 175, driver: "Tanih aluvium subur untuk penanaman padi & jalan pengangkutan air." },
+        { id: "Z3", zone: "padat", name: "Lembah Klang / Kuala Lumpur", zh: "巴生谷 / 吉隆坡", x: 176, y: 222, driver: "Pusat pentadbiran, kewangan, perindustrian & pengangkutan moden." },
+        { id: "Z4", zone: "padat", name: "Lembah Menam Chao Phraya / Bangkok", zh: "湄南河谷 / 曼谷", x: 162, y: 136, driver: "Jelapang padi utama Thailand, pelabuhan & ibu negara." },
+        { id: "Z5", zone: "padat", name: "Pulau Luzon / Manila", zh: "吕宋岛 / 马尼拉", x: 356, y: 112, driver: "Tanih gunung berapi subur & ibu negara Filipina." },
+        { id: "Z6", zone: "padat", name: "Delta Irrawaddy", zh: "伊洛瓦底江三角洲", x: 112, y: 120, driver: "Dataran delta rata & subur untuk penanaman padi di Myanmar." },
+        { id: "Z7", zone: "sederhana", name: "Pantai Timur Semenanjung", zh: "马来半岛东海岸", x: 186, y: 196, driver: "Kawasan pinggir pantai, perikanan & pertanian komersial." },
+        { id: "Z8", zone: "sederhana", name: "Pantai Barat Sumatera", zh: "苏门答腊西海岸", x: 146, y: 266, driver: "Kawasan pertanian komersial (getah, kelapa sawit, kopi)." },
+        { id: "Z9", zone: "sederhana", name: "Selatan Thailand", zh: "泰国南部", x: 164, y: 172, driver: "Pertanian getah & bandar perdagangan sederhana." },
+        { id: "Z10", zone: "jarang", name: "Pedalaman Kalimantan", zh: "加里曼丹内陆", x: 294, y: 232, driver: "Hutan hujan tropika tebal & darjah ketersampaian terhad." },
+        { id: "Z11", zone: "jarang", name: "Banjaran Annam", zh: "安南山脉", x: 222, y: 98, driver: "Kawasan bergunung-ganang yang curam; sukar dibina petempatan." },
+        { id: "Z12", zone: "jarang", name: "Paya Pantai Timur Sumatera", zh: "苏门答腊东海岸沼泽", x: 178, y: 264, driver: "Kawasan berpaya tebal & kurang sesuai untuk pembinaan." },
+        { id: "Z13", zone: "jarang", name: "Pergunungan Jayawijaya", zh: "查亚峰山脉", x: 465, y: 290, driver: "Tanah tinggi melampau & hutan tebal di Papua." }
+      ];
+
+      const CITIES = {
+        kl: {
+          name: "Kuala Lumpur", zh: "吉隆坡", country: "Malaysia", pop: "1.76 juta (2016)",
+          setting: "Terletak di pertemuan Sungai Klang dengan Sungai Gombak.",
+          functions: ["Ibu Negara & Pusat Pentadbiran/Parlimen", "Pusat kewangan & perdagangan antarabangsa", "Pusat perindustrian & pendidikan tinggi", "Hab pengangkutan moden (KLIA, MRT/LRT)"],
+          landmark: "Menara Berkembar Petronas (双峰塔)",
+          x: 176, y: 222, color: "#0f766e"
+        },
+        sg: {
+          name: "Singapura", zh: "新加坡", country: "Republik Singapura", pop: "5.70 juta (2016)",
+          setting: "Negara kota di selatan Semenanjung Malaysia (dipisahkan oleh Selat Tebrau).",
+          functions: ["Pelabuhan entrepot & kontena tersibuk di Asia Tenggara", "Pusat kewangan & perbankan antarabangsa", "Pusat perdagangan bebas", "Hab penerbangan dunia (Lapangan Terbang Changi) & industri berteknologi tinggi"],
+          landmark: "Marina Bay Sands & Merlion (鱼尾狮)",
+          x: 186, y: 248, color: "#0284c7"
+        },
+        bkk: {
+          name: "Bangkok", zh: "曼谷", country: "Thailand", pop: "9.44 juta (2016)",
+          setting: "Terletak di sebelah timur tebing muara Menam Chao Phraya.",
+          functions: ["Ibu Negara & pusat pentadbiran Thailand", "Digelar 'Venice Timur' (jaringan terusan/klong & pasar terapung)", "Pusat perdagangan, elektrik/elektronik & industri makanan", "Pelabuhan utama (Pelabuhan Bangkok / Laem Chabang) & pelancongan budaya"],
+          landmark: "Pasar Terapung & Wat Arun (水上市场)",
+          x: 162, y: 136, color: "#d97706"
+        },
+        jkt: {
+          name: "Jakarta", zh: "雅加达", country: "Indonesia", pop: "10.4 juta (2016)",
+          setting: "Terletak di muara Sungai Tjiliwung di Pulau Jawa.",
+          functions: ["Ibu Negara & Bandar Metropolitan Terbesar di Asia Tenggara", "Pusat pentadbiran kerajaan & bursa saham", "Pusat perindustrian pembuatan & pendidikan", "Pelabuhan utama (Pelabuhan Tanjung Priok) & Lapangan Terbang Soekarno-Hatta"],
+          landmark: "Monas (国家纪念塔)",
+          x: 238, y: 312, color: "#dc2626"
+        },
+        mnl: {
+          name: "Manila", zh: "马尼拉", country: "Filipina", pop: "13.1 juta (2016)",
+          setting: "Terletak di timur Teluk Manila di Pulau Luzon.",
+          functions: ["Ibu Negara & pusat pentadbiran Filipina", "Bandar raya kosmopolitan & pusat perdagangan utama", "Industri pemasangan kenderaan bermotor & besi keluli", "Pelabuhan antarabangsa & pusat pendidikan tinggi"],
+          landmark: "Intramuros (王城区历史遗址)",
+          x: 356, y: 112, color: "#7c3aed"
+        }
+      };
+
+      const BADGES = [
+        { id: "pakar_demografi", name: "Pakar Demografi ASEAN", zh: "东盟人口专家", desc: "Memulakan ulang kaji Bab 11 Geografi Tingkatan 1.", req: () => true },
+        { id: "penjelajah_kota", name: "Penjelajah Kota Metropolitan", zh: "大都市探险家", desc: "Mencapai sekurang-kurangnya 60 mata dalam Kuiz / KBAT.", req: () => state.score >= 60 },
+        { id: "perancang_bandar", name: "Perancang Bandar Serantau", zh: "区域城市规划师", desc: "Menyelesaikan sekurang-kurangnya 5 soalan Subjektif / KBAT.", req: () => state.completedKbat.length >= 5 },
+        { id: "juara_bab11", name: "Juara Bab 11", zh: "第11章冠军", desc: "Mencapai sekurang-kurangnya 150 mata keseluruhan.", req: () => state.score >= 150 }
+      ];
+
+      function seaPopMapSVG(opts = {}) {
+        const { showPadat = true, showSederhana = true, showJarang = true, interactive = false, label = "" } = opts;
+        return `<svg viewBox="0 0 520 355" width="520" height="355" role="img" aria-label="Peta Taburan Penduduk Asia Tenggara">
+          <rect x="0" y="0" width="520" height="355" rx="12" fill="#dbeafe"/>
+          <text x="68" y="218" font-size="11" fill="#1e40af" font-style="italic">Lautan Hindi</text>
+          <text x="275" y="138" font-size="11" fill="#1e40af" font-style="italic">Laut China Selatan</text>
+          <text x="415" y="88" font-size="11" fill="#1e40af" font-style="italic">Lautan Pasifik</text>
+          <!-- Landmasses -->
+          <path d="M75,25 L235,25 L268,95 L252,165 L220,178 L190,152 L175,180 L198,238 L178,252 L145,190 L132,140 L105,138 L82,92 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M128,225 L196,295 L182,308 L112,240 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M202,305 L292,316 L290,327 L200,318 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M258,200 L318,175 L340,215 L318,265 L256,262 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M352,235 L378,240 L372,272 L352,280 L345,256 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M342,78 L372,92 L364,132 L348,136 Z M352,142 L380,152 L374,178 L352,170 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M312,318 L398,314 L396,326 L312,327 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+          <path d="M432,268 L502,276 L504,312 L436,306 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+
+          ${POP_ZONES.map((z) => {
+            if (z.zone === "padat" && !showPadat) return "";
+            if (z.zone === "sederhana" && !showSederhana) return "";
+            if (z.zone === "jarang" && !showJarang) return "";
+            const color = z.zone === "padat" ? "#dc2626" : z.zone === "sederhana" ? "#f59e0b" : "#16a34a";
+            const r = z.zone === "padat" ? 9 : z.zone === "sederhana" ? 7 : 7;
+            return `<g class="${interactive ? "map-node" : ""}" data-pzone="${z.id}">
+              <circle cx="${z.x}" cy="${z.y}" r="${r}" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+            </g>`;
+          }).join("")}
+
+          ${label ? `<rect x="12" y="10" width="250" height="24" rx="6" fill="rgba(255,255,255,0.9)" stroke="#0f766e"/><text x="20" y="26" font-size="11" font-weight="700" fill="#065f46">${label}</text>` : ""}
+          <!-- Legend -->
+          <rect x="12" y="294" width="115" height="52" rx="7" fill="rgba(255,255,255,0.9)" stroke="#cbd5e1"/>
+          <circle cx="26" cy="307" r="5" fill="#dc2626"/><text x="36" y="311" font-size="10" font-weight="700">Padat 稠密</text>
+          <circle cx="26" cy="322" r="5" fill="#f59e0b"/><text x="36" y="326" font-size="10" font-weight="700">Sederhana 中等</text>
+          <circle cx="26" cy="337" r="5" fill="#16a34a"/><text x="36" y="341" font-size="10" font-weight="700">Jarang 稀疏</text>
+        </svg>`;
+      }
+
+      // 25 OAP + 15 OPB = 40 Soalan Kuiz
+      const QUIZ_QUESTIONS = [
+        // 11.1a Kawasan Berpenduduk Padat (OAP)
+        { id: "K01", type: "oap", sub: "11.1a", q: "Apakah pulau yang paling padat penduduknya di Indonesia?", zh: "印度尼西亚人口最稠密的岛屿是？", opts: ["Pulau Sumatera", "Pulau Jawa", "Pulau Kalimantan", "Pulau Sulawesi"], ans: 1, exp: "Kira-kira 60% penduduk Indonesia tinggal di Pulau Jawa kerana tanih lava bes yang subur." },
+        { id: "K02", type: "oap", sub: "11.1a", q: "Negara manakah yang mempunyai jumlah penduduk paling ramai di Asia Tenggara?", zh: "东南亚人口最多的国家是？", opts: ["Filipina", "Vietnam", "Indonesia", "Thailand"], ans: 2, exp: "Indonesia melebihi 260 juta orang (2016) — paling ramai di Asia Tenggara." },
+        { id: "K03", type: "oap", sub: "11.1a", q: "Negara manakah yang mempunyai jumlah penduduk paling sedikit di Asia Tenggara?", zh: "东南亚人口最少的国家是？", opts: ["Brunei Darussalam", "Timor-Leste", "Singapura", "Laos"], ans: 0, exp: "Brunei Darussalam mempunyai jumlah penduduk paling sedikit (~428 ribu orang pada 2016)." },
+        { id: "K04", type: "oap", sub: "11.1a", q: "Mengapakah Delta Sungai Mekong di Vietnam berpenduduk padat?", zh: "为什么越南的湄公河三角洲人口稠密？", opts: ["Tanih aluvium subur untuk padi", "Suhu sangat sejuk", "Hutan hujan tebal", "Tiada sungai mengalir"], ans: 0, exp: "Delta sungai subur dan rata sesuai untuk pertanian padi dan petempatan." },
+        { id: "K05", type: "oap", sub: "11.1a", q: "Apakah jenis tanih subur yang menarik tumpuan penduduk di Pulau Jawa dan Pulau Luzon?", zh: "吸引人口聚集在爪哇岛与吕宋岛的肥沃土壤类型是？", opts: ["Tanih laterit", "Tanih lava bes (gunung berapi)", "Tanih gambut", "Tanih berpasir"], ans: 1, exp: "Tanih lava bes kaya dengan mineral semula jadi untuk pertanian intensif." },
+        { id: "K06", type: "oap", sub: "11.1a", q: "Manakah antara berikut merupakan kawasan berpenduduk padat di Malaysia?", zh: "以下哪一个是马来西亚的人口稠密区？", opts: ["Pedalaman Sarawak", "Pantai barat Semenanjung Malaysia", "Banjaran Tahan", "Tasik Bera"], ans: 1, exp: "Pantai barat Semenanjung Malaysia (seperti Lembah Klang & Dataran Kedah–Perlis) berpenduduk padat." },
+        { id: "K07", type: "oap", sub: "11.1a", q: "Anggaran jumlah penduduk Asia Tenggara sehingga Jun 2016 ialah...", zh: "截至2016年6月，东南亚人口约为？", opts: ["Melebihi 200 juta", "Melebihi 400 juta", "Melebihi 640 juta", "Melebihi 1 bilion"], ans: 2, exp: "Melebihi 640 juta orang (~8.62% daripada populasi dunia)." },
+        // 11.1b Kawasan Sederhana & Jarang (OAP)
+        { id: "K08", type: "oap", sub: "11.1b", q: "Manakah antara kawasan berikut dikategorikan sebagai berpenduduk jarang?", zh: "以下哪一地区属于人口稀疏区？", opts: ["Pulau Jawa", "Pedalaman Kalimantan", "Lembah Klang", "Bangkok"], ans: 1, exp: "Pedalaman Kalimantan berhutan tebal dan mempunyai perhubungan terhad." },
+        { id: "K09", type: "oap", sub: "11.1b", q: "Mengapakah kawasan Banjaran Annam di Vietnam berpenduduk jarang?", zh: "为什么越南安南山脉人口稀疏？", opts: ["Muka bumi bergunung-ganang & curam", "Terletak di tepi laut", "Tanih aluvium terlalu banyak", "Terlalu banyak kilang"], ans: 0, exp: "Kawasan tanah tinggi menyukarkan pembinaan petempatan dan jalan raya." },
+        { id: "K10", type: "oap", sub: "11.1b", q: "Pantai timur Semenanjung Malaysia dan pantai barat Sumatera mempunyai taburan penduduk...", zh: "马来半岛东海岸与苏门答腊西海岸的人口密度属于？", opts: ["Padat", "Sederhana", "Jarang", "Tiada penduduk"], ans: 1, exp: "Kawasan pinggir pantai dan pertanian komersial ini berpenduduk sederhana." },
+        { id: "K11", type: "oap", sub: "11.1b", q: "Apakah langkah kerajaan Indonesia untuk mengurangkan kepadatan penduduk di Pulau Jawa?", zh: "印尼政府采取什么计划来缓解爪哇岛人口过密？", opts: ["Program transmigrasi", "Membina empangan sahaja", "Menutup sekolah", "Melarang pertanian"], ans: 0, exp: "Program 'transmigrasi' memindahkan penduduk ke pulau-pulau lain." },
+        { id: "K12", type: "oap", sub: "11.1b", q: "Mengapakah kawasan paya di pantai timur Sumatera berpenduduk jarang?", zh: "为什么苏门答腊东海岸沼泽区人口稀疏？", opts: ["Tanah lembap/berpaya & sukar dibangunkan", "Terlalu banyak lebuh raya", "Pusat kewangan dunia", "Banyak gunung berapi aktif"], ans: 0, exp: "Kawasan berpaya tebal tidak sesuai untuk petempatan dan infrastruktur." },
+        { id: "K13", type: "oap", sub: "11.1b", q: "Manakah antara berikut merupakan contoh kawasan berpenduduk sederhana?", zh: "以下哪一个是人口中等区的例子？", opts: ["Delta Irrawaddy", "Pinggir Sungai Mekong & selatan Thailand", "Pergunungan Jayawijaya", "Manila"], ans: 1, exp: "Pinggir Sungai Mekong dan selatan Thailand berpenduduk sederhana." },
+        // 11.2a Kuala Lumpur & Singapura (OAP)
+        { id: "K14", type: "oap", sub: "11.2a", q: "Bandar raya Kuala Lumpur terletak di pertemuan antara...", zh: "吉隆坡位于哪两条河流的交汇处？", opts: ["Sungai Klang & Sungai Gombak", "Sungai Pahang & Sungai Rajang", "Sungai Mekong & Tonle Sap", "Sungai Tjiliwung & Laut Jawa"], ans: 0, exp: "Kuala Lumpur terletak di pertemuan Sungai Klang dengan Sungai Gombak." },
+        { id: "K15", type: "oap", sub: "11.2a", q: "Apakah selat yang memisahkan Singapura daripada Semenanjung Malaysia?", zh: "分隔新加坡与马来半岛的海峡是？", opts: ["Selat Melaka", "Selat Tebrau", "Selat Sunda", "Laut Sulu"], ans: 1, exp: "Singapura dipisahkan daripada Johor oleh Selat Tebrau." },
+        { id: "K16", type: "oap", sub: "11.2a", q: "Apakah fungsi utama Pelabuhan Singapura di peringkat antarabangsa?", zh: "新加坡港在国际上的主要功能是？", opts: ["Pelabuhan perikanan kecil", "Pelabuhan entrepot & kontena tersibuk", "Pelabuhan kayu balak sahaja", "Pelabuhan padi"], ans: 1, exp: "Singapura ialah salah satu pelabuhan entrepot dan kontena tersibuk di dunia." },
+        { id: "K17", type: "oap", sub: "11.2a", q: "Lapangan terbang utama di Kuala Lumpur yang menjadi hab penerbangan serantau ialah...", zh: "吉隆坡的区域航空枢纽机场是？", opts: ["Changi", "KLIA", "Soekarno-Hatta", "Suvarnabhumi"], ans: 1, exp: "Lapangan Terbang Antarabangsa Kuala Lumpur (KLIA)." },
+        { id: "K18", type: "oap", sub: "11.2a", q: "Mercu tanda ikonik pelancongan di Kuala Lumpur ialah...", zh: "吉隆坡的标志性旅游地标是？", opts: ["Intramuros", "Menara Berkembar Petronas", "Monas", "Wat Arun"], ans: 1, exp: "Menara Berkembar Petronas ialah ikon terkenal Kuala Lumpur." },
+        // 11.2b Bangkok, Jakarta & Manila (OAP)
+        { id: "K19", type: "oap", sub: "11.2b", q: "Bandar raya Bangkok terkenal dengan jolokan...", zh: "曼谷素有什么美誉？", opts: ["Kota Singa", "Venice Timur", "Kota Emas", "Bandar Taman"], ans: 1, exp: "Bangkok digelar 'Venice Timur' kerana jaringan terusan dan pasar terapung." },
+        { id: "K20", type: "oap", sub: "11.2b", q: "Jakarta terletak di muara sungai...", zh: "雅加达位于哪条河流的河口？", opts: ["Sungai Tjiliwung", "Menam Chao Phraya", "Sungai Klang", "Sungai Irrawaddy"], ans: 0, exp: "Jakarta terletak di muara Sungai Tjiliwung di Pulau Jawa." },
+        { id: "K21", type: "oap", sub: "11.2b", q: "Manila terletak di timur Teluk Manila di Pulau...", zh: "马尼拉位于菲律宾哪一个岛屿的马尼拉湾东岸？", opts: ["Mindanao", "Luzon", "Jawa", "Borneo"], ans: 1, exp: "Manila terletak di Pulau Luzon, Filipina." },
+        { id: "K22", type: "oap", sub: "11.2b", q: "Industri manakah yang terkenal di Manila, Filipina?", zh: "菲律宾马尼拉以哪类工业闻名？", opts: ["Pemasangan kenderaan bermotor & besi keluli", "Perlombongan gas asli", "Pemprosesan kelapa sawit", "Industri salji"], ans: 0, exp: "Manila terkenal dengan industri pemasangan kenderaan bermotor dan besi keluli." },
+        { id: "K23", type: "oap", sub: "11.2b", q: "Apakah nama pelabuhan utama di Jakarta, Indonesia?", zh: "印尼雅加达的主要港口名称是？", opts: ["Pelabuhan Tanjung Priok", "Pelabuhan Klang", "Pelabuhan Bangkok", "Pelabuhan Changi"], ans: 0, exp: "Pelabuhan Tanjung Priok ialah pelabuhan utama Jakarta." },
+        { id: "K24", type: "oap", sub: "11.2b", q: "Lapangan Terbang Antarabangsa Soekarno-Hatta terletak di...", zh: "苏加诺-哈达国际机场位于哪里？", opts: ["Bangkok", "Jakarta", "Manila", "Kuala Lumpur"], ans: 1, exp: "Soekarno-Hatta terletak di Jakarta, Indonesia." },
+        { id: "K25", type: "oap", sub: "11.2b", q: "Manakah antara berikut merupakan kesan negatif kepadatan penduduk terlalu tinggi di bandar utama?", zh: "以下哪一项是主要城市人口过密的负面影响？", opts: ["Kesesakan lalu lintas & kawasan setinggan", "Kos tanah menjadi murah", "Udara semakin bersih", "Kekurangan peluang kerja sahaja"], ans: 0, exp: "Kepadatan tinggi menyebabkan kekurangan tanah, kesesakan dan masalah setinggan." },
+
+        // 15 OPB (Betul/Salah, Padanan, Pengelasan)
+        { id: "K26", type: "tf", sub: "11.1a", q: "Betul atau Salah: Kira-kira 60% penduduk Indonesia tinggal di Pulau Jawa.", zh: "判断：约60%的印尼人口居住在爪哇岛。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — Pulau Jawa sangat subur dan padat." },
+        { id: "K27", type: "tf", sub: "11.1b", q: "Betul atau Salah: Pedalaman Sarawak dan Sabah berpenduduk padat.", zh: "判断：砂拉越与沙巴内陆人口稠密。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — Kawasan pedalaman berhutan tebal berpenduduk jarang." },
+        { id: "K28", type: "tf", sub: "11.2a", q: "Betul atau Salah: Singapura merupakan sebuah negara kota.", zh: "判断：新加坡是一个城市国家。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — Singapura ialah negara kota metropolitan." },
+        { id: "K29", type: "tf", sub: "11.2b", q: "Betul atau Salah: Bandar raya Bangkok terletak di tebing Sungai Mekong.", zh: "判断：曼谷位于湄公河畔。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — Bangkok terletak di tebing Menam Chao Phraya." },
+        { id: "K30", type: "tf", sub: "11.2b", q: "Betul atau Salah: Manila ialah bandar raya kosmopolitan di Filipina.", zh: "判断：马尼拉是菲律宾的国际化大都市。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — Manila merupakan ibu negara dan bandar kosmopolitan." },
+        { id: "K31", type: "match", sub: "11.2a", q: "Padankan bandar 'Kuala Lumpur' dengan sungainya:", zh: "配对：吉隆坡所在的河流是？", opts: ["Sungai Klang & Sungai Gombak", "Sungai Tjiliwung", "Menam Chao Phraya"], ans: 0, exp: "Pertemuan Sungai Klang dan Sungai Gombak." },
+        { id: "K32", type: "match", sub: "11.2a", q: "Padankan 'Singapura' dengan lapangan terbangnya:", zh: "配对：新加坡的国际机场是？", opts: ["KLIA", "Lapangan Terbang Changi", "Soekarno-Hatta"], ans: 1, exp: "Lapangan Terbang Changi ialah hab penerbangan dunia." },
+        { id: "K33", type: "match", sub: "11.2b", q: "Padankan 'Bangkok' dengan industrinya:", zh: "配对：曼谷的主要工业包括？", opts: ["Elektrik, elektronik & makanan", "Perlombongan berlian", "Perkapalan kutub"], ans: 0, exp: "Bangkok terkenal dengan industri elektrik, elektronik & makanan." },
+        { id: "K34", type: "match", sub: "11.2b", q: "Padankan 'Jakarta' dengan mercu tandanya:", zh: "配对：雅加达的港口名称是？", opts: ["Pelabuhan Tanjung Priok", "Pelabuhan Klang", "Intramuros"], ans: 0, exp: "Pelabuhan Tanjung Priok terletak di Jakarta." },
+        { id: "K35", type: "match", sub: "11.2b", q: "Padankan 'Manila' dengan tapak sejarah pelancongannya:", zh: "配对：马尼拉的历史旅游景点是？", opts: ["Intramuros", "Menara Berkembar Petronas", "Pasar Terapung"], ans: 0, exp: "Intramuros ialah kota bersejarah terkenal di Manila." },
+        { id: "K36", type: "match", sub: "11.1a", q: "Padankan 'Delta Menam Chao Phraya' dengan kategorinya:", zh: "配对：湄南河三角洲的人口密度类别？", opts: ["Padat", "Sederhana", "Jarang"], ans: 0, exp: "Delta subur ini berpenduduk padat." },
+        { id: "K37", type: "match", sub: "11.1b", q: "Padankan 'Banjaran Annam' dengan kategorinya:", zh: "配对：安南山脉的人口密度类别？", opts: ["Padat", "Sederhana", "Jarang"], ans: 2, exp: "Banjaran tinggi berpenduduk jarang." },
+        { id: "K38", type: "classify", sub: "11.1a", q: "Kelaskan kawasan berikut kepada 'Padat', 'Sederhana' atau 'Jarang':", zh: "请将以下地区分类为稠密、中等或稀疏：", items: [
+          { label: "Pulau Jawa", ans: "Padat" }, { label: "Pedalaman Kalimantan", ans: "Jarang" }, { label: "Pantai Timur Semenanjung", ans: "Sederhana" }, { label: "Delta Mekong", ans: "Padat" }
+        ], cats: ["Padat", "Sederhana", "Jarang"], exp: "Jawa & Mekong (Padat); Pantai Timur (Sederhana); Kalimantan (Jarang)." },
+        { id: "K39", type: "classify", sub: "11.1b", q: "Kelaskan kawasan berikut kepada 'Sederhana' atau 'Jarang':", zh: "请将以下地区分类为中等或稀疏：", items: [
+          { label: "Pantai Barat Sumatera", ans: "Sederhana" }, { label: "Banjaran Annam", ans: "Jarang" }, { label: "Selatan Thailand", ans: "Sederhana" }, { label: "Paya Sumatera Timur", ans: "Jarang" }
+        ], cats: ["Sederhana", "Jarang"], exp: "Pantai barat Sumatera & selatan Thailand (Sederhana); Annam & paya (Jarang)." },
+        { id: "K40", type: "classify", sub: "11.2b", q: "Kelaskan fungsi/ciri berikut mengikut bandar utama:", zh: "请将特征归类为对应大都市：", items: [
+          { label: "Venice Timur", ans: "Bangkok" }, { label: "Pelabuhan Tanjung Priok", ans: "Jakarta" }, { label: "Teluk Manila", ans: "Manila" }, { label: "Selat Tebrau", ans: "Singapura" }
+        ], cats: ["Bangkok", "Jakarta", "Manila", "Singapura"], exp: "Bangkok (Venice Timur); Jakarta (Tanjung Priok); Manila (Teluk Manila); Singapura (Selat Tebrau)." }
+      ];
+
+      // 20 Soalan Subjektif / KBAT (5:3:2 -> 10 Rendah, 6 Sederhana, 4 Tinggi/KBAT)
+      const KBAT_BANK = [
+        { n: 1, d: "Rendah", s: "11.1a", t: "Tiga Kategori Taburan Penduduk", z: "人口分布三大类别", stim: "Taburan penduduk di Asia Tenggara adalah tidak sekata.", a: "Nyatakan tiga kategori taburan penduduk di Asia Tenggara.", b: "Berikan satu contoh negara berpenduduk paling ramai di Asia Tenggara.", c: "Nyatakan satu contoh negara berpenduduk paling sedikit.", marks: 5, hints: ["Padat, sederhana dan jarang.", "Indonesia.", "Brunei Darussalam."], scheme: ["(a) Padat, sederhana, jarang [3m]", "(b) Indonesia [1m]", "(c) Brunei Darussalam [1m]"] },
+        { n: 2, d: "Rendah", s: "11.1a", t: "Kawasan Berpenduduk Padat", z: "人口稠密区", stim: "Kawasan tanah pamah dan delta sungai menjadi tumpuan penduduk.", a: "Namakan dua contoh delta sungai yang berpenduduk padat.", b: "Apakah jenis tanih utama di kawasan delta sungai?", c: "Nyatakan satu kegiatan ekonomi utama di kawasan tersebut.", marks: 4, hints: ["Delta Mekong, Delta Irrawaddy, Lembah Menam Chao Phraya.", "Tanih aluvium.", "Penanaman padi sawah."], scheme: ["(a) 2 contoh delta [2m]", "(b) Tanih aluvium [1m]", "(c) Penanaman padi [1m]"] },
+        { n: 3, d: "Rendah", s: "11.1a", t: "Pulau Jawa yang Padat", z: "人口稠密的爪哇岛", stim: "Kira-kira 60 peratus penduduk Indonesia tinggal di Pulau Jawa.", a: "Apakah nama program kerajaan Indonesia untuk mengurangkan kepadatan Pulau Jawa?", b: "Namakan ibu negara Indonesia yang terletak di Pulau Jawa.", c: "Nyatakan jenis tanih subur di pulau ini.", marks: 4, hints: ["Program transmigrasi.", "Jakarta.", "Tanih lava bes (gunung berapi)."], scheme: ["(a) Transmigrasi [2m]", "(b) Jakarta [1m]", "(c) Tanih lava bes [1m]"] },
+        { n: 4, d: "Rendah", s: "11.1b", t: "Kawasan Berpenduduk Jarang", z: "人口稀疏区", stim: "Kawasan pedalaman dan tanah tinggi sukar diteroka.", a: "Namakan dua kawasan berpenduduk jarang di Asia Tenggara.", b: "Nyatakan satu sebab fizikal yang menyebabkan kawasan itu jarang penduduk.", c: "Apakah maksud darjah ketersampaian yang rendah?", marks: 4, hints: ["Pedalaman Kalimantan, Banjaran Annam, Pedalaman Sarawak/Sabah.", "Muka bumi bergunung-ganang / berhutan tebal / berpaya.", "Sukar dihubungi kerana kekurangan jalan raya/pengangkutan."], scheme: ["(a) 2 contoh lokasi [2m]", "(b) Faktor fizikal [1m]", "(c) Maksud ketersampaian [1m]"] },
+        { n: 5, d: "Rendah", s: "11.1b", t: "Kawasan Berpenduduk Sederhana", z: "人口中等区", stim: "Sesetengah kawasan pinggir pantai mempunyai penduduk sederhana.", a: "Berikan dua contoh kawasan berpenduduk sederhana di Asia Tenggara.", b: "Nyatakan satu kegiatan ekonomi pertanian komersial di kawasan ini.", c: "Mengapakah kawasan ini tidak sepadat bandar metropolitan?", marks: 4, hints: ["Pantai timur Semenanjung Malaysia, pantai barat Sumatera, selatan Thailand.", "Getah, kelapa sawit, tebu atau kopi.", "Kurang sektor perindustrian berat & peluang kerja terhad."], scheme: ["(a) 2 contoh [2m]", "(b) 1 tanaman [1m]", "(c) Sebab tepat [1m]"] },
+        { n: 6, d: "Rendah", s: "11.2a", t: "Kuala Lumpur sebagai Ibu Negara", z: "吉隆坡的功能", stim: "Kuala Lumpur merupakan bandar metropolitan terbesar di Malaysia.", a: "Di pertemuan sungai manakah terletaknya Kuala Lumpur?", b: "Nyatakan dua fungsi utama Kuala Lumpur.", c: "Apakah nama lapangan terbang antarabangsa utamanya?", marks: 4, hints: ["Sungai Klang dan Sungai Gombak.", "Pusat pentadbiran, kewangan, perdagangan, pendidikan, pelancongan.", "KLIA."], scheme: ["(a) Sg. Klang & Gombak [1m]", "(b) 2 fungsi [2m]", "(c) KLIA [1m]"] },
+        { n: 7, d: "Rendah", s: "11.2a", t: "Singapura Negara Kota", z: "城市国家新加坡", stim: "Singapura terletak di selatan Semenanjung Malaysia.", a: "Apakah nama selat yang memisahkan Singapura dan Malaysia?", b: "Nyatakan satu fungsi pelabuhan Singapura.", c: "Apakah nama lapangan terbang antarabangsa di Singapura?", marks: 4, hints: ["Selat Tebrau.", "Pelabuhan entrepot / kontena tersibuk.", "Lapangan Terbang Changi."], scheme: ["(a) Selat Tebrau [1m]", "(b) Entrepot/kontena [2m]", "(c) Changi [1m]"] },
+        { n: 8, d: "Rendah", s: "11.2b", t: "Bangkok 'Venice Timur'", z: "东方威尼斯曼谷", stim: "Bangkok terletak di tebing timur Menam Chao Phraya.", a: "Mengapakah Bangkok digelar 'Venice Timur'?", b: "Nyatakan dua jenis industri utama di Bangkok.", c: "Berikan satu contoh tarikan pelancongan di Bangkok.", marks: 4, hints: ["Mempunyai banyak jaringan terusan (klong) dan pasar terapung.", "Industri elektrik & elektronik serta makanan.", "Pasar terapung / kuil bersejarah."], scheme: ["(a) Terusan & pasar terapung [2m]", "(b) 2 industri [1m]", "(c) 1 tarikan [1m]"] },
+        { n: 9, d: "Rendah", s: "11.2b", t: "Jakarta Bandar Metropolitan", z: "大都市雅加达", stim: "Jakarta merupakan ibu negara Indonesia di Pulau Jawa.", a: "Namakan sungai yang mengalir di muara Jakarta.", b: "Apakah nama pelabuhan utama di Jakarta?", c: "Nyatakan satu fungsi ekonomi Jakarta.", marks: 4, hints: ["Sungai Tjiliwung.", "Pelabuhan Tanjung Priok.", "Pusat kewangan, bursa saham, perdagangan, perindustrian."], scheme: ["(a) Sungai Tjiliwung [1m]", "(b) Tanjung Priok [1m]", "(c) 1 fungsi [2m]"] },
+        { n: 10, d: "Rendah", s: "11.2b", t: "Manila di Pulau Luzon", z: "吕宋岛马尼拉", stim: "Manila ialah bandar raya kosmopolitan di Filipina.", a: "Apakah maksud istilah 'kosmopolitan'?", b: "Namakan dua industri terkenal di Manila.", c: "Nyatakan satu tarikan sejarah di Manila.", marks: 4, hints: ["Terdiri daripada orang/unsur dari seluruh dunia, bersifat sejagat.", "Pemasangan kenderaan bermotor & besi keluli.", "Intramuros."], scheme: ["(a) Definisi kosmopolitan [1m]", "(b) 2 industri [2m]", "(c) Intramuros [1m]"] },
+
+        { n: 11, d: "Sederhana", s: "11.1a", t: "Mengapa Pulau Jawa Padat Walaupun Ada Gunung Berapi?", z: "爪哇岛火山风险下仍人口稠密原因", stim: "Pulau Jawa mempunyai kepadatan penduduk sangat tinggi walaupun terdapat gunung berapi aktif.", a: "Jelaskan bagaimana letusan gunung berapi masa lalu memanfaatkan petani.", b: "Berikan dua faktor lain yang menarik penduduk ke Pulau Jawa.", c: "Apakah langkah kerajaan Indonesia mengurangkan tekanan kepadatan?", marks: 6, hints: ["Tanih lava bes kaya mineral menjadikan tanah sangat subur.", "Pusat pentadbiran/Jakarta, peluang pekerjaan industri & infrastruktur lengkap.", "Melaksanakan program transmigrasi ke pulau lain."], scheme: ["(a) Tanih lava bes/subur [2m]", "(b) 2 faktor lain [2m]", "(c) Program transmigrasi [2m]"] },
+        { n: 12, d: "Sederhana", s: "11.1b", t: "Perbandingan Delta Chao Phraya vs Pedalaman Kalimantan", z: "湄南河三角洲与加里曼丹内陆对比", stim: "Kedua-dua kawasan ini mempunyai ciri fizikal dan kepadatan penduduk berbeza.", a: "Bandingkan bentuk muka bumi kedua-dua kawasan tersebut.", b: "Terangkan perbezaan aktiviti ekonomi utama di kedua-dua lokasi.", c: "Mengapakah jaringan pengangkutan lebih maju di Delta Chao Phraya?", marks: 6, hints: ["Delta rata & subur vs pedalaman berhutan tebal & berbukit.", "Padi, perindustrian & perdagangan vs pembalakan/pertanian sara diri.", "Muka bumi rata mengurangkan kos pembinaan jalan & jambatan."], scheme: ["(a) Perbandingan fizikal [2m]", "(b) Perbezaan ekonomi [2m]", "(c) Kos infrastruktur [2m]"] },
+        { n: 13, d: "Sederhana", s: "11.2a", t: "Peranan Singapura & Kuala Lumpur", z: "新加坡与吉隆坡港口金融角色对比", stim: "Singapura dan Kuala Lumpur merupakan dua pusat ekonomi penting di Asia Tenggara.", a: "Bandingkan kedudukan strategik kedua-dua bandar raya ini.", b: "Nyatakan dua fungsi kewangan atau perdagangan yang dikongsi.", c: "Mengapakah Singapura berkembang pesat sebagai pelabuhan entrepot?", marks: 6, hints: ["Singapura di laluan perkapalan antarabangsa Selat Melaka/Tebrau; KL di Lembah Klang.", "Ibu pejabat bank, pusat perdagangan antarabangsa, hab pengangkutan.", "Dasar perdagangan bebas, pelabuhan dalam & lokasi strategik."], scheme: ["(a) Kedudukan strategik [2m]", "(b) 2 fungsi [2m]", "(c) Faktor entrepot [2m]"] },
+        { n: 14, d: "Sederhana", s: "11.1a", t: "Faktor Penarik Pekerja Asing ke Malaysia", z: "吸引外籍劳工赴马的因素", stim: "Malaysia menjadi tumpuan pekerja asing dari negara-negara jiran ASEAN.", a: "Jelaskan dua faktor ekonomi yang menarik pekerja asing ke Malaysia.", b: "Nyatakan satu faktor kestabilan negara yang menyokong penghijrahan ini.", c: "Berikan satu kesan positif kemasukan pekerja asing kepada sektor pembinaan.", marks: 6, hints: ["Peluang pekerjaan pelbagai sektor & kadar mata wang/upah lebih tinggi.", "Keamanan dan kestabilan politik.", "Membantu mengatasi kekurangan tenaga buruh & mempercepat projek."], scheme: ["(a) 2 faktor ekonomi [2m]", "(b) Keamanan/kestabilan [2m]", "(c) Kesan positif [2m]"] },
+        { n: 15, d: "Sederhana", s: "11.2b", t: "Fungsi Pelbagai Bandar Utama", z: "大都市多重功能", stim: "Bandar utama seperti Manila dan Bangkok berkembang pesat sebagai bandar metropolitan.", a: "Jelaskan perbezaan antara fungsi pusat pentadbiran dengan pusat perindustrian.", b: "Berikan contoh industri bagi setiap bandar: Manila dan Bangkok.", c: "Mengapakah bandar utama memerlukan sistem pengangkutan awam yang cekap?", marks: 6, hints: ["Pentadbiran (kementerian/parlimen) vs perindustrian (kilang pembuatan).", "Manila (kenderaan/besi keluli); Bangkok (elektronik/makanan).", "Mengurangkan kesesakan lalu lintas & pencemaran udara."], scheme: ["(a) Perbezaan fungsi [2m]", "(b) Contoh industri tepat [2m]", "(c) Sebab pengangkutan awam [2m]"] },
+        { n: 16, d: "Sederhana", s: "11.1b", t: "Masalah Setinggan di Bandar Padat", z: "人口过密城市的贫民窟问题", stim: "Penghijrahan desa ke bandar menyebabkan wujudnya kawasan setinggan di bandar raya utama.", a: "Terangkan dua punca berlakunya masalah setinggan.", b: "Nyatakan satu kesan negatif setinggan terhadap alam sekitar.", c: "Cadangkan satu tindakan kerajaan membantu penduduk setinggan.", marks: 6, hints: ["Kekurangan tanah & harga rumah terlalu tinggi berbanding pendapatan rendah.", "Pencemaran sampah/air & risiko banjir kilat.", "Membina rumah mampu milik / program perumahan rakyat (PPR)."], scheme: ["(a) 2 punca [2m]", "(b) 1 kesan alam sekitar [2m]", "(c) 1 cadangan [2m]"] },
+
+        { n: 17, d: "Tinggi / KBAT", s: "11.2b", t: "Penyelesaian Kesesakan & Banjir Kilat di Jakarta", z: "KBAT：雅加达交通拥堵与内涝对策", stim: "Jakarta menghadapi cabaran kepadatan melampau, kesesakan lalu lintas, dan banjir kilat saban tahun.", a: "Analisis hubungan antara kepadatan penduduk tinggi dengan kejadian banjir kilat.", b: "Cadangkan dua langkah pengangkutan mampan untuk mengurangkan kesesakan.", c: "Nilaikan rasional Indonesia merancang pembinaan bandar baharu (Nusantara).", marks: 8, hints: ["Pertambahan bangunan konkrit mengurangkan resapan air & sistem perparitan tersumbat sampah.", "Perluasan MRT/LRT, lorong bas khas, kongsi kereta.", "Mengagihkan tumpuan penduduk & mengurangkan tekanan alam sekitar Pulau Jawa."], scheme: ["(a) Analisis punca banjir [3m]", "(b) 2 langkah mampan [3m]", "(c) Penilaian bandar baharu [2m]"] },
+        { n: 18, d: "Tinggi / KBAT", s: "11.2b", t: "Pengurusan Bandar 'Venice Timur' Bangkok", z: "KBAT：曼谷城市规划与水灾应对", stim: "Kedudukan Bangkok di dataran rendah muara Menam Chao Phraya mendedahkannya kepada banjir.", a: "Terangkan bagaimana perubahan guna tanah meningkatkan risiko banjir bandar.", b: "Cadangkan dua strategi perancangan bandar tahan bencana.", c: "Mengapakah kerjasama komuniti penting dalam mengurus sistem terusan?", marks: 8, hints: ["Penurapan permukaan tanah menghalang penyerapan air hujan semula jadi.", "Membina tebatan banjir, memelihara kawasan hijau & menaik taraf terusan.", "Mengelakkan pembuangan sampah ke dalam terusan yang menyekat aliran."], scheme: ["(a) Perubahan guna tanah [3m]", "(b) 2 strategi [3m]", "(c) Peranan komuniti [2m]"] },
+        { n: 19, d: "Tinggi / KBAT", s: "11.1a", t: "Keseimbangan Pembangunan Desa vs Bandar", z: "KBAT：城乡均衡发展评估", stim: "Jurang pembangunan antara bandar utama dengan kawasan pedalaman menyebabkan penghijrahan belia.", a: "Jelaskan dua kesan negatif penghijrahan berlebihan terhadap kawasan luar bandar.", b: "Cadangkan dua cara membangunkan kawasan pedalaman agar berpenduduk sederhana.", c: "Nilaikan kepentingan dasar kerajaan dalam mengimbangi taburan penduduk.", marks: 8, hints: ["Kekurangan tenaga kerja muda & tanah pertanian terbiar.", "Membina infrastruktur jalan/internet, industri desa & pusat pendidikan.", "Menjamin kelestarian ekonomi, sosial dan keselamatan negara."], scheme: ["(a) 2 kesan negatif desa [3m]", "(b) 2 cadangan pembangunan [3m]", "(c) Penilaian dasar [2m]"] },
+        { n: 20, d: "Tinggi / KBAT", s: "11.2a", t: "Kerjasama Bandar Pintar ASEAN", z: "KBAT：东盟智慧城市合作", stim: "Rangkaian Bandar Pintar ASEAN menghubungkan Kuala Lumpur, Singapura, Bangkok, Jakarta dan Manila.", a: "Jelaskan bagaimana teknologi pintar dapat meningkatkan kualiti hidup penduduk bandar.", b: "Berikan dua cabaran utama dalam melaksanakan bandar pintar di Asia Tenggara.", c: "Cadangkan satu bidang kerjasama antara Kuala Lumpur dan Singapura.", marks: 8, hints: ["Pengurusan trafik masa nyata, penjimatan tenaga & amaran bencana pantas.", "Kos teknologi tinggi & jurang digital antara penduduk.", "Pengangkutan rentas sempadan (RTS/MRT) & perkongsian data alam sekitar."], scheme: ["(a) Peranan teknologi [3m]", "(b) 2 cabaran [3m]", "(c) 1 kerjasama [2m]"] }
+      ];
+
+      let popLayers = { padat: true, sederhana: true, jarang: true };
+      let selectedPopInfo = "Klik mana-mana titik taburan penduduk pada peta di atas untuk melihat faktor fizikal dan ekonominya.";
+      let activeCity = "kl";
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let kbatIndex = 0;
+      const kbatHintStep = {};
+      const kbatSchemeOpen = {};
+
+      function updateHUD() {
+        document.getElementById("streak-pill").innerHTML = `🔥 ${state.streak} Hari <span class="zh" style="color:#fef08a;">连续天数</span>`;
+        document.getElementById("score-pill").innerHTML = `⭐ ${state.score} Mata <span class="zh" style="color:#fef08a;">分数</span>`;
+        document.getElementById("tab-btn-kesilapan").innerHTML = `📕 Buku Kesilapan <span class="zh">错题本</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        for (const b of BADGES) {
+          if (b.req() && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id);
+        }
+        saveState();
+      }
+
+      function recordMistake(id, prompt, correctAns) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === id)) {
+          state.mistakes.unshift({ id, prompt, correctAns });
+          saveState();
+        }
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+        if (name === "kesilapan") renderKesilapan();
+        if (name === "pelekat") renderPelekat();
+        if (name === "tetapan") renderTetapan();
+      }
+
+      function renderRingkasan() {
+        const c = CITIES[activeCity];
+        document.getElementById("panel-ringkasan").innerHTML = `
+          <div class="card">
+            <h2>11.1 Taburan Penduduk di Asia Tenggara <span class="zh">东南亚的人口分布</span></h2>
+            <p>Jumlah penduduk Asia Tenggara dianggarkan melebihi <span class="term">640 juta orang</span> (~8.62% populasi dunia) dengan taburan tidak sekata yang terbahagi kepada tiga kategori:</p>
+            <table>
+              <thead><tr><th>Kategori <span class="zh">类别</span></th><th>Ciri Fizikal &amp; Ekonomi <span class="zh">自然与经济特征</span></th><th>Contoh Lokasi <span class="zh">代表地区</span></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Padat</strong> <span class="zh">稠密</span></td><td>Lembah &amp; delta sungai subur (tanih aluvium), tanah gunung berapi (tanih lava bes), ibu negara &amp; bandar utama.</td><td>Delta Mekong, Lembah Menam Chao Phraya, Delta Irrawaddy, Pulau Jawa, Pulau Luzon, Dataran Kedah–Perlis, Kuala Lumpur, Singapura.</td></tr>
+                <tr><td><strong>Sederhana</strong> <span class="zh">中等</span></td><td>Kawasan pinggir pantai, bandar sederhana &amp; pertanian komersial (getah, kelapa sawit, tebu, kopi).</td><td>Pantai timur Semenanjung Malaysia, pantai barat Sumatera, selatan Thailand, pinggir Sungai Mekong.</td></tr>
+                <tr><td><strong>Jarang</strong> <span class="zh">稀疏</span></td><td>Kawasan pergunungan, pedalaman berhutan tebal, paya tebal &amp; darjah ketersampaian terhad.</td><td>Pedalaman Kalimantan, Pedalaman Sarawak &amp; Sabah, Banjaran Annam, Banjaran Arakan Yoma, Paya Sumatera Timur.</td></tr>
+              </tbody>
+            </table>
+
+            <div class="widget-box">
+              <h3>Widget 1: Peta Interaktif Taburan Penduduk Asia Tenggara <span class="zh">东南亚人口分布互动地图</span></h3>
+              <div class="pill-row">
+                <button class="chip ${popLayers.padat ? "active" : ""}" data-player="padat">🔴 Padat <span class="zh">稠密</span></button>
+                <button class="chip ${popLayers.sederhana ? "active" : ""}" data-player="sederhana">🟠 Sederhana <span class="zh">中等</span></button>
+                <button class="chip ${popLayers.jarang ? "active" : ""}" data-player="jarang">🟢 Jarang <span class="zh">稀疏</span></button>
+              </div>
+              <div class="svg-container">${seaPopMapSVG({ showPadat: popLayers.padat, showSederhana: popLayers.sederhana, showJarang: popLayers.jarang, interactive: true, label: "Klik titik pada peta" })}</div>
+              <div class="feedback" id="pop-inspector">${selectedPopInfo}</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>11.2 Fungsi-fungsi Petempatan Bandar Utama di Asia Tenggara <span class="zh">东南亚主要城市聚落的功能</span></h2>
+            <div class="widget-box">
+              <h3>Widget 2: Penjelajah 5 Bandar Utama Asia Tenggara <span class="zh">东南亚五大都市功能对比模拟器</span></h3>
+              <div class="pill-row">
+                ${Object.entries(CITIES).map(([k, v]) => `<button class="chip ${activeCity === k ? "active" : ""}" data-city="${k}">${v.name} <span class="zh">${v.zh}</span></button>`).join("")}
+              </div>
+              <div class="grid-2" style="align-items:center;">
+                <div class="svg-container">
+                  <svg viewBox="0 0 320 175" width="320" height="160" role="img" aria-label="Siluet Bandar">
+                    <rect x="0" y="0" width="320" height="175" rx="12" fill="#e0f2fe"/>
+                    <rect x="0" y="138" width="320" height="37" fill="#0f766e" opacity="0.18"/>
+                    <rect x="28" y="84" width="32" height="54" fill="${c.color}" opacity="0.7"/>
+                    <rect x="68" y="54" width="36" height="84" fill="${c.color}"/>
+                    <rect x="112" y="34" width="28" height="104" fill="${c.color}" opacity="0.88"/>
+                    <rect x="148" y="64" width="44" height="74" fill="${c.color}" opacity="0.75"/>
+                    <rect x="200" y="42" width="34" height="96" fill="${c.color}"/>
+                    <rect x="242" y="76" width="46" height="62" fill="${c.color}" opacity="0.65"/>
+                    <text x="16" y="24" font-size="13" font-weight="800" fill="#0f172a">${c.name} (${c.zh})</text>
+                    <text x="16" y="160" font-size="11" font-weight="700" fill="#065f46">Mercu Tanda: ${c.landmark}</text>
+                  </svg>
+                </div>
+                <div class="info-box">
+                  <p style="margin-top:0;"><strong>Negara:</strong> ${c.country} • <strong>Penduduk:</strong> ${c.pop}<br/>
+                  <strong>Kedudukan:</strong> ${c.setting}</p>
+                  <strong>Fungsi Utama:</strong>
+                  <ul style="margin:6px 0 0;">${c.functions.map((f) => `<li>${f}</li>`).join("")}</ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKuiz() {
+        const filters = [
+          ["ALL", "Semua (40)"],
+          ["11.1a", "11.1a Padat"],
+          ["11.1b", "11.1b Sederhana & Jarang"],
+          ["11.2a", "11.2a KL & Singapura"],
+          ["11.2b", "11.2b Bangkok, Jakarta & Manila"]
+        ];
+        const q = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const res = state.quizResults[q.id];
+        let body = "";
+
+        if (q.type === "classify") {
+          body = `<div class="classify-grid">
+            ${q.items.map((it, idx) => `
+              <div class="classify-item">
+                <strong>${it.label}</strong>
+                <select data-classify-idx="${idx}">
+                  <option value="">-- Pilih --</option>
+                  ${q.cats.map((c) => `<option value="${c}" ${res && res.picks && res.picks[idx] === c ? "selected" : ""}>${c}</option>`).join("")}
+                </select>
+              </div>`).join("")}
+          </div>
+          <button class="btn primary" id="btn-check-classify" style="margin-top:10px;">Semak Jawapan <span class="zh">检查答案</span></button>`;
+        } else {
+          body = q.opts.map((opt, idx) => {
+            let cls = "opt-btn";
+            if (res) {
+              if (idx === q.ans) cls += " correct";
+              else if (idx === res.choice && !res.correct) cls += " wrong";
+            }
+            return `<button class="${cls}" data-qopt="${idx}">${opt}</button>`;
+          }).join("");
+        }
+
+        document.getElementById("panel-kuiz").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mod Kuiz <span class="zh">测验</span> — Soalan ${quizCursor + 1} daripada ${quizQueue.length}</h2>
+              <button class="btn accent" id="btn-rand-5">Mula Sesi Rawak 5 Soalan <span class="zh">随机5题</span></button>
+            </div>
+            <div class="pill-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-box">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">${q.id} • ${q.type.toUpperCase()} • Topik ${q.sub}</div>
+              <h3>${q.q} <span class="zh">(${q.zh})</span></h3>
+              ${body}
+              ${res ? `<div class="feedback ${res.correct ? "ok" : "err"}"><strong>${res.correct ? "✅ Betul! (+5 mata)" : "❌ Kurang tepat"}</strong> — ${q.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:14px;">
+                <button class="btn" id="btn-q-prev" ${quizCursor === 0 ? "disabled" : ""}>← Sebelumnya</button>
+                <button class="btn primary" id="btn-q-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Seterusnya →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKbat() {
+        const k = KBAT_BANK[kbatIndex];
+        const hLevel = kbatHintStep[k.n] || 0;
+        const showScheme = Boolean(kbatSchemeOpen[k.n]);
+        const done = state.completedKbat.includes(k.n);
+        const tagCls = k.d.includes("Tinggi") ? "high" : k.d.includes("Sederhana") ? "mid" : "";
+
+        document.getElementById("panel-kbat").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Soalan Subjektif / KBAT <span class="zh">应用题</span> — ${k.n} / 20</h2>
+              <select id="kbat-select">
+                ${KBAT_BANK.map((x, i) => `<option value="${i}" ${i === kbatIndex ? "selected" : ""}>#${x.n}: ${x.t} (${x.d})</option>`).join("")}
+              </select>
+            </div>
+            <p><span class="tag ${tagCls}">${k.d}</span> <span class="tag">${k.s}</span> <strong>${k.marks} Markah</strong></p>
+            <h3>${k.t} <span class="zh">(${k.z})</span></h3>
+            <p class="info-box">${k.stim}</p>
+            <div class="svg-container">${seaPopMapSVG({ showPadat: true, showSederhana: true, showJarang: true, label: `Rangsangan Soalan #${k.n}` })}</div>
+            <div class="subq"><strong>(a)</strong> ${k.a}</div>
+            <div class="subq"><strong>(b)</strong> ${k.b}</div>
+            <div class="subq"><strong>(c)</strong> ${k.c}</div>
+            <div class="pill-row" style="margin-top:12px;">
+              <button class="btn primary" id="btn-kbat-hint" ${hLevel >= k.hints.length ? "disabled" : ""}>Tunjuk Pembayang Seterusnya (+1 Langkah <span class="zh">下一步提示</span> ${hLevel}/${k.hints.length})</button>
+              <button class="btn" id="btn-kbat-reset-hint">Set Semula Pembayang</button>
+              <button class="btn accent" id="btn-kbat-scheme">Skema Pemarkahan <span class="zh">评分标准</span></button>
+              <button class="btn" id="btn-kbat-done">${done ? "✅ Selesai" : "Tandakan Selesai (+10 mata)"}</button>
+            </div>
+            ${hLevel > 0 ? k.hints.slice(0, hLevel).map((h, i) => `<div class="hint-item"><strong>Langkah ${i + 1}:</strong> ${h}</div>`).join("") : ""}
+            ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan <span class="zh">评分标准</span>:</strong><ul>${k.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderKesilapan() {
+        document.getElementById("panel-kesilapan").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Buku Kesilapan <span class="zh">错题本</span></h2>
+              <button class="btn danger sm" id="btn-clear-mistakes">Padam Semua <span class="zh">清空错题</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? `<p class="info-box">Syabas! Tiada soalan salah direkodkan buat masa ini.</p>`
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><span style="color:var(--primary-dark);"><strong>Jawapan tepat:</strong> ${m.correctAns}</span></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderPelekat() {
+        checkBadges();
+        document.getElementById("panel-pelekat").innerHTML = `
+          <div class="card">
+            <h2>Pelekat &amp; Pencapaian <span class="zh">贴纸</span></h2>
+            <p>Hari berturut-turut: <strong>${state.streak} hari</strong> • Soalan KBAT Selesai: <strong>${state.completedKbat.length} / 20</strong> • Jumlah Mata: <strong>${state.score}</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "unlocked" : "locked"}">
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="${ok ? "#0f766e" : "#94a3b8"}"/><text x="23" y="29" text-anchor="middle" font-size="20" fill="#fff">${ok ? "★" : "🔒"}</text></svg>
+                  <div style="margin-top:6px;"><strong>${b.name}</strong><br/><span class="zh">${b.zh}</span></div>
+                  <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTetapan() {
+        document.getElementById("panel-tetapan").innerHTML = `
+          <div class="card">
+            <h2>Tetapan <span class="zh">设置</span></h2>
+            <div class="toggle-row">
+              <div><strong>Papar Terjemahan 华语 [中文]</strong><br/><span style="font-size:13px; color:var(--muted);">Tunjukkan istilah dwibahasa dan pembayang.</span></div>
+              <input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong></div>
+              <input type="checkbox" id="opt-auto-err" ${state.autoSaveMistakes ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Saiz Teks Besar <span class="zh">大字体</span></strong></div>
+              <input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} />
+            </div>
+            <div style="margin-top:18px;">
+              <button class="btn danger" id="btn-open-reset">Set Semula Semua Kemajuan <span class="zh">重置进度</span></button>
+            </div>
+          </div>
+        `;
+      }
+
+      function init() {
+        updateHUD();
+        renderRingkasan();
+        renderKuiz();
+        renderKbat();
+        renderKesilapan();
+        renderPelekat();
+        renderTetapan();
+
+        document.getElementById("nav-tabs").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "kbat-select") { kbatIndex = Number(e.target.value); renderKbat(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHUD(); }
+          if (e.target.id === "opt-auto-err") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHUD(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          const pLayer = e.target.closest("[data-player]");
+          if (pLayer) {
+            const k = pLayer.dataset.player;
+            popLayers[k] = !popLayers[k];
+            renderRingkasan();
+            return;
+          }
+          const pz = e.target.closest("[data-pzone]");
+          if (pz) {
+            const z = POP_ZONES.find((x) => x.id === pz.dataset.pzone);
+            if (z) {
+              selectedPopInfo = `<strong>${z.name} (${z.zh})</strong> — Kategori: <strong>${z.zone.toUpperCase()}</strong><br/>Faktor Utama: ${z.driver}`;
+              const box = document.getElementById("pop-inspector");
+              if (box) box.innerHTML = selectedPopInfo;
+            }
+            return;
+          }
+          const cBtn = e.target.closest("[data-city]");
+          if (cBtn) {
+            activeCity = cBtn.dataset.city;
+            renderRingkasan();
+            return;
+          }
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.sub === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-rand-5") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-qopt]");
+          if (qOpt) {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.qopt);
+            const correct = choice === q.ans;
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.opts[q.

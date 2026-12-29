@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 5: Bumi 地球 — KSSM Geografi Tingkatan 1</title>
+<style>
+  :root {
+    --bg: #f3f7f6;
+    --surface: #ffffff;
+    --surface-alt: #eef5f3;
+    --ink: #132924;
+    --muted: #4b655e;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --border: #cfe0db;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
+    --font-scale: 1;
+  }
+  body.large-text {
+    --font-scale: 1.15;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+    color: #fff;
+    padding: 14px 18px 10px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+  }
+  .header-top {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: calc(1.35rem * var(--font-scale));
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: calc(0.84rem * var(--font-scale));
+    color: #ccfbf1;
+  }
+  .counters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: calc(0.88rem * var(--font-scale));
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  nav.tabs {
+    max-width: 1120px;
+    margin: 10px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ecfdf5;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: calc(0.85rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+  .tab-btn:hover { background: rgba(255, 255, 255, 0.24); }
+  .tab-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  main.container {
+    max-width: 1120px;
+    margin: 20px auto 48px;
+    padding: 0 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: calc(1.2rem * var(--font-scale));
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 6px;
+  }
+  .card h3 {
+    margin: 14px 0 6px;
+    font-size: calc(1.02rem * var(--font-scale));
+    color: var(--ink);
+  }
+  .zh-note { color: var(--muted); font-weight: 600; }
+  body.hide-zh .zh-text { display: none; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .info-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary-dark); display: block; margin-bottom: 4px; }
+
+  .svg-frame {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-frame svg { max-width: 100%; height: auto; }
+  .svg-caption {
+    font-size: calc(0.84rem * var(--font-scale));
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .widget-box {
+    background: #f0fdfa;
+    border: 2px solid #5eead4;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .widget-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: calc(0.76rem * var(--font-scale));
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .pill-btn {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: calc(0.84rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+  .pill-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: calc(0.88rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--primary-dark);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-secondary:hover { background: var(--primary-light); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-danger { background: var(--err); color: #fff; }
+
+  .layer-clickable { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
+  .layer-clickable:hover { filter: brightness(1.08); }
+
+  /* Quiz & OPB */
+  .quiz-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #14b8a6);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .tag {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: calc(0.76rem * var(--font-scale));
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .tag-diff-r { background: #dcfce7; color: #166534; }
+  .tag-diff-s { background: #fef3c7; color: #92400e; }
+  .tag-diff-t { background: #fee2e2; color: #991b1b; }
+
+  .option-list { display: grid; gap: 9px; margin: 12px 0; }
+  .option-btn {
+    text-align: left;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: calc(0.92rem * var(--font-scale));
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-alt); }
+  .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+  .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; font-weight: 700; }
+
+  .feedback-box {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: calc(0.9rem * var(--font-scale));
+  }
+  .feedback-ok { background: var(--ok-bg); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--err-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+
+  .hint-list { margin: 8px 0 0; padding-left: 20px; }
+  .hint-list li { margin-bottom: 5px; background: var(--accent-light); padding: 6px 10px; border-radius: 8px; }
+  .scheme-box {
+    background: #f8fafc;
+    border: 1px dashed var(--primary);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .subq-block {
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .subq-block input, .subq-block select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: calc(0.9rem * var(--font-scale));
+    margin-top: 6px;
+    background: #fff;
+  }
+
+  /* Badges */
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .badge-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    background: var(--surface);
+  }
+  .badge-card.unlocked {
+    border-color: var(--primary);
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  }
+  .badge-card.locked { opacity: 0.58; filter: grayscale(0.75); }
+
+  /* Settings & Modal */
+  .setting-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .opb-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0;
+  }
+  .opb-row select, .opb-row input[type="text"] {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: calc(0.9rem * var(--font-scale));
+    background: #fff;
+  }
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .match-item {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  @media (max-width: 640px) {
+    header.app-header { padding: 12px 12px 8px; }
+    .card { padding: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="title-block">
+      <h1>Bab 5: Bumi 地球</h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa 双语互动复习</p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill" title="Streak 连续天数">🔥 <span id="hdrStreak">1</span> <span class="zh-text">连续</span></div>
+      <div class="counter-pill" title="Skor 分数">⭐ <span id="hdrScore">0</span> <span class="zh-text">分</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh-text">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh-text">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh-text">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh-text">(错题本)</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh-text">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh-text">(设置)</span></button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: RINGKASAN -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <div class="card">
+      <h2>5.1 Sistem Fizikal Bumi <span class="zh-note zh-text">(地球的四大自然系统)</span></h2>
+      <p>Bumi berbentuk sfera (~510 juta km²), dengan <strong>71% air</strong> dan <strong>29% daratan</strong>. Empat sistem fizikal saling berinteraksi menyokong hidupan <span class="zh-note zh-text">(地球表面约71%为水、29%为陆地，四大圈层相互依存)</span>.</p>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>1. Atmosfera <span class="zh-text">(大气圈)</span></strong>
+          Lapisan udara yang menyelubungi bumi (oksigen, nitrogen, karbon dioksida, wap air, debu &amp; habuk).
+        </div>
+        <div class="info-box">
+          <strong>2. Litosfera <span class="zh-text">(岩石圈)</span></strong>
+          Lapisan luar bumi meliputi kerak bumi dan bahagian atas mantel; kaya dengan batuan dan mineral.
+        </div>
+        <div class="info-box">
+          <strong>3. Hidrosfera <span class="zh-text">(水圈)</span></strong>
+          Semua bahagian air di bumi: lautan, sungai, tasik, air bawah tanah, glasier, paya dan wap air.
+        </div>
+        <div class="info-box">
+          <strong>4. Biosfera <span class="zh-text">(生物圈)</span></strong>
+          Kawasan yang didiami semua benda hidup (manusia, haiwan, tumbuhan dan mikroorganisma).
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Interaksi Empat Sistem Fizikal Bumi">
+          <rect x="0" y="0" width="560" height="220" rx="10" fill="#f0fdfa"/>
+          <circle cx="210" cy="78" r="52" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="210" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">Atmosfera</text>
+          <text x="210" y="92" text-anchor="middle" font-size="11" fill="#0369a1">大气圈</text>
+
+          <circle cx="350" cy="78" r="52" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+          <text x="350" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Litosfera</text>
+          <text x="350" y="92" text-anchor="middle" font-size="11" fill="#9a3412">岩石圈</text>
+
+          <circle cx="210" cy="162" r="52" fill="#99f6e4" stroke="#0f766e" stroke-width="2.5"/>
+          <text x="210" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">Hidrosfera</text>
+          <text x="210" y="176" text-anchor="middle" font-size="11" fill="#0f766e">水圈</text>
+
+          <circle cx="350" cy="162" r="52" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/>
+          <text x="350" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Biosfera</text>
+          <text x="350" y="176" text-anchor="middle" font-size="11" fill="#166534">生物圈</text>
+
+          <path d="M262 78 L298 78 M210 130 L210 110 M350 130 L350 110 M262 162 L298 162 M248 114 L312 126" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="242" y="103" width="76" height="34" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="280" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Interaksi</text>
+          <text x="280" y="131" text-anchor="middle" font-size="9.5" fill="#334155">相互作用</text>
+        </svg>
+        <div class="svg-caption">Rajah 5.1: Interaksi empat komponen sistem fizikal bumi <span class="zh-text">(四大圈层相互作用)</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5.2 Struktur Bumi <span class="zh-note zh-text">(地球的内部结构)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Kerak Bumi <span class="zh-text">(地壳 — 5–70 km)</span></strong>
+          Paling luar &amp; nipis. <strong>Sial</strong> (硅铝层 — benua) &amp; <strong>Sima</strong> (硅镁层 — lautan).
+        </div>
+        <div class="info-box">
+          <strong>Mantel <span class="zh-text">(地幔 — ~80% isipadu)</span></strong>
+          Separa cecair di lapisan luar; menghasilkan <em>arus perolakan</em> (对流) menggerakkan plat.
+        </div>
+        <div class="info-box">
+          <strong>Teras Bumi <span class="zh-text">(地核 — Tekanan &amp; suhu tinggi)</span></strong>
+          <strong>Teras Luar</strong> (外核 — cecair) dan <strong>Teras Dalam</strong> (内核 — pepejal).
+        </div>
+      </div>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div>
+            <strong>Widget 1: Penjelajah Struktur Bumi &amp; Empat Sistem Fizikal</strong>
+            <span class="zh-note zh-text"> (地球内部结构与四大圈层模拟器)</span>
+          </div>
+          <span class="widget-badge">Interaktif 互动</span>
+        </div>
+        <div class="pill-row" id="sphereToggleRow">
+          <button class="pill-btn active" data-sphere="atmosfera">Atmosfera 大气圈</button>
+          <button class="pill-btn" data-sphere="litosfera">Litosfera 岩石圈</button>
+          <button class="pill-btn" data-sphere="hidrosfera">Hidrosfera 水圈</button>
+          <button class="pill-btn" data-sphere="biosfera">Biosfera 生物圈</button>
+        </div>
+        <div id="sphereDetail" class="info-box" style="margin-bottom:12px;"></div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Keratan Rentas Struktur Bumi">
+            <rect x="0" y="0" width="540" height="250" rx="10" fill="#0f172a"/>
+            <!-- Outer Earth -->
+            <circle cx="155" cy="125" r="102" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+            <!-- Cutaway wedge -->
+            <g class="layer-clickable" data-layer="kerak">
+              <path d="M155 125 L155 23 A102 102 0 0 1 257 125 Z" fill="#a16207"/>
+              <path d="M155 125 L257 125 L155 227 Z" fill="#ca8a04"/>
+            </g>
+            <g class="layer-clickable" data-layer="mantel">
+              <circle cx="155" cy="125" r="82" fill="#ea580c"/>
+            </g>
+            <g class="layer-clickable" data-layer="teras_luar">
+              <circle cx="155" cy="125" r="46" fill="#facc15"/>
+            </g>
+            <g class="layer-clickable" data-layer="teras_dalam">
+              <circle cx="155" cy="125" r="22" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+            </g>
+            <!-- Pointer lines -->
+            <line x1="226" y1="54" x2="295" y2="44" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="302" y="48" fill="#fef08a" font-size="12" font-weight="700">1. Kerak Bumi 地壳 (Sial &amp; Sima)</text>
+            <line x1="220" y1="92" x2="295" y2="92" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="302" y="96" fill="#fed7aa" font-size="12" font-weight="700">2. Mantel 地幔 (Arus Perolakan)</text>
+            <line x1="192" y1="145" x2="295" y2="145" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="302" y="149" fill="#fde047" font-size="12" font-weight="700">3. Teras Luar 外核 (Cecair 液态)</text>
+            <line x1="168" y1="125" x2="295" y2="196" stroke="#f8fafc" stroke-width="1.5"/>
+            <text x="302" y="200" fill="#ffffff" font-size="12" font-weight="700">4. Teras Dalam 内核 (Pepejal 固态)</text>
+            <text x="302" y="224" fill="#99f6e4" font-size="11">Klik lapisan pada rajah 点击圆层查看详情</text>
+          </svg>
+        </div>
+        <div id="layerDetail" class="info-box"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5.3 Benua, Lautan, Laut Utama dan Selat <span class="zh-note zh-text">(七大洲、五大洋、主要海域与海峡)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>7 Benua <span class="zh-text">(七大洲)</span></strong>
+          Asia (terbesar), Afrika, Amerika Utara, Amerika Selatan, Antartika, Eropah, Australia (terkecil).
+        </div>
+        <div class="info-box">
+          <strong>5 Lautan <span class="zh-text">(五大洋)</span></strong>
+          Pasifik (terbesar &amp; terdalam), Atlantik, Hindi, Selatan, Artik (terkecil).
+        </div>
+      </div>
+      <p style="margin-top:8px;"><strong>Laut Utama &amp; Selat <span class="zh-text">(主要海域与海峡)</span>:</strong> Laut China Selatan (南中国海), Laut Sulu (苏禄海), Laut Sulawesi (西里伯斯海), Selat Melaka (马六甲海峡), Selat Tebrau (柔佛海峡).</p>
+      <div class="svg-frame">
+        <svg viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Peta Dunia 7 Benua dan 5 Lautan">
+          <rect x="0" y="0" width="640" height="240" rx="10" fill="#dbeafe"/>
+          <!-- Oceans labels -->
+          <text x="48" y="128" fill="#0369a1" font-size="11" font-weight="700">Lautan Pasifik</text>
+          <text x="588" y="128" text-anchor="end" fill="#0369a1" font-size="11" font-weight="700">Pasifik</text>
+          <text x="275" y="130" fill="#0369a1" font-size="11" font-weight="700">Lautan Atlantik</text>
+          <text x="448" y="168" fill="#0369a1" font-size="11" font-weight="700">Lautan Hindi</text>
+          <text x="320" y="20" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">Lautan Artik 北冰洋</text>
+          <text x="320" y="232" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">Lautan Selatan 南大洋</text>
+          <!-- Continents stylized -->
+          <path d="M90 48 L195 45 L215 95 L165 122 L120 105 Z" fill="#86efac" stroke="#166534" stroke-width="1.5"/>
+          <text x="150" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Amerika Utara</text>
+
+          <path d="M175 130 L225 142 L205 204 L172 195 Z" fill="#86efac" stroke="#166534" stroke-width="1.5"/>
+          <text x="197" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Amerika Selatan</text>
+
+          <path d="M292 48 L368 46 L364 88 L295 92 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+          <text x="330" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Eropah</text>
+
+          <path d="M288 102 L352 106 L376 154 L336 194 L298 164 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <text x="330" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">Afrika</text>
+
+          <path d="M374 46 L552 48 L560 118 L482 146 L402 128 L372 96 Z" fill="#a7f3d0" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="468" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">Asia 亚洲</text>
+
+          <path d="M496 164 L568 162 L572 204 L504 206 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/>
+          <text x="534" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">Australia</text>
+
+          <rect x="135" y="213" width="370" height="14" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+          <text x="320" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Antartika 南极洲</text>
+        </svg>
+        <div class="svg-caption">Rajah 5.2: Kedudukan 7 benua dan 5 lautan utama <span class="zh-text">(七大洲与五大洋分布)</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5.4 Kesan Pergerakan Kerak Bumi <span class="zh-note zh-text">(地壳运动的影响)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>1. Hanyutan Benua <span class="zh-text">(大陆漂移)</span></strong>
+          Pemisahan daratan asal (Pangea) kepada 7 benua akibat arus perolakan mantel.
+        </div>
+        <div class="info-box">
+          <strong>2. Gunung Lipat <span class="zh-text">(褶皱山脉)</span></strong>
+          Daya mampatan (挤压) membentuk <strong>Antiklin</strong> (背斜 — puncak) &amp; <strong>Sinklin</strong> (向斜 — lembah).
+        </div>
+        <div class="info-box">
+          <strong>3. Gunung Bongkah &amp; Lurah Gelinciran <span class="zh-text">(断块山与裂谷)</span></strong>
+          Daya tegangan/gelinciran membentuk <strong>Hors</strong> (地垒) &amp; <strong>Graben</strong> (地堑).
+        </div>
+        <div class="info-box">
+          <strong>4. Gempa Bumi, Gunung Berapi &amp; Tsunami <span class="zh-text">(地震、火山与海啸)</span></strong>
+          Zon benam &amp; Lingkaran Api Pasifik; gegaran dasar laut mencetuskan tsunami.
+        </div>
+      </div>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div>
+            <strong>Widget 2: Simulator Pergerakan Plat Tektonik &amp; Kesan Kerak Bumi</strong>
+            <span class="zh-note zh-text"> (板块运动与地壳变化模拟器)</span>
+          </div>
+          <span class="widget-badge">Simulasi 模拟</span>
+        </div>
+        <div class="pill-row" id="tectonicBtns">
+          <button class="pill-btn active" data-tec="fold">Kuasa Mampatan 挤压 (Gunung Lipat)</button>
+          <button class="pill-btn" data-tec="fault">Kuasa Tegangan 张裂 (Gunung Bongkah)</button>
+          <button class="pill-btn" data-tec="volcano">Pertembungan Plat 俯冲 (Gunung Berapi)</button>
+          <button class="pill-btn" data-tec="tsunami">Gempa Dasar Laut 海底地震 (Tsunami)</button>
+        </div>
+        <div class="svg-frame">
+          <svg id="tectonicSvg" viewBox="0 0 560 190" width="560" height="190" role="img" aria-label="Simulator Pergerakan Plat Tektonik"></svg>
+        </div>
+        <div id="tectonicDesc" class="info-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Mod Kuiz <span class="zh-note zh-text">(测验 — 40 Soalan OAP &amp; OPB)</span></h2>
+          <div id="quizProgressText" class="zh-note">Soalan 1 daripada 40</div>
+        </div>
+        <button class="btn btn-accent" id="btnRandom5">Mula Sesi Rawak 5 Soalan <span class="zh-text">(随机5题)</span></button>
+      </div>
+      <div class="pill-row" id="quizFilterRow">
+        <button class="pill-btn active" data-filter="all">Semua (40)</button>
+        <button class="pill-btn" data-filter="5.1">5.1 Sistem Fizikal Bumi</button>
+        <button class="pill-btn" data-filter="5.2">5.2 Struktur Bumi</button>
+        <button class="pill-btn" data-filter="5.3">5.3 Benua, Lautan &amp; Selat</button>
+        <button class="pill-btn" data-filter="5.4">5.4 Kesan Pergerakan Kerak Bumi</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="quizProgressBar"></div></div>
+      <div id="quizContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="quizPrev">← Sebelumnya</button>
+        <button class="btn" id="quizNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Soalan Subjektif / KBAT <span class="zh-note zh-text">(应用题 — 20 Soalan Nisbah 5:3:2)</span></h2>
+          <div id="subProgressText" class="zh-note">Soalan 1 daripada 20</div>
+        </div>
+        <div class="pill-row" id="subDiffRow">
+          <button class="pill-btn active" data-diff="all">Semua (20)</button>
+          <button class="pill-btn" data-diff="R">Rendah (10)</button>
+          <button class="pill-btn" data-diff="S">Sederhana (6)</button>
+          <button class="pill-btn" data-diff="T">Tinggi / KBAT (4)</button>
+        </div>
+      </div>
+      <div id="subContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="subPrev">← Sebelumnya</button>
+        <button class="btn" id="subNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Buku Kesilapan <span class="zh-note zh-text">(错题本)</span></h2>
+          <div class="zh-note">Rekod automatik jawapan salah untuk ulang kaji dan cuba semula.</div>
+        </div>
+        <button class="btn btn-danger" id="btnClearMistakes">Padam Semua <span class="zh-text">(清空错题)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh-note zh-text">(贴纸与成就徽章)</span></h2>
+      <p id="achievementSummary"></p>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh-note zh-text">(设置)</span></h2>
+      <div class="setting-row">
+        <div>
+          <strong>Papar Terjemahan 华语 [中文]</strong>
+          <div class="zh-note">Tunjukkan istilah dan nota dwibahasa Bahasa Melayu + 华语.</div>
+        </div>
+        <input type="checkbox" id="toggleZh" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong>
+          <div class="zh-note">自动将答错的测验或应用题存入错题本。</div>
+        </div>
+        <input type="checkbox" id="toggleAutoSave" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Saiz Teks <span class="zh-text">(字体大小)</span></strong>
+          <div class="zh-note">Pilih antara Biasa atau Besar untuk keselesaan membaca.</div>
+        </div>
+        <div class="pill-row" style="margin:0;">
+          <button class="pill-btn active" id="fontNormal">Biasa</button>
+          <button class="pill-btn" id="fontLarge">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border:none;">
+        <div>
+          <strong>Set Semula Semua Kemajuan <span class="zh-text">(重置进度)</span></strong>
+          <div class="zh-note">Padam skor, buku kesilapan dan lencana pencapaian.</div>
+        </div>
+        <button class="btn btn-danger" id="btnOpenReset">Set Semula <span class="zh-text">(重置)</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Reset Confirmation Modal -->
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 style="margin-top:0;">Sahkan Set Semula <span class="zh-text">(确认重置)</span></h3>
+    <p>Adakah anda pasti mahu memadamkan semua skor, rekod Buku Kesilapan dan lencana pencapaian?</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-secondary" id="btnCancelReset">Batal <span class="zh-text">(取消)</span></button>
+      <button class="btn btn-danger" id="btnConfirmReset">Ya, Padam Semua <span class="zh-text">(确认清空)</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'kssm_geo_t1_bab5_state_v1';
+  const defaultState = {
+    streak: 1,
+    score: 0,
+    showZh: true,
+    autoSaveMistakes: true,
+    largeText: false,
+    answeredQuiz: {},
+    mistakes: [],
+    completedSub: [],
+    unlockedBadges: []
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState);
+    } catch (e) {
+      return Object.assign({}, defaultState);
+    }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateHeader();
+    checkBadges();
+  }
+  function updateHeader() {
+    document.getElementById('hdrStreak').textContent = state.streak;
+    document.getElementById('hdrScore').textContent = state.score;
+    document.body.classList.toggle('hide-zh', !state.showZh);
+    document.body.classList.toggle('large-text', !!state.largeText);
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'kesilapan') renderMistakes();
+      if (btn.dataset.tab === 'pelekat') renderBadges();
+    });
+  });
+
+  // Widget 1: Spheres & Layers
+  const sphereInfo = {
+    atmosfera: '<strong>Atmosfera (大气圈):</strong> Lapisan udara yang menyelubungi bumi, membekalkan oksigen untuk pernafasan dan melindungi bumi daripada sinaran berbahaya.',
+    litosfera: '<strong>Litosfera (岩石圈):</strong> Lapisan luar bumi (kerak bumi & bahagian atas mantel) yang menyediakan tanah, batuan dan mineral.',
+    hidrosfera: '<strong>Hidrosfera (水圈):</strong> Meliputi 71% permukaan bumi (lautan, sungai, tasik, glasier, air bawah tanah) yang menyokong kitaran air.',
+    biosfera: '<strong>Biosfera (生物圈):</strong> Kawasan interaksi udara, air dan daratan tempat semua hidupan (manusia, haiwan, tumbuhan) hidup.'
+  };
+  const layerInfo = {
+    kerak: '<strong>Kerak Bumi 地壳 (5–70 km):</strong> Paling nipis dan keras. Sial (硅铝层) membentuk benua; Sima (硅镁层) di dasar lautan.',
+    mantel: '<strong>Mantel 地幔 (~80% isipadu):</strong> Lapisan luar separa cecair; arus perolakan (对流) menggerakkan plat tektonik.',
+    teras_luar: '<strong>Teras Luar 外核:</strong> Lapisan cecair bersuhu dan bertekanan sangat tinggi.',
+    teras_dalam: '<strong>Teras Dalam 内核:</strong> Lapisan paling dalam yang bersifat pepejal akibat tekanan maksimum.'
+  };
+  function setSphere(key) {
+    document.querySelectorAll('#sphereToggleRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.sphere === key));
+    document.getElementById('sphereDetail').innerHTML = sphereInfo[key];
+  }
+  function setLayer(key) {
+    document.getElementById('layerDetail').innerHTML = layerInfo[key];
+  }
+  document.querySelectorAll('#sphereToggleRow .pill-btn').forEach(b => b.addEventListener('click', () => setSphere(b.dataset.sphere)));
+  document.querySelectorAll('.layer-clickable').forEach(el => el.addEventListener('click', () => setLayer(el.dataset.layer)));
+  setSphere('atmosfera');
+  setLayer('kerak');
+
+  // Widget 2: Tectonic Simulator
+  const tectonicData = {
+    fold: {
+      desc: '<strong>Kuasa Mampatan 挤压作用 (Gunung Lipat 褶皱山脉):</strong> Dua plat bertembung dan menolak kerak bumi ke atas (Antiklin 背斜) dan ke bawah (Sinklin 向斜). Contoh: Banjaran Himalaya.',
+      svg: `<rect x="0" y="0" width="560" height="190" rx="10" fill="#fff7ed"/>
+        <path d="M20 130 Q95 65 170 130 T320 130 T470 130 L540 130 L540 185 L20 185 Z" fill="#fdba74" stroke="#9a3412" stroke-width="2.5"/>
+        <path d="M75 50 L135 50" stroke="#dc2626" stroke-width="4" marker-end="url(#arrR)"/>
+        <text x="105" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Mampatan →</text>
+        <path d="M485 50 L425 50" stroke="#dc2626" stroke-width="4"/>
+        <text x="455" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">← Mampatan</text>
+        <text x="170" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">Antiklin 背斜</text>
+        <text x="245" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">Sinklin 向斜</text>`
+    },
+    fault: {
+      desc: '<strong>Kuasa Tegangan 张裂作用 (Gunung Bongkah &amp; Lurah Gelinciran):</strong> Kerak bumi merekah dan menggelincir; blok terangkat ialah Hors (地垒) dan blok turun ialah Graben (地堑).',
+      svg: `<rect x="0" y="0" width="560" height="190" rx="10" fill="#fefce8"/>
+        <polygon points="20,115 165,115 165,185 20,185" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+        <polygon points="165,152 355,152 355,185 165,185" fill="#fde047" stroke="#78350f" stroke-width="2"/>
+        <polygon points="355,102 540,102 540,185 355,185" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+        <text x="260" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#451a03">Lurah Gelinciran (Graben 地堑)</text>
+        <text x="448" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Gunung Bongkah (Hors 地垒)</text>`
+    },
+    volcano: {
+      desc: '<strong>Pertembungan Plat 俯冲碰撞 (Gunung Berapi 火山):</strong> Plat lautan menjunam ke dalam zon benam; magma naik melalui rekahan membentuk gunung berapi.',
+      svg: `<rect x="0" y="0" width="560" height="190" rx="10" fill="#f1f5f9"/>
+        <rect x="0" y="95" width="210" height="24" fill="#0284c7"/>
+        <polygon points="210,115 310,45 410,115 560,115 560,185 210,185" fill="#78716c" stroke="#292524" stroke-width="2"/>
+        <path d="M310 45 L302 22 L318 26 L310 45 Z" fill="#ef4444"/>
+        <path d="M310 185 L310 45" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+        <path d="M120 115 Q260 155 430 182" fill="none" stroke="#0369a1" stroke-width="4" stroke-dasharray="6 4"/>
+        <text x="310" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Lava &amp; Magma 岩浆</text>
+        <text x="105" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Plat Lautan</text>`
+    },
+    tsunami: {
+      desc: '<strong>Gempa Bumi Dasar Laut 海底地震 (Tsunami 海啸):</strong> Gegaran kuat di dasar laut menyesarkan air secara mendadak dan menghasilkan gelombang gergasi ke pantai.',
+      svg: `<rect x="0" y="0" width="560" height="190" rx="10" fill="#e0f2fe"/>
+        <path d="M0 95 Q110 95 210 72 T420 42 L560 42 L560 185 L0 185 Z" fill="#0284c7"/>
+        <polygon points="0,152 240,145 360,165 560,120 560,185 0,185" fill="#475569"/>
+        <circle cx="300" cy="158" r="14" fill="#facc15" stroke="#dc2626" stroke-width="3"/>
+        <text x="300" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#fef08a">Pusat Gempa 震源</text>
+        <text x="485" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">Gelombang Tsunami 海啸</text>`
+    }
+  };
+  function renderTectonic(key) {
+    document.querySelectorAll('#tectonicBtns .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.tec === key));
+    document.getElementById('tectonicSvg').innerHTML = tectonicData[key].svg;
+    document.getElementById('tectonicDesc').innerHTML = tectonicData[key].desc;
+  }
+  document.querySelectorAll('#tectonicBtns .pill-btn').forEach(b => b.addEventListener('click', () => renderTectonic(b.dataset.tec)));
+  renderTectonic('fold');
+
+  // 40 Quiz Questions (25 OAP + 15 OPB)
+  const subtopicLabels = {
+    '5.1': '5.1 Sistem Fizikal Bumi',
+    '5.2': '5.2 Struktur Bumi',
+    '5.3': '5.3 Benua, Lautan & Selat',
+    '5.4': '5.4 Kesan Pergerakan Kerak Bumi'
+  };
+  const quizQuestions = [];
+  // Generate 25 OAP (MCQ)
+  const oapBank = [
+    ['5.1', 'Berapakah peratusan air yang meliputi permukaan bumi?', ['29%', '51%', '71%', '91%'], 2, 'Air meliputi kira-kira 71% permukaan bumi manakala daratan 29%.'],
+    ['5.1', 'Lapisan udara yang menyelubungi bumi dikenali sebagai ___.', ['Atmosfera', 'Litosfera', 'Hidrosfera', 'Biosfera'], 0, 'Atmosfera (大气圈) ialah lapisan udara.'],
+    ['5.1', 'Yang manakah komponen hidrosfera (水圈)?', ['Batuan granit', 'Glasier dan tasik', 'Gas nitrogen', 'Hutan hujan'], 1, 'Hidrosfera merangkumi semua bentuk air termasuk glasier dan tasik.'],
+    ['5.1', 'Biosfera (生物圈) merujuk kepada kawasan yang ___.', ['mengandungi magma', 'didiami benda hidup', 'tiada oksigen', 'hanya lautan'], 1, 'Biosfera ialah kawasan yang didiami semua benda hidup.'],
+    ['5.1', 'Litosfera (岩石圈) merangkumi kerak bumi dan ___.', ['teras dalam', 'bahagian atas mantel', 'stratosfera', 'eksosfera'], 1, 'Litosfera meliputi kerak bumi dan bahagian atas mantel.'],
+    ['5.1', 'Interaksi antara atmosfera, litosfera, hidrosfera dan biosfera penting untuk ___.', ['menghentikan putaran bumi', 'menyokong hidupan', 'menghapuskan awan', 'mengecilkan benua'], 1, 'Keempat-empat sistem saling bergantung menyokong kehidupan.'],
+    ['5.2', 'Lapisan struktur bumi yang paling nipis dan keras ialah ___.', ['Mantel', 'Kerak bumi', 'Teras luar', 'Teras dalam'], 1, 'Kerak bumi (地壳) ialah lapisan paling luar dan nipis (5–70 km).'],
+    ['5.2', 'Kerak benua kaya dengan silika dan aluminium yang dikenali sebagai ___.', ['Sima', 'Sial', 'Magma', 'Graben'], 1, 'Sial (硅铝层) membentuk benua.'],
+    ['5.2', 'Lapisan yang menyumbang kira-kira 80% isipadu bumi ialah ___.', ['Kerak bumi', 'Mantel', 'Biosfera', 'Atmosfera'], 1, 'Mantel (地幔) berada di bawah kerak bumi.'],
+    ['5.2', 'Keadaan fizikal Teras Luar (外核) bumi ialah ___.', ['pepejal', 'cecair', 'gas', 'debu'], 1, 'Teras luar bersifat cecair manakala teras dalam pepejal.'],
+    ['5.2', 'Arus perolakan (对流) di lapisan mantel berfungsi untuk ___.', ['menggerakkan plat tektonik', 'menghasilkan hujan', 'membentuk awan', 'menyejukkan laut'], 0, 'Arus perolakan dalam mantel menggerakkan plat kerak bumi.'],
+    ['5.2', 'Sima (硅镁层) terletak di bawah sial dan membentuk ___.', ['dasar lautan', 'awan kumulus', 'kutub utara', 'atmosfera'], 0, 'Sima (硅镁层) membentuk kerak lautan.'],
+    ['5.3', 'Benua yang paling luas di dunia ialah ___.', ['Afrika', 'Eropah', 'Asia', 'Australia'], 2, 'Benua Asia (亚洲) ialah benua terbesar.'],
+    ['5.3', 'Benua yang paling kecil ialah ___.', ['Antartika', 'Australia', 'Amerika Selatan', 'Eropah'], 1, 'Australia (大洋洲/澳洲) ialah benua terkecil.'],
+    ['5.3', 'Lautan paling luas dan paling dalam di dunia ialah ___.', ['Lautan Atlantik', 'Lautan Hindi', 'Lautan Pasifik', 'Lautan Artik'], 2, 'Lautan Pasifik (太平洋) terbesar dan terdalam.'],
+    ['5.3', 'Lautan yang paling kecil terletak di sekitar Kutub Utara ialah ___.', ['Lautan Selatan', 'Lautan Artik', 'Lautan Hindi', 'Lautan Atlantik'], 1, 'Lautan Artik (北冰洋) ialah lautan terkecil.'],
+    ['5.3', 'Perairan yang memisahkan Semenanjung Malaysia dari Sumatera ialah ___.', ['Selat Tebrau', 'Selat Melaka', 'Laut Sulu', 'Laut Sulawesi'], 1, 'Selat Melaka (马六甲海峡) memisahkan Semenanjung dan Sumatera.'],
+    ['5.3', 'Laut utama yang terletak di timur Semenanjung Malaysia ialah ___.', ['Laut China Selatan', 'Laut Merah', 'Laut Caspia', 'Laut Hitam'], 0, 'Laut China Selatan (南中国海) terletak di timur Semenanjung.'],
+    ['5.4', 'Gunung lipat (褶皱山脉) terbentuk akibat daya ___.', ['tegangan', 'mampatan', 'graviti', 'geseran'], 1, 'Daya mampatan (挤压) melengkungkan kerak bumi membentuk gunung lipat.'],
+    ['5.4', 'Bahagian lengkungan gunung lipat yang menghala ke atas disebut ___.', ['Sinklin', 'Antiklin', 'Graben', 'Hors'], 1, 'Antiklin (背斜) ialah puncak lipatan ke atas.'],
+    ['5.4', 'Lurah gelinciran (裂谷 / Graben) terbentuk apabila blok kerak bumi ___.', ['terangkat', 'menggelincir turun', 'mencair', 'membeku'], 1, 'Graben (地堑) ialah blok yang turun akibat gelinciran.'],
+    ['5.4', 'Kejadian gempa bumi di dasar laut berpotensi mencetuskan ___.', ['jerebu', 'tsunami', 'kemarau', 'angin monsun'], 1, 'Gempa bumi dasar laut boleh mencetuskan tsunami (海啸).'],
+    ['5.4', 'Batuan cair di bawah permukaan bumi dikenali sebagai ___.', ['Lava', 'Magma', 'Glasier', 'Sedimen'], 1, 'Magma (岩浆) berada di bawah permukaan; lava mengalir di permukaan.'],
+    ['5.4', 'Contoh banjaran gunung lipat di Asia ialah ___.', ['Banjaran Himalaya', 'Delta Nil', 'Tasik Chad', 'Lembah Amazon'], 0, 'Banjaran Himalaya ialah contoh gunung lipat.'],
+    ['5.4', 'Kawasan yang sering mengalami gempa bumi dan gunung berapi di sekitar Pasifik ialah ___.', ['Lingkaran Api Pasifik', 'Garisan Khatulistiwa', 'Kutub Selatan', 'Dataran Tinggi'], 0, 'Lingkaran Api Pasifik (环太平洋火山地震带) ialah zon tektonik aktif.']
+  ];
+  oapBank.forEach((item, idx) => {
+    quizQuestions.push({
+      id: 'Q' + (idx + 1),
+      type: 'OAP',
+      subtopic: item[0],
+      diff: idx % 5 === 4 ? 'T' : (idx % 2 === 0 ? 'R' : 'S'),
+      prompt: item[1],
+      options: item[2],
+      answer: item[3],
+      explanation: item[4],
+      hints: [
+        'Kenal pasti subtopik ' + subtopicLabels[item[0]] + ' terlebih dahulu.',
+        'Ingat istilah dwibahasa dan ciri utama daripada nota Ringkasan.'
+      ]
+    });
+  });
+
+  // 15 OPB questions (True/False, Matching, Fill-in-the-blank)
+  const opbBank = [
+    ['5.1', 'TF', 'Betul atau Salah: Atmosfera hanya terdiri daripada gas oksigen tulen.', ['Betul', 'Salah'], 1, 'Atmosfera mengandungi nitrogen, oksigen, karbon dioksida, wap air dan habuk.'],
+    ['5.1', 'TF', 'Betul atau Salah: Hidrosfera meliputi air laut, sungai, tasik dan glasier.', ['Betul', 'Salah'], 0, 'Semua bentuk air di bumi ialah hidrosfera.'],
+    ['5.2', 'TF', 'Betul atau Salah: Teras dalam bumi berada dalam keadaan cecair.', ['Betul', 'Salah'], 1, 'Teras dalam bersifat pepejal; teras luar bersifat cecair.'],
+    ['5.2', 'FILL', 'Lengkapkan: Kerak bumi terbahagi kepada Sial dan ___.', 'Sima', 'Sima (硅镁层) membentuk kerak lautan.'],
+    ['5.2', 'MATCH', 'Padankan lapisan struktur bumi dengan ciri utamanya:', [
+      { left: 'Kerak Bumi 地壳', opts: ['Pilih...', 'Paling nipis & keras', 'Arus perolakan', 'Teras pepejal'], ans: 'Paling nipis & keras' },
+      { left: 'Mantel 地幔', opts: ['Pilih...', 'Paling nipis & keras', 'Arus perolakan', 'Teras pepejal'], ans: 'Arus perolakan' },
+      { left: 'Teras Dalam 内核', opts: ['Pilih...', 'Paling nipis & keras', 'Arus perolakan', 'Teras pepejal'], ans: 'Teras pepejal' }
+    ], 'Kerak paling nipis, mantel ada arus perolakan, teras dalam pepejal.'],
+    ['5.3', 'TF', 'Betul atau Salah: Lautan Artik ialah lautan paling luas di dunia.', ['Betul', 'Salah'], 1, 'Lautan Pasifik paling luas; Lautan Artik paling kecil.'],
+    ['5.3', 'FILL', 'Lengkapkan: Selat yang memisahkan Johor dan Singapura ialah Selat ___.', 'Tebrau', 'Selat Tebrau (柔佛海峡).'],
+    ['5.3', 'MATCH', 'Padankan benua dengan ciri saiznya:', [
+      { left: 'Asia 亚洲', opts: ['Pilih...', 'Benua terbesar', 'Benua terkecil'], ans: 'Benua terbesar' },
+      { left: 'Australia 澳洲', opts: ['Pilih...', 'Benua terbesar', 'Benua terkecil'], ans: 'Benua terkecil' }
+    ], 'Asia terbesar; Australia terkecil.'],
+    ['5.4', 'TF', 'Betul atau Salah: Sinklin ialah lengkungan gunung lipat yang menghala ke bawah.', ['Betul', 'Salah'], 0, 'Sinklin (向斜) melengkung ke bawah; antiklin ke atas.'],
+    ['5.4', 'FILL', 'Lengkapkan: Pemisahan satu daratan besar kepada 7 benua disebut Hanyutan ___.', 'Benua', 'Hanyutan Benua (大陆漂移).'],
+    ['5.4', 'MATCH', 'Padankan kesan pergerakan kerak bumi dengan daya utama:', [
+      { left: 'Gunung Lipat', opts: ['Pilih...', 'Daya mampatan', 'Gegaran dasar laut'], ans: 'Daya mampatan' },
+      { left: 'Tsunami', opts: ['Pilih...', 'Daya mampatan', 'Gegaran dasar laut'], ans: 'Gegaran dasar laut' }
+    ], 'Gunung lipat akibat mampatan; tsunami akibat gempa dasar laut.'],
+    ['5.1', 'TF', 'Betul atau Salah: Manusia dan tumbuhan adalah sebahagian daripada biosfera.', ['Betul', 'Salah'], 0, 'Biosfera merangkumi semua benda hidup.'],
+    ['5.3', 'FILL', 'Lengkapkan: Laut utama di sebelah timur Semenanjung Malaysia ialah Laut China ___.', 'Selatan', 'Laut China Selatan (南中国海).'],
+    ['5.4', 'TF', 'Betul atau Salah: Lava ialah batuan cair yang masih berada di bawah permukaan bumi.', ['Betul', 'Salah'], 1, 'Magma di bawah permukaan; lava apabila keluar ke permukaan.'],
+    ['5.2', 'FILL', 'Lengkapkan: Lapisan luar mantel bersifat separa ___.', 'cecair', 'Lapisan luar mantel bersifat separa cecair.']
+  ];
+  opbBank.forEach((item, idx) => {
+    quizQuestions.push({
+      id: 'Q' + (26 + idx),
+      type: 'OPB',
+      format: item[1],
+      subtopic: item[0],
+      diff: idx % 4 === 3 ? 'T' : 'S',
+      prompt: item[2],
+      options: item[3],
+      answer: item[4],
+      explanation: item[5],
+      hints: [
+        'Semak definisi tepat bagi ' + subtopicLabels[item[0]] + '.',
+        'Elakkan kekeliruan antara istilah BM dan 华语.'
+      ]
+    });
+  });
+
+  // 20 Subjective / KBAT Questions (10 R, 6 S, 4 T -> 5:3:2 ratio)
+  const subQuestions = [];
+  const subSeeds = [
+    ['R', '5.1', 'Sistem Fizikal Bumi', 'Nyatakan 4 sistem fizikal bumi dan berikan satu contoh bagi setiap sistem.', '6m', ['Senaraikan 4 perkataan berakhiran -sfera.', 'Padankan udara, batuan, air dan hidupan.'], 'Atmosfera (2m), Litosfera (2m), Hidrosfera (1m), Biosfera (1m).'],
+    ['R', '5.1', 'Peratusan Permukaan Bumi', 'Bandingkan peratusan air dan daratan di permukaan bumi serta nyatakan satu kepentingan air.', '4m', ['71% vs 29%.', 'Fikirkan kegunaan harian air.'], '71% air (1m), 29% daratan (1m), menyokong hidupan/pertanian (2m).'],
+    ['R', '5.2', 'Kerak Bumi', 'Bezakan antara Sial dan Sima dari segi lokasi dan kandungan mineral.', '4m', ['Sial = benua; Sima = lautan.', 'Ingat singkatan Si-Al dan Si-Ma.'], 'Sial: silika & aluminium, benua (2m). Sima: silika & magnesium, dasar laut (2m).'],
+    ['R', '5.2', 'Struktur Bumi', 'Namakan tiga lapisan utama struktur bumi dari luar ke dalam.', '3m', ['Bermula dari lapisan paling nipis.'], 'Kerak bumi (1m), Mantel (1m), Teras bumi (1m).'],
+    ['R', '5.2', 'Teras Bumi', 'Nyatakan perbezaan keadaan fizikal antara Teras Luar dan Teras Dalam.', '4m', ['Satu cecair, satu pepejal.'], 'Teras luar cecair (2m); teras dalam pepejal akibat tekanan tinggi (2m).'],
+    ['R', '5.3', 'Benua Utama', 'Senaraikan tiga benua terbesar dan benua terkecil di dunia.', '4m', ['Asia paling besar; Australia paling kecil.'], 'Asia, Afrika, Amerika Utara (2m); Australia terkecil (2m).'],
+    ['R', '5.3', 'Lautan Utama', 'Namakan tiga lautan di dunia dan nyatakan lautan paling dalam.', '4m', ['Pasifik paling luas dan dalam.'], 'Contoh: Pasifik, Atlantik, Hindi (2m); Pasifik paling dalam (2m).'],
+    ['R', '5.3', 'Perairan Malaysia', 'Namakan dua laut utama dan satu selat yang berhampiran dengan Malaysia.', '3m', ['Lihat nota 5.3.'], 'Laut China Selatan, Laut Sulu (2m), Selat Melaka/Tebrau (1m).'],
+    ['R', '5.4', 'Gunung Lipat', 'Terangkan maksud antiklin dan sinklin dalam pembentukan gunung lipat.', '4m', ['Puncak vs lembah lipatan.'], 'Antiklin: lengkungan ke atas (2m); Sinklin: lengkungan ke bawah (2m).'],
+    ['R', '5.4', 'Glosari Tektonik', 'Bezakan antara magma dan lava.', '4m', ['Lokasi sebelum dan selepas keluar.'], 'Magma di bawah permukaan (2m); lava mengalir di permukaan (2m).'],
+    ['S', '5.1', 'Interaksi Sistem', 'Jelaskan bagaimana penebangan hutan secara tidak terkawal menjejaskan atmosfera dan biosfera.', '6m', ['Kurang pokok -> kurang penyerapan CO2.', 'Kesan kepada habitat haiwan.'], 'CO2 meningkat/pemanasan global (3m); habitat musnah/biodiversiti terjejas (3m).'],
+    ['S', '5.2', 'Arus Perolakan', 'Huraikan peranan arus perolakan di lapisan mantel terhadap kerak bumi.', '5m', ['Haba dari teras memanaskan mantel.'], 'Menghasilkan pergerakan plat (3m) -> pertembungan/pencapahan (2m).'],
+    ['S', '5.3', 'Kedudukan Strategik', 'Mengapakah Selat Melaka penting kepada kegiatan ekonomi serantau?', '5m', ['Laluan perkapalan antarabangsa.'], 'Laluan perdagangan utama (3m), pelabuhan & perikanan (2m).'],
+    ['S', '5.4', 'Gunung Bongkah', 'Terangkan proses pembentukan gunung bongkah dan lurah gelinciran.', '6m', ['Gelinciran/sesaran kerak bumi.'], 'Rekahan/gelinciran (2m); blok naik = hors (2m), blok turun = graben (2m).'],
+    ['S', '5.4', 'Zon Benam', 'Bagaimanakah pertembungan plat lautan dan plat benua menghasilkan gunung berapi?', '6m', ['Plat lebih tumpat menjunam.'], 'Zon benam & pencairan magma (3m); magma naik melalui rekahan (3m).'],
+    ['S', '5.4', 'Tsunami', 'Jelaskan hubungan antara gempa bumi dasar laut dengan kejadian tsunami.', '5m', ['Sesaran air secara mendadak.'], 'Gegaran menyesarkan air (3m) membentuk gelombang besar (2m).'],
+    ['T', '5.4', 'KBAT — Keselamatan Pantai', 'Sebagai penduduk pesisir pantai, cadangkan tiga langkah kesiapsiagaan menghadapi tsunami.', '6m', ['Amaran awal, laluan evakuasi, latihan.'], 'Sistem amaran awal (2m), pelan pemindahan ke tanah tinggi (2m), pendidikan/latihan (2m).'],
+    ['T', '5.4', 'KBAT — Risiko Malaysia', 'Mengapakah Malaysia kurang mengalami letusan gunung berapi berbanding Indonesia?', '6m', ['Kedudukan berbanding Lingkaran Api Pasifik.'], 'Terletak di luar Lingkaran Api Pasifik (3m) & plat Sunda lebih stabil (3m).'],
+    ['T', '5.1', 'KBAT — Kelestarian', 'Nilaikan kepentingan memelihara hidrosfera untuk generasi akan datang.', '6m', ['Bekalan air bersih, ekosistem, ekonomi.'], 'Menjamin bekalan air minuman (2m), keseimbangan ekosistem (2m), pertanian/pelancongan (2m).'],
+    ['T', '5.2', 'KBAT — Pemodelan Bumi', 'Mengapakah ahli geologi menggunakan gelombang seismik dan model untuk mengkaji struktur bumi?', '6m', ['Kedalaman teras tidak boleh digali terus.'], 'Had teknologi penggerudian (3m), mengesan ketumpatan/keadaan lapisan (3m).']
+  ];
+  subSeeds.forEach((s, idx) => {
+    subQuestions.push({
+      id: 'S' + (idx + 1),
+      diff: s[0],
+      subtopic: s[1],
+      title: s[2],
+      prompt: s[3],
+      marks: s[4],
+      hints: s[5],
+      scheme: s[6]
+    });
+  });
+
+  // Quiz state & rendering
+  let quizFilter = 'all';
+  let quizList = [...quizQuestions];
+  let quizIndex = 0;
+  let quizHintStep = 0;
+
+  function applyQuizFilter(filter, randomFive = false) {
+    quizFilter = filter;
+    document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    let base = filter === 'all' ? [...quizQuestions] : quizQuestions.filter(q => q.subtopic === filter);
+    if (randomFive) {
+      base = base.sort(() => Math.random() - 0.5).slice(0, 5);
+    }
+    quizList = base;
+    quizIndex = 0;
+    quizHintStep = 0;
+    renderQuiz();
+  }
+
+  function recordMistake(itemId, sourceType, prompt, correctText) {
+    if (!state.autoSaveMistakes) return;
+    if (!state.mistakes.some(m => m.id === itemId)) {
+      state.mistakes.push({ id: itemId, sourceType, prompt, correctText, ts: Date.now() });
+      saveState();
+    }
+  }
+
+  function renderQuiz() {
+    const q = quizList[quizIndex];
+    if (!q) return;
+    document.getElementById('quizProgressText').textContent = `Soalan ${quizIndex + 1} daripada ${quizList.length} (${q.id} • ${q.type})`;
+    document.getElementById('quizProgressBar').style.width = `${((quizIndex + 1) / quizList.length) * 100}%`;
+
+    const saved = state.answeredQuiz[q.id];
+    let bodyHtml = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag">${q.type}</span></div>`;
+    bodyHtml += `<p><strong>${q.prompt}</strong></p>`;
+
+    if (q.type === 'OAP') {
+      bodyHtml += `<div class="option-list">`;
+      q.options.forEach((opt, i) => {
+        const letter = ['A', 'B', 'C', 'D'][i];
+        let cls = 'option-btn';
+        if (saved !== undefined) {
+          if (i === q.answer) cls += ' correct';
+          else if (i === saved.chosen && !saved.isCorrect) cls += ' wrong';
+        }
+        bodyHtml += `<button class="${cls}" data-opt="${i}" ${saved !== undefined ? 'disabled' : ''}>${letter}. ${opt}</button>`;
+      });
+      bodyHtml += `</div>`;
+    } else if (q.format === 'TF') {
+      bodyHtml += `<div class="option-list">`;
+      q.options.forEach((opt, i) => {
+        let cls = 'option-btn';
+        if (saved !== undefined) {
+          if (i === q.answer) cls += ' correct';
+          else if (i === saved.chosen && !saved.isCorrect) cls += ' wrong';
+        }
+        bodyHtml += `<button class="${cls}" data-opt="${i}" ${saved !== undefined ? 'disabled' : ''}>${opt}</button>`;
+      });
+      bodyHtml += `</div>`;
+    } else if (q.format === 'FILL') {
+      bodyHtml += `<div class="opb-row"><input type="text" id="fillInput" placeholder="Taip jawapan..." value="${saved ? (saved.val || '') : ''}" ${saved ? 'disabled' : ''}><button class="btn" id="btnCheckFill" ${saved ? 'disabled' : ''}>Semak</button></div>`;
+    } else if (q.format === 'MATCH') {
+      bodyHtml += `<div class="match-grid">`;
+      q.options.forEach((row, rIdx) => {
+        bodyHtml += `<div class="match-item"><strong>${row.left}</strong><br><select class="match-sel" data-row="${rIdx}" ${saved ? 'disabled' : ''}>`;
+        row.opts.forEach(o => {
+          const sel = saved && saved.vals && saved.vals[rIdx] === o ? 'selected' : '';
+          bodyHtml += `<option value="${o}" ${sel}>${o}</option>`;
+        });
+        bodyHtml += `</select></div>`;
+      });
+      bodyHtml += `</div><button class="btn" id="btnCheckMatch" ${saved ? 'disabled' : ''}>Semak Padanan</button>`;
+    }
+
+    bodyHtml += `<div class="pill-row">
+      <button class="btn btn-secondary" id="btnNextHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${quizHintStep}/${q.hints.length}</button>
+      <button class="btn btn-secondary" id="btnResetHint">Set Semula Pembayang</button>
+    </div>`;
+    if (quizHintStep > 0) {
+      bodyHtml += `<ol class="hint-list">` + q.hints.slice(0, quizHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>`;
+    }
+    if (saved !== undefined) {
+      bodyHtml += `<div class="feedback-box ${saved.isCorrect ? 'feedback-ok' : 'feedback-err'}">
+        <strong>${saved.isCorrect ? 'Betul! 正确 (+10)' : 'Kurang tepat. 再接再厉'}</strong> — ${q.explanation}
+      </div>`;
+    }
+
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = bodyHtml;
+
+    container.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = Number(btn.dataset.opt);
+        const isCorrect = chosen === q.answer;
+        state.answeredQuiz[q.id] = { chosen, isCorrect };
+        if (isCorrect) state.score += 10;
+        else recordMistake(q.id, 'Kuiz', q.prompt, q.options[q.answer]);
+        saveState();
+        renderQuiz();
+      });
+    });
+    const fillBtn = document.getElementById('btnCheckFill');
+    if (fillBtn) {
+      fillBtn.addEventListener('click', () => {
+        const val = document.getElementById('fillInput').value.trim();
+        const isCorrect = val.toLowerCase() === q.answer.toLowerCase();
+        state.answeredQuiz[q.id] = { val, isCorrect };
+        if (isCorrect) state.score += 10;
+        else recordMistake(q.id, 'Kuiz', q.prompt, q.answer);
+        saveState();
+        renderQuiz();
+      });
+    }
+    const matchBtn = document.getElementById('btnCheckMatch');
+    if (matchBtn) {
+      matchBtn.addEventListener('click', () => {
+        const vals = Array.from(container.querySelectorAll('.match-sel')).map(s => s.value);
+        const isCorrect = q.options.every((row, i) => vals[i] === row.ans);
+        state.answeredQuiz[q.id] = { vals, isCorrect };
+        if (isCorrect) state.score += 15;
+        else recordMistake(q.id, 'Kuiz', q.prompt, q.options.map(r => `${r.left} → ${r.ans}`).join('; '));
+        saveState();
+        renderQuiz();
+      });
+    }
+    document.getElementById('btnNextHint').addEventListener('click', () => {
+      if (quizHintStep < q.hints.length) { quizHintStep++; renderQuiz(); }
+    });
+    document.getElementById('btnResetHint').addEventListener('click', () => {
+      quizHintStep = 0; renderQuiz();
+    });
+  }
+
+  document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.addEventListener('click', () => applyQuizFilter(b.dataset.filter, false)));
+  document.getElementById('btnRandom5').addEventListener('click', () => applyQuizFilter(quizFilter, true));
+  document.getElementById('quizPrev').addEventListener('click', () => { if (quizIndex > 0) { quizIndex--; quizHintStep = 0; renderQuiz(); } });
+  document.getElementById('quizNext').addEventListener('click', () => { if (quizIndex < quizList.length - 1) { quizIndex++; quizHintStep = 0; renderQuiz(); } });
+
+  // Subjective / KBAT
+  let subDiff = 'all';
+  let subList = [...subQuestions];
+  let subIndex = 0;
+  let subHintStep = 0;
+  let showScheme = false;
+
+  function applySubDiff(diff) {
+    subDiff = diff;
+    document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === diff));
+    subList = diff === 'all' ? [...subQuestions] : subQuestions.filter(q => q.diff === diff);
+    subIndex = 0;
+    subHintStep = 0;
+    showScheme = false;
+    renderSub();
+  }
+
+  function renderSub() {
+    const q = subList[subIndex];
+    if (!q) return;
+    const diffClass = q.diff === 'R' ? 'tag-diff-r' : (q.diff === 'S' ? 'tag-diff-s' : 'tag-diff-t');
+    const diffName = q.diff === 'R' ? 'Rendah 低阶' : (q.diff === 'S' ? 'Sederhana 中阶' : 'Tinggi / KBAT 高阶');
+    document.getElementById('subProgressText').textContent = `Soalan ${subIndex + 1} daripada ${subList.length} (${q.id} • ${q.marks})`;
+
+    const c = document.getElementById('subContainer');
+    c.innerHTML = `
+      <div class="q-meta">
+        <span class="tag">${subtopicLabels[q.subtopic]}</span>
+        <span class="tag ${diffClass}">${diffName}</span>
+        <span class="tag">${q.marks}</span>
+      </div>
+      <h3>${q.title}</h3>
+      <p>${q.prompt}</p>
+      <div class="subq-block">
+        <label><strong>(a) Jawapan anda 你的作答:</strong></label>
+        <input type="text" id="subAnsInput" placeholder="Tulis isi utama jawapan anda...">
+      </div>
+      <div class="pill-row">
+        <button class="btn" id="btnSubDone">Tanda Selesai &amp; +20 Skor</button>
+        <button class="btn btn-secondary" id="btnSubHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${subHintStep}/${q.hints.length}</button>
+        <button class="btn btn-secondary" id="btnSubResetHint">Set Semula Pembayang</button>
+        <button class="btn btn-secondary" id="btnToggleScheme">${showScheme ? 'Sembunyi' : 'Lihat'} Skema Pemarkahan 评分标准</button>
+      </div>
+      ${subHintStep > 0 ? `<ol class="hint-list">` + q.hints.slice(0, subHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>` : ''}
+      ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan 评分标准:</strong><br>${q.scheme}</div>` : ''}
+    `;
+
+    document.getElementById('btnSubDone').addEventListener('click', () => {
+      const txt = document.getElementById('subAnsInput').value.trim();
+      if (!txt) {
+        recordMistake(q.id, 'Subjektif', q.prompt, q.scheme);
+        alert('Sila tulis jawapan ringkas sebelum menanda selesai (atau rujuk skema).');
+        return;
+      }
+      if (!state.completedSub.includes(q.id)) {
+        state.completedSub.push(q.id);
+        state.score += 20;
+        saveState();
+      }
+      showScheme = true;
+      renderSub();
+    });
+    document.getElementById('btnSubHint').addEventListener('click', () => { if (subHintStep < q.hints.length) { subHintStep++; renderSub(); } });
+    document.getElementById('btnSubResetHint').addEventListener('click', () => { subHintStep = 0; renderSub(); });
+    document.getElementById('btnToggleScheme').addEventListener('click', () => { showScheme = !showScheme; renderSub(); });
+  }
+
+  document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.addEventListener('click', () => applySubDiff(b.dataset.diff)));
+  document.getElementById('subPrev').addEventListener('click', () => { if (subIndex > 0) { subIndex--; subHintStep = 0; showScheme = false; renderSub(); } });
+  document.getElementById('subNext').addEventListener('click', () => { if (subIndex < subList.length - 1) { subIndex++; subHintStep = 0; showScheme = false; renderSub(); } });
+
+  // Mistakes Notebook
+  function renderMistakes() {
+    const el = document.getElementById('mistakesList');
+    if (!state.mistakes.length) {
+      el.innerHTML = '<div class="info-box">Tiada rekod kesilapan buat masa ini. Teruskan latihan! 暂无错题记录。</div>';
+      return;
+    }
+    el.innerHTML = state.mistakes.map(m => `
+      <div class="info-box" style="margin-bottom:10px;">
+        <strong>[${m.sourceType} • ${m.id}] ${m.prompt}</strong>
+        <div style="margin-top:4px;color:var(--ok);">Jawapan / Skema: ${m.correctText}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('btnClearMistakes').addEventListener('click', () => {
+    state.mistakes = [];
+    saveState();
+    renderMistakes();
+  });
+
+  // Badges
+  const badges = [
+    { id: 'struktur', title: 'Pakar Struktur Bumi', zh: '地球结构达人', req: 50, color: '#0f766e' },
+    { id: 'benua', title: 'Penjelajah Benua & Lautan', zh: '七大洲五大洋探险家', req: 120, color: '#0284c7' },
+    { id: 'tektonik', title: 'Ahli Tektonik', zh: '板块构造大师', req: 220, color: '#d97706' }
+  ];
+  function checkBadges() {
+    badges.forEach(b => {
+      if (state.score >= b.req && !state.unlockedBadges.includes(b.id)) {
+        state.unlockedBadges.push(b.id);
+      }
+    });
+  }
+  function renderBadges() {
+    checkBadges();
+    const unlockedCount = state.unlockedBadges.length;
+    document.getElementById('achievementSummary').textContent = `Lencana dibuka: ${unlockedCount} / ${badges.length} • Skor semasa: ${state.score}`;
+    document.getElementById('badgeGrid').innerHTML = badges.map(b => {
+      const ok = state.unlockedBadges.includes(b.id);
+      return `<div class="badge-card ${ok ? 'unlocked' : 'locked'}">
+        <svg viewBox="0 0 80 80" width="68" height="68">
+          <circle cx="40" cy="40" r="34" fill="${ok ? b.color : '#94a3b8'}" opacity="0.18"/>
+          <polygon points="40,10 49,29 70,32 54,47 58,68 40,58 22,68 26,47 10,32 31,29" fill="${ok ? b.color : '#94a3b8'}"/>
+        </svg>
+        <div><strong>${b.title}</strong></div>
+        <div class="zh-note">${b.zh}</div>
+        <div style="font-size:0.82rem;margin-top:4px;">${ok ? '✓ Diperoleh' : `Perlukan ${b.req} skor`}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Settings & Reset Modal
+  const toggleZh = document.getElementById('toggleZh');
+  const toggleAutoSave = document.getElementById('toggleAutoSave');
+  const fontNormal = document.getElementById('fontNormal');
+  const fontLarge = document.getElementById('fontLarge');
+  const resetModal = document.getElementById('resetModal');
+
+  toggleZh.checked = !!state.showZh;
+  toggleAutoSave.checked = !!state.autoSaveMistakes;
+  fontNormal.classList.toggle('active', !state.largeText);
+  fontLarge.classList.toggle('active', !!state.largeText);
+
+  toggleZh.addEventListener('change', () => { state.showZh = toggleZh.checked; saveState(); });
+  toggleAutoSave.addEventListener('change', () => { state.autoSaveMistakes = toggleAutoSave.checked; saveState(); });
+  fontNormal.addEventListener('click', () => { state.largeText = false; fontNormal.classList.add('active'); fontLarge.classList.remove('active'); saveState(); });
+  fontLarge.addEventListener('click', () => { state.largeText = true; fontLarge.classList.add('active'); fontNormal.classList.remove('active'); saveState(); });
+
+  document.getElementById('btnOpenReset').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('btnConfirmReset').addEventListener('click', () => {
+    state = Object.assign({}, defaultState);
+    saveState();
+    resetModal.classList.remove('open');
+    renderQuiz();
+    renderSub();
+    renderMistakes();
+    renderBadges();
+  });
+
+  // Initial render
+  updateHeader();
+  renderQuiz();
+  renderSub();
+  renderMistakes();
+  renderBadges();
+})();
+</script>
+</body>
+</html>

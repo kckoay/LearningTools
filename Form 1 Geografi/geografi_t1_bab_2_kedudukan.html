@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bab 2: Kedudukan (位置) • Geografi Tingkatan 1 KSSM</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --primary-soft: #f0fdfa;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --bg: #f4f7f6;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --radius: 14px;
+    --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+    --font-base: 16px;
+  }
+  body.text-large { --font-base: 18.5px; }
+  body.hide-zh .zh { display: none !important; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: var(--font-base);
+    line-height: 1.55;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 40px;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+    color: #fff;
+    padding: 14px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.14);
+  }
+  .header-top {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 1.32rem; font-weight: 800; letter-spacing: 0.2px; }
+  .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.92; }
+  .stats-bar { display: flex; gap: 8px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  /* 6-Tab Nav */
+  .nav-tabs {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.9);
+    padding: 10px 13px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 10px 10px 0 0;
+    white-space: nowrap;
+    transition: background 0.18s, color 0.18s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .tab-btn.active { background: var(--bg); color: var(--primary-dark); }
+  .tab-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 99px;
+    margin-left: 4px;
+  }
+  main { max-width: 1040px; margin: 18px auto 0; padding: 0 14px; }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .card h3 { margin: 14px 0 6px; font-size: 1.03rem; color: #0f172a; }
+  .zh { color: #0f766e; font-weight: 500; }
+  .zh-tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.85em;
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+  .note-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center; }
+  @media (max-width: 780px) { .note-grid { grid-template-columns: 1fr; } }
+  .key-box {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .warn-box {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .svg-wrap {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #b45309; }
+  .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-soft); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 8px; }
+  /* Pills & Filters */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  /* Widgets */
+  .widget-box {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    border: 2px solid #99f6e4;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .widget-title {
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .widget-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  select, input[type="number"], input[type="text"] {
+    font-size: 0.95rem;
+    padding: 8px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .readout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
+  .readout-item {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .readout-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+  .readout-val { font-size: 1.08rem; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+  /* Quiz */
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 0.85rem; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; }
+  .badge-teal { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-amber { background: var(--accent-light); color: #92400e; }
+  .badge-red { background: var(--danger-light); color: #991b1b; }
+  .badge-green { background: var(--success-light); color: #166534; }
+  .options-list { display: grid; gap: 9px; margin: 14px 0; }
+  .opt-btn {
+    text-align: left;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: all 0.14s;
+    color: var(--text);
+    width: 100%;
+    font-family: inherit;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+  .opt-key {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+  .opt-btn.correct .opt-key { background: var(--success); color: #fff; }
+  .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; }
+  .feedback-box { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; }
+  .feedback-ok { background: var(--success-light); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--danger-light); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .hint-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 13px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: #1e3a8a;
+  }
+  .match-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    margin-bottom: 8px;
+  }
+  .subq-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .subq-box textarea {
+    width: 100%;
+    min-height: 60px;
+    margin-top: 7px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.93rem;
+    resize: vertical;
+  }
+  .scheme-box { background: #fefce8; border: 1.5px solid #fde047; border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+  .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #14b8a6); width: 0%; transition: width 0.25s ease; }
+  .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+  .badge-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px; text-align: center; }
+  .badge-card.unlocked { border-color: #14b8a6; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
+  .badge-card.locked { opacity: 0.52; filter: grayscale(0.85); }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
+  .switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 99px; transition: 0.2s; }
+  .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(22px); }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop.show { display: flex; }
+  .modal-card { background: #fff; border-radius: 16px; padding: 22px; max-width: 400px; width: 100%; box-shadow: 0 18px 40px rgba(0,0,0,0.22); text-align: center; }
+  .table-compact { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  .table-compact th, .table-compact td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+  .table-compact th { background: var(--primary-soft); color: var(--primary-dark); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>Bab 2: Kedudukan <span class="zh">(位置)</span></h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">0</span> <span class="zh">连续天数</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">分数</span></div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Navigasi Utama">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh">(错题本)</span> <span class="tab-badge" id="mistake-count">0</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: RINGKASAN ==================== -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <!-- 2.1 Kedudukan Relatif -->
+    <div class="card">
+      <h2>2.1 Kedudukan Relatif <span class="zh">(相对位置)</span></h2>
+      <div class="note-grid">
+        <div>
+          <p><strong>Kedudukan</strong> ialah tempat letaknya sesuatu objek atau tempat dalam sesuatu kawasan. <span class="zh">(位置是指物体或地点在某区域中的所在之处。)</span></p>
+          <p><strong>Kedudukan relatif</strong> ditentukan dengan merujuk kepada <strong>titik rujukan <span class="zh">(参考点)</span></strong> di sekelilingnya menggunakan istilah arah:</p>
+          <ul>
+            <li><strong>di hadapan</strong> <span class="zh-tag zh">前面</span></li>
+            <li><strong>di belakang</strong> <span class="zh-tag zh">后面</span></li>
+            <li><strong>di sebelah kiri</strong> <span class="zh-tag zh">左边</span></li>
+            <li><strong>di sebelah kanan</strong> <span class="zh-tag zh">右边</span></li>
+          </ul>
+          <div class="key-box">
+            <strong>Aplikasi dalam Bilik Darjah (Rajah 2.1 Kelas Tingkatan 1 Arif) <span class="zh">(教室应用)</span>:</strong><br>
+            Jika <strong>Siti</strong> dijadikan titik rujukan: <strong>Chin</strong> duduk di hadapan Siti, <strong>Siva</strong> duduk di belakang Siti, <strong>Akmal</strong> duduk di sebelah kiri Siti, dan <strong>Dina</strong> duduk di sebelah kanan Siti. Sekiranya titik rujukan ditukar kepada murid lain, kedudukan relatif akan berubah!
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 320 245" width="310" aria-label="Rajah 2.1 Kedudukan murid di dalam kelas Tingkatan 1 Arif">
+            <rect x="65" y="10" width="190" height="22" rx="4" fill="#0f766e"/>
+            <text x="160" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Papan Tulis (白板 • Hadapan 前面)</text>
+            <!-- Row 1 -->
+            <rect x="20" y="48" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="50" y="67" text-anchor="middle" font-size="10" font-weight="700">Mei Ling</text>
+            <rect x="92" y="48" width="60" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="122" y="67" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Chin</text>
+            <rect x="168" y="48" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="198" y="67" text-anchor="middle" font-size="10" font-weight="700">Akim</text>
+            <rect x="240" y="48" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="270" y="67" text-anchor="middle" font-size="10" font-weight="700">Siew</text>
+            <!-- Row 2 -->
+            <rect x="20" y="92" width="60" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="50" y="111" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Akmal</text>
+            <rect x="92" y="92" width="60" height="30" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="122" y="111" text-anchor="middle" font-size="10.5" font-weight="800" fill="#115e59">Siti ★</text>
+            <rect x="168" y="92" width="60" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="198" y="111" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Dina</text>
+            <rect x="240" y="92" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="270" y="111" text-anchor="middle" font-size="10" font-weight="700">Zaim</text>
+            <!-- Row 3 -->
+            <rect x="20" y="136" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="50" y="155" text-anchor="middle" font-size="10" font-weight="700">Asma</text>
+            <rect x="92" y="136" width="60" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="122" y="155" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Siva</text>
+            <rect x="168" y="136" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="198" y="155" text-anchor="middle" font-size="10" font-weight="700">Sonia</text>
+            <rect x="240" y="136" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="270" y="155" text-anchor="middle" font-size="10" font-weight="700">Adam</text>
+            <!-- Row 4 -->
+            <rect x="20" y="180" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="50" y="199" text-anchor="middle" font-size="10" font-weight="700">Fong</text>
+            <rect x="92" y="180" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="122" y="199" text-anchor="middle" font-size="10" font-weight="700">Rita</text>
+            <rect x="168" y="180" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="198" y="199" text-anchor="middle" font-size="10" font-weight="700">Raju</text>
+            <rect x="240" y="180" width="60" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="270" y="199" text-anchor="middle" font-size="10" font-weight="700">Stacy</text>
+            <!-- Backboard -->
+            <rect x="65" y="220" width="190" height="18" rx="4" fill="#64748b"/>
+            <text x="160" y="233" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Papan Kenyataan (布告栏 • Belakang 后面)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-title">🪑 Widget Interaktif 1: Simulator Kedudukan Relatif Bilik Darjah &amp; Peta <span class="zh">(相对位置模拟器)</span></div>
+        <div class="widget-controls">
+          <label for="w1-ref"><strong>Titik Rujukan <span class="zh">(参考点)</span>:</strong></label>
+          <select id="w1-ref">
+            <option value="Siti">Siti</option>
+            <option value="Sonia">Sonia</option>
+            <option value="Siva">Siva</option>
+            <option value="Dina">Dina</option>
+            <option value="Meja Guru">Meja Guru (教师桌)</option>
+            <option value="Papan Putih">Papan Putih (白板)</option>
+          </select>
+          <span style="font-size:0.86rem;color:#475569;">Klik mana-mana meja/murid di rajah untuk melihat kedudukan relatifnya.</span>
+        </div>
+        <div class="note-grid">
+          <div class="svg-wrap">
+            <svg id="w1-svg" viewBox="0 0 340 250" width="330"></svg>
+          </div>
+          <div>
+            <div class="readout-grid" style="grid-template-columns:1fr;">
+              <div class="readout-item">
+                <div class="readout-label">Titik Rujukan <span class="zh">参考点</span></div>
+                <div class="readout-val" id="w1-ref-label">Siti</div>
+              </div>
+              <div class="readout-item">
+                <div class="readout-label">Sasaran Dipilih <span class="zh">目标</span></div>
+                <div class="readout-val" id="w1-tgt-label">Chin</div>
+              </div>
+              <div class="readout-item" style="background:#fef3c7;border-color:#fbbf24;">
+                <div class="readout-label">Kedudukan Relatif <span class="zh">相对位置</span></div>
+                <div class="readout-val" id="w1-rel-label" style="color:#92400e;">di hadapan (前面)</div>
+              </div>
+            </div>
+            <div class="key-box" id="w1-sentence" style="margin-top:10px;">
+              <strong>Ayat Geografi:</strong> Chin terletak <strong>di hadapan (前面)</strong> Siti.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.2 Latitud dan Longitud -->
+    <div class="card">
+      <h2>2.2 Latitud dan Longitud <span class="zh">(纬度与经度)</span></h2>
+      <div class="note-grid">
+        <div>
+          <h3>Garisan Latitud <span class="zh">(纬线)</span></h3>
+          <p>Garisan mendatar yang dilukis dari Barat ke Timur pada glob/peta dari <strong>0° hingga 90°U</strong> (Utara 北) dan <strong>0° hingga 90°S</strong> (Selatan 南).</p>
+          <table class="table-compact">
+            <tr><th>Lima Garisan Latitud Utama</th><th>Nilai</th><th>华语</th></tr>
+            <tr><td>Garisan Artik</td><td>66½°U</td><td>北极圈</td></tr>
+            <tr><td>Garisan Sartan</td><td>23½°U</td><td>北回归线</td></tr>
+            <tr><td><strong>Garisan Khatulistiwa</strong></td><td><strong>0°</strong></td><td><strong>赤道</strong></td></tr>
+            <tr><td>Garisan Jadi</td><td>23½°S</td><td>南回归线</td></tr>
+            <tr><td>Garisan Antartik</td><td>66½°S</td><td>南极圈</td></tr>
+          </table>
+          <h3>Garisan Longitud <span class="zh">(经线)</span></h3>
+          <p>Garisan menegak dari Kutub Utara ke Kutub Selatan dari <strong>0° hingga 180°T</strong> (Timur 东) dan <strong>0° hingga 180°B</strong> (Barat 西).</p>
+          <ul>
+            <li><strong>Garisan Meridian Pangkal / GMP (0°)</strong> <span class="zh-tag zh">本初子午线</span> — melalui Greenwich, London; membahagikan bumi kepada Hemisfera Timur dan Hemisfera Barat.</li>
+            <li><strong>Garisan Tarikh Antarabangsa / GTA (180°T/B)</strong> <span class="zh-tag zh">国际日期变更线</span> — memisahkan tarikh antara bahagian timur dan barat dunia.</li>
+          </ul>
+          <div class="key-box">
+            <strong>Cara Membaca Koordinat <span class="zh">(读取坐标规则)</span>:</strong><br>
+            Sebut nilai <strong>Latitud (°U / °S)</strong> dahulu, diikuti nilai <strong>Longitud (°T / °B)</strong>.<br>
+            Contoh: <strong>Kuala Lumpur</strong> terletak pada <strong>3°U 101°T</strong>.
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 280 280" width="265" aria-label="Glob Lima Garisan Latitud Utama">
+            <circle cx="140" cy="140" r="102" fill="#e0f2fe" stroke="#0f766e" stroke-width="2.5"/>
+            <!-- GMP vertical -->
+            <ellipse cx="140" cy="140" rx="45" ry="102" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <line x1="140" y1="38" x2="140" y2="242" stroke="#0f766e" stroke-width="2"/>
+            <!-- 5 Major Latitudes -->
+            <line x1="78" y1="68" x2="202" y2="68" stroke="#0284c7" stroke-width="2"/>
+            <line x1="48" y1="100" x2="232" y2="100" stroke="#d97706" stroke-width="2"/>
+            <line x1="38" y1="140" x2="242" y2="140" stroke="#dc2626" stroke-width="2.8"/>
+            <line x1="48" y1="180" x2="232" y2="180" stroke="#d97706" stroke-width="2"/>
+            <line x1="78" y1="212" x2="202" y2="212" stroke="#0284c7" stroke-width="2"/>
+            <!-- Labels -->
+            <text x="140" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">Kutub Utara (90°U)</text>
+            <text x="140" y="264" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">Kutub Selatan (90°S)</text>
+            <text x="140" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Garisan Artik (66½°U)</text>
+            <text x="140" y="95" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">Garisan Sartan (23½°U)</text>
+            <text x="140" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">Khatulistiwa (0°)</text>
+            <text x="140" y="175" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">Garisan Jadi (23½°S)</text>
+            <text x="140" y="207" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Garisan Antartik (66½°S)</text>
+            <text x="200" y="154" font-size="9" font-weight="700" fill="#0f766e">GMP 0°</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-title">🌐 Widget Interaktif 2: Simulator Glob Latitud &amp; Longitud <span class="zh">(经纬度坐标模拟器)</span></div>
+        <div class="widget-controls">
+          <button class="btn btn-sm btn-outline" onclick="selectW2Point('P')">Titik P</button>
+          <button class="btn btn-sm btn-outline" onclick="selectW2Point('Q')">Titik Q</button>
+          <button class="btn btn-sm btn-outline" onclick="selectW2Point('R')">Titik R</button>
+          <button class="btn btn-sm btn-outline" onclick="selectW2Point('S')">Titik S</button>
+          <span style="font-size:0.85rem;color:#475569;">Klik titik P/Q/R/S atau klik mana-mana tempat di grid untuk menggerakkan penanda.</span>
+        </div>
+        <div class="note-grid">
+          <div class="svg-wrap">
+            <svg id="w2-svg" viewBox="0 0 340 240" width="330" style="cursor:crosshair;"></svg>
+          </div>
+          <div>
+            <div class="readout-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="readout-item">
+                <div class="readout-label">Latitud <span class="zh">纬度</span></div>
+                <div class="readout-val" id="w2-lat">30°U</div>
+              </div>
+              <div class="readout-item">
+                <div class="readout-label">Longitud <span class="zh">经度</span></div>
+                <div class="readout-val" id="w2-lon">60°T</div>
+              </div>
+              <div class="readout-item" style="grid-column:1 / -1;background:#ccfbf1;border-color:#0f766e;">
+                <div class="readout-label">Koordinat Penuh <span class="zh">完整坐标</span></div>
+                <div class="readout-val" id="w2-coord">30°U 60°T</div>
+              </div>
+            </div>
+            <div class="key-box" style="margin-top:10px;">
+              <strong>Semak Kedudukan <span class="zh">(练习写坐标)</span>:</strong><br>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <input type="text" id="w2-input" placeholder="Contoh: 30°U 60°T" style="flex:1;min-width:130px;">
+                <button class="btn btn-sm btn-accent" id="w2-check-btn">Semak</button>
+              </div>
+              <div id="w2-fb" style="font-size:0.88rem;font-weight:700;margin-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MOD KUIZ ==================== -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="q-meta">
+        <strong style="font-size:1.1rem;color:var(--primary-dark);">Mod Kuiz <span class="zh">(测验模式 — 40 题)</span></strong>
+        <button class="btn btn-sm btn-accent" id="btn-random-5">🎲 Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+      </div>
+      <div class="filter-bar" id="quiz-filters">
+        <button class="pill active" data-filter="all">Semua (40)</button>
+        <button class="pill" data-filter="2.1">2.1 Kedudukan Relatif</button>
+        <button class="pill" data-filter="2.2a">2.2a Latitud Utama</button>
+        <button class="pill" data-filter="2.2b">2.2b Longitud, GMP &amp; GTA</button>
+        <button class="pill" data-filter="2.2c">2.2c Membaca Koordinat</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;color:var(--text-muted);">
+        <span id="quiz-progress-text">Soalan 1 daripada 40</span>
+        <span id="quiz-session-score">Betul Sesi Ini: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: SOALAN SUBJEKTIF / KBAT ==================== -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <h2 style="border-bottom:none;padding-bottom:0;margin-bottom:8px;">Soalan Subjektif / KBAT <span class="zh">(应用题 — 20 题)</span></h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">Nisbah KSSM 5:3:2 (10 Rendah, 6 Sederhana, 4 Tinggi/KBAT). Gunakan pembayang langkah demi langkah sebelum membuka skema pemarkahan.</p>
+      <div class="filter-bar" id="subj-filters">
+        <button class="pill active" data-sfilter="all">Semua (20)</button>
+        <button class="pill" data-sfilter="Rendah">Rendah (10)</button>
+        <button class="pill" data-sfilter="Sederhana">Sederhana (6)</button>
+        <button class="pill" data-sfilter="Tinggi">Tinggi / KBAT (4)</button>
+      </div>
+      <div id="subj-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: BUKU KESILAPAN ==================== -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="q-meta">
+        <h2 style="margin:0;border:none;padding:0;">Buku Kesilapan <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-sm btn-danger" id="btn-clear-mistakes">🗑 Padam Semua <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: PELEKAT & PENCAPAIAN ==================== -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh">(贴纸与成就)</span></h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">Kekalkan <strong>Streak (连续天数)</strong> dan kumpul skor untuk membuka semua lencana geografi!</p>
+      <div class="badges-grid" id="badges-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: TETAPAN ==================== -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div>
+          <strong>Papar Terjemahan 华语 [中文]</strong><br>
+          <span style="font-size:0.85rem;color:var(--text-muted);">Tunjukkan atau sembunyikan terjemahan Bahasa Cina pada nota dan soalan.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><br>
+          <span style="font-size:0.85rem;color:var(--text-muted);">Rekod soalan yang dijawab salah untuk ulang kaji semula.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="set-auto-mistake" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Saiz Teks <span class="zh">(字体大小)</span></strong><br>
+          <span style="font-size:0.85rem;color:var(--text-muted);">Pilih saiz tulisan yang selesa untuk telefon atau iPad.</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm btn-outline" id="btn-font-normal">Biasa</button>
+          <button class="btn btn-sm btn-outline" id="btn-font-large">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div>
+          <strong>Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></strong><br>
+          <span style="font-size:0.85rem;color:var(--text-muted);">Padam skor, streak, lencana, dan buku kesilapan daripada peranti ini.</span>
+        </div>
+        <button class="btn btn-sm btn-danger" id="btn-reset-all">Set Semula</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal">
+  <div class="modal-card">
+    <h3 style="margin-top:0;color:var(--danger);">Set Semula Semua Kemajuan?</h3>
+    <p style="font-size:0.93rem;color:var(--text-muted);">Semua skor, streak, pelekat, dan buku kesilapan akan dipadam secara kekal. <span class="zh">(此操作无法撤销。)</span></p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
+      <button class="btn btn-outline" id="modal-cancel">Batal <span class="zh">取消</span></button>
+      <button class="btn btn-danger" id="modal-confirm">Ya, Padam <span class="zh">确认重置</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== STATE & STORAGE ====================
+const STORAGE_KEY = 'geo_t1_bab2_kedudukan_v1';
+let state = {
+  score: 0,
+  streak: 1,
+  lastDate: new Date().toISOString().slice(0,10),
+  answeredIds: {},
+  correctCount: 0,
+  mistakes: [],
+  subjOpened: {},
+  settings: { showZh: true, autoMistake: true, textSize: 'normal' }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      state.settings = Object.assign({ showZh: true, autoMistake: true, textSize: 'normal' }, parsed.settings || {});
+    }
+    const today = new Date().toISOString().slice(0,10);
+    if (state.lastDate !== today) {
+      const diffDays = Math.round((new Date(today) - new Date(state.lastDate)) / 86400000);
+      state.streak = (diffDays === 1) ? (state.streak + 1) : 1;
+      state.lastDate = today;
+      saveState();
+    }
+  } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeader();
+}
+function updateHeader() {
+  document.getElementById('hdr-streak').textContent = state.streak;
+  document.getElementById('hdr-score').textContent = state.score;
+  document.getElementById('mistake-count').textContent = state.mistakes.length;
+  document.body.classList.toggle('hide-zh', !state.settings.showZh);
+  document.body.classList.toggle('text-large', state.settings.textSize === 'large');
+  document.getElementById('set-zh').checked = state.settings.showZh;
+  document.getElementById('set-auto-mistake').checked = state.settings.autoMistake;
+  document.getElementById('btn-font-normal').className = 'btn btn-sm ' + (state.settings.textSize==='normal' ? 'btn-primary' : 'btn-outline');
+  document.getElementById('btn-font-large').className = 'btn btn-sm ' + (state.settings.textSize==='large' ? 'btn-primary' : 'btn-outline');
+}
+
+// ==================== SVG HELPERS ====================
+function svgGlobeMini(highlight = '') {
+  return `<svg viewBox="0 0 220 200" width="200">
+    <circle cx="110" cy="100" r="76" fill="#e0f2fe" stroke="#0f766e" stroke-width="2"/>
+    <line x1="110" y1="24" x2="110" y2="176" stroke="${highlight==='GMP'?'#dc2626':'#0f766e'}" stroke-width="${highlight==='GMP'?3:1.5}"/>
+    <line x1="56" y1="46" x2="164" y2="46" stroke="${highlight==='Artik'?'#dc2626':'#0284c7'}" stroke-width="${highlight==='Artik'?3:1.5}"/>
+    <line x1="40" y1="70" x2="180" y2="70" stroke="${highlight==='Sartan'?'#dc2626':'#d97706'}" stroke-width="${highlight==='Sartan'?3:1.5}"/>
+    <line x1="34" y1="100" x2="186" y2="100" stroke="${highlight==='Khatulistiwa'?'#dc2626':'#dc2626'}" stroke-width="${highlight==='Khatulistiwa'?3.5:2}"/>
+    <line x1="40" y1="130" x2="180" y2="130" stroke="${highlight==='Jadi'?'#dc2626':'#d97706'}" stroke-width="${highlight==='Jadi'?3:1.5}"/>
+    <line x1="56" y1="154" x2="164" y2="154" stroke="${highlight==='Antartik'?'#dc2626':'#0284c7'}" stroke-width="${highlight==='Antartik'?3:1.5}"/>
+    <text x="110" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">90°U</text>
+    <text x="110" y="191" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">90°S</text>
+    <text x="195" y="103" font-size="9" font-weight="800" fill="#dc2626">0°</text>
+  </svg>`;
+}
+
+function svgCoordGrid(lat, lon, label = 'A') {
+  const cx = 130, cy = 95;
+  const x = cx + (lon / 120) * 90;
+  const y = cy - (lat / 90) * 65;
+  return `<svg viewBox="0 0 260 190" width="240">
+    <rect x="30" y="20" width="200" height="150" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="30" y1="${cy}" x2="230" y2="${cy}" stroke="#dc2626" stroke-width="2"/>
+    <line x1="${cx}" y1="20" x2="${cx}" y2="170" stroke="#0f766e" stroke-width="2"/>
+    <line x1="30" y1="${y.toFixed(1)}" x2="230" y2="${y.toFixed(1)}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="${x.toFixed(1)}" y1="20" x2="${x.toFixed(1)}" y2="170" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#d97706" stroke="#fff" stroke-width="1.8"/>
+    <text x="${(x+10).toFixed(1)}" y="${(y-6).toFixed(1)}" font-size="11" font-weight="800" fill="#92400e">${label}</text>
+    <text x="236" y="${cy+4}" font-size="9" font-weight="800" fill="#dc2626">0°</text>
+    <text x="${cx}" y="14" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">GMP 0°</text>
+    <text x="24" y="${y+3}" text-anchor="end" font-size="8.5" font-weight="700" fill="#b45309">${Math.abs(lat)}°${lat>=0?'U':'S'}</text>
+    <text x="${x}" y="183" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">${Math.abs(lon)}°${lon>=0?'T':'B'}</text>
+  </svg>`;
+}
+
+// ==================== WIDGET 1: CLASSROOM RELATIVE POSITION ====================
+const W1_SEATS = [
+  { id:'Papan Putih', x:170, y:24, w:150, h:22, r:0, c:1.5, special:true },
+  { id:'Meja Guru', x:290, y:56, w:72, h:24, r:0.5, c:3.5, special:true },
+  { id:'Mei Ling', x:55, y:95, w:64, h:28, r:1, c:0 },
+  { id:'Chin', x:130, y:95, w:64, h:28, r:1, c:1 },
+  { id:'Akim', x:205, y:95, w:64, h:28, r:1, c:2 },
+  { id:'Siew', x:280, y:95, w:64, h:28, r:1, c:3 },
+  { id:'Akmal', x:55, y:135, w:64, h:28, r:2, c:0 },
+  { id:'Siti', x:130, y:135, w:64, h:28, r:2, c:1 },
+  { id:'Dina', x:205, y:135, w:64, h:28, r:2, c:2 },
+  { id:'Zaim', x:280, y:135, w:64, h:28, r:2, c:3 },
+  { id:'Asma', x:55, y:175, w:64, h:28, r:3, c:0 },
+  { id:'Siva', x:130, y:175, w:64, h:28, r:3, c:1 },
+  { id:'Sonia', x:205, y:175, w:64, h:28, r:3, c:2 },
+  { id:'Adam', x:280, y:175, w:64, h:28, r:3, c:3 },
+  { id:'Fong', x:55, y:215, w:64, h:28, r:4, c:0 },
+  { id:'Rita', x:130, y:215, w:64, h:28, r:4, c:1 },
+  { id:'Raju', x:205, y:215, w:64, h:28, r:4, c:2 },
+  { id:'Stacy', x:280, y:215, w:64, h:28, r:4, c:3 }
+];
+let w1Ref = 'Siti';
+let w1Tgt = 'Chin';
+
+function getRelativeDesc(ref, tgt) {
+  if (ref.id === tgt.id) return { bm:'Kedudukan sama', zh:'同一位置' };
+  const dr = tgt.r - ref.r;
+  const dc = tgt.c - ref.c;
+  const partsBm = [], partsZh = [];
+  if (dr < 0) { partsBm.push('di hadapan'); partsZh.push('前面'); }
+  else if (dr > 0) { partsBm.push('di belakang'); partsZh.push('后面'); }
+  if (dc < 0) { partsBm.push('di sebelah kiri'); partsZh.push('左边'); }
+  else if (dc > 0) { partsBm.push('di sebelah kanan'); partsZh.push('右边'); }
+  return { bm: partsBm.join(' dan '), zh: partsZh.join(' / ') };
+}
+
+function renderW1() {
+  const ref = W1_SEATS.find(s => s.id === w1Ref) || W1_SEATS[7];
+  const tgt = W1_SEATS.find(s => s.id === w1Tgt) || W1_SEATS[3];
+  const svg = document.getElementById('w1-svg');
+  const arrow = ref.id !== tgt.id ? `<line x1="${ref.x}" y1="${ref.y}" x2="${tgt.x}" y2="${tgt.y}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3"/>` : '';
+  const rects = W1_SEATS.map(s => {
+    const isRef = s.id === w1Ref, isTgt = s.id === w1Tgt;
+    const fill = isRef ? '#ccfbf1' : (isTgt ? '#fef3c7' : (s.special ? '#0f766e' : '#f8fafc'));
+    const stroke = isRef ? '#0f766e' : (isTgt ? '#d97706' : '#94a3b8');
+    const txtColor = (s.special && !isRef && !isTgt) ? '#fff' : '#0f172a';
+    return `<g style="cursor:pointer" onclick="selectW1Tgt('${s.id}')">
+      <rect x="${s.x - s.w/2}" y="${s.y - s.h/2}" width="${s.w}" height="${s.h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${(isRef||isTgt)?2.2:1.2}"/>
+      <text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${txtColor}">${s.id}${isRef?' ★':''}</text>
+    </g>`;
+  }).join('');
+  svg.innerHTML = rects + arrow;
+  const desc = getRelativeDesc(ref, tgt);
+  document.getElementById('w1-ref-label').textContent = ref.id;
+  document.getElementById('w1-tgt-label').textContent = tgt.id;
+  document.getElementById('w1-rel-label').textContent = `${desc.bm} (${desc.zh})`;
+  document.getElementById('w1-sentence').innerHTML = `<strong>Ayat Geografi:</strong> <strong>${tgt.id}</strong> terletak <strong>${desc.bm} <span class="zh">(${desc.zh})</span></strong> <strong>${ref.id}</strong>.`;
+}
+window.selectW1Tgt = function(id) { w1Tgt = id; renderW1(); };
+document.getElementById('w1-ref').addEventListener('change', e => { w1Ref = e.target.value; renderW1(); });
+
+// ==================== WIDGET 2: GLOB LATITUD & LONGITUD ====================
+const W2_POINTS = {
+  P: { lat: 30, lon: 60 },
+  Q: { lat: 60, lon: -60 },
+  R: { lat: -30, lon: 120 },
+  S: { lat: -60, lon: -90 }
+};
+let w2Lat = 30, w2Lon = 60;
+
+function formatCoord(lat, lon) {
+  const latStr = lat === 0 ? '0°' : `${Math.abs(lat)}°${lat>0?'U':'S'}`;
+  const lonStr = lon === 0 ? '0°' : `${Math.abs(lon)}°${lon>0?'T':'B'}`;
+  return { latStr, lonStr, full: `${latStr} ${lonStr}` };
+}
+function renderW2() {
+  const svg = document.getElementById('w2-svg');
+  const cx = 170, cy = 120, w = 280, h = 180;
+  const left = 30, top = 30;
+  let grid = '';
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const y = cy - (lat/90)*(h/2);
+    grid += `<line x1="${left}" y1="${y}" x2="${left+w}" y2="${y}" stroke="${lat===0?'#dc2626':'#cbd5e1'}" stroke-width="${lat===0?2.2:1}"/>`;
+    grid += `<text x="${left-4}" y="${y+3}" text-anchor="end" font-size="8.5" font-weight="700" fill="${lat===0?'#dc2626':'#475569'}">${lat===0?'0°':Math.abs(lat)+'°'+(lat>0?'U':'S')}</text>`;
+  }
+  for (let lon = -120; lon <= 120; lon += 60) {
+    const x = cx + (lon/180)*(w/2);
+    grid += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top+h}" stroke="${lon===0?'#0f766e':'#cbd5e1'}" stroke-width="${lon===0?2.2:1}"/>`;
+    grid += `<text x="${x}" y="${top+h+13}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${lon===0?'#0f766e':'#475569'}">${lon===0?'0°':Math.abs(lon)+'°'+(lon>0?'T':'B')}</text>`;
+  }
+  // Major dashed lines: Sartan & Jadi
+  const ySartan = cy - (23.5/90)*(h/2);
+  const yJadi = cy + (23.5/90)*(h/2);
+  grid += `<line x1="${left}" y1="${ySartan}" x2="${left+w}" y2="${ySartan}" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3"/>`;
+  grid += `<line x1="${left}" y1="${yJadi}" x2="${left+w}" y2="${yJadi}" stroke="#d97706" stroke-width="1" stroke-dasharray="4,3"/>`;
+
+  const presetNodes = Object.entries(W2_POINTS).map(([k, p]) => {
+    const px = cx + (p.lon/180)*(w/2);
+    const py = cy - (p.lat/90)*(h/2);
+    return `<g style="cursor:pointer" onclick="selectW2Point('${k}')">
+      <circle cx="${px}" cy="${py}" r="8" fill="#0f766e" opacity="0.22"/>
+      <circle cx="${px}" cy="${py}" r="4.5" fill="#0f766e"/>
+      <text x="${px+8}" y="${py-5}" font-size="10" font-weight="800" fill="#115e59">${k}</text>
+    </g>`;
+  }).join('');
+
+  const tx = cx + (w2Lon/180)*(w/2);
+  const ty = cy - (w2Lat/90)*(h/2);
+  const cross = `<line x1="${left}" y1="${ty}" x2="${left+w}" y2="${ty}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="${tx}" y1="${top}" x2="${tx}" y2="${top+h}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="${tx}" cy="${ty}" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>`;
+
+  svg.innerHTML = `<rect x="${left}" y="${top}" width="${w}" height="${h}" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>${grid}${presetNodes}${cross}`;
+  const fmt = formatCoord(w2Lat, w2Lon);
+  document.getElementById('w2-lat').textContent = fmt.latStr;
+  document.getElementById('w2-lon').textContent = fmt.lonStr;
+  document.getElementById('w2-coord').textContent = fmt.full;
+}
+window.selectW2Point = function(k) {
+  const p = W2_POINTS[k];
+  if (!p) return;
+  w2Lat = p.lat; w2Lon = p.lon;
+  renderW2();
+  document.getElementById('w2-fb').textContent = '';
+};
+document.getElementById('w2-svg').addEventListener('click', e => {
+  const svg = document.getElementById('w2-svg');
+  const rect = svg.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (340 / rect.width);
+  const y = (e.clientY - rect.top) * (240 / rect.height);
+  if (x < 30 || x > 310 || y < 30 || y > 210) return;
+  w2Lon = Math.round(((x - 170) / 140) * 180 / 10) * 10;
+  w2Lat = Math.round(((120 - y) / 90) * 90 / 10) * 10;
+  renderW2();
+});
+document.getElementById('w2-check-btn').addEventListener('click', () => {
+  const val = document.getElementById('w2-input').value.trim().toUpperCase().replace(/\s+/g,' ');
+  const expected = formatCoord(w2Lat, w2Lon).full.toUpperCase();
+  const fb = document.getElementById('w2-fb');
+  if (val === expected || val.replace(/°/g,'') === expected.replace(/°/g,'')) {
+    fb.style.color = '#16a34a';
+    fb.textContent = `✅ Tepat! Koordinat ialah ${expected}.`;
+  } else {
+    fb.style.color = '#dc2626';
+    fb.textContent = `❌ Cuba lagi. Jawapan tepat: ${expected} (sebut Latitud dahulu).`;
+  }
+});
+
+// ==================== 40 QUIZ QUESTIONS (25 OAP + 15 OPB) ====================
+const QUIZ_QUESTIONS = [
+  // --- 2.1 Kedudukan Relatif (10 questions: 6 OAP + 4 OPB) ---
+  { id:'q1', sub:'2.1', type:'OAP', q:'Apakah yang dimaksudkan dengan kedudukan relatif?', zh:'什么是相对位置？', opts:['Kedudukan berdasarkan titik persilangan latitud dan longitud','Kedudukan sesuatu objek berdasarkan titik rujukan di sekelilingnya','Jarak antara dua bandar dalam kilometer','Ketinggian sesuatu kawasan dari aras laut'], ans:1, hints:['Ia menggunakan perkataan hadapan, belakang, kiri, dan kanan.','Ia memerlukan satu titik rujukan (参考点).'] },
+  { id:'q2', sub:'2.1', type:'OAP', q:'Dalam Rajah 2.1 Kelas 1 Arif, jika Siti ialah titik rujukan, siapakah yang duduk di hadapan Siti?', zh:'在图2.1（1 Arif班）中，若以 Siti 为参考点，谁坐在她前面？', opts:['Siva','Chin','Akmal','Dina'], ans:1, hints:['Arah hadapan merujuk ke arah papan tulis (白板).','Murid di hadapan Siti ialah Chin.'] },
+  { id:'q3', sub:'2.1', type:'OAP', q:'Dalam Kelas 1 Arif, jika Siti ialah titik rujukan, siapakah yang duduk di sebelah kanan Siti?', zh:'以 Siti 为参考点，谁坐在她的右边？', opts:['Akmal','Dina','Chin','Siva'], ans:1, hints:['Akmal duduk di sebelah kiri Siti.','Dina duduk di sebelah kanan Siti.'] },
+  { id:'q4', sub:'2.1', type:'OAP', q:'Mengapakah kedudukan relatif sesuatu meja akan berubah?', zh:'为什么某个座位的相对位置会改变？', opts:['Kerana bentuk bumi berubah','Kerana titik rujukan ditukar kepada objek lain','Kerana papan tulis dipadam','Kerana arah utara berubah'], ans:1, hints:['Kedudukan relatif sentiasa bergantung kepada titik rujukan yang dipilih.'] },
+  { id:'q5', sub:'2.1', type:'OAP', q:'Pada Peta Pekan Indah, Masjid dijadikan titik rujukan. Bank terletak di hadapan Masjid. Di manakah letaknya Hospital?', zh:'在 Pekan Indah 地图中，清真寺为参考点，银行在清真寺前面，医院在哪里？', opts:['Di belakang Masjid','Di hadapan Bank','Di atas Masjid','Di luar peta'], ans:0, hints:['Hospital terletak bertentangan dengan Bank di belakang Masjid.'] },
+  { id:'q6', sub:'2.1', type:'OAP', q:'Manakah antara berikut BUKAN istilah kedudukan relatif?', zh:'以下哪项不是描述相对位置的词语？', opts:['Di hadapan (前面)','Di belakang (后面)','Di sebelah kiri (左边)','66½°U (北极圈)'], ans:3, hints:['66½°U ialah bacaan garisan latitud utama.'] },
+  { id:'q7', sub:'2.1', type:'TF', q:'Penyataan: Jika Siva duduk di belakang Siti, maka Siti duduk di hadapan Siva.', zh:'判断：如果 Siva 坐在 Siti 的后面，那么 Siti 坐在 Siva 的前面。', ans:true, hints:['Kedudukan hadapan dan belakang adalah saling bertentangan.'] },
+  { id:'q8', sub:'2.1', type:'TF', q:'Penyataan: Kedudukan relatif tidak memerlukan sebarang titik rujukan.', zh:'判断：相对位置不需要任何参考点。', ans:false, hints:['Kedudukan relatif WAJIB menggunakan titik rujukan (参考点).'] },
+  { id:'q9', sub:'2.1', type:'MATCH', q:'Padankan kedudukan relatif murid dari Siti (Rajah 2.1).', zh:'将学生相对于 Siti 的位置配对。', pairs:[{l:'Chin',r:'di hadapan'},{l:'Siva',r:'di belakang'},{l:'Akmal',r:'di sebelah kiri'},{l:'Dina',r:'di sebelah kanan'}], hints:['Ingat arah papan tulis ialah hadapan.'] },
+  { id:'q10', sub:'2.1', type:'FILL', q:'Isi tempat kosong: Dalam menentukan kedudukan relatif, tempat yang menjadi asas perbandingan dipanggil titik _____.', zh:'填空：判断相对位置时作为比较基准的地点称为 _____ (参考点)。', ans:'rujukan', hints:['Dua perkataan: titik r______.'] },
+
+  // --- 2.2a Latitud Utama (10 questions: 6 OAP + 4 OPB) ---
+  { id:'q11', sub:'2.2a', type:'OAP', q:'Garisan latitud yang paling panjang di permukaan bumi ialah...', zh:'地球表面最长的纬线是？', opts:['Garisan Artik','Garisan Sartan','Garisan Khatulistiwa','Garisan Antartik'], ans:2, hints:['Ia mempunyai nilai 0° dan membahagikan bumi kepada dua hemisfera.'], svg:svgGlobeMini('Khatulistiwa') },
+  { id:'q12', sub:'2.2a', type:'OAP', q:'Apakah nilai latitud bagi Garisan Sartan (北回归线)?', zh:'北回归线 (Garisan Sartan) 的纬度值是多少？', opts:['66½°U','23½°U','23½°S','66½°S'], ans:1, hints:['Ia berada di Hemisfera Utara (U), bukan Selatan (S).'], svg:svgGlobeMini('Sartan') },
+  { id:'q13', sub:'2.2a', type:'OAP', q:'Garisan latitud utama yang berada pada nilai 23½°S ialah...', zh:'位于 23½°S 的主要纬线是？', opts:['Garisan Artik','Garisan Sartan','Garisan Jadi','Garisan Antartik'], ans:2, hints:['S = Selatan. Di selatan Khatulistiwa terdapat Garisan Jadi (南回归线).'], svg:svgGlobeMini('Jadi') },
+  { id:'q14', sub:'2.2a', type:'OAP', q:'Garisan Artik terletak pada nilai...', zh:'北极圈 (Garisan Artik) 的纬度是？', opts:['66½°U','23½°U','0°','66½°S'], ans:0, hints:['Artik berada berhampiran Kutub Utara (90°U).'], svg:svgGlobeMini('Artik') },
+  { id:'q15', sub:'2.2a', type:'OAP', q:'Garisan Khatulistiwa (0°) membahagikan bumi kepada...', zh:'赤道 (0°) 将地球分为哪两个半球？', opts:['Hemisfera Timur dan Barat','Hemisfera Utara dan Selatan','Kutub Utara dan Timur','Benua dan Lautan'], ans:1, hints:['Garisan mendatar membahagikan bumi kepada bahagian atas (Utara) dan bawah (Selatan).'] },
+  { id:'q16', sub:'2.2a', type:'OAP', q:'Garisan Antartik (南极圈) terletak pada nilai latitud...', zh:'南极圈位于哪条纬度上？', opts:['23½°S','66½°S','66½°U','90°S'], ans:1, hints:['Ia berada di Hemisfera Selatan berhampiran Kutub Selatan.'], svg:svgGlobeMini('Antartik') },
+  { id:'q17', sub:'2.2a', type:'MATCH', q:'Padankan lima garisan latitud utama dengan nilai darjah yang tepat.', zh:'将五条主要纬线与正确度数配对。', pairs:[{l:'Garisan Artik',r:'66½°U'},{l:'Garisan Sartan',r:'23½°U'},{l:'Garisan Khatulistiwa',r:'0°'},{l:'Garisan Jadi',r:'23½°S'},{l:'Garisan Antartik',r:'66½°S'}], hints:['Susun dari utara ke selatan.'] },
+  { id:'q18', sub:'2.2a', type:'TF', q:'Penyataan: Nilai latitud diukur dari 0° hingga 90°U dan 0° hingga 90°S.', zh:'判断：纬度的范围是 0° 至 90°U 以及 0° 至 90°S。', ans:true, hints:['Kutub Utara ialah 90°U dan Kutub Selatan ialah 90°S.'] },
+  { id:'q19', sub:'2.2a', type:'TF', q:'Penyataan: Garisan latitud dilukis secara menegak dari Kutub Utara ke Kutub Selatan.', zh:'判断：纬线是从北极画到南极的竖线。', ans:false, hints:['Garisan menegak ialah garisan longitud. Latitud ialah garisan mendatar.'] },
+  { id:'q20', sub:'2.2a', type:'FILL', q:'Isi tempat kosong: Negara Malaysia terletak berhampiran dengan Garisan _____ (0°).', zh:'填空：马来西亚位于 _____ (0°) 附近。', ans:'Khatulistiwa', hints:['Latitud 0° yang terpanjang.'] },
+
+  // --- 2.2b Longitud, GMP & GTA (10 questions: 6 OAP + 4 OPB) ---
+  { id:'q21', sub:'2.2b', type:'OAP', q:'Garisan longitud 0° dikenali sebagai...', zh:'0° 经线称为什么？', opts:['Garisan Khatulistiwa','Garisan Meridian Pangkal (GMP)','Garisan Tarikh Antarabangsa (GTA)','Garisan Sartan'], ans:1, hints:['Ia juga dikenali sebagai Garisan Meridian Greenwich.'], svg:svgGlobeMini('GMP') },
+  { id:'q22', sub:'2.2b', type:'OAP', q:'Garisan Meridian Pangkal (GMP) melalui bandar...', zh:'本初子午线 (GMP) 穿过哪个地方？', opts:['Kuala Lumpur','Tokyo','Greenwich, London','Jakarta'], ans:2, hints:['Sebab itulah ia turut dinamakan Garisan Meridian Greenwich.'] },
+  { id:'q23', sub:'2.2b', type:'OAP', q:'Apakah fungsi utama Garisan Tarikh Antarabangsa (GTA, 180°T/B)?', zh:'国际日期变更线 (GTA) 的主要作用是什么？', opts:['Membahagikan Hemisfera Utara dan Selatan','Memisahkan tarikh antara bahagian timur dan barat dunia','Menentukan ketinggian gunung','Mengukur jarak peta'], ans:1, hints:['Nama garisan itu sendiri mengandungi perkataan "Tarikh".'] },
+  { id:'q24', sub:'2.2b', type:'OAP', q:'GMP (0°) membahagikan bumi kepada dua hemisfera, iaitu...', zh:'本初子午线 (0°) 将地球分为？', opts:['Hemisfera Utara dan Selatan','Hemisfera Timur dan Barat','Kutub Utara dan Selatan','Laut dan Darat'], ans:1, hints:['Garisan menegak memisahkan bahagian kanan (Timur) dan kiri (Barat).'] },
+  { id:'q25', sub:'2.2b', type:'OAP', q:'Berapakah julat nilai bagi garisan longitud?', zh:'经度的数值范围是多少？', opts:['0° hingga 90°','0° hingga 180°T dan 180°B','0° hingga 360°','23½° hingga 66½°'], ans:1, hints:['Satu bulatan penuh 360° dibahagi dua menjadi 180°T dan 180°B.'] },
+  { id:'q26', sub:'2.2b', type:'OAP', q:'Semua garisan longitud dilukis dari...', zh:'所有经线都是从哪里画到哪里？', opts:['Barat ke Timur','Kutub Utara ke Kutub Selatan','Timur ke Barat','Garisan Sartan ke Jadi'], ans:1, hints:['Ia adalah garisan menegak (竖线).'] },
+  { id:'q27', sub:'2.2b', type:'TF', q:'Penyataan: Nilai longitud bagi Garisan Tarikh Antarabangsa (GTA) ialah 180°T/B.', zh:'判断：国际日期变更线的经度值是 180°T/B。', ans:true, hints:['180°T dan 180°B bertemu pada satu garisan yang sama.'] },
+  { id:'q28', sub:'2.2b', type:'TF', q:'Penyataan: Garisan Meridian Pangkal (GMP) terletak pada 90°T.', zh:'判断：本初子午线 (GMP) 位于 90°T。', ans:false, hints:['GMP sentiasa terletak pada 0°.'] },
+  { id:'q29', sub:'2.2b', type:'MATCH', q:'Padankan garisan longitud utama dengan nilainya.', zh:'将主要经线与其数值配对。', pairs:[{l:'Garisan Meridian Pangkal (GMP)',r:'0°'},{l:'Garisan Tarikh Antarabangsa (GTA)',r:'180°T/B'}], hints:['GMP bermula di 0°.'] },
+  { id:'q30', sub:'2.2b', type:'FILL', q:'Isi tempat kosong: Singkatan bagi Garisan Meridian Pangkal ialah _____.', zh:'填空：本初子午线的英文/国语缩写是 _____。', ans:'GMP', hints:['Tiga huruf besar: G _ _.'] },
+
+  // --- 2.2c Membaca Koordinat (10 questions: 7 OAP + 3 OPB) ---
+  { id:'q31', sub:'2.2c', type:'OAP', q:'Apabila menulis koordinat sesuatu tempat, nilai manakah yang WAJIB disebut dahulu?', zh:'书写坐标时，必须先写哪一个数值？', opts:['Longitud (°T/°B)','Latitud (°U/°S)','Arah mata angin','Bearing sudutan'], ans:1, hints:['Sentiasa ingat: Latitud dahulu, kemudian Longitud.'] },
+  { id:'q32', sub:'2.2c', type:'OAP', q:'Berdasarkan rajah grid, apakah koordinat titik A?', zh:'根据网格图，点 A 的坐标是什么？', opts:['30°U 60°T','60°T 30°U','30°S 60°B','60°U 30°T'], ans:0, hints:['Baca garisan mendatar (Latitud) dahulu, diikuti garisan menegak (Longitud).'], svg:svgCoordGrid(30,60,'A') },
+  { id:'q33', sub:'2.2c', type:'OAP', q:'Kuala Lumpur terletak pada koordinat 3°U 101°T. Ini bermaksud Kuala Lumpur berada di hemisfera...', zh:'吉隆坡位于 3°U 101°T，表示它位于哪两个半球？', opts:['Hemisfera Utara dan Timur','Hemisfera Selatan dan Barat','Hemisfera Utara dan Barat','Hemisfera Selatan dan Timur'], ans:0, hints:['U = Utara (北), T = Timur (东).'] },
+  { id:'q34', sub:'2.2c', type:'OAP', q:'Berdasarkan rajah, apakah koordinat titik B?', zh:'根据图示，点 B 的坐标是什么？', opts:['30°S 60°B','60°B 30°S','30°U 60°T','30°S 60°T'], ans:0, hints:['Titik B berada di bawah Khatulistiwa (S) dan di kiri GMP (B).'], svg:svgCoordGrid(-30,-60,'B') },
+  { id:'q35', sub:'2.2c', type:'OAP', q:'Jika sesuatu tempat berada di 25°S 135°T, ia terletak di...', zh:'如果某地位于 25°S 135°T，它位于？', opts:['Hemisfera Utara dan Barat','Hemisfera Selatan dan Timur','Hemisfera Utara dan Timur','Hemisfera Selatan dan Barat'], ans:1, hints:['S = Selatan, T = Timur.'] },
+  { id:'q36', sub:'2.2c', type:'OAP', q:'Penulisan koordinat manakah yang BETUL mengikut format geografi?', zh:'以下哪项坐标书写格式正确？', opts:['101°T 3°U','3°U 101°T','3°T 101°U','U3° T101°'], ans:1, hints:['Latitud (°U/°S) wajib berada di hadapan.'] },
+  { id:'q37', sub:'2.2c', type:'OAP', q:'Berdasarkan rajah, titik P berada pada latitud 4°U dan longitud 102°T. Koordinatnya ialah...', zh:'点 P 位于北纬 4° 与东经 102° 交点，其坐标为？', opts:['102°T 4°U','4°U 102°T','4°S 102°B','102°U 4°T'], ans:1, hints:['Sebut 4°U dahulu diikuti 102°T.'] },
+  { id:'q38', sub:'2.2c', type:'TF', q:'Penyataan: Koordinat 40°T 20°U ialah cara penulisan yang betul.', zh:'判断：将坐标写成 40°T 20°U 是正确的格式。', ans:false, hints:['Longitud (40°T) tidak boleh ditulis sebelum Latitud (20°U).'] },
+  { id:'q39', sub:'2.2c', type:'FILL', q:'Isi tempat kosong: Pada koordinat 15°S 110°T, nilai longitudnya ialah ___°T.', zh:'填空：在坐标 15°S 110°T 中，经度数值是 ___°T。', ans:'110', hints:['Longitud ialah nilai kedua (°T atau °B).'] },
+  { id:'q40', sub:'2.2c', type:'MATCH', q:'Padankan koordinat dengan hemisfera yang betul.', zh:'将坐标与正确半球配对。', pairs:[{l:'20°U 80°T',r:'Utara & Timur'},{l:'20°S 80°T',r:'Selatan & Timur'},{l:'20°U 80°B',r:'Utara & Barat'},{l:'20°S 80°B',r:'Selatan & Barat'}], hints:['U=Utara, S=Selatan, T=Timur, B=Barat.'] }
+];
+
+// ==================== 20 SUBJECTIVE / KBAT QUESTIONS (5:3:2) ====================
+const SUBJ_QUESTIONS = [
+  // 10 Rendah
+  { id:'s1', diff:'Rendah', title:'Maksud Kedudukan Relatif', marks:4,
+    stimulus:'Murid Kelas 1 Arif belajar menentukan kedudukan tempat duduk di dalam bilik darjah. <span class="zh">(1 Arif班学生学习判断教室座位相对位置。)</span>',
+    svg:'', parts:[{q:'(a) Nyatakan maksud kedudukan relatif.',m:2},{q:'(b) Berikan dua istilah yang digunakan untuk menerangkan kedudukan relatif.',m:2}],
+    hints:['Ia merujuk kepada titik rujukan di sekeliling.','Contoh istilah: di hadapan, di belakang, di sebelah kiri, di sebelah kanan.'],
+    scheme:'(a) Kedudukan sesuatu objek/tempat berdasarkan titik rujukan di sekelilingnya [2m]\n(b) Mana-mana dua: di hadapan / di belakang / di sebelah kiri / di sebelah kanan [2m]' },
+  { id:'s2', diff:'Rendah', title:'Menukar Titik Rujukan Bilik Darjah', marks:4,
+    stimulus:'Berdasarkan Rajah 2.1, Siti duduk di antara Akmal (kiri) dan Dina (kanan), manakala Chin di hadapan Siti. <span class="zh">(根据图2.1判断座位。)</span>',
+    svg:'', parts:[{q:'(a) Nyatakan kedudukan Akmal dari Siti.',m:2},{q:'(b) Nyatakan kedudukan Siti dari Akmal.',m:2}],
+    hints:['Akmal di sebelah kiri Siti.','Oleh itu Siti di sebelah kanan Akmal.'],
+    scheme:'(a) Di sebelah kiri Siti [2m]\n(b) Di sebelah kanan Akmal [2m]' },
+  { id:'s3', diff:'Rendah', title:'Lima Garisan Latitud Utama', marks:5,
+    stimulus:'Rajah glob menunjukkan lima garisan latitud utama bumi. <span class="zh">(地球仪显示五条主要纬线。)</span>',
+    svg:svgGlobeMini('Khatulistiwa'), parts:[{q:'(a) Namakan garisan latitud pada 0°.',m:1},{q:'(b) Nyatakan nilai latitud bagi Garisan Sartan dan Garisan Jadi.',m:2},{q:'(c) Nyatakan nilai latitud bagi Garisan Artik dan Garisan Antartik.',m:2}],
+    hints:['0° = Garisan Khatulistiwa.','Sartan = 23½°U, Jadi = 23½°S.','Artik = 66½°U, Antartik = 66½°S.'],
+    scheme:'(a) Garisan Khatulistiwa [1m]\n(b) Garisan Sartan: 23½°U [1m]; Garisan Jadi: 23½°S [1m]\n(c) Garisan Artik: 66½°U [1m]; Garisan Antartik: 66½°S [1m]' },
+  { id:'s4', diff:'Rendah', title:'Garisan Meridian Pangkal (GMP)', marks:4,
+    stimulus:'Garisan longitud 0° memainkan peranan penting dalam menentukan masa dunia. <span class="zh">(0°经线对世界时间很重要。)</span>',
+    svg:svgGlobeMini('GMP'), parts:[{q:'(a) Nyatakan nama lain bagi Garisan Meridian Pangkal (GMP).',m:2},{q:'(b) Namakan dua hemisfera yang dibahagikan oleh GMP.',m:2}],
+    hints:['Ia melalui Greenwich di London.','Garisan menegak memisahkan Timur dan Barat.'],
+    scheme:'(a) Garisan Meridian Greenwich [2m]\n(b) Hemisfera Timur [1m] dan Hemisfera Barat [1m]' },
+  { id:'s5', diff:'Rendah', title:'Garisan Tarikh Antarabangsa (GTA)', marks:4,
+    stimulus:'Kapal laut yang merentasi Lautan Pasifik perlu melaraskan tarikh apabila melintasi GTA. <span class="zh">(船只穿越太平洋跨越GTA需调整日期。)</span>',
+    svg:'', parts:[{q:'(a) Nyatakan nilai longitud bagi Garisan Tarikh Antarabangsa (GTA).',m:2},{q:'(b) Apakah fungsi GTA kepada penduduk dunia?',m:2}],
+    hints:['Nilainya 180°T/B.','Memisahkan tarikh antara bahagian timur dan barat dunia.'],
+    scheme:'(a) 180°T/B [2m]\n(b) Memisahkan tarikh antara bahagian timur dan barat dunia [2m]' },
+  { id:'s6', diff:'Rendah', title:'Membaca Koordinat Mudah', marks:4,
+    stimulus:'Titik A terletak pada persilangan latitud 30°U dan longitud 60°T. <span class="zh">(A点位于30°U与60°T交点。)</span>',
+    svg:svgCoordGrid(30,60,'A'), parts:[{q:'(a) Tuliskan koordinat lengkap titik A.',m:2},{q:'(b) Di hemisfera manakah titik A berada?',m:2}],
+    hints:['Sebut Latitud dahulu diikuti Longitud.','U = Utara, T = Timur.'],
+    scheme:'(a) 30°U 60°T [2m]\n(b) Hemisfera Utara dan Hemisfera Timur [2m]' },
+  { id:'s7', diff:'Rendah', title:'Julat Latitud & Longitud', marks:4,
+    stimulus:'Jadual perbandingan antara garisan latitud dan longitud. <span class="zh">(纬线与经线比较。)</span>',
+    svg:'', parts:[{q:'(a) Nyatakan julat nilai darjah bagi garisan latitud.',m:2},{q:'(b) Nyatakan julat nilai darjah bagi garisan longitud.',m:2}],
+    hints:['Latitud dari 0° hingga 90°.','Longitud dari 0° hingga 180°.'],
+    scheme:'(a) 0° hingga 90°U dan 0° hingga 90°S [2m]\n(b) 0° hingga 180°T dan 0° hingga 180°B [2m]' },
+  { id:'s8', diff:'Rendah', title:'Ciri Garisan Khatulistiwa', marks:4,
+    stimulus:'Malaysia terletak berhampiran dengan Garisan Khatulistiwa (0°). <span class="zh">(马来西亚位于赤道附近。)</span>',
+    svg:'', parts:[{q:'(a) Namakan dua hemisfera yang dipisahkan oleh Garisan Khatulistiwa.',m:2},{q:'(b) Nyatakan anggaran panjang Garisan Khatulistiwa.',m:2}],
+    hints:['Utara dan Selatan.','Kira-kira 40 075 km.'],
+    scheme:'(a) Hemisfera Utara dan Hemisfera Selatan [2m]\n(b) Kira-kira 40 075 km [2m]' },
+  { id:'s9', diff:'Rendah', title:'Koordinat Kuala Lumpur', marks:4,
+    stimulus:'Ibu negara Malaysia ialah Kuala Lumpur yang terletak pada 3°U 101°T. <span class="zh">(吉隆坡坐标为3°U 101°T。)</span>',
+    svg:'', parts:[{q:'(a) Nyatakan nilai latitud Kuala Lumpur.',m:2},{q:'(b) Nyatakan nilai longitud Kuala Lumpur.',m:2}],
+    hints:['Latitud = nombor pertama (°U).','Longitud = nombor kedua (°T).'],
+    scheme:'(a) 3°U [2m]\n(b) 101°T [2m]' },
+  { id:'s10', diff:'Rendah', title:'Arah Lukisan Garisan', marks:4,
+    stimulus:'Pada sebuah glob, terdapat dua set garisan utama yang bersilang. <span class="zh">(地球仪上有两组主要交错线。)</span>',
+    svg:'', parts:[{q:'(a) Nyatakan arah garisan latitud dilukis.',m:2},{q:'(b) Nyatakan arah garisan longitud dilukis.',m:2}],
+    hints:['Latitud = mendatar (Barat ke Timur).','Longitud = menegak (Kutub Utara ke Kutub Selatan).'],
+    scheme:'(a) Mendatar dari Barat ke Timur [2m]\n(b) Menegak dari Kutub Utara ke Kutub Selatan [2m]' },
+
+  // 6 Sederhana
+  { id:'s11', diff:'Sederhana', title:'Perbandingan Dua Bandar pada Grid Koordinat', marks:6,
+    stimulus:'Bandar P terletak pada 40°U 20°B manakala Bandar Q terletak pada 30°S 100°T. <span class="zh">(比较P与Q两座城市。)</span>',
+    svg:'', parts:[{q:'(a) Nyatakan hemisfera bagi Bandar P.',m:2},{q:'(b) Nyatakan hemisfera bagi Bandar Q.',m:2},{q:'(c) Nyatakan satu perbezaan kedudukan antara kedua-dua bandar itu.',m:2}],
+    hints:['P: U = Utara, B = Barat.','Q: S = Selatan, T = Timur.','Kedua-duanya berada di hemisfera yang berbeza.'],
+    scheme:'(a) Hemisfera Utara dan Hemisfera Barat [2m]\n(b) Hemisfera Selatan dan Hemisfera Timur [2m]\n(c) Bandar P terletak di utara Khatulistiwa dan barat GMP, manakala Bandar Q di selatan Khatulistiwa dan timur GMP [2m]' },
+  { id:'s12', diff:'Sederhana', title:'Kedudukan Relatif Pekan Indah (Rajah 2.2)', marks:6,
+    stimulus:'Di Pekan Indah, Masjid dijadikan titik rujukan. Bank di hadapan Masjid, Hospital di belakang Masjid, Sekolah di sebelah kiri Masjid, dan Pejabat Pos di sebelah kanan Masjid. <span class="zh">(Pekan Indah 相对位置分析。)</span>',
+    svg:'', parts:[{q:'(a) Jika anda berdiri di Bank menghadap Masjid, di manakah kedudukan Sekolah?',m:2},{q:'(b) Nyatakan kedudukan Pejabat Pos jika Sekolah dijadikan titik rujukan.',m:2},{q:'(c) Mengapakah perancangan bandar memerlukan titik rujukan yang jelas?',m:2}],
+    hints:['Kedudukan relatif bertukar apabila titik rujukan ditukar.','Memudahkan orang ramai mencari lokasi bangunan.'],
+    scheme:'(a) Di sebelah kanan (atau hadapan kanan bergantung orientasi) [2m]\n(b) Di sebelah kanan Sekolah [2m]\n(c) Memudahkan navigasi dan pengesanan lokasi sesuatu bangunan [2m]' },
+  { id:'s13', diff:'Sederhana', title:'Menentukan Koordinat Titik pada Peta Atlas', marks:6,
+    stimulus:'Satu kawasan di antara 0°–5°U dan 100°T–105°T dibahagikan kepada 5 bahagian sekata. Titik P berada 4 garisan di atas 0° dan 2 garisan di kanan 100°T. <span class="zh">(按比例读取地图坐标。)</span>',
+    svg:'', parts:[{q:'(a) Hitung nilai latitud titik P.',m:2},{q:'(b) Hitung nilai longitud titik P.',m:2},{q:'(c) Tuliskan koordinat lengkap titik P.',m:2}],
+    hints:['0° + 4° = 4°U.','100°T + 2° = 102°T.'],
+    scheme:'(a) 4°U [2m]\n(b) 102°T [2m]\n(c) 4°U 102°T [2m]' },
+  { id:'s14', diff:'Sederhana', title:'Mengelompokkan Negara Mengikut Hemisfera', marks:6,
+    stimulus:'Jadual menunjukkan koordinat: Lokasi X (15°U 100°T), Lokasi Y (20°S 45°B), Lokasi Z (50°U 10°B). <span class="zh">(按半球分类。)</span>',
+    svg:'', parts:[{q:'(a) Lokasi manakah yang berada di Hemisfera Selatan?',m:2},{q:'(b) Lokasi manakah yang berada di Hemisfera Timur?',m:2},{q:'(c) Lokasi manakah yang berada paling hampir dengan Garisan Khatulistiwa?',m:2}],
+    hints:['Hemisfera Selatan = nilai °S.','Hemisfera Timur = nilai °T.','Paling hampir 0° = nilai latitud paling kecil (15°U).'],
+    scheme:'(a) Lokasi Y (20°S 45°B) [2m]\n(b) Lokasi X (15°U 100°T) [2m]\n(c) Lokasi X kerana 15°U paling hampir dengan 0° [2m]' },
+  { id:'s15', diff:'Sederhana', title:'Fungsi GMP dan GTA dalam Kehidupan', marks:6,
+    stimulus:'Syarikat penerbangan antarabangsa sentiasa merujuk kepada GMP (0°) dan GTA (180°T/B). <span class="zh">(国际航班参考GMP和GTA。)</span>',
+    svg:'', parts:[{q:'(a) Bezakan fungsi GMP dan GTA.',m:4},{q:'(b) Namakan lautan yang dilalui oleh GTA.',m:2}],
+    hints:['GMP = masa piawai/hemisfera timur-barat; GTA = pemisah tarikh.','GTA melalui Lautan Pasifik.'],
+    scheme:'(a) GMP (0°) membahagikan hemisfera timur/barat dan menjadi rujukan masa dunia [2m]; GTA (180°T/B) memisahkan tarikh antara bahagian timur dan barat dunia [2m]\n(b) Lautan Pasifik [2m]' },
+  { id:'s16', diff:'Sederhana', title:'Kesilapan Penulisan Koordinat', marks:6,
+    stimulus:'Seorang murid menulis koordinat sebuah pulau sebagai "115°T 5°U". <span class="zh">(学生误将坐标写成 115°T 5°U。)</span>',
+    svg:'', parts:[{q:'(a) Mengapakah penulisan itu tidak mengikut piawaian geografi?',m:2},{q:'(b) Betulkan penulisan koordinat tersebut.',m:2},{q:'(c) Nyatakan di hemisfera manakah pulau itu terletak.',m:2}],
+    hints:['Nilai longitud ditulis sebelum latitud.','Tulis 5°U dahulu diikuti 115°T.'],
+    scheme:'(a) Murid menulis nilai longitud sebelum latitud [2m]\n(b) 5°U 115°T [2m]\n(c) Hemisfera Utara dan Hemisfera Timur [2m]' },
+
+  // 4 Tinggi / KBAT
+  { id:'s17', diff:'Tinggi', title:'KBAT: Menilai Penggunaan GPS vs. Peta Koordinat', marks:6,
+    stimulus:'Pada masa kini, sistem kedudukan global (GPS) digunakan secara meluas dalam kenderaan dan telefon pintar berbanding membaca peta atlas. <span class="zh">(现代广泛使用GPS取代纸质地图。)</span>',
+    svg:'', parts:[{q:'(a) Jelaskan bagaimanakah GPS menentukan lokasi sesuatu objek di bumi.',m:2},{q:'(b) Mengapakah kemahiran membaca latitud dan longitud masih relevan dipelajari di sekolah?',m:2},{q:'(c) Berikan satu contoh situasi apabila peta fizikal lebih berguna daripada GPS.',m:2}],
+    hints:['GPS berhubung dengan sekurang-kurangnya 4 satelit di atmosfera.','Tanpa bateri/liputan internet, peta manual masih diperlukan.'],
+    scheme:'(a) Peranti GPS berhubung dengan empat atau lebih satelit untuk mengira jarak dan menentukan lokasi tepat [2m]\n(b) Membantu memahami asas geografi global dan boleh digunakan sebagai sandaran jika gajet rosak [2m]\n(c) Semasa bencana alam, di hutan tebal atau kawasan tiada isyarat telefon [2m]' },
+  { id:'s18', diff:'Tinggi', title:'KBAT: Analisis Perbezaan Zon Masa & Tarikh di GTA', marks:6,
+    stimulus:'Sebuah kapal berlayar merentasi Garisan Tarikh Antarabangsa (180°T/B) dari timur ke barat. <span class="zh">(船只向西跨越国际日期变更线。)</span>',
+    svg:'', parts:[{q:'(a) Jelaskan apakah yang berlaku kepada tarikh di atas kapal tersebut.',m:2},{q:'(b) Mengapakah GTA tidak dilukis sebagai satu garisan lurus yang sempurna di seluruh dunia?',m:2},{q:'(c) Apakah kepentingan penyelarasan tarikh global bagi perdagangan antarabangsa?',m:2}],
+    hints:['Melintasi GTA memerlukan penambahan atau pengurangan satu hari.','Ia dibengkokkan supaya tidak membelah satu negara/pulau kepada dua tarikh berbeza.'],
+    scheme:'(a) Tarikh perlu dilaraskan sebanyak satu hari (bertambah/berkurang mengikut arah pelayaran) [2m]\n(b) Untuk mengelakkan sesebuah negara atau kepulauan mempunyai dua tarikh yang berbeza pada hari yang sama [2m]\n(c) Memudahkan penjadualan penerbangan, perkapalan dan urusan perniagaan dunia [2m]' },
+  { id:'s19', diff:'Tinggi', title:'KBAT: Merancang Kedudukan Relatif Bilik Darjah Inklusif', marks:6,
+    stimulus:'Guru kelas ingin menyusun semula meja murid bagi membantu seorang murid yang mempunyai masalah penglihatan. <span class="zh">(教师重排座位以照顾视力弱的学生。)</span>',
+    svg:'', parts:[{q:'(a) Di kedudukan relatif manakah murid tersebut patut diletakkan dengan merujuk kepada Papan Tulis?',m:2},{q:'(b) Jelaskan mengapa kedudukan relatif itu dipilih.',m:2},{q:'(c) Cadangkan satu kemudahan tambahan di sekeliling mejanya.',m:2}],
+    hints:['Letakkan di hadapan sekali berhampiran papan tulis.','Supaya mudah membaca dan mendapat cahaya yang cukup.'],
+    scheme:'(a) Di hadapan sekali (barisan paling dekat dengan Papan Tulis) [2m]\n(b) Jarak pandangan yang dekat memudahkan murid membaca tulisan di papan tulis [2m]\n(c) Berhampiran tingkap untuk pencahayaan yang baik / berdekatan meja guru [2m]' },
+  { id:'s20', diff:'Tinggi', title:'KBAT: Kesan Latitud terhadap Iklim Malaysia', marks:6,
+    stimulus:'Malaysia terletak antara 1°U hingga 7°U, iaitu sangat hampir dengan Garisan Khatulistiwa (0°). <span class="zh">(马来西亚位于赤道附近的纬度影响。)</span>',
+    svg:svgGlobeMini('Khatulistiwa'), parts:[{q:'(a) Ramalkan ciri suhu dan hujan Malaysia berdasarkan kedudukan latitudnya.',m:2},{q:'(b) Mengapakah negara di sekitar Garisan Artik (66½°U) jauh lebih sejuk?',m:2},{q:'(c) Apakah kelebihan kedudukan strategik Malaysia di latitud rendah untuk pertanian?',m:2}],
+    hints:['Kawasan Khatulistiwa menerima cahaya matahari sepanjang tahun (panas & lembap).','Kawasan latitud tinggi menerima cahaya matahari secara serong.'],
+    scheme:'(a) Panas dan lembap sepanjang tahun dengan hujan yang lebat [2m]\n(b) Menerima sinaran matahari secara condong/serong dan mempunyai musim sejuk yang panjang [2m]\n(c) Membolehkan tanaman tropika seperti kelapa sawit dan getah ditanam sepanjang tahun [2m]' }
+];
+
+// ==================== QUIZ ENGINE ====================
+let activeFilter = 'all', quizList = [], quizIdx = 0, sessionCorrect = 0, hintLevel = 0;
+
+function getFilteredQuiz() {
+  return activeFilter === 'all' ? [...QUIZ_QUESTIONS] : QUIZ_QUESTIONS.filter(q => q.sub === activeFilter);
+}
+function startQuiz(list) { quizList = list; quizIdx = 0; sessionCorrect = 0; hintLevel = 0; renderQuizQuestion(); }
+function renderQuizQuestion() {
+  const container = document.getElementById('quiz-container');
+  const total = quizList.length;
+  if (!total) { container.innerHTML = '<p>Tiada soalan.</p>'; return; }
+  if (quizIdx >= total) {
+    container.innerHTML = `<div class="key-box" style="text-align:center;padding:24px;">
+      <h3 style="margin-top:0;color:var(--primary-dark);">🎉 Tahniah! Sesi Tamat <span class="zh">(测验完成)</span></h3>
+      <p style="font-size:1.1rem;font-weight:800;">Skor Sesi Ini: ${sessionCorrect} / ${total}</p>
+      <button class="btn btn-primary" onclick="startQuiz(getFilteredQuiz())">Cuba Semula <span class="zh">(再做一次)</span></button>
+    </div>`;
+    return;
+  }
+  const q = quizList[quizIdx];
+  document.getElementById('quiz-progress-text').textContent = `Soalan ${quizIdx+1} daripada ${total}`;
+  document.getElementById('quiz-session-score').textContent = `Betul Sesi Ini: ${sessionCorrect}`;
+  document.getElementById('quiz-progress-bar').style.width = `${Math.round((quizIdx/total)*100)}%`;
+
+  let bodyHtml = '';
+  if (q.type === 'OAP') {
+    const letters = ['A','B','C','D'];
+    bodyHtml = `<div class="options-list">` + q.opts.map((opt,i) =>
+      `<button class="opt-btn" onclick="gradeOAP(${i})"><span class="opt-key">${letters[i]}</span><span>${opt}</span></button>`
+    ).join('') + `</div>`;
+  } else if (q.type === 'TF') {
+    bodyHtml = `<div class="options-list" style="grid-template-columns:1fr 1fr;">
+      <button class="opt-btn" onclick="gradeTF(true)"><span class="opt-key">✓</span><span>Betul <span class="zh">(正确)</span></span></button>
+      <button class="opt-btn" onclick="gradeTF(false)"><span class="opt-key">✕</span><span>Salah <span class="zh">(错误)</span></span></button>
+    </div>`;
+  } else if (q.type === 'FILL') {
+    bodyHtml = `<div style="display:flex;gap:8px;align-items:center;margin:14px 0;flex-wrap:wrap;">
+      <input type="text" id="fill-input" placeholder="Taip jawapan anda...">
+      <button class="btn btn-primary" onclick="gradeFill()">Semak Jawapan <span class="zh">提交</span></button>
+    </div>`;
+  } else if (q.type === 'MATCH') {
+    const rightOpts = [...q.pairs.map(p => p.r)].sort();
+    bodyHtml = q.pairs.map((p,i) => `<div class="match-row">
+      <strong>${p.l}</strong>
+      <select id="match-sel-${i}">
+        <option value="">-- Pilih --</option>
+        ${rightOpts.map(r => `<option value="${r}">${r}</option>`).join('')}
+      </select>
+    </div>`).join('') + `<button class="btn btn-primary" style="margin-top:8px;" onclick="gradeMatch()">Semak Padanan <span class="zh">检查配对</span></button>`;
+  }
+
+  container.innerHTML = `
+    <div style="margin-bottom:8px;">
+      <span class="badge badge-teal">${q.sub}</span>
+      <span class="badge badge-amber">${q.type === 'OAP' ? 'OAP' : 'OPB ('+q.type+')'}</span>
+    </div>
+    <p style="font-size:1.05rem;font-weight:700;margin:8px 0 4px;">${q.q}</p>
+    <p class="zh" style="margin:0 0 10px;font-size:0.92rem;">${q.zh}</p>
+    ${q.svg ? `<div class="svg-wrap" style="margin-bottom:12px;">${q.svg}</div>` : ''}
+    <div id="quiz-interaction">${bodyHtml}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      <button class="btn btn-sm btn-outline" onclick="showNextHint()">💡 Tunjuk Pembayang Seterusnya (+1 Langkah)</button>
+      <button class="btn btn-sm btn-outline" onclick="resetHints()">↺ Set Semula Pembayang</button>
+    </div>
+    <div id="hint-area"></div>
+    <div id="quiz-feedback"></div>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;">
+      <button class="btn btn-sm btn-outline" ${quizIdx===0?'disabled':''} onclick="quizIdx--;hintLevel=0;renderQuizQuestion();">← Sebelum</button>
+      <button class="btn btn-sm btn-primary" onclick="quizIdx++;hintLevel=0;renderQuizQuestion();">Soalan Seterusnya →</button>
+    </div>`;
+}
+window.showNextHint = function() {
+  const q = quizList[quizIdx];
+  if (hintLevel < q.hints.length) hintLevel++;
+  document.getElementById('hint-area').innerHTML = q.hints.slice(0, hintLevel).map((h,i) => `<div class="hint-box"><strong>Pembayang ${i+1}:</strong> ${h}</div>`).join('');
+};
+window.resetHints = function() { hintLevel = 0; document.getElementById('hint-area').innerHTML = ''; };
+function recordResult(q, isCorrect, msg) {
+  document.getElementById('quiz-feedback').innerHTML = `<div class="feedback-box ${isCorrect?'feedback-ok':'feedback-err'}">${msg}</div>`;
+  if (isCorrect) {
+    sessionCorrect++;
+    if (!state.answeredIds[q.id]) { state.score += 10; state.correctCount++; state.answeredIds[q.id] = true; }
+  } else if (state.settings.autoMistake) {
+    if (!state.mistakes.find(m => m.id === q.id)) state.mistakes.push({ id:q.id, sub:q.sub, q:q.q, zh:q.zh });
+  }
+  saveState(); renderBadges();
+}
+window.gradeOAP = function(choice) {
+  const q = quizList[quizIdx];
+  const btns = document.querySelectorAll('#quiz-interaction .opt-btn');
+  btns.forEach((b,i) => { b.disabled = true; if (i===q.ans) b.classList.add('correct'); else if (i===choice) b.classList.add('wrong'); });
+  recordResult(q, choice===q.ans, choice===q.ans ? '✅ Syabas! Jawapan anda tepat.' : `❌ Kurang tepat. Jawapan betul: <strong>${q.opts[q.ans]}</strong>`);
+};
+window.gradeTF = function(choice) {
+  const q = quizList[quizIdx];
+  const btns = document.querySelectorAll('#quiz-interaction .opt-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[choice?0:1].classList.add(choice===q.ans?'correct':'wrong');
+  recordResult(q, choice===q.ans, choice===q.ans ? '✅ Betul!' : `❌ Salah. Jawapan tepat ialah <strong>${q.ans?'Betul':'Salah'}</strong>.`);
+};
+window.gradeFill = function() {
+  const q = quizList[quizIdx];
+  const val = document.getElementById('fill-input').value.trim().toLowerCase();
+  const ok = val === String(q.ans).toLowerCase();
+  recordResult(q, ok, ok ? `✅ Tepat! Jawapan ialah <strong>${q.ans}</strong>.` : `❌ Cuba lagi. Jawapan tepat: <strong>${q.ans}</strong>.`);
+};
+window.gradeMatch = function() {
+  const q = quizList[quizIdx];
+  const ok = q.pairs.every((p,i) => document.getElementById('match-sel-'+i).value === p.r);
+  recordResult(q, ok, ok ? '✅ Semua padanan betul!' : '❌ Ada padanan yang kurang tepat. Sila semak semula.');
+};
+document.querySelectorAll('#quiz-filters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#quiz-filters .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    startQuiz(getFilteredQuiz());
+  });
+});
+document.getElementById('btn-random-5').addEventListener('click', () => {
+  startQuiz([...QUIZ_QUESTIONS].sort(() => Math.random()-0.5).slice(0,5));
+});
+
+// ==================== SUBJECTIVE / KBAT ====================
+let subjFilter = 'all';
+function renderSubj() {
+  const list = subjFilter === 'all' ? SUBJ_QUESTIONS : SUBJ_QUESTIONS.filter(s => s.diff === subjFilter);
+  document.getElementById('subj-container').innerHTML = list.map((s,idx) => {
+    const bClass = s.diff==='Rendah'?'badge-green':(s.diff==='Sederhana'?'badge-amber':'badge-red');
+    return `<div class="card" style="box-shadow:none;border-color:#cbd5e1;">
+      <div class="q-meta">
+        <strong>${idx+1}. ${s.title}</strong>
+        <div><span class="badge ${bClass}">${s.diff}</span> <span class="badge badge-teal">${s.marks} markah</span></div>
+      </div>
+      <p style="margin:6px 0;">${s.stimulus}</p>
+      ${s.svg ? `<div class="svg-wrap" style="margin:8px 0;">${s.svg}</div>` : ''}
+      ${s.parts.map(p => `<div class="subq-box"><div><strong>${p.q}</strong> <span style="font-size:0.82rem;color:#64748b;">[${p.m} markah]</span></div><textarea placeholder="Tulis jawapan ringkas anda di sini..."></textarea></div>`).join('')}
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <button class="btn btn-sm btn-outline" onclick="showSubjHint('${s.id}')">💡 Tunjuk Pembayang Seterusnya (+1 Langkah / 下一步提示)</button>
+        <button class="btn btn-sm btn-primary" onclick="toggleScheme('${s.id}')">📋 Skema Pemarkahan <span class="zh">(评分标准)</span></button>
+      </div>
+      <div id="sh-${s.id}"></div>
+      <div id="sc-${s.id}" class="scheme-box" style="display:none;white-space:pre-line;"><strong>Skema Pemarkahan:</strong>\n${s.scheme}</div>
+    </div>`;
+  }).join('');
+}
+const subjHintStep = {};
+window.showSubjHint = function(id) {
+  const s = SUBJ_QUESTIONS.find(x => x.id === id);
+  subjHintStep[id] = Math.min((subjHintStep[id]||0)+1, s.hints.length);
+  document.getElementById('sh-'+id).innerHTML = s.hints.slice(0, subjHintStep[id]).map((h,i) => `<div class="hint-box"><strong>Langkah ${i+1}:</strong> ${h}</div>`).join('');
+};
+window.toggleScheme = function(id) {
+  const box = document.getElementById('sc-'+id);
+  const show = box.style.display === 'none';
+  box.style.display = show ? 'block' : 'none';
+  if (show && !state.subjOpened[id]) { state.subjOpened[id] = true; state.score += 5; saveState(); renderBadges(); }
+};
+document.querySelectorAll('#subj-filters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#subj-filters .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    subjFilter = btn.dataset.sfilter;
+    renderSubj();
+  });
+});
+
+// ==================== BUKU KESILAPAN ====================
+function renderMistakes() {
+  const el = document.getElementById('mistakes-container');
+  if (!state.mistakes.length) {
+    el.innerHTML = `<div class="key-box" style="text-align:center;">🎉 Tiada kesilapan direkodkan lagi! <span class="zh">(目前没有错题！)</span></div>`;
+    return;
+  }
+  el.innerHTML = state.mistakes.map(m => `<div class="subq-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div><span class="badge badge-red">${m.sub}</span><div style="font-weight:700;margin-top:4px;">${m.q}</div><div class="zh" style="font-size:0.86rem;">${m.zh}</div></div>
+    <button class="btn btn-sm btn-primary" onclick="retryMistake('${m.id}')">Ulang Cuba <span class="zh">重做</span></button>
+  </div>`).join('');
+}
+window.retryMistake = function(id) { const q = QUIZ_QUESTIONS.find(x => x.id === id); if (!q) return; switchTab('kuiz'); startQuiz([q]); };
+document.getElementById('btn-clear-mistakes').addEventListener('click', () => { state.mistakes = []; saveState(); renderMistakes(); });
+
+// ==================== PELEKAT & PENCAPAIAN ====================
+const BADGES = [
+  { id:'b1', name:'Pakar Koordinat', zh:'坐标达人', desc:'Jawab betul sekurang-kurangnya 3 soalan kuiz.', check:() => state.correctCount >= 3, icon:'🌐' },
+  { id:'b2', name:'Penjelajah Glob', zh:'地球仪探险家', desc:'Kumpul sekurang-kurangnya 50 mata skor.', check:() => state.score >= 50, icon:'🧭' },
+  { id:'b3', name:'Juara Kedudukan', zh:'位置大师', desc:'Jawab betul sekurang-kurangnya 10 soalan kuiz.', check:() => state.correctCount >= 10, icon:'📍' },
+  { id:'b4', name:'Bintang Harian', zh:'每日之星', desc:'Capai streak harian ≥ 1 hari.', check:() => state.streak >= 1, icon:'⭐' },
+  { id:'b5', name:'Penyelesai KBAT', zh:'应用题高手', desc:'Semak 3 skema pemarkahan soalan subjektif.', check:() => Object.keys(state.subjOpened).length >= 3, icon:'🏆' }
+];
+function renderBadges() {
+  document.getElementById('badges-container').innerHTML = BADGES.map(b => {
+    const ok = b.check();
+    return `<div class="badge-card ${ok?'unlocked':'locked'}">
+      <div style="font-size:2.4rem;margin-bottom:6px;">${b.icon}</div>
+      <div style="font-weight:800;color:var(--primary-dark);">${b.name}</div>
+      <div class="zh" style="font-size:0.85rem;">${b.zh}</div>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:6px;">${b.desc}</div>
+      <div style="margin-top:8px;"><span class="badge ${ok?'badge-green':'badge-teal'}">${ok?'Dibuka ✓':'Belum Dibuka'}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== TABS & SETTINGS ====================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  if (tabId === 'kesilapan') renderMistakes();
+  if (tabId === 'pelekat') renderBadges();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+document.getElementById('set-zh').addEventListener('change', e => { state.settings.showZh = e.target.checked; saveState(); });
+document.getElementById('set-auto-mistake').addEventListener('change', e => { state.settings.autoMistake = e.target.checked; saveState(); });
+document.getElementById('btn-font-normal').addEventListener('click', () => { state.settings.textSize = 'normal'; saveState(); });
+document.getElementById('btn-font-large').addEventListener('click', () => { state.settings.textSize = 'large'; saveState(); });
+
+const modal = document.getElementById('confirm-modal');
+document.getElementById('btn-reset-all').addEventListener('click', () => modal.classList.add('show'));
+document.getElementById('modal-cancel').addEventListener('click', () => modal.classList.remove('show'));
+document.getElementById('modal-confirm').addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  state = { score:0, streak:1, lastDate:new Date().toISOString().slice(0,10), answeredIds:{}, correctCount:0, mistakes:[], subjOpened:{}, settings:{showZh:true,autoMistake:true,textSize:'normal'} };
+  saveState(); renderMistakes(); renderBadges(); startQuiz(getFilteredQuiz()); modal.classList.remove('show');
+});
+
+// ==================== INIT ====================
+loadState();
+updateHeader();
+renderW1();
+renderW2();
+startQuiz(getFilteredQuiz());
+renderSubj();
+renderMistakes();
+renderBadges();
+</script>
+</body>
+</html>

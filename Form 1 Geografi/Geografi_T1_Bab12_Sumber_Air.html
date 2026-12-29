@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSSM Geografi Tingkatan 1 — Bab 12: Sumber Air (水资源)</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-2: #e0f2fe;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0369a1;
+      --primary-dark: #075985;
+      --primary-soft: #e0f2fe;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.15; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.6;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 52%, #0f766e 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-title { margin: 0; font-size: calc(21px * var(--scale)); font-weight: 800; letter-spacing: -0.01em; }
+    .app-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.94; }
+    .hud { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+    }
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: rgba(3,105,161,0.3);
+    }
+    main { max-width: 1180px; margin: 18px auto 60px; padding: 0 14px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--primary-dark); }
+    h3 { margin: 14px 0 8px; font-size: calc(15.5px * var(--scale)); color: var(--text); }
+    .zh { color: var(--primary); font-weight: 600; }
+    .term { font-weight: 700; color: var(--primary-dark); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .widget-box {
+      background: #f0f9ff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .svg-container {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    svg { max-width: 100%; height: auto; display: inline-block; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn.sm { padding: 6px 11px; font-size: calc(12px * var(--scale)); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.danger-active { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+      font-weight: 500;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0f9ff; }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .feedback.ok { border-color: var(--success); background: var(--success-soft); }
+    .feedback.err { border-color: var(--danger); background: var(--danger-soft); }
+    .subq {
+      margin: 9px 0;
+      padding: 11px 13px;
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      border-radius: 0 10px 10px 0;
+    }
+    .scheme-box {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--teal);
+      background: var(--teal-soft);
+    }
+    .hint-item {
+      margin: 6px 0;
+      padding: 8px 11px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(13.5px * var(--scale));
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #e0f2fe; font-weight: 700; color: var(--primary-dark); }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .tag.high { background: var(--danger-soft); color: #991b1b; }
+    .tag.mid { background: var(--amber-soft); color: #92400e; }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .metric-val { font-size: calc(22px * var(--scale)); font-weight: 800; color: var(--primary-dark); }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .badge-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .badge-card.unlocked { border-color: var(--teal); background: var(--teal-soft); }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.6); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    select {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .classify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
+    .classify-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="app-title">Bab 12: Sumber Air <span class="zh" style="color:#bae6fd;">水资源</span></h1>
+        <p class="app-sub">Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa <span class="zh" style="color:#bae6fd;">双语互动复习</span></p>
+      </div>
+      <div class="hud">
+        <div class="hud-pill" id="streak-pill">🔥 1 Hari <span class="zh" style="color:#fef08a;">连续天数</span></div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Mata <span class="zh" style="color:#fef08a;">分数</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="ringkasan">📘 Ringkasan <span class="zh">总结</span></button>
+      <button class="tab-btn" data-tab="kuiz">🎯 Mod Kuiz <span class="zh">测验</span></button>
+      <button class="tab-btn" data-tab="kbat">📝 Soalan Subjektif / KBAT <span class="zh">应用题</span></button>
+      <button class="tab-btn" data-tab="kesilapan" id="tab-btn-kesilapan">📕 Buku Kesilapan <span class="zh">错题本</span> (0)</button>
+      <button class="tab-btn" data-tab="pelekat">🏆 Pelekat &amp; Pencapaian <span class="zh">贴纸</span></button>
+      <button class="tab-btn" data-tab="tetapan">⚙️ Tetapan <span class="zh">设置</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-ringkasan" class="panel active"></section>
+    <section id="panel-kuiz" class="panel"></section>
+    <section id="panel-kbat" class="panel"></section>
+    <section id="panel-kesilapan" class="panel"></section>
+    <section id="panel-pelekat" class="panel"></section>
+    <section id="panel-tetapan" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Set Semula Semua Kemajuan? <span class="zh">重置进度</span></h2>
+      <p>Tindakan ini akan memadam semua skor, hari berturut-turut, buku kesilapan, rekod soalan selesai dan pelekat anda bagi Bab 12.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="btn-cancel-reset">Batal <span class="zh">取消</span></button>
+        <button class="btn danger" id="btn-confirm-reset">Set Semula <span class="zh">确认重置</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_geo_f1_bab12_v1";
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        lastDate: new Date().toISOString().slice(0, 10),
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        quizResults: {},
+        mistakes: [],
+        completedKbat: [],
+        unlockedBadges: ["penjaga_air"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+      }
+
+      const CRISIS_SCENARIOS = [
+        {
+          id: "S1",
+          title: "Pencemaran Bau Diesel di Sungai Selangor",
+          zh: "雪兰莪河柴油臭味污染",
+          desc: "Sisa minyak dan diesel dari kilang haram dikesan mengalir ke Sungai Selangor sehingga loji rawatan air terpaksa dihenti tugas sementara.",
+          shortOpts: ["Henti tugas loji rawatan & hantar lori tangki air", "Tambah racun serangga ke sungai", "Tutup semua sekolah selama setahun"],
+          shortAns: 0,
+          longOpts: ["Kuat kuasa Akta Kualiti Alam Sekeliling 1974 & denda berat", "Bina lebih banyak kilang di tebing sungai", "Biarkan sampah mendap di dasar sungai"],
+          longAns: 0,
+          exp: "Tindakan segera ialah menghentikan loji tercemar dan menghantar bantuan lori tangki, manakala jangka panjang memerlukan penguatkuasaan Akta Kualiti Alam Sekeliling 1974."
+        },
+        {
+          id: "S2",
+          title: "Kemarau El Nino Menyusutkan Empangan Muda",
+          zh: "厄尔尼诺干旱导致慕达水坝水位骤降",
+          desc: "Cuaca panas melampau dan hujan berkurangan menyebabkan paras air Empangan Muda (Kedah) serta Empangan Timah Tasoh (Perlis) merosot ke tahap kritikal.",
+          shortOpts: ["Pembenihan awan & catuan air berjadual", "Mencuci jalan raya setiap pagi", "Menebang hutan di sekitar empangan"],
+          shortAns: 0,
+          longOpts: ["Meneroka air bawah tanah & bina sistem penuaian air hujan", "Mengurangkan kawasan tadahan hujan", "Menggalakkan pembaziran air domestik"],
+          longAns: 0,
+          exp: "Pembenihan awan dan catuan air membantu jangka pendek; penerokaan akuifer serta penuaian air hujan menjamin bekalan alternatif jangka panjang."
+        },
+        {
+          id: "S3",
+          title: "Pembalakan Haram di Hulu Sungai",
+          zh: "河流上游非法伐木",
+          desc: "Penerokaan hutan tanpa kawalan di kawasan tadahan hujan menyebabkan hakisan cerun, air sungai menjadi keruh berlumpur dan pemendapan di empangan.",
+          shortOpts: ["Menghentikan aktiviti pembalakan & memasang perangkap kelodak", "Meningkatkan penggunaan baja kimia", "Menimbus sungai dengan tanah merah"],
+          shortAns: 0,
+          longOpts: ["Mewartakan hutan simpan kekal & penghutanan semula", "Menukar kawasan tadahan menjadi kilang", "Membina lebuh raya di tengah empangan"],
+          longAns: 0,
+          exp: "Pemeliharaan dan pemuliharaan kawasan tadahan hujan memastikan resapan air hujan berterusan dan mengelakkan hakisan tanah."
+        },
+        {
+          id: "S4",
+          title: "Pembaziran Air Domestik di Bandar Utama",
+          zh: "主要城市家庭用水浪费",
+          desc: "Kajian mendapati penggunaan air harian per kapita di bandar besar terlalu tinggi akibat tabiat membiarkan pili terbuka dan kebocoran paip lama.",
+          shortOpts: ["Kempen kesedaran & membaiki paip bocor dengan segera", "Membiarkan pili terbuka semasa memberus gigi", "Menggunakan hos getah tanpa kawalan"],
+          shortAns: 0,
+          longOpts: ["Memasang peralatan jimat air & kitar semula air sisa domestik", "Menghentikan rawatan air kumbahan", "Mengharamkan penggunaan air bersih"],
+          longAns: 0,
+          exp: "Amalan berjimat cermat (menggunakan baldi, menutup pili) dan rawatan air kumbahan membantu mengurangkan tekanan permintaan air."
+        },
+        {
+          id: "S5",
+          title: "Larian Baja Kimia & Racun Serangga Pertanian",
+          zh: "农业化肥与农药径流污染",
+          desc: "Penggunaan baja kimia dan racun serangga secara berlebihan di ladang menyebabkan pencemaran sungai, kematian ikan tilapia dan ancaman kesihatan manusia.",
+          shortOpts: ["Menghentikan penggunaan racun berlebihan & menguji kualiti air", "Membuang sisa baja terus ke sungai", "Mengurangkan pemantauan JAS"],
+          shortAns: 0,
+          longOpts: ["Mengamalkan pertanian organik & pemantauan ketat undang-undang", "Menambah dos racun serangga", "Menutup loji rawatan air kumbahan"],
+          longAns: 0,
+          exp: "Pemantauan terhadap penggunaan baja kimia dan racun serangga mengikut piawaian penting bagi melindungi ekosistem akuatik."
+        }
+      ];
+
+      const BADGES = [
+        { id: "penjaga_air", name: "Penjaga Sumber Air", zh: "水源守护者", desc: "Memulakan ulang kaji Bab 12 Sumber Air.", req: () => true },
+        { id: "wira_sungai", name: "Wira Sungai", zh: "河流卫士", desc: "Mencapai sekurang-kurangnya 50 mata dalam Kuiz / KBAT.", req: () => state.score >= 50 },
+        { id: "pakar_kelestarian", name: "Pakar Kelestarian", zh: "可持续发展专家", desc: "Menyelesaikan sekurang-kurangnya 5 soalan Subjektif / KBAT.", req: () => state.completedKbat.length >= 5 },
+        { id: "juara_bab12", name: "Juara Bab 12", zh: "第12章冠军", desc: "Mencapai sekurang-kurangnya 150 mata keseluruhan.", req: () => state.score >= 150 }
+      ];
+
+      function waterCycleSVG() {
+        return `<svg viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Kitaran Air dan Akuifer">
+          <rect x="0" y="0" width="560" height="220" rx="12" fill="#e0f2fe"/>
+          <!-- Sun -->
+          <circle cx="485" cy="44" r="24" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+          <!-- Clouds -->
+          <ellipse cx="145" cy="46" rx="46" ry="18" fill="#ffffff" stroke="#94a3b8"/>
+          <ellipse cx="185" cy="42" rx="34" ry="15" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="120" y="50" font-size="11" font-weight="700" fill="#0369a1">Awan / Hujan 云雨</text>
+          <!-- Rain -->
+          <line x1="125" y1="68" x2="117" y2="92" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="150" y1="68" x2="142" y2="92" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="175" y1="68" x2="167" y2="92" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="200" y1="68" x2="192" y2="92" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+          <!-- Land & Mountains -->
+          <path d="M0,128 L90,94 L195,112 L290,144 L400,152 L560,152 L560,220 L0,220 Z" fill="#a16207"/>
+          <path d="M0,128 L90,94 L195,112 L290,144 L290,156 L0,146 Z" fill="#16a34a"/>
+          <!-- Surface Water (River/Dam) -->
+          <path d="M265,140 L560,140 L560,164 L265,164 Z" fill="#0284c7"/>
+          <text x="365" y="156" font-size="12" font-weight="800" fill="#fff">Air Permukaan 地表水 (~97%)</text>
+          <!-- Aquifer Layer -->
+          <rect x="0" y="176" width="560" height="32" fill="#0369a1" opacity="0.82"/>
+          <text x="165" y="196" font-size="12" font-weight="800" fill="#fff">Air Bawah Tanah / Akuifer 地下水/含水层 (~3%)</text>
+          <!-- Infiltration Arrows -->
+          <line x1="138" y1="126" x2="138" y2="174" stroke="#bae6fd" stroke-width="3"/>
+          <polygon points="138,180 132,168 144,168" fill="#bae6fd"/>
+          <text x="58" y="164" font-size="10.5" font-weight="700" fill="#fef08a">Infiltrasi 下渗</text>
+          <!-- Evaporation Arrows -->
+          <path d="M465,134 Q455,105 468,78" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <polygon points="468,73 462,84 474,84" fill="#0284c7"/>
+          <text x="412" y="108" font-size="10.5" font-weight="700" fill="#0369a1">Sejatan 蒸发</text>
+          <!-- Tube well -->
+          <rect x="242" y="114" width="10" height="72" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+          <text x="200" y="108" font-size="10" font-weight="700" fill="#0f172a">Perigi Tiub 管井</text>
+        </svg>`;
+      }
+
+      // 25 OAP + 15 OPB = 40 Soalan Kuiz
+      const QUIZ_QUESTIONS = [
+        // 12.1 Jenis Sumber Air
+        { id: "Q01", type: "oap", sub: "12.1", q: "Berapakah peratusan anggaran sumber air negara Malaysia yang datang daripada air permukaan?", zh: "马来西亚大约百分之几的水源来自地表水？", opts: ["3%", "25%", "50%", "97%"], ans: 3, exp: "Kira-kira 97% sumber air Malaysia adalah daripada air permukaan (sungai, tasik, empangan)." },
+        { id: "Q02", type: "oap", sub: "12.1", q: "Manakah antara berikut merupakan contoh air permukaan semula jadi di Malaysia?", zh: "以下哪一个是马来西亚天然地表水的例子？", opts: ["Perigi tiub", "Tasik Bera dan Tasik Chini", "Akuifer bawah tanah", "Air hujan di bumbung"], ans: 1, exp: "Tasik Bera dan Tasik Chini ialah tasik semula jadi di Malaysia." },
+        { id: "Q03", type: "oap", sub: "12.1", q: "Apakah maksud istilah 'akuifer' dalam konteks sumber air bawah tanah?", zh: "在地下水资源中，'akuifer'（含水层）是指？", opts: ["Awan hujan di udara", "Lapisan batuan telap air yang menyimpan air bawah tanah", "Sampah sarap di sungai", "Kilang rawatan kumbahan"], ans: 1, exp: "Akuifer ialah lapisan batuan telap air di bawah permukaan bumi yang menyimpan air bawah tanah." },
+        { id: "Q04", type: "oap", sub: "12.1", q: "Negeri manakah di Malaysia yang menggunakan sumber air bawah tanah secara meluas melalui perigi tiub?", zh: "马来西亚哪个州属广泛通过管井（perigi tiub）使用地下水？", opts: ["Kelantan", "Melaka", "Pulau Pinang", "Johor"], ans: 0, exp: "Kelantan (Lembangan Sungai Kelantan) banyak menggunakan perigi tiub untuk air bawah tanah." },
+        { id: "Q05", type: "oap", sub: "12.1", q: "Proses air hujan meresap masuk ke dalam tanah untuk membentuk air bawah tanah dikenali sebagai...", zh: "雨水渗入地下形成地下水的过程称为？", opts: ["Sejatan", "Infiltrasi", "Pemendapan", "Pencemaran"], ans: 1, exp: "Infiltrasi ialah proses penyerapan air di permukaan daratan masuk ke dalam tanah." },
+        { id: "Q06", type: "oap", sub: "12.1", q: "Manakah antara berikut ialah tasik buatan manusia (empangan) di Malaysia?", zh: "以下哪一个是马来西亚的人工湖（水坝）？", opts: ["Tasik Bera", "Tasik Chini", "Empangan Kenyir", "Sungai Pahang"], ans: 2, exp: "Empangan Kenyir (Terengganu) dan Bakun (Sarawak) ialah tasik buatan manusia." },
+        { id: "Q07", type: "oap", sub: "12.1", q: "Hanya kira-kira berapa peratuskah simpanan air bawah tanah yang digunakan di Malaysia?", zh: "马来西亚仅使用了大约百分之几的地下水储量？", opts: ["3%", "20%", "50%", "97%"], ans: 0, exp: "Hanya kira-kira 3% sumber air bawah tanah yang digunakan di Malaysia." },
+
+        // 12.2 Punca Krisis Air
+        { id: "Q08", type: "oap", sub: "12.2", q: "Apakah kesan penebangan hutan di kawasan tadahan hujan?", zh: "在集水区砍伐森林会导致什么后果？", opts: ["Resapan air hujan meningkat", "Hakisan tanah dan pemendapan sungai/empangan", "Paras air empangan sentiasa penuh", "Suhu menjadi semakin sejuk"], ans: 1, exp: "Penebangan hutan mengurangkan resapan air hujan dan menyebabkan hakisan tanah serta pemendapan." },
+        { id: "Q09", type: "oap", sub: "12.2", q: "Fenomena cuaca panas melampau pada tahun 2016 yang menyusutkan paras air Empangan Timah Tasoh ialah...", zh: "2016年导致蒂玛塔索水坝水位骤降的极端干旱气候现象是？", opts: ["La Nina", "El Nino", "Monsun Timur Laut", "Ribut Taufan"], ans: 1, exp: "Fenomena El Nino menyebabkan kemarau panjang dan penyusutan aras air empangan." },
+        { id: "Q10", type: "oap", sub: "12.2", q: "Manakah antara berikut punca pencemaran sungai daripada sektor pertanian?", zh: "以下哪一项是来自农业领域的河流污染源？", opts: ["Penggunaan baja kimia & racun serangga berlebihan", "Penghutanan semula", "Pembinaan perigi tiub", "Penuaian air hujan"], ans: 0, exp: "Larian air pertanian yang membawa baja kimia dan racun serangga mencemarkan sungai." },
+        { id: "Q11", type: "oap", sub: "12.2", q: "Mengapakah permukaan berturap di bandar menyumbang kepada krisis air?", zh: "为什么城市的硬化路面会加剧水危机？", opts: ["Menghalang resapan air hujan ke dalam tanah", "Menambahkan saiz akuifer", "Membersihkan air kumbahan", "Menghasilkan hujan lebat setiap hari"], ans: 0, exp: "Permukaan berturap (simen/tar) menghalang air hujan meresap ke dalam tanah." },
+        { id: "Q12", type: "oap", sub: "12.2", q: "Apakah aktiviti manusia yang menyumbat aliran sungai dan mencemarkan air mentah?", zh: "哪一项人类活动会堵塞河道并污染原水？", opts: ["Pembuangan sampah sarap ke dalam sungai", "Mewartakan hutan simpan", "Kempen Cintailah Sungai Kita", "Rawatan air kumbahan"], ans: 0, exp: "Pembuangan sampah sarap menyumbat sungai dan menurunkan kualiti air." },
+        { id: "Q13", type: "oap", sub: "12.2", q: "Sektor ekonomi manakah yang mempunyai permintaan air sangat tinggi seperti industri makanan dan kimia?", zh: "哪个经济部门（如食品与化工业）对水的需求极高？", opts: ["Perikanan", "Perindustrian", "Pelancongan", "Perhutanan"], ans: 1, exp: "Sektor perindustrian (pemprosesan makanan, penyaduran, kimia) menggunakan air yang banyak." },
+
+        // 12.3 Kesan Krisis Air
+        { id: "Q14", type: "oap", sub: "12.3", q: "Apakah tindakan pihak berkuasa apabila bekalan air bersih tidak mencukupi semasa krisis?", zh: "水危机期间净水供应不足时，当局会采取什么措施？", opts: ["Catuan air", "Menutup semua hospital", "Menghentikan hujan", "Menebang pokok di bandar"], ans: 0, exp: "Bekalan air bersih terpaksa dicatu (dihadkan mengikut jadual)." },
+        { id: "Q15", type: "oap", sub: "12.3", q: "Apakah penyakit bawaan air yang boleh merebak akibat air yang tercemar?", zh: "受污染的水源可能会传播哪种水传播疾病？", opts: ["Taun (kolera) & demam kepialu (tifoid)", "Rabun jauh", "Selesema biasa", "Sakit sendi"], ans: 0, exp: "Air tercemar menyebarkan penyakit bawaan air seperti taun, demam kepialu, disenteri dan leptospirosis." },
+        { id: "Q16", type: "oap", sub: "12.3", q: "Bagaimanakah krisis air menjejaskan sektor pertanian seperti penanaman padi?", zh: "水危机如何影响稻米种植等农业领域？", opts: ["Tanah menjadi kering-kontang dan hasil tanaman merosot", "Padi tumbuh dua kali lebih cepat", "Tanah menjadi semakin subur", "Tiada kesan langsung"], ans: 0, exp: "Kekurangan air menyebabkan tanah kering-kontang dan menjejaskan bekalan makanan." },
+        { id: "Q17", type: "oap", sub: "12.3", q: "Kematian ikan tilapia dan puyu akibat pencemaran sungai menyebabkan...", zh: "河流污染导致鱼类死亡会造成什么后果？", opts: ["Kepupusan flora dan fauna akuatik serta ketidakseimbangan ekosistem", "Peningkatan jumlah pelancong", "Penurunan suhu sungai", "Peningkatan kualiti air mentah"], ans: 0, exp: "Pencemaran air memusnahkan habitat hidupan akuatik dan rantaian makanan." },
+        { id: "Q18", type: "oap", sub: "12.3", q: "Penyakit zoonosis yang berpunca daripada bakteria Leptospira sp. dalam air kencing tikus dikenali sebagai...", zh: "由受感染老鼠尿液中的钩端螺旋体引起的疾病称为？", opts: ["Leptospirosis", "Asma", "Denggi", "Malaria"], ans: 0, exp: "Leptospirosis ialah penyakit bawaan air akibat bakteria Leptospira sp." },
+
+        // 12.4 Langkah Mengatasi
+        { id: "Q19", type: "oap", sub: "12.4", q: "Akta manakah yang dikuatkuasakan untuk menghukum kilang yang mencemarkan sungai di Malaysia?", zh: "马来西亚执法单位援引哪项法令来惩罚污染河流的工厂？", opts: ["Akta Kualiti Alam Sekeliling 1974", "Akta Lalu Lintas Jalan Raya", "Akta Hak Cipta", "Akta Pendidikan"], ans: 0, exp: "Akta Kualiti Alam Sekeliling 1974 dan Akta Industri Perkhidmatan Air 2006." },
+        { id: "Q20", type: "oap", sub: "12.4", q: "Apakah peranan Indah Water Consortium (IWK) yang ditubuhkan pada tahun 1994?", zh: "1994年成立的英达丽水（IWK）的主要职责是什么？", opts: ["Menyelenggara sistem rawatan air kumbahan", "Menebang hutan simpan", "Membina lebuh raya", "Mengawal harga beras"], ans: 0, exp: "IWK membangunkan dan menyelenggara sistem rawatan air kumbahan agar air selamat." },
+        { id: "Q21", type: "oap", sub: "12.4", q: "Teknologi mengumpulkan air hujan dari bumbung untuk menyiram pokok atau mencuci kereta dipanggil...", zh: "从屋顶收集雨水用于浇花或洗车的技术称为？", opts: ["Penuaian air hujan", "Pembalakan haram", "Pemendapan sungai", "Pengairan banjir"], ans: 0, exp: "Penuaian air hujan (rainwater harvesting) menjimatkan penggunaan air terawat." },
+        { id: "Q22", type: "oap", sub: "12.4", q: "Apakah tujuan mewartakan hutan simpan kekal di kawasan tadahan hujan seperti Empangan Pedu?", zh: "将佩都水坝等集水区列为永久森林保护区的目的是什么？", opts: ["Menjamin bekalan air yang bersih dan berterusan", "Memudahkan pembinaan kilang", "Menggalakkan hakisan tanah", "Mengeringkan sungai"], ans: 0, exp: "Kawasan tadahan hujan penting untuk menyimpan air secara semula jadi." },
+        { id: "Q23", type: "oap", sub: "12.4", q: "Amalan harian manakah yang dapat menjimatkan air di rumah?", zh: "以下哪一项日常习惯可以在家中节约用水？", opts: ["Menutup pili air semasa memberus gigi", "Membiarkan pili mengalir semasa mencuci pinggan", "Mencuci kereta menggunakan hos terbuka selama 1 jam", "Mengabaikan paip yang bocor"], ans: 0, exp: "Menutup pili semasa memberus gigi dan menggunakan baldi menjimatkan banyak air." },
+        { id: "Q24", type: "oap", sub: "12.4", q: "Apakah kempen kesedaran terkenal di Malaysia untuk menggalakkan masyarakat menjaga sungai?", zh: "马来西亚鼓励公众爱护河流的著名意识运动是？", opts: ["Kempen Cintailah Sungai Kita", "Kempen Jalan Raya Selamat", "Kempen Membaca", "Kempen Berbasikal"], ans: 0, exp: "Kempen Cintailah Sungai Kita mendidik orang ramai agar tidak mencemarkan sungai." },
+        { id: "Q25", type: "oap", sub: "12.4", q: "Langkah jangka panjang bagi menangani kekurangan air semasa musim kemarau ialah...", zh: "应对干旱季节水资源短缺的长期措施是？", opts: ["Meneroka air bawah tanah secara lestari", "Membuang sampah ke tasik", "Menghentikan rawatan air", "Menutup empangan"], ans: 0, exp: "Penerokaan air bawah tanah (akuifer) menyediakan bekalan air alternatif." },
+
+        // 15 OPB (Betul/Salah, Padanan, Pengelasan)
+        { id: "Q26", type: "tf", sub: "12.1", q: "Betul atau Salah: Kira-kira 97% sumber air Malaysia berasal daripada air bawah tanah.", zh: "判断：马来西亚约97%的水源来自地下水。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — 97% berasal daripada air permukaan, hanya ~3% daripada air bawah tanah." },
+        { id: "Q27", type: "tf", sub: "12.1", q: "Betul atau Salah: Empangan Kenyir dan Bakun ialah contoh air permukaan.", zh: "判断：肯逸水坝与巴贡水坝属于地表水例子。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — kedua-duanya ialah tasik buatan manusia (empangan)." },
+        { id: "Q28", type: "tf", sub: "12.2", q: "Betul atau Salah: Fenomena El Nino meningkatkan jumlah hujan secara melampau.", zh: "判断：厄尔尼诺现象会大幅增加降雨量。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — El Nino menyebabkan cuaca panas melampau dan kemarau." },
+        { id: "Q29", type: "tf", sub: "12.3", q: "Betul atau Salah: Taun (kolera) dan demam kepialu ialah penyakit bawaan air.", zh: "判断：霍乱与伤寒属于水传播疾病。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — kedua-duanya boleh merebak melalui air tercemar." },
+        { id: "Q30", type: "tf", sub: "12.4", q: "Betul atau Salah: IWK bertanggungjawab menyelenggara sistem rawatan air kumbahan.", zh: "判断：IWK负责维护污水处理系统。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — Indah Water Consortium ditubuhkan pada 1994 untuk tujuan ini." },
+        { id: "Q31", type: "match", sub: "12.1", q: "Padankan 'Air Bawah Tanah' dengan kaedah pengambilannya:", zh: "配对：地下水的开采方式是？", opts: ["Perigi tiub dan pam air", "Empangan hidroelektrik", "Menara tangki bumbung"], ans: 0, exp: "Perigi tiub menyedut air daripada akuifer bawah tanah." },
+        { id: "Q32", type: "match", sub: "12.2", q: "Padankan 'Penebangan Hutan Tadahan' dengan kesannya:", zh: "配对：砍伐集水区森林的直接影响？", opts: ["Hakisan tanah & pemendapan sungai", "Penuaian air hujan", "Peningkatan jumlah ikan"], ans: 0, exp: "Tanpa akar pokok, tanah mudah terhakis dan mengalir ke sungai." },
+        { id: "Q33", type: "match", sub: "12.3", q: "Padankan 'Kekurangan Air Bersih' dengan tindakan segera:", zh: "配对：净水短缺时的直接措施？", opts: ["Catuan air berjadual", "Menambah baja kimia", "Menebang pokok"], ans: 0, exp: "Catuan air mengehadkan penggunaan sementara menunggu bekalan pulih." },
+        { id: "Q34", type: "match", sub: "12.4", q: "Padankan 'Akta Kualiti Alam Sekeliling 1974' dengan fungsinya:", zh: "配对：1974年环境素质法令的功能？", opts: ["Menghukum pencemar sungai/alam sekitar", "Mengawal jadual sekolah", "Membina lapangan terbang"], ans: 0, exp: "Mengenakan denda berat & penjara terhadap pihak yang mencemarkan sungai." },
+        { id: "Q35", type: "match", sub: "12.4", q: "Padankan 'Amalan Jimat Air' dengan contoh yang betul:", zh: "配对：正确的节水行为是？", opts: ["Menggunakan baldi semasa mencuci kereta", "Membiarkan hos air mengalir", "Tidak membaiki paip bocor"], ans: 0, exp: "Baldi menggunakan air yang jauh lebih sedikit berbanding hos." },
+        { id: "Q36", type: "match", sub: "12.2", q: "Padankan 'El Nino' dengan kesannya pada empangan:", zh: "配对：厄尔尼诺对水坝的影响？", opts: ["Paras air empangan menyusut drastik", "Empangan sentiasa melimpah", "Air berubah menjadi ais"], ans: 0, exp: "Kemarau mengurangkan aliran masuk ke empangan." },
+        { id: "Q37", type: "match", sub: "12.3", q: "Padankan 'Pencemaran Sisa Toksik' dengan kesannya pada ekologi:", zh: "配对：有毒废料污染对生态的影响？", opts: ["Kepupusan hidupan akuatik", "Tanih menjadi lebih subur", "Hutan semakin tebal"], ans: 0, exp: "Sisa toksik membunuh ikan dan hidupan air lain." },
+        { id: "Q38", type: "classify", sub: "12.1", q: "Kelaskan sumber air berikut kepada 'Air Permukaan' atau 'Air Bawah Tanah':", zh: "请将以下水源分类为地表水或地下水：", items: [
+          { label: "Sungai Pahang", ans: "Air Permukaan" }, { label: "Akuifer Kelantan", ans: "Air Bawah Tanah" }, { label: "Tasik Bera", ans: "Air Permukaan" }, { label: "Perigi Tiub", ans: "Air Bawah Tanah" }
+        ], cats: ["Air Permukaan", "Air Bawah Tanah"], exp: "Sungai Pahang & Tasik Bera (Air Permukaan); Akuifer & Perigi Tiub (Air Bawah Tanah)." },
+        { id: "Q39", type: "classify", sub: "12.2", q: "Kelaskan perkara berikut kepada 'Punca Krisis Air' atau 'Kesan Krisis Air':", zh: "请将以下项目分类为水危机原因或影响：", items: [
+          { label: "Fenomena El Nino", ans: "Punca" }, { label: "Catuan air", ans: "Kesan" }, { label: "Penyakit taun", ans: "Kesan" }, { label: "Baja kimia berlebihan", ans: "Punca" }
+        ], cats: ["Punca", "Kesan"], exp: "El Nino & baja kimia (Punca); catuan air & penyakit taun (Kesan)." },
+        { id: "Q40", type: "classify", sub: "12.4", q: "Kelaskan langkah berikut kepada 'Undang-undang', 'Rawatan/Teknologi' atau 'Kesedaran':", zh: "请将以下措施归类为法律、处理技术或意识运动：", items: [
+          { label: "Akta Kualiti Alam Sekeliling", ans: "Undang-undang" }, { label: "IWK Rawatan Kumbahan", ans: "Rawatan/Teknologi" }, { label: "Cintailah Sungai Kita", ans: "Kesedaran" }, { label: "Penuaian Air Hujan", ans: "Rawatan/Teknologi" }
+        ], cats: ["Undang-undang", "Rawatan/Teknologi", "Kesedaran"], exp: "Akta (Undang-undang); IWK & Penuaian air hujan (Rawatan/Teknologi); Kempen (Kesedaran)." }
+      ];
+
+      // 20 Soalan Subjektif / KBAT (5:3:2 -> 10 Rendah, 6 Sederhana, 4 Tinggi/KBAT)
+      const KBAT_BANK = [
+        { n: 1, d: "Rendah", s: "12.1", t: "Dua Jenis Sumber Air Utama", z: "两种主要水资源", stim: "Malaysia menerima hujan lebat ~2,500 mm setahun.", a: "Nyatakan dua jenis sumber air utama di Malaysia.", b: "Berikan satu contoh sungai utama di Malaysia.", c: "Berapakah anggaran peratusan air permukaan di Malaysia?", marks: 4, hints: ["Air permukaan dan air bawah tanah.", "Sungai Pahang / Rajang / Muda / Kinabatangan.", "Kira-kira 97%."], scheme: ["(a) Air permukaan & air bawah tanah [2m]", "(b) 1 contoh sungai [1m]", "(c) 97% [1m]"] },
+        { n: 2, d: "Rendah", s: "12.1", t: "Tasik Semula Jadi & Buatan", z: "天然湖与人工湖", stim: "Tasik dan empangan membekalkan air mentah.", a: "Namakan satu tasik semula jadi di Malaysia.", b: "Namakan satu empangan (tasik buatan manusia).", c: "Apakah kegunaan utama air empangan selain bekalan domestik?", marks: 4, hints: ["Tasik Bera / Tasik Chini.", "Empangan Kenyir / Bakun / Temenggor.", "Penjanaan kuasa hidroelektrik / pengairan pertanian."], scheme: ["(a) 1 tasik semula jadi [1m]", "(b) 1 empangan [1m]", "(c) Hidroelektrik / pengairan [2m]"] },
+        { n: 3, d: "Rendah", s: "12.1", t: "Air Bawah Tanah (Akuifer)", z: "地下水与含水层", stim: "Air bawah tanah tersimpan dalam lapisan batuan telap air.", a: "Apakah maksud akuifer?", b: "Namakan negeri yang terkenal menggunakan perigi tiub.", c: "Berapakah anggaran peratusan air bawah tanah yang digunakan di Malaysia?", marks: 4, hints: ["Lapisan batuan telap air yang menyimpan air bawah tanah.", "Kelantan.", "Kira-kira 3%."], scheme: ["(a) Definisi akuifer [2m]", "(b) Kelantan [1m]", "(c) 3% [1m]"] },
+        { n: 4, d: "Rendah", s: "12.2", t: "Fenomena El Nino", z: "厄尔尼诺现象", stim: "Pada tahun 2016, El Nino menyebabkan kemarau panjang di Semenanjung Malaysia.", a: "Apakah kesan utama El Nino terhadap paras air empangan?", b: "Namakan satu empangan yang terjejas pada tahun 2016.", c: "Apakah kaedah segera digunakan untuk menggalakkan hujan?", marks: 4, hints: ["Paras air empangan menyusut ke tahap kritikal.", "Empangan Bukit Merah (Perak) / Empangan Timah Tasoh (Perlis).", "Pembenihan awan."], scheme: ["(a) Menyusut drastik [1m]", "(b) 1 empangan [1m]", "(c) Pembenihan awan [2m]"] },
+        { n: 5, d: "Rendah", s: "12.2", t: "Pencemaran Pertanian & Sampah", z: "农业与垃圾污染", stim: "Banyak sungai di Malaysia tercemar akibat aktiviti manusia.", a: "Nyatakan dua bahan kimia pertanian yang mencemarkan sungai.", b: "Apakah akibat membuang sampah sarap ke dalam sungai?", c: "Nyatakan satu sektor selain pertanian yang menggunakan banyak air.", marks: 4, hints: ["Baja kimia dan racun serangga.", "Aliran sungai tersumbat & air mentah tercemar.", "Perindustrian / domestik."], scheme: ["(a) Baja kimia & racun serangga [2m]", "(b) Tersumbat/tercemar [1m]", "(c) Perindustrian/domestik [1m]"] },
+        { n: 6, d: "Rendah", s: "12.3", t: "Catuan Air & Kesannya", z: "配水措施及其影响", stim: "Bekalan air bersih terpaksa dicatu semasa krisis air.", a: "Apakah maksud 'dicatu'?", b: "Nyatakan dua aktiviti harian yang terjejas akibat catuan air.", c: "Nyatakan satu kemudahan awam penting yang turut terjejas.", marks: 4, hints: ["Dihadkan atau ditetapkan penggunaannya mengikut jadual.", "Memasak, mencuci pakaian, mandi / kebersihan diri.", "Hospital atau sekolah."], scheme: ["(a) Maksud dicatu [1m]", "(b) 2 aktiviti harian [2m]", "(c) Hospital/sekolah [1m]"] },
+        { n: 7, d: "Rendah", s: "12.3", t: "Penyakit Bawaan Air", z: "水传播疾病", stim: "Air yang tercemar menjejaskan kesihatan manusia.", a: "Berikan dua contoh penyakit bawaan air.", b: "Apakah bakteria yang menyebabkan leptospirosis?", c: "Bagaimanakah manusia boleh dijangkiti penyakit ini?", marks: 4, hints: ["Taun (kolera), demam kepialu (tifoid), disenteri.", "Bakteria Leptospira sp.", "Terdedah kepada air/tanah yang dicemari air kencing tikus."], scheme: ["(a) 2 penyakit [2m]", "(b) Leptospira sp. [1m]", "(c) Cara jangkitan [1m]"] },
+        { n: 8, d: "Rendah", s: "12.4", t: "Penguatkuasaan Undang-undang", z: "加强执法", stim: "Pencemaran sungai oleh kilang perlu dikawal tegas.", a: "Namakan satu akta yang berkaitan dengan kawalan kualiti air.", b: "Nyatakan satu hukuman yang boleh dikenakan terhadap pesalah.", c: "Mengapakah pemantauan berterusan diperlukan?", marks: 4, hints: ["Akta Kualiti Alam Sekeliling 1974 / Akta Industri Perkhidmatan Air 2006.", "Denda berat atau penjara.", "Mengelakkan kilang membuang sisa toksik secara haram."], scheme: ["(a) 1 akta tepat [2m]", "(b) Denda/penjara [1m]", "(c) Tujuan pemantauan [1m]"] },
+        { n: 9, d: "Rendah", s: "12.4", t: "Peranan IWK", z: "英达丽水IWK的角色", stim: "Indah Water Consortium (IWK) ditubuhkan pada tahun 1994.", a: "Apakah fungsi utama IWK?", b: "Mengapakah air kumbahan perlu dirawat sebelum dilepaskan?", c: "Namakan satu contoh kempen penjagaan sungai di Malaysia.", marks: 4, hints: ["Menyelenggara sistem rawatan air kumbahan.", "Supaya selamat digunakan dan tidak mencemarkan sungai.", "Kempen Cintailah Sungai Kita."], scheme: ["(a) Rawatan kumbahan [2m]", "(b) Selamat/elak cemar [1m]", "(c) 1 kempen [1m]"] },
+        { n: 10, d: "Rendah", s: "12.4", t: "Penjimatan Air di Rumah", z: "家庭节水方法", stim: "Kesedaran masyarakat penting dalam mengurangkan pembaziran air.", a: "Nyatakan dua amalan jimat air di rumah.", b: "Apakah kebaikan menggunakan penuaian air hujan?", c: "Siapakah yang perlu terlibat dalam kempen kesedaran?", marks: 4, hints: ["Menutup pili semasa memberus gigi, guna baldi cuci kereta.", "Mengurangkan penggunaan air terawat & menjimatkan bil.", "Kerajaan, NGO, media massa dan masyarakat."], scheme: ["(a) 2 amalan [2m]", "(b) Kebaikan penuaian [1m]", "(c) Pihak terlibat [1m]"] },
+
+        { n: 11, d: "Sederhana", s: "12.1", t: "Perbandingan Air Permukaan vs Air Bawah Tanah", z: "地表水与地下水对比", stim: "Malaysia kaya dengan kedua-dua sumber air ini.", a: "Bezakan lokasi simpanan air permukaan dan air bawah tanah.", b: "Berikan dua contoh lokasi sumber air permukaan di Malaysia.", c: "Mengapakah air bawah tanah penting sebagai sumber alternatif?", marks: 6, hints: ["Di permukaan daratan vs dalam lapisan batuan telap air (akuifer).", "Sungai Rajang, Empangan Kenyir, Tasik Bera.", "Kurang terdedah kepada sejatan semasa kemarau El Nino."], scheme: ["(a) Perbezaan lokasi [2m]", "(b) 2 contoh [2m]", "(c) Kepentingan alternatif [2m]"] },
+        { n: 12, d: "Sederhana", s: "12.2", t: "Rantaian Kesan Penebangan Hutan Tadahan", z: "集水区砍伐的连锁反应", stim: "Pembalakan di kawasan hulu sungai menyebabkan perubahan kualiti air.", a: "Jelaskan bagaimana pokok hutan membantu menyimpan air hujan.", b: "Terangkan mengapa air sungai menjadi keruh berlumpur selepas hujan lebat.", c: "Cadangkan satu langkah pemuliharaan untuk kawasan ini.", marks: 6, hints: ["Akar pokok mencengkam tanah & memudahkan infiltrasi air hujan.", "Hakisan tanah menghanyutkan kelodak masuk ke sungai.", "Penghutanan semula & mewartakan hutan simpan kekal."], scheme: ["(a) Peranan hutan [2m]", "(b) Punca air keruh [2m]", "(c) 1 langkah [2m]"] },
+        { n: 13, d: "Sederhana", s: "12.3", t: "Kesan Pencemaran Industri terhadap Kesihatan & Ekonomi", z: "工业污染对健康与经济的影响", stim: "Pembuangan sisa toksik kilang telah menghentikan operasi loji rawatan air.", a: "Terangkan dua kesan pencemaran terhadap kesihatan penduduk.", b: "Nyatakan dua kesan kepada sektor ekonomi tempatan.", c: "Apakah langkah segera untuk membantu penduduk tanpa air?", marks: 6, hints: ["Penyakit bawaan air (taun, tifoid) & keracunan.", "Kilang/restoran tergendala & kerugian pendapatan.", "Menghantar bantuan lori tangki air bersih."], scheme: ["(a) 2 kesan kesihatan [2m]", "(b) 2 kesan ekonomi [2m]", "(c) Bantuan lori tangki [2m]"] },
+        { n: 14, d: "Sederhana", s: "12.2", t: "Pembandaran Pesat & Krisis Air", z: "城市化与水危机", stim: "Populasi bandar semakin meningkat setiap tahun.", a: "Mengapakah permukaan berturap (simen/tar) mengganggu kitaran air?", b: "Jelaskan hubungan antara pertambahan penduduk dengan permintaan air.", c: "Cadangkan satu konsep bangunan mesra air di bandar.", marks: 6, hints: ["Menghalang resapan (infiltrasi) air hujan ke dalam tanah.", "Lebih ramai penduduk meningkatkan penggunaan air domestik & industri.", "Sistem penuaian air hujan di bumbung bangunan."], scheme: ["(a) Kesan permukaan berturap [2m]", "(b) Pertambahan penduduk [2m]", "(c) Konsep mesra air [2m]"] },
+        { n: 15, d: "Sederhana", s: "12.4", t: "Langkah Mengatasi Semasa Kemarau", z: "干旱期间的应对方案", stim: "Empangan Muda mencatat penurunan paras air yang membimbangkan.", a: "Terangkan dua langkah jangka pendek oleh kerajaan.", b: "Terangkan dua langkah jangka panjang untuk menjamin bekalan air.", c: "Mengapakah kerjasama petani padi amat diperlukan?", marks: 6, hints: ["Catuan air & pembenihan awan.", "Meneroka air bawah tanah & bina sistem penuaian air hujan.", "Menjimatkan air pengairan & mengelakkan pembaziran."], scheme: ["(a) 2 langkah pendek [2m]", "(b) 2 langkah panjang [2m]", "(c) Peranan petani [2m]"] },
+        { n: 16, d: "Sederhana", s: "12.3", t: "Kesan Krisis Air ke Atas Ekosistem", z: "水危机对生态系统的影响", stim: "Paras sungai cetek dan suhu air meningkat semasa musim kering.", a: "Jelaskan bagaimana situasi ini menjejaskan ikan air tawar.", b: "Apakah kesan rantaian makanan jika spesies ikan berkurangan?", c: "Nyatakan satu sumber protein penduduk yang terjejas.", marks: 6, hints: ["Kekurangan oksigen terlarut & kemusnahan habitat.", "Ketidakseimbangan ekosistem akuatik.", "Ikan sungai (tilapia, puyu, lampam)."], scheme: ["(a) Oksigen/habitat [2m]", "(b) Rantaian makanan [2m]", "(c) Sumber protein [2m]"] },
+
+        { n: 17, d: "Tinggi / KBAT", s: "12.2", t: "Penilaian Pembalakan di Hutan Simpan Tadahan", z: "KBAT：评估集水区伐木影响", stim: "Sebuah syarikat memohon lesen pembalakan di kawasan hulu berhampiran empangan utama.", a: "Wajarkah permohonan itu diluluskan? Berikan dua hujah anda.", b: "Analisis kesan jangka panjang jika projek itu diteruskan terhadap bekalan air negeri.", c: "Cadangkan satu aktiviti ekonomi alternatif yang lebih lestari di kawasan itu.", marks: 8, hints: ["Tidak wajar — mengancam kawasan tadahan air bersih.", "Hakisan tanah, empangan cetek akibat pemendapan & krisis air.", "Ekopelancongan berasaskan hutan semula jadi."], scheme: ["(a) Pendirian & 2 hujah [3m]", "(b) Analisis jangka panjang [3m]", "(c) Alternatif lestari [2m]"] },
+        { n: 18, d: "Tinggi / KBAT", s: "12.4", t: "Rancangan Bandar Pintar Jimat Air", z: "KBAT：节水型智慧城市方案", stim: "Penggunaan air harian di bandar besar jauh melebihi purata kebangsaan.", a: "Cadangkan dua teknologi moden yang dapat mengurangkan kehilangan air paip.", b: "Terangkan bagaimana sekolah boleh mendidik generasi muda menghargai air.", c: "Nilaikan keberkesanan denda tinggi terhadap pesalah pembaziran air.", marks: 8, hints: ["Sensor pengesan kebocoran automatik & meter air pintar.", "Kelab alam sekitar, projek penuaian air hujan & kempen mingguan.", "Berkesan sebagai pencegahan tetapi perlu diiringi kesedaran kendiri."], scheme: ["(a) 2 teknologi [3m]", "(b) Peranan sekolah [3m]", "(c) Penilaian denda [2m]"] },
+        { n: 19, d: "Tinggi / KBAT", s: "12.1", t: "Potensi Air Bawah Tanah sebagai Bekalan Masa Depan", z: "KBAT：地下水作为未来水源潜力评估", stim: "Malaysia hanya menggunakan 3% daripada simpanan air bawah tanah yang luas.", a: "Terangkan dua kelebihan meneroka air bawah tanah secara terancang.", b: "Beri dua risiko jika air bawah tanah dipam secara berlebihan tanpa kawalan.", c: "Cadangkan satu langkah pengawalan oleh pihak berkuasa.", marks: 8, hints: ["Bekalan alternatif semasa kemarau & kurang sejatan.", "Penurunan paras air tanah & mendapan permukaan tanah (sinkhole).", "Kajian geohidrologi & lesen pengepaman terkawal."], scheme: ["(a) 2 kelebihan [3m]", "(b) 2 risiko [3m]", "(c) Langkah kawalan [2m]"] },
+        { n: 20, d: "Tinggi / KBAT", s: "12.3", t: "Pengurusan Krisis Air Bersepadu", z: "KBAT：综合水危机管理策略", stim: "Krisis air memberi kesan serentak kepada isi rumah, pertanian, dan perindustrian.", a: "Jelaskan mengapa isu air memerlukan kerjasama antara kerajaan, swasta dan masyarakat.", b: "Cadangkan dua langkah untuk melindungi sungai daripada sisa kilang.", c: "Ramalkan kesan terhadap negara jika krisis air tidak ditangani segera.", marks: 8, hints: ["Semua pihak merupakan pengguna dan penjaga sumber air.", "Zon penampan tepi sungai & sistem penapisan sisa wajib.", "Kemerosotan kesihatan awam, ekonomi & bekalan makanan negara."], scheme: ["(a) Kepentingan kerjasama [3m]", "(b) 2 langkah kilang [3m]", "(c) Ramalan kesan [2m]"] }
+      ];
+
+      let simStressors = { elnino: false, deforest: false, pollution: false, waste: false };
+      let activeScenarioIdx = 0;
+      let scenarioFeedback = "";
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let kbatIndex = 0;
+      const kbatHintStep = {};
+      const kbatSchemeOpen = {};
+
+      function updateHUD() {
+        document.getElementById("streak-pill").innerHTML = `🔥 ${state.streak} Hari <span class="zh" style="color:#fef08a;">连续天数</span>`;
+        document.getElementById("score-pill").innerHTML = `⭐ ${state.score} Mata <span class="zh" style="color:#fef08a;">分数</span>`;
+        document.getElementById("tab-btn-kesilapan").innerHTML = `📕 Buku Kesilapan <span class="zh">错题本</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        for (const b of BADGES) {
+          if (b.req() && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id);
+        }
+        saveState();
+      }
+
+      function recordMistake(id, prompt, correctAns) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === id)) {
+          state.mistakes.unshift({ id, prompt, correctAns });
+          saveState();
+        }
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+        if (name === "kesilapan") renderKesilapan();
+        if (name === "pelekat") renderPelekat();
+        if (name === "tetapan") renderTetapan();
+      }
+
+      function renderRingkasan() {
+        let dam = 92;
+        let wqi = 88;
+        if (simStressors.elnino) dam -= 38;
+        if (simStressors.deforest) { dam -= 18; wqi -= 20; }
+        if (simStressors.pollution) { wqi -= 42; }
+        if (simStressors.waste) dam -= 16;
+        dam = Math.max(8, dam);
+        wqi = Math.max(12, wqi);
+        const risk = (dam < 40 || wqi < 45) ? "TINGGI (Risiko Henti Tugas Loji!)" : (dam < 65 || wqi < 68) ? "SEDERHANA" : "RENDAH (Selamat)";
+        const waterFillH = Math.round((dam / 100) * 68);
+        const waterColor = wqi < 45 ? "#92400e" : wqi < 68 ? "#0284c7" : "#0ea5e9";
+        const sc = CRISIS_SCENARIOS[activeScenarioIdx];
+
+        document.getElementById("panel-ringkasan").innerHTML = `
+          <div class="card">
+            <h2>12.1 Jenis-jenis Sumber Air di Malaysia <span class="zh">马来西亚的水资源类型</span></h2>
+            <p>Malaysia menerima hujan lebat sepanjang tahun (~2,500 mm hingga 3,000 mm setahun) yang membekalkan dua sumber air tawar utama:</p>
+            <div class="grid-2">
+              <div class="info-box">
+                <h3 style="margin-top:0;">1. Air Permukaan <span class="zh">地表水 (~97%)</span></h3>
+                <p style="margin:0;">Air di permukaan daratan seperti sungai (<span class="term">Sungai Pahang, Rajang, Muda, Kinabatangan</span>), tasik semula jadi (<span class="term">Tasik Bera, Tasik Chini</span>), dan tasik buatan / empangan (<span class="term">Empangan Kenyir, Bakun, Temenggor</span>).</p>
+              </div>
+              <div class="info-box">
+                <h3 style="margin-top:0;">2. Air Bawah Tanah / Akuifer <span class="zh">地下水/含水层 (~3%)</span></h3>
+                <p style="margin:0;">Air hujan yang meresap (infiltrasi) masuk ke lapisan batuan telap air (<span class="term">akuifer</span>). Digunakan meluas di <span class="term">Kelantan</span> melalui <span class="term">perigi tiub</span> dan pam air.</p>
+              </div>
+            </div>
+            <div class="svg-container">${waterCycleSVG()}</div>
+          </div>
+
+          <div class="card">
+            <h2>12.2 Punca Krisis Air di Malaysia <span class="zh">马来西亚水危机原因</span></h2>
+            <ul style="margin-top:4px;">
+              <li><strong>Penebangan hutan di kawasan tadahan hujan</strong> <span class="zh">集水区砍伐森林</span> — hakisan tanah &amp; pemendapan sungai/empangan.</li>
+              <li><strong>Fenomena cuaca / El Nino &amp; kemarau</strong> <span class="zh">厄尔尼诺现象与干旱</span> — paras air empangan menyusut drastik.</li>
+              <li><strong>Pembuangan sampah sarap ke dalam sungai</strong> <span class="zh">向河流倾倒垃圾</span> — menyumbat aliran &amp; mencemarkan air mentah.</li>
+              <li><strong>Permintaan tinggi sektor perindustrian &amp; domestik</strong> <span class="zh">工业与家庭用水需求激增</span> — kilang &amp; pembaziran air.</li>
+              <li><strong>Penggunaan baja kimia &amp; racun serangga</strong> <span class="zh">农业化肥与农药污染</span> — larian air pertanian mencemarkan sungai.</li>
+              <li><strong>Peningkatan populasi &amp; pembandaran pesat</strong> <span class="zh">人口增长与快速城市化</span> — permukaan berturap menghalang resapan air.</li>
+            </ul>
+
+            <div class="widget-box">
+              <h3>Widget 1: Simulator Paras Empangan &amp; Punca Krisis Air <span class="zh">水坝水位与水危机成因模拟器</span></h3>
+              <p style="margin:4px 0 8px;">Aktifkan tekanan di bawah untuk melihat kesan masa nyata terhadap paras air empangan dan kualiti air:</p>
+              <div class="pill-row">
+                <button class="chip ${simStressors.elnino ? "danger-active" : ""}" data-stress="elnino">☀️ Fenomena El Nino <span class="zh">厄尔尼诺干旱</span></button>
+                <button class="chip ${simStressors.deforest ? "danger-active" : ""}" data-stress="deforest">🪓 Penebangan Hutan Tadahan <span class="zh">集水区砍伐</span></button>
+                <button class="chip ${simStressors.pollution ? "danger-active" : ""}" data-stress="pollution">🏭 Sisa Kilang &amp; Baja Kimia <span class="zh">工业与农业污染</span></button>
+                <button class="chip ${simStressors.waste ? "danger-active" : ""}" data-stress="waste">🚿 Pembaziran Domestik <span class="zh">家庭浪费</span></button>
+              </div>
+              <div class="grid-3" style="margin:10px 0;">
+                <div class="metric-card"><div class="metric-val">${dam}%</div><div>Paras Empangan <span class="zh">水坝水位</span></div></div>
+                <div class="metric-card"><div class="metric-val">${wqi}/100</div><div>Indeks Kualiti Air <span class="zh">水质指数</span></div></div>
+                <div class="metric-card"><div class="metric-val" style="font-size:calc(14px * var(--scale)); padding-top:6px;">${risk}</div><div>Risiko Henti Loji <span class="zh">停产风险</span></div></div>
+              </div>
+              <div class="svg-container">
+                <svg viewBox="0 0 460 120" width="460" height="115">
+                  <rect x="0" y="0" width="460" height="120" rx="10" fill="#f1f5f9"/>
+                  <rect x="30" y="26" width="210" height="72" rx="6" fill="#cbd5e1" stroke="#475569"/>
+                  <rect x="32" y="${96 - waterFillH}" width="206" height="${waterFillH}" rx="4" fill="${waterColor}"/>
+                  <text x="135" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Empangan ${dam}%</text>
+                  <polygon points="240,26 268,26 286,98 240,98" fill="#64748b"/>
+                  <rect x="286" y="76" width="144" height="22" fill="${waterColor}"/>
+                  <text x="358" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Sungai (WQI ${wqi})</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>12.3 Kesan Krisis Air di Malaysia <span class="zh">马来西亚水危机的影响</span></h2>
+            <div class="grid-2">
+              <div class="info-box"><strong>1. Kekurangan Bekalan Air Bersih &amp; Catuan Air</strong> <span class="zh">净水短缺与配水</span> — menjejaskan aktiviti harian, hospital &amp; sekolah.</div>
+              <div class="info-box"><strong>2. Kesan ke atas Tanih &amp; Pertanian</strong> <span class="zh">对土壤与农业的影响</span> — tanah kering-kontang, hasil padi merosot.</div>
+              <div class="info-box"><strong>3. Kepupusan Flora dan Fauna Akuatik</strong> <span class="zh">水生动植物灭绝</span> — kematian ikan &amp; ketidakseimbangan ekosistem.</div>
+              <div class="info-box"><strong>4. Kemudaratan kepada Kesihatan Manusia</strong> <span class="zh">危害人类健康</span> — taun (kolera), demam kepialu (tifoid), disenteri &amp; leptospirosis.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>12.4 Langkah Mengurangkan Kesan Krisis Air <span class="zh">减少水危机影响的措施</span></h2>
+            <ul>
+              <li><strong>Pemeliharaan &amp; Pemuliharaan Kawasan Tadahan Hujan</strong> <span class="zh">保护与复原集水区</span> (hutan simpan kekal &amp; penghutanan semula).</li>
+              <li><strong>Penguatkuasaan Undang-undang</strong> <span class="zh">加强执法</span> (Akta Kualiti Alam Sekeliling 1974 &amp; Akta Industri Perkhidmatan Air 2006).</li>
+              <li><strong>Rawatan Air Kumbahan &amp; Kitar Semula Air</strong> <span class="zh">污水处理与水循环利用</span> (Indah Water Consortium / IWK &amp; penuaian air hujan).</li>
+              <li><strong>Meneroka Air Bawah Tanah</strong> <span class="zh">开发地下水资源</span> sebagai bekalan alternatif semasa kemarau.</li>
+              <li><strong>Kempen Kesedaran &amp; Penjimatan Air</strong> <span class="zh">节水意识运动</span> (Kempen Cintailah Sungai Kita &amp; amalan berjimat cermat).</li>
+            </ul>
+
+            <div class="widget-box">
+              <h3>Widget 2: Pengurus Krisis Air &amp; Padanan Penyelesaian <span class="zh">水危机管理与应对方案模拟器</span></h3>
+              <div class="pill-row">
+                ${CRISIS_SCENARIOS.map((s, i) => `<button class="chip ${i === activeScenarioIdx ? "active" : ""}" data-scidx="${i}">${s.id}: ${s.title.split(" ").slice(0,3).join(" ")}</button>`).join("")}
+              </div>
+              <div class="info-box">
+                <strong>${sc.title} <span class="zh">(${sc.zh})</span></strong>
+                <p style="margin:6px 0;">${sc.desc}</p>
+                <div class="grid-2">
+                  <div>
+                    <label><strong>Tindakan Jangka Pendek <span class="zh">短期对策</span>:</strong></label><br/>
+                    <select id="sel-short" style="width:100%; margin-top:4px;">
+                      <option value="-1">-- Pilih tindakan --</option>
+                      ${sc.shortOpts.map((o, i) => `<option value="${i}">${o}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div>
+                    <label><strong>Tindakan Jangka Panjang <span class="zh">长期对策</span>:</strong></label><br/>
+                    <select id="sel-long" style="width:100%; margin-top:4px;">
+                      <option value="-1">-- Pilih tindakan --</option>
+                      ${sc.longOpts.map((o, i) => `<option value="${i}">${o}</option>`).join("")}
+                    </select>
+                  </div>
+                </div>
+                <button class="btn teal" id="btn-check-sc" style="margin-top:10px;">Semak Pelan Tindakan <span class="zh">评估方案</span></button>
+                ${scenarioFeedback ? `<div class="feedback ok">${scenarioFeedback}</div>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKuiz() {
+        const filters = [
+          ["ALL", "Semua (40)"],
+          ["12.1", "12.1 Jenis Sumber Air"],
+          ["12.2", "12.2 Punca Krisis Air"],
+          ["12.3", "12.3 Kesan Krisis Air"],
+          ["12.4", "12.4 Langkah Mengatasi"]
+        ];
+        const q = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const res = state.quizResults[q.id];
+        let body = "";
+
+        if (q.type === "classify") {
+          body = `<div class="classify-grid">
+            ${q.items.map((it, idx) => `
+              <div class="classify-item">
+                <strong>${it.label}</strong>
+                <select data-classify-idx="${idx}">
+                  <option value="">-- Pilih --</option>
+                  ${q.cats.map((c) => `<option value="${c}" ${res && res.picks && res.picks[idx] === c ? "selected" : ""}>${c}</option>`).join("")}
+                </select>
+              </div>`).join("")}
+          </div>
+          <button class="btn primary" id="btn-check-classify" style="margin-top:10px;">Semak Jawapan <span class="zh">检查答案</span></button>`;
+        } else {
+          body = q.opts.map((opt, idx) => {
+            let cls = "opt-btn";
+            if (res) {
+              if (idx === q.ans) cls += " correct";
+              else if (idx === res.choice && !res.correct) cls += " wrong";
+            }
+            return `<button class="${cls}" data-qopt="${idx}">${opt}</button>`;
+          }).join("");
+        }
+
+        document.getElementById("panel-kuiz").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mod Kuiz <span class="zh">测验</span> — Soalan ${quizCursor + 1} daripada ${quizQueue.length}</h2>
+              <button class="btn teal" id="btn-rand-5">Mula Sesi Rawak 5 Soalan <span class="zh">随机5题</span></button>
+            </div>
+            <div class="pill-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-box">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">${q.id} • ${q.type.toUpperCase()} • Topik ${q.sub}</div>
+              <h3>${q.q} <span class="zh">(${q.zh})</span></h3>
+              ${body}
+              ${res ? `<div class="feedback ${res.correct ? "ok" : "err"}"><strong>${res.correct ? "✅ Betul! (+5 mata)" : "❌ Kurang tepat"}</strong> — ${q.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:14px;">
+                <button class="btn" id="btn-q-prev" ${quizCursor === 0 ? "disabled" : ""}>← Sebelumnya</button>
+                <button class="btn primary" id="btn-q-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Seterusnya →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKbat() {
+        const k = KBAT_BANK[kbatIndex];
+        const hLevel = kbatHintStep[k.n] || 0;
+        const showScheme = Boolean(kbatSchemeOpen[k.n]);
+        const done = state.completedKbat.includes(k.n);
+        const tagCls = k.d.includes("Tinggi") ? "high" : k.d.includes("Sederhana") ? "mid" : "";
+
+        document.getElementById("panel-kbat").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Soalan Subjektif / KBAT <span class="zh">应用题</span> — ${k.n} / 20</h2>
+              <select id="kbat-select">
+                ${KBAT_BANK.map((x, i) => `<option value="${i}" ${i === kbatIndex ? "selected" : ""}>#${x.n}: ${x.t} (${x.d})</option>`).join("")}
+              </select>
+            </div>
+            <p><span class="tag ${tagCls}">${k.d}</span> <span class="tag">${k.s}</span> <strong>${k.marks} Markah</strong></p>
+            <h3>${k.t} <span class="zh">(${k.z})</span></h3>
+            <p class="info-box">${k.stim}</p>
+            <div class="svg-container">${waterCycleSVG()}</div>
+            <div class="subq"><strong>(a)</strong> ${k.a}</div>
+            <div class="subq"><strong>(b)</strong> ${k.b}</div>
+            <div class="subq"><strong>(c)</strong> ${k.c}</div>
+            <div class="pill-row" style="margin-top:12px;">
+              <button class="btn primary" id="btn-kbat-hint" ${hLevel >= k.hints.length ? "disabled" : ""}>Tunjuk Pembayang Seterusnya (+1 Langkah <span class="zh">下一步提示</span> ${hLevel}/${k.hints.length})</button>
+              <button class="btn" id="btn-kbat-reset-hint">Set Semula Pembayang</button>
+              <button class="btn teal" id="btn-kbat-scheme">Skema Pemarkahan <span class="zh">评分标准</span></button>
+              <button class="btn" id="btn-kbat-done">${done ? "✅ Selesai" : "Tandakan Selesai (+10 mata)"}</button>
+            </div>
+            ${hLevel > 0 ? k.hints.slice(0, hLevel).map((h, i) => `<div class="hint-item"><strong>Langkah ${i + 1}:</strong> ${h}</div>`).join("") : ""}
+            ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan <span class="zh">评分标准</span>:</strong><ul>${k.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderKesilapan() {
+        document.getElementById("panel-kesilapan").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Buku Kesilapan <span class="zh">错题本</span></h2>
+              <button class="btn danger sm" id="btn-clear-mistakes">Padam Semua <span class="zh">清空错题</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? `<p class="info-box">Syabas! Tiada soalan salah direkodkan buat masa ini.</p>`
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><span style="color:var(--primary-dark);"><strong>Jawapan tepat:</strong> ${m.correctAns}</span></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderPelekat() {
+        checkBadges();
+        document.getElementById("panel-pelekat").innerHTML = `
+          <div class="card">
+            <h2>Pelekat &amp; Pencapaian <span class="zh">贴纸</span></h2>
+            <p>Hari berturut-turut: <strong>${state.streak} hari</strong> • Soalan KBAT Selesai: <strong>${state.completedKbat.length} / 20</strong> • Jumlah Mata: <strong>${state.score}</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "unlocked" : "locked"}">
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="${ok ? "#0369a1" : "#94a3b8"}"/><text x="23" y="29" text-anchor="middle" font-size="20" fill="#fff">${ok ? "★" : "🔒"}</text></svg>
+                  <div style="margin-top:6px;"><strong>${b.name}</strong><br/><span class="zh">${b.zh}</span></div>
+                  <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTetapan() {
+        document.getElementById("panel-tetapan").innerHTML = `
+          <div class="card">
+            <h2>Tetapan <span class="zh">设置</span></h2>
+            <div class="toggle-row">
+              <div><strong>Papar Terjemahan 华语 [中文]</strong><br/><span style="font-size:13px; color:var(--muted);">Tunjukkan istilah dwibahasa dan pembayang.</span></div>
+              <input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong></div>
+              <input type="checkbox" id="opt-auto-err" ${state.autoSaveMistakes ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Saiz Teks Besar <span class="zh">大字体</span></strong></div>
+              <input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} />
+            </div>
+            <div style="margin-top:18px;">
+              <button class="btn danger" id="btn-open-reset">Set Semula Semua Kemajuan <span class="zh">重置进度</span></button>
+            </div>
+          </div>
+        `;
+      }
+
+      function init() {
+        updateHUD();
+        renderRingkasan();
+        renderKuiz();
+        renderKbat();
+        renderKesilapan();
+        renderPelekat();
+        renderTetapan();
+
+        document.getElementById("nav-tabs").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "kbat-select") { kbatIndex = Number(e.target.value); renderKbat(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHUD(); }
+          if (e.target.id === "opt-auto-err") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHUD(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          const st = e.target.closest("[data-stress]");
+          if (st) {
+            const k = st.dataset.stress;
+            simStressors[k] = !simStressors[k];
+            renderRingkasan();
+            return;
+          }
+          const scBtn = e.target.closest("[data-scidx]");
+          if (scBtn) {
+            activeScenarioIdx = Number(scBtn.dataset.scidx);
+            scenarioFeedback = "";
+            renderRingkasan();
+            return;
+          }
+          if (e.target.id === "btn-check-sc") {
+            const sc = CRISIS_SCENARIOS[activeScenarioIdx];
+            const sVal = Number(document.getElementById("sel-short").value);
+            const lVal = Number(document.getElementById("sel-long").value);
+            const ok = (sVal === sc.shortAns && lVal === sc.longAns);
+            scenarioFeedback = (ok ? "<strong>✅ Cemerlang!</strong> " : "<strong>💡 Cuba lagi:</strong> ") + sc.exp;
+            renderRingkasan();
+            return;
+          }
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.sub === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-rand-5") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-qopt]");
+          if (qOpt) {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.qopt);
+            const correct = choice === q.ans;
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.opts[q.ans]);
+            state.quizResults[q.id] = { choice, correct };
+            saveState(); checkBadges(); updateHUD(); renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-check-classify") {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const selects = Array.from(document.querySelectorAll("[data-classify-idx]"));
+            const picks = selects.map((s) => s.value);
+            const correct = picks.every((p, i) => p === q.items[i].ans);
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.items.map((x) => `${x.label}: ${x.ans}`).join(", "));
+            state.quizResults[q.id] = { picks, correct };
+            saveState(); checkBadges(); updateHUD(); renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-q-prev" && quizCursor > 0) { quizCursor -= 1; renderKuiz(); }
+          if (e.target.id === "btn-q-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderKuiz(); }
+
+          if (e.target.id === "btn-kbat-hint") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatHintStep[k.n] = Math.min(k.hints.length, (kbatHintStep[k.n] || 0) + 1);
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-reset-hint") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatHintStep[k.n] = 0;
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-scheme") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatSchemeOpen[k.n] = !kbatSchemeOpen[k.n];
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-done") {
+            const k = KBAT_BANK[kbatIndex];
+            if (!state.completedKbat.includes(k.n)) {
+              state.completedKbat.push(k.n);
+              state.score += 10;
+              saveState(); checkBadges(); updateHUD();
+            }
+            renderKbat();
+          }
+          if (e.target.id === "btn-clear-mistakes") {
+            state.mistakes = [];
+            saveState(); updateHUD(); renderKesilapan();
+          }
+          if (e.target.id === "btn-open-reset") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "btn-cancel-reset") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "btn-confirm-reset") {
+            state = defaultState();
+            saveState();
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHUD(); renderRingkasan(); renderKuiz(); renderKbat(); renderKesilapan(); renderPelekat(); renderTetapan();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

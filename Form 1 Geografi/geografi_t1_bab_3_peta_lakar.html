@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bab 3: Peta Lakar (草图) • Geografi Tingkatan 1 KSSM</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --primary-soft: #f0fdfa;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --bg: #f4f7f6;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --radius: 14px;
+    --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+    --font-base: 16px;
+  }
+  body.text-large { --font-base: 18.5px; }
+  body.hide-zh .zh { display: none !important; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: var(--font-base);
+    line-height: 1.55;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 44px;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+    color: #fff;
+    padding: 14px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.14);
+  }
+  .header-top {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 1.32rem; font-weight: 800; letter-spacing: 0.2px; }
+  .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.92; }
+  .stats-bar { display: flex; gap: 8px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  /* 6-Tab Nav */
+  .nav-tabs {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.9);
+    padding: 10px 13px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 10px 10px 0 0;
+    white-space: nowrap;
+    transition: background 0.18s, color 0.18s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .tab-btn.active { background: var(--bg); color: var(--primary-dark); }
+  .tab-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 99px;
+    margin-left: 4px;
+  }
+  main { max-width: 1060px; margin: 18px auto 0; padding: 0 14px; }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .card h3 { margin: 14px 0 6px; font-size: 1.03rem; color: #0f172a; }
+  .zh { color: #0f766e; font-weight: 500; }
+  .zh-tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.85em;
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+  .note-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 820px) { .note-grid { grid-template-columns: 1fr; } }
+  .key-box {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .warn-box {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .svg-wrap {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  /* Symbol grid */
+  .sym-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .sym-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .sym-card svg { display: block; margin: 0 auto 6px; }
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #b45309; }
+  .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-soft); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 8px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  /* Pills */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  /* Widgets */
+  .widget-box {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    border: 2px solid #99f6e4;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .widget-title {
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .widget-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  select, input[type="text"] {
+    font-size: 0.94rem;
+    padding: 8px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .clf-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    margin-bottom: 7px;
+    font-size: 0.9rem;
+  }
+  .clf-item.ok { border-color: var(--success); background: var(--success-light); }
+  .clf-item.bad { border-color: var(--danger); background: var(--danger-light); }
+  /* Quiz */
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 0.85rem; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; }
+  .badge-teal { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-amber { background: var(--accent-light); color: #92400e; }
+  .badge-red { background: var(--danger-light); color: #991b1b; }
+  .badge-green { background: var(--success-light); color: #166534; }
+  .options-list { display: grid; gap: 9px; margin: 14px 0; }
+  .opt-btn {
+    text-align: left;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: all 0.14s;
+    color: var(--text);
+    width: 100%;
+    font-family: inherit;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+  .opt-key {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+  .opt-btn.correct .opt-key { background: var(--success); color: #fff; }
+  .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; }
+  .feedback-box { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; }
+  .feedback-ok { background: var(--success-light); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--danger-light); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .hint-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 13px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: #1e3a8a;
+  }
+  .match-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    margin-bottom: 8px;
+  }
+  .seq-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .seq-btns { display: flex; gap: 4px; }
+  .seq-btns button { border: 1px solid #94a3b8; background: #fff; border-radius: 6px; padding: 4px 9px; font-weight: 800; cursor: pointer; }
+  .subq-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .subq-box textarea {
+    width: 100%;
+    min-height: 60px;
+    margin-top: 7px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.93rem;
+    resize: vertical;
+  }
+  .scheme-box { background: #fefce8; border: 1.5px solid #fde047; border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+  .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #14b8a6); width: 0%; transition: width 0.25s ease; }
+  .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+  .badge-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px; text-align: center; }
+  .badge-card.unlocked { border-color: #14b8a6; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
+  .badge-card.locked { opacity: 0.52; filter: grayscale(0.85); }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
+  .switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 99px; transition: 0.2s; }
+  .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(22px); }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop.show { display: flex; }
+  .modal-card { background: #fff; border-radius: 16px; padding: 22px; max-width: 400px; width: 100%; box-shadow: 0 18px 40px rgba(0,0,0,0.22); text-align: center; }
+  .table-compact { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  .table-compact th, .table-compact td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+  .table-compact th { background: var(--primary-soft); color: var(--primary-dark); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>Bab 3: Peta Lakar <span class="zh">(草图)</span></h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa <span class="zh">双语互动复习</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">0</span> <span class="zh">连续天数</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">分数</span></div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Navigasi Utama">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh">(错题本)</span> <span class="tab-badge" id="mistake-count">0</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: RINGKASAN ==================== -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <!-- 3.1 Ciri-ciri Peta Lakar -->
+    <div class="card">
+      <h2>3.1 Ciri-ciri Peta Lakar <span class="zh">(草图的特征)</span></h2>
+      <div class="note-grid">
+        <div>
+          <p><strong>Definisi Peta Lakar <span class="zh">(草图定义)</span>:</strong> Gambaran permukaan bumi yang dilukis dari <strong>pandangan atas</strong> untuk mewakili sesuatu kawasan secara ringkas <strong>tanpa skala tepat</strong>.</p>
+          <h3>Lima Ciri Utama Peta Lakar <span class="zh">(草图的五大要素)</span></h3>
+          <ol>
+            <li><strong>Tajuk</strong> <span class="zh-tag zh">标题</span> — Menerangkan kawasan peta lakar (diletakkan di bahagian atas).</li>
+            <li><strong>Pemidang</strong> <span class="zh-tag zh">图框</span> — Garisan bingkai yang mengelilingi peta lakar.</li>
+            <li><strong>Arah Mata Angin</strong> <span class="zh-tag zh">方向标</span> — Menunjukkan arah <strong>Utara (U)</strong> di penjuru atas.</li>
+            <li><strong>Simbol</strong> <span class="zh-tag zh">图例符号</span> — Lambang atau singkatan yang mewakili ciri sebenar di muka bumi.</li>
+            <li><strong>Petunjuk</strong> <span class="zh-tag zh">图例说明</span> — Menjelaskan maksud setiap simbol yang digunakan (biasanya di bahagian bawah/tepi).</li>
+          </ol>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 320 235" width="310" aria-label="Contoh Peta Lakar Berlabel 5 Ciri Utama">
+            <!-- Outer Pemidang -->
+            <rect x="14" y="28" width="292" height="196" fill="#f8fafc" stroke="#0f766e" stroke-width="3"/>
+            <!-- 1. Tajuk -->
+            <text x="160" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">① Peta Lakar Kampung Langsat (Tajuk)</text>
+            <!-- 2. Pemidang Label -->
+            <rect x="20" y="34" width="76" height="16" rx="3" fill="#0f766e"/>
+            <text x="58" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">② Pemidang</text>
+            <!-- 3. Arah Utara -->
+            <g transform="translate(274,40)">
+              <line x1="0" y1="28" x2="0" y2="4" stroke="#0f172a" stroke-width="2"/>
+              <polygon points="0,0 -5,10 5,10" fill="#0f172a"/>
+              <text x="0" y="-2" text-anchor="middle" font-size="9" font-weight="800">U</text>
+              <text x="-22" y="18" font-size="7.5" font-weight="700" fill="#b45309">③ Arah</text>
+            </g>
+            <!-- 4. Simbol inside map -->
+            <path d="M 30 95 Q 110 75 170 115 T 290 120" fill="none" stroke="#0284c7" stroke-width="5"/>
+            <line x1="30" y1="138" x2="290" y2="100" stroke="#334155" stroke-width="3"/>
+            <rect x="142" y="96" width="18" height="8" fill="#d97706"/>
+            <rect x="75" y="110" width="14" height="10" fill="#0f766e"/>
+            <text x="82" y="106" text-anchor="middle" font-size="8.5" font-weight="800">Sek.</text>
+            <rect x="195" y="65" width="44" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="217" y="80" text-anchor="middle" font-size="8" font-weight="700" fill="#166534">Hutan</text>
+            <text x="150" y="155" text-anchor="middle" font-size="8.5" font-weight="800" fill="#dc2626">④ Simbol dalam peta</text>
+            <!-- 5. Petunjuk -->
+            <rect x="22" y="168" width="276" height="48" rx="4" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+            <text x="32" y="182" font-size="9" font-weight="800" fill="#0f766e">⑤ Petunjuk (图例说明)</text>
+            <line x1="32" y1="194" x2="54" y2="194" stroke="#0284c7" stroke-width="3"/><text x="58" y="197" font-size="8">Sungai</text>
+            <line x1="100" y1="194" x2="122" y2="194" stroke="#334155" stroke-width="2.5"/><text x="126" y="197" font-size="8">Jalan raya</text>
+            <rect x="180" y="189" width="14" height="9" fill="#dcfce7" stroke="#16a34a"/><text x="198" y="197" font-size="8">Hutan</text>
+            <text x="32" y="210" font-size="8" font-weight="700">Sek. Sekolah</text>
+            <rect x="102" y="203" width="12" height="7" fill="#d97706"/><text x="118" y="210" font-size="8">Jambatan</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.2 Simbol-simbol -->
+    <div class="card">
+      <h2>3.2 Simbol-simbol dalam Peta Lakar <span class="zh">(草图中的符号)</span></h2>
+      <h3>1. Simbol Titik <span class="zh">(点状符号)</span></h3>
+      <div class="sym-grid">
+        <div class="sym-card"><svg width="32" height="28" viewBox="0 0 32 28"><path d="M8,22 L24,22 L24,14 L16,7 L8,14 Z" fill="#0f766e"/><circle cx="16" cy="5" r="2.2" fill="#0f766e"/></svg><strong>Masjid</strong><br><span class="zh">清真寺</span></div>
+        <div class="sym-card"><svg width="32" height="28" viewBox="0 0 32 28"><line x1="16" y1="4" x2="16" y2="24" stroke="#334155" stroke-width="3"/><line x1="8" y1="11" x2="24" y2="11" stroke="#334155" stroke-width="3"/></svg><strong>Gereja</strong><br><span class="zh">教堂</span></div>
+        <div class="sym-card"><svg width="32" height="28" viewBox="0 0 32 28"><rect x="7" y="12" width="18" height="10" fill="#dc2626"/><polygon points="4,12 16,4 28,12" fill="#991b1b"/></svg><strong>Tokong</strong><br><span class="zh">寺庙</span></div>
+        <div class="sym-card"><svg width="32" height="28" viewBox="0 0 32 28"><polygon points="16,4 26,22 6,22" fill="none" stroke="#0f766e" stroke-width="2.2"/><circle cx="16" cy="17" r="2.2" fill="#0f766e"/></svg><strong>Stesen Trigonometri</strong><br><span class="zh">三角测量站</span></div>
+      </div>
+
+      <h3>2. Simbol Garisan <span class="zh">(线状符号)</span></h3>
+      <div class="sym-grid">
+        <div class="sym-card"><svg width="54" height="22" viewBox="0 0 54 22"><line x1="2" y1="11" x2="52" y2="11" stroke="#1e293b" stroke-width="3.5"/></svg><strong>Jalan Raya</strong><br><span class="zh">公路</span></div>
+        <div class="sym-card"><svg width="54" height="22" viewBox="0 0 54 22"><line x1="2" y1="11" x2="52" y2="11" stroke="#334155" stroke-width="2"/><line x1="12" y1="6" x2="12" y2="16" stroke="#334155" stroke-width="2"/><line x1="27" y1="6" x2="27" y2="16" stroke="#334155" stroke-width="2"/><line x1="42" y1="6" x2="42" y2="16" stroke="#334155" stroke-width="2"/></svg><strong>Landasan Kereta Api</strong><br><span class="zh">铁路</span></div>
+        <div class="sym-card"><svg width="54" height="22" viewBox="0 0 54 22"><path d="M2,13 Q14,4 27,13 T52,10" fill="none" stroke="#0284c7" stroke-width="3.5"/></svg><strong>Sungai</strong><br><span class="zh">河流</span></div>
+        <div class="sym-card"><svg width="54" height="22" viewBox="0 0 54 22"><line x1="2" y1="11" x2="52" y2="11" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7,4"/></svg><strong>Sempadan</strong><br><span class="zh">州界/县界</span></div>
+      </div>
+
+      <h3>3. Simbol Kawasan <span class="zh">(面状符号)</span></h3>
+      <div class="sym-grid">
+        <div class="sym-card"><svg width="48" height="26" viewBox="0 0 48 26"><rect x="2" y="2" width="44" height="22" rx="3" fill="#bbf7d0" stroke="#16a34a"/><circle cx="14" cy="13" r="4" fill="#15803d"/><circle cx="26" cy="10" r="4" fill="#15803d"/><circle cx="35" cy="15" r="4" fill="#15803d"/></svg><strong>Hutan</strong><br><span class="zh">森林</span></div>
+        <div class="sym-card"><svg width="48" height="26" viewBox="0 0 48 26"><rect x="2" y="2" width="44" height="22" rx="3" fill="#fef08a" stroke="#ca8a04"/><line x1="12" y1="6" x2="12" y2="20" stroke="#a16207" stroke-width="1.5"/><line x1="24" y1="6" x2="24" y2="20" stroke="#a16207" stroke-width="1.5"/><line x1="36" y1="6" x2="36" y2="20" stroke="#a16207" stroke-width="1.5"/></svg><strong>Sawah Padi</strong><br><span class="zh">稻田</span></div>
+        <div class="sym-card"><svg width="48" height="26" viewBox="0 0 48 26"><rect x="2" y="2" width="44" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7"/><path d="M8,13 Q14,9 20,13 T32,13 T40,13" fill="none" stroke="#0284c7" stroke-width="1.5"/></svg><strong>Tasik</strong><br><span class="zh">湖泊</span></div>
+        <div class="sym-card"><svg width="48" height="26" viewBox="0 0 48 26"><rect x="2" y="2" width="44" height="22" rx="3" fill="#dcfce7" stroke="#0f766e"/><text x="24" y="17" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">≈≈</text></svg><strong>Paya Bakau</strong><br><span class="zh">红树林沼泽</span></div>
+      </div>
+
+      <h3>4. Singkatan Perkataan <span class="zh">(文字缩写)</span></h3>
+      <table class="table-compact">
+        <tr><th>Singkatan</th><th>Maksud (BM)</th><th>华语</th><th>Singkatan</th><th>Maksud (BM)</th><th>华语</th></tr>
+        <tr><td><strong>Sek.</strong></td><td>Sekolah</td><td>学校</td><td><strong>Kg.</strong></td><td>Kampung</td><td>乡村</td></tr>
+        <tr><td><strong>Hosp.</strong></td><td>Hospital</td><td>医院</td><td><strong>Tg.</strong></td><td>Tanjung</td><td>海角</td></tr>
+        <tr><td><strong>B.P.</strong></td><td>Balai Polis</td><td>警局</td><td><strong>P.</strong></td><td>Pulau</td><td>岛屿</td></tr>
+        <tr><td><strong>P.P.</strong></td><td>Pejabat Pos</td><td>邮局</td><td><strong>Sg.</strong></td><td>Sungai</td><td>河流</td></tr>
+        <tr><td><strong>Bt.</strong></td><td>Bukit</td><td>山丘</td><td><strong>G.</strong></td><td>Gunung</td><td>高山</td></tr>
+      </table>
+    </div>
+
+    <!-- 3.3 Pandang Darat Fizikal & Budaya + Widget 1 -->
+    <div class="card">
+      <h2>3.3 Pandang Darat Fizikal &amp; Pandang Darat Budaya <span class="zh">(自然景观与人文景观)</span></h2>
+      <div class="note-grid">
+        <div class="key-box">
+          <h3>Pandang Darat Fizikal <span class="zh">(自然景观 — ciri semula jadi)</span></h3>
+          <p>Sungai (河流), tasik (湖泊), hutan (森林), paya (沼泽), bukit (丘陵), gunung (高山), pantai (海滩), tanjung (海角), teluk (海湾), kontur (等高线).</p>
+        </div>
+        <div class="warn-box">
+          <h3>Pandang Darat Budaya <span class="zh">(人文景观 — ciri buatan manusia)</span></h3>
+          <p>Petempatan (聚落), jalan raya (公路), landasan kereta api (铁路), jambatan (桥梁), sekolah (学校), masjid (清真寺), kilang (工厂), tanaman getah/kelapa sawit/padi (农作物种植园).</p>
+        </div>
+      </div>
+      <p><strong>Hubung Kait <span class="zh">(相互关系)</span>:</strong> Tanah pamah/lembah sungai menggalakkan <em>petempatan &amp; sawah padi</em>; kawasan beralun sesuai untuk <em>getah &amp; kelapa sawit</em>; pinggir laut sesuai untuk <em>pelabuhan &amp; perikanan</em>.</p>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-title">🗺️ Widget Interaktif 1: Peta Lakar &amp; Pengelas Simbol Interaktif <span class="zh">(草图与符号分类模拟器)</span></div>
+        <div class="widget-controls">
+          <label><input type="checkbox" id="w1-tajuk" checked> Tajuk (标题)</label>
+          <label><input type="checkbox" id="w1-pemidang" checked> Pemidang (图框)</label>
+          <label><input type="checkbox" id="w1-utara" checked> Arah Utara (方向标)</label>
+          <label><input type="checkbox" id="w1-petunjuk" checked> Petunjuk (图例说明)</label>
+        </div>
+        <div class="svg-wrap">
+          <svg id="w1-map" viewBox="0 0 380 220" width="370"></svg>
+          <div id="w1-tooltip" style="margin-top:8px;font-weight:700;color:var(--primary-dark);min-height:22px;">Klik mana-mana simbol di peta untuk melihat penerangan.</div>
+        </div>
+        <h3 style="margin-top:16px;">Bahagian B: Pengelas 16 Simbol &amp; Singkatan <span class="zh">(符号与景观分类练习)</span></h3>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin:0 0 8px;">Pilih Jenis Simbol (Titik / Garisan / Kawasan / Singkatan) dan Jenis Pandang Darat (Fizikal / Budaya) untuk setiap item.</p>
+        <div id="w1-clf-list"></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="w1-clf-check">Semak Semua (16) <span class="zh">检查</span></button>
+          <span id="w1-clf-score" style="font-weight:800;color:var(--primary-dark);"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.4 Langkah Melukis + Widget 2 -->
+    <div class="card">
+      <h2>3.4 Langkah-langkah Melukis Peta Lakar <span class="zh">(绘制草图的步骤)</span></h2>
+      <ol>
+        <li>Tulis <strong>tajuk</strong> peta lakar di bahagian atas dan lukis <strong>pemidang</strong>. <span class="zh">(在顶部写标题并画出图框。)</span></li>
+        <li>Lukis <strong>arah mata angin (Utara)</strong> di bahagian penjuru atas. <span class="zh">(在右上角画出方向标。)</span></li>
+        <li>Pilih <strong>simbol dan singkatan perkataan</strong> yang sesuai untuk mewakili ciri fizikal dan budaya. <span class="zh">(选择合适的符号与缩写。)</span></li>
+        <li>Lukis <strong>ciri-ciri geografi</strong> mengikut kedudukan sebenar di kawasan kajian. <span class="zh">(按实际位置绘制地理特征。)</span></li>
+        <li>Lengkapkan <strong>petunjuk</strong> di bahagian bawah/tepi peta lakar. <span class="zh">(在底部或侧边完成图例说明。)</span></li>
+      </ol>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-title">✏️ Widget Interaktif 2: Pembina Peta Lakar Langkah demi Langkah <span class="zh">(草图绘制步骤模拟器)</span></div>
+        <div class="widget-controls" id="w2-palette">
+          <button class="btn btn-sm btn-outline" data-el="tajuk">+ Tajuk (标题)</button>
+          <button class="btn btn-sm btn-outline" data-el="pemidang">+ Pemidang (图框)</button>
+          <button class="btn btn-sm btn-outline" data-el="utara">+ Arah Utara (方向标)</button>
+          <button class="btn btn-sm btn-outline" data-el="sungai">+ Sungai (河流)</button>
+          <button class="btn btn-sm btn-outline" data-el="padi">+ Sawah Padi (稻田)</button>
+          <button class="btn btn-sm btn-outline" data-el="jalan">+ Jalan Raya (公路)</button>
+          <button class="btn btn-sm btn-outline" data-el="jambatan">+ Jambatan (桥梁)</button>
+          <button class="btn btn-sm btn-outline" data-el="petempatan">+ Petempatan (聚落)</button>
+          <button class="btn btn-sm btn-outline" data-el="masjid">+ Masjid (清真寺)</button>
+          <button class="btn btn-sm btn-outline" data-el="petunjuk">+ Petunjuk (图例)</button>
+        </div>
+        <div class="svg-wrap">
+          <svg id="w2-canvas" viewBox="0 0 380 230" width="370"></svg>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn btn-sm btn-primary" id="w2-validate">✅ Semak Peta Lakar <span class="zh">(检查草图)</span></button>
+          <button class="btn btn-sm btn-outline" id="w2-reset">↺ Kosongkan Kanvas</button>
+        </div>
+        <div id="w2-result" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MOD KUIZ ==================== -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="q-meta">
+        <strong style="font-size:1.1rem;color:var(--primary-dark);">Mod Kuiz <span class="zh">(测验模式 — 40 题)</span></strong>
+        <button class="btn btn-sm btn-accent" id="btn-random-5">🎲 Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+      </div>
+      <div class="filter-bar" id="quiz-filters">
+        <button class="pill active" data-filter="all">Semua (40)</button>
+        <button class="pill" data-filter="3.1">3.1 Ciri Peta Lakar</button>
+        <button class="pill" data-filter="3.2">3.2 Simbol &amp; Singkatan</button>
+        <button class="pill" data-filter="3.3">3.3 Pandang Darat Fizikal &amp; Budaya</button>
+        <button class="pill" data-filter="3.4">3.4 Langkah Melukis Peta</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;color:var(--text-muted);">
+        <span id="quiz-progress-text">Soalan 1 daripada 40</span>
+        <span id="quiz-session-score">Betul Sesi Ini: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: SOALAN SUBJEKTIF / KBAT ==================== -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <h2 style="border-bottom:none;padding-bottom:0;margin-bottom:8px;">Soalan Subjektif / KBAT <span class="zh">(应用题 — 20 题)</span></h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">Nisbah KSSM 5:3:2 (10 Rendah, 6 Sederhana, 4 Tinggi/KBAT). Gunakan pembayang langkah demi langkah sebelum menyemak skema pemarkahan.</p>
+      <div class="filter-bar" id="subj-filters">
+        <button class="pill active" data-sfilter="all">Semua (20)</button>
+        <button class="pill" data-sfilter="Rendah">Rendah (10)</button>
+        <button class="pill" data-sfilter="Sederhana">Sederhana (6)</button>
+        <button class="pill" data-sfilter="Tinggi">Tinggi / KBAT (4)</button>
+      </div>
+      <div id="subj-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: BUKU KESILAPAN ==================== -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="q-meta">
+        <h2 style="margin:0;border:none;padding:0;">Buku Kesilapan <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-sm btn-danger" id="btn-clear-mistakes">🗑 Padam Semua <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: PELEKAT & PENCAPAIAN ==================== -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh">(贴纸与成就)</span></h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">Kekalkan <strong>Streak (连续天数)</strong> dan kumpul skor untuk membuka semua lencana geografi!</p>
+      <div class="badges-grid" id="badges-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: TETAPAN ==================== -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Papar Terjemahan 华语 [中文]</strong><br><span style="font-size:0.85rem;color:var(--text-muted);">Tunjukkan atau sembunyikan terjemahan Bahasa Cina pada nota dan soalan.</span></div>
+        <label class="switch"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><br><span style="font-size:0.85rem;color:var(--text-muted);">Rekod soalan yang dijawab salah untuk ulang kaji semula.</span></div>
+        <label class="switch"><input type="checkbox" id="set-auto-mistake" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Saiz Teks <span class="zh">(字体大小)</span></strong><br><span style="font-size:0.85rem;color:var(--text-muted);">Pilih saiz tulisan yang selesa untuk telefon atau iPad.</span></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm btn-outline" id="btn-font-normal">Biasa</button>
+          <button class="btn btn-sm btn-outline" id="btn-font-large">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong>Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></strong><br><span style="font-size:0.85rem;color:var(--text-muted);">Padam skor, streak, lencana, dan buku kesilapan daripada peranti ini.</span></div>
+        <button class="btn btn-sm btn-danger" id="btn-reset-all">Set Semula</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal">
+  <div class="modal-card">
+    <h3 style="margin-top:0;color:var(--danger);">Set Semula Semua Kemajuan?</h3>
+    <p style="font-size:0.93rem;color:var(--text-muted);">Semua skor, streak, pelekat, dan buku kesilapan akan dipadam secara kekal. <span class="zh">(此操作无法撤销。)</span></p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
+      <button class="btn btn-outline" id="modal-cancel">Batal <span class="zh">取消</span></button>
+      <button class="btn btn-danger" id="modal-confirm">Ya, Padam <span class="zh">确认重置</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== STATE ====================
+const STORAGE_KEY = 'geo_t1_bab3_petalakar_v1';
+let state = {
+  score: 0, streak: 1, lastDate: new Date().toISOString().slice(0,10),
+  answeredIds: {}, correctCount: 0, mistakes: [], subjOpened: {},
+  settings: { showZh: true, autoMistake: true, textSize: 'normal' }
+};
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      state = Object.assign(state, p);
+      state.settings = Object.assign({ showZh:true, autoMistake:true, textSize:'normal' }, p.settings||{});
+    }
+    const today = new Date().toISOString().slice(0,10);
+    if (state.lastDate !== today) {
+      const diff = Math.round((new Date(today) - new Date(state.lastDate)) / 86400000);
+      state.streak = diff === 1 ? state.streak + 1 : 1;
+      state.lastDate = today; saveState();
+    }
+  } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeader();
+}
+function updateHeader() {
+  document.getElementById('hdr-streak').textContent = state.streak;
+  document.getElementById('hdr-score').textContent = state.score;
+  document.getElementById('mistake-count').textContent = state.mistakes.length;
+  document.body.classList.toggle('hide-zh', !state.settings.showZh);
+  document.body.classList.toggle('text-large', state.settings.textSize === 'large');
+  document.getElementById('set-zh').checked = state.settings.showZh;
+  document.getElementById('set-auto-mistake').checked = state.settings.autoMistake;
+  document.getElementById('btn-font-normal').className = 'btn btn-sm ' + (state.settings.textSize==='normal'?'btn-primary':'btn-outline');
+  document.getElementById('btn-font-large').className = 'btn btn-sm ' + (state.settings.textSize==='large'?'btn-primary':'btn-outline');
+}
+
+// ==================== WIDGET 1: MAP & CLASSIFIER ====================
+function renderW1Map() {
+  const showT = document.getElementById('w1-tajuk').checked;
+  const showP = document.getElementById('w1-pemidang').checked;
+  const showU = document.getElementById('w1-utara').checked;
+  const showL = document.getElementById('w1-petunjuk').checked;
+  const svg = document.getElementById('w1-map');
+  svg.innerHTML = `
+    ${showT ? `<text x="190" y="16" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Peta Lakar Kampung Sejati</text>` : ''}
+    ${showP ? `<rect x="14" y="24" width="352" height="184" fill="#f8fafc" stroke="#0f766e" stroke-width="2.5"/>` : `<rect x="14" y="24" width="352" height="184" fill="#f8fafc"/>`}
+    ${showU ? `<g transform="translate(344,34)"><line x1="0" y1="24" x2="0" y2="4" stroke="#0f172a" stroke-width="2"/><polygon points="0,0 -4,8 4,8" fill="#0f172a"/><text x="0" y="-2" text-anchor="middle" font-size="9" font-weight="800">U</text></g>` : ''}
+    <g style="cursor:pointer" onclick="w1Info('Sungai (河流) — Simbol Garisan • Pandang Darat Fizikal')"><path d="M 28 80 Q 115 62 190 95 T 350 105" fill="none" stroke="#0284c7" stroke-width="6"/></g>
+    <g style="cursor:pointer" onclick="w1Info('Jalan raya (公路) — Simbol Garisan • Pandang Darat Budaya')"><line x1="28" y1="125" x2="350" y2="85" stroke="#334155" stroke-width="3.5"/></g>
+    <g style="cursor:pointer" onclick="w1Info('Jambatan (桥梁) — Simbol Titik/Garisan • Pandang Darat Budaya')"><rect x="180" y="96" width="22" height="10" fill="#d97706"/></g>
+    <g style="cursor:pointer" onclick="w1Info('Sawah padi (稻田) — Simbol Kawasan • Pandang Darat Budaya')"><rect x="34" y="102" width="66" height="44" rx="4" fill="#fef08a" stroke="#ca8a04"/><text x="67" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#854d0e">Sawah</text></g>
+    <g style="cursor:pointer" onclick="w1Info('Hutan (森林) — Simbol Kawasan • Pandang Darat Fizikal')"><rect x="242" y="40" width="70" height="36" rx="4" fill="#bbf7d0" stroke="#16a34a"/><text x="277" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">Hutan</text></g>
+    <g style="cursor:pointer" onclick="w1Info('Masjid (清真寺) — Simbol Titik • Pandang Darat Budaya')"><rect x="128" y="120" width="18" height="14" fill="#0f766e"/><text x="137" y="145" text-anchor="middle" font-size="8.5" font-weight="700">Masjid</text></g>
+    <g style="cursor:pointer" onclick="w1Info('Sekolah (Sek. 学校) — Singkatan Perkataan • Pandang Darat Budaya')"><rect x="218" y="120" width="20" height="12" fill="#475569"/><text x="228" y="144" text-anchor="middle" font-size="8.5" font-weight="800">Sek.</text></g>
+    ${showL ? `<rect x="24" y="160" width="332" height="40" rx="4" fill="#fff" stroke="#64748b"/><text x="34" y="176" font-size="8.5" font-weight="800" fill="#0f766e">Petunjuk:</text><text x="34" y="191" font-size="8">━━ Jalan raya  ≈≈ Sungai  ■ Masjid  Sek. Sekolah  [Kuning] Sawah padi  [Hijau] Hutan</text>` : ''}
+  `;
+}
+window.w1Info = function(msg) { document.getElementById('w1-tooltip').textContent = 'ℹ️ ' + msg; };
+['w1-tajuk','w1-pemidang','w1-utara','w1-petunjuk'].forEach(id => document.getElementById(id).addEventListener('change', renderW1Map));
+
+const CLF_ITEMS = [
+  { name:'Masjid (清真寺)', sym:'Titik', land:'Budaya' },
+  { name:'Gereja (教堂)', sym:'Titik', land:'Budaya' },
+  { name:'Tokong (寺庙)', sym:'Titik', land:'Budaya' },
+  { name:'Stesen trigonometri (三角测量站)', sym:'Titik', land:'Fizikal' },
+  { name:'Jalan raya (公路)', sym:'Garisan', land:'Budaya' },
+  { name:'Landasan kereta api (铁路)', sym:'Garisan', land:'Budaya' },
+  { name:'Sungai (河流)', sym:'Garisan', land:'Fizikal' },
+  { name:'Sempadan negeri (州界)', sym:'Garisan', land:'Budaya' },
+  { name:'Hutan (森林)', sym:'Kawasan', land:'Fizikal' },
+  { name:'Paya bakau (红树林沼泽)', sym:'Kawasan', land:'Fizikal' },
+  { name:'Sawah padi (稻田)', sym:'Kawasan', land:'Budaya' },
+  { name:'Tasik (湖泊)', sym:'Kawasan', land:'Fizikal' },
+  { name:'Sek. (Sekolah 学校)', sym:'Singkatan', land:'Budaya' },
+  { name:'B.P. (Balai Polis 警局)', sym:'Singkatan', land:'Budaya' },
+  { name:'Sg. (Sungai 河流)', sym:'Singkatan', land:'Fizikal' },
+  { name:'Bt. (Bukit 山丘)', sym:'Singkatan', land:'Fizikal' }
+];
+function renderClf() {
+  document.getElementById('w1-clf-list').innerHTML = CLF_ITEMS.map((it,i) => `
+    <div class="clf-item" id="clf-row-${i}">
+      <strong>${i+1}. ${it.name}</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <select id="clf-sym-${i}">
+          <option value="">Jenis Simbol...</option>
+          <option value="Titik">Titik (点状)</option>
+          <option value="Garisan">Garisan (线状)</option>
+          <option value="Kawasan">Kawasan (面状)</option>
+          <option value="Singkatan">Singkatan (缩写)</option>
+        </select>
+        <select id="clf-land-${i}">
+          <option value="">Pandang Darat...</option>
+          <option value="Fizikal">Fizikal (自然)</option>
+          <option value="Budaya">Budaya (人文)</option>
+        </select>
+      </div>
+    </div>`).join('');
+}
+document.getElementById('w1-clf-check').addEventListener('click', () => {
+  let okCount = 0;
+  CLF_ITEMS.forEach((it,i) => {
+    const s = document.getElementById('clf-sym-'+i).value;
+    const l = document.getElementById('clf-land-'+i).value;
+    const row = document.getElementById('clf-row-'+i);
+    const ok = (s === it.sym && l === it.land);
+    row.className = 'clf-item ' + (ok ? 'ok' : 'bad');
+    if (ok) okCount++;
+  });
+  document.getElementById('w1-clf-score').textContent = `Skor Pengelas: ${okCount} / 16`;
+});
+
+// ==================== WIDGET 2: PETA LAKAR BUILDER ====================
+const w2Added = new Set();
+function renderW2Canvas() {
+  const svg = document.getElementById('w2-canvas');
+  svg.innerHTML = `
+    <rect x="0" y="0" width="380" height="230" fill="#fff"/>
+    ${w2Added.has('pemidang') ? `<rect x="14" y="24" width="352" height="192" fill="#f8fafc" stroke="#0f766e" stroke-width="3"/>` : `<rect x="14" y="24" width="352" height="192" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4,4"/>`}
+    ${w2Added.has('tajuk') ? `<text x="190" y="16" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Peta Lakar Kawasan Kajian</text>` : ''}
+    ${w2Added.has('utara') ? `<g transform="translate(344,34)"><line x1="0" y1="24" x2="0" y2="4" stroke="#0f172a" stroke-width="2"/><polygon points="0,0 -4,8 4,8" fill="#0f172a"/><text x="0" y="-2" text-anchor="middle" font-size="9" font-weight="800">U</text></g>` : ''}
+    ${w2Added.has('sungai') ? `<path d="M 28 70 Q 120 55 190 95 T 350 110" fill="none" stroke="#0284c7" stroke-width="6"/>` : ''}
+    ${w2Added.has('padi') ? `<rect x="34" y="106" width="76" height="44" rx="4" fill="#fef08a" stroke="#ca8a04"/><text x="72" y="131" text-anchor="middle" font-size="9" font-weight="700" fill="#854d0e">Sawah padi</text>` : ''}
+    ${w2Added.has('jalan') ? `<line x1="28" y1="126" x2="350" y2="85" stroke="#334155" stroke-width="3.5"/>` : ''}
+    ${w2Added.has('jambatan') ? `<rect x="180" y="96" width="24" height="10" fill="#d97706"/>` : ''}
+    ${w2Added.has('petempatan') ? `<rect x="245" y="112" width="14" height="10" fill="#0f766e"/><rect x="264" y="116" width="14" height="10" fill="#0f766e"/><text x="262" y="139" text-anchor="middle" font-size="8.5" font-weight="700">Petempatan</text>` : ''}
+    ${w2Added.has('masjid') ? `<path d="M138,130 L156,130 L156,120 L147,112 L138,120 Z" fill="#0f766e"/><text x="147" y="142" text-anchor="middle" font-size="8.5" font-weight="700">Masjid</text>` : ''}
+    ${w2Added.has('petunjuk') ? `<rect x="24" y="166" width="332" height="42" rx="4" fill="#fff" stroke="#64748b"/><text x="34" y="182" font-size="8.5" font-weight="800" fill="#0f766e">Petunjuk (图例说明)</text><text x="34" y="196" font-size="8">━━ Jalan  ≈≈ Sungai  ■ Masjid/Petempatan  [Kuning] Sawah  ■ Jambatan</text>` : ''}
+  `;
+}
+document.querySelectorAll('#w2-palette button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = btn.dataset.el;
+    if (w2Added.has(el)) { w2Added.delete(el); btn.className = 'btn btn-sm btn-outline'; }
+    else { w2Added.add(el); btn.className = 'btn btn-sm btn-primary'; }
+    renderW2Canvas();
+  });
+});
+document.getElementById('w2-reset').addEventListener('click', () => {
+  w2Added.clear();
+  document.querySelectorAll('#w2-palette button').forEach(b => b.className = 'btn btn-sm btn-outline');
+  renderW2Canvas();
+  document.getElementById('w2-result').innerHTML = '';
+});
+document.getElementById('w2-validate').addEventListener('click', () => {
+  const req = ['tajuk','pemidang','utara','petunjuk'];
+  const missing = req.filter(r => !w2Added.has(r));
+  const res = document.getElementById('w2-result');
+  const hasSymbols = ['sungai','padi','jalan','jambatan','petempatan','masjid'].some(s => w2Added.has(s));
+  if (!missing.length && hasSymbols) {
+    res.innerHTML = `<div class="feedback-box feedback-ok">✅ Tahniah! Peta lakar anda lengkap dengan semua 5 ciri utama.</div>`;
+  } else {
+    const msgs = [];
+    if (missing.length) msgs.push('Ciri wajib tertinggal: <strong>' + missing.join(', ') + '</strong>');
+    if (!hasSymbols) msgs.push('Sila tambah sekurang-kurangnya satu <strong>simbol</strong> fizikal atau budaya.');
+    res.innerHTML = `<div class="feedback-box feedback-err">❌ ${msgs.join(' | ')}</div>`;
+  }
+});
+
+// ==================== SVG HELPERS FOR QUIZ/SUBJ ====================
+function svgIncompleteMap(missing) {
+  return `<svg viewBox="0 0 280 175" width="265">
+    ${missing!=='tajuk' ? `<text x="140" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Peta Lakar Kg. Damai</text>` : ''}
+    ${missing!=='pemidang' ? `<rect x="12" y="20" width="256" height="146" fill="#f8fafc" stroke="#0f766e" stroke-width="2.2"/>` : `<rect x="12" y="20" width="256" height="146" fill="#f8fafc"/>`}
+    ${missing!=='utara' ? `<g transform="translate(248,30)"><line x1="0" y1="20" x2="0" y2="3" stroke="#0f172a" stroke-width="2"/><polygon points="0,0 -4,7 4,7" fill="#0f172a"/><text x="0" y="-2" text-anchor="middle" font-size="8" font-weight="800">U</text></g>` : ''}
+    <path d="M 24 65 Q 100 50 160 80 T 255 85" fill="none" stroke="#0284c7" stroke-width="4"/>
+    <line x1="24" y1="100" x2="255" y2="70" stroke="#334155" stroke-width="2.5"/>
+    <rect x="60" y="88" width="12" height="9" fill="#0f766e"/><text x="66" y="106" text-anchor="middle" font-size="7.5" font-weight="700">Sek.</text>
+    ${missing!=='petunjuk' ? `<rect x="20" y="128" width="240" height="30" rx="3" fill="#fff" stroke="#64748b"/><text x="28" y="146" font-size="7.5" font-weight="700">Petunjuk: ━ Jalan ≈ Sungai Sek. Sekolah</text>` : ''}
+  </svg>`;
+}
+
+// ==================== 40 QUIZ QUESTIONS (25 OAP + 15 OPB) ====================
+const QUIZ_QUESTIONS = [
+  // 3.1 Ciri Peta Lakar (10: 6 OAP + 4 OPB)
+  { id:'q1', sub:'3.1', type:'OAP', q:'Apakah maksud peta lakar?', zh:'什么是草图 (Peta Lakar)？', opts:['Peta yang mempunyai skala yang sangat tepat','Gambaran permukaan bumi dari pandangan atas secara ringkas tanpa skala tepat','Gambar foto yang diambil dari tepi jalan','Jadual suhu dan hujan tahunan'], ans:1, hints:['Peta lakar dilukis dari pandangan atas tanpa skala tepat.'] },
+  { id:'q2', sub:'3.1', type:'OAP', q:'Berdasarkan rajah, ciri peta lakar manakah yang TERTINGGAL?', zh:'根据图示，缺少了哪一项草图要素？', opts:['Tajuk (标题)','Pemidang (图框)','Arah Mata Angin (方向标)','Petunjuk (图例说明)'], ans:2, hints:['Perhatikan penjuru kanan atas peta lakar.'], svg:svgIncompleteMap('utara') },
+  { id:'q3', sub:'3.1', type:'OAP', q:'Berdasarkan rajah, apakah ciri yang tiada di bahagian bawah peta lakar ini?', zh:'根据图示，草图底部缺少了什么要素？', opts:['Tajuk','Pemidang','Arah Utara','Petunjuk (图例说明)'], ans:3, hints:['Kotak keterangan simbol di bahagian bawah tiada.'], svg:svgIncompleteMap('petunjuk') },
+  { id:'q4', sub:'3.1', type:'OAP', q:'Fungsi utama pemidang (图框) pada peta lakar ialah...', zh:'图框 (Pemidang) 的主要功能是？', opts:['Menunjukkan arah mata angin','Menjadi garisan bingkai yang mengelilingi peta lakar','Menerangkan maksud simbol','Menggantikan jalan raya'], ans:1, hints:['Pemidang ialah bingkai luar peta.'] },
+  { id:'q5', sub:'3.1', type:'OAP', q:'Arah mata angin pada peta lakar biasanya menunjukkan arah...', zh:'草图上的方向标通常指向哪一个方向？', opts:['Selatan (南)','Barat (西)','Utara (北)','Timur (东)'], ans:2, hints:['Huruf U sentiasa dilukis di bahagian atas.'] },
+  { id:'q6', sub:'3.1', type:'OAP', q:'Berdasarkan rajah, ciri yang hilang di bahagian atas peta lakar ialah...', zh:'图示草图上方缺少了哪一项要素？', opts:['Tajuk (标题)','Simbol','Arah Mata Angin','Pemidang'], ans:0, hints:['Nama kawasan peta lakar tiada di bahagian atas.'], svg:svgIncompleteMap('tajuk') },
+  { id:'q7', sub:'3.1', type:'TF', q:'Penyataan: Peta lakar mesti dilukis menggunakan skala yang tepat seperti peta topografi.', zh:'判断：草图必须像地形图一样使用精确比例尺绘制。', ans:false, hints:['Peta lakar dilukis secara ringkas tanpa skala tepat.'] },
+  { id:'q8', sub:'3.1', type:'TF', q:'Penyataan: Petunjuk berfungsi untuk menerangkan maksud simbol dalam peta lakar.', zh:'判断：图例说明 (Petunjuk) 用于解释草图中的符号含义。', ans:true, hints:['Tanpa petunjuk, pembaca tidak memahami maksud simbol.'] },
+  { id:'q9', sub:'3.1', type:'MATCH', q:'Padankan ciri peta lakar dengan fungsinya.', zh:'将草图要素与其功能配对。', pairs:[{l:'Tajuk (标题)',r:'Menyatakan kawasan peta'},{l:'Pemidang (图框)',r:'Bingkai mengelilingi peta'},{l:'Arah Mata Angin',r:'Menunjukkan arah Utara'},{l:'Petunjuk (图例)',r:'Menerangkan maksud simbol'}], hints:['Setiap satu daripada 5 ciri ada peranan khusus.'] },
+  { id:'q10', sub:'3.1', type:'FILL', q:'Isi tempat kosong: Garisan bingkai yang mengelilingi peta lakar dipanggil _____.', zh:'填空：围绕草图的外框线称为 _____。', ans:'pemidang', hints:['Bermula dengan huruf P.'] },
+
+  // 3.2 Simbol & Singkatan (12: 7 OAP + 5 OPB)
+  { id:'q11', sub:'3.2', type:'OAP', q:'Simbol masjid, gereja, dan stesen trigonometri tergolong dalam...', zh:'清真寺、教堂和三角测量站属于哪类符号？', opts:['Simbol titik (点状符号)','Simbol garisan (线状符号)','Simbol kawasan (面状符号)','Singkatan perkataan'], ans:0, hints:['Ia mewakili tapak atau objek tertentu pada satu titik.'] },
+  { id:'q12', sub:'3.2', type:'OAP', q:'Apakah maksud singkatan perkataan "B.P." dalam peta lakar?', zh:'草图中的缩写“B.P.”代表什么？', opts:['Balai Bomba','Balai Polis (警局)','Bank Pusat','Bukit Tinggi'], ans:1, hints:['B = Balai, P = Polis.'] },
+  { id:'q13', sub:'3.2', type:'OAP', q:'Singkatan perkataan "Tg." merujuk kepada ciri geografi...', zh:'缩写“Tg.”代表哪一种地理特征？', opts:['Taman','Tasik','Tanjung (海角)','Tokong'], ans:2, hints:['Ia merupakan ciri pinggir laut.'] },
+  { id:'q14', sub:'3.2', type:'OAP', q:'Manakah antara berikut diwakili oleh SIMBOL GARISAN?', zh:'以下哪项使用线状符号表示？', opts:['Hutan dan tasik','Jalan raya dan sungai','Masjid dan sekolah','Sawah padi'], ans:1, hints:['Ciri yang memanjang diwakili oleh garisan.'] },
+  { id:'q15', sub:'3.2', type:'OAP', q:'Singkatan "P.P." pada peta lakar bermaksud...', zh:'缩写“P.P.”代表什么？', opts:['Pulau Pinang','Pejabat Pos (邮局)','Padang Pasir','Paya Bakau'], ans:1, hints:['P = Pejabat, P = Pos.'] },
+  { id:'q16', sub:'3.2', type:'OAP', q:'Singkatan "Bt." dan "G." masing-masing merujuk kepada...', zh:'缩写“Bt.”和“G.”分别代表？', opts:['Batu dan Gua','Bukit (山丘) dan Gunung (高山)','Bandar dan Gereja','Benteng dan Gerai'], ans:1, hints:['Kedua-duanya ialah bentuk muka bumi tanah tinggi.'] },
+  { id:'q17', sub:'3.2', type:'OAP', q:'Sawah padi, hutan, dan paya bakau diwakili oleh...', zh:'稻田、森林和红树林沼泽使用什么符号？', opts:['Simbol titik','Simbol garisan','Simbol kawasan (面状符号)','Singkatan'], ans:2, hints:['Ia meliputi keluasan ruang tertentu.'] },
+  { id:'q18', sub:'3.2', type:'MATCH', q:'Padankan singkatan perkataan dengan maksud yang tepat.', zh:'将缩写与正确含义配对。', pairs:[{l:'Sek.',r:'Sekolah'},{l:'Hosp.',r:'Hospital'},{l:'Sg.',r:'Sungai'},{l:'Kg.',r:'Kampung'}], hints:['Setiap singkatan menggunakan huruf awal perkataan Melayu.'] },
+  { id:'q19', sub:'3.2', type:'TF', q:'Penyataan: Landasan kereta api diwakili oleh simbol garisan.', zh:'判断：铁路使用线状符号表示。', ans:true, hints:['Landasan berbentuk garis memanjang.'] },
+  { id:'q20', sub:'3.2', type:'TF', q:'Penyataan: Singkatan "P." merujuk kepada Parit.', zh:'判断：缩写“P.”代表沟渠 (Parit)。', ans:false, hints:['"P." merujuk kepada Pulau (岛屿); Parit ialah "Pt.".'] },
+  { id:'q21', sub:'3.2', type:'FILL', q:'Isi tempat kosong: Singkatan perkataan bagi Sungai ialah _____.', zh:'填空：河流 (Sungai) 的缩写是 _____。', ans:'Sg.', hints:['Dua huruf diikuti titik: S_.'] },
+  { id:'q22', sub:'3.2', type:'MATCH', q:'Padankan ciri dengan jenis simbolnya.', zh:'将特征与其符号类型配对。', pairs:[{l:'Masjid',r:'Simbol Titik'},{l:'Sungai',r:'Simbol Garisan'},{l:'Hutan',r:'Simbol Kawasan'},{l:'B.P.',r:'Singkatan'}], hints:['Perhatikan bentuk ciri tersebut di atas peta.'] },
+
+  // 3.3 Pandang Darat Fizikal & Budaya (10: 7 OAP + 3 OPB)
+  { id:'q23', sub:'3.3', type:'OAP', q:'Antara berikut, yang manakah merupakan pandang darat FIZIKAL?', zh:'以下哪项属于自然景观 (Pandang Darat Fizikal)？', opts:['Jalan raya','Sungai (河流)','Kilang','Masjid'], ans:1, hints:['Ciri fizikal ialah ciri semula jadi bukan buatan manusia.'] },
+  { id:'q24', sub:'3.3', type:'OAP', q:'Manakah antara berikut merupakan pandang darat BUDAYA?', zh:'以下哪项属于人文景观 (Pandang Darat Budaya)？', opts:['Bukit','Hutan','Paya bakau','Jambatan (桥梁)'], ans:3, hints:['Ciri budaya dibina oleh manusia.'] },
+  { id:'q25', sub:'3.3', type:'OAP', q:'Kawasan tanah pamah dan lembah sungai yang subur paling sesuai untuk...', zh:'平坦肥沃的河谷平原最适合什么活动？', opts:['Pelabuhan antarabangsa','Petempatan dan sawah padi','Aktiviti mendaki gunung','Pembinaan stesen trigonometri'], ans:1, hints:['Tanah rata memudahkan pembinaan rumah dan penanaman padi.'] },
+  { id:'q26', sub:'3.3', type:'OAP', q:'Tanaman getah dan kelapa sawit biasanya diusahakan di kawasan...', zh:'橡胶和油棕通常种植在什么地形？', opts:['Puncak gunung tinggi','Kawasan tanah beralun (波状丘陵)','Dalam tasik','Tengah laut'], ans:1, hints:['Getah dan kelapa sawit memerlukan saliran baik di tanah beralun.'] },
+  { id:'q27', sub:'3.3', type:'OAP', q:'Garisan kontur (等高线) pada peta lakar mewakili pandang darat...', zh:'草图上的等高线代表哪类景观？', opts:['Budaya','Fizikal (自然景观)','Ekonomi','Pengangkutan'], ans:1, hints:['Kontur menunjukkan ketinggian dan bentuk muka bumi semula jadi.'] },
+  { id:'q28', sub:'3.3', type:'OAP', q:'Aktiviti ekonomi utama di kawasan pinggir laut yang berteluk ialah...', zh:'有海湾的沿海地区主要经济活动是？', opts:['Penanaman padi','Perikanan dan pelabuhan (渔业与港口)','Pembalakan hutan','Tanaman getah'], ans:1, hints:['Kawasan laut cetek dan terlindung sesuai untuk kapal dan bot nelayan.'] },
+  { id:'q29', sub:'3.3', type:'OAP', q:'Tanaman getah, kelapa sawit, dan sawah padi dikelaskan sebagai pandang darat budaya kerana...', zh:'橡胶、油棕和稻田被归类为人文景观是因为？', opts:['Tumbuh liar di hutan','Ditanam dan diusahakan oleh manusia','Berada di tepi sungai','Berwarna hijau'], ans:1, hints:['Semua pertanian ialah hasil usaha manusia.'] },
+  { id:'q30', sub:'3.3', type:'MATCH', q:'Kelaskan ciri berikut kepada Fizikal atau Budaya.', zh:'将以下特征分类为自然景观或人文景观。', pairs:[{l:'Tasik (湖泊)',r:'Fizikal'},{l:'Kilang (工厂)',r:'Budaya'},{l:'Gunung (高山)',r:'Fizikal'},{l:'Sekolah (学校)',r:'Budaya'}], hints:['Semula jadi = Fizikal; Buatan manusia = Budaya.'] },
+  { id:'q31', sub:'3.3', type:'TF', q:'Penyataan: Tanjung dan teluk merupakan ciri pandang darat fizikal.', zh:'判断：海角 (Tanjung) 与海湾 (Teluk) 属于自然景观。', ans:true, hints:['Kedua-duanya terbentuk secara semula jadi di pinggir laut.'] },
+  { id:'q32', sub:'3.3', type:'TF', q:'Penyataan: Petempatan dan jalan raya ialah contoh pandang darat fizikal.', zh:'判断：聚落与公路属于自然景观。', ans:false, hints:['Ia dibina oleh manusia maka ia ialah pandang darat budaya.'] },
+
+  // 3.4 Langkah Melukis Peta Lakar (8: 5 OAP + 3 OPB)
+  { id:'q33', sub:'3.4', type:'OAP', q:'Langkah PERTAMA semasa melukis peta lakar ialah...', zh:'绘制草图的第一步是？', opts:['Melukis petunjuk di bawah peta','Menulis tajuk peta lakar dan melukis pemidang','Mewarnakan semua kawasan','Menulis nama sendiri'], ans:1, hints:['Mula dengan tajuk di atas dan bingkai pemidang.'] },
+  { id:'q34', sub:'3.4', type:'OAP', q:'Langkah TERAKHIR untuk melengkapkan sebuah peta lakar ialah...', zh:'完成草图的最后一步是？', opts:['Melukis pemidang','Melukis arah Utara','Melengkapkan petunjuk (图例说明) di bahagian bawah/tepi','Memadam simbol'], ans:2, hints:['Petunjuk dibuat selepas semua simbol dilukis.'] },
+  { id:'q35', sub:'3.4', type:'OAP', q:'Di manakah arah mata angin (Utara) lazimnya dilukis pada peta lakar?', zh:'方向标（北）通常画在草图的什么位置？', opts:['Tengah-tengah sungai','Penjuru atas peta lakar (右上角)','Di dalam kotak petunjuk','Di luar pemidang bawah'], ans:1, hints:['Ruang kosong di bahagian atas kanan mudah dilihat.'] },
+  { id:'q36', sub:'3.4', type:'OAP', q:'Mengapakah kita perlu memilih simbol dan singkatan perkataan sebelum melukis ciri geografi?', zh:'为什么在绘制地理特征前要先选择符号和缩写？', opts:['Supaya peta kelihatan kemas dan mudah difahami','Supaya tidak perlu melukis petunjuk','Supaya peta menjadi lebih besar','Supaya boleh memadam tajuk'], ans:0, hints:['Simbol menyeragamkan paparan peta.'] },
+  { id:'q37', sub:'3.4', type:'OAP', q:'Semasa melukis ciri geografi pada peta lakar, kedudukannya hendaklah...', zh:'在草图上绘制地理特征时，其位置应该？', opts:['Mengikut kedudukan sebenar di kawasan kajian','Dilukis secara rawak','Semua diletakkan di sebelah kanan','Di luar pemidang'], ans:0, hints:['Ketepatan relatif penting dalam peta lakar.'] },
+  { id:'q38', sub:'3.4', type:'SEQ', q:'Susun 5 langkah melukis peta lakar mengikut urutan yang betul.', zh:'将绘制草图的5个步骤按正确顺序排列。', items:['Tulis tajuk peta lakar dan lukis pemidang','Lukis arah mata angin (Utara)','Pilih simbol dan singkatan perkataan yang sesuai','Lukis ciri-ciri geografi mengikut kedudukan sebenar','Lengkapkan petunjuk di bahagian bawah/tepi'], hints:['Mula dengan tajuk + pemidang, tamat dengan petunjuk.'] },
+  { id:'q39', sub:'3.4', type:'TF', q:'Penyataan: Ciri geografi pada peta lakar mesti dilukis mengikut kedudukan sebenar di kawasan kajian.', zh:'判断：草图上的地理特征应按研究区域的实际位置绘制。', ans:true, hints:['Ini membantu pembaca mengenali susun atur kawasan.'] },
+  { id:'q40', sub:'3.4', type:'FILL', q:'Isi tempat kosong: Selepas melukis semua simbol, kita perlu melengkapkan _____ di bahagian bawah peta lakar.', zh:'填空：画完所有符号后，需要在草图底部完成 _____。', ans:'petunjuk', hints:['Kotak yang menerangkan maksud simbol.'] }
+];
+
+// ==================== 20 SUBJECTIVE / KBAT QUESTIONS (5:3:2) ====================
+const SUBJ_QUESTIONS = [
+  // 10 Rendah
+  { id:'s1', diff:'Rendah', title:'Lima Ciri Utama Peta Lakar', marks:5,
+    stimulus:'Anda diminta melakar peta kawasan tempat tinggal anda. <span class="zh">(请绘制居住地区的草图。)</span>',
+    svg:svgIncompleteMap(''),
+    parts:[{q:'(a) Senaraikan lima ciri utama yang wajib ada pada peta lakar.',m:5}],
+    hints:['Tajuk, Pemidang, Arah mata angin, Simbol, Petunjuk.'],
+    scheme:'Tajuk [1m], Pemidang [1m], Arah mata angin [1m], Simbol [1m], Petunjuk [1m]' },
+  { id:'s2', diff:'Rendah', title:'Mengenal Pasti Ciri Hilang pada Peta', marks:4,
+    stimulus:'Rajah menunjukkan peta lakar yang dilukis oleh seorang murid Tingkatan 1. <span class="zh">(一名中一学生画的草图。)</span>',
+    svg:svgIncompleteMap('utara'),
+    parts:[{q:'(a) Apakah ciri peta lakar yang tertinggal pada rajah?',m:2},{q:'(b) Nyatakan fungsi ciri tersebut.',m:2}],
+    hints:['Perhatikan penjuru kanan atas.','Ia menunjukkan arah Utara.'],
+    scheme:'(a) Arah mata angin (Utara) [2m]\n(b) Menunjukkan arah sebenar kawasan pada peta [2m]' },
+  { id:'s3', diff:'Rendah', title:'Empat Jenis Simbol Peta Lakar', marks:4,
+    stimulus:'Simbol digunakan untuk menggantikan ciri sebenar di permukaan bumi. <span class="zh">(符号用来代表真实地理特征。)</span>',
+    svg:'',
+    parts:[{q:'(a) Nyatakan empat jenis simbol dalam peta lakar.',m:4}],
+    hints:['Titik, Garisan, Kawasan, Singkatan perkataan.'],
+    scheme:'Simbol titik [1m], Simbol garisan [1m], Simbol kawasan [1m], Singkatan perkataan [1m]' },
+  { id:'s4', diff:'Rendah', title:'Maksud Singkatan Perkataan', marks:4,
+    stimulus:'Peta lakar menggunakan singkatan seperti Sek., Hosp., B.P., dan P.P. <span class="zh">(草图常用缩写。)</span>',
+    svg:'',
+    parts:[{q:'(a) Berikan maksud bagi singkatan Sek. dan Hosp.',m:2},{q:'(b) Berikan maksud bagi singkatan B.P. dan P.P.',m:2}],
+    hints:['Sek.=Sekolah, Hosp.=Hospital.','B.P.=Balai Polis, P.P.=Pejabat Pos.'],
+    scheme:'(a) Sekolah [1m], Hospital [1m]\n(b) Balai Polis [1m], Pejabat Pos [1m]' },
+  { id:'s5', diff:'Rendah', title:'Pandang Darat Fizikal', marks:4,
+    stimulus:'Peta lakar Kampung Sentosa memaparkan sungai, tasik, hutan, dan jalan raya. <span class="zh">(Kampung Sentosa 草图特征。)</span>',
+    svg:'',
+    parts:[{q:'(a) Apakah maksud pandang darat fizikal?',m:2},{q:'(b) Senaraikan dua contoh pandang darat fizikal daripada petikan.',m:2}],
+    hints:['Ciri semula jadi.','Sungai, tasik, hutan.'],
+    scheme:'(a) Ciri-ciri semula jadi di permukaan bumi [2m]\n(b) Mana-mana dua: sungai / tasik / hutan [2m]' },
+  { id:'s6', diff:'Rendah', title:'Pandang Darat Budaya', marks:4,
+    stimulus:'Di Kampung Sejati terdapat masjid, sekolah, jambatan, dan kilang. <span class="zh">(Kampung Sejati 人文景观。)</span>',
+    svg:'',
+    parts:[{q:'(a) Apakah maksud pandang darat budaya?',m:2},{q:'(b) Berikan dua contoh pandang darat budaya di kawasan anda.',m:2}],
+    hints:['Ciri buatan manusia.','Contoh: jalan raya, sekolah, masjid, petempatan.'],
+    scheme:'(a) Ciri-ciri buatan manusia [2m]\n(b) Mana-mana dua contoh buatan manusia yang relevan [2m]' },
+  { id:'s7', diff:'Rendah', title:'Maksud Singkatan Bentuk Muka Bumi', marks:4,
+    stimulus:'Singkatan perkataan Sg., Bt., G., dan Tg. sering terdapat pada peta. <span class="zh">(常见地形缩写。)</span>',
+    svg:'',
+    parts:[{q:'(a) Nyatakan maksud bagi Sg. dan Bt.',m:2},{q:'(b) Nyatakan maksud bagi G. dan Tg.',m:2}],
+    hints:['Sg.=Sungai, Bt.=Bukit.','G.=Gunung, Tg.=Tanjung.'],
+    scheme:'(a) Sungai [1m], Bukit [1m]\n(b) Gunung [1m], Tanjung [1m]' },
+  { id:'s8', diff:'Rendah', title:'Fungsi Petunjuk & Tajuk', marks:4,
+    stimulus:'Setiap peta lakar wajib mempunyai tajuk dan petunjuk. <span class="zh">(每张草图必须有标题和图例。)</span>',
+    svg:'',
+    parts:[{q:'(a) Di manakah kedudukan tajuk pada peta lakar?',m:2},{q:'(b) Mengapakah petunjuk penting dalam peta lakar?',m:2}],
+    hints:['Bahagian atas.','Menerangkan maksud simbol.'],
+    scheme:'(a) Di bahagian atas peta lakar [2m]\n(b) Menerangkan maksud simbol/singkatan yang digunakan [2m]' },
+  { id:'s9', diff:'Rendah', title:'Pengelasan Simbol Garisan & Kawasan', marks:4,
+    stimulus:'Ciri: jalan raya, sawah padi, sempadan negeri, paya bakau. <span class="zh">(分类线状与面状符号。)</span>',
+    svg:'',
+    parts:[{q:'(a) Kenal pasti dua ciri yang menggunakan simbol garisan.',m:2},{q:'(b) Kenal pasti dua ciri yang menggunakan simbol kawasan.',m:2}],
+    hints:['Garisan: jalan raya, sempadan.','Kawasan: sawah padi, paya bakau.'],
+    scheme:'(a) Jalan raya [1m], sempadan negeri [1m]\n(b) Sawah padi [1m], paya bakau [1m]' },
+  { id:'s10', diff:'Rendah', title:'Langkah Pertama & Kedua Melukis Peta', marks:4,
+    stimulus:'Anda ingin menghasilkan peta lakar kawasan sekolah. <span class="zh">(绘制学校草图。)</span>',
+    svg:'',
+    parts:[{q:'(a) Nyatakan langkah pertama sebelum melukis simbol.',m:2},{q:'(b) Apakah ciri arah yang mesti dilukis di penjuru atas?',m:2}],
+    hints:['Tulis tajuk dan lukis pemidang.','Arah mata angin (Utara).'],
+    scheme:'(a) Menulis tajuk dan melukis pemidang [2m]\n(b) Arah mata angin (Utara) [2m]' },
+
+  // 6 Sederhana
+  { id:'s11', diff:'Sederhana', title:'Mengesan Pandang Darat dari Peta Lakar', marks:6,
+    stimulus:'Peta lakar menunjukkan Sungai Perak, Hutan, Paya Bakau, Jalan Raya, Jambatan, dan Petempatan. <span class="zh">(从草图区分自然与人文景观。)</span>',
+    svg:svgIncompleteMap(''),
+    parts:[{q:'(a) Senaraikan tiga pandang darat fizikal.',m:3},{q:'(b) Senaraikan tiga pandang darat budaya.',m:3}],
+    hints:['Fizikal = sungai, hutan, paya bakau.','Budaya = jalan raya, jambatan, petempatan.'],
+    scheme:'(a) Sungai [1m], Hutan [1m], Paya bakau [1m]\n(b) Jalan raya [1m], Jambatan [1m], Petempatan [1m]' },
+  { id:'s12', diff:'Sederhana', title:'Hubung Kait Tanah Pamah & Petempatan', marks:6,
+    stimulus:'Pada peta lakar, kebanyakan petempatan dan jalan raya tertumpu di sepanjang lembah sungai. <span class="zh">(聚落和公路集中在河谷平原。)</span>',
+    svg:'',
+    parts:[{q:'(a) Mengapakah kawasan tanah pamah sesuai untuk petempatan?',m:2},{q:'(b) Apakah aktiviti pertanian yang sesuai di lembah sungai?',m:2},{q:'(c) Mengapakah jalan raya mudah dibina di situ?',m:2}],
+    hints:['Tanah rata memudahkan pembinaan.','Tanih aluvium subur untuk sawah padi.'],
+    scheme:'(a) Bentuk muka bumi rata dan kos pembinaan rendah [2m]\n(b) Penanaman sawah padi [2m]\n(c) Tidak memerlukan kerja meratakan bukit / menjimatkan kos [2m]' },
+  { id:'s13', diff:'Sederhana', title:'Kesilapan Peta Lakar Murid', marks:6,
+    stimulus:'Seorang murid menghantar peta lakar tanpa petunjuk dan tanpa pemidang. <span class="zh">(学生提交的草图缺少图例和图框。)</span>',
+    svg:svgIncompleteMap('pemidang'),
+    parts:[{q:'(a) Nyatakan dua kesilapan pada peta lakar murid itu.',m:2},{q:'(b) Jelaskan kesan ketiadaan petunjuk kepada pembaca.',m:2},{q:'(c) Cadangkan penambahbaikan yang perlu dilakukan.',m:2}],
+    hints:['Tiada pemidang dan tiada petunjuk.','Pembaca sukar memahami maksud simbol.'],
+    scheme:'(a) Tiada pemidang [1m] dan tiada petunjuk [1m]\n(b) Pembaca tidak dapat mentafsir maksud simbol dan singkatan [2m]\n(c) Lukis bingkai pemidang dan sediakan kotak petunjuk lengkap [2m]' },
+  { id:'s14', diff:'Sederhana', title:'Aktiviti Ekonomi Berdasarkan Bentuk Muka Bumi', marks:6,
+    stimulus:'Bahagian timur peta ialah kawasan beralun, bahagian barat ialah pinggir laut berteluk. <span class="zh">(东部丘陵，西部海湾。)</span>',
+    svg:'',
+    parts:[{q:'(a) Cadangkan satu tanaman yang sesuai di kawasan beralun.',m:2},{q:'(b) Cadangkan dua aktiviti ekonomi di kawasan pinggir laut berteluk.',m:4}],
+    hints:['Getah atau kelapa sawit.','Perikanan, pelabuhan, atau pelancongan pantai.'],
+    scheme:'(a) Getah / Kelapa sawit [2m]\n(b) Perikanan [2m] dan pelabuhan / pelancongan [2m]' },
+  { id:'s15', diff:'Sederhana', title:'Pemilihan Simbol yang Sesuai', marks:6,
+    stimulus:'Anda ingin melukis peta lakar yang mengandungi masjid, landasan kereta api, dan ladang getah. <span class="zh">(选择合适的符号类型。)</span>',
+    svg:'',
+    parts:[{q:'(a) Nyatakan jenis simbol yang sesuai untuk setiap ciri tersebut.',m:6}],
+    hints:['Masjid = titik, Landasan = garisan, Ladang getah = kawasan.'],
+    scheme:'Masjid: Simbol titik [2m]\nLandasan kereta api: Simbol garisan [2m]\nLadang getah: Simbol kawasan [2m]' },
+  { id:'s16', diff:'Sederhana', title:'Susunan Langkah Melukis Peta Lakar', marks:6,
+    stimulus:'Rakan anda terus melukis petunjuk sebelum melukis simbol di dalam peta. <span class="zh">(同学先画图例再画符号。)</span>',
+    svg:'',
+    parts:[{q:'(a) Mengapakah susunan kerja itu kurang sistematik?',m:2},{q:'(b) Nyatakan urutan 4 langkah yang lebih betul.',m:4}],
+    hints:['Simbol harus ditentukan dan dilukis dahulu sebelum membuat petunjuk.'],
+    scheme:'(a) Sukar memastikan semua simbol yang digunakan selaras dengan petunjuk [2m]\n(b) (1) Tajuk & pemidang (2) Arah Utara (3) Pilih & lukis simbol ciri geografi (4) Lengkapkan petunjuk [4m]' },
+
+  // 4 Tinggi / KBAT
+  { id:'s17', diff:'Tinggi', title:'KBAT: Perubahan Pandang Darat Selepas 10 Tahun', marks:6,
+    stimulus:'Kawasan kajian kampung anda mempunyai hutan dan sawah padi. Setelah 10 tahun, pembinaan lebuh raya dan kawasan perumahan dirancang. <span class="zh">(预测10年后景观变化。)</span>',
+    svg:'',
+    parts:[{q:'(a) Ramalkan dua perubahan pandang darat budaya yang akan berlaku.',m:2},{q:'(b) Ramalkan satu kesan terhadap pandang darat fizikal.',m:2},{q:'(c) Cadangkan satu langkah mengekalkan kelestarian alam.',m:2}],
+    hints:['Lebih banyak petempatan, kedai, kilang.','Keluasan hutan berkurang.','Mewujudkan hutan simpan atau taman hijau.'],
+    scheme:'(a) Pertambahan petempatan / pusat beli-belah / kilang [2m]\n(b) Keluasan hutan atau kawasan hijau semakin berkurang [2m]\n(c) Mewartakan kawasan hijau / taman rekreasi [2m]' },
+  { id:'s18', diff:'Tinggi', title:'KBAT: Menilai Kepentingan Jambatan di Peta Lakar', marks:6,
+    stimulus:'Pada peta lakar, sebuah kampung dipisahkan oleh sungai yang lebar dengan sebuah bandar. <span class="zh">(宽阔河流分隔乡村与城市。)</span>',
+    svg:'',
+    parts:[{q:'(a) Apakah ciri pandang darat budaya yang perlu dibina merentasi sungai?',m:2},{q:'(b) Jelaskan dua kesan positif pembinaan ciri tersebut kepada penduduk kampung.',m:4}],
+    hints:['Jambatan.','Memudahkan pengangkutan dan memasarkan hasil pertanian.'],
+    scheme:'(a) Jambatan [2m]\n(b) Memudahkan perjalanan ulang-alik ke bandar [2m] dan mempercepatkan pemasaran hasil pertanian/meningkatkan ekonomi [2m]' },
+  { id:'s19', diff:'Tinggi', title:'KBAT: Peta Lakar Manual vs. Peta Digital', marks:6,
+    stimulus:'Google Maps memudahkan carian lokasi, tetapi kemahiran melukis peta lakar masih diajar di Tingkatan 1. <span class="zh">(电子地图与手绘草图的比较。)</span>',
+    svg:'',
+    parts:[{q:'(a) Nyatakan satu kelebihan peta digital berbanding peta lakar.',m:2},{q:'(b) Mengapakah kemahiran melukis peta lakar masih penting untuk pelajar?',m:2},{q:'(c) Namakan satu kerjaya yang memerlukan kemahiran melakar peta.',m:2}],
+    hints:['Peta digital cepat dan interaktif.','Melatih pemerhatian lapangan dan analisis ruang.','Contoh: arkitek, jurutera, ahli kartografi.'],
+    scheme:'(a) Menunjukkan lokasi masa nyata dan laluan terpantas dengan tepat [2m]\n(b) Mengasah kemahiran mengenal pasti, mengkaji, merekod dan menganalisis kawasan [2m]\n(c) Ahli kartografi / arkitek / jurutera awam [2m]' },
+  { id:'s20', diff:'Tinggi', title:'KBAT: Merancang Lokasi Sekolah Baharu', marks:6,
+    stimulus:'Majlis perbandaran ingin membina sebuah sekolah baharu di kawasan peta yang mempunyai tanah pamah, paya bakau, dan puncak bukit. <span class="zh">(在平坦地、红树林沼泽与山顶间选择建校地点。)</span>',
+    svg:'',
+    parts:[{q:'(a) Lokasi manakah yang paling sesuai? Berikan sebab.',m:2},{q:'(b) Mengapakah kawasan paya bakau tidak sesuai untuk pembinaan sekolah?',m:2},{q:'(c) Apakah ciri infrastruktur yang perlu dibina bersama sekolah tersebut?',m:2}],
+    hints:['Tanah pamah kerana rata dan selamat.','Paya bakau berlumpur dan mudah banjir.','Jalan raya, bekalan air dan elektrik.'],
+    scheme:'(a) Tanah pamah kerana rata, stabil dan menjimatkan kos pembinaan [2m]\n(b) Tanah lembut/berlumpur dan terdedah kepada banjir pasang surut [2m]\n(c) Jalan raya / bekalan air / elektrik / perparitan [2m]' }
+];
+
+// ==================== QUIZ ENGINE ====================
+let activeFilter = 'all', quizList = [], quizIdx = 0, sessionCorrect = 0, hintLevel = 0;
+function getFilteredQuiz() { return activeFilter === 'all' ? [...QUIZ_QUESTIONS] : QUIZ_QUESTIONS.filter(q => q.sub === activeFilter); }
+function startQuiz(list) { quizList = list; quizIdx = 0; sessionCorrect = 0; hintLevel = 0; renderQuizQuestion(); }
+function renderQuizQuestion() {
+  const container = document.getElementById('quiz-container');
+  const total = quizList.length;
+  if (!total) { container.innerHTML = '<p>Tiada soalan.</p>'; return; }
+  if (quizIdx >= total) {
+    container.innerHTML = `<div class="key-box" style="text-align:center;padding:24px;">
+      <h3 style="margin-top:0;color:var(--primary-dark);">🎉 Tahniah! Sesi Tamat <span class="zh">(测验完成)</span></h3>
+      <p style="font-size:1.1rem;font-weight:800;">Skor Sesi Ini: ${sessionCorrect} / ${total}</p>
+      <button class="btn btn-primary" onclick="startQuiz(getFilteredQuiz())">Cuba Semula <span class="zh">(再做一次)</span></button>
+    </div>`;
+    return;
+  }
+  const q = quizList[quizIdx];
+  document.getElementById('quiz-progress-text').textContent = `Soalan ${quizIdx+1} daripada ${total}`;
+  document.getElementById('quiz-session-score').textContent = `Betul Sesi Ini: ${sessionCorrect}`;
+  document.getElementById('quiz-progress-bar').style.width = `${Math.round((quizIdx/total)*100)}%`;
+
+  let bodyHtml = '';
+  if (q.type === 'OAP') {
+    const letters = ['A','B','C','D'];
+    bodyHtml = `<div class="options-list">` + q.opts.map((opt,i) => `<button class="opt-btn" onclick="gradeOAP(${i})"><span class="opt-key">${letters[i]}</span><span>${opt}</span></button>`).join('') + `</div>`;
+  } else if (q.type === 'TF') {
+    bodyHtml = `<div class="options-list" style="grid-template-columns:1fr 1fr;">
+      <button class="opt-btn" onclick="gradeTF(true)"><span class="opt-key">✓</span><span>Betul <span class="zh">(正确)</span></span></button>
+      <button class="opt-btn" onclick="gradeTF(false)"><span class="opt-key">✕</span><span>Salah <span class="zh">(错误)</span></span></button>
+    </div>`;
+  } else if (q.type === 'FILL') {
+    bodyHtml = `<div style="display:flex;gap:8px;align-items:center;margin:14px 0;flex-wrap:wrap;">
+      <input type="text" id="fill-input" placeholder="Taip jawapan anda...">
+      <button class="btn btn-primary" onclick="gradeFill()">Semak Jawapan <span class="zh">提交</span></button>
+    </div>`;
+  } else if (q.type === 'MATCH') {
+    const rightOpts = [...new Set(q.pairs.map(p => p.r))].sort();
+    bodyHtml = q.pairs.map((p,i) => `<div class="match-row"><strong>${p.l}</strong><select id="match-sel-${i}"><option value="">-- Pilih --</option>${rightOpts.map(r => `<option value="${r}">${r}</option>`).join('')}</select></div>`).join('') + `<button class="btn btn-primary" style="margin-top:8px;" onclick="gradeMatch()">Semak Padanan <span class="zh">检查配对</span></button>`;
+  } else if (q.type === 'SEQ') {
+    if (!q._shuffled) q._shuffled = [...q.items].sort(() => Math.random()-0.5);
+    bodyHtml = q._shuffled.map((item,i) => `<div class="seq-item"><span><strong>${i+1}.</strong> ${item}</span><div class="seq-btns"><button onclick="moveSeq(${i},-1)">↑</button><button onclick="moveSeq(${i},1)">↓</button></div></div>`).join('') + `<button class="btn btn-primary" style="margin-top:8px;" onclick="gradeSeq()">Semak Urutan <span class="zh">检查顺序</span></button>`;
+  }
+
+  container.innerHTML = `
+    <div style="margin-bottom:8px;"><span class="badge badge-teal">${q.sub}</span> <span class="badge badge-amber">${q.type==='OAP'?'OAP':'OPB ('+q.type+')'}</span></div>
+    <p style="font-size:1.05rem;font-weight:700;margin:8px 0 4px;">${q.q}</p>
+    <p class="zh" style="margin:0 0 10px;font-size:0.92rem;">${q.zh}</p>
+    ${q.svg ? `<div class="svg-wrap" style="margin-bottom:12px;">${q.svg}</div>` : ''}
+    <div id="quiz-interaction">${bodyHtml}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      <button class="btn btn-sm btn-outline" onclick="showNextHint()">💡 Tunjuk Pembayang Seterusnya (+1 Langkah)</button>
+      <button class="btn btn-sm btn-outline" onclick="resetHints()">↺ Set Semula Pembayang</button>
+    </div>
+    <div id="hint-area"></div>
+    <div id="quiz-feedback"></div>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;">
+      <button class="btn btn-sm btn-outline" ${quizIdx===0?'disabled':''} onclick="quizIdx--;hintLevel=0;renderQuizQuestion();">← Sebelum</button>
+      <button class="btn btn-sm btn-primary" onclick="quizIdx++;hintLevel=0;renderQuizQuestion();">Soalan Seterusnya →</button>
+    </div>`;
+}
+window.moveSeq = function(idx, dir) { const q = quizList[quizIdx]; const n = idx+dir; if (n<0||n>=q._shuffled.length) return; [q._shuffled[idx],q._shuffled[n]]=[q._shuffled[n],q._shuffled[idx]]; renderQuizQuestion(); };
+window.showNextHint = function() { const q = quizList[quizIdx]; if (hintLevel<q.hints.length) hintLevel++; document.getElementById('hint-area').innerHTML = q.hints.slice(0,hintLevel).map((h,i)=>`<div class="hint-box"><strong>Pembayang ${i+1}:</strong> ${h}</div>`).join(''); };
+window.resetHints = function() { hintLevel=0; document.getElementById('hint-area').innerHTML=''; };
+function recordResult(q, isCorrect, msg) {
+  document.getElementById('quiz-feedback').innerHTML = `<div class="feedback-box ${isCorrect?'feedback-ok':'feedback-err'}">${msg}</div>`;
+  if (isCorrect) { sessionCorrect++; if (!state.answeredIds[q.id]) { state.score+=10; state.correctCount++; state.answeredIds[q.id]=true; } }
+  else if (state.settings.autoMistake && !state.mistakes.find(m=>m.id===q.id)) { state.mistakes.push({id:q.id,sub:q.sub,q:q.q,zh:q.zh}); }
+  saveState(); renderBadges();
+}
+window.gradeOAP = function(choice) { const q=quizList[quizIdx]; document.querySelectorAll('#quiz-interaction .opt-btn').forEach((b,i)=>{b.disabled=true; if(i===q.ans) b.classList.add('correct'); else if(i===choice) b.classList.add('wrong');}); recordResult(q,choice===q.ans,choice===q.ans?'✅ Syabas! Jawapan anda tepat.':`❌ Kurang tepat. Jawapan betul: <strong>${q.opts[q.ans]}</strong>`); };
+window.gradeTF = function(choice) { const q=quizList[quizIdx]; const btns=document.querySelectorAll('#quiz-interaction .opt-btn'); btns.forEach(b=>b.disabled=true); btns[choice?0:1].classList.add(choice===q.ans?'correct':'wrong'); recordResult(q,choice===q.ans,choice===q.ans?'✅ Betul!':`❌ Salah. Jawapan tepat ialah <strong>${q.ans?'Betul':'Salah'}</strong>.`); };
+window.gradeFill = function() { const q=quizList[quizIdx]; const ok=document.getElementById('fill-input').value.trim().toLowerCase()===String(q.ans).toLowerCase(); recordResult(q,ok,ok?`✅ Tepat! Jawapan ialah <strong>${q.ans}</strong>.`:`❌ Cuba lagi. Jawapan tepat: <strong>${q.ans}</strong>.`); };
+window.gradeMatch = function() { const q=quizList[quizIdx]; const ok=q.pairs.every((p,i)=>document.getElementById('match-sel-'+i).value===p.r); recordResult(q,ok,ok?'✅ Semua padanan betul!':'❌ Ada padanan yang kurang tepat.'); };
+window.gradeSeq = function() { const q=quizList[quizIdx]; const ok=q._shuffled.every((it,i)=>it===q.items[i]); recordResult(q,ok,ok?'✅ Urutan langkah tepat!':'❌ Urutan belum tepat.'); };
+
+document.querySelectorAll('#quiz-filters .pill').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#quiz-filters .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active'); activeFilter = btn.dataset.filter; startQuiz(getFilteredQuiz());
+}));
+document.getElementById('btn-random-5').addEventListener('click', () => startQuiz([...QUIZ_QUESTIONS].sort(()=>Math.random()-0.5).slice(0,5)));
+
+// ==================== SUBJECTIVE / KBAT ====================
+let subjFilter = 'all';
+function renderSubj() {
+  const list = subjFilter==='all' ? SUBJ_QUESTIONS : SUBJ_QUESTIONS.filter(s=>s.diff===subjFilter);
+  document.getElementById('subj-container').innerHTML = list.map((s,idx) => {
+    const bClass = s.diff==='Rendah'?'badge-green':(s.diff==='Sederhana'?'badge-amber':'badge-red');
+    return `<div class="card" style="box-shadow:none;border-color:#cbd5e1;">
+      <div class="q-meta"><strong>${idx+1}. ${s.title}</strong><div><span class="badge ${bClass}">${s.diff}</span> <span class="badge badge-teal">${s.marks} markah</span></div></div>
+      <p style="margin:6px 0;">${s.stimulus}</p>
+      ${s.svg?`<div class="svg-wrap" style="margin:8px 0;">${s.svg}</div>`:''}
+      ${s.parts.map(p=>`<div class="subq-box"><div><strong>${p.q}</strong> <span style="font-size:0.82rem;color:#64748b;">[${p.m} markah]</span></div><textarea placeholder="Tulis jawapan ringkas anda di sini..."></textarea></div>`).join('')}
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <button class="btn btn-sm btn-outline" onclick="showSubjHint('${s.id}')">💡 Tunjuk Pembayang Seterusnya (+1 Langkah / 下一步提示)</button>
+        <button class="btn btn-sm btn-primary" onclick="toggleScheme('${s.id}')">📋 Skema Pemarkahan <span class="zh">(评分标准)</span></button>
+      </div>
+      <div id="sh-${s.id}"></div>
+      <div id="sc-${s.id}" class="scheme-box" style="display:none;white-space:pre-line;"><strong>Skema Pemarkahan:</strong>\n${s.scheme}</div>
+    </div>`;
+  }).join('');
+}
+const subjHintStep = {};
+window.showSubjHint = function(id) {
+  const s = SUBJ_QUESTIONS.find(x=>x.id===id);
+  subjHintStep[id] = Math.min((subjHintStep[id]||0)+1, s.hints.length);
+  document.getElementById('sh-'+id).innerHTML = s.hints.slice(0,subjHintStep[id]).map((h,i)=>`<div class="hint-box"><strong>Langkah ${i+1}:</strong> ${h}</div>`).join('');
+};
+window.toggleScheme = function(id) {
+  const box = document.getElementById('sc-'+id);
+  const show = box.style.display === 'none';
+  box.style.display = show ? 'block' : 'none';
+  if (show && !state.subjOpened[id]) { state.subjOpened[id]=true; state.score+=5; saveState(); renderBadges(); }
+};
+document.querySelectorAll('#subj-filters .pill').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#subj-filters .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active'); subjFilter = btn.dataset.sfilter; renderSubj();
+}));
+
+// ==================== MISTAKES ====================
+function renderMistakes() {
+  const el = document.getElementById('mistakes-container');
+  if (!state.mistakes.length) { el.innerHTML = `<div class="key-box" style="text-align:center;">🎉 Tiada kesilapan direkodkan lagi! <span class="zh">(目前没有错题！)</span></div>`; return; }
+  el.innerHTML = state.mistakes.map(m => `<div class="subq-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div><span class="badge badge-red">${m.sub}</span><div style="font-weight:700;margin-top:4px;">${m.q}</div><div class="zh" style="font-size:0.86rem;">${m.zh}</div></div>
+    <button class="btn btn-sm btn-primary" onclick="retryMistake('${m.id}')">Ulang Cuba <span class="zh">重做</span></button>
+  </div>`).join('');
+}
+window.retryMistake = function(id) { const q = QUIZ_QUESTIONS.find(x=>x.id===id); if (!q) return; switchTab('kuiz'); startQuiz([q]); };
+document.getElementById('btn-clear-mistakes').addEventListener('click', () => { state.mistakes=[]; saveState(); renderMistakes(); });
+
+// ==================== BADGES ====================
+const BADGES = [
+  { id:'b1', name:'Pakar Simbol', zh:'符号达人', desc:'Jawab betul ≥ 3 soalan kuiz.', check:()=>state.correctCount>=3, icon:'🗺️' },
+  { id:'b2', name:'Pelukis Peta', zh:'草图大师', desc:'Kumpul ≥ 50 mata skor.', check:()=>state.score>=50, icon:'✏️' },
+  { id:'b3', name:'Pemerhati Geografi', zh:'地理观察家', desc:'Jawab betul ≥ 10 soalan kuiz.', check:()=>state.correctCount>=10, icon:'🔍' },
+  { id:'b4', name:'Juara KBAT', zh:'高阶思维冠军', desc:'Semak 3 skema pemarkahan.', check:()=>Object.keys(state.subjOpened).length>=3, icon:'🏆' },
+  { id:'b5', name:'Penjelajah Tekun', zh:'坚持探索者', desc:'Capai streak harian ≥ 1 hari.', check:()=>state.streak>=1, icon:'🔥' },
+  { id:'b6', name:'Pengumpul Bintang', zh:'满星达人', desc:'Kumpul ≥ 150 mata skor.', check:()=>state.score>=150, icon:'⭐' }
+];
+function renderBadges() {
+  document.getElementById('badges-container').innerHTML = BADGES.map(b => {
+    const ok = b.check();
+    return `<div class="badge-card ${ok?'unlocked':'locked'}">
+      <div style="font-size:2.4rem;margin-bottom:6px;">${b.icon}</div>
+      <div style="font-weight:800;color:var(--primary-dark);">${b.name}</div>
+      <div class="zh" style="font-size:0.85rem;">${b.zh}</div>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:6px;">${b.desc}</div>
+      <div style="margin-top:8px;"><span class="badge ${ok?'badge-green':'badge-teal'}">${ok?'Dibuka ✓':'Belum Dibuka'}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== TABS & SETTINGS ====================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tabId));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tabId));
+  if (tabId==='kesilapan') renderMistakes();
+  if (tabId==='pelekat') renderBadges();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+document.getElementById('set-zh').addEventListener('change',e=>{state.settings.showZh=e.target.checked;saveState();});
+document.getElementById('set-auto-mistake').addEventListener('change',e=>{state.settings.autoMistake=e.target.checked;saveState();});
+document.getElementById('btn-font-normal').addEventListener('click',()=>{state.settings.textSize='normal';saveState();});
+document.getElementById('btn-font-large').addEventListener('click',()=>{state.settings.textSize='large';saveState();});
+
+const modal = document.getElementById('confirm-modal');
+document.getElementById('btn-reset-all').addEventListener('click',()=>modal.classList.add('show'));
+document.getElementById('modal-cancel').addEventListener('click',()=>modal.classList.remove('show'));
+document.getElementById('modal-confirm').addEventListener('click',()=>{
+  localStorage.removeItem(STORAGE_KEY);
+  state={score:0,streak:1,lastDate:new Date().toISOString().slice(0,10),answeredIds:{},correctCount:0,mistakes:[],subjOpened:{},settings:{showZh:true,autoMistake:true,textSize:'normal'}};
+  saveState(); renderMistakes(); renderBadges(); startQuiz(getFilteredQuiz()); modal.classList.remove('show');
+});
+
+// ==================== INIT ====================
+loadState();
+updateHeader();
+renderW1Map();
+renderClf();
+renderW2Canvas();
+startQuiz(getFilteredQuiz());
+renderSubj();
+renderMistakes();
+renderBadges();
+</script>
+</body>
+</html>

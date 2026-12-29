@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 6: Bentuk Muka Bumi 地形 — KSSM Geografi Tingkatan 1</title>
+<style>
+  :root {
+    --bg: #f3f7f6;
+    --surface: #ffffff;
+    --surface-alt: #eef5f3;
+    --ink: #132924;
+    --muted: #4b655e;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --border: #cfe0db;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
+    --font-scale: 1;
+  }
+  body.large-text { --font-scale: 1.15; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+    color: #fff;
+    padding: 14px 18px 10px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+  }
+  .header-top {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: calc(1.35rem * var(--font-scale));
+    font-weight: 800;
+  }
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: calc(0.84rem * var(--font-scale));
+    color: #ccfbf1;
+  }
+  .counters { display: flex; gap: 10px; align-items: center; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: calc(0.88rem * var(--font-scale));
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  nav.tabs {
+    max-width: 1120px;
+    margin: 10px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ecfdf5;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: calc(0.85rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+    border-color: #fff;
+  }
+  main.container {
+    max-width: 1120px;
+    margin: 20px auto 48px;
+    padding: 0 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: calc(1.2rem * var(--font-scale));
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 6px;
+  }
+  .zh-note { color: var(--muted); font-weight: 600; }
+  body.hide-zh .zh-text { display: none; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .info-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary-dark); display: block; margin-bottom: 4px; }
+  .svg-frame {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-frame svg { max-width: 100%; height: auto; }
+  .svg-caption { font-size: calc(0.84rem * var(--font-scale)); color: var(--muted); margin-top: 6px; font-weight: 600; }
+  .widget-box {
+    background: #f0fdfa;
+    border: 2px solid #5eead4;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .widget-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: calc(0.76rem * var(--font-scale));
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .pill-btn {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: calc(0.84rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: calc(0.88rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-secondary { background: var(--surface); color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-danger { background: var(--err); color: #fff; }
+  .marker-dot { cursor: pointer; transition: transform 0.15s ease; }
+  .marker-dot:hover { opacity: 0.85; }
+  .quiz-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0 16px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #14b8a6); width: 0%; }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .tag { background: var(--primary-light); color: var(--primary-dark); font-size: calc(0.76rem * var(--font-scale)); font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+  .tag-diff-r { background: #dcfce7; color: #166534; }
+  .tag-diff-s { background: #fef3c7; color: #92400e; }
+  .tag-diff-t { background: #fee2e2; color: #991b1b; }
+  .option-list { display: grid; gap: 9px; margin: 12px 0; }
+  .option-btn {
+    text-align: left;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: calc(0.92rem * var(--font-scale));
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+  .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; font-weight: 700; }
+  .feedback-box { border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback-ok { background: var(--ok-bg); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--err-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .hint-list { margin: 8px 0 0; padding-left: 20px; }
+  .hint-list li { margin-bottom: 5px; background: var(--accent-light); padding: 6px 10px; border-radius: 8px; }
+  .scheme-box { background: #f8fafc; border: 1px dashed var(--primary); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+  .subq-block { background: var(--surface-alt); border-radius: 10px; padding: 12px; margin-top: 10px; }
+  .subq-block input, .match-item select, .opb-row input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: calc(0.9rem * var(--font-scale));
+    margin-top: 6px;
+    background: #fff;
+  }
+  .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+  .match-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .badge-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; background: var(--surface); }
+  .badge-card.unlocked { border-color: var(--primary); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+  .badge-card.locked { opacity: 0.58; filter: grayscale(0.75); }
+  .setting-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { background: #fff; border-radius: 16px; padding: 22px; max-width: 420px; width: 100%; }
+  .nav-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="title-block">
+      <h1>Bab 6: Bentuk Muka Bumi 地形</h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa 双语互动复习</p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="hdrStreak">1</span> <span class="zh-text">连续</span></div>
+      <div class="counter-pill">⭐ <span id="hdrScore">0</span> <span class="zh-text">分</span></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh-text">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh-text">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh-text">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh-text">(错题本)</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh-text">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh-text">(设置)</span></button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: RINGKASAN -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <div class="card">
+      <h2>6.1 Bentuk Muka Bumi di Malaysia <span class="zh-note zh-text">(马来西亚的四种地形)</span></h2>
+      <div class="grid-2">
+        <div class="info-box"><strong>1. Tanah Tinggi <span class="zh-text">(高地 &gt; 180 m)</span></strong>Banjaran gunung &amp; dataran tinggi; suhu sejuk dan berhutan tebal.</div>
+        <div class="info-box"><strong>2. Tanah Pamah <span class="zh-text">(平原 &lt; 180 m)</span></strong>Kawasan rendah, rata atau beralun seperti dataran pantai, lembangan sungai dan delta.</div>
+        <div class="info-box"><strong>3. Pinggir Laut <span class="zh-text">(沿海地带 ~4,800 km)</span></strong>Pertemuan daratan &amp; lautan: tebing tinggi, tanjung, teluk, gua, gerbang laut, batu tunggul, batu sisa, pantai dan pulau.</div>
+        <div class="info-box"><strong>4. Saliran <span class="zh-text">(水系/排水系统)</span></strong>Merujuk kepada sungai dan tasik semula jadi serta buatan manusia di Malaysia.</div>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 600 180" width="600" height="180" role="img" aria-label="Bentuk Muka Bumi Pinggir Laut">
+          <rect x="0" y="0" width="600" height="180" rx="10" fill="#e0f2fe"/>
+          <rect x="0" y="122" width="600" height="58" fill="#0284c7"/>
+          <path d="M0 122 L0 58 L145 64 L165 122 Z" fill="#a16207"/>
+          <path d="M115 122 Q128 84 148 122 Z" fill="#0284c7"/>
+          <path d="M195 122 L205 68 L265 68 L275 122 Z" fill="#92400e"/>
+          <path d="M218 122 Q235 88 252 122 Z" fill="#e0f2fe"/>
+          <polygon points="325,122 332,68 358,72 365,122" fill="#78350f"/>
+          <polygon points="405,122 415,104 438,108 446,122" fill="#78350f"/>
+          <text x="68" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Tebing Tinggi</text>
+          <text x="132" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Gua 海蚀洞</text>
+          <text x="235" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Gerbang Laut 海蚀拱</text>
+          <text x="345" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Batu Tunggul 海蚀柱</text>
+          <text x="425" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Batu Sisa 海蚀残堆</text>
+          <text x="530" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Laut</text>
+        </svg>
+        <div class="svg-caption">Rajah 6.1: Ciri hakisan pinggir laut <span class="zh-text">(海岸侵蚀地形演变)</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6.2 Lokasi Pelbagai Bentuk Muka Bumi di Malaysia <span class="zh-note zh-text">(马来西亚各地形的分布位置)</span></h2>
+      <p>Gunakan <strong>Widget 1</strong> di bawah untuk menapis lapisan dan klik penanda bagi melihat ketinggian, puncak utama serta kegiatan ekonomi.</p>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div><strong>Widget 1: Peta Interaktif Bentuk Muka Bumi Malaysia</strong> <span class="zh-note zh-text">(马来西亚地形与山脉互动地图)</span></div>
+          <span class="widget-badge">Interaktif 互动</span>
+        </div>
+        <div class="pill-row" id="mapLayerBtns">
+          <button class="pill-btn active" data-mlayer="all">Semua 全部</button>
+          <button class="pill-btn" data-mlayer="tinggi">Tanah Tinggi 山脉</button>
+          <button class="pill-btn" data-mlayer="pamah">Tanah Pamah 平原</button>
+          <button class="pill-btn" data-mlayer="pinggir">Pinggir Laut 沿海地标</button>
+        </div>
+        <div class="svg-frame">
+          <svg id="myMapSvg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Peta Bentuk Muka Bumi Malaysia">
+            <rect x="0" y="0" width="640" height="260" rx="10" fill="#e0f2fe"/>
+            <!-- Semenanjung -->
+            <path d="M95 45 L145 55 L178 125 L208 188 L188 205 L142 152 L112 95 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
+            <!-- Sarawak -->
+            <path d="M315 178 L420 135 L465 112 L490 128 L435 178 L345 208 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
+            <!-- Sabah -->
+            <path d="M465 112 L515 58 L572 78 L555 128 L490 128 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
+            <text x="275" y="135" fill="#0369a1" font-size="11" font-weight="700">Laut China Selatan</text>
+            <text x="72" y="148" fill="#0369a1" font-size="10.5" font-weight="700">Selat Melaka</text>
+            <g id="mapMarkers"></g>
+          </svg>
+        </div>
+        <div id="mapDetail" class="info-box">Klik mana-mana penanda pada peta untuk melihat maklumat terperinci. 点击地图标记查看详情。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6.3 Kepentingan Bentuk Muka Bumi <span class="zh-note zh-text">(四大地形的重要性)</span></h2>
+      <div class="grid-2">
+        <div class="info-box"><strong>Tanah Tinggi <span class="zh-text">(高地)</span></strong>Pelancongan (Cameron, Genting, Kundasang), pertanian hawa sederhana, hidroelektrik (Temenggor, Bakun, Kenyir), kawasan tadahan hujan.</div>
+        <div class="info-box"><strong>Tanah Pamah <span class="zh-text">(平原)</span></strong>Petempatan, pembandaran, perindustrian, pengangkutan &amp; pertanian (padi di Dataran Kedah-Perlis/Kelantan; getah &amp; sawit).</div>
+        <div class="info-box"><strong>Pinggir Laut <span class="zh-text">(沿海地带)</span></strong>Perikanan (Pulau Ketam, Sandakan), pelancongan (Langkawi, Perhentian), pelabuhan (Klang, PTP, Bintulu), petroleum luar pesisir.</div>
+        <div class="info-box"><strong>Saliran <span class="zh-text">(水系)</span></strong>Bekalan air, pengairan (Muda), sempadan semula jadi (Sg. Golok, Sg. Bernam), pengangkutan pedalaman (Sg. Rajang, Kinabatangan).</div>
+      </div>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div><strong>Widget 2: Padanan Bentuk Muka Bumi &amp; Aktiviti Ekonomi</strong> <span class="zh-note zh-text">(地形与经济活动配对模拟器)</span></div>
+          <span class="widget-badge">Simulator 模拟</span>
+        </div>
+        <div class="pill-row" id="zoneBtns">
+          <button class="pill-btn active" data-zone="highland">Tanah Tinggi &gt;1,000m</button>
+          <button class="pill-btn" data-zone="plain">Tanah Pamah Aluvium</button>
+          <button class="pill-btn" data-zone="coast">Pinggir Laut Berteluk Dalam</button>
+          <button class="pill-btn" data-zone="river">Sungai Pedalaman Sarawak</button>
+        </div>
+        <div id="zonePrompt" class="info-box" style="margin-bottom:10px;"></div>
+        <div class="pill-row" id="zoneChoices"></div>
+        <div id="zoneFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Mod Kuiz <span class="zh-note zh-text">(测验 — 40 Soalan OAP &amp; OPB)</span></h2>
+          <div id="quizProgressText" class="zh-note">Soalan 1 daripada 40</div>
+        </div>
+        <button class="btn btn-accent" id="btnRandom5">Mula Sesi Rawak 5 Soalan <span class="zh-text">(随机5题)</span></button>
+      </div>
+      <div class="pill-row" id="quizFilterRow">
+        <button class="pill-btn active" data-filter="all">Semua (40)</button>
+        <button class="pill-btn" data-filter="6.1">6.1 Jenis Bentuk Muka Bumi</button>
+        <button class="pill-btn" data-filter="6.2a">6.2a Banjaran &amp; Tanah Tinggi</button>
+        <button class="pill-btn" data-filter="6.2b">6.2b Tanah Pamah &amp; Pinggir Laut</button>
+        <button class="pill-btn" data-filter="6.3">6.3 Kepentingan</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="quizProgressBar"></div></div>
+      <div id="quizContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="quizPrev">← Sebelumnya</button>
+        <button class="btn" id="quizNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Soalan Subjektif / KBAT <span class="zh-note zh-text">(应用题 — 20 Soalan Nisbah 5:3:2)</span></h2>
+          <div id="subProgressText" class="zh-note">Soalan 1 daripada 20</div>
+        </div>
+        <div class="pill-row" id="subDiffRow">
+          <button class="pill-btn active" data-diff="all">Semua (20)</button>
+          <button class="pill-btn" data-diff="R">Rendah (10)</button>
+          <button class="pill-btn" data-diff="S">Sederhana (6)</button>
+          <button class="pill-btn" data-diff="T">Tinggi / KBAT (4)</button>
+        </div>
+      </div>
+      <div id="subContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="subPrev">← Sebelumnya</button>
+        <button class="btn" id="subNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Buku Kesilapan <span class="zh-note zh-text">(错题本)</span></h2>
+          <div class="zh-note">Rekod automatik jawapan salah untuk ulang kaji dan cuba semula.</div>
+        </div>
+        <button class="btn btn-danger" id="btnClearMistakes">Padam Semua <span class="zh-text">(清空错题)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh-note zh-text">(贴纸与成就徽章)</span></h2>
+      <p id="achievementSummary"></p>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh-note zh-text">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Papar Terjemahan 华语 [中文]</strong><div class="zh-note">Tunjukkan istilah dwibahasa Bahasa Melayu + 华语.</div></div>
+        <input type="checkbox" id="toggleZh" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><div class="zh-note">自动将错题存入错题本。</div></div>
+        <input type="checkbox" id="toggleAutoSave" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div><strong>Saiz Teks <span class="zh-text">(字体大小)</span></strong><div class="zh-note">Pilih Biasa atau Besar.</div></div>
+        <div class="pill-row" style="margin:0;">
+          <button class="pill-btn active" id="fontNormal">Biasa</button>
+          <button class="pill-btn" id="fontLarge">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border:none;">
+        <div><strong>Set Semula Semua Kemajuan <span class="zh-text">(重置进度)</span></strong><div class="zh-note">Padam skor, buku kesilapan dan lencana.</div></div>
+        <button class="btn btn-danger" id="btnOpenReset">Set Semula <span class="zh-text">(重置)</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 style="margin-top:0;">Sahkan Set Semula <span class="zh-text">(确认重置)</span></h3>
+    <p>Adakah anda pasti mahu memadamkan semua skor, rekod Buku Kesilapan dan lencana pencapaian?</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-secondary" id="btnCancelReset">Batal <span class="zh-text">(取消)</span></button>
+      <button class="btn btn-danger" id="btnConfirmReset">Ya, Padam Semua <span class="zh-text">(确认清空)</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'kssm_geo_t1_bab6_state_v1';
+  const defaultState = { streak: 1, score: 0, showZh: true, autoSaveMistakes: true, largeText: false, answeredQuiz: {}, mistakes: [], completedSub: [], unlockedBadges: [] };
+  let state = loadState();
+  function loadState() {
+    try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState); }
+    catch (e) { return Object.assign({}, defaultState); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateHeader(); checkBadges();
+  }
+  function updateHeader() {
+    document.getElementById('hdrStreak').textContent = state.streak;
+    document.getElementById('hdrScore').textContent = state.score;
+    document.body.classList.toggle('hide-zh', !state.showZh);
+    document.body.classList.toggle('large-text', !!state.largeText);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'kesilapan') renderMistakes();
+      if (btn.dataset.tab === 'pelekat') renderBadges();
+    });
+  });
+
+  // Widget 1: Map markers
+  const markers = [
+    { x: 138, y: 98, type: 'tinggi', color: '#dc2626', label: 'Banjaran Titiwangsa', info: '<strong>Banjaran Titiwangsa 蒂蒂旺沙山脉:</strong> "Tulang belakang" Semenanjung Malaysia; puncak Gunung Korbu; pelancongan (Cameron/Genting) & kawasan tadahan hujan.' },
+    { x: 162, y: 112, type: 'tinggi', color: '#dc2626', label: 'Banjaran Tahan', info: '<strong>Banjaran Tahan 大汉山脉:</strong> Gunung Tahan ialah gunung tertinggi di Semenanjung Malaysia.' },
+    { x: 515, y: 80, type: 'tinggi', color: '#dc2626', label: 'Banjaran Crocker', info: '<strong>Banjaran Crocker 克洛克山脉 (Sabah):</strong> Gunung Kinabalu (4,095 m), tertinggi di Malaysia & Asia Tenggara.' },
+    { x: 108, y: 62, type: 'pamah', color: '#16a34a', label: 'Dataran Kedah-Perlis', info: '<strong>Dataran Kedah-Perlis 吉打-玻璃市平原:</strong> Tanih aluvium rata & subur; "Jelapang Padi" utama Malaysia.' },
+    { x: 146, y: 64, type: 'pamah', color: '#16a34a', label: 'Dataran Kelantan', info: '<strong>Dataran Kelantan 吉兰丹平原:</strong> Tanih aluvium subur sesuai untuk penanaman padi.' },
+    { x: 378, y: 170, type: 'pamah', color: '#16a34a', label: 'Delta Rajang', info: '<strong>Delta Rajang 拉让三角洲 (Sarawak):</strong> Lembangan luas dan subur untuk pertanian.' },
+    { x: 96, y: 50, type: 'pinggir', color: '#0284c7', label: 'Pulau Langkawi', info: '<strong>Pulau Langkawi 浮罗交怡:</strong> Destinasi pelancongan pantai & geopark terkenal di Kedah.' },
+    { x: 196, y: 202, type: 'pinggir', color: '#0284c7', label: 'Tanjung Piai', info: '<strong>Tanjung Piai 丹绒比艾 (Johor):</strong> Penghujung paling selatan Benua Asia.' },
+    { x: 558, y: 120, type: 'pinggir', color: '#0284c7', label: 'Pulau Sipadan', info: '<strong>Pulau Sipadan 西巴丹岛 (Sabah):</strong> Satu-satunya pulau laut (oceanic island) di Malaysia.' }
+  ];
+  function renderMarkers(filter) {
+    const g = document.getElementById('mapMarkers');
+    const list = filter === 'all' ? markers : markers.filter(m => m.type === filter);
+    g.innerHTML = list.map((m, i) => `<g class="marker-dot" data-idx="${markers.indexOf(m)}">
+      <circle cx="${m.x}" cy="${m.y}" r="8" fill="${m.color}" stroke="#fff" stroke-width="2"/>
+      <title>${m.label}</title>
+    </g>`).join('');
+    g.querySelectorAll('.marker-dot').forEach(el => {
+      el.addEventListener('click', () => {
+        document.getElementById('mapDetail').innerHTML = markers[Number(el.dataset.idx)].info;
+      });
+    });
+  }
+  document.querySelectorAll('#mapLayerBtns .pill-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#mapLayerBtns .pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderMarkers(b.dataset.mlayer);
+    });
+  });
+  renderMarkers('all');
+
+  // Widget 2: Zone matching
+  const zones = {
+    highland: { q: 'Zon: <strong>Tanah Tinggi &gt; 1,000 m (高地)</strong> — Pilih aktiviti ekonomi paling sesuai:', opts: ['Pertanian hawa sederhana (teh/sayur)', 'Pelabuhan kontena laut dalam', 'Penanaman sawah padi aluvium'], ans: 0, exp: 'Suhu sejuk sesuai untuk teh, sayur-sayuran, bunga-bungaan dan pelancongan.' },
+    plain: { q: 'Zon: <strong>Tanah Pamah Aluvium (冲积平原)</strong> — Pilih aktiviti ekonomi paling sesuai:', opts: ['Penjanaan kuasa hidroelektrik', 'Penanaman padi & pembandaran', 'Carigali petroleum luar pesisir'], ans: 1, exp: 'Tanah pamah rata dan subur sesuai untuk padi, petempatan dan pengangkutan.' },
+    coast: { q: 'Zon: <strong>Pinggir Laut Berteluk Dalam (深水海湾)</strong> — Pilih fungsi paling sesuai:', opts: ['Pelabuhan perdagangan & perikanan', 'Pertanian hawa sederhana', 'Empangan hidroelektrik'], ans: 0, exp: 'Teluk yang terlindung dan dalam sesuai untuk membina pelabuhan.' },
+    river: { q: 'Zon: <strong>Sungai Pedalaman Sarawak (砂拉越内陆河流)</strong> — Pilih peranan utama:', opts: ['Jalan pengangkutan air pedalaman', 'Tapak lapangan terbang antarabangsa', 'Penanaman teh'], ans: 0, exp: 'Sungai Rajang menghubungkan kawasan pedalaman dengan bandar.' }
+  };
+  function renderZone(k) {
+    document.querySelectorAll('#zoneBtns .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.zone === k));
+    const z = zones[k];
+    document.getElementById('zonePrompt').innerHTML = z.q;
+    document.getElementById('zoneFeedback').innerHTML = '';
+    const ch = document.getElementById('zoneChoices');
+    ch.innerHTML = z.opts.map((o, i) => `<button class="btn btn-secondary" data-zi="${i}">${o}</button>`).join('');
+    ch.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = Number(btn.dataset.zi) === z.ans;
+        document.getElementById('zoneFeedback').innerHTML = `<div class="feedback-box ${ok ? 'feedback-ok' : 'feedback-err'}"><strong>${ok ? 'Tepat! 正确' : 'Cuba lagi 再试一次'}</strong> — ${z.exp}</div>`;
+      });
+    });
+  }
+  document.querySelectorAll('#zoneBtns .pill-btn').forEach(b => b.addEventListener('click', () => renderZone(b.dataset.zone)));
+  renderZone('highland');
+
+  // 40 Quiz Questions (25 OAP + 15 OPB)
+  const subtopicLabels = { '6.1': '6.1 Jenis Bentuk Muka Bumi', '6.2a': '6.2a Banjaran & Tanah Tinggi', '6.2b': '6.2b Tanah Pamah & Pinggir Laut', '6.3': '6.3 Kepentingan' };
+  const oapBank = [
+    ['6.1', 'Tanah pamah ialah kawasan rendah yang berketinggian ___.', ['Melebihi 180 m', 'Kurang daripada 180 m', 'Melebihi 500 m', 'Di bawah aras laut sahaja'], 1, 'Tanah pamah < 180 m dari aras laut.'],
+    ['6.1', 'Panjang pinggir laut Malaysia ialah kira-kira ___.', ['1,200 km', '2,500 km', '4,800 km', '9,000 km'], 2, 'Pinggir laut Malaysia kira-kira 4,800 km.'],
+    ['6.1', 'Laut cetek di sekeliling Malaysia terletak di atas ___.', ['Pentas Sunda', 'Zon Benam', 'Trench Mariana', 'Kutub Utara'], 0, 'Malaysia terletak di atas Pentas Sunda.'],
+    ['6.1', 'Antara berikut, yang manakah ciri hakisan pinggir laut?', ['Delta', 'Batu tunggul', 'Padi sawah', 'Empangan'], 1, 'Batu tunggul ialah hasil hakisan laut.'],
+    ['6.1', 'Saliran di Malaysia merujuk kepada ___.', ['Gunung dan bukit', 'Sungai dan tasik', 'Tanjung dan teluk', 'Pantai berpasir'], 1, 'Saliran merangkumi sungai dan tasik.'],
+    ['6.1', 'Urutan hakisan tanjung yang betul ialah ___.', ['Batu sisa → Gua → Gerbang laut', 'Gua → Gerbang laut → Batu tunggul', 'Batu tunggul → Gua → Pantai', 'Teluk → Gunung → Delta'], 1, 'Gua → Gerbang laut → Batu tunggul → Batu sisa.'],
+    ['6.2a', 'Banjaran yang menjadi "tulang belakang" Semenanjung Malaysia ialah ___.', ['Banjaran Tahan', 'Banjaran Titiwangsa', 'Banjaran Crocker', 'Banjaran Bintang'], 1, 'Banjaran Titiwangsa (蒂蒂旺沙山脉).'],
+    ['6.2a', 'Gunung tertinggi di Malaysia ialah ___.', ['Gunung Tahan', 'Gunung Korbu', 'Gunung Kinabalu', 'Gunung Trus Madi'], 2, 'Gunung Kinabalu terletak di Banjaran Crocker, Sabah.'],
+    ['6.2a', 'Gunung tertinggi di Semenanjung Malaysia ialah ___.', ['Gunung Kinabalu', 'Gunung Tahan', 'Gunung Mulu', 'Gunung Ledang'], 1, 'Gunung Tahan berada di Banjaran Tahan.'],
+    ['6.2a', 'Banjaran Crocker, Trus Madi dan Brassey terletak di negeri ___.', ['Sarawak', 'Sabah', 'Pahang', 'Perak'], 1, 'Ketiga-tiga banjaran berada di Sabah.'],
+    ['6.2a', 'Gunung Korbu terletak di ___.', ['Banjaran Titiwangsa', 'Banjaran Nakawan', 'Banjaran Iran', 'Banjaran Kapuas Hulu'], 0, 'Gunung Korbu berada di Banjaran Titiwangsa.'],
+    ['6.2a', 'Banjaran Tama Abu dan Pergunungan Hose terletak di ___.', ['Sabah', 'Sarawak', 'Kelantan', 'Perlis'], 1, 'Terletak di pedalaman Sarawak.'],
+    ['6.2b', 'Dataran Kedah-Perlis terkenal dengan penanaman ___.', ['Teh', 'Padi', 'Strawberi', 'Koko'], 1, 'Jelapang Padi utama Malaysia.'],
+    ['6.2b', 'Delta Rajang membentuk lembangan luas di pantai barat ___.', ['Sabah', 'Sarawak', 'Johor', 'Perak'], 1, 'Delta Rajang terletak di Sarawak.'],
+    ['6.2b', 'Penghujung paling selatan Benua Asia ialah ___.', ['Tanjung Datu', 'Tanjung Piai', 'Teluk Kemang', 'Pulau Langkawi'], 1, 'Tanjung Piai terletak di Johor.'],
+    ['6.2b', 'Satu-satunya pulau laut (oceanic island) di Malaysia ialah ___.', ['Pulau Pinang', 'Pulau Sipadan', 'Pulau Tioman', 'Pulau Redang'], 1, 'Pulau Sipadan terbentuk akibat gunung berapi dasar laut.'],
+    ['6.2b', 'Tanih utama yang subur di Dataran Kelantan ialah ___.', ['Tanih laterit', 'Tanih aluvium', 'Tanih gambut', 'Tanih pasir'], 1, 'Tanih aluvium sangat subur untuk padi.'],
+    ['6.2b', 'Teluk Kemang terletak di negeri ___.', ['Perak', 'Negeri Sembilan', 'Pahang', 'Sabah'], 1, 'Teluk Kemang (Port Dickson), Negeri Sembilan.'],
+    ['6.3', 'Tanaman hawa sederhana seperti teh dan sayur ditanam di ___.', ['Cameron Highlands', 'Dataran Johor', 'Pulau Ketam', 'Pelabuhan Klang'], 0, 'Cameron Highlands mempunyai suhu sejuk.'],
+    ['6.3', 'Contoh empangan penjanaan kuasa hidroelektrik di Sarawak ialah ___.', ['Empangan Temenggor', 'Empangan Bakun', 'Empangan Kenyir', 'Empangan Muda'], 1, 'Empangan Bakun terletak di Sarawak.'],
+    ['6.3', 'Pelabuhan utama di Johor ialah ___.', ['Pelabuhan Klang', 'Pelabuhan Tanjung Pelepas', 'Pelabuhan Bintulu', 'Pelabuhan Sandakan'], 1, 'Pelabuhan Tanjung Pelepas (PTP).'],
+    ['6.3', 'Sungai yang menjadi sempadan semula jadi antara Perak dan Selangor ialah ___.', ['Sungai Bernam', 'Sungai Endau', 'Sungai Golok', 'Sungai Rajang'], 0, 'Sungai Bernam.'],
+    ['6.3', 'Rancangan Pengairan Muda dijalankan untuk mengairi sawah padi di ___.', ['Kedah-Perlis', 'Sabah', 'Melaka', 'Sarawak'], 0, 'Menyokong penanaman padi di Dataran Kedah-Perlis.'],
+    ['6.3', 'Kawasan luar pesisir Terengganu, Sabah dan Sarawak kaya dengan ___.', ['Bijih timah', 'Petroleum dan gas asli', 'Arang batu', 'Emas'], 1, 'Sumber tenaga penting negara.'],
+    ['6.3', 'Jalan pengangkutan air penting di pedalaman Sarawak ialah ___.', ['Sungai Rajang', 'Sungai Melaka', 'Sungai Muda', 'Sungai Klang'], 0, 'Sungai Rajang boleh dimudiki hingga ke Kapit.']
+  ];
+  const quizQuestions = oapBank.map((item, idx) => ({
+    id: 'Q' + (idx + 1), type: 'OAP', subtopic: item[0], diff: idx % 5 === 4 ? 'T' : 'R',
+    prompt: item[1], options: item[2], answer: item[3], explanation: item[4],
+    hints: ['Kenal pasti kata kunci bagi ' + subtopicLabels[item[0]] + '.', 'Rujuk peta atau nota di Tab Ringkasan.']
+  }));
+  const opbBank = [
+    ['6.1', 'TF', 'Betul atau Salah: Tanah tinggi mempunyai ketinggian melebihi 180 m dari aras laut.', ['Betul', 'Salah'], 0, 'Tanah tinggi > 180 m.'],
+    ['6.1', 'TF', 'Betul atau Salah: Gua dan gerbang laut terbentuk akibat pemendapan sungai.', ['Betul', 'Salah'], 1, 'Terbentuk akibat hakisan pinggir laut.'],
+    ['6.2a', 'TF', 'Betul atau Salah: Banjaran gunung di Semenanjung Malaysia ialah gunung lipat tua yang stabil.', ['Betul', 'Salah'], 0, 'Banjaran di Semenanjung ialah gunung lipat tua.'],
+    ['6.2a', 'FILL', 'Lengkapkan: Gunung tertinggi di Malaysia ialah Gunung ___.', 'Kinabalu', 'Gunung Kinabalu di Sabah.'],
+    ['6.2a', 'MATCH', 'Padankan banjaran dengan lokasi negeri/wilayah:', [
+      { left: 'Banjaran Crocker', opts: ['Pilih...', 'Sabah', 'Sarawak', 'Semenanjung'], ans: 'Sabah' },
+      { left: 'Banjaran Titiwangsa', opts: ['Pilih...', 'Sabah', 'Sarawak', 'Semenanjung'], ans: 'Semenanjung' },
+      { left: 'Banjaran Tama Abu', opts: ['Pilih...', 'Sabah', 'Sarawak', 'Semenanjung'], ans: 'Sarawak' }
+    ], 'Crocker (Sabah), Titiwangsa (Semenanjung), Tama Abu (Sarawak).'],
+    ['6.2b', 'TF', 'Betul atau Salah: Tanjung Piai terletak di negeri Sabah.', ['Betul', 'Salah'], 1, 'Tanjung Piai terletak di Johor.'],
+    ['6.2b', 'FILL', 'Lengkapkan: Dataran Kedah-Perlis kaya dengan tanih ___.', 'aluvium', 'Tanih aluvium subur untuk padi.'],
+    ['6.2b', 'MATCH', 'Padankan lokasi dengan jenis bentuk muka bumi:', [
+      { left: 'Delta Rajang', opts: ['Pilih...', 'Tanah Pamah', 'Pinggir Laut'], ans: 'Tanah Pamah' },
+      { left: 'Pulau Tioman', opts: ['Pilih...', 'Tanah Pamah', 'Pinggir Laut'], ans: 'Pinggir Laut' }
+    ], 'Delta = tanah pamah; Pulau = pinggir laut.'],
+    ['6.3', 'TF', 'Betul atau Salah: Empangan Kenyir terletak di negeri Terengganu.', ['Betul', 'Salah'], 0, 'Tasik/Empangan Kenyir di Terengganu.'],
+    ['6.3', 'FILL', 'Lengkapkan: Sungai yang menjadi sempadan Johor dan Pahang ialah Sungai ___.', 'Endau', 'Sungai Endau.'],
+    ['6.3', 'MATCH', 'Padankan bentuk muka bumi dengan kepentingannya:', [
+      { left: 'Tanah Tinggi', opts: ['Pilih...', 'Pelancongan hawa sederhana', 'Pelabuhan kontena'], ans: 'Pelancongan hawa sederhana' },
+      { left: 'Pinggir Laut', opts: ['Pilih...', 'Pelancongan hawa sederhana', 'Pelabuhan kontena'], ans: 'Pelabuhan kontena' }
+    ], 'Tanah tinggi: suhu sejuk; Pinggir laut: pelabuhan.'],
+    ['6.1', 'TF', 'Betul atau Salah: Pentas Sunda ialah laut dalam yang mengelilingi Malaysia.', ['Betul', 'Salah'], 1, 'Pentas Sunda ialah laut cetek.'],
+    ['6.3', 'FILL', 'Lengkapkan: Kawasan tanah tinggi bertindak sebagai kawasan tadahan ___.', 'hujan', 'Kawasan tadahan hujan.'],
+    ['6.2b', 'TF', 'Betul atau Salah: Pulau Langkawi terletak di negeri Kedah.', ['Betul', 'Salah'], 0, 'Pulau Langkawi, Kedah.'],
+    ['6.3', 'FILL', 'Lengkapkan: Teh dan sayur-sayuran hawa sederhana banyak ditanam di Cameron ___.', 'Highlands', 'Cameron Highlands, Pahang.']
+  ];
+  opbBank.forEach((item, idx) => {
+    quizQuestions.push({
+      id: 'Q' + (26 + idx), type: 'OPB', format: item[1], subtopic: item[0], diff: idx % 4 === 3 ? 'T' : 'S',
+      prompt: item[2], options: item[3], answer: item[4], explanation: item[5],
+      hints: ['Semak istilah utama dalam ' + subtopicLabels[item[0]] + '.']
+    });
+  });
+
+  // 20 Subjective / KBAT (10 R, 6 S, 4 T)
+  const subSeeds = [
+    ['R', '6.1', 'Jenis Bentuk Muka Bumi', 'Namakan 4 jenis bentuk muka bumi utama di Malaysia.', '4m', ['Bermula dengan Tanah Tinggi.'], 'Tanah tinggi, tanah pamah, pinggir laut, saliran (4m).'],
+    ['R', '6.1', 'Tanah Tinggi vs Pamah', 'Nyatakan perbezaan ketinggian antara tanah tinggi dan tanah pamah.', '2m', ['Bandingkan dengan 180 m.'], 'Tanah tinggi > 180 m (1m); tanah pamah < 180 m (1m).'],
+    ['R', '6.2a', 'Tulang Belakang Semenanjung', 'Namakan banjaran yang digelar tulang belakang Semenanjung Malaysia dan satu puncaknya.', '2m', ['Titiwangsa & Korbu.'], 'Banjaran Titiwangsa (1m), Gunung Korbu (1m).'],
+    ['R', '6.2a', 'Gunung Tertinggi', 'Namakan gunung tertinggi di Malaysia dan banjarannya.', '2m', ['Sabah.'], 'Gunung Kinabalu (1m), Banjaran Crocker (1m).'],
+    ['R', '6.2b', 'Dataran Aluvium', 'Senaraikan 2 dataran yang terkenal sebagai kawasan penanaman padi.', '2m', ['Kedah-Perlis, Kelantan.'], 'Dataran Kedah-Perlis (1m), Dataran Kelantan (1m).'],
+    ['R', '6.2b', 'Pulau Laut', 'Namakan satu-satunya pulau laut (oceanic island) di Malaysia.', '2m', ['Terletak di Sabah.'], 'Pulau Sipadan (2m).'],
+    ['R', '6.3', 'Tanah Tinggi', 'Nyatakan 3 kepentingan tanah tinggi di Malaysia.', '3m', ['Pelancongan, pertanian, hidro.'], 'Pelancongan, pertanian hawa sederhana, hidroelektrik (3m).'],
+    ['R', '6.3', 'Empangan Hidroelektrik', 'Namakan 2 empangan hidroelektrik utama di Malaysia.', '2m', ['Temenggor, Bakun, Kenyir.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '6.3', 'Pelabuhan Utama', 'Namakan 2 pelabuhan penting di Malaysia.', '2m', ['Klang, PTP, Bintulu.'], 'Mana-mana dua pelabuhan utama (2m).'],
+    ['R', '6.3', 'Sempadan Sungai', 'Namakan 2 sungai yang menjadi sempadan semula jadi antara negeri.', '2m', ['Bernam, Endau, Golok.'], 'Sungai Bernam & Sungai Endau (2m).'],
+    ['S', '6.2b', 'Jelapang Padi', 'Jelaskan mengapa Dataran Kedah-Perlis dan Dataran Kelantan sesuai untuk penanaman padi.', '6m', ['Tanih aluvium, muka bumi rata, pengairan.'], 'Tanah pamah rata (2m), tanih aluvium subur (2m), kemudahan pengairan Muda (2m).'],
+    ['S', '6.3', 'Perbandingan Ekonomi', 'Bandingkan kegiatan ekonomi utama di Banjaran Titiwangsa dan Dataran Selangor.', '6m', ['Suhu sejuk vs pembandaran/industri.'], 'Titiwangsa: pelancongan/teh/tadahan hujan (3m); Dataran Selangor: industri/perdagangan/petempatan (3m).'],
+    ['S', '6.1', 'Hakisan Pinggir Laut', 'Terangkan bagaimana tanjung boleh berubah menjadi gua, gerbang laut dan batu tunggul.', '6m', ['Hakisan ombak berterusan.'], 'Ombak menghakis gua (2m), tembus jadi gerbang laut (2m), runtuh jadi batu tunggul (2m).'],
+    ['S', '6.3', 'Saliran Pedalaman', 'Huraikan peranan Sungai Rajang kepada penduduk pedalaman Sarawak.', '5m', ['Pengangkutan, air, perikanan.'], 'Jalan pengangkutan air utama ke Kapit (3m), sumber air & ikan air tawar (2m).'],
+    ['S', '6.3', 'Sumber Tenaga Luar Pesisir', 'Jelaskan kepentingan kawasan pinggir laut kepada sektor perlombongan Malaysia.', '4m', ['Petroleum & gas asli.'], 'Sumber petroleum & gas asli di Terengganu, Sabah, Sarawak (2m), menjana pendapatan negara (2m).'],
+    ['S', '6.2a', 'Gunung Lipat Tua', 'Nyatakan 2 ciri banjaran gunung di Semenanjung Malaysia berbanding gunung lipat muda.', '4m', ['Lebih rendah dan stabil.'], 'Lebih rendah akibat gondolan (2m), stabil tanpa gempa/gunung berapi aktif (2m).'],
+    ['T', '6.3', 'KBAT — Pembangunan Cerun', 'Nilaikan risiko alam sekitar akibat pembangunan pusat peranginan tanah tinggi tanpa kawalan.', '6m', ['Tanah runtuh, hakisan, tadahan hujan.'], 'Tanah runtuh & hakisan cerun (2m), pencemaran sungai (2m), menjejaskan kawasan tadahan hujan (2m).'],
+    ['T', '6.3', 'KBAT — Penambakan Laut', 'Bincangkan kebaikan dan kesan negatif projek penambakan pinggir laut.', '6m', ['Tanah baharu vs ekosistem marin.'], 'Kebaikan: ruang pembangunan/pelabuhan (3m). Negatif: kemusnahan paya bakau & habitat marin (3m).'],
+    ['T', '6.3', 'KBAT — Ekopelancongan', 'Cadangkan langkah memastikan pelancongan di Pulau Sipadan dan Langkawi kekal lestari.', '6m', ['Had pengunjung, kitar semula, penguatkuasaan.'], 'Had kapasiti pelancong (2m), kawalan sisa/plastik (2m), pendidikan alam sekitar (2m).'],
+    ['T', '6.3', 'KBAT — Perancangan Wilayah', 'Mengapakah petempatan padat dan lebuh raya utama tertumpu di pantai barat Semenanjung Malaysia?', '6m', ['Tanah pamah luas, sejarah perlombongan, pelabuhan.'], 'Tanah pamah lebih luas & rata (2m), jaringan pengangkutan lengkap (2m), peluang pekerjaan industri (2m).']
+  ];
+  const subQuestions = subSeeds.map((s, idx) => ({ id: 'S' + (idx + 1), diff: s[0], subtopic: s[1], title: s[2], prompt: s[3], marks: s[4], hints: s[5], scheme: s[6] }));
+
+  let quizFilter = 'all', quizList = [...quizQuestions], quizIndex = 0, quizHintStep = 0;
+  function applyQuizFilter(filter, randomFive = false) {
+    quizFilter = filter;
+    document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    let base = filter === 'all' ? [...quizQuestions] : quizQuestions.filter(q => q.subtopic === filter);
+    if (randomFive) base = base.sort(() => Math.random() - 0.5).slice(0, 5);
+    quizList = base; quizIndex = 0; quizHintStep = 0; renderQuiz();
+  }
+  function recordMistake(id, sourceType, prompt, correctText) {
+    if (!state.autoSaveMistakes) return;
+    if (!state.mistakes.some(m => m.id === id)) { state.mistakes.push({ id, sourceType, prompt, correctText }); saveState(); }
+  }
+  function renderQuiz() {
+    const q = quizList[quizIndex]; if (!q) return;
+    document.getElementById('quizProgressText').textContent = `Soalan ${quizIndex + 1} daripada ${quizList.length} (${q.id} • ${q.type})`;
+    document.getElementById('quizProgressBar').style.width = `${((quizIndex + 1) / quizList.length) * 100}%`;
+    const saved = state.answeredQuiz[q.id];
+    let html = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag">${q.type}</span></div><p><strong>${q.prompt}</strong></p>`;
+    if (q.type === 'OAP' || q.format === 'TF') {
+      html += `<div class="option-list">`;
+      q.options.forEach((opt, i) => {
+        let cls = 'option-btn';
+        if (saved !== undefined) { if (i === q.answer) cls += ' correct'; else if (i === saved.chosen && !saved.isCorrect) cls += ' wrong'; }
+        const pre = q.type === 'OAP' ? ['A','B','C','D'][i] + '. ' : '';
+        html += `<button class="${cls}" data-opt="${i}" ${saved !== undefined ? 'disabled' : ''}>${pre}${opt}</button>`;
+      });
+      html += `</div>`;
+    } else if (q.format === 'FILL') {
+      html += `<div class="opb-row"><input type="text" id="fillInput" placeholder="Taip jawapan..." value="${saved ? (saved.val || '') : ''}" ${saved ? 'disabled' : ''}><button class="btn" id="btnCheckFill" style="margin-top:8px;" ${saved ? 'disabled' : ''}>Semak</button></div>`;
+    } else if (q.format === 'MATCH') {
+      html += `<div class="match-grid">` + q.options.map((r, rIdx) => `<div class="match-item"><strong>${r.left}</strong><select class="match-sel" data-row="${rIdx}" ${saved ? 'disabled' : ''}>` + r.opts.map(o => `<option value="${o}" ${saved && saved.vals && saved.vals[rIdx] === o ? 'selected' : ''}>${o}</option>`).join('') + `</select></div>`).join('') + `</div><button class="btn" id="btnCheckMatch" ${saved ? 'disabled' : ''}>Semak Padanan</button>`;
+    }
+    html += `<div class="pill-row"><button class="btn btn-secondary" id="btnNextHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${quizHintStep}/${q.hints.length}</button><button class="btn btn-secondary" id="btnResetHint">Set Semula Pembayang</button></div>`;
+    if (quizHintStep > 0) html += `<ol class="hint-list">` + q.hints.slice(0, quizHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>`;
+    if (saved !== undefined) html += `<div class="feedback-box ${saved.isCorrect ? 'feedback-ok' : 'feedback-err'}"><strong>${saved.isCorrect ? 'Betul! 正确 (+10)' : 'Kurang tepat. 再接再厉'}</strong> — ${q.explanation}</div>`;
+    const c = document.getElementById('quizContainer'); c.innerHTML = html;
+    c.querySelectorAll('.option-btn').forEach(btn => btn.addEventListener('click', () => {
+      const chosen = Number(btn.dataset.opt), ok = chosen === q.answer;
+      state.answeredQuiz[q.id] = { chosen, isCorrect: ok };
+      if (ok) state.score += 10; else recordMistake(q.id, 'Kuiz', q.prompt, q.options[q.answer]);
+      saveState(); renderQuiz();
+    }));
+    const fb = document.getElementById('btnCheckFill');
+    if (fb) fb.addEventListener('click', () => {
+      const val = document.getElementById('fillInput').value.trim(), ok = val.toLowerCase() === q.answer.toLowerCase();
+      state.answeredQuiz[q.id] = { val, isCorrect: ok };
+      if (ok) state.score += 10; else recordMistake(q.id, 'Kuiz', q.prompt, q.answer);
+      saveState(); renderQuiz();
+    });
+    const mb = document.getElementById('btnCheckMatch');
+    if (mb) mb.addEventListener('click', () => {
+      const vals = Array.from(c.querySelectorAll('.match-sel')).map(s => s.value), ok = q.options.every((r, i) => vals[i] === r.ans);
+      state.answeredQuiz[q.id] = { vals, isCorrect: ok };
+      if (ok) state.score += 15; else recordMistake(q.id, 'Kuiz', q.prompt, q.options.map(r => `${r.left} → ${r.ans}`).join('; '));
+      saveState(); renderQuiz();
+    });
+    document.getElementById('btnNextHint').addEventListener('click', () => { if (quizHintStep < q.hints.length) { quizHintStep++; renderQuiz(); } });
+    document.getElementById('btnResetHint').addEventListener('click', () => { quizHintStep = 0; renderQuiz(); });
+  }
+  document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.addEventListener('click', () => applyQuizFilter(b.dataset.filter, false)));
+  document.getElementById('btnRandom5').addEventListener('click', () => applyQuizFilter(quizFilter, true));
+  document.getElementById('quizPrev').addEventListener('click', () => { if (quizIndex > 0) { quizIndex--; quizHintStep = 0; renderQuiz(); } });
+  document.getElementById('quizNext').addEventListener('click', () => { if (quizIndex < quizList.length - 1) { quizIndex++; quizHintStep = 0; renderQuiz(); } });
+
+  let subDiff = 'all', subList = [...subQuestions], subIndex = 0, subHintStep = 0, showScheme = false;
+  function applySubDiff(d) {
+    subDiff = d;
+    document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === d));
+    subList = d === 'all' ? [...subQuestions] : subQuestions.filter(q => q.diff === d);
+    subIndex = 0; subHintStep = 0; showScheme = false; renderSub();
+  }
+  function renderSub() {
+    const q = subList[subIndex]; if (!q) return;
+    const dc = q.diff === 'R' ? 'tag-diff-r' : (q.diff === 'S' ? 'tag-diff-s' : 'tag-diff-t');
+    const dn = q.diff === 'R' ? 'Rendah 低阶' : (q.diff === 'S' ? 'Sederhana 中阶' : 'Tinggi / KBAT 高阶');
+    document.getElementById('subProgressText').textContent = `Soalan ${subIndex + 1} daripada ${subList.length} (${q.id} • ${q.marks})`;
+    const c = document.getElementById('subContainer');
+    c.innerHTML = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag ${dc}">${dn}</span><span class="tag">${q.marks}</span></div>
+      <h3>${q.title}</h3><p>${q.prompt}</p>
+      <div class="subq-block"><label><strong>(a) Jawapan anda 你的作答:</strong></label><input type="text" id="subAnsInput" placeholder="Tulis isi utama jawapan anda..."></div>
+      <div class="pill-row">
+        <button class="btn" id="btnSubDone">Tanda Selesai &amp; +20 Skor</button>
+        <button class="btn btn-secondary" id="btnSubHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${subHintStep}/${q.hints.length}</button>
+        <button class="btn btn-secondary" id="btnSubResetHint">Set Semula Pembayang</button>
+        <button class="btn btn-secondary" id="btnToggleScheme">${showScheme ? 'Sembunyi' : 'Lihat'} Skema Pemarkahan 评分标准</button>
+      </div>
+      ${subHintStep > 0 ? `<ol class="hint-list">` + q.hints.slice(0, subHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>` : ''}
+      ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan 评分标准:</strong><br>${q.scheme}</div>` : ''}`;
+    document.getElementById('btnSubDone').addEventListener('click', () => {
+      if (!document.getElementById('subAnsInput').value.trim()) { recordMistake(q.id, 'Subjektif', q.prompt, q.scheme); alert('Sila tulis jawapan ringkas terlebih dahulu.'); return; }
+      if (!state.completedSub.includes(q.id)) { state.completedSub.push(q.id); state.score += 20; saveState(); }
+      showScheme = true; renderSub();
+    });
+    document.getElementById('btnSubHint').addEventListener('click', () => { if (subHintStep < q.hints.length) { subHintStep++; renderSub(); } });
+    document.getElementById('btnSubResetHint').addEventListener('click', () => { subHintStep = 0; renderSub(); });
+    document.getElementById('btnToggleScheme').addEventListener('click', () => { showScheme = !showScheme; renderSub(); });
+  }
+  document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.addEventListener('click', () => applySubDiff(b.dataset.diff)));
+  document.getElementById('subPrev').addEventListener('click', () => { if (subIndex > 0) { subIndex--; subHintStep = 0; showScheme = false; renderSub(); } });
+  document.getElementById('subNext').addEventListener('click', () => { if (subIndex < subList.length - 1) { subIndex++; subHintStep = 0; showScheme = false; renderSub(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById('mistakesList');
+    if (!state.mistakes.length) { el.innerHTML = '<div class="info-box">Tiada rekod kesilapan buat masa ini. 暂无错题记录。</div>'; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="info-box" style="margin-bottom:10px;"><strong>[${m.sourceType} • ${m.id}] ${m.prompt}</strong><div style="margin-top:4px;color:var(--ok);">Jawapan / Skema: ${m.correctText}</div></div>`).join('');
+  }
+  document.getElementById('btnClearMistakes').addEventListener('click', () => { state.mistakes = []; saveState(); renderMistakes(); });
+
+  const badges = [
+    { id: 'banjaran', title: 'Penjelajah Banjaran', zh: '山脉探险家', req: 50, color: '#0f766e' },
+    { id: 'bentuk', title: 'Pakar Bentuk Muka Bumi', zh: '地形达人', req: 120, color: '#0284c7' },
+    { id: 'wilayah', title: 'Perancang Wilayah', zh: '区域规划师', req: 220, color: '#d97706' }
+  ];
+  function checkBadges() { badges.forEach(b => { if (state.score >= b.req && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id); }); }
+  function renderBadges() {
+    checkBadges();
+    document.getElementById('achievementSummary').textContent = `Lencana dibuka: ${state.unlockedBadges.length} / ${badges.length} • Skor semasa: ${state.score}`;
+    document.getElementById('badgeGrid').innerHTML = badges.map(b => {
+      const ok = state.unlockedBadges.includes(b.id);
+      return `<div class="badge-card ${ok ? 'unlocked' : 'locked'}"><svg viewBox="0 0 80 80" width="68" height="68"><circle cx="40" cy="40" r="34" fill="${ok ? b.color : '#94a3b8'}" opacity="0.18"/><polygon points="40,10 49,29 70,32 54,47 58,68 40,58 22,68 26,47 10,32 31,29" fill="${ok ? b.color : '#94a3b8'}"/></svg><div><strong>${b.title}</strong></div><div class="zh-note">${b.zh}</div><div style="font-size:0.82rem;margin-top:4px;">${ok ? '✓ Diperoleh' : `Perlukan ${b.req} skor`}</div></div>`;
+    }).join('');
+  }
+
+  const toggleZh = document.getElementById('toggleZh'), toggleAutoSave = document.getElementById('toggleAutoSave');
+  const fontNormal = document.getElementById('fontNormal'), fontLarge = document.getElementById('fontLarge'), resetModal = document.getElementById('resetModal');
+  toggleZh.checked = !!state.showZh; toggleAutoSave.checked = !!state.autoSaveMistakes;
+  fontNormal.classList.toggle('active', !state.largeText); fontLarge.classList.toggle('active', !!state.largeText);
+  toggleZh.addEventListener('change', () => { state.showZh = toggleZh.checked; saveState(); });
+  toggleAutoSave.addEventListener('change', () => { state.autoSaveMistakes = toggleAutoSave.checked; saveState(); });
+  fontNormal.addEventListener('click', () => { state.largeText = false; fontNormal.classList.add('active'); fontLarge.classList.remove('active'); saveState(); });
+  fontLarge.addEventListener('click', () => { state.largeText = true; fontLarge.classList.add('active'); fontNormal.classList.remove('active'); saveState(); });
+  document.getElementById('btnOpenReset').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('btnConfirmReset').addEventListener('click', () => { state = Object.assign({}, defaultState); saveState(); resetModal.classList.remove('open'); renderQuiz(); renderSub(); renderMistakes(); renderBadges(); });
+
+  updateHeader(); renderQuiz(); renderSub(); renderMistakes(); renderBadges();
+})();
+</script>
+</body>
+</html>

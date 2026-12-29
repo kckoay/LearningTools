@@ -9,7 +9,7 @@
       --bg: #f1f5f9;
       --card: #ffffff;
       --primary: #2563eb;
-      --primary-light: #eff6ff;
+      --primary-dark: #1d4ed8;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -23,107 +23,104 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 24px 16px 56px;
+      padding: 20px 16px 56px;
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
     header {
-      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #0d9488 100%);
       color: #fff;
-      padding: 28px 26px;
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.16);
+      padding: 30px 26px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
     }
 
     .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.2);
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
     }
 
     header h1 {
       font-size: 1.85rem;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
     header p {
       opacity: 0.92;
-      font-size: 0.98rem;
+      font-size: 1rem;
     }
 
     .tip-box {
       background: #fffbeb;
-      border: 1px solid #fde68a;
+      border: 1.5px solid #fcd34d;
       color: #92400e;
-      padding: 12px 16px;
+      padding: 13px 18px;
       border-radius: 12px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .section-label {
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .pill-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .pill-btn {
       background: var(--card);
       border: 2px solid var(--border);
       color: var(--text);
-      padding: 9px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
     }
 
     .pill-btn:hover {
       border-color: var(--primary);
+      transform: translateY(-1px);
     }
 
     .pill-btn.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
-    }
-
-    .chapters-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 8px;
-      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
     .chapter-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
     }
 
     .chapter-card {
@@ -131,93 +128,108 @@
       flex-direction: column;
       justify-content: space-between;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 20px 16px;
+      overflow: hidden;
       text-decoration: none;
       color: inherit;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
     .chapter-card:hover {
       transform: translateY(-3px);
-      border-color: #93c5fd;
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.11);
+      border-color: var(--accent-color, var(--primary));
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+    .card-top-bar {
+      height: 6px;
+      width: 100%;
+      background: var(--accent-color, #2563eb);
     }
 
-    .ch-pill {
-      color: #ffffff;
+    .card-body {
+      padding: 18px 20px 14px;
+      flex-grow: 1;
+    }
+
+    .ch-badge {
+      display: inline-block;
+      background: var(--accent-color, #2563eb);
+      color: #fff;
       font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 12px;
+      font-weight: 800;
+      padding: 4px 12px;
       border-radius: 8px;
-      letter-spacing: 0.01em;
-    }
-
-    .top-arrow {
-      color: var(--muted);
-      font-size: 0.95rem;
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-
-    .chapter-card:hover .top-arrow {
-      transform: translateX(3px);
-      color: var(--primary);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
     }
 
     .ch-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
       line-height: 1.35;
+    }
+
+    .ch-zh {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #475569;
       margin-bottom: 8px;
     }
 
     .ch-desc {
-      font-size: 0.88rem;
+      font-size: 0.83rem;
       color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 20px;
+      line-height: 1.45;
     }
 
     .card-footer {
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
       font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .launch-text {
+      color: var(--accent-color, #2563eb);
+    }
+
+    .qs-pill {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
     }
 
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
-      margin-top: 40px;
+      margin-top: 42px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <span class="badge">Interactive Study Hub</span>
+      <span class="badge">KSSM Interactive Study Hub • 双语互动复习</span>
       <h1>LearningTools Study Hub</h1>
-      <p>Select a Year, Subject, and Chapter to launch an offline study app.</p>
+      <p>Select a Year, Subject, and Chapter to launch an offline-ready study app.</p>
     </header>
 
     <div class="tip-box">
-      <strong>📱 iPad &amp; Phone Tip:</strong> Open this page in Safari or Chrome, tap
-      <strong>Share → Add to Home Screen</strong> so it opens like a native study app.
+      <span>📱</span>
+      <div><strong>iPad &amp; Phone Tip:</strong> Open this page in Safari or Chrome, tap <strong>Share → Add to Home Screen</strong> so it opens like a native offline study app.</div>
     </div>
 
     <div class="section-label">1. Year / Form</div>
@@ -226,22 +238,21 @@
     <div class="section-label">2. Subject</div>
     <div class="pill-row" id="subjectTabs"></div>
 
-    <div class="chapters-header" id="chaptersHeader">📚 Chapters</div>
+    <div class="section-label">3. Chapter</div>
     <div class="chapter-grid" id="chapterGrid"></div>
 
     <footer>
-      LearningTools • Structure: Year → Subject → Chapter • Offline Ready
+      LearningTools • Structure: Year → Subject → Chapter • 100% Offline Ready
     </footer>
   </div>
 
   <script>
-    const BADGE_COLORS = [
+    const PALETTE = [
       "#2563eb", // Blue
       "#7c3aed", // Purple
-      "#059669", // Emerald Green
+      "#059669", // Emerald
       "#0d9488", // Teal
-      "#d97706", // Amber Orange
-      "#2563eb"  // Blue
+      "#d97706"  // Amber
     ];
 
     const STUDY_DATA = {
@@ -250,92 +261,92 @@
           {
             ch: "Chapter 1",
             title: "Rational Numbers",
-            desc: "有理数 — Integers, arithmetic operations, number lines, comparing & ordering, and word problems.",
-            qs: "60 Qs",
+            zh: "有理数",
+            desc: "Integers, positive & negative fractions and decimals, and combined operations.",
             path: "Form 1 Mathematics/chapter_1_rational_numbers_study_app.html"
           },
           {
             ch: "Chapter 2",
             title: "Factors and Multiples",
-            desc: "因数与倍数 — Prime factors, HCF (最大公因数), LCM (最小公倍数), and application word problems.",
-            qs: "60 Qs",
+            zh: "因数与倍数",
+            desc: "Prime factorisation, Highest Common Factor (HCF), and Lowest Common Multiple (LCM).",
             path: "Form 1 Mathematics/chapter_2_factors_and_multiples_study_app.html"
           },
           {
             ch: "Chapter 3",
             title: "Squares, Square Roots, Cubes and Cube Roots",
-            desc: "平方、平方根、立方与立方根 — Perfect squares & cubes, estimation, order of operations, and real-world word problems.",
-            qs: "60 Qs",
+            zh: "平方、平方根、立方与立方根",
+            desc: "Perfect squares, perfect cubes, estimation, and mixed numerical operations.",
             path: "Form 1 Mathematics/chapter_3_squares_square_roots_cubes_and_cube_roots_study_app.html"
           },
           {
             ch: "Chapter 4",
             title: "Ratios, Rates and Proportions",
-            desc: "比、率与比例 — Equivalent ratios, unit rates, sharing in a ratio, direct & inverse proportions.",
-            qs: "60 Qs",
+            zh: "比、率与比例",
+            desc: "Equivalent ratios, unit conversions, direct proportions, and percentage applications.",
             path: "Form 1 Mathematics/chapter_4_ratios_rates_and_proportions_study_app.html"
           },
           {
             ch: "Chapter 5",
             title: "Algebraic Expressions",
-            desc: "代数式 — Variables, coefficients, like & unlike terms, substitution, brackets, and word problems.",
-            qs: "60 Qs",
+            zh: "代数式",
+            desc: "Variables, algebraic terms, like & unlike terms, addition, subtraction, and multiplication.",
             path: "Form 1 Mathematics/chapter_5_algebraic_expressions_study_app.html"
           },
           {
             ch: "Chapter 6",
             title: "Linear Equations",
-            desc: "线性方程 — One-variable & two-variable linear equations, balancing, simultaneous setup, and word problems.",
-            qs: "60 Qs",
+            zh: "线性方程",
+            desc: "Linear equations in one and two variables, graphical representation, and problem solving.",
             path: "Form 1 Mathematics/chapter_6_linear_equations_study_app.html"
           },
           {
             ch: "Chapter 7",
             title: "Linear Inequalities",
-            desc: "线性不等式 — Inequality symbols, number line representation, solving & simultaneous linear inequalities.",
-            qs: "60 Qs",
+            zh: "线性不等式",
+            desc: "Number lines, properties of inequalities, and solving simultaneous linear inequalities.",
             path: "Form 1 Mathematics/chapter_7_linear_inequalities_study_app.html"
           },
           {
             ch: "Chapter 8",
             title: "Lines and Angles",
-            desc: "线与角 — Congruent segments, complementary & supplementary angles, parallel lines, and transversals.",
-            qs: "60 Qs",
+            zh: "线与角",
+            desc: "Congruent segments, supplementary & complementary angles, and parallel line transversals.",
             path: "Form 1 Mathematics/form_1_maths_chapter_8_lines_and_angles.html"
           },
           {
             ch: "Chapter 9",
             title: "Basic Polygons",
-            desc: "基本多边形 — Properties of triangles and quadrilaterals, interior & exterior angle sums.",
-            qs: "60 Qs",
+            zh: "基本多边形",
+            desc: "Properties of triangles and quadrilaterals, interior & exterior angles, and diagonals.",
             path: "Form 1 Mathematics/form_1_maths_chapter_9_basic_polygons.html"
           },
           {
             ch: "Chapter 10",
             title: "Perimeter and Area",
-            desc: "周长与面积 — Perimeter and area of triangles, parallelograms, kites, trapeziums, and composite shapes.",
-            qs: "60 Qs",
+            zh: "周长与面积",
+            desc: "Perimeter estimation and area formulas for triangles, parallelograms, kites, and trapeziums.",
             path: "Form 1 Mathematics/form_1_maths_chapter_10_perimeter_and_area.html"
           },
           {
             ch: "Chapter 11",
             title: "Introduction of Set",
-            desc: "集合简介 — Set notation, Venn diagrams, subsets, universal sets, and complements.",
-            qs: "60 Qs",
+            zh: "集合简介",
+            desc: "Set notation, Venn diagrams, universal sets, subsets, and complements of a set.",
             path: "Form 1 Mathematics/form_1_maths_chapter_11_introduction_of_set.html"
           },
           {
             ch: "Chapter 12",
             title: "Data Handling",
-            desc: "数据处理 — Frequency tables, bar charts, pie charts, line graphs, dot plots, and stem-and-leaf plots.",
-            qs: "60 Qs",
+            zh: "数据处理",
+            desc: "Frequency tables, bar charts, pie charts, line graphs, histograms, and data interpretation.",
             path: "Form 1 Mathematics/form_1_maths_chapter_12_data_handling.html"
           },
           {
             ch: "Chapter 13",
             title: "The Pythagoras' Theorem",
-            desc: "毕达哥拉斯定理（勾股定理） — Right-angled triangles, hypotenuse calculation, and converse theorem.",
-            qs: "60 Qs",
+            zh: "毕达哥拉斯定理（勾股定理）",
+            desc: "Hypotenuse identification, right-angled triangle calculations, and converse theorem.",
             path: "Form 1 Mathematics/form_1_maths_chapter_13_the_pythagoras_theorem.html"
           }
         ],
@@ -343,65 +354,158 @@
           {
             ch: "Chapter 1",
             title: "Introduction to Scientific Investigation",
-            desc: "科学探究导论 — Lab apparatus, hazard symbols, SI units, vernier calipers, density, and variables.",
-            qs: "60 Qs",
+            zh: "科学探究导论",
+            desc: "Lab apparatus, hazard symbols, SI units, vernier calipers, micrometer, and density.",
             path: "Form 1 Science/kssm_science_f1_ch1_study_app.html"
           },
           {
             ch: "Chapter 2",
             title: "Cell as the Basic Unit of Life",
-            desc: "细胞作为生命的基本单位 — Animal & plant cells, cell organisation, cellular respiration, and photosynthesis.",
-            qs: "60 Qs",
+            zh: "细胞作为生命的基本单位",
+            desc: "Animal & plant cells, cell organisation, cellular respiration, and photosynthesis.",
             path: "Form 1 Science/kssm_science_f1_ch2_study_app.html"
           },
           {
             ch: "Chapter 3",
             title: "Coordination and Response",
-            desc: "协调与反应 — Homeostasis, body temperature & water regulation, animal adaptations, and plant transpiration.",
-            qs: "60 Qs",
+            zh: "协调与反应",
+            desc: "Homeostasis in humans, animals, and plants; water & temperature regulation and stomata.",
             path: "Form 1 Science/kssm_science_f1_ch3_study_app.html"
           },
           {
             ch: "Chapter 4",
             title: "Reproduction",
-            desc: "生殖 — Sexual & asexual reproduction, menstrual cycle, pregnancy, contraception, and plant pollination.",
-            qs: "60 Qs",
+            zh: "生殖",
+            desc: "Sexual & asexual reproduction, menstrual cycle, pregnancy, and flower pollination.",
             path: "Form 1 Science/kssm_science_f1_ch4_study_app.html"
           },
           {
             ch: "Chapter 5",
             title: "Matter",
-            desc: "物质 — Physical & chemical properties, kinetic theory, diffusion, solid-liquid-gas states, and heating curves.",
-            qs: "60 Qs",
+            zh: "物质",
+            desc: "Physical & chemical properties, three states of matter, diffusion, and phase changes.",
             path: "Form 1 Science/kssm_science_f1_ch5_study_app.html"
           },
           {
             ch: "Chapter 6",
             title: "Periodic Table",
-            desc: "元素周期表 — Atoms, metals vs. non-metals, physical separation of mixtures, compounds, and electrolysis.",
-            qs: "60 Qs",
+            zh: "元素周期表",
+            desc: "Atoms, metals vs. non-metals, physical separation of mixtures, and compounds.",
             path: "Form 1 Science/kssm_science_f1_ch6_study_app.html"
           },
           {
             ch: "Chapter 7",
             title: "Air",
-            desc: "空气 — Composition of air, carbon & oxygen cycles, fire triangle & extinguishers, and air pollution.",
-            qs: "60 Qs",
+            zh: "空气",
+            desc: "Composition of air, carbon & oxygen cycles, fire triangle, extinguishers, and pollution.",
             path: "Form 1 Science/kssm_science_f1_ch7_study_app.html"
           },
           {
             ch: "Chapter 8",
             title: "Lights and Optics",
-            desc: "光与光学 — Plane/concave/convex mirrors, reflection, refraction, dispersion, scattering, and RGB light mixing.",
-            qs: "60 Qs",
+            zh: "光与光学",
+            desc: "Plane/concave/convex mirrors, reflection, refraction, dispersion, scattering, and RGB light.",
             path: "Form 1 Science/kssm_science_f1_ch8_study_app.html"
           },
           {
             ch: "Chapter 9",
             title: "Earth",
-            desc: "地球 — Earth spheres & layers, rock cycle, exogenic & endogenic processes, geohazards, and fossil fuels.",
-            qs: "60 Qs",
+            zh: "地球",
+            desc: "Earth spheres & layers, rock cycle, exogenic/endogenic processes, geohazards, and fossils.",
             path: "Form 1 Science/kssm_science_f1_ch9_study_app.html"
+          }
+        ],
+        "Geografi": [
+          {
+            ch: "Bab 1",
+            title: "Arah",
+            zh: "方向",
+            desc: "Arah mata angin, menentukan arah menggunakan matahari & kompas magnetik, dan bearing sudutan.",
+            path: "Form 1 Geografi/geografi_t1_bab_1_arah.html"
+          },
+          {
+            ch: "Bab 2",
+            title: "Kedudukan",
+            zh: "位置",
+            desc: "Kedudukan relatif berdasarkan titik rujukan serta garisan latitud dan longitud pada glob.",
+            path: "Form 1 Geografi/geografi_t1_bab_2_kedudukan.html"
+          },
+          {
+            ch: "Bab 3",
+            title: "Peta Lakar",
+            zh: "草图",
+            desc: "Ciri-ciri peta lakar, simbol titik/garisan/kawasan, singkatan, dan pandang darat fizikal & budaya.",
+            path: "Form 1 Geografi/geografi_t1_bab_3_peta_lakar.html"
+          },
+          {
+            ch: "Bab 4",
+            title: "Lakaran Peta Malaysia",
+            zh: "马来西亚地图草图",
+            desc: "Kedudukan 13 negeri, 3 Wilayah Persekutuan, ibu negeri, ibu negara, dan pusat pentadbiran.",
+            path: "Form 1 Geografi/geografi_t1_bab_4_lakaran_peta_malaysia.html"
+          },
+          {
+            ch: "Bab 5",
+            title: "Bumi",
+            zh: "地球",
+            desc: "Sistem fizikal bumi, struktur dalaman bumi, 7 benua, 5 lautan, dan kesan pergerakan kerak bumi.",
+            path: "Form 1 Geografi/geografi_t1_bab5_bumi.html"
+          },
+          {
+            ch: "Bab 6",
+            title: "Bentuk Muka Bumi",
+            zh: "地形",
+            desc: "Tanah tinggi, tanah pamah, pinggir laut, dan saliran di Malaysia serta kepentingannya.",
+            path: "Form 1 Geografi/geografi_t1_bab6_bentuk_muka_bumi.html"
+          },
+          {
+            ch: "Bab 7",
+            title: "Saliran",
+            zh: "水系",
+            desc: "Pandang darat fizikal peringkat hulu, tengah, dan hilir sungai serta sungai & tasik utama Malaysia.",
+            path: "Form 1 Geografi/geografi_t1_bab7_saliran.html"
+          },
+          {
+            ch: "Bab 8",
+            title: "Penduduk di Malaysia",
+            zh: "马来西亚人口",
+            desc: "Taburan penduduk padat, sederhana, dan jarang serta faktor fizikal, ekonomi, sosial & governan.",
+            path: "Form 1 Geografi/geografi_t1_bab8_penduduk_malaysia.html"
+          },
+          {
+            ch: "Bab 9",
+            title: "Petempatan di Malaysia",
+            zh: "马来西亚的聚落",
+            desc: "Jenis petempatan bandar & luar bandar, 4 pola petempatan, dan fungsi bandar di Malaysia.",
+            path: "Form 1 Geografi/geografi_t1_bab9_petempatan_malaysia.html"
+          },
+          {
+            ch: "Bab 10",
+            title: "Bentuk Muka Bumi dan Saliran di Asia Tenggara",
+            zh: "东南亚的地形与水系",
+            desc: "11 negara Asia Tenggara, gunung berapi, delta subur, Sungai Mekong, Tonle Sap, dan Danau Toba.",
+            path: "Form 1 Geografi/geografi_t1_bab10_asia_tenggara.html"
+          },
+          {
+            ch: "Bab 11",
+            title: "Penduduk dan Petempatan di Asia Tenggara",
+            zh: "东南亚的人口与聚落",
+            desc: "Taburan penduduk Asia Tenggara serta fungsi bandar metropolitan Kuala Lumpur, Singapura, Bangkok, Jakarta & Manila.",
+            path: "Form 1 Geografi/geografi_t1_bab11_penduduk_petempatan_at.html"
+          },
+          {
+            ch: "Bab 12",
+            title: "Sumber Air",
+            zh: "水资源",
+            desc: "Air permukaan & air bawah tanah, punca serta kesan krisis air, dan langkah pengurusan lestari.",
+            path: "Form 1 Geografi/Geografi_T1_Bab12_Sumber_Air.html"
+          },
+          {
+            ch: "Bab 13",
+            title: "Sisa Domestik",
+            zh: "生活垃圾",
+            desc: "Sisa organik & bukan organik, kesan pembuangan sisa domestik, amalan 3R, dan Akta 672.",
+            path: "Form 1 Geografi/Geografi_T1_Bab13_Sisa_Domestik.html"
           }
         ]
       }
@@ -412,7 +516,6 @@
 
     const yearTabs = document.getElementById("yearTabs");
     const subjectTabs = document.getElementById("subjectTabs");
-    const chaptersHeader = document.getElementById("chaptersHeader");
     const chapterGrid = document.getElementById("chapterGrid");
 
     function renderYears() {
@@ -433,9 +536,10 @@
     function renderSubjects() {
       subjectTabs.innerHTML = "";
       Object.keys(STUDY_DATA[selectedYear]).forEach(subject => {
+        const count = STUDY_DATA[selectedYear][subject].length;
         const btn = document.createElement("button");
         btn.className = "pill-btn" + (subject === selectedSubject ? " active" : "");
-        btn.textContent = subject;
+        btn.textContent = `${subject} (${count})`;
         btn.onclick = () => {
           selectedSubject = subject;
           renderAll();
@@ -447,25 +551,25 @@
     function renderChapters() {
       chapterGrid.innerHTML = "";
       const chapters = STUDY_DATA[selectedYear][selectedSubject] || [];
-      chaptersHeader.textContent = `📚 Chapters (${chapters.length})`;
-
-      chapters.forEach((item, idx) => {
-        const badgeColor = BADGE_COLORS[idx % BADGE_COLORS.length];
+      chapters.forEach((item, index) => {
+        const accent = PALETTE[index % PALETTE.length];
         const card = document.createElement("a");
         card.className = "chapter-card";
+        card.style.setProperty("--accent-color", accent);
         card.href = encodeURI(item.path);
         card.innerHTML = `
           <div>
-            <div class="card-top">
-              <span class="ch-pill" style="background:${badgeColor};">${item.ch}</span>
-              <span class="top-arrow">→</span>
+            <div class="card-top-bar"></div>
+            <div class="card-body">
+              <span class="ch-badge">${item.ch}</span>
+              <div class="ch-title">${item.title}</div>
+              <div class="ch-zh">${item.zh}</div>
+              <div class="ch-desc">${item.desc}</div>
             </div>
-            <div class="ch-title">${item.title}</div>
-            <div class="ch-desc">${item.desc}</div>
           </div>
           <div class="card-footer">
-            <span>Open Study App • Offline Ready</span>
-            <span>${item.qs}</span>
+            <span class="launch-text">Open Study App • Offline Ready</span>
+            <span class="qs-pill">60 Qs</span>
           </div>
         `;
         chapterGrid.appendChild(card);

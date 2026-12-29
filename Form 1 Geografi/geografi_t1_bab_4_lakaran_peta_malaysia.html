@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bab 4: Lakaran Peta Malaysia (马来西亚地图草图) • Geografi Tingkatan 1 KSSM</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --primary-soft: #f0fdfa;
+    --blue: #0284c7;
+    --blue-light: #e0f2fe;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --radius: 14px;
+    --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+    --font-base: 16px;
+  }
+  body.text-large { --font-base: 18.5px; }
+  body.hide-zh .zh { display: none !important; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: var(--font-base);
+    line-height: 1.55;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+    color: #fff;
+    padding: 14px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.16);
+  }
+  .header-top {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 1.28rem; font-weight: 800; letter-spacing: 0.2px; }
+  .brand p { margin: 2px 0 0; font-size: 0.84rem; opacity: 0.94; }
+  .stats-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.34);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .nav-tabs {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.92);
+    padding: 10px 13px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 10px 10px 0 0;
+    white-space: nowrap;
+    transition: background 0.18s, color 0.18s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .tab-btn.active { background: var(--bg); color: var(--primary-dark); }
+  .tab-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 99px;
+    margin-left: 4px;
+  }
+  main { max-width: 1080px; margin: 18px auto 0; padding: 0 14px; }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 1.18rem;
+    color: var(--primary-dark);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .card h3 { margin: 14px 0 6px; font-size: 1.02rem; color: #0f172a; }
+  .zh { color: #0f766e; font-weight: 500; }
+  .brand .zh, .tab-btn.active .zh { color: inherit; }
+  .tab-btn .zh, .stat-pill .zh { color: rgba(255,255,255,0.92); }
+  .tab-btn.active .zh { color: var(--primary); }
+  .pill.active .zh, .btn-primary .zh, .btn-accent .zh, .btn-danger .zh { color: #fff; }
+  .zh-tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.84em;
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+  .note-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 840px) { .note-grid { grid-template-columns: 1fr; } }
+  .key-box {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .blue-box {
+    background: var(--blue-light);
+    border-left: 4px solid var(--blue);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .warn-box {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .svg-wrap {
+    background: #e0f2fe;
+    border: 1.5px solid #bae6fd;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .map-state {
+    stroke: #ffffff;
+    stroke-width: 1.2;
+    cursor: pointer;
+    transition: opacity 0.15s, filter 0.15s, stroke-width 0.15s;
+  }
+  .map-state:hover { opacity: 0.86; filter: brightness(0.96); stroke: #0f172a; stroke-width: 1.8; }
+  .map-state.selected { stroke: #0f172a; stroke-width: 2.4; filter: brightness(1.06); }
+  .map-state.pulse-ok { fill: #22c55e !important; stroke: #14532d !important; stroke-width: 2.4 !important; }
+  .map-state.pulse-bad { fill: #ef4444 !important; stroke: #7f1d1d !important; stroke-width: 2.4 !important; }
+  .table-compact { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  .table-compact th, .table-compact td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+  .table-compact th { background: var(--primary-soft); color: var(--primary-dark); }
+  .table-compact tr:nth-child(even) td { background: #f8fafc; }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-soft); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 0.83rem; border-radius: 8px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .pill {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .widget-box {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    border: 2px solid #99f6e4;
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 14px;
+  }
+  .widget-title {
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-size: 1.03rem;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .info-panel {
+    background: #fff;
+    border: 1.5px solid #99f6e4;
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+  }
+  .info-cell { background: #f8fafc; border-radius: 8px; padding: 8px 10px; border: 1px solid #e2e8f0; }
+  .info-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+  .info-val { font-size: 0.96rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 0.85rem; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.77rem; font-weight: 700; }
+  .badge-teal { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-blue { background: var(--blue-light); color: #075985; }
+  .badge-amber { background: var(--accent-light); color: #92400e; }
+  .badge-red { background: var(--danger-light); color: #991b1b; }
+  .badge-green { background: var(--success-light); color: #166534; }
+  .options-list { display: grid; gap: 9px; margin: 14px 0; }
+  .opt-btn {
+    text-align: left;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: all 0.14s;
+    color: var(--text);
+    width: 100%;
+    font-family: inherit;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+  .opt-key {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct .opt-key { background: var(--success); color: #fff; }
+  .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; }
+  .feedback-box { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 0.93rem; }
+  .feedback-ok { background: var(--success-light); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--danger-light); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .hint-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+  }
+  .match-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    margin-bottom: 8px;
+  }
+  select, input[type="text"] {
+    font-size: 0.93rem;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .subq-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .subq-box textarea {
+    width: 100%;
+    min-height: 58px;
+    margin-top: 7px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    resize: vertical;
+  }
+  .scheme-box { background: #fefce8; border: 1.5px solid #fde047; border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+  .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #0284c7); width: 0%; transition: width 0.25s ease; }
+  .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+  .badge-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px; text-align: center; }
+  .badge-card.unlocked { border-color: #14b8a6; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
+  .badge-card.locked { opacity: 0.52; filter: grayscale(0.85); }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
+  .switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 99px; transition: 0.2s; }
+  .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(22px); }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop.show { display: flex; }
+  .modal-card { background: #fff; border-radius: 16px; padding: 22px; max-width: 400px; width: 100%; box-shadow: 0 18px 40px rgba(0,0,0,0.22); text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>Bab 4: Lakaran Peta Malaysia <span class="zh">(马来西亚地图草图)</span></h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa <span class="zh">双语互动复习</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">1</span> <span class="zh">连续天数</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">分数</span></div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Navigasi Utama">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh">(错题本)</span> <span class="tab-badge" id="mistake-count">0</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: RINGKASAN ==================== -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <!-- 4.1 -->
+    <div class="card">
+      <h2>4.1 Kedudukan Negeri-negeri dan Wilayah Persekutuan di Malaysia <span class="zh">(马来西亚各州与联邦直辖区的位置)</span></h2>
+      <div class="note-grid">
+        <div>
+          <div class="key-box">
+            <strong>13 Buah Negeri &amp; 3 Wilayah Persekutuan <span class="zh">(13个州属与3个联邦直辖区)</span></strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>Semenanjung Malaysia (马来西亚半岛):</strong> <strong>11 Negeri</strong> (Perlis, Kedah, Pulau Pinang, Perak, Selangor, Negeri Sembilan, Melaka, Johor, Pahang, Terengganu, Kelantan) + <strong>2 WP</strong> (WP Kuala Lumpur, WP Putrajaya).</li>
+              <li><strong>Sabah &amp; Sarawak / Malaysia Timur (沙巴与砂拉越):</strong> <strong>2 Negeri</strong> (Sarawak, Sabah) + <strong>1 WP</strong> (WP Labuan), dipisahkan oleh <strong>Laut China Selatan (南中国海)</strong>.</li>
+            </ul>
+          </div>
+          <div class="blue-box">
+            <strong>Sempadan Antarabangsa (国际边界) &amp; Perairan (海域):</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>Thailand</strong> (泰国): Utara Semenanjung.</li>
+              <li><strong>Singapura</strong> (新加坡): Selatan Johor (dipisahkan <em>Selat Tebrau</em> 柔佛海峡).</li>
+              <li><strong>Indonesia</strong> (印度尼西亚): Kalimantan bersempadan dengan Sarawak/Sabah; Sumatera di seberang <em>Selat Melaka</em> (马六甲海峡).</li>
+              <li><strong>Brunei Darussalam</strong> (文莱): Dikelilingi oleh Sarawak.</li>
+              <li><strong>Filipina</strong> (菲律宾): Timur laut Sabah (dipisahkan <em>Laut Sulu</em> 苏禄海).</li>
+              <li><strong>Perairan Utama:</strong> Selat Melaka (马六甲海峡), Laut China Selatan (南中国海), Laut Sulu (苏禄海), Laut Sulawesi (西里伯斯海), Selat Tebrau (柔佛海峡).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="svg-wrap" id="static-map-41"></div>
+      </div>
+    </div>
+
+    <!-- 4.2 -->
+    <div class="card">
+      <h2>4.2 Kedudukan Ibu Negeri, Ibu Negara dan Pusat Pentadbiran <span class="zh">(各州首府、首都与行政中心的位置)</span></h2>
+      <div style="overflow-x:auto;">
+        <table class="table-compact">
+          <tr>
+            <th>Negeri / Wilayah</th><th>Ibu Negeri / Peranan</th><th>华语</th>
+            <th>Negeri / Wilayah</th><th>Ibu Negeri / Peranan</th><th>华语</th>
+          </tr>
+          <tr><td><strong>Perlis</strong></td><td>Kangar</td><td>加央</td><td><strong>Johor</strong></td><td>Johor Bahru</td><td>新山</td></tr>
+          <tr><td><strong>Kedah</strong></td><td>Alor Setar</td><td>亚罗士打</td><td><strong>Pahang</strong></td><td>Kuantan</td><td>关丹</td></tr>
+          <tr><td><strong>Pulau Pinang</strong></td><td>George Town</td><td>乔治市</td><td><strong>Terengganu</strong></td><td>Kuala Terengganu</td><td>瓜拉登嘉楼</td></tr>
+          <tr><td><strong>Perak</strong></td><td>Ipoh</td><td>怡保</td><td><strong>Kelantan</strong></td><td>Kota Bharu</td><td>哥打峇鲁</td></tr>
+          <tr><td><strong>Selangor</strong></td><td>Shah Alam</td><td>莎阿南</td><td><strong>Sarawak</strong></td><td>Kuching</td><td>古晋</td></tr>
+          <tr><td><strong>Negeri Sembilan</strong></td><td>Seremban</td><td>芙蓉</td><td><strong>Sabah</strong></td><td>Kota Kinabalu</td><td>亚庇</td></tr>
+          <tr><td><strong>Melaka</strong></td><td>Bandaraya Melaka</td><td>马六甲市</td><td colspan="3" style="background:var(--primary-soft);"><strong>WP Kuala Lumpur:</strong> Ibu Negara <span class="zh">(首都 吉隆坡)</span></td></tr>
+          <tr><td colspan="3" style="background:var(--blue-light);"><strong>WP Putrajaya:</strong> Pusat Pentadbiran Kerajaan Persekutuan <span class="zh">(布城 联邦政府行政中心)</span></td><td colspan="3" style="background:var(--accent-light);"><strong>WP Labuan:</strong> Pusat Kewangan Luar Pesisir Antarabangsa <span class="zh">(纳闽 国际离岸金融中心)</span></td></tr>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-title">🗺️ Widget Interaktif 1: Peta Interaktif Negeri &amp; Ibu Negeri Malaysia <span class="zh">(马来西亚州属与首府互动地图)</span></div>
+        <div class="filter-bar" style="margin-bottom:8px;">
+          <button class="pill active" onclick="setW1View('all', this)">Semua <span class="zh">(全图)</span></button>
+          <button class="pill" onclick="setW1View('west', this)">Semenanjung Malaysia <span class="zh">(半岛)</span></button>
+          <button class="pill" onclick="setW1View('east', this)">Sabah &amp; Sarawak <span class="zh">(东马)</span></button>
+        </div>
+        <div class="svg-wrap" id="w1-map-wrap"></div>
+        <div class="info-panel" id="w1-info">
+          <div class="info-cell"><div class="info-label">Negeri / Wilayah <span class="zh">州属/直辖区</span></div><div class="info-val" id="w1-name">Klik mana-mana negeri di peta</div></div>
+          <div class="info-cell"><div class="info-label">Ibu Negeri / Peranan <span class="zh">首府/职能</span></div><div class="info-val" id="w1-cap">—</div></div>
+          <div class="info-cell"><div class="info-label">Bandar Diraja <span class="zh">皇城</span></div><div class="info-val" id="w1-royal">—</div></div>
+          <div class="info-cell"><div class="info-label">Wilayah <span class="zh">区域</span></div><div class="info-val" id="w1-region">—</div></div>
+          <div class="info-cell" style="grid-column:1 / -1;"><div class="info-label">Jiran &amp; Perairan <span class="zh">邻州与海域</span></div><div class="info-val" id="w1-neighbors" style="font-weight:600;font-size:0.9rem;">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.3 -->
+    <div class="card">
+      <h2>4.3 Melakar Peta Malaysia <span class="zh">(绘制马来西亚地图草图)</span></h2>
+      <ol style="margin:6px 0 12px;padding-left:20px;">
+        <li>Perhatikan bentuk dan sempadan <strong>Semenanjung Malaysia, Sabah, dan Sarawak</strong>. <span class="zh">(观察半岛、沙巴与砂拉越的形状和边界。)</span></li>
+        <li>Lukis <strong>garisan sempadan</strong> setiap negeri dan Wilayah Persekutuan dengan teliti. <span class="zh">(仔细绘制各州与联邦直辖区的分界线。)</span></li>
+        <li>Labelkan semua <strong>13 negeri, 3 Wilayah Persekutuan, ibu negeri, dan perairan sekitar</strong>. <span class="zh">(标注13州、3直辖区、首府及周围海域。)</span></li>
+        <li>Lengkapkan ciri peta lakar: <strong>Tajuk</strong> <span class="zh">(标题)</span>, <strong>Arah Mata Angin Utara</strong> <span class="zh">(北方标志)</span>, dan <strong>Pemidang</strong> <span class="zh">(图框)</span>.</li>
+      </ol>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-title">🎯 Widget Interaktif 2: Cabaran Padanan Peta &amp; Kuiz Kilat Ibu Negeri <span class="zh">(地图拼图定位与首府快问快答)</span></div>
+        <div class="filter-bar" style="margin-bottom:8px;">
+          <button class="pill active" id="w2-mode-negeri" onclick="setW2Mode('negeri')">Mod Cari Negeri <span class="zh">(找州属)</span></button>
+          <button class="pill" id="w2-mode-ibu" onclick="setW2Mode('ibu')">Mod Cari Ibu Negeri <span class="zh">(找首府)</span></button>
+          <button class="btn btn-sm btn-accent" onclick="nextW2Prompt()">🔄 Soalan Baharu <span class="zh">(换一题)</span></button>
+        </div>
+        <div class="key-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:0;">
+          <div id="w2-prompt" style="font-size:1.05rem;font-weight:800;color:var(--primary-dark);">Tekan negeri di peta...</div>
+          <div style="font-weight:800;color:var(--accent);">🔥 Rentetan: <span id="w2-streak">0</span></div>
+        </div>
+        <div class="svg-wrap" id="w2-map-wrap"></div>
+        <div id="w2-feedback" style="margin-top:8px;min-height:24px;font-weight:700;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MOD KUIZ ==================== -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="q-meta">
+        <strong style="font-size:1.1rem;color:var(--primary-dark);">Mod Kuiz <span class="zh">(测验模式 — 40 题)</span></strong>
+        <button class="btn btn-sm btn-accent" id="btn-random-5">🎲 Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+      </div>
+      <div class="filter-bar" id="quiz-filters">
+        <button class="pill active" data-filter="all">Semua (40)</button>
+        <button class="pill" data-filter="4.1a">4.1a Negeri &amp; WP</button>
+        <button class="pill" data-filter="4.1b">4.1b Negara Jiran &amp; Perairan</button>
+        <button class="pill" data-filter="4.2a">4.2a Ibu Negeri Semenanjung</button>
+        <button class="pill" data-filter="4.2b">4.2b Sabah, Sarawak &amp; Pusat</button>
+        <button class="pill" data-filter="4.3">4.3 Melakar Peta Malaysia</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;color:var(--text-muted);">
+        <span id="quiz-progress-text">Soalan 1 daripada 40</span>
+        <span id="quiz-session-score">Betul Sesi Ini: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: SOALAN SUBJEKTIF / KBAT ==================== -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <h2 style="border-bottom:none;padding-bottom:0;margin-bottom:8px;">Soalan Subjektif / KBAT <span class="zh">(应用题 — 20 题)</span></h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">Nisbah KSSM 5:3:2 (10 Rendah, 6 Sederhana, 4 Tinggi/KBAT). Gunakan pembayang langkah demi langkah sebelum menyemak skema pemarkahan.</p>
+      <div class="filter-bar" id="subj-filters">
+        <button class="pill active" data-sfilter="all">Semua (20)</button>
+        <button class="pill" data-sfilter="Rendah">Rendah (10)</button>
+        <button class="pill" data-sfilter="Sederhana">Sederhana (6)</button>
+        <button class="pill" data-sfilter="Tinggi">Tinggi / KBAT (4)</button>
+      </div>
+      <div id="subj-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: BUKU KESILAPAN ==================== -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="q-meta">
+        <h2 style="margin:0;border:none;padding:0;">Buku Kesilapan <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-sm btn-danger" id="btn-clear-mistakes">🗑 Padam Semua <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: PELEKAT & PENCAPAIAN ==================== -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh">(贴纸与成就)</span></h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">Kekalkan <strong>Streak <span class="zh">(连续天数)</span></strong> dan kumpul skor untuk membuka semua 6 lencana geografi!</p>
+      <div class="badges-grid" id="badges-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: TETAPAN ==================== -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Papar Terjemahan 华语 [中文]</strong><br><span style="font-size:0.85rem;color:var(--text-muted);">Tunjukkan atau sembunyikan terjemahan Bahasa Cina pada nota dan soalan.</span></div>
+        <label class="switch"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><br><span style="font-size:0.85rem;color:var(--text-muted);">Rekod soalan yang dijawab salah untuk ulang kaji semula.</span></div>
+        <label class="switch"><input type="checkbox" id="set-auto-mistake" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Saiz Teks <span class="zh">(字体大小)</span></strong><br><span style="font-size:0.85rem;color:var(--text-muted);">Pilih saiz tulisan yang selesa untuk telefon atau iPad.</span></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm btn-outline" id="btn-font-normal">Biasa</button>
+          <button class="btn btn-sm btn-outline" id="btn-font-large">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong>Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></strong><br><span style="font-size:0.85rem;color:var(--text-muted);">Padam skor, streak, lencana, dan buku kesilapan daripada peranti ini.</span></div>
+        <button class="btn btn-sm btn-danger" id="btn-reset-all">Set Semula</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal">
+  <div class="modal-card">
+    <h3 style="margin-top:0;color:var(--danger);">Set Semula Semua Kemajuan?</h3>
+    <p style="font-size:0.93rem;color:var(--text-muted);">Semua skor, streak, pelekat, dan buku kesilapan akan dipadam secara kekal. <span class="zh">(此操作无法撤销。)</span></p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
+      <button class="btn btn-outline" id="modal-cancel">Batal <span class="zh">取消</span></button>
+      <button class="btn btn-danger" id="modal-confirm">Ya, Padam <span class="zh">确认重置</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA: 13 NEGERI + 3 WP ====================
+const STATES = {
+  perlis: { name:'Perlis', zh:'玻璃市', cap:'Kangar', capZh:'加央', royal:'Arau', region:'Semenanjung (Utara)', color:'#f59e0b', neighbors:'Thailand (utara), Kedah (selatan/timur), Selat Melaka (barat)', path:'M42,26 L56,22 L58,38 L46,42 Z', lx:48, ly:34 },
+  kedah: { name:'Kedah', zh:'吉打', cap:'Alor Setar', capZh:'亚罗士打', royal:'Alor Setar / Anak Bukit', region:'Semenanjung (Utara)', color:'#fbbf24', neighbors:'Perlis, Thailand, Perak, Pulau Pinang, Selat Melaka', path:'M46,42 L58,38 L78,34 L82,56 L70,82 L52,86 L46,66 Z', lx:62, ly:60 },
+  pp: { name:'Pulau Pinang', zh:'槟城', cap:'George Town', capZh:'乔治市', royal:'Tiada', region:'Semenanjung (Utara)', color:'#06b6d4', neighbors:'Kedah, Perak, Selat Melaka', path:'M39,74 L51,74 L51,92 L41,92 Z', lx:45, ly:84 },
+  perak: { name:'Perak', zh:'霹雳', cap:'Ipoh', capZh:'怡保', royal:'Kuala Kangsar', region:'Semenanjung (Pantai Barat)', color:'#14b8a6', neighbors:'Kedah, Pulau Pinang, Kelantan, Pahang, Selangor, Selat Melaka', path:'M52,86 L70,82 L82,56 L92,70 L90,116 L60,138 L52,118 Z', lx:71, ly:102 },
+  kelantan: { name:'Kelantan', zh:'吉兰丹', cap:'Kota Bharu', capZh:'哥打峇鲁', royal:'Kota Bharu', region:'Semenanjung (Pantai Timur)', color:'#84cc16', neighbors:'Thailand, Terengganu, Pahang, Perak, Laut China Selatan', path:'M82,56 L108,42 L126,64 L120,104 L92,102 L92,70 Z', lx:107, ly:74 },
+  terengganu: { name:'Terengganu', zh:'登嘉楼', cap:'Kuala Terengganu', capZh:'瓜拉登嘉楼', royal:'Kuala Terengganu', region:'Semenanjung (Pantai Timur)', color:'#22c55e', neighbors:'Kelantan, Pahang, Laut China Selatan', path:'M126,64 L148,74 L154,118 L138,128 L120,104 Z', lx:137, ly:98 },
+  pahang: { name:'Pahang', zh:'彭亨', cap:'Kuantan', capZh:'关丹', royal:'Pekan', region:'Semenanjung (Pantai Timur)', color:'#10b981', neighbors:'Kelantan, Terengganu, Johor, Negeri Sembilan, Selangor, Perak, Laut China Selatan', path:'M92,102 L120,104 L138,128 L154,118 L162,158 L142,174 L108,162 L90,138 L90,116 Z', lx:125, ly:140 },
+  selangor: { name:'Selangor', zh:'雪兰莪', cap:'Shah Alam', capZh:'莎阿南', royal:'Klang', region:'Semenanjung (Pantai Barat)', color:'#f97316', neighbors:'Perak, Pahang, Negeri Sembilan, WP KL, WP Putrajaya, Selat Melaka', path:'M60,138 L90,116 L90,138 L102,160 L82,174 L68,158 Z', lx:78, ly:146 },
+  kl: { name:'WP Kuala Lumpur', zh:'吉隆坡直辖区', cap:'Ibu Negara (首都)', capZh:'马来西亚首都', royal:'—', region:'Semenanjung (WP)', color:'#ef4444', neighbors:'Dikelilingi oleh Negeri Selangor', path:'M81,148 A6,6 0 1,0 93,148 A6,6 0 1,0 81,148', lx:87, ly:150 },
+  pj: { name:'WP Putrajaya', zh:'布城直辖区', cap:'Pusat Pentadbiran (行政中心)', capZh:'联邦政府行政中心', royal:'—', region:'Semenanjung (WP)', color:'#ec4899', neighbors:'Dikelilingi oleh Negeri Selangor', path:'M84,162 A5,5 0 1,0 94,162 A5,5 0 1,0 84,162', lx:89, ly:164 },
+  ns: { name:'Negeri Sembilan', zh:'森美兰', cap:'Seremban', capZh:'芙蓉', royal:'Seri Menanti', region:'Semenanjung (Pantai Barat)', color:'#a855f7', neighbors:'Selangor, Pahang, Johor, Melaka, Selat Melaka', path:'M82,174 L102,160 L108,162 L126,184 L106,196 L88,186 Z', lx:104, ly:178 },
+  melaka: { name:'Melaka', zh:'马六甲', cap:'Bandaraya Melaka', capZh:'马六甲市', royal:'Tiada', region:'Semenanjung (Selatan)', color:'#d946ef', neighbors:'Negeri Sembilan, Johor, Selat Melaka', path:'M88,186 L106,196 L104,208 L86,202 Z', lx:96, ly:197 },
+  johor: { name:'Johor', zh:'柔佛', cap:'Johor Bahru', capZh:'新山', royal:'Muar', region:'Semenanjung (Selatan)', color:'#3b82f6', neighbors:'Pahang, Negeri Sembilan, Melaka, Singapura (Selat Tebrau), Laut China Selatan, Selat Melaka', path:'M106,196 L126,184 L142,174 L162,158 L178,194 L168,224 L132,228 L104,208 Z', lx:143, ly:202 },
+  sarawak: { name:'Sarawak', zh:'砂拉越', cap:'Kuching', capZh:'古晋', royal:'Tiada', region:'Malaysia Timur (Borneo)', color:'#0d9488', neighbors:'Sabah, Brunei Darussalam, Kalimantan (Indonesia), Laut China Selatan', path:'M248,188 L280,158 L322,140 L368,120 L398,108 L412,86 L422,94 L402,126 L372,166 L332,188 L282,202 Z', lx:346, ly:152 },
+  sabah: { name:'Sabah', zh:'沙巴', cap:'Kota Kinabalu', capZh:'亚庇', royal:'Tiada', region:'Malaysia Timur (Borneo)', color:'#0284c7', neighbors:'Sarawak, Kalimantan (Indonesia), Filipina, Laut China Selatan, Laut Sulu, Laut Sulawesi', path:'M412,86 L440,56 L472,40 L504,54 L526,72 L512,98 L478,104 L446,102 L422,94 Z', lx:466, ly:76 },
+  labuan: { name:'WP Labuan', zh:'纳闽直辖区', cap:'Pusat Kewangan Luar Pesisir', capZh:'国际离岸金融中心', royal:'—', region:'Malaysia Timur (WP)', color:'#f43f5e', neighbors:'Laut China Selatan, berhampiran Sabah & Brunei', path:'M400,72 A5.5,5.5 0 1,0 411,72 A5.5,5.5 0 1,0 400,72', lx:405, ly:74 }
+};
+
+function buildMalaysiaSVG(opts={}) {
+  const { idPrefix='m', view='all', clickable=false, labels=false, highlight='', markers=null } = opts;
+  let vb = '0 0 560 265';
+  if (view === 'west') vb = '15 10 195 235';
+  if (view === 'east') vb = '230 22 315 200';
+  let paths = '';
+  Object.keys(STATES).forEach(k => {
+    const s = STATES[k];
+    const isH = highlight === k;
+    const fill = opts.outline ? (isH ? '#f59e0b' : '#cbd5e1') : s.color;
+    const cls = clickable ? 'map-state' + (isH?' selected':'') : '';
+    const oc = clickable ? `onclick="${opts.onClickFn}('${k}')"` : '';
+    paths += `<path id="${idPrefix}-${k}" d="${s.path}" fill="${fill}" stroke="#fff" stroke-width="1.3" class="${cls}" ${oc}><title>${s.name} (${s.zh})</title></path>`;
+  });
+  let lbls = '';
+  if (labels) {
+    lbls = `
+      <text x="68" y="18" font-size="10" font-weight="800" fill="#334155">Thailand</text>
+      <text x="150" y="246" font-size="9.5" font-weight="800" fill="#334155">Singapura</text>
+      <text x="366" y="102" font-size="8.5" font-weight="800" fill="#334155">Brunei</text>
+      <text x="380" y="212" font-size="10" font-weight="800" fill="#334155">Indonesia (Kalimantan)</text>
+      <text x="488" y="28" font-size="9" font-weight="800" fill="#334155">Filipina</text>
+      <text x="206" y="108" font-size="10" font-weight="700" fill="#0369a1">Laut China</text>
+      <text x="212" y="121" font-size="10" font-weight="700" fill="#0369a1">Selatan</text>
+      <text x="18" y="168" font-size="9" font-weight="700" fill="#0369a1" transform="rotate(-48 36 168)">Selat Melaka</text>
+      <text x="498" y="38" font-size="8.5" font-weight="700" fill="#0369a1">Laut Sulu</text>
+      <text x="486" y="124" font-size="8.5" font-weight="700" fill="#0369a1">Laut Sulawesi</text>
+      <text x="60" y="34" font-size="6.8" font-weight="700" fill="#0f172a">Perlis</text>
+      <text x="53" y="62" font-size="7" font-weight="700" fill="#0f172a">Kedah</text>
+      <text x="63" y="108" font-size="7" font-weight="700" fill="#0f172a">Perak</text>
+      <text x="95" y="76" font-size="7" font-weight="700" fill="#0f172a">Kelantan</text>
+      <text x="120" y="99" font-size="6.5" font-weight="700" fill="#0f172a">Tereng.</text>
+      <text x="112" y="142" font-size="7.5" font-weight="700" fill="#0f172a">Pahang</text>
+      <text x="130" y="206" font-size="7.5" font-weight="700" fill="#fff">Johor</text>
+      <text x="326" y="156" font-size="9.5" font-weight="800" fill="#fff">Sarawak</text>
+      <text x="454" y="80" font-size="9.5" font-weight="800" fill="#fff">Sabah</text>
+    `;
+  }
+  let mk = '';
+  if (markers) {
+    markers.forEach(m => {
+      mk += `<circle cx="${m.x}" cy="${m.y}" r="11" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>
+             <text x="${m.x}" y="${m.y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${m.t}</text>`;
+    });
+  }
+  const north = `<g transform="translate(534,26)"><line x1="0" y1="20" x2="0" y2="3" stroke="#0f172a" stroke-width="2"/><polygon points="0,0 -4,8 4,8" fill="#0f172a"/><text x="0" y="-3" text-anchor="middle" font-size="9" font-weight="800">U</text></g>`;
+  return `<svg viewBox="${vb}" width="100%" aria-label="Peta Malaysia">
+    <rect x="0" y="0" width="560" height="265" fill="#e0f2fe"/>
+    <path d="M180,226 L194,226 L196,236 L180,236 Z" fill="#94a3b8"/>
+    <path d="M358,108 L382,98 L388,112 L364,120 Z" fill="#94a3b8"/>
+    ${paths}${lbls}${mk}${view==='all'?north:''}
+  </svg>`;
+}
+
+// ==================== STATE & PERSISTENCE ====================
+const STORAGE_KEY = 'geo_t1_bab4_petamalaysia_v1';
+let state = {
+  score: 0, streak: 1, lastDate: new Date().toISOString().slice(0,10),
+  answeredIds: {}, correctCount: 0, mistakes: [], subjOpened: {}, subjDone: {},
+  settings: { showZh: true, autoMistake: true, textSize: 'normal' }
+};
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      state = Object.assign(state, p);
+      state.settings = Object.assign({ showZh:true, autoMistake:true, textSize:'normal' }, p.settings||{});
+    }
+    const today = new Date().toISOString().slice(0,10);
+    if (state.lastDate !== today) {
+      const diff = Math.round((new Date(today) - new Date(state.lastDate)) / 86400000);
+      state.streak = diff === 1 ? state.streak + 1 : 1;
+      state.lastDate = today; saveState();
+    }
+  } catch(e){}
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+  updateHeader();
+}
+function updateHeader() {
+  document.getElementById('hdr-streak').textContent = state.streak;
+  document.getElementById('hdr-score').textContent = state.score;
+  document.getElementById('mistake-count').textContent = state.mistakes.length;
+  document.body.classList.toggle('hide-zh', !state.settings.showZh);
+  document.body.classList.toggle('text-large', state.settings.textSize === 'large');
+  document.getElementById('set-zh').checked = state.settings.showZh;
+  document.getElementById('set-auto-mistake').checked = state.settings.autoMistake;
+  document.getElementById('btn-font-normal').className = 'btn btn-sm ' + (state.settings.textSize==='normal'?'btn-primary':'btn-outline');
+  document.getElementById('btn-font-large').className = 'btn btn-sm ' + (state.settings.textSize==='large'?'btn-primary':'btn-outline');
+}
+
+// ==================== WIDGET 1 ====================
+let w1View = 'all';
+window.setW1View = function(v, btn) {
+  w1View = v;
+  btn.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('w1-map-wrap').innerHTML = buildMalaysiaSVG({ idPrefix:'w1', view:w1View, clickable:true, onClickFn:'w1SelectState' });
+};
+window.w1SelectState = function(k) {
+  const s = STATES[k];
+  document.querySelectorAll('#w1-map-wrap .map-state').forEach(el=>el.classList.remove('selected'));
+  const el = document.getElementById('w1-'+k);
+  if (el) el.classList.add('selected');
+  document.getElementById('w1-name').innerHTML = `${s.name} <span class="zh">(${s.zh})</span>`;
+  document.getElementById('w1-cap').innerHTML = `${s.cap} <span class="zh">(${s.capZh})</span>`;
+  document.getElementById('w1-royal').textContent = s.royal;
+  document.getElementById('w1-region').textContent = s.region;
+  document.getElementById('w1-neighbors').textContent = s.neighbors;
+};
+
+// ==================== WIDGET 2 ====================
+let w2Mode = 'negeri', w2Target = 'pahang', w2Streak = 0;
+window.setW2Mode = function(m) {
+  w2Mode = m;
+  document.getElementById('w2-mode-negeri').classList.toggle('active', m==='negeri');
+  document.getElementById('w2-mode-ibu').classList.toggle('active', m==='ibu');
+  nextW2Prompt();
+};
+window.nextW2Prompt = function() {
+  const keys = Object.keys(STATES);
+  w2Target = keys[Math.floor(Math.random()*keys.length)];
+  const s = STATES[w2Target];
+  document.getElementById('w2-prompt').innerHTML = w2Mode==='negeri'
+    ? `Klik negeri: <u>${s.name}</u> <span class="zh">(${s.zh})</span>`
+    : `Klik negeri bagi ibu negeri/peranan: <u>${s.cap}</u> <span class="zh">(${s.capZh})</span>`;
+  document.getElementById('w2-feedback').textContent = '';
+  document.getElementById('w2-map-wrap').innerHTML = buildMalaysiaSVG({ idPrefix:'w2', view:'all', outline:true, clickable:true, onClickFn:'w2Guess' });
+};
+window.w2Guess = function(k) {
+  const el = document.getElementById('w2-'+k);
+  const fb = document.getElementById('w2-feedback');
+  if (k === w2Target) {
+    w2Streak++; state.score += 5;
+    if (el) el.classList.add('pulse-ok');
+    fb.innerHTML = `<span style="color:var(--success);">✅ Tepat! ${STATES[k].name} — ${STATES[k].cap}. (+5 skor)</span>`;
+    document.getElementById('w2-streak').textContent = w2Streak;
+    saveState(); renderBadges();
+    setTimeout(nextW2Prompt, 950);
+  } else {
+    w2Streak = 0;
+    if (el) el.classList.add('pulse-bad');
+    fb.innerHTML = `<span style="color:var(--danger);">❌ Itu ${STATES[k].name} (${STATES[k].cap}). Cuba lagi!</span>`;
+    document.getElementById('w2-streak').textContent = w2Streak;
+    setTimeout(()=>{ if(el) el.classList.remove('pulse-bad'); }, 600);
+  }
+};
+
+// ==================== 40 QUIZ QUESTIONS (25 OAP + 15 OPB) ====================
+const QUIZ_QUESTIONS = [
+  // 4.1a Negeri & WP (8: 5 OAP + 3 OPB)
+  { id:'q1', sub:'4.1a', type:'OAP', q:'Berapakah jumlah negeri dan Wilayah Persekutuan di Malaysia?', zh:'马来西亚共有多少个州和联邦直辖区？', opts:['11 negeri dan 2 Wilayah Persekutuan','12 negeri dan 3 Wilayah Persekutuan','13 negeri dan 3 Wilayah Persekutuan','14 negeri dan 2 Wilayah Persekutuan'], ans:2, hints:['11 di Semenanjung + 2 di Borneo = 13 negeri.'] },
+  { id:'q2', sub:'4.1a', type:'OAP', q:'Negeri manakah yang bertanda pada peta berikut?', zh:'地图中高亮显示的州属是哪一个？', opts:['Perak (霹雳)','Pahang (彭亨)','Kelantan (吉兰丹)','Johor (柔佛)'], ans:1, hints:['Terletak di bahagian tengah Pantai Timur Semenanjung.'], svg:buildMalaysiaSVG({idPrefix:'q2',view:'west',outline:true,highlight:'pahang'}) },
+  { id:'q3', sub:'4.1a', type:'OAP', q:'Antara berikut, manakah Wilayah Persekutuan yang terletak di Pulau Borneo?', zh:'以下哪一个联邦直辖区位于婆罗洲？', opts:['WP Kuala Lumpur','WP Putrajaya','WP Labuan (纳闽)','WP Langkawi'], ans:2, hints:['Berhampiran pantai barat daya Sabah.'] },
+  { id:'q4', sub:'4.1a', type:'OAP', q:'Negeri manakah yang terletak paling utara di Semenanjung Malaysia?', zh:'马来西亚半岛最北部的州属是？', opts:['Kedah','Perlis (玻璃市)','Pulau Pinang','Kelantan'], ans:1, hints:['Bersempadan terus dengan Thailand di bahagian paling utara.'] },
+  { id:'q5', sub:'4.1a', type:'OAP', q:'Apakah nama negeri yang ditunjukkan pada peta Malaysia Timur ini?', zh:'东马地图中高亮显示的州属是？', opts:['Sabah','Sarawak (砂拉越)','WP Labuan','Brunei'], ans:1, hints:['Negeri terbesar di Malaysia.'], svg:buildMalaysiaSVG({idPrefix:'q5',view:'east',outline:true,highlight:'sarawak'}) },
+  { id:'q6', sub:'4.1a', type:'TF', q:'Penyataan: WP Putrajaya dan WP Kuala Lumpur terletak di dalam negeri Selangor.', zh:'判断：布城与吉隆坡直辖区被雪兰莪州环绕。', ans:true, hints:['Kedua-duanya dikelilingi oleh negeri Selangor.'] },
+  { id:'q7', sub:'4.1a', type:'MATCH', q:'Kelaskan negeri/WP berikut mengikut wilayahnya.', zh:'将以下州属/直辖区按区域分类。', pairs:[{l:'Perlis',r:'Semenanjung'},{l:'WP Putrajaya',r:'Semenanjung'},{l:'Sarawak',r:'Malaysia Timur'},{l:'WP Labuan',r:'Malaysia Timur'}], hints:['Sabah, Sarawak dan Labuan terletak di Borneo.'] },
+  { id:'q8', sub:'4.1a', type:'FILL', q:'Isi tempat kosong: Negeri paling selatan di Semenanjung Malaysia ialah _____.', zh:'填空：马来西亚半岛最南部的州属是 _____。', ans:'Johor', hints:['Bersempadan dengan Singapura.'] },
+
+  // 4.1b Negara Jiran & Perairan (8: 5 OAP + 3 OPB)
+  { id:'q9', sub:'4.1b', type:'OAP', q:'Laut manakah yang memisahkan Semenanjung Malaysia daripada Sabah dan Sarawak?', zh:'哪一片海域分隔了马来西亚半岛与沙巴、砂拉越？', opts:['Selat Melaka','Laut China Selatan (南中国海)','Laut Sulu','Laut Sulawesi'], ans:1, hints:['Terletak di antara pantai timur Semenanjung dan Borneo.'] },
+  { id:'q10', sub:'4.1b', type:'OAP', q:'Negara jiran yang bersempadan di bahagian utara Semenanjung Malaysia ialah...', zh:'与马来西亚半岛北部接壤的邻国是？', opts:['Singapura','Indonesia','Thailand (泰国)','Filipina'], ans:2, hints:['Bersempadan dengan Perlis, Kedah, Perak, dan Kelantan.'] },
+  { id:'q11', sub:'4.1b', type:'OAP', q:'Selat yang memisahkan negeri Johor daripada negara Singapura ialah...', zh:'分隔柔佛州与新加坡的海峡是？', opts:['Selat Melaka','Selat Tebrau (柔佛海峡)','Selat Sunda','Selat Makassar'], ans:1, hints:['Juga dikenali sebagai Selat Johor.'] },
+  { id:'q12', sub:'4.1b', type:'OAP', q:'Negara manakah yang dikelilingi sepenuhnya oleh negeri Sarawak di darat?', zh:'哪一个国家在陆地上完全被砂拉越州包围？', opts:['Indonesia','Brunei Darussalam (文莱)','Filipina','Thailand'], ans:1, hints:['Terletak di pantai utara Pulau Borneo.'] },
+  { id:'q13', sub:'4.1b', type:'OAP', q:'Perairan yang terletak di timur laut negeri Sabah ialah...', zh:'位于沙巴州东北海域的是？', opts:['Selat Melaka','Selat Tebrau','Laut Sulu (苏禄海)','Laut Jawa'], ans:2, hints:['Berhampiran dengan negara Filipina.'] },
+  { id:'q14', sub:'4.1b', type:'MATCH', q:'Padankan negara jiran dengan kedudukannya berbanding Malaysia.', zh:'将邻国与其相对马来西亚的位置配对。', pairs:[{l:'Thailand',r:'Utara Semenanjung'},{l:'Singapura',r:'Selatan Johor'},{l:'Brunei',r:'Dikelilingi Sarawak'},{l:'Filipina',r:'Timur laut Sabah'}], hints:['Lihat arah mata angin pada peta Malaysia.'] },
+  { id:'q15', sub:'4.1b', type:'TF', q:'Penyataan: Selat Melaka terletak di antara Semenanjung Malaysia dengan Pulau Sumatera (Indonesia).', zh:'判断：马六甲海峡位于马来西亚半岛与印尼苏门答腊岛之间。', ans:true, hints:['Laluan perkapalan antarabangsa yang sangat sibuk.'] },
+  { id:'q16', sub:'4.1b', type:'TF', q:'Penyataan: Laut Sulawesi terletak di pantai barat Semenanjung Malaysia.', zh:'判断：西里伯斯海位于马来西亚半岛西海岸。', ans:false, hints:['Laut Sulawesi terletak di tenggara Sabah.'] },
+
+  // 4.2a Ibu Negeri Semenanjung (10: 6 OAP + 4 OPB)
+  { id:'q17', sub:'4.2a', type:'OAP', q:'Apakah ibu negeri bagi negeri Pahang?', zh:'彭亨州的首府是？', opts:['Pekan','Kuantan (关丹)','Temerloh','Bentong'], ans:1, hints:['Pekan ialah Bandar Diraja; ibu negeri berada di pantai timur.'] },
+  { id:'q18', sub:'4.2a', type:'OAP', q:'Apakah ibu negeri bagi negeri Selangor?', zh:'雪兰莪州的首府是？', opts:['Klang','Petaling Jaya','Shah Alam (莎阿南)','Kajang'], ans:2, hints:['Klang ialah Bandar Diraja.'] },
+  { id:'q19', sub:'4.2a', type:'OAP', q:'Ibu negeri bagi negeri Perlis ialah...', zh:'玻璃市州的首府是？', opts:['Arau','Kangar (加央)','Padang Besar','Alor Setar'], ans:1, hints:['Arau ialah Bandar Diraja Perlis.'] },
+  { id:'q20', sub:'4.2a', type:'OAP', q:'Ibu negeri bagi negeri Perak ialah...', zh:'霹雳州的首府是？', opts:['Taiping','Kuala Kangsar','Ipoh (怡保)','Teluk Intan'], ans:2, hints:['Kuala Kangsar ialah Bandar Diraja Perak.'] },
+  { id:'q21', sub:'4.2a', type:'OAP', q:'Negeri Kedah mempunyai ibu negeri bernama...', zh:'吉打州的首府是？', opts:['Sungai Petani','Alor Setar (亚罗士打)','Kulim','Langkawi'], ans:1, hints:['Terletak di bahagian utara Kedah.'] },
+  { id:'q22', sub:'4.2a', type:'OAP', q:'George Town ialah ibu negeri bagi negeri...', zh:'乔治市是哪一个州的首府？', opts:['Melaka','Pulau Pinang (槟城)','Johor','Terengganu'], ans:1, hints:['Terletak di bahagian pulau.'] },
+  { id:'q23', sub:'4.2a', type:'MATCH', q:'Padankan negeri di Semenanjung dengan ibu negerinya.', zh:'将半岛州属与其首府配对。', pairs:[{l:'Negeri Sembilan',r:'Seremban'},{l:'Melaka',r:'Bandaraya Melaka'},{l:'Johor',r:'Johor Bahru'},{l:'Kelantan',r:'Kota Bharu'}], hints:['Setiap negeri mempunyai satu pusat pentadbiran utama.'] },
+  { id:'q24', sub:'4.2a', type:'TF', q:'Penyataan: Ibu negeri Terengganu ialah Kuala Terengganu.', zh:'判断：登嘉楼州的首府是瓜拉登嘉楼。', ans:true, hints:['Terletak di muara Sungai Terengganu.'] },
+  { id:'q25', sub:'4.2a', type:'FILL', q:'Isi tempat kosong: Ibu negeri bagi negeri Johor ialah _____.', zh:'填空：柔佛州的首府是 _____。', ans:'Johor Bahru', hints:['Singkatannya JB.'] },
+  { id:'q26', sub:'4.2a', type:'MATCH', q:'Padankan negeri Pantai Timur/Utara dengan ibu negeri.', zh:'配对东海岸/北部州属与首府。', pairs:[{l:'Pahang',r:'Kuantan'},{l:'Terengganu',r:'Kuala Terengganu'},{l:'Perlis',r:'Kangar'},{l:'Kedah',r:'Alor Setar'}], hints:['Rujuk jadual 4.2 di Tab Ringkasan.'] },
+
+  // 4.2b Ibu Negeri Sabah, Sarawak & Pusat Pentadbiran (8: 5 OAP + 3 OPB)
+  { id:'q27', sub:'4.2b', type:'OAP', q:'Apakah ibu negeri bagi negeri Sarawak?', zh:'砂拉越州的首府是？', opts:['Miri','Sibu','Kuching (古晋)','Bintulu'], ans:2, hints:['Terletak di bahagian barat daya Sarawak.'] },
+  { id:'q28', sub:'4.2b', type:'OAP', q:'Apakah ibu negeri bagi negeri Sabah?', zh:'沙巴州的首府是？', opts:['Sandakan','Tawau','Kota Kinabalu (亚庇)','Lahad Datu'], ans:2, hints:['Singkatannya KK, menghadap Laut China Selatan.'] },
+  { id:'q29', sub:'4.2b', type:'OAP', q:'Peranan utama Wilayah Persekutuan Putrajaya ialah sebagai...', zh:'布城联邦直辖区的主要职能是？', opts:['Ibu Negara Malaysia','Pusat Pentadbiran Kerajaan Persekutuan (联邦政府行政中心)','Pusat Perikanan Utama','Bandar Diraja'], ans:1, hints:['Pejabat Perdana Menteri dan kementerian terletak di sini.'] },
+  { id:'q30', sub:'4.2b', type:'OAP', q:'Apakah peranan Wilayah Persekutuan Kuala Lumpur?', zh:'吉隆坡联邦直辖区的职能是？', opts:['Ibu Negara Malaysia (马来西亚首都)','Ibu negeri Selangor','Pusat Kewangan Luar Pesisir','Bandar Diraja'], ans:0, hints:['Ibu negeri Selangor ialah Shah Alam, bukan Kuala Lumpur.'] },
+  { id:'q31', sub:'4.2b', type:'OAP', q:'WP Labuan terkenal sebagai pusat...', zh:'纳闽联邦直辖区以什么中心闻名？', opts:['Pertanian padi','Kewangan Luar Pesisir Antarabangsa (国际离岸金融中心)','Pentadbiran Kerajaan Persekutuan','Perlombongan bijih timah'], ans:1, hints:['Terletak di sebuah pulau berhampiran Sabah.'] },
+  { id:'q32', sub:'4.2b', type:'TF', q:'Penyataan: Kota Kinabalu ialah ibu negeri Sarawak.', zh:'判断：亚庇 (Kota Kinabalu) 是砂拉越的首府。', ans:false, hints:['Kota Kinabalu ialah ibu negeri Sabah; Kuching ialah ibu negeri Sarawak.'] },
+  { id:'q33', sub:'4.2b', type:'FILL', q:'Isi tempat kosong: Ibu negeri Sarawak ialah _____.', zh:'填空：砂拉越的首府是 _____。', ans:'Kuching', hints:['Nama bandar ini sama bunyinya dengan haiwan peliharaan.'] },
+  { id:'q34', sub:'4.2b', type:'MATCH', q:'Padankan Wilayah Persekutuan dengan peranannya.', zh:'将三个联邦直辖区与其职能配对。', pairs:[{l:'WP Kuala Lumpur',r:'Ibu Negara'},{l:'WP Putrajaya',r:'Pusat Pentadbiran'},{l:'WP Labuan',r:'Kewangan Luar Pesisir'}], hints:['Setiap WP mempunyai peranan unik.'] },
+
+  // 4.3 Melakar Peta Malaysia (6: 4 OAP + 2 OPB)
+  { id:'q35', sub:'4.3', type:'OAP', q:'Langkah PERTAMA semasa melakar peta Malaysia ialah...', zh:'绘制马来西亚地图草图的第一步是？', opts:['Mewarnakan semua negeri','Memerhatikan bentuk dan sempadan Semenanjung Malaysia, Sabah, dan Sarawak','Menulis nama semua ibu negeri sahaja','Melukis bendera Malaysia'], ans:1, hints:['Fahami bentuk keseluruhan sebelum melukis sempadan.'] },
+  { id:'q36', sub:'4.3', type:'OAP', q:'Selepas melukis bentuk dan sempadan setiap negeri, apakah langkah seterusnya?', zh:'画好各州边界后，下一步是？', opts:['Melabelkan 13 negeri, 3 WP, ibu negeri, dan perairan sekitar','Memadam garisan sempadan','Mengoyak kertas peta','Meninggalkan peta tanpa tajuk'], ans:0, hints:['Peta perlu dilabel supaya mudah dibaca.'] },
+  { id:'q37', sub:'4.3', type:'OAP', q:'Ciri peta lakar yang wajib dilengkapkan pada lakaran peta Malaysia ialah...', zh:'马来西亚地图草图必须具备的要素是？', opts:['Tajuk, Arah Mata Angin (Utara), dan Pemidang','Jadual cuaca sahaja','Graf bar penduduk','Foto satelit'], ans:0, hints:['Sama seperti ciri peta lakar dalam Bab 3.'] },
+  { id:'q38', sub:'4.3', type:'OAP', q:'Mengapakah arah mata angin Utara perlu dilukis pada lakaran peta Malaysia?', zh:'为什么需要在马来西亚草图上画北方标志？', opts:['Untuk menentukan orientasi dan arah lokasi negeri serta perairan','Untuk mencantikkan pemidang sahaja','Untuk menggantikan tajuk','Untuk mengira keluasan negeri'], ans:0, hints:['Membantu menentukan utara, selatan, timur dan barat.'] },
+  { id:'q39', sub:'4.3', type:'TF', q:'Penyataan: Lakaran peta Malaysia hanya perlu menunjukkan Semenanjung Malaysia sahaja.', zh:'判断：马来西亚地图草图只需要画马来西亚半岛。', ans:false, hints:['Sabah, Sarawak dan WP Labuan juga sebahagian daripada Malaysia.'] },
+  { id:'q40', sub:'4.3', type:'FILL', q:'Isi tempat kosong: Garisan bingkai yang mengelilingi lakaran peta Malaysia dipanggil _____.', zh:'填空：围绕地图草图的外框线称为 _____。', ans:'pemidang', hints:['Bermula dengan huruf P.'] }
+];
+
+// ==================== 20 SUBJECTIVE / KBAT QUESTIONS (5:3:2) ====================
+const mapStimPQ = buildMalaysiaSVG({ idPrefix:'stim1', view:'all', outline:true, markers:[{x:125,y:140,t:'P'},{x:346,y:152,t:'Q'},{x:466,y:76,t:'R'},{x:218,y:132,t:'S'}] });
+const mapStim1234 = buildMalaysiaSVG({ idPrefix:'stim2', view:'west', outline:true, markers:[{x:71,y:102,t:'1'},{x:143,y:202,t:'2'},{x:107,y:74,t:'3'},{x:62,y:60,t:'4'}] });
+
+const SUBJ_QUESTIONS = [
+  // 10 Rendah
+  { id:'s1', diff:'Rendah', title:'Menamakan Negeri P, Q, R dan Perairan S', marks:6, stimulus:'Perhatikan peta Malaysia berlabel P, Q, R dan S. <span class="zh">(观察标有 P、Q、R、S 的地图。)</span>', svg:mapStimPQ, parts:[{q:'(a) Namakan negeri bertanda P, Q, dan R.',m:3},{q:'(b) Namakan perairan bertanda S yang memisahkan Semenanjung dan Borneo.',m:3}], hints:['P=Pahang, Q=Sarawak, R=Sabah.','S=Laut China Selatan.'], scheme:'(a) P: Pahang [1m], Q: Sarawak [1m], R: Sabah [1m]\n(b) S: Laut China Selatan [3m]' },
+  { id:'s2', diff:'Rendah', title:'Ibu Negeri bagi P, Q, dan R', marks:6, stimulus:'Berdasarkan peta berlabel P, Q, dan R. <span class="zh">(根据地图写出首府。)</span>', svg:mapStimPQ, parts:[{q:'(a) Nyatakan ibu negeri bagi P.',m:2},{q:'(b) Nyatakan ibu negeri bagi Q.',m:2},{q:'(c) Nyatakan ibu negeri bagi R.',m:2}], hints:['Pahang→Kuantan.','Sarawak→Kuching.','Sabah→Kota Kinabalu.'], scheme:'(a) Kuantan [2m]\n(b) Kuching [2m]\n(c) Kota Kinabalu [2m]' },
+  { id:'s3', diff:'Rendah', title:'Tiga Wilayah Persekutuan di Malaysia', marks:6, stimulus:'Malaysia mempunyai 13 negeri dan 3 Wilayah Persekutuan. <span class="zh">(马来西亚有3个联邦直辖区。)</span>', svg:'', parts:[{q:'(a) Senaraikan tiga Wilayah Persekutuan di Malaysia.',m:3},{q:'(b) Nyatakan dua daripadanya yang terletak di Semenanjung Malaysia.',m:3}], hints:['Kuala Lumpur, Putrajaya, Labuan.','KL dan Putrajaya di Semenanjung.'], scheme:'(a) WP Kuala Lumpur [1m], WP Putrajaya [1m], WP Labuan [1m]\n(b) WP Kuala Lumpur [1.5m], WP Putrajaya [1.5m]' },
+  { id:'s4', diff:'Rendah', title:'Negeri Bertanda 1, 2, 3, 4 di Semenanjung', marks:4, stimulus:'Rujuk peta Semenanjung Malaysia berlabel 1 hingga 4. <span class="zh">(参考半岛地图 1 至 4。)</span>', svg:mapStim1234, parts:[{q:'(a) Namakan negeri 1, 2, 3, dan 4.',m:4}], hints:['1=Perak, 2=Johor, 3=Kelantan, 4=Kedah.'], scheme:'1: Perak [1m], 2: Johor [1m], 3: Kelantan [1m], 4: Kedah [1m]' },
+  { id:'s5', diff:'Rendah', title:'Ibu Negeri bagi 1, 2, 3, dan 4', marks:4, stimulus:'Rujuk peta Semenanjung Malaysia. <span class="zh">(写出 1 至 4 州属的首府。)</span>', svg:mapStim1234, parts:[{q:'(a) Nyatakan ibu negeri bagi 1, 2, 3, dan 4.',m:4}], hints:['Ipoh, Johor Bahru, Kota Bharu, Alor Setar.'], scheme:'1: Ipoh [1m], 2: Johor Bahru [1m], 3: Kota Bharu [1m], 4: Alor Setar [1m]' },
+  { id:'s6', diff:'Rendah', title:'Empat Negara Jiran Malaysia', marks:4, stimulus:'Malaysia bersempadan dengan beberapa negara jiran di Asia Tenggara. <span class="zh">(马来西亚的邻国。)</span>', svg:mapStimPQ, parts:[{q:'(a) Senaraikan empat negara jiran Malaysia.',m:4}], hints:['Thailand, Singapura, Indonesia, Brunei, Filipina.'], scheme:'Mana-mana empat: Thailand / Singapura / Indonesia / Brunei Darussalam / Filipina [4m]' },
+  { id:'s7', diff:'Rendah', title:'Perairan Utama di Sekeliling Malaysia', marks:4, stimulus:'Malaysia dikelilingi oleh beberapa laut dan selat yang penting. <span class="zh">(马来西亚周围海域。)</span>', svg:mapStimPQ, parts:[{q:'(a) Namakan empat perairan utama di sekeliling Malaysia.',m:4}], hints:['Selat Melaka, Laut China Selatan, Laut Sulu, Laut Sulawesi, Selat Tebrau.'], scheme:'Mana-mana empat: Selat Melaka / Laut China Selatan / Laut Sulu / Laut Sulawesi / Selat Tebrau [4m]' },
+  { id:'s8', diff:'Rendah', title:'Negeri Pantai Barat vs. Pantai Timur', marks:4, stimulus:'Semenanjung Malaysia dibahagikan kepada negeri Pantai Barat dan Pantai Timur. <span class="zh">(西海岸与东海岸州属。)</span>', svg:mapStim1234, parts:[{q:'(a) Berikan dua negeri di Pantai Barat.',m:2},{q:'(b) Berikan dua negeri di Pantai Timur.',m:2}], hints:['Pantai Barat: Perak, Selangor, dll.','Pantai Timur: Kelantan, Terengganu, Pahang.'], scheme:'(a) Mana-mana dua negeri Pantai Barat [2m]\n(b) Mana-mana dua negeri Pantai Timur [2m]' },
+  { id:'s9', diff:'Rendah', title:'Peranan Kuala Lumpur dan Putrajaya', marks:4, stimulus:'WP Kuala Lumpur dan WP Putrajaya mempunyai fungsi berbeza. <span class="zh">(吉隆坡与布城的职能。)</span>', svg:'', parts:[{q:'(a) Apakah peranan WP Kuala Lumpur?',m:2},{q:'(b) Apakah peranan WP Putrajaya?',m:2}], hints:['KL = Ibu Negara.','Putrajaya = Pusat Pentadbiran Kerajaan Persekutuan.'], scheme:'(a) Ibu Negara Malaysia [2m]\n(b) Pusat Pentadbiran Kerajaan Persekutuan [2m]' },
+  { id:'s10', diff:'Rendah', title:'Langkah Melakar Peta Malaysia', marks:4, stimulus:'Anda diminta melakar peta Malaysia di atas kertas A4. <span class="zh">(绘制马来西亚地图草图步骤。)</span>', svg:'', parts:[{q:'(a) Nyatakan empat langkah sistematik melakar peta Malaysia.',m:4}], hints:['(1) Perhatikan bentuk (2) Lukis sempadan (3) Label negeri/perairan (4) Lengkapkan tajuk/utara/pemidang.'], scheme:'1. Bentuk & sempadan Semenanjung/Borneo [1m]\n2. Lukis sempadan negeri [1m]\n3. Label 13 negeri, 3 WP, ibu negeri & perairan [1m]\n4. Tajuk, arah Utara & pemidang [1m]' },
+
+  // 6 Sederhana
+  { id:'s11', diff:'Sederhana', title:'Membezakan Bandar Diraja dan Ibu Negeri', marks:6, stimulus:'Di sesetengah negeri, ibu negeri dan bandar diraja adalah berbeza. <span class="zh">(区分首府与皇城。)</span>', svg:mapStim1234, parts:[{q:'(a) Nyatakan ibu negeri dan bandar diraja bagi Perak.',m:2},{q:'(b) Nyatakan ibu negeri dan bandar diraja bagi Selangor.',m:2},{q:'(c) Nyatakan ibu negeri dan bandar diraja bagi Pahang.',m:2}], hints:['Perak: Ipoh / Kuala Kangsar.','Selangor: Shah Alam / Klang.','Pahang: Kuantan / Pekan.'], scheme:'(a) Ipoh / Kuala Kangsar [2m]\n(b) Shah Alam / Klang [2m]\n(c) Kuantan / Pekan [2m]' },
+  { id:'s12', diff:'Sederhana', title:'Sempadan Antarabangsa di Pulau Borneo', marks:6, stimulus:'Negeri Q (Sarawak) dan R (Sabah) terletak di Pulau Borneo. <span class="zh">(婆罗洲的国际边界。)</span>', svg:mapStimPQ, parts:[{q:'(a) Negara manakah yang bersempadan darat dengan Sarawak dan Sabah di selatan?',m:2},{q:'(b) Negara manakah yang dikelilingi oleh Sarawak?',m:2},{q:'(c) Apakah nama perairan yang memisahkan Sabah dengan Filipina?',m:2}], hints:['Kalimantan, Indonesia.','Brunei Darussalam.','Laut Sulu.'], scheme:'(a) Indonesia (Kalimantan) [2m]\n(b) Brunei Darussalam [2m]\n(c) Laut Sulu [2m]' },
+  { id:'s13', diff:'Sederhana', title:'Hubungan Pengangkutan Johor & Singapura', marks:6, stimulus:'Negeri Johor (2) bersempadan dengan Singapura di selatan. <span class="zh">(柔佛与新加坡。)</span>', svg:mapStim1234, parts:[{q:'(a) Namakan selat yang memisahkan Johor dan Singapura.',m:2},{q:'(b) Nyatakan ibu negeri Johor.',m:2},{q:'(c) Berikan satu kelebihan kedudukan berhampiran Singapura kepada ekonomi Johor.',m:2}], hints:['Selat Tebrau.','Johor Bahru.','Perdagangan, pelancongan, peluang pekerjaan.'], scheme:'(a) Selat Tebrau [2m]\n(b) Johor Bahru [2m]\n(c) Menggalakkan perdagangan/pelaburan/pelancongan [2m]' },
+  { id:'s14', diff:'Sederhana', title:'Mengenal Pasti Kesilapan Peta Lakaran', marks:6, stimulus:'Seorang murid melukis peta Malaysia tetapi tertinggal WP Labuan, tajuk, dan arah Utara. <span class="zh">(找出草图中的错误。)</span>', svg:mapStimPQ, parts:[{q:'(a) Senaraikan tiga perkara yang tertinggal.',m:3},{q:'(b) Jelaskan mengapa label perairan penting dalam peta Malaysia.',m:3}], hints:['WP Labuan, Tajuk, Arah Utara.','Membantu memahami kedudukan maritim dan sempadan laut.'], scheme:'(a) WP Labuan [1m], Tajuk [1m], Arah Utara [1m]\n(b) Menunjukkan sempadan laut, laluan kapal dan negara jiran [3m]' },
+  { id:'s15', diff:'Sederhana', title:'Peranan Strategik WP Labuan', marks:6, stimulus:'WP Labuan terletak berhampiran pantai barat daya Sabah (R). <span class="zh">(纳闽的战略地位。)</span>', svg:mapStimPQ, parts:[{q:'(a) Di perairan manakah WP Labuan terletak?',m:2},{q:'(b) Apakah fungsi utama WP Labuan?',m:2},{q:'(c) Namakan satu negara jiran yang paling hampir dengan WP Labuan.',m:2}], hints:['Laut China Selatan.','Pusat Kewangan Luar Pesisir Antarabangsa.','Brunei Darussalam.'], scheme:'(a) Laut China Selatan [2m]\n(b) Pusat Kewangan Luar Pesisir Antarabangsa [2m]\n(c) Brunei Darussalam [2m]' },
+  { id:'s16', diff:'Sederhana', title:'Pengelompokan Negeri Utara & Selatan', marks:6, stimulus:'Semenanjung Malaysia mempunyai negeri di bahagian Utara dan Selatan. <span class="zh">(半岛北部与南部州属。)</span>', svg:mapStim1234, parts:[{q:'(a) Namakan tiga negeri di bahagian Utara Semenanjung.',m:3},{q:'(b) Namakan tiga negeri di bahagian Selatan / Tengah-Selatan.',m:3}], hints:['Utara: Perlis, Kedah, Pulau Pinang.','Selatan: Negeri Sembilan, Melaka, Johor.'], scheme:'(a) Perlis, Kedah, Pulau Pinang [3m]\n(b) Negeri Sembilan, Melaka, Johor [3m]' },
+
+  // 4 Tinggi / KBAT
+  { id:'s17', diff:'Tinggi', title:'KBAT: Kelebihan Strategik Selat Melaka & Laut China Selatan', marks:6, stimulus:'Malaysia terletak di persimpangan Selat Melaka dan Laut China Selatan (S). <span class="zh">(马六甲海峡与南中国海的战略优势。)</span>', svg:mapStimPQ, parts:[{q:'(a) Mengapakah Selat Melaka menjadi laluan perkapalan antarabangsa yang sibuk?',m:2},{q:'(b) Jelaskan dua manfaat ekonomi kepada Malaysia akibat kedudukan strategik ini.',m:4}], hints:['Menghubungkan Lautan Hindi dan Lautan Pasifik.','Industri pelabuhan, perdagangan antarabangsa, pelancongan.'], scheme:'(a) Laluan terpendek antara timur dan barat / perairan tenang [2m]\n(b) Memajukan pelabuhan & perdagangan [2m] serta menjana pendapatan negara/peluang pekerjaan [2m]' },
+  { id:'s18', diff:'Tinggi', title:'KBAT: Kesan Pemisahan Laut China Selatan', marks:6, stimulus:'Semenanjung Malaysia dipisahkan dari Sabah dan Sarawak oleh Laut China Selatan (S). <span class="zh">(南中国海分隔东西马的影响。)</span>', svg:mapStimPQ, parts:[{q:'(a) Nyatakan satu cabaran perhubungan antara Semenanjung dan Malaysia Timur.',m:2},{q:'(b) Cadangkan dua langkah kerajaan untuk merapatkan hubungan wilayah.',m:4}], hints:['Perlu bergantung kepada pengangkutan udara dan laut.','Menambah kekerapan penerbangan, subsidi tambang, pembangunan lebuh raya & telekomunikasi.'], scheme:'(a) Kos pengangkutan/logistik lebih tinggi dan masa perjalanan lebih lama [2m]\n(b) Mempertingkat jaringan penerbangan & pelabuhan [2m], memperluas capaian internet dan integrasi sosial [2m]' },
+  { id:'s19', diff:'Tinggi', title:'KBAT: Kepentingan Memindahkan Pusat Pentadbiran ke Putrajaya', marks:6, stimulus:'Pusat Pentadbiran Kerajaan Persekutuan dipindahkan dari Kuala Lumpur ke Putrajaya. <span class="zh">(将行政中心迁至布城的意义。)</span>', svg:'', parts:[{q:'(a) Apakah perbezaan fungsi antara Kuala Lumpur dan Putrajaya hari ini?',m:2},{q:'(b) Huraikan dua kebaikan pemindahan ini terhadap kesesakan bandar.',m:4}], hints:['KL kekal sebagai ibu negara & pusat komersial; Putrajaya pusat pentadbiran.','Mengurangkan kesesakan trafik dan memberi ruang perancangan bandar hijau.'], scheme:'(a) KL: Ibu negara & pusat kewangan; Putrajaya: Pusat pentadbiran kerajaan [2m]\n(b) Mengurangkan kesesakan di KL [2m] dan mewujudkan bandar terancang/lestari [2m]' },
+  { id:'s20', diff:'Tinggi', title:'KBAT: Keselamatan Sempadan Laut & Darat Malaysia', marks:6, stimulus:'Malaysia mempunyai sempadan darat dan laut yang panjang dengan lima negara jiran. <span class="zh">(马来西亚海陆边界的安全。)</span>', svg:mapStimPQ, parts:[{q:'(a) Berikan satu contoh risiko keselamatan di perairan negara.',m:2},{q:'(b) Cadangkan dua langkah kerjasama serantau untuk menjaga keselamatan sempadan.',m:4}], hints:['Pencerobohan perairan, penyeludupan, atau lanun.','Rondaan bersama ASEAN, perkongsian maklumat perisikan.'], scheme:'(a) Penyeludupan / pencerobohan perairan / kegiatan lanun [2m]\n(b) Rondaan maritim bersama negara jiran [2m] dan perkongsian maklumat/diplomasi ASEAN [2m]' }
+];
+
+// ==================== QUIZ ENGINE ====================
+let activeFilter = 'all', quizList = [], quizIdx = 0, sessionCorrect = 0, hintLevel = 0;
+function getFilteredQuiz() { return activeFilter==='all' ? [...QUIZ_QUESTIONS] : QUIZ_QUESTIONS.filter(q=>q.sub===activeFilter); }
+function startQuiz(list) { quizList=list; quizIdx=0; sessionCorrect=0; hintLevel=0; renderQuizQuestion(); }
+function renderQuizQuestion() {
+  const c = document.getElementById('quiz-container');
+  const total = quizList.length;
+  if (!total) { c.innerHTML='<p>Tiada soalan.</p>'; return; }
+  if (quizIdx >= total) {
+    c.innerHTML = `<div class="key-box" style="text-align:center;padding:24px;">
+      <h3 style="margin-top:0;color:var(--primary-dark);">🎉 Tahniah! Sesi Tamat <span class="zh">(测验完成)</span></h3>
+      <p style="font-size:1.1rem;font-weight:800;">Skor Sesi Ini: ${sessionCorrect} / ${total}</p>
+      <button class="btn btn-primary" onclick="startQuiz(getFilteredQuiz())">Cuba Semula <span class="zh">(再做一次)</span></button>
+    </div>`;
+    return;
+  }
+  const q = quizList[quizIdx];
+  document.getElementById('quiz-progress-text').textContent = `Soalan ${quizIdx+1} daripada ${total}`;
+  document.getElementById('quiz-session-score').textContent = `Betul Sesi Ini: ${sessionCorrect}`;
+  document.getElementById('quiz-progress-bar').style.width = `${Math.round((quizIdx/total)*100)}%`;
+
+  let bodyHtml = '';
+  if (q.type==='OAP') {
+    const L = ['A','B','C','D'];
+    bodyHtml = `<div class="options-list">` + q.opts.map((o,i)=>`<button class="opt-btn" onclick="gradeOAP(${i})"><span class="opt-key">${L[i]}</span><span>${o}</span></button>`).join('') + `</div>`;
+  } else if (q.type==='TF') {
+    bodyHtml = `<div class="options-list" style="grid-template-columns:1fr 1fr;">
+      <button class="opt-btn" onclick="gradeTF(true)"><span class="opt-key">✓</span><span>Betul <span class="zh">(正确)</span></span></button>
+      <button class="opt-btn" onclick="gradeTF(false)"><span class="opt-key">✕</span><span>Salah <span class="zh">(错误)</span></span></button>
+    </div>`;
+  } else if (q.type==='FILL') {
+    bodyHtml = `<div style="display:flex;gap:8px;align-items:center;margin:14px 0;flex-wrap:wrap;">
+      <input type="text" id="fill-input" placeholder="Taip jawapan anda...">
+      <button class="btn btn-primary" onclick="gradeFill()">Semak Jawapan <span class="zh">提交</span></button>
+    </div>`;
+  } else if (q.type==='MATCH') {
+    const rightOpts = [...new Set(q.pairs.map(p=>p.r))].sort();
+    bodyHtml = q.pairs.map((p,i)=>`<div class="match-row"><strong>${p.l}</strong><select id="match-sel-${i}"><option value="">-- Pilih --</option>${rightOpts.map(r=>`<option value="${r}">${r}</option>`).join('')}</select></div>`).join('') + `<button class="btn btn-primary" style="margin-top:8px;" onclick="gradeMatch()">Semak Padanan <span class="zh">检查配对</span></button>`;
+  }
+
+  c.innerHTML = `
+    <div style="margin-bottom:8px;"><span class="badge badge-teal">${q.sub}</span> <span class="badge badge-amber">${q.type==='OAP'?'OAP':'OPB ('+q.type+')'}</span></div>
+    <p style="font-size:1.05rem;font-weight:700;margin:8px 0 4px;">${q.q}</p>
+    <p class="zh" style="margin:0 0 10px;font-size:0.92rem;">${q.zh}</p>
+    ${q.svg?`<div class="svg-wrap" style="margin-bottom:12px;">${q.svg}</div>`:''}
+    <div id="quiz-interaction">${bodyHtml}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      <button class="btn btn-sm btn-outline" onclick="showNextHint()">💡 Tunjuk Pembayang (+1 Langkah)</button>
+      <button class="btn btn-sm btn-outline" onclick="resetHints()">↺ Set Semula Pembayang</button>
+    </div>
+    <div id="hint-area"></div>
+    <div id="quiz-feedback"></div>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;">
+      <button class="btn btn-sm btn-outline" ${quizIdx===0?'disabled':''} onclick="quizIdx--;hintLevel=0;renderQuizQuestion();">← Sebelum</button>
+      <button class="btn btn-sm btn-primary" onclick="quizIdx++;hintLevel=0;renderQuizQuestion();">Soalan Seterusnya →</button>
+    </div>`;
+}
+window.showNextHint = function() { const q=quizList[quizIdx]; if(hintLevel<q.hints.length) hintLevel++; document.getElementById('hint-area').innerHTML=q.hints.slice(0,hintLevel).map((h,i)=>`<div class="hint-box"><strong>Pembayang ${i+1}:</strong> ${h}</div>`).join(''); };
+window.resetHints = function() { hintLevel=0; document.getElementById('hint-area').innerHTML=''; };
+function recordResult(q, ok, msg, userAns='', correctAns='') {
+  document.getElementById('quiz-feedback').innerHTML = `<div class="feedback-box ${ok?'feedback-ok':'feedback-err'}">${msg}</div>`;
+  if (ok) { sessionCorrect++; if(!state.answeredIds[q.id]){state.score+=10;state.correctCount++;state.answeredIds[q.id]=true;} }
+  else if (state.settings.autoMistake && !state.mistakes.find(m=>m.id===q.id)) {
+    state.mistakes.push({ id:q.id, sub:q.sub, q:q.q, zh:q.zh, userAns, correctAns, kind:'kuiz' });
+  }
+  saveState(); renderBadges();
+}
+window.gradeOAP = function(choice) {
+  const q=quizList[quizIdx];
+  document.querySelectorAll('#quiz-interaction .opt-btn').forEach((b,i)=>{b.disabled=true; if(i===q.ans) b.classList.add('correct'); else if(i===choice) b.classList.add('wrong');});
+  recordResult(q, choice===q.ans, choice===q.ans?'✅ Syabas! Jawapan tepat.':`❌ Kurang tepat. Jawapan betul: <strong>${q.opts[q.ans]}</strong>`, q.opts[choice], q.opts[q.ans]);
+};
+window.gradeTF = function(choice) {
+  const q=quizList[quizIdx];
+  const btns=document.querySelectorAll('#quiz-interaction .opt-btn'); btns.forEach(b=>b.disabled=true);
+  btns[choice?0:1].classList.add(choice===q.ans?'correct':'wrong');
+  recordResult(q, choice===q.ans, choice===q.ans?'✅ Betul!':`❌ Salah. Jawapan tepat ialah <strong>${q.ans?'Betul':'Salah'}</strong>.`, choice?'Betul':'Salah', q.ans?'Betul':'Salah');
+};
+window.gradeFill = function() {
+  const q=quizList[quizIdx];
+  const val=document.getElementById('fill-input').value.trim();
+  const ok=val.toLowerCase()===String(q.ans).toLowerCase();
+  recordResult(q, ok, ok?`✅ Tepat! Jawapan ialah <strong>${q.ans}</strong>.`:`❌ Cuba lagi. Jawapan tepat: <strong>${q.ans}</strong>.`, val||'(kosong)', q.ans);
+};
+window.gradeMatch = function() {
+  const q=quizList[quizIdx];
+  const ok=q.pairs.every((p,i)=>document.getElementById('match-sel-'+i).value===p.r);
+  recordResult(q, ok, ok?'✅ Semua padanan betul!':'❌ Ada padanan yang kurang tepat.', 'Padanan tidak tepat', q.pairs.map(p=>`${p.l}→${p.r}`).join(', '));
+};
+document.querySelectorAll('#quiz-filters .pill').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('#quiz-filters .pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active'); activeFilter=btn.dataset.filter; startQuiz(getFilteredQuiz());
+}));
+document.getElementById('btn-random-5').addEventListener('click',()=>startQuiz([...QUIZ_QUESTIONS].sort(()=>Math.random()-0.5).slice(0,5)));
+
+// ==================== SUBJECTIVE / KBAT ====================
+let subjFilter='all';
+const subjHintStep={};
+function renderSubj() {
+  const list = subjFilter==='all' ? SUBJ_QUESTIONS : SUBJ_QUESTIONS.filter(s=>s.diff===subjFilter);
+  document.getElementById('subj-container').innerHTML = list.map((s,idx)=>{
+    const bc = s.diff==='Rendah'?'badge-green':(s.diff==='Sederhana'?'badge-amber':'badge-red');
+    return `<div class="card" style="box-shadow:none;border-color:#cbd5e1;">
+      <div class="q-meta"><strong>${idx+1}. ${s.title}</strong><div><span class="badge ${bc}">${s.diff}</span> <span class="badge badge-teal">${s.marks} markah</span></div></div>
+      <p style="margin:6px 0;">${s.stimulus}</p>
+      ${s.svg?`<div class="svg-wrap" style="margin:8px 0;">${s.svg}</div>`:''}
+      ${s.parts.map(p=>`<div class="subq-box"><div><strong>${p.q}</strong> <span style="font-size:0.82rem;color:#64748b;">[${p.m} markah]</span></div><textarea placeholder="Tulis jawapan ringkas anda di sini..."></textarea></div>`).join('')}
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <button class="btn btn-sm btn-outline" onclick="showSubjHint('${s.id}')">💡 Tunjuk Pembayang Seterusnya (+1 Langkah / 下一步提示)</button>
+        <button class="btn btn-sm btn-outline" onclick="resetSubjHint('${s.id}')">↺ Reset Pembayang</button>
+        <button class="btn btn-sm btn-primary" onclick="toggleScheme('${s.id}')">📋 Skema Pemarkahan <span class="zh">(评分标准)</span></button>
+      </div>
+      <div id="sh-${s.id}"></div>
+      <div id="sc-${s.id}" class="scheme-box" style="display:none;white-space:pre-line;">
+        <strong>Skema Pemarkahan:</strong>\n${s.scheme}
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-success" onclick="selfMarkSubj('${s.id}', true)">✓ Betul (+5 skor)</button>
+          <button class="btn btn-sm btn-danger" onclick="selfMarkSubj('${s.id}', false)">✗ Perlu Ulang Kaji</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+window.showSubjHint = function(id) {
+  const s=SUBJ_QUESTIONS.find(x=>x.id===id);
+  subjHintStep[id]=Math.min((subjHintStep[id]||0)+1, s.hints.length);
+  document.getElementById('sh-'+id).innerHTML=s.hints.slice(0,subjHintStep[id]).map((h,i)=>`<div class="hint-box"><strong>Langkah ${i+1}:</strong> ${h}</div>`).join('');
+};
+window.resetSubjHint = function(id) { subjHintStep[id]=0; document.getElementById('sh-'+id).innerHTML=''; };
+window.toggleScheme = function(id) {
+  const box=document.getElementById('sc-'+id);
+  const show=box.style.display==='none';
+  box.style.display=show?'block':'none';
+  if(show && !state.subjOpened[id]){ state.subjOpened[id]=true; saveState(); renderBadges(); }
+};
+window.selfMarkSubj = function(id, ok) {
+  const s=SUBJ_QUESTIONS.find(x=>x.id===id);
+  if (ok) {
+    if (!state.subjDone[id]) { state.subjDone[id]=true; state.score+=5; saveState(); renderBadges(); }
+  } else if (state.settings.autoMistake && !state.mistakes.find(m=>m.id===id)) {
+    state.mistakes.push({ id:s.id, sub:'KBAT ('+s.diff+')', q:s.title, zh:'', userAns:'Perlu Ulang Kaji', correctAns:s.scheme, kind:'kbat' });
+    saveState();
+  }
+};
+document.querySelectorAll('#subj-filters .pill').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('#subj-filters .pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active'); subjFilter=btn.dataset.sfilter; renderSubj();
+}));
+
+// ==================== MISTAKES ====================
+function renderMistakes() {
+  const el=document.getElementById('mistakes-container');
+  if (!state.mistakes.length) { el.innerHTML=`<div class="key-box" style="text-align:center;">🎉 Tiada kesilapan direkodkan lagi! <span class="zh">(目前没有错题！)</span></div>`; return; }
+  el.innerHTML=state.mistakes.map((m,i)=>`<div class="subq-box" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:220px;">
+      <span class="badge badge-red">${m.sub}</span>
+      <div style="font-weight:700;margin-top:4px;">${m.q}</div>
+      ${m.zh?`<div class="zh" style="font-size:0.86rem;">${m.zh}</div>`:''}
+      ${m.correctAns?`<div style="font-size:0.85rem;color:var(--success);margin-top:4px;"><strong>Jawapan Betul:</strong> ${m.correctAns}</div>`:''}
+    </div>
+    <div style="display:flex;gap:6px;">
+      ${m.kind==='kuiz'?`<button class="btn btn-sm btn-primary" onclick="retryMistake('${m.id}')">Ulang Cuba <span class="zh">重做</span></button>`:''}
+      <button class="btn btn-sm btn-outline" onclick="removeMistake(${i})">Buang</button>
+    </div>
+  </div>`).join('');
+}
+window.retryMistake = function(id) { const q=QUIZ_QUESTIONS.find(x=>x.id===id); if(!q) return; switchTab('kuiz'); startQuiz([q]); };
+window.removeMistake = function(i) { state.mistakes.splice(i,1); saveState(); renderMistakes(); };
+document.getElementById('btn-clear-mistakes').addEventListener('click',()=>{ state.mistakes=[]; saveState(); renderMistakes(); });
+
+// ==================== BADGES ====================
+const BADGES = [
+  { id:'b1', name:'Pakar Peta Malaysia', zh:'马来西亚地图达人', desc:'Jawab betul ≥ 5 soalan kuiz.', check:()=>state.correctCount>=5, icon:'🗺️' },
+  { id:'b2', name:'Juara Ibu Negeri', zh:'首府大师', desc:'Kumpul ≥ 60 mata skor.', check:()=>state.score>=60, icon:'🏛️' },
+  { id:'b3', name:'Penjelajah Nusantara', zh:'群岛探险家', desc:'Jawab betul ≥ 12 soalan kuiz.', check:()=>state.correctCount>=12, icon:'🧭' },
+  { id:'b4', name:'Jaguh Kuiz', zh:'测验冠军', desc:'Jawab betul ≥ 20 soalan kuiz.', check:()=>state.correctCount>=20, icon:'🏆' },
+  { id:'b5', name:'Pemikir KBAT', zh:'高阶思维者', desc:'Semak 3 skema pemarkahan KBAT.', check:()=>Object.keys(state.subjOpened).length>=3, icon:'💡' },
+  { id:'b6', name:'Semangat Berterusan', zh:'坚持不懈', desc:'Capai streak harian ≥ 1 hari.', check:()=>state.streak>=1, icon:'🔥' }
+];
+function renderBadges() {
+  document.getElementById('badges-container').innerHTML=BADGES.map(b=>{
+    const ok=b.check();
+    return `<div class="badge-card ${ok?'unlocked':'locked'}">
+      <div style="font-size:2.4rem;margin-bottom:6px;">${b.icon}</div>
+      <div style="font-weight:800;color:var(--primary-dark);">${b.name}</div>
+      <div class="zh" style="font-size:0.85rem;">${b.zh}</div>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:6px;">${b.desc}</div>
+      <div style="margin-top:8px;"><span class="badge ${ok?'badge-green':'badge-teal'}">${ok?'Dibuka ✓':'Belum Dibuka'}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== TABS & SETTINGS ====================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tabId));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tabId));
+  if(tabId==='kesilapan') renderMistakes();
+  if(tabId==='pelekat') renderBadges();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+document.getElementById('set-zh').addEventListener('change',e=>{state.settings.showZh=e.target.checked;saveState();});
+document.getElementById('set-auto-mistake').addEventListener('change',e=>{state.settings.autoMistake=e.target.checked;saveState();});
+document.getElementById('btn-font-normal').addEventListener('click',()=>{state.settings.textSize='normal';saveState();});
+document.getElementById('btn-font-large').addEventListener('click',()=>{state.settings.textSize='large';saveState();});
+
+const modal=document.getElementById('confirm-modal');
+document.getElementById('btn-reset-all').addEventListener('click',()=>modal.classList.add('show'));
+document.getElementById('modal-cancel').addEventListener('click',()=>modal.classList.remove('show'));
+document.getElementById('modal-confirm').addEventListener('click',()=>{
+  localStorage.removeItem(STORAGE_KEY);
+  state={score:0,streak:1,lastDate:new Date().toISOString().slice(0,10),answeredIds:{},correctCount:0,mistakes:[],subjOpened:{},subjDone:{},settings:{showZh:true,autoMistake:true,textSize:'normal'}};
+  saveState(); renderMistakes(); renderBadges(); startQuiz(getFilteredQuiz()); modal.classList.remove('show');
+});
+
+// ==================== INIT ====================
+loadState();
+updateHeader();
+document.getElementById('static-map-41').innerHTML = buildMalaysiaSVG({ idPrefix:'s41', view:'all', labels:true });
+document.getElementById('w1-map-wrap').innerHTML = buildMalaysiaSVG({ idPrefix:'w1', view:'all', clickable:true, onClickFn:'w1SelectState' });
+nextW2Prompt();
+startQuiz(getFilteredQuiz());
+renderSubj();
+renderMistakes();
+renderBadges();
+</script>
+</body>
+</html>

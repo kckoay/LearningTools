@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSSM Geografi Tingkatan 1 — Bab 10: Bentuk Muka Bumi dan Saliran di Asia Tenggara (东南亚的地形与水系)</title>
+  <style>
+    :root {
+      --bg: #eef7f5;
+      --surface: #ffffff;
+      --surface-2: #e2f2ee;
+      --text: #0f2924;
+      --muted: #456862;
+      --primary: #0f766e;
+      --primary-dark: #065f46;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --border: #bddbd4;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 41, 36, 0.08);
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.15; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.6;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-title { margin: 0; font-size: calc(21px * var(--scale)); font-weight: 800; letter-spacing: -0.01em; }
+    .app-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.94; }
+    .hud { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+    }
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: rgba(15,118,110,0.3);
+    }
+    main { max-width: 1180px; margin: 18px auto 60px; padding: 0 14px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--primary-dark); }
+    h3 { margin: 14px 0 8px; font-size: calc(15.5px * var(--scale)); color: var(--text); }
+    .zh { color: var(--primary); font-weight: 600; }
+    .term { font-weight: 700; color: var(--primary-dark); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .widget-box {
+      background: #f6fcfb;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .svg-container {
+      background: #f0f9ff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    svg { max-width: 100%; height: auto; display: inline-block; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn.sm { padding: 6px 11px; font-size: calc(12px * var(--scale)); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+      font-weight: 500;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .feedback.ok { border-color: var(--success); background: var(--success-soft); }
+    .feedback.err { border-color: var(--danger); background: var(--danger-soft); }
+    .subq {
+      margin: 9px 0;
+      padding: 11px 13px;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-2);
+      border-radius: 0 10px 10px 0;
+    }
+    .scheme-box {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--primary);
+      background: #f0fdfa;
+    }
+    .hint-item {
+      margin: 6px 0;
+      padding: 8px 11px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(13.5px * var(--scale));
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; color: var(--primary-dark); }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .tag.kbat { background: var(--amber-soft); color: #92400e; }
+    .tag.high { background: var(--danger-soft); color: #991b1b; }
+    .tag.mid { background: #e0f2fe; color: #075985; }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .badge-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: var(--surface-2);
+    }
+    .badge-card.unlocked { border-color: var(--primary); background: #f0fdfa; }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.6); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    select, input[type="text"] {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .map-node { cursor: pointer; transition: transform 0.12s ease; }
+    .map-node:hover { opacity: 0.85; }
+    .classify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
+    .classify-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 36, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="app-title">Bab 10: Bentuk Muka Bumi dan Saliran di Asia Tenggara <span class="zh" style="color:#ccfbf1;">东南亚的地形与水系</span></h1>
+        <p class="app-sub">Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa <span class="zh" style="color:#ccfbf1;">双语互动复习</span></p>
+      </div>
+      <div class="hud">
+        <div class="hud-pill" id="streak-pill">🔥 0 Hari <span class="zh" style="color:#fef08a;">连续天数</span></div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Mata <span class="zh" style="color:#fef08a;">分数</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="ringkasan">📘 Ringkasan <span class="zh">总结</span></button>
+      <button class="tab-btn" data-tab="kuiz">🎯 Mod Kuiz <span class="zh">测验</span></button>
+      <button class="tab-btn" data-tab="kbat">📝 Soalan Subjektif / KBAT <span class="zh">应用题</span></button>
+      <button class="tab-btn" data-tab="kesilapan" id="tab-btn-kesilapan">📕 Buku Kesilapan <span class="zh">错题本</span> (0)</button>
+      <button class="tab-btn" data-tab="pelekat">🏆 Pelekat &amp; Pencapaian <span class="zh">贴纸</span></button>
+      <button class="tab-btn" data-tab="tetapan">⚙️ Tetapan <span class="zh">设置</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-ringkasan" class="panel active"></section>
+    <section id="panel-kuiz" class="panel"></section>
+    <section id="panel-kbat" class="panel"></section>
+    <section id="panel-kesilapan" class="panel"></section>
+    <section id="panel-pelekat" class="panel"></section>
+    <section id="panel-tetapan" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Set Semula Semua Kemajuan? <span class="zh">重置进度</span></h2>
+      <p>Tindakan ini akan memadam semua skor, hari berturut-turut, buku kesilapan, rekod soalan selesai dan pelekat anda bagi Bab 10.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="btn-cancel-reset">Batal <span class="zh">取消</span></button>
+        <button class="btn danger" id="btn-confirm-reset">Set Semula <span class="zh">确认重置</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_geo_f1_bab10_v1";
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        lastDate: new Date().toISOString().slice(0, 10),
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        quizResults: {},
+        mistakes: [],
+        completedKbat: [],
+        unlockedBadges: ["perintis_asean"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+      }
+
+      const COUNTRIES = [
+        { id: "MM", name: "Myanmar", zh: "缅甸", capital: "Naypyidaw", capZh: "内比都", region: "Tanah Besar", regZh: "东南亚大陆", x: 112, y: 82, landforms: "Banjaran Arakan Yoma, Sungai & Delta Irrawaddy", profile: "Penanaman padi di Delta Irrawaddy & perikanan; sempadan laut Laut Andaman." },
+        { id: "TH", name: "Thailand", zh: "泰国", capital: "Bangkok", capZh: "曼谷", region: "Tanah Besar", regZh: "东南亚大陆", x: 162, y: 122, landforms: "Banjaran Bilauktaung, Lembah Menam Chao Phraya, Dataran Tinggi Korat", profile: "Jelapang padi utama; Bangkok digelar 'Venice Timur'." },
+        { id: "LA", name: "Laos", zh: "老挝", capital: "Vientiane", capZh: "万象", region: "Tanah Besar", regZh: "东南亚大陆", x: 192, y: 86, landforms: "Banjaran Annam, aliran tengah Sungai Mekong", profile: "Satu-satunya negara tidak berpantai (内陆国) di Asia Tenggara; potensi hidroelektrik." },
+        { id: "KH", name: "Kemboja", zh: "柬埔寨", capital: "Phnom Penh", capZh: "金边", region: "Tanah Besar", regZh: "东南亚大陆", x: 205, y: 146, landforms: "Tonle Sap, Lembangan Sungai Mekong", profile: "Tonle Sap ialah tasik air tawar semula jadi terbesar di Asia Tenggara; sumber perikanan utama." },
+        { id: "VN", name: "Vietnam", zh: "越南", capital: "Hanoi", capZh: "河内", region: "Tanah Besar", regZh: "东南亚大陆", x: 242, y: 115, landforms: "Banjaran Annam, Delta Sungai Mekong, Delta Sungai Merah", profile: "Kawasan pertanian padi sangat subur dan berpenduduk padat." },
+        { id: "MY", name: "Malaysia", zh: "马来西亚", capital: "Kuala Lumpur", capZh: "吉隆坡", region: "Tanah Besar & Kepulauan", regZh: "大陆与群岛", x: 196, y: 215, landforms: "Banjaran Titiwangsa, Banjaran Crocker (Gunung Kinabalu), Dataran Kedah-Perlis, Sungai Rajang & Pahang", profile: "Semenanjung di Tanah Besar; Sabah & Sarawak di Pulau Borneo (Kepulauan)." },
+        { id: "SG", name: "Singapura", zh: "新加坡", capital: "Singapura", capZh: "新加坡", region: "Kepulauan", regZh: "东南亚群岛", x: 185, y: 248, landforms: "Pulau rendah berhampiran Selat Melaka & Selat Tebrau", profile: "Pusat perdagangan & kewangan antarabangsa di Pentas Sunda." },
+        { id: "BN", name: "Brunei Darussalam", zh: "文莱", capital: "Bandar Seri Begawan", capZh: "斯里巴加湾市", region: "Kepulauan", regZh: "东南亚群岛", x: 288, y: 198, landforms: "Tanah pamah pesisir Pulau Borneo", profile: "Menghadap Laut China Selatan; kaya dengan sumber petroleum." },
+        { id: "ID", name: "Indonesia", zh: "印度尼西亚", capital: "Jakarta", capZh: "雅加达", region: "Kepulauan", regZh: "东南亚群岛", x: 268, y: 295, landforms: "Banjaran Barisan, Pergunungan Jayawijaya (Puncak Jaya), Danau Toba, Gunung Merapi & Krakatau", profile: "Negara kepulauan terbesar; tanih lava bes gunung berapi sangat subur untuk pertanian." },
+        { id: "PH", name: "Filipina", zh: "菲律宾", capital: "Manila", capZh: "马尼拉", region: "Kepulauan", regZh: "东南亚群岛", x: 356, y: 122, landforms: "Gunung Mayon, Gunung Pinatubo, Gunung Taal, Laut Sulu", profile: "Terletak di Lingkaran Api Pasifik; aktif dengan letusan gunung berapi." },
+        { id: "TL", name: "Timor-Leste", zh: "东帝汶", capital: "Dili", capZh: "帝力", region: "Kepulauan", regZh: "东南亚群岛", x: 390, y: 315, landforms: "Kawasan bergunung dan pinggir laut tropika", profile: "Terletak di bahagian timur Pulau Timor berhampiran Lautan Hindi." }
+      ];
+
+      const LANDFORMS = [
+        { id: "LF1", type: "high", name: "Banjaran Arakan Yoma", zh: "若开山脉", x: 95, y: 80, info: "Myanmar — Banjaran gunung lipat muda berpunca dari Himalaya." },
+        { id: "LF2", type: "high", name: "Banjaran Annam", zh: "安南山脉", x: 225, y: 100, info: "Sempadan Laos & Vietnam — Kawasan tanah tinggi berpenduduk jarang." },
+        { id: "LF3", type: "high", name: "Banjaran Crocker", zh: "克洛克山脉", x: 306, y: 190, info: "Sabah, Malaysia — Terdapat Gunung Kinabalu (4 095 m)." },
+        { id: "LF4", type: "high", name: "Pergunungan Jayawijaya", zh: "查亚峰山脉", x: 465, y: 290, info: "Papua, Indonesia — Puncak Jaya ialah puncak tertinggi di Asia Tenggara." },
+        { id: "LF5", type: "volcano", name: "Gunung Merapi", zh: "默拉皮火山", x: 245, y: 315, info: "Pulau Jawa, Indonesia — Gunung berapi aktif; tanih lava bes subur." },
+        { id: "LF6", type: "volcano", name: "Gunung Krakatau", zh: "喀拉喀托火山", x: 205, y: 300, info: "Indonesia — Terletak di Selat Sunda (Lingkaran Api Pasifik)." },
+        { id: "LF7", type: "volcano", name: "Gunung Pinatubo & Mayon", zh: "皮纳图博与马荣火山", x: 365, y: 105, info: "Filipina — Gunung berapi aktif di Lingkaran Api Pasifik." },
+        { id: "LF8", type: "plain", name: "Delta Irrawaddy", zh: "伊洛瓦底江三角洲", x: 112, y: 120, info: "Myanmar — Tanah pamah aluvium subur untuk penanaman padi." },
+        { id: "LF9", type: "plain", name: "Lembah Menam Chao Phraya", zh: "湄南河谷", x: 162, y: 140, info: "Thailand — Jelapang padi utama dan tumpuan penduduk." },
+        { id: "LF10", type: "plain", name: "Delta Sungai Mekong", zh: "湄公河三角洲", x: 230, y: 175, info: "Vietnam & Kemboja — Kawasan penanaman padi terbesar di Asia Tenggara." },
+        { id: "LF11", type: "plain", name: "Dataran Kedah–Perlis", zh: "吉打-玻璃市平原", x: 155, y: 185, info: "Malaysia — Jelapang padi utama Semenanjung Malaysia." }
+      ];
+
+      const WATERWAYS = {
+        mekong: {
+          name: "Sungai Mekong", zh: "湄公河", country: "China, Myanmar, Laos, Thailand, Kemboja & Vietnam",
+          length: "4 880 km (Terpanjang di Asia Tenggara)",
+          seasonal: "Musim monsun (hujan lebat): aras air naik mendadak dan mengalir masuk ke Tonle Sap. Musim kemarau: air surut dan mengalir semula dari Tonle Sap ke Sungai Mekong.",
+          functions: ["Pengairan padi (超过 140 000 km²)", "Perikanan air tawar", "Pengangkutan air", "Penjanaan kuasa hidroelektrik"],
+          path: "M150,20 Q175,65 188,105 T215,155 T238,195",
+          cx: 238, cy: 195
+        },
+        irrawaddy: {
+          name: "Sungai Irrawaddy", zh: "伊洛瓦底江", country: "Myanmar",
+          length: "2 293 km (Terpenting di Myanmar)",
+          seasonal: "Mengalir dari utara ke selatan Myanmar menuju ke Laut Andaman; memendapkan tanih aluvium subur di Delta Irrawaddy semasa musim hujan.",
+          functions: ["Jalan perhubungan & pengangkutan air", "Pengairan sawah padi Delta Irrawaddy", "Sumber air & protein (ikan)"],
+          path: "M110,28 Q114,75 112,125",
+          cx: 112, cy: 125
+        },
+        chaophraya: {
+          name: "Menam Chao Phraya", zh: "湄南河", country: "Thailand",
+          length: "372 km (Terpenting di Thailand)",
+          seasonal: "Mengalir dari utara Thailand menuju ke Teluk Siam; menyuburkan lembah dengan tanih aluvium untuk jelapang padi.",
+          functions: ["Pengangkutan air & pasar terapung Bangkok ('Venice Timur')", "Mengangkut kayu balak & barangan pukal", "Pengairan pertanian & sumber air domestik"],
+          path: "M162,78 Q165,112 162,150",
+          cx: 162, cy: 150
+        },
+        tonlesap: {
+          name: "Tonle Sap", zh: "洞里萨湖", country: "Kemboja (Barat)",
+          length: "2 569 km² (Tasik air tawar semula jadi terbesar di Asia Tenggara)",
+          seasonal: "Musim monsun: air Sungai Mekong melimpah masuk sehingga keluasan mencapai ~10 000 km². Musim kemarau: tasik menjadi cetek dan aktiviti perikanan giat dijalankan.",
+          functions: ["Perikanan air tawar utama Kemboja (>50% bekalan ikan)", "Pengairan padi melalui terusan", "Takungan banjir semula jadi", "Pelancongan"],
+          path: "M195,148 Q208,150 220,162",
+          cx: 204, cy: 150, isLake: true
+        },
+        toba: {
+          name: "Danau Toba", zh: "多巴湖", country: "Sumatera Utara, Indonesia",
+          length: "100 km × 30 km, kedalaman ~500 m (Tasik vulkanik terdalam/terbesar di dunia)",
+          seasonal: "Terbentuk di kawasan pergunungan akibat letusan gunung berapi (kaldera) 73 000–75 000 tahun lalu; terdapat Pulau Samosir di tengahnya.",
+          functions: ["Pusat pelancongan antarabangsa", "Penjanaan kuasa hidroelektrik (Empangan Asahan)", "Sumber air domestik & pertanian"],
+          path: "M172,272",
+          cx: 172, cy: 272, isLake: true
+        }
+      };
+
+      const BADGES = [
+        { id: "perintis_asean", name: "Perintis ASEAN", zh: "东盟先驱", desc: "Memulakan ulang kaji Bab 10 Geografi Tingkatan 1.", req: () => true },
+        { id: "duta_asean", name: "Duta ASEAN", zh: "东盟大使", desc: "Mencapai sekurang-kurangnya 50 mata dalam Kuiz / KBAT.", req: () => state.score >= 50 },
+        { id: "penjelajah_mekong", name: "Penjelajah Mekong", zh: "湄公河探险家", desc: "Mencapai sekurang-kurangnya 120 mata keseluruhan.", req: () => state.score >= 120 },
+        { id: "pakar_vulkano", name: "Pakar Vulkano", zh: "火山地质专家", desc: "Menyelesaikan sekurang-kurangnya 5 soalan Subjektif / KBAT.", req: () => state.completedKbat.length >= 5 }
+      ];
+
+      function seaMapSVG(opts = {}) {
+        const { showCountries = true, showHigh = false, showPlain = false, showVolcano = false, interactive = false, highlightId = null, customLabel = "" } = opts;
+        return `<svg viewBox="0 0 520 355" width="520" height="355" role="img" aria-label="Peta Asia Tenggara">
+          <rect x="0" y="0" width="520" height="355" rx="12" fill="#dbeafe"/>
+          <!-- Grid & Sea Labels -->
+          <text x="68" y="218" font-size="11" fill="#1e40af" font-style="italic">Lautan Hindi</text>
+          <text x="275" y="138" font-size="11" fill="#1e40af" font-style="italic">Laut China Selatan</text>
+          <text x="415" y="88" font-size="11" fill="#1e40af" font-style="italic">Lautan Pasifik</text>
+          <text x="268" y="268" font-size="9.5" fill="#1e40af" font-style="italic">Laut Jawa</text>
+          <text x="330" y="198" font-size="9.5" fill="#1e40af" font-style="italic">Laut Sulu</text>
+          <text x="348" y="232" font-size="9.5" fill="#1e40af" font-style="italic">Laut Sulawesi</text>
+          <!-- Stylized Landmasses -->
+          <!-- Tanah Besar Asia Tenggara -->
+          <path d="M75,25 L235,25 L268,95 L252,165 L220,178 L190,152 L175,180 L198,238 L178,252 L145,190 L132,140 L105,138 L82,92 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <!-- Sumatera -->
+          <path d="M128,225 L196,295 L182,308 L112,240 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <!-- Jawa -->
+          <path d="M202,305 L292,316 L290,327 L200,318 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <!-- Borneo (Sabah, Sarawak, Brunei, Kalimantan) -->
+          <path d="M258,200 L318,175 L340,215 L318,265 L256,262 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <!-- Sulawesi & Maluku -->
+          <path d="M352,235 L378,240 L372,272 L352,280 L345,256 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <!-- Filipina -->
+          <path d="M342,78 L372,92 L364,132 L348,136 Z M352,142 L380,152 L374,178 L352,170 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <!-- Timor Leste & Nusa Tenggara -->
+          <path d="M312,318 L398,314 L396,326 L312,327 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <!-- Papua -->
+          <path d="M432,268 L502,276 L504,312 L436,306 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+
+          <!-- Mekong River Sketch -->
+          <path d="M168,26 Q182,70 194,104 T218,155 T238,176" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+
+          ${showCountries ? COUNTRIES.map((c) => {
+            const hi = highlightId === c.id;
+            return `<g class="${interactive ? "map-node" : ""}" data-country="${c.id}">
+              <circle cx="${c.x}" cy="${c.y}" r="${hi ? 9 : 6}" fill="${hi ? "#dc2626" : "#0f766e"}" stroke="#fff" stroke-width="1.5"/>
+              <text x="${c.x + 8}" y="${c.y + 3}" font-size="9.5" font-weight="700" fill="#0f2924">${c.id}</text>
+            </g>`;
+          }).join("") : ""}
+
+          ${showHigh ? LANDFORMS.filter((l) => l.type === "high").map((l) => `
+            <g class="${interactive ? "map-node" : ""}" data-landform="${l.id}">
+              <polygon points="${l.x},${l.y - 8} ${l.x - 8},${l.y + 6} ${l.x + 8},${l.y + 6}" fill="#92400e" stroke="#fff" stroke-width="1"/>
+            </g>`).join("") : ""}
+
+          ${showVolcano ? LANDFORMS.filter((l) => l.type === "volcano").map((l) => `
+            <g class="${interactive ? "map-node" : ""}" data-landform="${l.id}">
+              <polygon points="${l.x},${l.y - 9} ${l.x - 8},${l.y + 6} ${l.x + 8},${l.y + 6}" fill="#dc2626" stroke="#fef08a" stroke-width="1.2"/>
+            </g>`).join("") : ""}
+
+          ${showPlain ? LANDFORMS.filter((l) => l.type === "plain").map((l) => `
+            <g class="${interactive ? "map-node" : ""}" data-landform="${l.id}">
+              <rect x="${l.x - 7}" y="${l.y - 5}" width="14" height="10" rx="3" fill="#eab308" stroke="#fff" stroke-width="1.2"/>
+            </g>`).join("") : ""}
+
+          ${customLabel ? `<rect x="12" y="10" width="230" height="24" rx="6" fill="rgba(255,255,255,0.88)" stroke="#0f766e"/><text x="22" y="26" font-size="11" font-weight="700" fill="#065f46">${customLabel}</text>` : ""}
+          <!-- Compass -->
+          <g transform="translate(478,44)">
+            <line x1="0" y1="16" x2="0" y2="-16" stroke="#0f2924" stroke-width="1.8"/>
+            <polygon points="0,-18 -4,-9 4,-9" fill="#0f2924"/>
+            <text x="0" y="-22" text-anchor="middle" font-size="10" font-weight="800" fill="#0f2924">U</text>
+          </g>
+        </svg>`;
+      }
+
+      // 25 OAP (MCQ) + 15 OPB (Pelbagai Bentuk) = 40 Soalan Kuiz
+      const QUIZ_QUESTIONS = [
+        // 10.1 Negara & Ibu Negara (OAP)
+        { id: "K01", type: "oap", sub: "10.1", q: "Berapakah jumlah negara yang terletak di rantau Asia Tenggara?", zh: "东南亚地区共有多少个国家？", opts: ["9 buah", "10 buah", "11 buah", "12 buah"], ans: 2, exp: "Terdapat 11 buah negara di Asia Tenggara termasuk Malaysia dan Timor-Leste." },
+        { id: "K02", type: "oap", sub: "10.1", q: "Manakah antara berikut merupakan satu-satunya negara tidak berpantai di Asia Tenggara?", zh: "以下哪一个是东南亚唯一的内陆国（不靠海）？", opts: ["Kemboja", "Laos", "Myanmar", "Vietnam"], ans: 1, exp: "Laos tidak mempunyai kawasan pinggir laut." },
+        { id: "K03", type: "oap", sub: "10.1", q: "Apakah ibu negara bagi negara Myanmar?", zh: "缅甸的首都是哪里？", opts: ["Yangon", "Naypyidaw", "Vientiane", "Phnom Penh"], ans: 1, exp: "Ibu negara Myanmar ialah Naypyidaw (内比都)." },
+        { id: "K04", type: "oap", sub: "10.1", q: "Negara manakah yang ibu negaranya ialah Bandar Seri Begawan?", zh: "斯里巴加湾市是哪个国家的首都？", opts: ["Brunei Darussalam", "Singapura", "Timor-Leste", "Filipina"], ans: 0, exp: "Bandar Seri Begawan ialah ibu negara Brunei Darussalam." },
+        { id: "K05", type: "oap", sub: "10.1", q: "Manakah antara negara berikut terletak sepenuhnya di Kepulauan Asia Tenggara?", zh: "以下哪个国家完全位于东南亚群岛？", opts: ["Thailand", "Vietnam", "Filipina", "Kemboja"], ans: 2, exp: "Filipina terletak sepenuhnya di Kepulauan Asia Tenggara." },
+        { id: "K06", type: "oap", sub: "10.1", q: "Apakah ibu negara bagi Timor-Leste?", zh: "东帝汶的首都是哪里？", opts: ["Dili", "Manila", "Jakarta", "Hanoi"], ans: 0, exp: "Dili ialah ibu negara Timor-Leste." },
+        { id: "K07", type: "oap", sub: "10.1", q: "Malaysia terbahagi kepada dua bahagian geografi di Asia Tenggara iaitu...", zh: "马来西亚在地理上跨哪两个部分？", opts: ["Tanah Besar & Kepulauan", "Utara & Selatan sahaja", "Pentas Sahul sahaja", "Lingkaran Api Pasifik"], ans: 0, exp: "Semenanjung Malaysia di Tanah Besar; Sabah & Sarawak di Kepulauan." },
+        // 10.2a Tanah Tinggi & Tanah Pamah (OAP)
+        { id: "K08", type: "oap", sub: "10.2a", q: "Banjaran gunung lipat muda di Asia Tenggara berpunca daripada...", zh: "东南亚的年轻褶皱山脉源自哪里？", opts: ["Banjaran Himalaya di utara", "Lautan Pasifik", "Pentas Sunda", "Gunung Krakatau"], ans: 0, exp: "Banjaran tinggi Asia Tenggara berpunca dari Banjaran Himalaya/Pusaran Pamir di utara." },
+        { id: "K09", type: "oap", sub: "10.2a", q: "Di negara manakah terletaknya Banjaran Arakan Yoma?", zh: "若开山脉位于哪个国家？", opts: ["Thailand", "Myanmar", "Vietnam", "Indonesia"], ans: 1, exp: "Banjaran Arakan Yoma terletak di barat Myanmar." },
+        { id: "K10", type: "oap", sub: "10.2a", q: "Banjaran Annam menjadi sempadan semula jadi antara negara...", zh: "安南山脉位于哪两个国家之间？", opts: ["Thailand dan Myanmar", "Laos dan Vietnam", "Malaysia dan Singapura", "Indonesia dan Timor-Leste"], ans: 1, exp: "Banjaran Annam terletak di sempadan Laos dan Vietnam." },
+        { id: "K11", type: "oap", sub: "10.2a", q: "Puncak tertinggi di Asia Tenggara iaitu Puncak Jaya terletak di...", zh: "东南亚最高峰查亚峰位于哪里？", opts: ["Banjaran Crocker", "Pergunungan Jayawijaya, Indonesia", "Banjaran Bilauktaung", "Banjaran Titiwangsa"], ans: 1, exp: "Puncak Jaya di Pergunungan Jayawijaya (Papua, Indonesia)." },
+        { id: "K12", type: "oap", sub: "10.2a", q: "Mengapakah kawasan tanah pamah seperti Delta Mekong berpenduduk padat?", zh: "为什么湄公河三角洲等平原地区人口稠密？", opts: ["Tanih aluvium subur untuk padi", "Suhu sangat sejuk", "Aktif letusan gunung berapi", "Sukar dibina jalan raya"], ans: 0, exp: "Tanah pamah rata, subur dan mudah dibina petempatan serta jaringan pengangkutan." },
+        { id: "K13", type: "oap", sub: "10.2a", q: "Pinggir laut yang cetek di Asia Tenggara dikenali sebagai...", zh: "东南亚较浅的沿海大陆架称作什么？", opts: ["Pentas benua (Pentas Sunda)", "Lurah bentuk V", "Kaldera", "Kawah gunung"], ans: 0, exp: "Pentas benua seperti Pentas Sunda merupakan kawasan laut cetek." },
+        { id: "K14", type: "oap", sub: "10.2a", q: "Laut manakah yang memisahkan Semenanjung Malaysia dengan Pulau Sumatera?", zh: "分隔马来半岛与苏门答腊岛的是哪条海峡？", opts: ["Laut Sulu", "Selat Melaka", "Laut Jawa", "Laut Andaman"], ans: 1, exp: "Selat Melaka terletak antara Semenanjung Malaysia dengan Sumatera." },
+        // 10.2b Gunung Berapi (OAP)
+        { id: "K15", type: "oap", sub: "10.2b", q: "Dua negara di Asia Tenggara yang terletak di Lingkaran Api Pasifik ialah...", zh: "位于环太平洋火山带的两个东南亚国家是？", opts: ["Malaysia & Singapura", "Indonesia & Filipina", "Thailand & Laos", "Kemboja & Vietnam"], ans: 1, exp: "Indonesia dan Filipina terletak dalam Lingkaran Api Pasifik." },
+        { id: "K16", type: "oap", sub: "10.2b", q: "Manakah antara berikut merupakan gunung berapi aktif di Filipina?", zh: "以下哪一座是菲律宾的活火山？", opts: ["Gunung Merapi", "Gunung Krakatau", "Gunung Pinatubo", "Gunung Kerinci"], ans: 2, exp: "Gunung Pinatubo dan Gunung Mayon terletak di Filipina." },
+        { id: "K17", type: "oap", sub: "10.2b", q: "Mengapakah penduduk masih menetap di cerun gunung berapi di Indonesia?", zh: "为什么印尼居民仍选择居住在火山坡附近？", opts: ["Tanih lava bes sangat subur untuk pertanian", "Tiada hujan turun", "Bebas daripada gempa bumi", "Harga logam sangat tinggi"], ans: 0, exp: "Tanih lava bes (tanih gunung berapi) kaya dengan mineral dan sangat subur." },
+        { id: "K18", type: "oap", sub: "10.2b", q: "Gunung Merapi, Gunung Krakatau dan Gunung Bromo terletak di...", zh: "默拉皮、喀拉喀托与布罗莫火山位于哪里？", opts: ["Filipina", "Indonesia", "Myanmar", "Timor-Leste"], ans: 1, exp: "Ketiga-tiga gunung berapi tersebut terletak di Indonesia." },
+        { id: "K19", type: "oap", sub: "10.2b", q: "Apakah kesan negatif letusan gunung berapi kepada penduduk setempat?", zh: "火山爆发对当地居民有哪些负面影响？", opts: ["Kemusnahan harta benda & kehilangan nyawa", "Tanih menjadi lebih subur", "Tarikan pelancong meningkat", "Cuaca menjadi lebih sejuk kekal"], ans: 0, exp: "Letusan memusnahkan rumah, tanaman dan mengancam nyawa." },
+        // 10.3 Sungai & Tasik Utama (OAP)
+        { id: "K20", type: "oap", sub: "10.3", q: "Sungai terpanjang di Asia Tenggara (4 880 km) ialah...", zh: "东南亚最长的河流（4 880 km）是？", opts: ["Sungai Irrawaddy", "Menam Chao Phraya", "Sungai Mekong", "Sungai Rajang"], ans: 2, exp: "Sungai Mekong ialah sungai terpanjang di Asia Tenggara." },
+        { id: "K21", type: "oap", sub: "10.3", q: "Bandar raya Bangkok terkenal dengan pasar terapung sehingga digelar...", zh: "曼谷因水上市场闻名而被称作什么？", opts: ["Permata Asia", "Venice Timur", "Kota Singa", "Bandar Tasik"], ans: 1, exp: "Bangkok di tebing Menam Chao Phraya digelar 'Venice Timur'." },
+        { id: "K22", type: "oap", sub: "10.3", q: "Apakah tasik air tawar semula jadi terbesar di Asia Tenggara?", zh: "东南亚最大的天然淡水湖是？", opts: ["Danau Toba", "Tonle Sap", "Tasik Kenyir", "Tasik Bera"], ans: 1, exp: "Tonle Sap di Kemboja ialah tasik air tawar semula jadi terbesar di Asia Tenggara." },
+        { id: "K23", type: "oap", sub: "10.3", q: "Apakah keistimewaan geologi Danau Toba di Sumatera Utara, Indonesia?", zh: "印尼多巴湖在地质上有什么独特之处？", opts: ["Tasik buatan manusia", "Tasik vulkanik (kaldera) terdalam di dunia", "Tasik air masin", "Berpunca dari Himalaya"], ans: 1, exp: "Danau Toba terbentuk akibat letusan gunung berapi purba." },
+        { id: "K24", type: "oap", sub: "10.3", q: "Sungai Irrawaddy di Myanmar mengalir masuk ke...", zh: "缅甸的伊洛瓦底江最终注入哪个海域？", opts: ["Laut China Selatan", "Laut Andaman", "Laut Sulu", "Lautan Pasifik"], ans: 1, exp: "Sungai Irrawaddy berakhir di Laut Andaman." },
+        { id: "K25", type: "oap", sub: "10.3", q: "Pulau yang terletak di tengah-tengah Danau Toba ialah...", zh: "位于多巴湖中央的岛屿是？", opts: ["Pulau Samosir", "Pulau Langkawi", "Pulau Jawa", "Pulau Borneo"], ans: 0, exp: "Pulau Samosir terbentuk akibat pergerakan magma di bawah Danau Toba." },
+
+        // 15 OPB (Betul/Salah, Padanan, Pengelasan)
+        { id: "K26", type: "tf", sub: "10.1", q: "Betul atau Salah: Kemboja terletak di Tanah Besar Asia Tenggara.", zh: "判断：柬埔寨位于东南亚大陆。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — Kemboja ialah salah satu negara di Tanah Besar Asia Tenggara." },
+        { id: "K27", type: "tf", sub: "10.1", q: "Betul atau Salah: Ibu negara Laos ialah Hanoi.", zh: "判断：老挝的首都是河内。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — Ibu negara Laos ialah Vientiane (Hanoi ialah ibu negara Vietnam)." },
+        { id: "K28", type: "tf", sub: "10.2a", q: "Betul atau Salah: Semua negara di Asia Tenggara mempunyai pinggir laut kecuali Laos.", zh: "判断：除老挝外，所有东南亚国家都有海岸线。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — Laos ialah satu-satunya negara tidak berpantai." },
+        { id: "K29", type: "tf", sub: "10.2b", q: "Betul atau Salah: Malaysia terletak di dalam Lingkaran Api Pasifik.", zh: "判断：马来西亚位于环太平洋火山带内。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — Malaysia terletak di luar Lingkaran Api Pasifik." },
+        { id: "K30", type: "tf", sub: "10.3", q: "Betul atau Salah: Pada musim monsun, air Sungai Mekong melimpah masuk ke Tonle Sap.", zh: "判断：季风季节，湄公河水会倒灌入洞里萨湖。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — Keluasan Tonle Sap boleh mencapai 10 000 km² ketika musim monsun." },
+        { id: "K31", type: "match", sub: "10.1", q: "Padankan negara 'Vietnam' dengan ibu negaranya:", zh: "配对：越南的首都是？", opts: ["Hanoi", "Phnom Penh", "Vientiane"], ans: 0, exp: "Hanoi ialah ibu negara Vietnam." },
+        { id: "K32", type: "match", sub: "10.1", q: "Padankan negara 'Indonesia' dengan ibu negaranya:", zh: "配对：印度尼西亚的首都是？", opts: ["Manila", "Jakarta / Nusantara", "Dili"], ans: 1, exp: "Jakarta (dengan perancangan ibu negara baharu Nusantara)." },
+        { id: "K33", type: "match", sub: "10.2a", q: "Padankan 'Delta Irrawaddy' dengan negaranya:", zh: "配对：伊洛瓦底江三角洲位于哪个国家？", opts: ["Myanmar", "Thailand", "Vietnam"], ans: 0, exp: "Delta Irrawaddy terletak di Myanmar." },
+        { id: "K34", type: "match", sub: "10.2b", q: "Padankan 'Gunung Mayon' dengan negaranya:", zh: "配对：马荣火山位于哪个国家？", opts: ["Indonesia", "Filipina", "Brunei"], ans: 1, exp: "Gunung Mayon ialah gunung berapi aktif di Filipina." },
+        { id: "K35", type: "match", sub: "10.3", q: "Padankan 'Menam Chao Phraya' dengan kepentingannya:", zh: "配对：湄南河的主要功能是？", opts: ["Pengangkutan air & jelapang padi Thailand", "Tasik vulkanik terdalam", "Sempadan Laos & Myanmar"], ans: 0, exp: "Menam Chao Phraya ialah nadi pengangkutan & pertanian Thailand." },
+        { id: "K36", type: "match", sub: "10.3", q: "Padankan 'Tonle Sap' dengan cirinya:", zh: "配对：洞里萨湖的特征是？", opts: ["Tasik air tawar semula jadi terbesar di Asia Tenggara", "Tasik buatan manusia", "Terletak di Pulau Jawa"], ans: 0, exp: "Tonle Sap ialah tasik air tawar semula jadi terbesar di Asia Tenggara." },
+        { id: "K37", type: "match", sub: "10.3", q: "Padankan 'Danau Toba' dengan jenis pembentukannya:", zh: "配对：多巴湖的形成类型是？", opts: ["Tasik vulkanik (kaldera)", "Delta sungai", "Empangan hidroelektrik"], ans: 0, exp: "Danau Toba terbentuk akibat letusan gunung berapi." },
+        { id: "K38", type: "classify", sub: "10.1", q: "Kelaskan negara berikut ke dalam 'Tanah Besar' atau 'Kepulauan':", zh: "请将以下国家分类为大陆国或群岛国：", items: [
+          { label: "Laos", ans: "Tanah Besar" }, { label: "Filipina", ans: "Kepulauan" }, { label: "Kemboja", ans: "Tanah Besar" }, { label: "Timor-Leste", ans: "Kepulauan" }
+        ], cats: ["Tanah Besar", "Kepulauan"], exp: "Laos & Kemboja di Tanah Besar; Filipina & Timor-Leste di Kepulauan." },
+        { id: "K39", type: "classify", sub: "10.2b", q: "Kelaskan gunung berapi berikut mengikut negara:", zh: "请将以下火山按国家分类：", items: [
+          { label: "Gunung Merapi", ans: "Indonesia" }, { label: "Gunung Pinatubo", ans: "Filipina" }, { label: "Gunung Krakatau", ans: "Indonesia" }, { label: "Gunung Mayon", ans: "Filipina" }
+        ], cats: ["Indonesia", "Filipina"], exp: "Merapi & Krakatau di Indonesia; Pinatubo & Mayon di Filipina." },
+        { id: "K40", type: "classify", sub: "10.3", q: "Kelaskan ciri berikut kepada 'Tonle Sap' atau 'Danau Toba':", zh: "请将特征归类为洞里萨湖或多巴湖：", items: [
+          { label: "Terletak di Kemboja", ans: "Tonle Sap" }, { label: "Terdapat Pulau Samosir", ans: "Danau Toba" }, { label: "Takungan banjir Sungai Mekong", ans: "Tonle Sap" }, { label: "Tasik kaldera gunung berapi", ans: "Danau Toba" }
+        ], cats: ["Tonle Sap", "Danau Toba"], exp: "Tonle Sap di Kemboja (banjir Mekong); Danau Toba di Indonesia (kaldera & Pulau Samosir)." }
+      ];
+
+      // 20 Soalan Subjektif / KBAT (Nisbah 5:3:2 -> 10 Rendah, 6 Sederhana, 4 Tinggi/KBAT)
+      const KBAT_BANK = [
+        { n: 1, d: "Rendah", s: "10.1", t: "Kedudukan Negara Tanah Besar", z: "东南亚大陆国家定位", stim: "Rujuk peta Asia Tenggara yang menunjukkan lima negara di Tanah Besar.", a: "Namakan dua negara di Tanah Besar Asia Tenggara selain Malaysia.", b: "Nyatakan ibu negara bagi setiap negara yang anda namakan di (a).", c: "Negara manakah di Tanah Besar yang tidak berpantai?", marks: 5, hints: ["Contoh: Thailand, Myanmar, Laos, Kemboja, Vietnam.", "Bangkok (Thailand), Naypyidaw (Myanmar), Vientiane (Laos).", "Laos ialah satu-satunya negara tidak berpantai."], scheme: ["(a) 2 negara betul [2m]", "(b) 2 ibu negara sepadan [2m]", "(c) Laos [1m]"] },
+        { n: 2, d: "Rendah", s: "10.1", t: "Negara Kepulauan Asia Tenggara", z: "东南亚群岛国家", stim: "Asia Tenggara mempunyai gugusan pulau yang luas di Pentas Sunda dan Pentas Sahul.", a: "Namakan tiga negara yang terletak di Kepulauan Asia Tenggara.", b: "Apakah ibu negara Filipina?", c: "Nyatakan laut utama di antara Semenanjung Malaysia dengan Pulau Borneo.", marks: 5, hints: ["Contoh: Indonesia, Filipina, Brunei, Singapura, Timor-Leste.", "Ibu negara Filipina ialah Manila.", "Laut China Selatan."], scheme: ["(a) 3 negara kepulauan [3m]", "(b) Manila [1m]", "(c) Laut China Selatan [1m]"] },
+        { n: 3, d: "Rendah", s: "10.2a", t: "Bentuk Muka Bumi Tanah Tinggi", z: "高地地形", stim: "Banjaran gunung di Asia Tenggara menganjur dari utara ke selatan.", a: "Nyatakan dua contoh banjaran gunung lipat di Asia Tenggara.", b: "Di negara manakah terletaknya Banjaran Arakan Yoma?", c: "Apakah puncak tertinggi di Asia Tenggara?", marks: 4, hints: ["Banjaran Arakan Yoma, Annam, Crocker, Bilauktaung.", "Myanmar.", "Puncak Jaya di Pergunungan Jayawijaya, Indonesia."], scheme: ["(a) 2 contoh banjaran [2m]", "(b) Myanmar [1m]", "(c) Puncak Jaya [1m]"] },
+        { n: 4, d: "Rendah", s: "10.2a", t: "Delta Utama Asia Tenggara", z: "主要三角洲平原", stim: "Delta sungai membentuk tanah pamah aluvium yang luas di Asia Tenggara.", a: "Namakan dua delta sungai utama di Asia Tenggara.", b: "Apakah kegiatan pertanian utama di delta tersebut?", c: "Nyatakan satu faktor fizikal yang menyokong kegiatan itu.", marks: 4, hints: ["Delta Mekong (Vietnam), Delta Irrawaddy (Myanmar).", "Penanaman padi sawah.", "Tanih aluvium subur / muka bumi rata / bekalan air mencukupi."], scheme: ["(a) 2 delta [2m]", "(b) Penanaman padi [1m]", "(c) Faktor fizikal tepat [1m]"] },
+        { n: 5, d: "Rendah", s: "10.2b", t: "Lingkaran Api Pasifik", z: "环太平洋火山带", stim: "Terdapat banyak gunung berapi aktif di bahagian selatan dan timur Asia Tenggara.", a: "Namakan dua negara di Asia Tenggara yang berada di Lingkaran Api Pasifik.", b: "Berikan satu contoh gunung berapi aktif di Indonesia.", c: "Berikan satu contoh gunung berapi aktif di Filipina.", marks: 4, hints: ["Indonesia dan Filipina.", "Gunung Merapi / Krakatau / Bromo / Kerinci.", "Gunung Mayon / Pinatubo / Taal."], scheme: ["(a) Indonesia & Filipina [2m]", "(b) 1 contoh Indonesia [1m]", "(c) 1 contoh Filipina [1m]"] },
+        { n: 6, d: "Rendah", s: "10.3", t: "Sungai Terpanjang Asia Tenggara", z: "东南亚最长河流", stim: "Sungai Mekong mengalir merentasi beberapa buah negara di Tanah Besar.", a: "Berapakah anggaran panjang Sungai Mekong?", b: "Namakan dua negara yang dilalui oleh Sungai Mekong.", c: "Di negara manakah terletaknya muara/delta sungai ini?", marks: 4, hints: ["Lebih kurang 4 880 km.", "China, Myanmar, Laos, Thailand, Kemboja, Vietnam.", "Vietnam."], scheme: ["(a) ~4 880 km [1m]", "(b) 2 negara betul [2m]", "(c) Vietnam [1m]"] },
+        { n: 7, d: "Rendah", s: "10.3", t: "Menam Chao Phraya", z: "湄南河", stim: "Bangkok terletak di tebing Menam Chao Phraya di Thailand.", a: "Apakah maksud perkataan 'Menam' dalam bahasa Thai?", b: "Apakah jolokan bagi bandar raya Bangkok?", c: "Nyatakan satu kepentingan pengangkutan sungai ini.", marks: 4, hints: ["Menam bermaksud sungai.", "'Venice Timur'.", "Mengangkut kayu balak / barangan pukal / pasar terapung."], scheme: ["(a) Sungai [1m]", "(b) Venice Timur [1m]", "(c) 1 kepentingan + contoh [2m]"] },
+        { n: 8, d: "Rendah", s: "10.3", t: "Sungai Irrawaddy", z: "伊洛瓦底江", stim: "Sungai Irrawaddy mengalir dari utara ke selatan Myanmar.", a: "Ke laut manakah Sungai Irrawaddy mengalir?", b: "Nyatakan satu kepentingan sungai ini kepada penduduk Myanmar.", c: "Apakah nama delta yang terbentuk di muaranya?", marks: 4, hints: ["Laut Andaman.", "Pengangkutan air / pengairan padi / sumber protein.", "Delta Irrawaddy."], scheme: ["(a) Laut Andaman [1m]", "(b) 1 kepentingan [2m]", "(c) Delta Irrawaddy [1m]"] },
+        { n: 9, d: "Rendah", s: "10.3", t: "Tonle Sap, Kemboja", z: "柬埔寨洞里萨湖", stim: "Tonle Sap ialah tasik air tawar semula jadi terbesar di Asia Tenggara.", a: "Di negara manakah terletaknya Tonle Sap?", b: "Apakah kegiatan ekonomi terpenting di tasik ini?", c: "Nyatakan satu kegunaan air tasik selain perikanan.", marks: 4, hints: ["Kemboja.", "Perikanan air tawar.", "Pengairan padi / keperluan domestik / pelancongan."], scheme: ["(a) Kemboja [1m]", "(b) Perikanan air tawar [1m]", "(c) 1 kegunaan [2m]"] },
+        { n: 10, d: "Rendah", s: "10.3", t: "Danau Toba, Indonesia", z: "印尼多巴湖", stim: "Danau Toba terletak di Sumatera Utara, Indonesia.", a: "Bagaimanakah Danau Toba terbentuk?", b: "Apakah nama pulau di tengah-tengah tasik ini?", c: "Nyatakan satu kepentingan tasik ini kepada ekonomi.", marks: 4, hints: ["Letusan gunung berapi (tasik vulkanik/kaldera).", "Pulau Samosir.", "Pelancongan antarabangsa / hidroelektrik."], scheme: ["(a) Letusan gunung berapi [2m]", "(b) Pulau Samosir [1m]", "(c) 1 kepentingan [1m]"] },
+
+        { n: 11, d: "Sederhana", s: "10.2a", t: "Kepadatan Penduduk di Delta Sungai", z: "河流三角洲人口稠密原因", stim: "Delta Sungai Mekong dan Lembah Menam Chao Phraya merupakan kawasan berpenduduk paling padat di Asia Tenggara.", a: "Terangkan dua faktor fizikal yang menarik tumpuan penduduk di delta tersebut.", b: "Bagaimanakah sungai membantu aktiviti perdagangan di kawasan ini?", c: "Nyatakan satu cabaran alam sekitar yang dihadapi penduduk delta.", marks: 6, hints: ["Tanah rata memudahkan petempatan + tanih aluvium subur untuk padi.", "Jalan pengangkutan air murah untuk mengangkut hasil pertanian/barangan pukal.", "Risiko banjir ketika musim monsun."], scheme: ["(a) 2 fakta + huraian [2m]", "(b) Fungsi pengangkutan/perdagangan [2m]", "(c) Risiko banjir [2m]"] },
+        { n: 12, d: "Sederhana", s: "10.3", t: "Aliran Berbalik Mekong–Tonle Sap", z: "湄公河与洞里萨湖倒灌机制", stim: "Keluasan Tonle Sap berubah secara drastik antara musim monsun dan musim kemarau.", a: "Apakah yang berlaku kepada air Sungai Mekong semasa musim monsun?", b: "Jelaskan bagaimana perubahan ini membantu sektor perikanan Kemboja.", c: "Berikan satu sebab mengapa Tonle Sap berfungsi sebagai pengawal banjir semula jadi.", marks: 6, hints: ["Air melimpah masuk ke Tonle Sap sehingga keluasan mencapai ~10 000 km².", "Membawa nutrien dan memperluas habitat pembiakan ikan air tawar.", "Menakung lebihan air Sungai Mekong supaya tidak membanjiri hilir secara melampau."], scheme: ["(a) Air masuk ke Tonle Sap [2m]", "(b) Nutrien & habitat ikan [2m]", "(c) Fungsi takungan banjir [2m]"] },
+        { n: 13, d: "Sederhana", s: "10.3", t: "Perbandingan Tonle Sap & Danau Toba", z: "洞里萨湖与多巴湖比较", stim: "Kedua-dua Tonle Sap dan Danau Toba merupakan tasik terkenal di Asia Tenggara.", a: "Bandingkan proses pembentukan kedua-dua tasik ini.", b: "Nyatakan satu persamaan kepentingan ekonomi kedua-duanya.", c: "Tasik manakah yang lebih sesuai untuk penjanaan hidroelektrik? Beri sebab.", marks: 6, hints: ["Tonle Sap (lembangan banjir semula jadi) vs Danau Toba (kaldera gunung berapi).", "Kedua-duanya menjadi tarikan pelancongan & sumber air.", "Danau Toba kerana terletak di kawasan pergunungan tinggi."], scheme: ["(a) Perbezaan pembentukan [2m]", "(b) 1 persamaan ekonomi [2m]", "(c) Danau Toba + sebab [2m]"] },
+        { n: 14, d: "Sederhana", s: "10.1", t: "Cabaran Geografi Negara Tidak Berpantai", z: "内陆国老挝的地理挑战", stim: "Laos tidak mempunyai sempadan laut seperti negara jirannya Vietnam dan Thailand.", a: "Nyatakan satu kekangan perdagangan antarabangsa yang dihadapi Laos.", b: "Bagaimanakah Sungai Mekong membantu mengurangkan kekangan tersebut?", c: "Cadangkan satu langkah kerjasama ASEAN untuk membantu ekonomi Laos.", marks: 6, hints: ["Bergantung pada pelabuhan negara jiran untuk eksport/import laut.", "Menyediakan laluan pengangkutan air & kuasa hidroelektrik untuk dieksport.", "Pembinaan jalan raya/kereta api serantau atau akses pelabuhan bebas."], scheme: ["(a) Kekangan eksport/pelabuhan [2m]", "(b) Peranan Sungai Mekong [2m]", "(c) Cadangan kerjasama [2m]"] },
+        { n: 15, d: "Sederhana", s: "10.2b", t: "Kebaikan & Keburukan Gunung Berapi", z: "火山的利与弊", stim: "Petani di sekitar Gunung Merapi menanam sayur dan padi walaupun menyedari risiko letusan.", a: "Jelaskan mengapa tanih di cerun gunung berapi sangat subur.", b: "Nyatakan dua bahaya letusan gunung berapi kepada penduduk.", c: "Bagaimanakah pihak berkuasa dapat mengurangkan kehilangan nyawa?", marks: 6, hints: ["Tanih lava bes kaya dengan mineral semula jadi.", "Aliran lava panas, debu gunung berapi, gegaran gempa bumi.", "Sistem amaran awal, zon larangan & pelan pemindahan."], scheme: ["(a) Tanih lava bes/mineral [2m]", "(b) 2 bahaya [2m]", "(c) 1 langkah mitigasi [2m]"] },
+        { n: 16, d: "Sederhana", s: "10.2a", t: "Kepentingan Pinggir Laut & Pentas Sunda", z: "沿海与巽他陆架重要性", stim: "Pentas Sunda merupakan kawasan laut cetek yang mengelilingi kebanyakan negara Asia Tenggara.", a: "Nyatakan dua aktiviti ekonomi penting di kawasan pinggir laut Asia Tenggara.", b: "Mengapakah Selat Melaka penting kepada perdagangan dunia?", c: "Berikan satu cara memelihara ekosistem pinggir laut.", marks: 6, hints: ["Perikanan, pelabuhan, pelancongan, perlombongan petroleum.", "Laluan perkapalan terpendek antara Lautan Hindi dan Laut China Selatan.", "Mewartakan taman laut / mengawal pencemaran minyak."], scheme: ["(a) 2 aktiviti ekonomi [2m]", "(b) Kepentingan Selat Melaka [2m]", "(c) 1 langkah pemeliharaan [2m]"] },
+
+        { n: 17, d: "Tinggi / KBAT", s: "10.2b", t: "Penilaian Petempatan di Cerun Gunung Berapi", z: "KBAT：火山坡聚落评估", stim: "Walaupun letusan Gunung Pinatubo dan Merapi meragut ribuan nyawa, kepadatan penduduk di kawasan gunung berapi Jawa kekal tinggi.", a: "Nilaikan mengapa petani masih memilih untuk terus menetap di kawasan tersebut.", b: "Huraikan dua kesan jangka panjang jika aktiviti pertanian terus bergantung pada kawasan ini.", c: "Cadangkan satu teknologi moden untuk melindungi penduduk daripada bencana.", marks: 8, hints: ["Keseimbangan ekonomi: hasil pertanian tinggi & pendapatan stabil mengatasi risiko jarang berlaku.", "Kesuburan tanah berterusan tetapi risiko perpindahan besar-besaran & pencemaran debu.", "Penderiaan jauh (satelit), seismograf pemantauan aktif & aplikasi amaran awal."], scheme: ["(a) Penilaian ekonomi vs risiko [3m]", "(b) 2 kesan jangka panjang [3m]", "(c) Teknologi mitigasi [2m]"] },
+        { n: 18, d: "Tinggi / KBAT", s: "10.3", t: "Pengurusan Bersama Lembangan Sungai Mekong", z: "KBAT：湄公河流域跨境管理", stim: "Pembinaan empangan hidroelektrik di bahagian hulu Sungai Mekong dikhuatiri mengurangkan aliran air ke Kemboja dan Vietnam.", a: "Analisis kesan pembinaan empangan hulu terhadap ekosistem Tonle Sap.", b: "Bagaimanakah penurunan air memberi kesan kepada keselamatan makanan Asia Tenggara?", c: "Cadangkan satu perjanjian kerjasama serantau antara negara terlibat.", marks: 8, hints: ["Aliran banjir berkurang → kurang nutrien & keluasan tasik mengecil → populasi ikan merosot.", "Vietnam & Kemboja merupakan pengeksport beras utama; pengairan terjejas.", "Suruhanjaya Sungai Mekong / perkongsian data aliran air & pelepasan air berkala."], scheme: ["(a) Analisis rantai kesan ekosistem [3m]", "(b) Keselamatan makanan [3m]", "(c) Cadangan kerjasama [2m]"] },
+        { n: 19, d: "Tinggi / KBAT", s: "10.2a", t: "Perbandingan Pembangunan Tanah Tinggi vs Delta", z: "KBAT：高地与三角洲发展对比", stim: "Seorang perancang bandar membandingkan potensi pembangunan di Banjaran Annam dan Delta Mekong.", a: "Bandingkan kesesuaian kedua-dua kawasan untuk pembinaan jalan raya dan petempatan.", b: "Huraikan satu aktiviti ekonomi mampan yang sesuai di Banjaran Annam.", c: "Mengapakah keseimbangan pembangunan kedua-dua kawasan penting?", marks: 8, hints: ["Delta rata/mudah dibina tetapi mudah banjir; banjaran curam/kos tinggi tetapi stabil daripada banjir laut.", "Eko-pelancongan, perhutanan mampan atau hidroelektrik skala terkawal.", "Mengurangkan penghijrahan berlebihan & memelihara kawasan tadahan air."], scheme: ["(a) Perbandingan infrastruktur [3m]", "(b) Aktiviti mampan [3m]", "(c) Rasional keseimbangan [2m]"] },
+        { n: 20, d: "Tinggi / KBAT", s: "10.2b", t: "Semangat Kejiranan ASEAN dalam Bencana Alam", z: "KBAT：东盟自然灾害互助", stim: "Beberapa negara jiran di Asia Tenggara sering dilanda letusan gunung berapi, gempa bumi dan banjir besar.", a: "Jelaskan mengapa Malaysia turut terkesan secara tidak langsung jika berlaku letusan besar di Indonesia.", b: "Cadangkan dua bentuk bantuan segera yang boleh disalurkan oleh negara ASEAN.", c: "Nilaikan kepentingan penubuhan pusat pengurusan bencana serantau.", marks: 8, hints: ["Jerebu/debu gunung berapi merentas sempadan, gangguan penerbangan & bekalan makanan.", "Pasukan mencari dan menyelamat (SAR), bantuan perubatan, makanan & kewangan.", "Tindakan lebih pantas, penyelarasan logistik lebih efisien & menyelamatkan nyawa."], scheme: ["(a) Kesan rentas sempadan [3m]", "(b) 2 bentuk bantuan [3m]", "(c) Penilaian pusat serantau [2m]"] }
+      ];
+
+      let mapLayers = { countries: true, high: false, plain: false, volcano: false };
+      let selectedMapInfo = "Klik mana-mana negara atau penanda bentuk muka bumi pada peta di atas untuk melihat maklumat.";
+      let activeWaterway = "mekong";
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let kbatIndex = 0;
+      const kbatHintStep = {};
+      const kbatSchemeOpen = {};
+
+      function updateHUD() {
+        document.getElementById("streak-pill").innerHTML = `🔥 ${state.streak} Hari <span class="zh" style="color:#fef08a;">连续天数</span>`;
+        document.getElementById("score-pill").innerHTML = `⭐ ${state.score} Mata <span class="zh" style="color:#fef08a;">分数</span>`;
+        document.getElementById("tab-btn-kesilapan").innerHTML = `📕 Buku Kesilapan <span class="zh">错题本</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        for (const b of BADGES) {
+          if (b.req() && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id);
+        }
+        saveState();
+      }
+
+      function recordMistake(id, prompt, correctAns) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === id)) {
+          state.mistakes.unshift({ id, prompt, correctAns });
+          saveState();
+        }
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+        if (name === "kesilapan") renderKesilapan();
+        if (name === "pelekat") renderPelekat();
+        if (name === "tetapan") renderTetapan();
+      }
+
+      function renderRingkasan() {
+        const w = WATERWAYS[activeWaterway];
+        document.getElementById("panel-ringkasan").innerHTML = `
+          <div class="card">
+            <h2>10.1 Negara-negara di Asia Tenggara <span class="zh">东南亚的国家</span></h2>
+            <p>Terdapat <span class="term">11 buah negara</span> di Asia Tenggara yang terbahagi kepada dua bahagian geografi utama:</p>
+            <div class="grid-2">
+              <div class="info-box">
+                <h3>Tanah Besar Asia Tenggara <span class="zh">东南亚大陆 / 中南半岛</span></h3>
+                <p><strong>Myanmar</strong> (Naypyidaw), <strong>Thailand</strong> (Bangkok), <strong>Laos</strong> (Vientiane — satu-satunya negara tidak berpantai <span class="zh">内陆国</span>), <strong>Kemboja</strong> (Phnom Penh), <strong>Vietnam</strong> (Hanoi), dan Semenanjung <strong>Malaysia</strong> (Kuala Lumpur).</p>
+              </div>
+              <div class="info-box">
+                <h3>Kepulauan Asia Tenggara <span class="zh">东南亚群岛</span></h3>
+                <p>Sabah &amp; Sarawak (<strong>Malaysia</strong>), <strong>Singapura</strong> (Singapura), <strong>Brunei Darussalam</strong> (Bandar Seri Begawan), <strong>Indonesia</strong> (Jakarta / Nusantara), <strong>Timor-Leste</strong> (Dili), dan <strong>Filipina</strong> (Manila).</p>
+              </div>
+            </div>
+            <div class="svg-container">${seaMapSVG({ showCountries: true, interactive: false, customLabel: "Peta 11 Negara Asia Tenggara" })}</div>
+          </div>
+
+          <div class="card">
+            <h2>10.2 Bentuk Muka Bumi di Asia Tenggara <span class="zh">东南亚的地形</span></h2>
+            <div class="grid-2">
+              <div class="info-box"><strong>1. Tanah Tinggi <span class="zh">高地</span>:</strong> Banjaran gunung lipat muda &amp; tua (Arakan Yoma, Bilauktaung, Annam, Crocker — Gunung Kinabalu, Barisan &amp; Jayawijaya — Puncak Jaya).</div>
+              <div class="info-box"><strong>2. Tanah Pamah <span class="zh">平原</span>:</strong> Delta sungai subur untuk padi (Delta Irrawaddy, Lembah Chao Phraya, Delta Mekong, Delta Sungai Merah, Dataran Kedah–Perlis).</div>
+              <div class="info-box"><strong>3. Pinggir Laut <span class="zh">沿海地带</span>:</strong> Laut cetek (Pentas Sunda &amp; Sahul), Laut China Selatan, Laut Andaman, Laut Sulu, Laut Sulawesi, Laut Jawa &amp; Selat Melaka.</div>
+              <div class="info-box"><strong>4. Gunung Berapi <span class="zh">火山</span>:</strong> Lingkaran Api Pasifik — Indonesia (Merapi, Krakatau, Sinabung, Bromo) &amp; Filipina (Mayon, Pinatubo, Taal). Tanih lava bes sangat subur.</div>
+            </div>
+
+            <div class="widget-box">
+              <h3>Widget 1: Peta Interaktif 11 Negara &amp; Bentuk Muka Bumi <span class="zh">东南亚11国与地形互动地图</span></h3>
+              <div class="pill-row">
+                <button class="chip ${mapLayers.countries ? "active" : ""}" data-layer="countries">11 Negara &amp; Ibu Negara <span class="zh">国家与首都</span></button>
+                <button class="chip ${mapLayers.high ? "active" : ""}" data-layer="high">Tanah Tinggi <span class="zh">山脉</span></button>
+                <button class="chip ${mapLayers.volcano ? "active" : ""}" data-layer="volcano">Gunung Berapi <span class="zh">火山</span></button>
+                <button class="chip ${mapLayers.plain ? "active" : ""}" data-layer="plain">Tanah Pamah &amp; Delta <span class="zh">平原与三角洲</span></button>
+              </div>
+              <div class="svg-container">${seaMapSVG({ showCountries: mapLayers.countries, showHigh: mapLayers.high, showPlain: mapLayers.plain, showVolcano: mapLayers.volcano, interactive: true, customLabel: "Klik penanda pada peta" })}</div>
+              <div class="feedback" id="map-inspector">${selectedMapInfo}</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>10.3 Saliran di Asia Tenggara <span class="zh">东南亚的水系 — 主要河流与湖泊</span></h2>
+            <div class="widget-box">
+              <h3>Widget 2: Penjelajah Sungai &amp; Tasik Utama <span class="zh">东南亚主要河湖功能模拟器</span></h3>
+              <div class="pill-row">
+                ${Object.entries(WATERWAYS).map(([k, v]) => `<button class="chip ${activeWaterway === k ? "active" : ""}" data-water="${k}">${v.name} <span class="zh">${v.zh}</span></button>`).join("")}
+              </div>
+              <div class="svg-container">
+                <svg viewBox="0 0 360 300" width="360" height="260" role="img" aria-label="Rajah Lembangan Sungai dan Tasik">
+                  <rect x="0" y="0" width="360" height="300" rx="12" fill="#e0f2fe"/>
+                  <path d="M85,20 L240,20 L268,90 L250,170 L218,185 L186,155 L176,188 L192,240 L170,250 L145,190 L130,138 L95,120 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                  <path d="M120,235 L190,285 L176,295 L108,248 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                  ${w.isLake
+                    ? `<circle cx="${w.cx}" cy="${w.cy}" r="14" fill="#0284c7" stroke="#fff" stroke-width="2.5"/>`
+                    : `<path d="${w.path}" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/><circle cx="${w.cx}" cy="${w.cy}" r="7" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>`}
+                  <text x="16" y="28" font-size="12" font-weight="800" fill="#075985">${w.name} (${w.zh})</text>
+                </svg>
+              </div>
+              <div class="info-box">
+                <p><strong>Negara / Lokasi:</strong> ${w.country}<br/>
+                <strong>Ciri Utama:</strong> ${w.length}<br/>
+                <strong>Dinamik Bermusim:</strong> ${w.seasonal}</p>
+                <strong>Fungsi Ekonomi Utama:</strong>
+                <ul style="margin:6px 0 0;">${w.functions.map((f) => `<li>${f}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKuiz() {
+        const filters = [
+          ["ALL", "Semua (40)"],
+          ["10.1", "10.1 Negara & Ibu Negara"],
+          ["10.2a", "10.2a Tanah Tinggi & Tanah Pamah"],
+          ["10.2b", "10.2b Gunung Berapi"],
+          ["10.3", "10.3 Sungai & Tasik"]
+        ];
+        const q = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const res = state.quizResults[q.id];
+        let body = "";
+
+        if (q.type === "classify") {
+          body = `<div class="classify-grid">
+            ${q.items.map((it, idx) => `
+              <div class="classify-item">
+                <strong>${it.label}</strong>
+                <select data-classify-idx="${idx}">
+                  <option value="">-- Pilih --</option>
+                  ${q.cats.map((c) => `<option value="${c}" ${res && res.picks && res.picks[idx] === c ? "selected" : ""}>${c}</option>`).join("")}
+                </select>
+              </div>`).join("")}
+          </div>
+          <button class="btn primary" id="btn-check-classify" style="margin-top:10px;">Semak Jawapan <span class="zh">检查答案</span></button>`;
+        } else {
+          body = q.opts.map((opt, idx) => {
+            let cls = "opt-btn";
+            if (res) {
+              if (idx === q.ans) cls += " correct";
+              else if (idx === res.choice && !res.correct) cls += " wrong";
+            }
+            return `<button class="${cls}" data-qopt="${idx}">${opt}</button>`;
+          }).join("");
+        }
+
+        document.getElementById("panel-kuiz").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mod Kuiz <span class="zh">测验</span> — Soalan ${quizCursor + 1} daripada ${quizQueue.length}</h2>
+              <button class="btn accent" id="btn-rand-5">Mula Sesi Rawak 5 Soalan <span class="zh">随机5题</span></button>
+            </div>
+            <div class="pill-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-box">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">${q.id} • ${q.type.toUpperCase()} • Topik ${q.sub}</div>
+              <h3>${q.q} <span class="zh">(${q.zh})</span></h3>
+              ${body}
+              ${res ? `<div class="feedback ${res.correct ? "ok" : "err"}"><strong>${res.correct ? "✅ Betul! (+5 mata)" : "❌ Kurang tepat"}</strong> — ${q.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:14px;">
+                <button class="btn" id="btn-q-prev" ${quizCursor === 0 ? "disabled" : ""}>← Sebelumnya</button>
+                <button class="btn primary" id="btn-q-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Seterusnya →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKbat() {
+        const k = KBAT_BANK[kbatIndex];
+        const hLevel = kbatHintStep[k.n] || 0;
+        const showScheme = Boolean(kbatSchemeOpen[k.n]);
+        const done = state.completedKbat.includes(k.n);
+        const tagCls = k.d.includes("Tinggi") ? "high" : k.d.includes("Sederhana") ? "mid" : "";
+
+        document.getElementById("panel-kbat").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Soalan Subjektif / KBAT <span class="zh">应用题</span> — ${k.n} / 20</h2>
+              <select id="kbat-select">
+                ${KBAT_BANK.map((x, i) => `<option value="${i}" ${i === kbatIndex ? "selected" : ""}>#${x.n}: ${x.t} (${x.d})</option>`).join("")}
+              </select>
+            </div>
+            <p><span class="tag ${tagCls}">${k.d}</span> <span class="tag">${k.s}</span> <strong>${k.marks} Markah</strong></p>
+            <h3>${k.t} <span class="zh">(${k.z})</span></h3>
+            <p class="info-box">${k.stim}</p>
+            <div class="svg-container">${seaMapSVG({ showCountries: k.s === "10.1", showHigh: k.s === "10.2a", showPlain: k.s === "10.2a", showVolcano: k.s === "10.2b", customLabel: `Rangsangan Soalan #${k.n}` })}</div>
+            <div class="subq"><strong>(a)</strong> ${k.a}</div>
+            <div class="subq"><strong>(b)</strong> ${k.b}</div>
+            <div class="subq"><strong>(c)</strong> ${k.c}</div>
+            <div class="pill-row" style="margin-top:12px;">
+              <button class="btn primary" id="btn-kbat-hint" ${hLevel >= k.hints.length ? "disabled" : ""}>Tunjuk Pembayang Seterusnya (+1 Langkah <span class="zh">下一步提示</span> ${hLevel}/${k.hints.length})</button>
+              <button class="btn" id="btn-kbat-reset-hint">Set Semula Pembayang</button>
+              <button class="btn accent" id="btn-kbat-scheme">Skema Pemarkahan <span class="zh">评分标准</span></button>
+              <button class="btn" id="btn-kbat-done">${done ? "✅ Selesai" : "Tandakan Selesai (+10 mata)"}</button>
+            </div>
+            ${hLevel > 0 ? k.hints.slice(0, hLevel).map((h, i) => `<div class="hint-item"><strong>Langkah ${i + 1}:</strong> ${h}</div>`).join("") : ""}
+            ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan <span class="zh">评分标准</span>:</strong><ul>${k.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderKesilapan() {
+        document.getElementById("panel-kesilapan").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Buku Kesilapan <span class="zh">错题本</span></h2>
+              <button class="btn danger sm" id="btn-clear-mistakes">Padam Semua <span class="zh">清空错题</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? `<p class="info-box">Syabas! Tiada soalan salah direkodkan buat masa ini.</p>`
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><span style="color:var(--primary-dark);"><strong>Jawapan tepat:</strong> ${m.correctAns}</span></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderPelekat() {
+        checkBadges();
+        document.getElementById("panel-pelekat").innerHTML = `
+          <div class="card">
+            <h2>Pelekat &amp; Pencapaian <span class="zh">贴纸</span></h2>
+            <p>Hari berturut-turut: <strong>${state.streak} hari</strong> • Soalan KBAT Selesai: <strong>${state.completedKbat.length} / 20</strong> • Jumlah Mata: <strong>${state.score}</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "unlocked" : "locked"}">
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="${ok ? "#0f766e" : "#94a3b8"}"/><text x="23" y="29" text-anchor="middle" font-size="20" fill="#fff">${ok ? "★" : "🔒"}</text></svg>
+                  <div style="margin-top:6px;"><strong>${b.name}</strong><br/><span class="zh">${b.zh}</span></div>
+                  <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTetapan() {
+        document.getElementById("panel-tetapan").innerHTML = `
+          <div class="card">
+            <h2>Tetapan <span class="zh">设置</span></h2>
+            <div class="toggle-row">
+              <div><strong>Papar Terjemahan 华语 [中文]</strong><br/><span style="font-size:13px; color:var(--muted);">Tunjukkan istilah dwibahasa dan pembayang.</span></div>
+              <input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong></div>
+              <input type="checkbox" id="opt-auto-err" ${state.autoSaveMistakes ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Saiz Teks Besar <span class="zh">大字体</span></strong></div>
+              <input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} />
+            </div>
+            <div style="margin-top:18px;">
+              <button class="btn danger" id="btn-open-reset">Set Semula Semua Kemajuan <span class="zh">重置进度</span></button>
+            </div>
+          </div>
+        `;
+      }
+
+      function init() {
+        updateHUD();
+        renderRingkasan();
+        renderKuiz();
+        renderKbat();
+        renderKesilapan();
+        renderPelekat();
+        renderTetapan();
+
+        document.getElementById("nav-tabs").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "kbat-select") { kbatIndex = Number(e.target.value); renderKbat(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHUD(); }
+          if (e.target.id === "opt-auto-err") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHUD(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          const layerBtn = e.target.closest("[data-layer]");
+          if (layerBtn) {
+            const k = layerBtn.dataset.layer;
+            mapLayers[k] = !mapLayers[k];
+            renderRingkasan();
+            return;
+          }
+          const cNode = e.target.closest("[data-country]");
+          if (cNode) {
+            const c = COUNTRIES.find((x) => x.id === cNode.dataset.country);
+            if (c) {
+              selectedMapInfo = `<strong>${c.name} (${c.zh})</strong> — Ibu Negara: <strong>${c.capital} (${c.capZh})</strong> • Bahagian: <em>${c.region} (${c.regZh})</em><br/>Bentuk Muka Bumi: ${c.landforms}<br/>Profil: ${c.profile}`;
+              const box = document.getElementById("map-inspector");
+              if (box) box.innerHTML = selectedMapInfo;
+            }
+            return;
+          }
+          const lNode = e.target.closest("[data-landform]");
+          if (lNode) {
+            const l = LANDFORMS.find((x) => x.id === lNode.dataset.landform);
+            if (l) {
+              selectedMapInfo = `<strong>${l.name} (${l.zh})</strong><br/>${l.info}`;
+              const box = document.getElementById("map-inspector");
+              if (box) box.innerHTML = selectedMapInfo;
+            }
+            return;
+          }
+          const wBtn = e.target.closest("[data-water]");
+          if (wBtn) {
+            activeWaterway = wBtn.dataset.water;
+            renderRingkasan();
+            return;
+          }
+
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.sub === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-rand-5") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-qopt]");
+          if (qOpt) {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.qopt);
+            const correct = choice === q.ans;
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.opts[q.ans]);
+            state.quizResults[q.id] = { choice, correct };
+            saveState(); checkBadges(); updateHUD(); renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-check-classify") {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const selects = Array.from(document.querySelectorAll("[data-classify-idx]"));
+            const picks = selects.map((s) => s.value);
+            const correct = picks.every((p, i) => p === q.items[i].ans);
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.items.map((x) => `${x.label}: ${x.ans}`).join(", "));
+            state.quizResults[q.id] = { picks, correct };
+            saveState(); checkBadges(); updateHUD(); renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-q-prev" && quizCursor > 0) { quizCursor -= 1; renderKuiz(); }
+          if (e.target.id === "btn-q-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderKuiz(); }
+
+          if (e.target.id === "btn-kbat-hint") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatHintStep[k.n] = Math.min(k.hints.length, (kbatHintStep[k.n] || 0) + 1);
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-reset-hint") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatHintStep[k.n] = 0;
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-scheme") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatSchemeOpen[k.n] = !kbatSchemeOpen[k.n];
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-done") {
+            const k = KBAT_BANK[kbatIndex];
+            if (!state.completedKbat.includes(k.n)) {
+              state.completedKbat.push(k.n);
+              state.score += 10;
+              saveState(); checkBadges(); updateHUD();
+            }
+            renderKbat();
+          }
+          if (e.target.id === "btn-clear-mistakes") {
+            state.mistakes = [];
+            saveState(); updateHUD(); renderKesilapan();
+          }
+          if (e.target.id === "btn-open-reset") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "btn-cancel-reset") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "btn-confirm-reset") {
+            state = defaultState();
+            saveState();
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHUD(); renderRingkasan(); renderKuiz(); renderKbat(); renderKesilapan(); renderPelekat(); renderTetapan();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

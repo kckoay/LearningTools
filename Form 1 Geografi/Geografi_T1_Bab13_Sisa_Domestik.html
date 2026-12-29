@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSSM Geografi Tingkatan 1 — Bab 13: Sisa Domestik (生活垃圾)</title>
+  <style>
+    :root {
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --surface-2: #dcfce7;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-soft: #dcfce7;
+      --blue: #0284c7;
+      --brown: #92400e;
+      --orange: #ea580c;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.15; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.6;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #166534 0%, #15803d 52%, #0f766e 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-title { margin: 0; font-size: calc(21px * var(--scale)); font-weight: 800; letter-spacing: -0.01em; }
+    .app-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.94; }
+    .hud { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+    }
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: rgba(21,128,61,0.3);
+    }
+    main { max-width: 1180px; margin: 18px auto 60px; padding: 0 14px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--primary-dark); }
+    h3 { margin: 14px 0 8px; font-size: calc(15.5px * var(--scale)); color: var(--text); }
+    .zh { color: var(--primary); font-weight: 600; }
+    .term { font-weight: 700; color: var(--primary-dark); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .widget-box {
+      background: #f0fdf4;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .svg-container {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    svg { max-width: 100%; height: auto; display: inline-block; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn.sm { padding: 6px 11px; font-size: calc(12px * var(--scale)); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+      font-weight: 500;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0fdf4; }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .feedback.ok { border-color: var(--success); background: var(--success-soft); }
+    .feedback.err { border-color: var(--danger); background: var(--danger-soft); }
+    .subq {
+      margin: 9px 0;
+      padding: 11px 13px;
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      border-radius: 0 10px 10px 0;
+    }
+    .scheme-box {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--primary);
+      background: var(--primary-soft);
+    }
+    .hint-item {
+      margin: 6px 0;
+      padding: 8px 11px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(13.5px * var(--scale));
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #dcfce7; font-weight: 700; color: var(--primary-dark); }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .tag.high { background: var(--danger-soft); color: #991b1b; }
+    .tag.mid { background: var(--amber-soft); color: #92400e; }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .metric-val { font-size: calc(22px * var(--scale)); font-weight: 800; color: var(--primary-dark); }
+    .waste-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .bin-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .bin-btn {
+      border: none;
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: calc(12px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bin-blue { background: #0284c7; }
+    .bin-brown { background: #92400e; }
+    .bin-orange { background: #ea580c; }
+    .bin-org { background: #16a34a; }
+    .bin-nonorg { background: #475569; }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .badge-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .badge-card.unlocked { border-color: var(--primary); background: var(--primary-soft); }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.6); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    select {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .classify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
+    .classify-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="app-title">Bab 13: Sisa Domestik <span class="zh" style="color:#bbf7d0;">生活垃圾</span></h1>
+        <p class="app-sub">Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa <span class="zh" style="color:#bbf7d0;">双语互动复习</span></p>
+      </div>
+      <div class="hud">
+        <div class="hud-pill" id="streak-pill">🔥 1 Hari <span class="zh" style="color:#fef08a;">连续天数</span></div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Mata <span class="zh" style="color:#fef08a;">分数</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="ringkasan">📘 Ringkasan <span class="zh">总结</span></button>
+      <button class="tab-btn" data-tab="kuiz">🎯 Mod Kuiz <span class="zh">测验</span></button>
+      <button class="tab-btn" data-tab="kbat">📝 Soalan Subjektif / KBAT <span class="zh">应用题</span></button>
+      <button class="tab-btn" data-tab="kesilapan" id="tab-btn-kesilapan">📕 Buku Kesilapan <span class="zh">错题本</span> (0)</button>
+      <button class="tab-btn" data-tab="pelekat">🏆 Pelekat &amp; Pencapaian <span class="zh">贴纸</span></button>
+      <button class="tab-btn" data-tab="tetapan">⚙️ Tetapan <span class="zh">设置</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-ringkasan" class="panel active"></section>
+    <section id="panel-kuiz" class="panel"></section>
+    <section id="panel-kbat" class="panel"></section>
+    <section id="panel-kesilapan" class="panel"></section>
+    <section id="panel-pelekat" class="panel"></section>
+    <section id="panel-tetapan" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Set Semula Semua Kemajuan? <span class="zh">重置进度</span></h2>
+      <p>Tindakan ini akan memadam semua skor, hari berturut-turut, buku kesilapan, rekod soalan selesai dan pelekat anda bagi Bab 13.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="btn-cancel-reset">Batal <span class="zh">取消</span></button>
+        <button class="btn danger" id="btn-confirm-reset">Set Semula <span class="zh">确认重置</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_geo_f1_bab13_v1";
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        lastDate: new Date().toISOString().slice(0, 10),
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        quizResults: {},
+        mistakes: [],
+        completedKbat: [],
+        unlockedBadges: ["wira_3r"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+      }
+
+      const WASTE_ITEMS = [
+        { id: "W01", name: "Botol plastik minuman", zh: "塑料饮料瓶", kind: "Bukan Organik", bin: "Tong Jingga", rot: "~450 tahun" },
+        { id: "W02", name: "Surat khabar lama", zh: "旧报纸", kind: "Organik", bin: "Tong Biru", rot: "2–6 bulan" },
+        { id: "W03", name: "Tin minuman aluminium", zh: "铝制饮料罐", kind: "Bukan Organik", bin: "Tong Jingga", rot: "80–200 tahun" },
+        { id: "W04", name: "Botol kaca sos", zh: "酱料玻璃瓶", kind: "Bukan Organik", bin: "Tong Coklat", rot: "~1 juta tahun / tidak reput" },
+        { id: "W05", name: "Kulit pisang & sisa sayur", zh: "香蕉皮与剩菜", kind: "Organik", bin: "Kompos", rot: "2–6 minggu" },
+        { id: "W06", name: "Minyak masak terpakai", zh: "废食用油", kind: "Organik", bin: "Biodiesel", rot: "Cecair / perlu kitar semula" },
+        { id: "W07", name: "Bekas polistirena makanan", zh: "泡沫塑料饭盒", kind: "Bukan Organik", bin: "Tong Jingga", rot: "500+ tahun" },
+        { id: "W08", name: "Kotak kadbod", zh: "纸箱", kind: "Organik", bin: "Tong Biru", rot: "2–5 bulan" },
+        { id: "W09", name: "Balang kaca jem", zh: "果酱玻璃罐", kind: "Bukan Organik", bin: "Tong Coklat", rot: "Tidak reput" },
+        { id: "W10", name: "Tin makanan keluli", zh: "钢制罐头", kind: "Bukan Organik", bin: "Tong Jingga", rot: "50–100 tahun" },
+        { id: "W11", name: "Daun kering & sisa kebun", zh: "枯叶与园艺垃圾", kind: "Organik", bin: "Kompos", rot: "1–3 bulan" },
+        { id: "W12", name: "Majalah & buku lama", zh: "旧杂志与书本", kind: "Organik", bin: "Tong Biru", rot: "2–6 bulan" },
+        { id: "W13", name: "Beg plastik membeli-belah", zh: "购物塑料袋", kind: "Bukan Organik", bin: "Tong Jingga", rot: "10–1,000 tahun" },
+        { id: "W14", name: "Botol kaca jus", zh: "果汁玻璃瓶", kind: "Bukan Organik", bin: "Tong Coklat", rot: "Tidak reput" },
+        { id: "W15", name: "Sisa kulit buah-buahan", zh: "水果皮", kind: "Organik", bin: "Kompos", rot: "2–6 minggu" }
+      ];
+
+      const ECO_HABITS = [
+        { id: "bag", label: "Bawa beg guna semula 环保袋", zh: "减少塑料袋", land: 14, leach: 6, flood: 12 },
+        { id: "compost", label: "Buat baja kompos sisa makanan 厨余堆肥", zh: "有机废物转化", land: 18, leach: 22, flood: 8 },
+        { id: "oil", label: "Kitar semula minyak masak (biodiesel) 废油制生物柴油", zh: "防排水管堵塞", land: 8, leach: 24, flood: 18 },
+        { id: "sort", label: "Asingkan sisa di punca (Tong Biru/Coklat/Jingga) 源头分类", zh: "Akta 672", land: 22, leach: 12, flood: 12 },
+        { id: "no_poly", label: "Elakkan polistirena sekali guna 禁用一次性泡沫盒", zh: "减量 Reduce", land: 12, leach: 8, flood: 14 }
+      ];
+
+      const BADGES = [
+        { id: "wira_3r", name: "Wira 3R", zh: "环保三R卫士", desc: "Memulakan ulang kaji Bab 13 Sisa Domestik.", req: () => true },
+        { id: "pakar_pengasingan", name: "Pakar Pengasingan Sisa", zh: "垃圾分类达人", desc: "Mengasingkan sekurang-kurangnya 8 item sisa dalam simulator.", req: () => Object.keys(wasteSorted).length >= 8 },
+        { id: "penyelamat_bumi", name: "Penyelamat Bumi", zh: "地球守护者", desc: "Menyelesaikan sekurang-kurangnya 5 soalan Subjektif / KBAT.", req: () => state.completedKbat.length >= 5 },
+        { id: "juara_bab13", name: "Juara Bab 13", zh: "第13章冠军", desc: "Mencapai sekurang-kurangnya 150 mata keseluruhan.", req: () => state.score >= 150 }
+      ];
+
+      function decomposeSVG() {
+        return `<svg viewBox="0 0 540 185" width="540" height="185" role="img" aria-label="Perbandingan Tempoh Reput">
+          <rect x="0" y="0" width="540" height="185" rx="12" fill="#f8fafc"/>
+          <text x="16" y="26" font-size="13" font-weight="800" fill="#166534">Perbandingan Tempoh Reput (Skala Logaritma / Ilustrasi)</text>
+          <text x="16" y="62" font-size="11.5" font-weight="700">Sisa makanan (2–6 minggu)</text>
+          <rect x="215" y="48" width="24" height="18" rx="4" fill="#16a34a"/>
+          <text x="16" y="92" font-size="11.5" font-weight="700">Kertas / Kad (2–6 bulan)</text>
+          <rect x="215" y="78" width="52" height="18" rx="4" fill="#0284c7"/>
+          <text x="16" y="122" font-size="11.5" font-weight="700">Tin aluminium (80–200 tahun)</text>
+          <rect x="215" y="108" width="168" height="18" rx="4" fill="#ea580c"/>
+          <text x="16" y="152" font-size="11.5" font-weight="700">Plastik / Polistirena (500+ thn)</text>
+          <rect x="215" y="138" width="255" height="18" rx="4" fill="#dc2626"/>
+          <text x="16" y="176" font-size="11.5" font-weight="700">Kaca (Sangat lama / tidak reput)</text>
+          <rect x="215" y="162" width="305" height="16" rx="4" fill="#475569"/>
+        </svg>`;
+      }
+
+      // 25 OAP + 15 OPB = 40 Soalan Kuiz
+      const QUIZ_QUESTIONS = [
+        // 13.1 Jenis Sisa Domestik
+        { id: "D01", type: "oap", sub: "13.1", q: "Apakah yang dimaksudkan dengan sisa domestik?", zh: "什么是生活垃圾？", opts: ["Bahan buangan dari kawasan perumahan & aktiviti harian", "Asap gunung berapi sahaja", "Air laut dalam", "Batu kapur di gua"], ans: 0, exp: "Sisa domestik ialah bahan buangan yang terhasil daripada kawasan perumahan dan isi rumah." },
+        { id: "D02", type: "oap", sub: "13.1", q: "Manakah antara berikut merupakan contoh sisa cecair domestik?", zh: "以下哪一个是家庭液体废料？", opts: ["Minyak masak terpakai", "Tin aluminium", "Kotak kadbod", "Perabot lama"], ans: 0, exp: "Minyak masak terpakai, air kumbahan dan sisa detergen ialah sisa cecair." },
+        { id: "D03", type: "oap", sub: "13.1", q: "Bahan organik (terbiodegradasi) berasal daripada...", zh: "有机垃圾（可生物降解）主要来源于？", opts: ["Haiwan dan tumbuhan", "Petroleum dan logam", "Kaca tulen", "Batu granit"], ans: 0, exp: "Bahan organik boleh diuraikan oleh mikroorganisma (contoh: sisa makanan, daun kering)." },
+        { id: "D04", type: "oap", sub: "13.1", q: "Manakah antara berikut merupakan contoh bahan bukan organik?", zh: "以下哪一个是无机垃圾？", opts: ["Kulit pisang", "Daun kering", "Polistirena dan kaca", "Sisa sayur"], ans: 2, exp: "Plastik, polistirena, kaca dan tin aluminium sukar reput." },
+        { id: "D05", type: "oap", sub: "13.1", q: "Mengapakah bahan bukan organik membebankan tapak pelupusan sampah?", zh: "为什么无机垃圾会加重垃圾填埋场的负担？", opts: ["Mengambil masa sangat lama untuk mereput", "Cepat larut dalam air hujan", "Menjadi baja kompos dalam sehari", "Tidak mengambil ruang"], ans: 0, exp: "Plastik dan kaca mengambil ratusan tahun atau tidak reput." },
+
+        // 13.2 Sisa di Malaysia
+        { id: "D06", type: "oap", sub: "13.2", q: "Mengapakah penjanaan sisa domestik lebih tinggi di kawasan bandar berbanding luar bandar?", zh: "为什么城市的生活垃圾产量高于乡村？", opts: ["Populasi padat, gaya hidup & pembungkus pakai buang", "Tiada tong sampah di bandar", "Hujan tidak turun di bandar", "Kurang kedai makan"], ans: 0, exp: "Pertambahan penduduk dan penggunaan pembungkus plastik meningkatkan sisa di bandar." },
+        { id: "D07", type: "oap", sub: "13.2", q: "Sisa pepejal manakah yang kerap ditemui di kawasan perumahan di Malaysia?", zh: "马来西亚住宅区常见的固体废料是？", opts: ["Plastik, kertas, logam & sisa makanan", "Lava gunung berapi", "Ais glasier", "Biji besi meteor"], ans: 0, exp: "Sisa makanan, kertas, plastik, logam dan lampin pakai buang." },
+        { id: "D08", type: "oap", sub: "13.2", q: "Apakah kesan penggunaan bekas polistirena secara berlebihan?", zh: "过度使用泡沫塑料饭盒会导致？", opts: ["Peningkatan jumlah sisa sukar lupus", "Tanah menjadi lebih subur", "Pengurangan kos PBT", "Air sungai lebih jernih"], ans: 0, exp: "Polistirena tidak mesra alam dan sukar diuraikan." },
+
+        // 13.3 Kesan Pembuangan Sisa
+        { id: "D09", type: "oap", sub: "13.3", q: "Apakah gas mudah terbakar yang terhasil daripada pereputan sisa di tapak pelupusan?", zh: "垃圾填埋场腐烂废物产生的易燃气体是？", opts: ["Gas metana", "Gas oksigen", "Gas nitrogen", "Gas helium"], ans: 0, exp: "Gas metana mudah terbakar dan menyumbang kepada pemanasan global." },
+        { id: "D10", type: "oap", sub: "13.3", q: "Vektor penyakit manakah yang menyebarkan demam denggi?", zh: "传播骨痛热症的病媒是？", opts: ["Nyamuk Aedes", "Kucing peliharaan", "Burung pipit", "Rama-rama"], ans: 0, exp: "Nyamuk Aedes membiak di takungan air dan sampah bertakung." },
+        { id: "D11", type: "oap", sub: "13.3", q: "Pembuangan sampah ke dalam longkang dan parit menyebabkan...", zh: "向排水沟倾倒垃圾会导致？", opts: ["Longkang tersumbat & banjir kilat", "Sungai semakin dalam", "Peningkatan hasil padi", "Udara lebih segar"], ans: 0, exp: "Aliran air tersekat dan melimpah apabila hujan lebat." },
+        { id: "D12", type: "oap", sub: "13.3", q: "Apakah kesan pembuangan sisa domestik terhadap Pihak Berkuasa Tempatan (PBT)?", zh: "乱丢垃圾对地方政府（PBT）的影响是？", opts: ["Peningkatan kos penyelenggaraan & pembersihan", "Pengurangan cukai", "Tiada lori sampah diperlukan", "Pendapatan kilang meningkat"], ans: 0, exp: "PBT menanggung kos kutipan, pembersihan longkang dan tapak pelupusan." },
+        { id: "D13", type: "oap", sub: "13.3", q: "Apakah cecair toksik yang meresap daripada timbunan sampah ke tanah?", zh: "垃圾堆渗入土壤的有毒液体称为？", opts: ["Air larut resap (leachate)", "Air embun", "Air suling", "Air mineral"], ans: 0, exp: "Leachate mencemarkan tanih dan air bawah tanah." },
+        { id: "D14", type: "oap", sub: "13.3", q: "Haiwan perosak manakah yang dikaitkan dengan penyakit leptospirosis (kencing tikus)?", zh: "与钩端螺旋体病（鼠尿病）相关的害虫是？", opts: ["Tikus", "Lebah", "Penyu", "Kambing"], ans: 0, exp: "Tikus membiak di kawasan sampah dan menyebarkan leptospirosis." },
+        { id: "D15", type: "oap", sub: "13.3", q: "Pantai dan sungai yang dipenuhi sampah menjejaskan...", zh: "布满垃圾的海滩与河流会影响？", opts: ["Imej negara & sektor pelancongan", "Putaran bumi", "Pasang surut bulan", "Kadar fotosintesis awan"], ans: 0, exp: "Persekitaran kotor mengurangkan daya tarikan pelancong." },
+
+        // 13.4a Amalan 3R & Tong Kitar Semula
+        { id: "D16", type: "oap", sub: "13.4a", q: "Tong kitar semula berwarna BIRU dikhususkan untuk...", zh: "蓝色回收桶专门用于收集？", opts: ["Kertas", "Kaca", "Tin & plastik", "Sisa makanan"], ans: 0, exp: "Tong Biru: Kertas (surat khabar, majalah, kotak)." },
+        { id: "D17", type: "oap", sub: "13.4a", q: "Tong kitar semula berwarna COKLAT dikhususkan untuk...", zh: "棕色回收桶专门用于收集？", opts: ["Kaca", "Kertas", "Plastik", "Daun kering"], ans: 0, exp: "Tong Coklat: Kaca (botol minuman, balang kaca)." },
+        { id: "D18", type: "oap", sub: "13.4a", q: "Tong kitar semula berwarna JINGGA dikhususkan untuk...", zh: "橙色回收桶专门用于收集？", opts: ["Tin aluminium, keluli & plastik", "Kertas surat khabar", "Air hujan", "Tanah liat"], ans: 0, exp: "Tong Jingga: Tin aluminium, keluli dan plastik." },
+        { id: "D19", type: "oap", sub: "13.4a", q: "Tindakan membawa beg guna semula ketika membeli-belah mewakili prinsip...", zh: "购物时自备环保袋体现了哪一项3R原则？", opts: ["Kurangkan (Reduce)", "Musnahkan", "Bakar terbuka", "Timbus"], ans: 0, exp: "Kurangkan (Reduce) mengelakkan penjanaan beg plastik sekali guna." },
+        { id: "D20", type: "oap", sub: "13.4a", q: "Menghasilkan baja kompos daripada sisa makanan ialah contoh...", zh: "将厨余制成堆肥属于？", opts: ["Kitar semula / pengurusan sisa organik", "Pencemaran bau", "Pembalakan", "Hakisan"], ans: 0, exp: "Sisa organik dikomposkan menjadi baja mesra alam." },
+
+        // 13.4b Teknologi & Undang-undang
+        { id: "D21", type: "oap", sub: "13.4b", q: "Akta manakah yang berkaitan dengan pengurusan sisa pepejal dan pembersihan awam di Malaysia?", zh: "马来西亚与固体废料管理及公共清洁相关的法令是？", opts: ["Akta 672 (2007)", "Akta Jalan Raya", "Akta Buruh", "Akta Imigresen"], ans: 0, exp: "Akta Pengurusan Sisa Pepejal dan Pembersihan Awam 2007 (Akta 672)." },
+        { id: "D22", type: "oap", sub: "13.4b", q: "Apakah fungsi teknologi Waste-to-Energy (WtE) / loji insinerator?", zh: "焚化炉/垃圾发电（WtE）技术的功能是？", opts: ["Membakar sisa secara terkawal & menjana tenaga", "Menambah sampah di sungai", "Menghapuskan hutan", "Menyumbat longkang"], ans: 0, exp: "WtE mengurangkan isipadu sisa ke tapak pelupusan dan menjana elektrik." },
+        { id: "D23", type: "oap", sub: "13.4b", q: "Apakah maksud pengasingan sisa di punca (Separation at Source)?", zh: "“源头分类”指的是？", opts: ["Mengasingkan sisa mengikut kategori di rumah", "Membuang semua sampah ke parit", "Membakar sampah di belakang rumah", "Menyimpan sampah di bilik tidur"], ans: 0, exp: "Mengasingkan sisa organik, kertas, kaca & plastik sebelum dikutip." },
+        { id: "D24", type: "oap", sub: "13.4b", q: "Minyak masak terpakai boleh dikitar semula menjadi...", zh: "废食用油可回收制成？", opts: ["Biodiesel", "Petrol mentah", "Simen", "Garam"], ans: 0, exp: "Kitar semula minyak masak terpakai membantu menghasilkan biodiesel." },
+        { id: "D25", type: "oap", sub: "13.4b", q: "Aktiviti manakah di sekolah yang memupuk nilai menjaga kebersihan sisa domestik?", zh: "学校里哪项活动有助于培养垃圾分类与环保意识？", opts: ["Gotong-royong & Kelab Alam Sekitar", "Membuang tin ke longkang", "Membakar kertas di kelas", "Mengabaikan tong kitar semula"], ans: 0, exp: "Pendidikan dan gotong-royong memupuk tanggungjawab sivik." },
+
+        // 15 OPB
+        { id: "D26", type: "tf", sub: "13.1", q: "Betul atau Salah: Kertas dan sisa makanan tergolong dalam bahan organik.", zh: "判断：纸张与剩菜属于有机垃圾。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — boleh diuraikan oleh mikroorganisma." },
+        { id: "D27", type: "tf", sub: "13.1", q: "Betul atau Salah: Botol kaca mereput dalam masa seminggu.", zh: "判断：玻璃瓶一周内就会腐烂。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — kaca mengambil masa sangat lama atau tidak reput." },
+        { id: "D28", type: "tf", sub: "13.3", q: "Betul atau Salah: Pembakaran terbuka mengurangkan pencemaran udara.", zh: "判断：露天焚烧能减少空气污染。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — pembakaran terbuka menyebabkan jerebu dan asap toksik." },
+        { id: "D29", type: "tf", sub: "13.4a", q: "Betul atau Salah: Tong Biru digunakan untuk mengumpul kertas.", zh: "判断：蓝色回收桶用于收集纸张。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — Biru (Kertas), Coklat (Kaca), Jingga (Tin/Plastik)." },
+        { id: "D30", type: "tf", sub: "13.4b", q: "Betul atau Salah: Akta 672 menyokong pengurusan sisa pepejal yang sistematik.", zh: "判断：672号法令支持系统化的固体废料管理。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — dikuatkuasakan oleh PBT dan SWCorp." },
+        { id: "D31", type: "match", sub: "13.4a", q: "Padankan 'Tong Coklat' dengan barangan yang betul:", zh: "配对：棕色回收桶对应的物品？", opts: ["Botol & balang kaca", "Surat khabar", "Tin aluminium"], ans: 0, exp: "Tong Coklat ialah untuk kaca." },
+        { id: "D32", type: "match", sub: "13.4a", q: "Padankan 'Tong Jingga' dengan barangan yang betul:", zh: "配对：橙色回收桶对应的物品？", opts: ["Tin aluminium, keluli & plastik", "Kulit pisang", "Majalah lama"], ans: 0, exp: "Tong Jingga ialah untuk tin, keluli dan plastik." },
+        { id: "D33", type: "match", sub: "13.3", q: "Padankan 'Nyamuk Aedes' dengan penyakitnya:", zh: "配对：伊蚊传播的疾病？", opts: ["Demam denggi", "Taun / kolera", "Leptospirosis"], ans: 0, exp: "Nyamuk Aedes menyebarkan demam denggi." },
+        { id: "D34", type: "match", sub: "13.3", q: "Padankan 'Tikus' dengan penyakitnya:", zh: "配对：老鼠相关的疾病？", opts: ["Leptospirosis (kencing tikus)", "Demam denggi", "Rabun malam"], ans: 0, exp: "Bakteria dalam air kencing tikus menyebabkan leptospirosis." },
+        { id: "D35", type: "match", sub: "13.3", q: "Padankan 'Lalat' dengan risikonya:", zh: "配对：苍蝇带来的风险？", opts: ["Taun & keracunan makanan", "Banjir kilat", "Gempa bumi"], ans: 0, exp: "Lalat menyebarkan kuman ke makanan." },
+        { id: "D36", type: "match", sub: "13.4a", q: "Padankan 'Guna Semula (Reuse)' dengan contoh:", zh: "配对：重用（Reuse）的例子？", opts: ["Menggunakan semula balang kaca", "Membakar sampah", "Membuang tin ke sungai"], ans: 0, exp: "Balang kaca boleh digunakan semula sebagai bekas simpanan." },
+        { id: "D37", type: "match", sub: "13.4b", q: "Padankan 'Loji WtE' dengan manfaatnya:", zh: "配对：垃圾发电厂的益处？", opts: ["Mengurangkan sisa tapak pelupusan & jana tenaga", "Menyebabkan banjir kilat", "Meningkatkan lalat"], ans: 0, exp: "Teknologi insinerator moden mengurangkan isipadu sisa." },
+        { id: "D38", type: "classify", sub: "13.1", q: "Kelaskan item berikut kepada 'Organik' atau 'Bukan Organik':", zh: "请将以下物品分类为有机或无机：", items: [
+          { label: "Kulit pisang", ans: "Organik" }, { label: "Botol plastik", ans: "Bukan Organik" }, { label: "Daun kering", ans: "Organik" }, { label: "Tin aluminium", ans: "Bukan Organik" }
+        ], cats: ["Organik", "Bukan Organik"], exp: "Kulit pisang & daun kering (Organik); plastik & tin (Bukan Organik)." },
+        { id: "D39", type: "classify", sub: "13.4a", q: "Kelaskan item berikut mengikut tong kitar semula Malaysia:", zh: "请按马来西亚三色回收桶分类：", items: [
+          { label: "Surat khabar", ans: "Tong Biru" }, { label: "Botol kaca", ans: "Tong Coklat" }, { label: "Botol plastik", ans: "Tong Jingga" }, { label: "Kotak kadbod", ans: "Tong Biru" }
+        ], cats: ["Tong Biru", "Tong Coklat", "Tong Jingga"], exp: "Biru (Kertas/Kadbod); Coklat (Kaca); Jingga (Plastik/Tin)." },
+        { id: "D40", type: "classify", sub: "13.4a", q: "Kelaskan tindakan berikut kepada 'Kurangkan', 'Guna Semula' atau 'Kitar Semula':", zh: "请将以下行动归类为减量、重用或再循环：", items: [
+          { label: "Bawa beg kain", ans: "Kurangkan" }, { label: "Dermakan baju lama", ans: "Guna Semula" }, { label: "Asingkan tong 3 warna", ans: "Kitar Semula" }, { label: "Elak polistirena", ans: "Kurangkan" }
+        ], cats: ["Kurangkan", "Guna Semula", "Kitar Semula"], exp: "Beg kain & elak polistirena (Kurangkan); derma baju (Guna Semula); tong (Kitar Semula)." }
+      ];
+
+      // 20 Soalan Subjektif / KBAT (5:3:2 -> 10 Rendah, 6 Sederhana, 4 Tinggi/KBAT)
+      const KBAT_BANK = [
+        { n: 1, d: "Rendah", s: "13.1", t: "Definisi & Bentuk Sisa Domestik", z: "生活垃圾定义与形态", stim: "Sisa domestik dihasilkan setiap hari di kawasan perumahan.", a: "Apakah maksud sisa domestik?", b: "Nyatakan dua bentuk fizikal sisa domestik.", c: "Berikan satu contoh bagi setiap bentuk tersebut.", marks: 5, hints: ["Bahan buangan dari kawasan perumahan & isi rumah.", "Sisa pepejal dan sisa cecair.", "Pepejal: plastik/kertas; Cecair: minyak masak terpakai."], scheme: ["(a) Definisi [2m]", "(b) Pepejal & cecair [2m]", "(c) Contoh tepat [1m]"] },
+        { n: 2, d: "Rendah", s: "13.1", t: "Organik vs Bukan Organik", z: "有机与无机垃圾", stim: "Sisa boleh dikategorikan mengikut kebolehuraian.", a: "Nyatakan maksud bahan organik.", b: "Berikan dua contoh bahan organik.", c: "Berikan dua contoh bahan bukan organik.", marks: 5, hints: ["Boleh diuraikan oleh mikroorganisma.", "Sisa makanan, kulit buah, daun kering.", "Plastik, kaca, tin aluminium, polistirena."], scheme: ["(a) Definisi [1m]", "(b) 2 contoh organik [2m]", "(c) 2 contoh bukan organik [2m]"] },
+        { n: 3, d: "Rendah", s: "13.2", t: "Sisa Domestik di Malaysia", z: "马来西亚生活垃圾特征", stim: "Bandar besar menjana lebih banyak sisa domestik.", a: "Nyatakan dua punca peningkatan sisa di kawasan bandar.", b: "Apakah contoh pembungkus makanan yang sukar dilupuskan?", c: "Nyatakan satu kesan tapak pelupusan yang semakin penuh.", marks: 4, hints: ["Pertambahan penduduk & pembungkus pakai buang.", "Polistirena / beg plastik.", "Pencemaran bau / risiko banjir kilat / kos tinggi."], scheme: ["(a) 2 punca [2m]", "(b) Polistirena/plastik [1m]", "(c) 1 kesan [1m]"] },
+        { n: 4, d: "Rendah", s: "13.3", t: "Vektor Penyakit", z: "疾病传播媒介", stim: "Sampah bertakung menarik haiwan perosak.", a: "Namakan dua vektor penyakit dari timbunan sampah.", b: "Apakah penyakit yang disebarkan oleh nyamuk Aedes?", c: "Apakah penyakit berkaitan kencing tikus?", marks: 4, hints: ["Nyamuk Aedes, tikus, lalat.", "Demam denggi.", "Leptospirosis."], scheme: ["(a) 2 vektor [2m]", "(b) Demam denggi [1m]", "(c) Leptospirosis [1m]"] },
+        { n: 5, d: "Rendah", s: "13.3", t: "Pencemaran Tapak Pelupusan", z: "垃圾填埋场污染", stim: "Timbunan sampah yang tidak diurus mencemarkan alam sekitar.", a: "Namakan gas mudah terbakar di tapak pelupusan.", b: "Apakah maksud air larut resap (leachate)?", c: "Nyatakan satu jenis pencemaran udara akibat pembakaran terbuka.", marks: 4, hints: ["Gas metana.", "Cecair kotor yang meresap dari sampah ke tanah.", "Jerebu / asap bertoksik."], scheme: ["(a) Metana [1m]", "(b) Leachate [2m]", "(c) Jerebu/asap [1m]"] },
+        { n: 6, d: "Rendah", s: "13.4a", t: "Tong Kitar Semula Malaysia", z: "马来西亚三色回收桶", stim: "Pengasingan sisa memudahkan kitar semula.", a: "Apakah barangan bagi Tong Biru?", b: "Apakah barangan bagi Tong Coklat?", c: "Apakah barangan bagi Tong Jingga?", marks: 3, hints: ["Kertas.", "Kaca.", "Tin aluminium, keluli dan plastik."], scheme: ["(a) Kertas [1m]", "(b) Kaca [1m]", "(c) Tin/keluli/plastik [1m]"] },
+        { n: 7, d: "Rendah", s: "13.4a", t: "Konsep 3R", z: "3R环保概念", stim: "3R ialah amalan asas kelestarian.", a: "Apakah maksud Kurangkan (Reduce)?", b: "Berikan satu contoh Guna Semula (Reuse).", c: "Berikan satu contoh Kitar Semula (Recycle).", marks: 4, hints: ["Mengurangkan penjanaan sisa/plastik.", "Menggunakan semula balang kaca atau mendermakan baju.", "Mengasingkan kertas/plastik ke tong kitar semula."], scheme: ["(a) Maksud Reduce [2m]", "(b) Contoh Reuse [1m]", "(c) Contoh Recycle [1m]"] },
+        { n: 8, d: "Rendah", s: "13.4b", t: "Undang-undang Sisa Pepejal", z: "固体废料法令", stim: "Penguatkuasaan undang-undang mengawal pembuangan haram.", a: "Nyatakan akta utama pengurusan sisa pepejal di Malaysia.", b: "Apakah maksud pengasingan sisa di punca?", c: "Nyatakan satu tindakan terhadap pesalah buang sampah haram.", marks: 4, hints: ["Akta 672 (2007).", "Mengasingkan sisa mengikut kategori di rumah.", "Kompaun / denda."], scheme: ["(a) Akta 672 [2m]", "(b) Definisi [1m]", "(c) Kompaun/denda [1m]"] },
+        { n: 9, d: "Rendah", s: "13.4b", t: "Teknologi Insinerator / WtE", z: "焚化炉与垃圾发电", stim: "Teknologi moden membantu mengurus sisa.", a: "Apakah singkatan WtE?", b: "Apakah faedah utama loji insinerator?", c: "Namakan satu baja yang dihasilkan daripada sisa organik.", marks: 4, hints: ["Waste-to-Energy.", "Mengurangkan sisa tapak pelupusan & menjana elektrik.", "Baja kompos."], scheme: ["(a) Waste-to-Energy [1m]", "(b) Faedah WtE [2m]", "(c) Baja kompos [1m]"] },
+        { n: 10, d: "Rendah", s: "13.4b", t: "Kempen & Pendidikan", z: "环保教育与运动", stim: "Kesedaran bermula sejak bangku sekolah.", a: "Namakan satu kempen alam sekitar di Malaysia.", b: "Nyatakan satu aktiviti sekolah berkaitan sisa domestik.", c: "Apakah kegunaan kitar semula minyak masak terpakai?", marks: 4, hints: ["Hari Tanpa Beg Plastik / Cintailah Sungai Kita.", "Gotong-royong / Kelab Alam Sekitar.", "Menghasilkan biodiesel."], scheme: ["(a) 1 kempen [1m]", "(b) 1 aktiviti [2m]", "(c) Biodiesel [1m]"] },
+
+        { n: 11, d: "Sederhana", s: "13.1", t: "Membezakan Sisa Organik & Bukan Organik", z: "对比有机与无机垃圾", stim: "Kadar pereputan berbeza mengikut jenis bahan.", a: "Bandingkan tempoh reput sisa makanan dan botol plastik.", b: "Jelaskan mengapa sisa organik sesuai dijadikan kompos.", c: "Mengapakah plastik perlu dikurangkan di sumber?", marks: 6, hints: ["Minggu/bulan vs ratusan tahun.", "Diuraikan mikroorganisma menjadi nutrien tanah.", "Sukar lupus & mencemarkan habitat."], scheme: ["(a) Perbandingan [2m]", "(b) Kompos [2m]", "(c) Sebab kurangkan [2m]"] },
+        { n: 12, d: "Sederhana", s: "13.3", t: "Rantaian Banjir Kilat & Penyakit", z: "突发水灾与疾病连锁反应", stim: "Longkang tersumbat akibat sampah plastik semasa hujan lebat.", a: "Jelaskan proses bagaimana sampah menyebabkan banjir kilat.", b: "Terangkan hubungan antara air banjir kotor dengan leptospirosis.", c: "Nyatakan satu kos yang ditanggung oleh PBT selepas banjir.", marks: 6, hints: ["Menghalang aliran air sehingga melimpah.", "Bakteria daripada haiwan/sampah menjangkiti manusia.", "Kos pembersihan & baik pulih infrastruktur."], scheme: ["(a) Proses banjir [2m]", "(b) Hubungan penyakit [2m]", "(c) Kos PBT [2m]"] },
+        { n: 13, d: "Sederhana", s: "13.3", t: "Kesan Minyak Masak ke Longkang", z: "废油倒入排水沟的影响", stim: "Sesetengah penduduk menuang minyak masak terpakai ke dalam singki.", a: "Terangkan kesan minyak terhadap paip dan longkang.", b: "Jelaskan bagaimana ia menjejaskan hidupan akuatik di sungai.", c: "Cadangkan cara pelupusan minyak masak yang betul.", marks: 6, hints: ["Membeku & menyumbat saluran air.", "Membentuk lapisan yang menghalang oksigen.", "Mengumpul & menghantar ke pusat kitar semula biodiesel."], scheme: ["(a) Kesan paip [2m]", "(b) Kesan akuatik [2m]", "(c) Pelupusan betul [2m]"] },
+        { n: 14, d: "Sederhana", s: "13.4a", t: "Menerapkan 3R di Sekolah & Rumah", z: "在学校与家庭落实3R", stim: "Kantin sekolah menghasilkan banyak sisa makanan dan pembungkus.", a: "Cadangkan satu langkah Kurangkan (Reduce) di kantin.", b: "Cadangkan satu langkah Guna Semula (Reuse) di rumah.", c: "Terangkan bagaimana tong 3 warna membantu Kitar Semula.", marks: 6, hints: ["Menggunakan bekas makanan sendiri / elak polistirena.", "Menggunakan semula botol/balang atau mendermakan buku.", "Memudahkan proses pengasingan & pemulihan bahan."], scheme: ["(a) Reduce [2m]", "(b) Reuse [2m]", "(c) Recycle [2m]"] },
+        { n: 15, d: "Sederhana", s: "13.3", t: "Kesan Sosial & Pelancongan", z: "对社会与旅游业的影响", stim: "Kawasan pantai dipenuhi sampah plastik.", a: "Jelaskan dua kesan terhadap sektor pelancongan.", b: "Nyatakan satu kesan terhadap nelayan tempatan.", c: "Cadangkan satu program pembersihan komuniti.", marks: 6, hints: ["Pelancong berkurang & imej negara terjejas.", "Hasil tangkapan berkurangan / jaring rosak.", "Gotong-royong pantai bersama NGO dan penduduk."], scheme: ["(a) 2 kesan pelancongan [2m]", "(b) Kesan nelayan [2m]", "(c) Program komuniti [2m]"] },
+        { n: 16, d: "Sederhana", s: "13.4b", t: "Pengurusan Sisa di Kawasan Perumahan", z: "住宅区垃圾管理", stim: "Penduduk pangsapuri perlu mematuhi pengasingan sisa di punca.", a: "Jelaskan dua faedah mengasingkan sisa sebelum kutipan.", b: "Apakah cabaran yang sering dihadapi oleh penduduk?", c: "Bagaimana papan tanda dwibahasa membantu?", marks: 6, hints: ["Mengurangkan sisa ke tapak pelupusan & memudahkan kitar semula.", "Kurang ruang tong / kekeliruan kategori.", "Meningkatkan kefahaman & ketepatan pengasingan."], scheme: ["(a) 2 faedah [2m]", "(b) Cabaran [2m]", "(c) Peranan papan tanda [2m]"] },
+
+        { n: 17, d: "Tinggi / KBAT", s: "13.4b", t: "Menilai Loji Insinerator / WtE", z: "KBAT：评估焚化炉/垃圾发电", stim: "Sebuah bandar merancang membina loji WtE bagi mengurangkan tapak pelupusan.", a: "Analisis dua kelebihan utama loji WtE berbanding tapak pelupusan terbuka.", b: "Nyatakan dua kebimbangan penduduk setempat terhadap pembinaannya.", c: "Nilaikan syarat penting agar loji ini diterima masyarakat.", marks: 8, hints: ["Mengurangkan isipadu sisa & menjana elektrik.", "Asap/pencemaran udara & nilai hartanah.", "Penapisan pelepasan ketat, pemantauan telus & dialog awam."], scheme: ["(a) 2 kelebihan [3m]", "(b) 2 kebimbangan [3m]", "(c) Syarat penerimaan [2m]"] },
+        { n: 18, d: "Tinggi / KBAT", s: "13.4b", t: "Keberkesanan Akta 672 & Kompaun", z: "KBAT：评估672号法令与罚款成效", stim: "Walaupun denda disediakan, pembuangan sampah haram masih berlaku.", a: "Jelaskan mengapa penguatkuasaan sahaja tidak mencukupi.", b: "Cadangkan dua langkah sokongan untuk mengubah sikap penduduk.", c: "Nilaikan peranan teknologi pemantauan (CCTV) di kawasan panas.", marks: 8, hints: ["Memerlukan kesedaran dalaman & kemudahan tong mencukupi.", "Pendidikan berterusan, insentif kitar semula & gotong-royong.", "Sangat berkesan sebagai pencegahan jika disertai tindakan tegas."], scheme: ["(a) Analisis [3m]", "(b) 2 langkah [3m]", "(c) Penilaian CCTV [2m]"] },
+        { n: 19, d: "Tinggi / KBAT", s: "13.2", t: "Ekonomi Kitaran (Circular Economy)", z: "KBAT：循环经济与减废", stim: "Sisa makanan dan minyak masak kini bernilai ekonomi.", a: "Terangkan bagaimana sisa domestik boleh ditukar menjadi sumber pendapatan.", b: "Cadangkan satu projek keusahawanan murid berasaskan 3R.", c: "Ramalkan kesan jangka panjang jika semua isi rumah mengamalkan sifar sisa.", marks: 8, hints: ["Kompos, biodiesel, kraf tangan kitar semula.", "Jualan produk kitar semula / kompos koperasi sekolah.", "Penjimatan tanah, pengurangan emisi & kelestarian alam."], scheme: ["(a) Nilai ekonomi [3m]", "(b) Projek murid [3m]", "(c) Ramalan [2m]"] },
+        { n: 20, d: "Tinggi / KBAT", s: "13.3", t: "Pelan Bandar Bebas Sampah", z: "KBAT：无垃圾城市规划", stim: "Bandar pesat menghadapi tekanan banjir kilat dan sisa domestik.", a: "Rancang dua strategi pengurusan sisa bersepadu untuk kawasan perumahan.", b: "Jelaskan bagaimana kerjasama sekolah, PBT dan NGO mempercepat perubahan.", c: "Nilaikan impak kempen Hari Tanpa Beg Plastik terhadap gaya hidup.", marks: 8, hints: ["Pengasingan di punca + pusat kompos komuniti.", "Penyelarasan sumber, latihan & jangkauan luas.", "Membentuk tabiat baharu walau perlu alternatif mesra alam."], scheme: ["(a) 2 strategi [3m]", "(b) Kerjasama [3m]", "(c) Penilaian kempen [2m]"] }
+      ];
+
+      const wasteSorted = {};
+      let wasteFeedback = "Pilih tong kitar semula atau kategori bagi setiap item di bawah.";
+      let activeHabits = { bag: true, compost: false, oil: false, sort: false, no_poly: false };
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let kbatIndex = 0;
+      const kbatHintStep = {};
+      const kbatSchemeOpen = {};
+
+      function updateHUD() {
+        document.getElementById("streak-pill").innerHTML = `🔥 ${state.streak} Hari <span class="zh" style="color:#fef08a;">连续天数</span>`;
+        document.getElementById("score-pill").innerHTML = `⭐ ${state.score} Mata <span class="zh" style="color:#fef08a;">分数</span>`;
+        document.getElementById("tab-btn-kesilapan").innerHTML = `📕 Buku Kesilapan <span class="zh">错题本</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        for (const b of BADGES) {
+          if (b.req() && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id);
+        }
+        saveState();
+      }
+
+      function recordMistake(id, prompt, correctAns) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === id)) {
+          state.mistakes.unshift({ id, prompt, correctAns });
+          saveState();
+        }
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+        if (name === "kesilapan") renderKesilapan();
+        if (name === "pelekat") renderPelekat();
+        if (name === "tetapan") renderTetapan();
+      }
+
+      function renderRingkasan() {
+        let landRed = 0, leachRed = 0, floodRed = 0;
+        for (const h of ECO_HABITS) {
+          if (activeHabits[h.id]) {
+            landRed += h.land;
+            leachRed += h.leach;
+            floodRed += h.flood;
+          }
+        }
+        landRed = Math.min(85, landRed);
+        leachRed = Math.min(85, leachRed);
+        floodRed = Math.min(80, floodRed);
+        const sortedCount = Object.values(wasteSorted).filter((x) => x.ok).length;
+
+        document.getElementById("panel-ringkasan").innerHTML = `
+          <div class="card">
+            <h2>13.1 Jenis-jenis Sisa Domestik <span class="zh">生活垃圾的类型</span></h2>
+            <p><strong>Definisi:</strong> Bahan buangan yang terhasil daripada kawasan perumahan dan aktiviti harian isi rumah.</p>
+            <table>
+              <thead><tr><th>Kategori <span class="zh">类别</span></th><th>Tempoh Reput <span class="zh">降解时间</span></th><th>Contoh <span class="zh">例子</span></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Bahan Organik / Terbiodegradasi</strong> <span class="zh">有机垃圾</span></td><td>Singkat (minggu – beberapa bulan)</td><td>Sisa makanan, kulit buah, sayur-sayuran, daun kering, kertas.</td></tr>
+                <tr><td><strong>Bahan Bukan Organik</strong> <span class="zh">无机垃圾</span></td><td>Sangat lama (ratusan tahun / tidak reput)</td><td>Plastik, polistirena, kaca, tin aluminium, besi, e-waste.</td></tr>
+              </tbody>
+            </table>
+            <div class="svg-container">${decomposeSVG()}</div>
+          </div>
+
+          <div class="card">
+            <h2>13.2 Sisa-sisa Domestik di Malaysia <span class="zh">马来西亚的生活垃圾</span></h2>
+            <p>Penjanaan sisa domestik di bandar lebih tinggi berbanding luar bandar akibat pertambahan penduduk, perubahan gaya hidup, dan penggunaan pembungkus plastik/polistirena pakai buang.</p>
+            <div class="widget-box">
+              <h3>Widget 1: Simulator Pengasingan Tong Kitar Semula &amp; Jenis Sisa <span class="zh">垃圾分类与三色回收桶模拟器</span></h3>
+              <p style="margin:4px 0;">Ketepatan: <strong>${sortedCount} / ${WASTE_ITEMS.length}</strong> item</p>
+              <div class="feedback" id="waste-feedback">${wasteFeedback}</div>
+              <div class="grid-2">
+                ${WASTE_ITEMS.map((w) => {
+                  const st = wasteSorted[w.id];
+                  return `<div class="waste-card">
+                    <div class="row-flex">
+                      <strong>${w.name} <span class="zh">(${w.zh})</span></strong>
+                      <span class="tag">${w.rot}</span>
+                    </div>
+                    <div class="bin-row">
+                      <button class="bin-btn bin-blue" data-wid="${w.id}" data-pick="Tong Biru">Tong Biru 蓝桶</button>
+                      <button class="bin-btn bin-brown" data-wid="${w.id}" data-pick="Tong Coklat">Tong Coklat 棕桶</button>
+                      <button class="bin-btn bin-orange" data-wid="${w.id}" data-pick="Tong Jingga">Tong Jingga 橙桶</button>
+                      <button class="bin-btn bin-org" data-wid="${w.id}" data-pick="Kompos">Kompos 堆肥</button>
+                      <button class="bin-btn bin-nonorg" data-wid="${w.id}" data-pick="Biodiesel">Biodiesel 生物油</button>
+                    </div>
+                    ${st ? `<div style="margin-top:6px; font-size:12.5px; color:${st.ok ? "var(--success)" : "var(--danger)"};"><strong>${st.ok ? "✓ Tepat" : "✕ Cuba lagi"}</strong> (${st.pick} • ${w.kind})</div>` : ""}
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>13.3 Kesan-kesan Pembuangan Sisa Domestik <span class="zh">乱丢生活垃圾的影响</span></h2>
+            <ul>
+              <li><strong>Pencemaran Alam Sekitar</strong> <span class="zh">环境污染</span>: pencemaran air, udara (pembakaran terbuka &amp; gas metana), bau &amp; tanih (leachate).</li>
+              <li><strong>Wabak Penyakit</strong> <span class="zh">传染病爆发</span>: nyamuk Aedes (demam denggi), tikus (leptospirosis), lalat (taun).</li>
+              <li><strong>Banjir Kilat</strong> <span class="zh">突发水灾</span>: longkang &amp; sungai tersumbat sisa pepejal.</li>
+              <li><strong>Peningkatan Kos Penyelenggaraan</strong> <span class="zh">维护成本增加</span>: beban PBT mengutip sampah &amp; membaiki saliran.</li>
+              <li><strong>Menjejaskan Imej Negara &amp; Pelancongan</strong> <span class="zh">损害国家形象与旅游业</span>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>13.4 Langkah Mengurangkan Kesan Pembuangan Sisa Domestik <span class="zh">减少生活垃圾影响的措施</span></h2>
+            <p><strong>3R:</strong> Kurangkan (Reduce), Guna Semula (Reuse), Kitar Semula (Recycle) • <strong>Teknologi:</strong> Loji Insinerator / WtE &amp; baja kompos • <strong>Undang-undang:</strong> Akta 672 &amp; pengasingan di punca • <strong>Pendidikan &amp; Kempen</strong>.</p>
+            <div class="widget-box">
+              <h3>Widget 2: Simulator Tindakan 3R &amp; Pengurusan Sisa Isi Rumah <span class="zh">家庭减废与3R行动模拟器</span></h3>
+              <div class="pill-row">
+                ${ECO_HABITS.map((h) => `<button class="chip ${activeHabits[h.id] ? "active" : ""}" data-habit="${h.id}">${h.label}</button>`).join("")}
+              </div>
+              <div class="grid-3">
+                <div class="metric-card"><div class="metric-val">-${landRed}%</div><div>Sisa ke Tapak Pelupusan <span class="zh">填埋减量</span></div></div>
+                <div class="metric-card"><div class="metric-val">-${leachRed}%</div><div>Risiko Leachate &amp; Bau <span class="zh">渗滤液风险</span></div></div>
+                <div class="metric-card"><div class="metric-val">-${floodRed}%</div><div>Risiko Banjir Kilat <span class="zh">内涝风险</span></div></div>
+              </div>
+              <div class="svg-container">
+                <svg viewBox="0 0 480 95" width="480" height="90">
+                  <rect x="0" y="0" width="480" height="95" rx="10" fill="#f1f5f9"/>
+                  <text x="14" y="28" font-size="11.5" font-weight="700">Tapak Pelupusan</text>
+                  <rect x="135" y="16" width="${Math.max(20, 320 - landRed * 3)}" height="16" rx="4" fill="#16a34a"/>
+                  <text x="14" y="54" font-size="11.5" font-weight="700">Leachate / Bau</text>
+                  <rect x="135" y="42" width="${Math.max(20, 320 - leachRed * 3)}" height="16" rx="4" fill="#0284c7"/>
+                  <text x="14" y="80" font-size="11.5" font-weight="700">Banjir Kilat</text>
+                  <rect x="135" y="68" width="${Math.max(20, 320 - floodRed * 3)}" height="16" rx="4" fill="#ea580c"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKuiz() {
+        const filters = [
+          ["ALL", "Semua (40)"],
+          ["13.1", "13.1 Jenis Sisa Domestik"],
+          ["13.2", "13.2 Sisa di Malaysia"],
+          ["13.3", "13.3 Kesan Pembuangan Sisa"],
+          ["13.4a", "13.4a Amalan 3R & Tong"],
+          ["13.4b", "13.4b Teknologi & Undang-undang"]
+        ];
+        const q = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const res = state.quizResults[q.id];
+        let body = "";
+
+        if (q.type === "classify") {
+          body = `<div class="classify-grid">
+            ${q.items.map((it, idx) => `
+              <div class="classify-item">
+                <strong>${it.label}</strong>
+                <select data-classify-idx="${idx}">
+                  <option value="">-- Pilih --</option>
+                  ${q.cats.map((c) => `<option value="${c}" ${res && res.picks && res.picks[idx] === c ? "selected" : ""}>${c}</option>`).join("")}
+                </select>
+              </div>`).join("")}
+          </div>
+          <button class="btn primary" id="btn-check-classify" style="margin-top:10px;">Semak Jawapan <span class="zh">检查答案</span></button>`;
+        } else {
+          body = q.opts.map((opt, idx) => {
+            let cls = "opt-btn";
+            if (res) {
+              if (idx === q.ans) cls += " correct";
+              else if (idx === res.choice && !res.correct) cls += " wrong";
+            }
+            return `<button class="${cls}" data-qopt="${idx}">${opt}</button>`;
+          }).join("");
+        }
+
+        document.getElementById("panel-kuiz").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mod Kuiz <span class="zh">测验</span> — Soalan ${quizCursor + 1} daripada ${quizQueue.length}</h2>
+              <button class="btn blue" id="btn-rand-5">Mula Sesi Rawak 5 Soalan <span class="zh">随机5题</span></button>
+            </div>
+            <div class="pill-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-box">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">${q.id} • ${q.type.toUpperCase()} • Topik ${q.sub}</div>
+              <h3>${q.q} <span class="zh">(${q.zh})</span></h3>
+              ${body}
+              ${res ? `<div class="feedback ${res.correct ? "ok" : "err"}"><strong>${res.correct ? "✅ Betul! (+5 mata)" : "❌ Kurang tepat"}</strong> — ${q.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:14px;">
+                <button class="btn" id="btn-q-prev" ${quizCursor === 0 ? "disabled" : ""}>← Sebelumnya</button>
+                <button class="btn primary" id="btn-q-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Seterusnya →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKbat() {
+        const k = KBAT_BANK[kbatIndex];
+        const hLevel = kbatHintStep[k.n] || 0;
+        const showScheme = Boolean(kbatSchemeOpen[k.n]);
+        const done = state.completedKbat.includes(k.n);
+        const tagCls = k.d.includes("Tinggi") ? "high" : k.d.includes("Sederhana") ? "mid" : "";
+
+        document.getElementById("panel-kbat").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Soalan Subjektif / KBAT <span class="zh">应用题</span> — ${k.n} / 20</h2>
+              <select id="kbat-select">
+                ${KBAT_BANK.map((x, i) => `<option value="${i}" ${i === kbatIndex ? "selected" : ""}>#${x.n}: ${x.t} (${x.d})</option>`).join("")}
+              </select>
+            </div>
+            <p><span class="tag ${tagCls}">${k.d}</span> <span class="tag">${k.s}</span> <strong>${k.marks} Markah</strong></p>
+            <h3>${k.t} <span class="zh">(${k.z})</span></h3>
+            <p class="info-box">${k.stim}</p>
+            <div class="svg-container">${decomposeSVG()}</div>
+            <div class="subq"><strong>(a)</strong> ${k.a}</div>
+            <div class="subq"><strong>(b)</strong> ${k.b}</div>
+            <div class="subq"><strong>(c)</strong> ${k.c}</div>
+            <div class="pill-row" style="margin-top:12px;">
+              <button class="btn primary" id="btn-kbat-hint" ${hLevel >= k.hints.length ? "disabled" : ""}>Tunjuk Pembayang Seterusnya (+1 Langkah <span class="zh">下一步提示</span> ${hLevel}/${k.hints.length})</button>
+              <button class="btn" id="btn-kbat-reset-hint">Set Semula Pembayang</button>
+              <button class="btn blue" id="btn-kbat-scheme">Skema Pemarkahan <span class="zh">评分标准</span></button>
+              <button class="btn" id="btn-kbat-done">${done ? "✅ Selesai" : "Tandakan Selesai (+10 mata)"}</button>
+            </div>
+            ${hLevel > 0 ? k.hints.slice(0, hLevel).map((h, i) => `<div class="hint-item"><strong>Langkah ${i + 1}:</strong> ${h}</div>`).join("") : ""}
+            ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan <span class="zh">评分标准</span>:</strong><ul>${k.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderKesilapan() {
+        document.getElementById("panel-kesilapan").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Buku Kesilapan <span class="zh">错题本</span></h2>
+              <button class="btn danger sm" id="btn-clear-mistakes">Padam Semua <span class="zh">清空错题</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? `<p class="info-box">Syabas! Tiada soalan salah direkodkan buat masa ini.</p>`
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><span style="color:var(--primary-dark);"><strong>Jawapan tepat:</strong> ${m.correctAns}</span></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderPelekat() {
+        checkBadges();
+        document.getElementById("panel-pelekat").innerHTML = `
+          <div class="card">
+            <h2>Pelekat &amp; Pencapaian <span class="zh">贴纸</span></h2>
+            <p>Hari berturut-turut: <strong>${state.streak} hari</strong> • Soalan KBAT Selesai: <strong>${state.completedKbat.length} / 20</strong> • Jumlah Mata: <strong>${state.score}</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "unlocked" : "locked"}">
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="${ok ? "#15803d" : "#94a3b8"}"/><text x="23" y="29" text-anchor="middle" font-size="20" fill="#fff">${ok ? "★" : "🔒"}</text></svg>
+                  <div style="margin-top:6px;"><strong>${b.name}</strong><br/><span class="zh">${b.zh}</span></div>
+                  <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTetapan() {
+        document.getElementById("panel-tetapan").innerHTML = `
+          <div class="card">
+            <h2>Tetapan <span class="zh">设置</span></h2>
+            <div class="toggle-row">
+              <div><strong>Papar Terjemahan 华语 [中文]</strong><br/><span style="font-size:13px; color:var(--muted);">Tunjukkan istilah dwibahasa dan pembayang.</span></div>
+              <input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong></div>
+              <input type="checkbox" id="opt-auto-err" ${state.autoSaveMistakes ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Saiz Teks Besar <span class="zh">大字体</span></strong></div>
+              <input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} />
+            </div>
+            <div style="margin-top:18px;">
+              <button class="btn danger" id="btn-open-reset">Set Semula Semua Kemajuan <span class="zh">重置进度</span></button>
+            </div>
+          </div>
+        `;
+      }
+
+      function init() {
+        updateHUD();
+        renderRingkasan();
+        renderKuiz();
+        renderKbat();
+        renderKesilapan();
+        renderPelekat();
+        renderTetapan();
+
+        document.getElementById("nav-tabs").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "kbat-select") { kbatIndex = Number(e.target.value); renderKbat(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHUD(); }
+          if (e.target.id === "opt-auto-err") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHUD(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          const wBtn = e.target.closest("[data-wid]");
+          if (wBtn) {
+            const item = WASTE_ITEMS.find((x) => x.id === wBtn.dataset.wid);
+            const pick = wBtn.dataset.pick;
+            const ok = item && item.bin === pick;
+            wasteSorted[item.id] = { pick, ok };
+            if (ok) { state.score += 2; saveState(); checkBadges(); updateHUD(); }
+            wasteFeedback = ok
+              ? `✅ Betul! <strong>${item.name}</strong> masuk ke <strong>${item.bin}</strong> (${item.kind}, tempoh reput: ${item.rot}).`
+              : `❌ Kurang tepat untuk <strong>${item.name}</strong>. Kategori yang sesuai ialah <strong>${item.bin}</strong>.`;
+            renderRingkasan();
+            return;
+          }
+          const hBtn = e.target.closest("[data-habit]");
+          if (hBtn) {
+            const k = hBtn.dataset.habit;
+            activeHabits[k] = !activeHabits[k];
+            renderRingkasan();
+            return;
+          }
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.sub === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-rand-5") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-qopt]");
+          if (qOpt) {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.qopt);
+            const correct = choice === q.ans;
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.opts[q.ans]);
+            state.quizResults[q.id] = { choice, correct };
+            saveState(); checkBadges(); updateHUD(); renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-check-classify") {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const selects = Array.from(document.querySelectorAll("[data-classify-idx]"));
+            const picks = selects.map((s) => s.value);
+            const correct = picks.every((p, i) => p === q.items[i].ans);
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.items.map((x) => `${x.label}: ${x.ans}`).join(", "));
+            state.quizResults[q.id] = { picks, correct };
+            saveState(); checkBadges(); updateHUD(); renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-q-prev" && quizCursor > 0) { quizCursor -= 1; renderKuiz(); }
+          if (e.target.id === "btn-q-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderKuiz(); }
+
+          if (e.target.id === "btn-kbat-hint") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatHintStep[k.n] = Math.min(k.hints.length, (kbatHintStep[k.n] || 0) + 1);
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-reset-hint") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatHintStep[k.n] = 0;
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-scheme") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatSchemeOpen[k.n] = !kbatSchemeOpen[k.n];
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-done") {
+            const k = KBAT_BANK[kbatIndex];
+            if (!state.completedKbat.includes(k.n)) {
+              state.completedKbat.push(k.n);
+              state.score += 10;
+              saveState(); checkBadges(); updateHUD();
+            }
+            renderKbat();
+          }
+          if (e.target.id === "btn-clear-mistakes") {
+            state.mistakes = [];
+            saveState(); updateHUD(); renderKesilapan();
+          }
+          if (e.target.id === "btn-open-reset") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "btn-cancel-reset") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "btn-confirm-reset") {
+            state = defaultState();
+            saveState();
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHUD(); renderRingkasan(); renderKuiz(); renderKbat(); renderKesilapan(); renderPelekat(); renderTetapan();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>'''
+
+filename = "Geografi_T1_Bab13_Sisa_Domestik.html"
+with open(filename, "w", encoding="utf-8") as f:
+    f.write(html_content)
+print(f"Generated {filename} ({len(html_content)} bytes)")

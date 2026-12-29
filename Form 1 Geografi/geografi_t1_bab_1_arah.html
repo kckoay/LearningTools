@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bab 1: Arah (方向) • Geografi Tingkatan 1 KSSM</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --primary-soft: #f0fdfa;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --bg: #f4f7f6;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --radius: 14px;
+    --shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+    --font-base: 16px;
+  }
+  body.text-large { --font-base: 18.5px; }
+  body.hide-zh .zh { display: none !important; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: var(--font-base);
+    line-height: 1.55;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 40px;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+    color: #fff;
+    padding: 14px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.14);
+  }
+  .header-top {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.92;
+  }
+  .stats-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(4px);
+  }
+  /* 6-Tab Nav */
+  .nav-tabs {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.88);
+    padding: 10px 13px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 10px 10px 0 0;
+    white-space: nowrap;
+    transition: background 0.18s, color 0.18s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--primary-dark);
+  }
+  .tab-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 99px;
+    margin-left: 4px;
+  }
+  /* Main Container */
+  main {
+    max-width: 1020px;
+    margin: 18px auto 0;
+    padding: 0 14px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .card h3 {
+    margin: 14px 0 6px;
+    font-size: 1.03rem;
+    color: #0f172a;
+  }
+  .zh {
+    color: #0f766e;
+    font-weight: 500;
+  }
+  .zh-tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.85em;
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+  .note-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (max-width: 760px) {
+    .note-grid { grid-template-columns: 1fr; }
+  }
+  .key-box {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .warn-box {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .svg-wrap {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #b45309; }
+  .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-soft); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 8px; }
+  /* Pills & Filters */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .pill {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  /* Widgets */
+  .widget-box {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    border: 2px solid #99f6e4;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .widget-title {
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  select, input[type="number"], input[type="text"] {
+    font-size: 0.95rem;
+    padding: 8px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .readout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .readout-item {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .readout-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+  .readout-val { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+  /* Quiz Options */
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .badge-teal { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-amber { background: var(--accent-light); color: #92400e; }
+  .badge-red { background: var(--danger-light); color: #991b1b; }
+  .badge-green { background: var(--success-light); color: #166534; }
+  .options-list { display: grid; gap: 9px; margin: 14px 0; }
+  .opt-btn {
+    text-align: left;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: all 0.14s;
+    color: var(--text);
+    width: 100%;
+    font-family: inherit;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 700; }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #14532d; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+  .opt-key {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+  .opt-btn.correct .opt-key { background: var(--success); color: #fff; }
+  .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; }
+  .feedback-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+  }
+  .feedback-ok { background: var(--success-light); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--danger-light); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .hint-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 13px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: #1e3a8a;
+  }
+  /* Matching & Sequencing */
+  .match-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    margin-bottom: 8px;
+  }
+  .seq-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .seq-btns { display: flex; gap: 4px; }
+  .seq-btns button {
+    border: 1px solid #94a3b8;
+    background: #fff;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  /* Subjective / KBAT */
+  .subq-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .subq-box textarea {
+    width: 100%;
+    min-height: 62px;
+    margin-top: 7px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.93rem;
+    resize: vertical;
+  }
+  .scheme-box {
+    background: #fefce8;
+    border: 1.5px solid #fde047;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0d9488, #14b8a6);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  /* Badges Grid */
+  .badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 14px;
+  }
+  .badge-card {
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    transition: transform 0.15s;
+  }
+  .badge-card.unlocked {
+    border-color: #14b8a6;
+    background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%);
+  }
+  .badge-card.locked { opacity: 0.52; filter: grayscale(0.85); }
+  /* Toggle Switch */
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 99px;
+    transition: 0.2s;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(22px); }
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    text-align: center;
+  }
+  .table-compact {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+  .table-compact th, .table-compact td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 10px;
+    text-align: center;
+  }
+  .table-compact th { background: var(--primary-soft); color: var(--primary-dark); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>Bab 1: Arah <span class="zh">(方向)</span></h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa <span class="zh">双语互动复习</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill" title="Streak Harian">🔥 <span id="hdr-streak">0</span> <span class="zh">连续天数</span></div>
+      <div class="stat-pill" title="Skor Keseluruhan">⭐ <span id="hdr-score">0</span> <span class="zh">分数</span></div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Navigasi Utama">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh">(错题本)</span> <span class="tab-badge" id="mistake-count">0</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat & Pencapaian <span class="zh">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: RINGKASAN ==================== -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <!-- 1.1 -->
+    <div class="card">
+      <h2>1.1 Arah Mata Angin <span class="zh">(八个方位)</span></h2>
+      <div class="note-grid">
+        <div>
+          <p><strong>Arah</strong> ialah hala tuju sesuatu tempat dari suatu tempat yang lain. <span class="zh">(方向是指某地点相对于另一地点的方位。)</span></p>
+          <h3>Empat Arah Mata Angin Utama <span class="zh">(四个主要方位)</span></h3>
+          <ul>
+            <li><strong>Utara (U)</strong> — 0° / 360° <span class="zh-tag zh">北</span></li>
+            <li><strong>Timur (T)</strong> — 90° <span class="zh-tag zh">东</span></li>
+            <li><strong>Selatan (S)</strong> — 180° <span class="zh-tag zh">南</span></li>
+            <li><strong>Barat (B)</strong> — 270° <span class="zh-tag zh">西</span></li>
+          </ul>
+          <h3>Empat Arah Mata Angin Perantaraan <span class="zh">(四个中间方位)</span></h3>
+          <ul>
+            <li><strong>Timur Laut (TL)</strong> — 45° <span class="zh-tag zh">东北</span></li>
+            <li><strong>Tenggara (TG)</strong> — 135° <span class="zh-tag zh">东南</span></li>
+            <li><strong>Barat Daya (BD)</strong> — 225° <span class="zh-tag zh">西南</span></li>
+            <li><strong>Barat Laut (BL)</strong> — 315° <span class="zh-tag zh">西北</span></li>
+          </ul>
+          <div class="key-box">
+            <strong>Menentukan Arah Relatif dari Titik Rujukan <span class="zh">(从参考点判断相对方向)</span>:</strong><br>
+            Apabila soalan bertanya <em>“Apakah arah B <strong>dari A</strong>?”</em>, lukis garisan silang arah mata angin pada <strong>A (titik rujukan / 参考点)</strong> terlebih dahulu, kemudian baca arah ke B.
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 280 280" width="260" aria-label="Lapan Arah Mata Angin">
+            <circle cx="140" cy="140" r="108" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,4"/>
+            <circle cx="140" cy="140" r="78" fill="none" stroke="#99f6e4" stroke-width="1.5"/>
+            <!-- Diagonal lines -->
+            <line x1="65" y1="65" x2="215" y2="215" stroke="#0d9488" stroke-width="2"/>
+            <line x1="215" y1="65" x2="65" y2="215" stroke="#0d9488" stroke-width="2"/>
+            <!-- Intercardinal points -->
+            <polygon points="140,140 198,82 152,140" fill="#5eead4"/>
+            <polygon points="140,140 198,198 140,152" fill="#5eead4"/>
+            <polygon points="140,140 82,198 128,140" fill="#5eead4"/>
+            <polygon points="140,140 82,82 140,128" fill="#5eead4"/>
+            <!-- Cardinal star -->
+            <polygon points="140,36 154,140 140,140" fill="#0f766e"/>
+            <polygon points="140,36 126,140 140,140" fill="#14b8a6"/>
+            <polygon points="140,244 154,140 140,140" fill="#0f766e"/>
+            <polygon points="140,244 126,140 140,140" fill="#14b8a6"/>
+            <polygon points="244,140 140,126 140,140" fill="#0f766e"/>
+            <polygon points="244,140 140,154 140,140" fill="#14b8a6"/>
+            <polygon points="36,140 140,126 140,140" fill="#0f766e"/>
+            <polygon points="36,140 140,154 140,140" fill="#14b8a6"/>
+            <circle cx="140" cy="140" r="8" fill="#d97706" stroke="#fff" stroke-width="2"/>
+            <!-- Labels -->
+            <text x="140" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">U (0°/360°)</text>
+            <text x="140" y="269" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">S (180°)</text>
+            <text x="262" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">T</text>
+            <text x="262" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">90°</text>
+            <text x="18" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">B</text>
+            <text x="18" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">270°</text>
+            <text x="220" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">TL (45°)</text>
+            <text x="224" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">TG (135°)</text>
+            <text x="56" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">BD (225°)</text>
+            <text x="56" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">BL (315°)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.2 -->
+    <div class="card">
+      <h2>1.2 Cara Menentukan Arah Menggunakan Matahari <span class="zh">(利用太阳辨别方向)</span></h2>
+      <div class="note-grid">
+        <div>
+          <p>Bumi berputar pada paksinya dari <strong>Barat ke Timur</strong> <span class="zh">(地球自西向东自转)</span>. Oleh itu, matahari terbit di sebelah <strong>Timur (东)</strong> dan terbenam di sebelah <strong>Barat (西)</strong>.</p>
+          <ol>
+            <li>Berdiri menghadap ke arah matahari terbit pada waktu pagi. <span class="zh">(早晨面向太阳升起的方向站立。)</span></li>
+            <li><strong>Hadapan anda</strong> ialah <strong>Timur (东)</strong>.</li>
+            <li><strong>Belakang anda</strong> ialah <strong>Barat (西)</strong>.</li>
+            <li>Depangkan tangan: <strong>Tangan kiri</strong> menunjukkan <strong>Utara (北)</strong>, manakala <strong>tangan kanan</strong> menunjukkan <strong>Selatan (南)</strong>.</li>
+          </ol>
+          <div class="warn-box">
+            <strong>Tip Pantas <span class="zh">(小贴士)</span>:</strong> Pada waktu petang, jika menghadap matahari terbenam (Barat), tangan kiri menunjukkan <strong>Selatan (南)</strong> dan tangan kanan menunjukkan <strong>Utara (北)</strong>.
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 280 210" width="270" aria-label="Menentukan arah menggunakan matahari">
+            <!-- Ground -->
+            <rect x="0" y="155" width="280" height="55" fill="#ecfdf5"/>
+            <line x1="0" y1="155" x2="280" y2="155" stroke="#10b981" stroke-width="2"/>
+            <!-- Rising sun on right (Timur) -->
+            <circle cx="240" cy="115" r="24" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
+              <line x1="240" y1="78" x2="240" y2="86"/>
+              <line x1="205" y1="115" x2="213" y2="115"/>
+              <line x1="214" y1="90" x2="220" y2="96"/>
+              <line x1="266" y1="90" x2="260" y2="96"/>
+            </g>
+            <text x="235" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Hadapan: TIMUR</text>
+            <text x="235" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">(东 / 太阳升起)</text>
+            <!-- Student -->
+            <circle cx="130" cy="84" r="16" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <line x1="130" y1="100" x2="130" y2="136" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+            <!-- Arms spread -->
+            <line x1="88" y1="110" x2="172" y2="110" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+            <!-- Legs -->
+            <line x1="130" y1="136" x2="118" y2="162" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="130" y1="136" x2="142" y2="162" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <!-- Facing arrow -->
+            <line x1="150" y1="84" x2="195" y2="98" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>
+            <!-- Labels -->
+            <text x="130" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Tangan Kiri → UTARA (北)</text>
+            <text x="130" y="49" text-anchor="middle" font-size="10" fill="#475569">↑</text>
+            <text x="42" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Belakang</text>
+            <text x="42" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">BARAT (西)</text>
+            <text x="115" y="198" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Tangan Kanan → SELATAN (南)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.3 + Interactive Widget 1 -->
+    <div class="card">
+      <h2>1.3 Kompas Magnetik <span class="zh">(利用指南针辨别方向)</span></h2>
+      <div class="key-box">
+        <strong>Bahagian Kompas Magnetik <span class="zh">(指南针的构造)</span>:</strong>
+        <ul>
+          <li><strong>Perumah <span class="zh">(表壳)</span></strong> — Melindungi bahagian dalam kompas.</li>
+          <li><strong>Permukaan Kompas / Dail <span class="zh">(刻度盘)</span></strong> — Memaparkan 8 arah mata angin dan bacaan darjah (0°–360°).</li>
+          <li><strong>Jarum Kompas <span class="zh">(磁针)</span></strong> — Sentiasa menunjuk ke arah <strong>Utara magnetik bumi</strong>.</li>
+        </ul>
+      </div>
+      <h3>4 Langkah Mengorientasikan Kompas <span class="zh">(使用指南针的4个步骤)</span></h3>
+      <ol>
+        <li>Berdiri menghadap objek yang ingin ditentukan arahnya. <span class="zh">(面向所要测量方位的物体站立。)</span></li>
+        <li>Letakkan kompas di atas permukaan yang rata. <span class="zh">(将指南针平放在平面上。)</span></li>
+        <li><strong>Jauhkan</strong> kompas daripada objek besi dan magnet seperti pagar besi, kereta, atau kunci untuk mengelakkan jarum terpesong. <span class="zh">(远离铁器与磁铁，以免磁针偏转。)</span></li>
+        <li>Pusingkan kompas perlahan-lahan sehingga jarum sejajar dengan huruf <strong>U (Utara)</strong>, kemudian baca arah objek tersebut. <span class="zh">(缓慢转动指南针使磁针对准北 U，再读取方向。)</span></li>
+      </ol>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-title">🧭 Widget Interaktif 1: Simulator Kompas &amp; Arah Peta <span class="zh">(指南针与地图方位模拟器)</span></div>
+        <div class="widget-controls">
+          <label for="w1-ref"><strong>Dari (Titik Rujukan <span class="zh">参考点</span>):</strong></label>
+          <select id="w1-ref">
+            <option value="sekolah">Sekolah (学校)</option>
+            <option value="masjid">Masjid (清真寺)</option>
+            <option value="pos">Pejabat Pos (邮局)</option>
+            <option value="klinik">Klinik (诊所)</option>
+            <option value="jambatan">Jambatan (桥梁)</option>
+          </select>
+          <span style="font-size:0.86rem; color:#475569;">Klik mana-mana tempat di peta <span class="zh">(点击地图上的地点作为目标)</span></span>
+        </div>
+        <div class="note-grid">
+          <div class="svg-wrap">
+            <svg id="w1-svg" viewBox="0 0 320 260" width="320"></svg>
+          </div>
+          <div>
+            <div class="svg-wrap" style="padding:8px;">
+              <svg id="w1-compass" viewBox="0 0 180 180" width="160"></svg>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-item">
+                <div class="readout-label">Sasaran <span class="zh">目标地点</span></div>
+                <div class="readout-val" id="w1-target-name">Masjid</div>
+              </div>
+              <div class="readout-item">
+                <div class="readout-label">Arah Mata Angin <span class="zh">方位</span></div>
+                <div class="readout-val" id="w1-dir-text">Timur Laut (东北)</div>
+              </div>
+              <div class="readout-item">
+                <div class="readout-label">Sudut Darjah <span class="zh">度数</span></div>
+                <div class="readout-val" id="w1-deg-text">45°</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.4 + Interactive Widget 2 -->
+    <div class="card">
+      <h2>1.4 Bearing Sudutan <span class="zh">(方位角)</span></h2>
+      <p><strong>Bearing sudutan</strong> ialah arah sesuatu objek atau tempat dari titik rujukan yang diukur dalam unit <strong>darjah (°)</strong>. Ia sentiasa diukur dari arah <strong>Utara (0°) mengikut pusingan jam (顺时针)</strong> sehingga 360°.</p>
+      <div class="note-grid">
+        <div class="key-box">
+          <h3>Kes 1: Bearing 0° hingga 180° <span class="zh">(量角器放右侧)</span></h3>
+          <ol>
+            <li>Lukis garisan lurus menyambungkan titik rujukan dan sasaran.</li>
+            <li>Lukis garisan Utara–Selatan melalui titik rujukan.</li>
+            <li>Letakkan jangka sudut di <strong>sebelah kanan</strong>.</li>
+            <li>Baca ikut pusingan jam dari <strong>0° Utara</strong>.</li>
+          </ol>
+          <svg viewBox="0 0 210 150" width="200" style="display:block;margin:8px auto;">
+            <line x1="80" y1="15" x2="80" y2="135" stroke="#0f766e" stroke-width="2"/>
+            <path d="M 80 30 A 50 50 0 0 1 80 130 Z" fill="rgba(20,184,166,0.18)" stroke="#0d9488" stroke-width="1.5"/>
+            <line x1="80" y1="80" x2="145" y2="55" stroke="#d97706" stroke-width="2.5"/>
+            <path d="M 80 55 A 25 25 0 0 1 103 71" fill="none" stroke="#d97706" stroke-width="2"/>
+            <circle cx="80" cy="80" r="4" fill="#0f766e"/>
+            <circle cx="145" cy="55" r="4" fill="#d97706"/>
+            <text x="80" y="12" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">U (0°)</text>
+            <text x="80" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">S (180°)</text>
+            <text x="115" y="45" font-size="10" font-weight="800" fill="#b45309">68°</text>
+            <text x="152" y="58" font-size="10" font-weight="800" fill="#0f172a">B</text>
+            <text x="68" y="84" font-size="10" font-weight="800" fill="#0f172a">A</text>
+          </svg>
+        </div>
+        <div class="warn-box">
+          <h3>Kes 2: Bearing 181° hingga 360° <span class="zh">(量角器放左侧)</span></h3>
+          <ol>
+            <li>Letakkan jangka sudut di <strong>sebelah kiri</strong> titik rujukan.</li>
+            <li>Ukur sudut ikut pusingan jam dari <strong>Selatan (180°)</strong> ke garisan sasaran.</li>
+            <li><strong>Tambahkan 180°</strong> (contoh: 180° + 65° = <strong>245°</strong>).</li>
+            <li>Atau ukur lawan jam dari Utara dan tolak daripada 360°.</li>
+          </ol>
+          <svg viewBox="0 0 210 150" width="200" style="display:block;margin:8px auto;">
+            <line x1="120" y1="15" x2="120" y2="135" stroke="#0f766e" stroke-width="2"/>
+            <path d="M 120 30 A 50 50 0 0 0 120 130 Z" fill="rgba(217,119,6,0.16)" stroke="#d97706" stroke-width="1.5"/>
+            <line x1="120" y1="80" x2="62" y2="112" stroke="#d97706" stroke-width="2.5"/>
+            <path d="M 120 105 A 25 25 0 0 1 98 92" fill="none" stroke="#d97706" stroke-width="2"/>
+            <circle cx="120" cy="80" r="4" fill="#0f766e"/>
+            <circle cx="62" cy="112" r="4" fill="#d97706"/>
+            <text x="120" y="12" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">U (0°)</text>
+            <text x="120" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">S (180°)</text>
+            <text x="86" y="114" font-size="9.5" font-weight="800" fill="#b45309">+60°</text>
+            <text x="48" y="116" font-size="10" font-weight="800" fill="#0f172a">B</text>
+            <text x="131" y="84" font-size="10" font-weight="800" fill="#0f172a">A</text>
+            <text x="158" y="55" font-size="9.5" font-weight="800" fill="#0f766e">240°</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-title">📐 Widget Interaktif 2: Simulator Jangka Sudut Bearing Sudutan <span class="zh">(量角器方位角测量模拟器)</span></div>
+        <div class="widget-controls">
+          <button class="btn btn-sm btn-outline" onclick="setW2Angle(55)">Cabaran 55° (≤180°)</button>
+          <button class="btn btn-sm btn-outline" onclick="setW2Angle(130)">Cabaran 130° (≤180°)</button>
+          <button class="btn btn-sm btn-outline" onclick="setW2Angle(245)">Cabaran 245° (&gt;180°)</button>
+          <button class="btn btn-sm btn-outline" onclick="setW2Angle(310)">Cabaran 310° (&gt;180°)</button>
+          <button class="btn btn-sm btn-primary" id="w2-toggle-side">Kedudukan Jangka Sudut: Automatik</button>
+        </div>
+        <div class="note-grid">
+          <div class="svg-wrap">
+            <svg id="w2-svg" viewBox="0 0 280 280" width="270" style="touch-action:none; cursor:crosshair;"></svg>
+            <div style="font-size:0.8rem;color:#475569;margin-top:4px;">Seret titik merah pada bulatan <span class="zh">(拖动红点改变角度)</span></div>
+          </div>
+          <div>
+            <div class="readout-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="readout-item">
+                <div class="readout-label">Bearing Sebenar <span class="zh">实际方位角</span></div>
+                <div class="readout-val" id="w2-bearing">245°</div>
+              </div>
+              <div class="readout-item">
+                <div class="readout-label">Sisi Jangka Sudut <span class="zh">量角器位置</span></div>
+                <div class="readout-val" id="w2-side-label">Kiri (左侧)</div>
+              </div>
+            </div>
+            <div class="key-box" id="w2-calc" style="margin-top:12px;">
+              <strong>Pengiraan Langkah demi Langkah <span class="zh">(分步计算)</span>:</strong><br>
+              180° + 65° = <strong>245°</strong>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+              <input type="number" id="w2-guess" min="0" max="360" placeholder="Cuba teka (°)" style="width:130px;">
+              <button class="btn btn-sm btn-accent" id="w2-check-btn">Semak Bacaan <span class="zh">检查</span></button>
+            </div>
+            <div id="w2-feedback" style="margin-top:8px;font-weight:700;font-size:0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MOD KUIZ ==================== -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="q-meta">
+        <div>
+          <strong style="font-size:1.1rem;color:var(--primary-dark);">Mod Kuiz <span class="zh">(测验模式 — 40 题)</span></strong>
+        </div>
+        <button class="btn btn-sm btn-accent" id="btn-random-5">🎲 Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+      </div>
+      <div class="filter-bar" id="quiz-filters">
+        <button class="pill active" data-filter="all">Semua (40)</button>
+        <button class="pill" data-filter="1.1">1.1 Arah Mata Angin</button>
+        <button class="pill" data-filter="1.2">1.2 Menggunakan Matahari</button>
+        <button class="pill" data-filter="1.3">1.3 Kompas Magnetik</button>
+        <button class="pill" data-filter="1.4a">1.4a Bearing ≤ 180°</button>
+        <button class="pill" data-filter="1.4b">1.4b Bearing &gt; 180°</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;color:var(--text-muted);">
+        <span id="quiz-progress-text">Soalan 1 daripada 40</span>
+        <span id="quiz-session-score">Betul Sesi Ini: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: SOALAN SUBJEKTIF / KBAT ==================== -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <h2 style="border-bottom:none;padding-bottom:0;margin-bottom:8px;">Soalan Subjektif &amp; KBAT <span class="zh">(应用题 — 20 题)</span></h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">Mengikut nisbah KSSM 5:3:2 (10 Rendah, 6 Sederhana, 4 Tinggi/KBAT). Gunakan pembayang satu langkah demi satu langkah sebelum menyemak skema pemarkahan.</p>
+      <div class="filter-bar" id="subj-filters">
+        <button class="pill active" data-sfilter="all">Semua (20)</button>
+        <button class="pill" data-sfilter="Rendah">Rendah (10)</button>
+        <button class="pill" data-sfilter="Sederhana">Sederhana (6)</button>
+        <button class="pill" data-sfilter="Tinggi">Tinggi / KBAT (4)</button>
+      </div>
+      <div id="subj-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: BUKU KESILAPAN ==================== -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="q-meta">
+        <h2 style="margin:0;border:none;padding:0;">Buku Kesilapan <span class="zh">(错题本)</span></h2>
+        <button class="btn btn-sm btn-danger" id="btn-clear-mistakes">🗑 Padam Semua <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: PELEKAT & PENCAPAIAN ==================== -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh">(贴纸与成就)</span></h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">Lengkapkan latihan setiap hari untuk mengekalkan <strong>Streak (连续天数)</strong> dan membuka semua lencana geografi!</p>
+      <div class="badges-grid" id="badges-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: TETAPAN ==================== -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div>
+          <strong>Papar Terjemahan 华语 [中文]</strong><br>
+          <span style="font-size:0.85rem;color:var(--text-muted);">Tunjukkan atau sembunyikan terjemahan Bahasa Cina pada nota dan soalan.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="set-zh" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><br>
+          <span style="font-size:0.85rem;color:var(--text-muted);">Rekod soalan yang dijawab salah untuk ulang kaji semula.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="set-auto-mistake" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Saiz Teks <span class="zh">(字体大小)</span></strong><br>
+          <span style="font-size:0.85rem;color:var(--text-muted);">Pilih saiz tulisan yang paling selesa untuk telefon atau iPad.</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm btn-outline" id="btn-font-normal">Biasa</button>
+          <button class="btn btn-sm btn-outline" id="btn-font-large">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div>
+          <strong>Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></strong><br>
+          <span style="font-size:0.85rem;color:var(--text-muted);">Padam skor, streak, lencana, dan buku kesilapan daripada peranti ini.</span>
+        </div>
+        <button class="btn btn-sm btn-danger" id="btn-reset-all">Set Semula</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal">
+  <div class="modal-card">
+    <h3 style="margin-top:0;color:var(--danger);">Set Semula Semua Kemajuan?</h3>
+    <p style="font-size:0.93rem;color:var(--text-muted);">Tindakan ini akan memadam semua skor, streak, pelekat, dan buku kesilapan anda secara kekal. <span class="zh">（此操作无法撤销。）</span></p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
+      <button class="btn btn-outline" id="modal-cancel">Batal <span class="zh">取消</span></button>
+      <button class="btn btn-danger" id="modal-confirm">Ya, Padam <span class="zh">确认重置</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== STATE & STORAGE ====================
+const STORAGE_KEY = 'geo_t1_bab1_arah_v1';
+let state = {
+  score: 0,
+  streak: 1,
+  lastDate: new Date().toISOString().slice(0,10),
+  answeredIds: {},
+  correctCount: 0,
+  mistakes: [],
+  subjOpened: {},
+  settings: { showZh: true, autoMistake: true, textSize: 'normal' }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      state.settings = Object.assign({ showZh: true, autoMistake: true, textSize: 'normal' }, parsed.settings || {});
+    }
+    const today = new Date().toISOString().slice(0,10);
+    if (state.lastDate !== today) {
+      const prev = new Date(state.lastDate);
+      const curr = new Date(today);
+      const diffDays = Math.round((curr - prev) / 86400000);
+      state.streak = (diffDays === 1) ? (state.streak + 1) : 1;
+      state.lastDate = today;
+      saveState();
+    }
+  } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeader();
+}
+function updateHeader() {
+  document.getElementById('hdr-streak').textContent = state.streak;
+  document.getElementById('hdr-score').textContent = state.score;
+  document.getElementById('mistake-count').textContent = state.mistakes.length;
+  document.body.classList.toggle('hide-zh', !state.settings.showZh);
+  document.body.classList.toggle('text-large', state.settings.textSize === 'large');
+  document.getElementById('set-zh').checked = state.settings.showZh;
+  document.getElementById('set-auto-mistake').checked = state.settings.autoMistake;
+  document.getElementById('btn-font-normal').className = 'btn btn-sm ' + (state.settings.textSize==='normal' ? 'btn-primary' : 'btn-outline');
+  document.getElementById('btn-font-large').className = 'btn btn-sm ' + (state.settings.textSize==='large' ? 'btn-primary' : 'btn-outline');
+}
+
+// ==================== SVG HELPERS ====================
+function svgCompass(highlightDir = '', showDeg = true) {
+  const dirs = [
+    {k:'U', x:100, y:18, dx:100, dy:30, deg:'0°'},
+    {k:'TL', x:162, y:38, dx:148, dy:52, deg:'45°'},
+    {k:'T', x:184, y:104, dx:170, dy:100, deg:'90°'},
+    {k:'TG', x:162, y:166, dx:148, dy:148, deg:'135°'},
+    {k:'S', x:100, y:188, dx:100, dy:170, deg:'180°'},
+    {k:'BD', x:38, y:166, dx:52, dy:148, deg:'225°'},
+    {k:'B', x:16, y:104, dx:30, dy:100, deg:'270°'},
+    {k:'BL', x:38, y:38, dx:52, dy:52, deg:'315°'}
+  ];
+  let lines = dirs.map(d => {
+    const isH = highlightDir === d.k;
+    return `<line x1="100" y1="100" x2="${d.dx}" y2="${d.dy}" stroke="${isH?'#d97706':'#0f766e'}" stroke-width="${isH?4:2}"/>`;
+  }).join('');
+  let labels = dirs.map(d => {
+    const isH = highlightDir === d.k;
+    return `<text x="${d.x}" y="${d.y}" text-anchor="middle" font-size="11" font-weight="800" fill="${isH?'#d97706':'#0f172a'}">${d.k}${showDeg?'':''}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 200 200" width="165"><circle cx="100" cy="100" r="70" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>${lines}<circle cx="100" cy="100" r="5" fill="#d97706"/>${labels}</svg>`;
+}
+
+function svgBearing(angleDeg, labelRef = 'A', labelTgt = 'B', showVal = false) {
+  const rad = (angleDeg - 90) * Math.PI / 180;
+  const cx = 110, cy = 95, r = 60;
+  const tx = cx + r * Math.cos(rad);
+  const ty = cy + r * Math.sin(rad);
+  const largeArc = angleDeg > 180 ? 1 : 0;
+  const arcR = 26;
+  const ax = cx + arcR * Math.cos(rad);
+  const ay = cy + arcR * Math.sin(rad);
+  return `<svg viewBox="0 0 220 190" width="210">
+    <line x1="${cx}" y1="22" x2="${cx}" y2="168" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <line x1="35" y1="${cy}" x2="185" y2="${cy}" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M ${cx} ${cy - arcR} A ${arcR} ${arcR} 0 ${largeArc} 1 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+    <line x1="${cx}" y1="${cy}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#0f766e" stroke-width="2.6"/>
+    <circle cx="${cx}" cy="${cy}" r="4.5" fill="#0f766e"/>
+    <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="4.5" fill="#d97706"/>
+    <text x="${cx}" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">U (0°)</text>
+    <text x="${cx}" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">S (180°)</text>
+    <text x="${cx-11}" y="${cy+13}" font-size="11" font-weight="800" fill="#0f172a">${labelRef}</text>
+    <text x="${(tx + (tx>cx?8:-12)).toFixed(1)}" y="${(ty+4).toFixed(1)}" font-size="11" font-weight="800" fill="#b45309">${labelTgt}</text>
+    ${showVal ? `<text x="${cx+34}" y="${cy-30}" font-size="11" font-weight="800" fill="#d97706">${angleDeg}°</text>` : ''}
+  </svg>`;
+}
+
+function svgTownGrid(points, refKey, tgtKey) {
+  let grid = '';
+  for (let i = 1; i <= 4; i++) {
+    grid += `<line x1="${i*50}" y1="15" x2="${i*50}" y2="165" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<line x1="25" y1="${i*35}" x2="225" y2="${i*35}" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+  const ref = points.find(p => p.k === refKey);
+  const tgt = points.find(p => p.k === tgtKey);
+  let line = (ref && tgt) ? `<line x1="${ref.x}" y1="${ref.y}" x2="${tgt.x}" y2="${tgt.y}" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>` : '';
+  let nodes = points.map(p => {
+    const isR = p.k === refKey, isT = p.k === tgtKey;
+    const fill = isR ? '#0f766e' : (isT ? '#d97706' : '#64748b');
+    return `<circle cx="${p.x}" cy="${p.y}" r="6" fill="${fill}" stroke="#fff" stroke-width="1.5"/>
+      <text x="${p.x}" y="${p.y-9}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${p.label}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 250 180" width="240">
+    <rect x="25" y="15" width="200" height="150" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+    ${grid}
+    <text x="234" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">U</text>
+    <line x1="234" y1="33" x2="234" y2="55" stroke="#0f766e" stroke-width="2"/>
+    <polygon points="234,30 230,38 238,38" fill="#0f766e"/>
+    ${line}${nodes}
+  </svg>`;
+}
+
+// ==================== WIDGET 1: KOMPAS & ARAH PETA ====================
+const W1_POINTS = [
+  { id:'sekolah', name:'Sekolah', zh:'学校', x:160, y:130, icon:'🏫' },
+  { id:'masjid', name:'Masjid', zh:'清真寺', x:240, y:60, icon:'🕌' },
+  { id:'pos', name:'Pejabat Pos', zh:'邮局', x:240, y:130, icon:'📮' },
+  { id:'klinik', name:'Klinik', zh:'诊所', x:80, y:190, icon:'🏥' },
+  { id:'jambatan', name:'Jambatan', zh:'桥梁', x:80, y:60, icon:'🌉' }
+];
+let w1Ref = 'sekolah';
+let w1Tgt = 'masjid';
+
+function calcBearing(x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y1 - y2;
+  let deg = Math.atan2(dx, dy) * 180 / Math.PI;
+  if (deg < 0) deg += 360;
+  return Math.round(deg);
+}
+function degToDir(deg) {
+  const dirs = [
+    { name:'Utara', zh:'北', min:337.5, max:360 },
+    { name:'Utara', zh:'北', min:0, max:22.5 },
+    { name:'Timur Laut', zh:'东北', min:22.5, max:67.5 },
+    { name:'Timur', zh:'东', min:67.5, max:112.5 },
+    { name:'Tenggara', zh:'东南', min:112.5, max:157.5 },
+    { name:'Selatan', zh:'南', min:157.5, max:202.5 },
+    { name:'Barat Daya', zh:'西南', min:202.5, max:247.5 },
+    { name:'Barat', zh:'西', min:247.5, max:292.5 },
+    { name:'Barat Laut', zh:'西北', min:292.5, max:337.5 }
+  ];
+  const f = dirs.find(d => deg >= d.min && deg <= d.max) || dirs[0];
+  return `${f.name} (${f.zh})`;
+}
+function renderW1() {
+  const ref = W1_POINTS.find(p => p.id === w1Ref);
+  const tgt = W1_POINTS.find(p => p.id === w1Tgt);
+  const svg = document.getElementById('w1-svg');
+  let grid = '';
+  for (let x=40; x<=280; x+=40) grid += `<line x1="${x}" y1="20" x2="${x}" y2="240" stroke="#e2e8f0" stroke-width="1"/>`;
+  for (let y=20; y<=240; y+=40) grid += `<line x1="20" y1="${y}" x2="300" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+  const cross = `<line x1="${ref.x}" y1="25" x2="${ref.x}" y2="235" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="25" y1="${ref.y}" x2="295" y2="${ref.y}" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+  const targetLine = ref.id !== tgt.id ? `<line x1="${ref.x}" y1="${ref.y}" x2="${tgt.x}" y2="${tgt.y}" stroke="#d97706" stroke-width="3"/>` : '';
+  const nodes = W1_POINTS.map(p => {
+    const isRef = p.id === w1Ref, isTgt = p.id === w1Tgt;
+    const stroke = isRef ? '#0f766e' : (isTgt ? '#d97706' : '#94a3b8');
+    const bg = isRef ? '#ccfbf1' : (isTgt ? '#fef3c7' : '#fff');
+    return `<g style="cursor:pointer" onclick="selectW1Target('${p.id}')">
+      <circle cx="${p.x}" cy="${p.y}" r="18" fill="${bg}" stroke="${stroke}" stroke-width="2.5"/>
+      <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14">${p.icon}</text>
+      <text x="${p.x}" y="${p.y+30}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${p.name}</text>
+    </g>`;
+  }).join('');
+  svg.innerHTML = `<rect x="20" y="20" width="280" height="220" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>${grid}${cross}${targetLine}${nodes}`;
+  const deg = ref.id === tgt.id ? 0 : calcBearing(ref.x, ref.y, tgt.x, tgt.y);
+  document.getElementById('w1-target-name').textContent = `${tgt.name} (${tgt.zh})`;
+  document.getElementById('w1-dir-text').textContent = ref.id === tgt.id ? 'Titik Sama' : degToDir(deg);
+  document.getElementById('w1-deg-text').textContent = ref.id === tgt.id ? '0°' : `${deg}°`;
+  document.getElementById('w1-compass').innerHTML = `
+    <circle cx="90" cy="90" r="76" fill="#0f766e" stroke="#115e59" stroke-width="4"/>
+    <circle cx="90" cy="90" r="66" fill="#f0fdfa"/>
+    <text x="90" y="39" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">U</text>
+    <text x="90" y="149" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">S</text>
+    <text x="144" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">T</text>
+    <text x="36" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">B</text>
+    <g transform="rotate(${deg}, 90, 90)">
+      <polygon points="90,34 97,90 83,90" fill="#dc2626"/>
+      <polygon points="90,146 97,90 83,90" fill="#475569"/>
+    </g>
+    <circle cx="90" cy="90" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>`;
+}
+window.selectW1Target = function(id) { w1Tgt = id; renderW1(); };
+document.getElementById('w1-ref').addEventListener('change', e => { w1Ref = e.target.value; renderW1(); });
+
+// ==================== WIDGET 2: JANGKA SUDUT BEARING ====================
+let w2Angle = 245;
+let w2SideMode = 'auto'; // auto | right | left
+let w2Dragging = false;
+window.setW2Angle = function(deg) { w2Angle = deg; renderW2(); document.getElementById('w2-feedback').textContent = ''; };
+document.getElementById('w2-toggle-side').addEventListener('click', () => {
+  w2SideMode = w2SideMode === 'auto' ? 'right' : (w2SideMode === 'right' ? 'left' : 'auto');
+  const lbl = { auto:'Automatik', right:'Kanan (右侧)', left:'Kiri (左侧)' }[w2SideMode];
+  document.getElementById('w2-toggle-side').textContent = 'Kedudukan Jangka Sudut: ' + lbl;
+  renderW2();
+});
+document.getElementById('w2-check-btn').addEventListener('click', () => {
+  const val = parseInt(document.getElementById('w2-guess').value, 10);
+  const fb = document.getElementById('w2-feedback');
+  if (isNaN(val)) { fb.style.color = '#d97706'; fb.textContent = 'Sila masukkan nombor antara 0 hingga 360.'; return; }
+  if (Math.abs(val - w2Angle) <= 2) {
+    fb.style.color = '#16a34a';
+    fb.textContent = `✅ Betul! Bacaan tepat ialah ${w2Angle}°.`;
+  } else {
+    fb.style.color = '#dc2626';
+    fb.textContent = `❌ Cuba lagi. Beza bacaan anda ialah ${Math.abs(val - w2Angle)}°.`;
+  }
+});
+function renderW2() {
+  const svg = document.getElementById('w2-svg');
+  const cx = 140, cy = 140, r = 98;
+  const rad = (w2Angle - 90) * Math.PI / 180;
+  const tx = cx + r * Math.cos(rad), ty = cy + r * Math.sin(rad);
+  const showLeft = w2SideMode === 'left' || (w2SideMode === 'auto' && w2Angle > 180);
+  const protPath = showLeft
+    ? `M ${cx} ${cy-r} A ${r} ${r} 0 0 0 ${cx} ${cy+r} Z`
+    : `M ${cx} ${cy-r} A ${r} ${r} 0 0 1 ${cx} ${cy+r} Z`;
+  let ticks = '';
+  for (let d = 0; d < 180; d += 15) {
+    const a = showLeft ? ((180 + d) - 90) * Math.PI / 180 : (d - 90) * Math.PI / 180;
+    const x1 = cx + (r-10)*Math.cos(a), y1 = cy + (r-10)*Math.sin(a);
+    const x2 = cx + r*Math.cos(a), y2 = cy + r*Math.sin(a);
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#0f766e" stroke-width="1.2"/>`;
+  }
+  const largeArc = w2Angle > 180 ? 1 : 0;
+  const ar = 34;
+  const ax = cx + ar * Math.cos(rad), ay = cy + ar * Math.sin(rad);
+  svg.innerHTML = `
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="${protPath}" fill="rgba(20,184,166,0.18)" stroke="#0d9488" stroke-width="1.8"/>
+    ${ticks}
+    <line x1="${cx}" y1="20" x2="${cx}" y2="260" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,3"/>
+    <line x1="20" y1="${cy}" x2="260" y2="${cy}" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M ${cx} ${cy-ar} A ${ar} ${ar} 0 ${largeArc} 1 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#d97706" stroke-width="3"/>
+    <line x1="${cx}" y1="${cy}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#dc2626" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="#0f766e"/>
+    <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="10" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+    <text x="${cx}" y="14" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">U (0°)</text>
+    <text x="${cx}" y="274" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">S (180°)</text>
+    <text x="268" y="${cy+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">T</text>
+    <text x="12" y="${cy+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">B</text>`;
+  document.getElementById('w2-bearing').textContent = `${w2Angle}°`;
+  document.getElementById('w2-side-label').textContent = showLeft ? 'Kiri (左侧)' : 'Kanan (右侧)';
+  const calc = document.getElementById('w2-calc');
+  if (w2Angle <= 180) {
+    calc.innerHTML = `<strong>Pengiraan <span class="zh">(计算步骤)</span>:</strong><br>Letakkan jangka sudut di sebelah <strong>kanan</strong>.<br>Baca terus dari Utara (0°) ikut pusingan jam = <strong>${w2Angle}°</strong>`;
+  } else {
+    const rem = w2Angle - 180;
+    const anti = 360 - w2Angle;
+    calc.innerHTML = `<strong>Pengiraan <span class="zh">(计算步骤)</span>:</strong><br>Letakkan jangka sudut di sebelah <strong>kiri</strong>.<br>Cara 1: 180° + ${rem}° = <strong>${w2Angle}°</strong><br>Cara 2: 360° − ${anti}° = <strong>${w2Angle}°</strong>`;
+  }
+}
+function handleW2Pointer(e) {
+  const svg = document.getElementById('w2-svg');
+  const rect = svg.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  const x = (clientX - rect.left) * (280 / rect.width);
+  const y = (clientY - rect.top) * (280 / rect.height);
+  w2Angle = calcBearing(140, 140, x, y);
+  renderW2();
+}
+const w2SvgEl = document.getElementById('w2-svg');
+w2SvgEl.addEventListener('pointerdown', e => { w2Dragging = true; handleW2Pointer(e); });
+window.addEventListener('pointermove', e => { if (w2Dragging) handleW2Pointer(e); });
+window.addEventListener('pointerup', () => { w2Dragging = false; });
+
+// ==================== 40 QUIZ QUESTIONS (25 OAP + 15 OPB) ====================
+const QUIZ_QUESTIONS = [
+  // --- 1.1 Arah Mata Angin (8 questions: 5 OAP + 3 OPB) ---
+  { id:'q1', sub:'1.1', type:'OAP', q:'Antara berikut, yang manakah merupakan arah mata angin utama?', zh:'以下哪一项属于四个主要方位？', opts:['Timur Laut (东北)','Barat Daya (西南)','Timur (东)','Tenggara (东南)'], ans:2, hints:['Arah utama hanya ada 4: U, S, T, B.','Timur Laut, Tenggara, Barat Daya dan Barat Laut ialah arah perantaraan.'], svg:svgCompass('T') },
+  { id:'q2', sub:'1.1', type:'OAP', q:'Arah mata angin perantaraan yang terletak di antara Selatan (S) dan Barat (B) ialah...', zh:'位于南 (S) 与西 (B) 之间的中间方位是？', opts:['Barat Laut (西北)','Barat Daya (西南)','Tenggara (东南)','Timur Laut (东北)'], ans:1, hints:['Gabungkan nama Selatan/Utara dahulu dengan Timur/Barat.','Di antara Selatan (180°) dan Barat (270°) ialah 225°.'], svg:svgCompass('BD') },
+  { id:'q3', sub:'1.1', type:'OAP', q:'Apakah sudut darjah bagi arah Timur Laut (TL)?', zh:'东北 (TL) 对应的度数是多少？', opts:['45°','135°','225°','315°'], ans:0, hints:['Timur Laut berada di tengah-tengah antara Utara (0°) dan Timur (90°).','Bahagikan 90° kepada 2.'] },
+  { id:'q4', sub:'1.1', type:'OAP', q:'Berdasarkan rajah grid, apakah arah Masjid dari Sekolah?', zh:'根据网格图，清真寺在学校的什么方向？', opts:['Utara (北)','Timur (东)','Timur Laut (东北)','Barat Laut (西北)'], ans:2, hints:['Titik rujukan ialah Sekolah (下/左).','Masjid berada di bahagian atas kanan dari Sekolah.'], svg:svgTownGrid([{k:'S',label:'Sekolah',x:90,y:125},{k:'M',label:'Masjid',x:175,y:55}],'S','M') },
+  { id:'q5', sub:'1.1', type:'OAP', q:'Arah yang bertentangan dengan Barat Laut (BL, 315°) ialah...', zh:'与西北 (BL, 315°) 相反的方向是？', opts:['Timur Laut (45°)','Tenggara (135°)','Barat Daya (225°)','Selatan (180°)'], ans:1, hints:['Arah bertentangan berbeza sebanyak 180°.','315° − 180° = ?'] },
+  { id:'q6', sub:'1.1', type:'TF', q:'Penyataan: Tenggara (TG) terletak di antara arah Timur dan Selatan pada bacaan 135°.', zh:'判断：东南 (TG) 位于东和南之间，度数为 135°。', ans:true, hints:['Timur ialah 90°, Selatan ialah 180°.','(90° + 180°) ÷ 2 = 135°.'] },
+  { id:'q7', sub:'1.1', type:'MATCH', q:'Padankan arah mata angin dengan nilai darjah yang tepat.', zh:'将以下方位与正确的度数配对。', pairs:[{l:'Timur (东)',r:'90°'},{l:'Selatan (南)',r:'180°'},{l:'Barat (西)',r:'270°'},{l:'Barat Laut (西北)',r:'315°'}], hints:['Ingat urutan pusingan jam: U(0°), T(90°), S(180°), B(270°).','Barat Laut terletak sebelum Utara (360° − 45°).'] },
+  { id:'q8', sub:'1.1', type:'FILL', q:'Isi tempat kosong: Nilai darjah bagi arah Barat Daya (西南) ialah ___°.', zh:'填空：西南 (BD) 的度数是 ___°。', ans:'225', hints:['Barat Daya terletak di antara Selatan (180°) dan Barat (270°).','180° + 45° = ?'] },
+
+  // --- 1.2 Menggunakan Matahari (8 questions: 5 OAP + 3 OPB) ---
+  { id:'q9', sub:'1.2', type:'OAP', q:'Mengapakah matahari kelihatan terbit di sebelah Timur dan terbenam di sebelah Barat?', zh:'为什么太阳从东边升起、西边落下？', opts:['Bumi berputar dari Timur ke Barat','Bumi berputar dari Barat ke Timur','Matahari mengelilingi Bumi','Bulan menarik cahaya matahari'], ans:1, hints:['Putaran bumi pada paksinya menyebabkan peredaran siang dan malam.','Bumi berputar dari Barat ke Timur (自西向东).'] },
+  { id:'q10', sub:'1.2', type:'OAP', q:'Pada waktu pagi, Ali berdiri menghadap matahari terbit. Apakah arah di sebelah tangan kirinya?', zh:'早晨阿里迎着日出站立，他的左手指向什么方向？', opts:['Utara (北)','Selatan (南)','Barat (西)','Timur (东)'], ans:0, hints:['Hadapan Ali = Timur (东), belakang = Barat (西).','Apabila menghadap Timur, tangan kiri menunjukkan Utara (北).'] },
+  { id:'q11', sub:'1.2', type:'OAP', q:'Jika Mei Ling berdiri menghadap matahari terbit pada waktu pagi, arah di belakangnya ialah...', zh:'早晨美玲迎着日出站立，她背后的方向是？', opts:['Timur (东)','Barat (西)','Utara (北)','Selatan (南)'], ans:1, hints:['Matahari terbit di sebelah Timur.','Arah bertentangan dengan Timur ialah Barat.'] },
+  { id:'q12', sub:'1.2', type:'OAP', q:'Pada waktu petang, Ravi menghadap matahari terbenam (Barat). Apakah arah di sebelah tangan kanannya?', zh:'傍晚拉维迎着日落（西边）站立，他的右手指向什么方向？', opts:['Selatan (南)','Utara (北)','Timur (东)','Barat Daya (西南)'], ans:1, hints:['Belakang Ravi ialah Timur, hadapan ialah Barat.','Tangan kanan apabila menghadap Barat menunjukkan Utara (北).'] },
+  { id:'q13', sub:'1.2', type:'OAP', q:'Pada waktu pagi, bayang-bayang sebatang tiang bendera akan jatuh ke arah...', zh:'早晨，旗杆的影子会投向哪个方向？', opts:['Timur (东)','Utara (北)','Barat (西)','Selatan (南)'], ans:2, hints:['Matahari berada di sebelah Timur pada waktu pagi.','Bayang-bayang sentiasa jatuh ke arah bertentangan dengan sumber cahaya.'] },
+  { id:'q14', sub:'1.2', type:'TF', q:'Penyataan: Apabila menghadap matahari terbit pada waktu pagi, tangan kanan yang didepangkan menunjukkan arah Selatan.', zh:'判断：早晨面向日出站立并张开双手时，右手指向南方。', ans:true, hints:['Hadapan = Timur, Belakang = Barat, Tangan kiri = Utara.','Maka tangan kanan = Selatan.'] },
+  { id:'q15', sub:'1.2', type:'MATCH', q:'Padankan kedudukan badan ketika menghadap matahari terbit (pagi) dengan arah yang betul.', zh:'将早晨面向日出时的身体方向与正确方位配对。', pairs:[{l:'Hadapan (前方)',r:'Timur (东)'},{l:'Belakang (后方)',r:'Barat (西)'},{l:'Tangan Kiri (左手)',r:'Utara (北)'},{l:'Tangan Kanan (右手)',r:'Selatan (南)'}], hints:['Ingat matahari terbit di Timur.'] },
+  { id:'q16', sub:'1.2', type:'FILL', q:'Isi tempat kosong: Bumi berputar pada paksinya dari arah _____ ke Timur.', zh:'填空：地球自转的方向是从 _____ 向东。', ans:'Barat', hints:['Matahari terbit di Timur kerana Bumi berputar ke arah Timur.','Lawannya ialah Barat.'] },
+
+  // --- 1.3 Kompas Magnetik (8 questions: 5 OAP + 3 OPB) ---
+  { id:'q17', sub:'1.3', type:'OAP', q:'Bahagian kompas magnetik yang sentiasa menunjuk ke arah Utara magnetik bumi ialah...', zh:'指南针中始终指向地球磁北极的部件是？', opts:['Perumah (表壳)','Permukaan kompas (刻度盘)','Jarum kompas (磁针)','Tali kompas (挂绳)'], ans:2, hints:['Ia diperbuat daripada bahan magnet yang boleh bergerak bebas.'] },
+  { id:'q18', sub:'1.3', type:'OAP', q:'Mengapakah kita perlu menjauhkan kompas magnetik daripada pagar besi atau kunci?', zh:'为什么使用指南针时要远离铁栅栏或钥匙？', opts:['Supaya kompas tidak calar','Mengelakkan jarum kompas terpesong','Supaya kompas lebih berat','Supaya mudah dibaca'], ans:1, hints:['Objek besi mempunyai tarikan magnet yang mengganggu jarum.','Jarum akan terpesong (偏转) dan bacaan menjadi tidak tepat.'] },
+  { id:'q19', sub:'1.3', type:'OAP', q:'Langkah pertama semasa menggunakan kompas magnetik untuk menentukan arah objek ialah...', zh:'使用指南针辨别物体方向的第一步是？', opts:['Membaca sudut darjah','Meletakkan kompas di atas pagar besi','Berdiri menghadap objek yang ingin ditentukan arahnya','Memusingkan badan 360°'], ans:2, hints:['Pastikan anda tahu objek mana yang mahu diukur terlebih dahulu.'] },
+  { id:'q20', sub:'1.3', type:'OAP', q:'Di atas permukaan manakah kompas magnetik perlu diletakkan agar jarum dapat berpusing dengan bebas?', zh:'指南针应放在什么表面上才能让磁针自由转动？', opts:['Permukaan yang condong','Permukaan yang rata (平坦表面)','Atas hud kereta','Atas magnet'], ans:1, hints:['Permukaan tidak rata akan menyebabkan jarum tersangkut.'] },
+  { id:'q21', sub:'1.3', type:'OAP', q:'Bahagian kompas yang mengandungi tanda 8 arah mata angin dan bacaan darjah ialah...', zh:'指南针上印有八个方位与度数刻度的部件是？', opts:['Jarum kompas','Permukaan kompas / Dail (刻度盘)','Perumah','Penutup kaca'], ans:1, hints:['Ia berada di bawah jarum kompas.'] },
+  { id:'q22', sub:'1.3', type:'SEQ', q:'Susun 4 langkah mengorientasikan kompas magnetik mengikut urutan yang betul.', zh:'将使用指南针的4个步骤按正确顺序排列。', items:['Berdiri menghadap objek yang ingin ditentukan arah','Letakkan kompas di permukaan rata','Jauhkan kompas daripada objek besi dan magnet','Pusingkan kompas sehingga jarum sejajar dengan U lalu baca arah'], hints:['Mula dengan mengenal pasti objek sasaran.','Langkah terakhir ialah menjajarkan jarum dengan U dan membaca arah.'] },
+  { id:'q23', sub:'1.3', type:'TF', q:'Penyataan: Kompas magnetik boleh digunakan di atas kereta untuk mendapat bacaan yang tepat.', zh:'判断：将指南针放在汽车上能获得准确读数。', ans:false, hints:['Kereta diperbuat daripada besi dan logam.','Besi menyebabkan jarum kompas terpesong.'] },
+  { id:'q24', sub:'1.3', type:'MATCH', q:'Padankan bahagian kompas magnetik dengan fungsinya.', zh:'将指南针部件与功能配对。', pairs:[{l:'Perumah (表壳)',r:'Melindungi komponen dalam kompas'},{l:'Dail (刻度盘)',r:'Memaparkan 8 arah dan darjah'},{l:'Jarum Kompas (磁针)',r:'Sentiasa menunjuk ke Utara'}], hints:['Setiap bahagian mempunyai fungsi perlindungan, paparan, atau penunjuk arah.'] },
+
+  // --- 1.4a Bearing ≤ 180° (8 questions: 5 OAP + 3 OPB) ---
+  { id:'q25', sub:'1.4a', type:'OAP', q:'Apakah unit yang digunakan untuk mengukur bearing sudutan?', zh:'测量方位角 (Bearing Sudutan) 使用什么单位？', opts:['Kilometer (km)','Meter (m)','Darjah (°)','Sentimeter (cm)'], ans:2, hints:['Sama seperti unit ukuran sudut menggunakan jangka sudut.'] },
+  { id:'q26', sub:'1.4a', type:'OAP', q:'Bearing sudutan sentiasa diukur dari arah ______ mengikut pusingan jam.', zh:'方位角始终从 ______ 方向按顺时针测量。', opts:['Selatan (180°)','Timur (90°)','Barat (270°)','Utara (0°)'], ans:3, hints:['0° sentiasa bermula di arah Utara.'] },
+  { id:'q27', sub:'1.4a', type:'OAP', q:'Berdasarkan rajah, apakah bearing sudutan titik B dari titik A?', zh:'根据图示，点 B 相对于点 A 的方位角是多少？', opts:['45°','65°','115°','135°'], ans:1, hints:['Sudut diukur dari garisan Utara (0°) ke garisan AB ikut pusingan jam.'], svg:svgBearing(65,'A','B',true) },
+  { id:'q28', sub:'1.4a', type:'OAP', q:'Untuk mengukur bearing sudutan antara 0° hingga 180°, jangka sudut diletakkan di sebelah ______ titik rujukan.', zh:'测量 0° 至 180° 方位角时，量角器应放在参考点的哪一侧？', opts:['Kiri (左侧)','Kanan (右侧)','Atas (上方)','Bawah (下方)'], ans:1, hints:['Pusingan jam dari 0° (Utara) ke 180° (Selatan) melalui sebelah kanan.'] },
+  { id:'q29', sub:'1.4a', type:'OAP', q:'Apakah bearing sudutan bagi arah Tenggara (TG)?', zh:'东南 (TG) 的方位角是多少度？', opts:['45°','90°','135°','180°'], ans:2, hints:['Tenggara berada di antara Timur (90°) dan Selatan (180°).','90° + 45° = ?'] },
+  { id:'q30', sub:'1.4a', type:'TF', q:'Penyataan: Bearing sudutan arah Timur (T) ialah 90°.', zh:'判断：东 (T) 的方位角是 90°。', ans:true, hints:['Utara = 0°, Timur = 90°, Selatan = 180°.'] },
+  { id:'q31', sub:'1.4a', type:'FILL', q:'Isi tempat kosong: Bearing sudutan bagi arah Selatan (S) ialah ___°.', zh:'填空：南 (S) 的方位角是 ___°。', ans:'180', hints:['Selatan ialah separuh bulatan penuh dari Utara (0°).'] },
+  { id:'q32', sub:'1.4a', type:'MATCH', q:'Padankan arah mata angin dengan bearing sudutan (≤ 180°).', zh:'将方向与方位角（≤180°）配对。', pairs:[{l:'Utara (北)',r:'0°'},{l:'Timur Laut (东北)',r:'45°'},{l:'Timur (东)',r:'90°'},{l:'Tenggara (东南)',r:'135°'}], hints:['Setiap arah bertambah 45° mengikut pusingan jam.'] },
+
+  // --- 1.4b Bearing > 180° (8 questions: 5 OAP + 3 OPB) ---
+  { id:'q33', sub:'1.4b', type:'OAP', q:'Untuk mengukur bearing sudutan yang lebih daripada 180°, jangka sudut diletakkan di sebelah ______ titik rujukan.', zh:'测量大于 180° 的方位角时，量角器应放在参考点的哪一侧？', opts:['Kanan (右侧)','Kiri (左侧)','Atas (上方)','Bawah (下方)'], ans:1, hints:['Bahagian 181° hingga 360° berada di sebelah kiri garisan Utara–Selatan.'] },
+  { id:'q34', sub:'1.4b', type:'OAP', q:'Jika sudut dari garisan Selatan (180°) ikut pusingan jam ke garisan sasaran ialah 65°, berapakah bearing sudutan sebenarnya?', zh:'如果从南 (180°) 顺时针到目标线的角度是 65°，实际方位角是多少？', opts:['115°','225°','245°','295°'], ans:2, hints:['Formula: 180° + sudut dari Selatan.','180° + 65° = ?'] },
+  { id:'q35', sub:'1.4b', type:'OAP', q:'Apakah bearing sudutan bagi titik B dari titik A seperti ditunjukkan pada rajah?', zh:'如图，点 B 相对于点 A 的方位角是多少？', opts:['210°','240°','300°','330°'], ans:2, hints:['Bacaan berada di kuadran barat laut (antara 270° dan 360°).'], svg:svgBearing(300,'A','B',true) },
+  { id:'q36', sub:'1.4b', type:'OAP', q:'Jika sudut lawan jam dari Utara ke garisan sasaran ialah 50°, bearing sudutan objek tersebut ialah...', zh:'如果从北逆时针到目标线的角度是 50°，该物体的方位角是？', opts:['130°','230°','310°','320°'], ans:2, hints:['Satu bulatan penuh ialah 360°.','360° − 50° = ?'] },
+  { id:'q37', sub:'1.4b', type:'OAP', q:'Apakah bearing sudutan bagi arah Barat (B)?', zh:'西 (B) 的方位角是多少度？', opts:['180°','225°','270°','315°'], ans:2, hints:['Barat ialah 3 suku pusingan dari Utara: 180° + 90°.'] },
+  { id:'q38', sub:'1.4b', type:'SEQ', q:'Susun langkah mengukur bearing sudutan > 180° menggunakan jangka sudut.', zh:'将使用量角器测量大于 180° 方位角的步骤排序。', items:['Lukis garisan lurus menyambungkan kedua-dua titik','Lukis garisan Utara–Selatan melalui titik rujukan','Letakkan jangka sudut di sebelah kiri titik rujukan','Ukur sudut dari Selatan (180°) dan tambahkan dengan 180°'], hints:['Sentiasa sambungkan titik dan lukis garisan Utara–Selatan dahulu.'] },
+  { id:'q39', sub:'1.4b', type:'FILL', q:'Isi tempat kosong: Jika sudut dari Selatan (180°) ke garisan sasaran ialah 80°, bearing sudutan ialah ___°.', zh:'填空：若从南 (180°) 顺时针测得 80°，则方位角是 ___°。', ans:'260', hints:['180° + 80° = ?'] },
+  { id:'q40', sub:'1.4b', type:'TF', q:'Penyataan: Bearing sudutan 315° bersamaan dengan arah Barat Laut (BL).', zh:'判断：方位角 315° 对应的方向是西北 (BL)。', ans:true, hints:['360° − 45° = 315° (di antara Barat 270° dan Utara 360°).'] }
+];
+
+// ==================== 20 SUBJECTIVE / KBAT QUESTIONS (5:3:2) ====================
+const SUBJ_QUESTIONS = [
+  // 10 Rendah
+  { id:'s1', diff:'Rendah', title:'Arah Mata Angin Utama & Perantaraan', marks:4,
+    stimulus:'Anda diminta melukis rajah lapan arah mata angin untuk peta lakar sekolah. <span class="zh">(请画出学校草图的八个方位图。)</span>',
+    svg: svgCompass(''),
+    parts:[{q:'(a) Namakan dua arah mata angin utama.',m:2},{q:'(b) Nyatakan nilai darjah bagi arah Timur Laut dan Barat Daya.',m:2}],
+    hints:['Arah utama: Utara, Selatan, Timur, Barat.','Timur Laut = 45°, Barat Daya = 225°.'],
+    scheme:'(a) Mana-mana dua: Utara, Selatan, Timur, Barat [2m]\n(b) Timur Laut = 45° [1m]; Barat Daya = 225° [1m]' },
+  { id:'s2', diff:'Rendah', title:'Menentukan Arah dari Titik Rujukan', marks:4,
+    stimulus:'Berdasarkan peta Pekan Damai, Klinik terletak di sebelah kanan atas Sekolah. <span class="zh">(诊所位于学校的右上方。)</span>',
+    svg: svgTownGrid([{k:'S',label:'Sekolah',x:95,y:125},{k:'K',label:'Klinik',x:175,y:55}],'S','K'),
+    parts:[{q:'(a) Nyatakan arah Klinik dari Sekolah.',m:2},{q:'(b) Apakah pula arah Sekolah dari Klinik?',m:2}],
+    hints:['Dari Sekolah ke Klinik = atas kanan (Timur Laut).','Arah sebaliknya = bawah kiri (Barat Daya).'],
+    scheme:'(a) Timur Laut [2m]\n(b) Barat Daya [2m]' },
+  { id:'s3', diff:'Rendah', title:'Matahari Terbit pada Waktu Pagi', marks:4,
+    stimulus:'Aminah menghadap ke arah matahari terbit pada pukul 7.30 pagi di padang sekolah. <span class="zh">(早上7:30阿米娜面向太阳升起。)</span>',
+    svg:'',
+    parts:[{q:'(a) Arah apakah yang berada di hadapan dan belakang Aminah?',m:2},{q:'(b) Jika Aminah mendepangkan tangan, apakah arah pada tangan kiri dan kanannya?',m:2}],
+    hints:['Hadapan = Timur, Belakang = Barat.','Tangan kiri = Utara, Tangan kanan = Selatan.'],
+    scheme:'(a) Hadapan: Timur [1m], Belakang: Barat [1m]\n(b) Tangan kiri: Utara [1m], Tangan kanan: Selatan [1m]' },
+  { id:'s4', diff:'Rendah', title:'Bahagian Kompas Magnetik', marks:4,
+    stimulus:'Rajah asas sebuah kompas magnetik digunakan dalam aktiviti pengakap. <span class="zh">(童军活动中使用磁指南针。)</span>',
+    svg:'',
+    parts:[{q:'(a) Namakan dua bahagian utama kompas magnetik.',m:2},{q:'(b) Ke arah manakah jarum kompas sentiasa menunjuk?',m:2}],
+    hints:['Bahagian: Perumah, Permukaan/Dail, Jarum kompas.','Jarum sentiasa menunjuk ke Utara magnetik bumi.'],
+    scheme:'(a) Mana-mana dua: Perumah / Permukaan kompas (dail) / Jarum kompas [2m]\n(b) Utara magnetik bumi [2m]' },
+  { id:'s5', diff:'Rendah', title:'Unit dan Pengukuran Bearing', marks:4,
+    stimulus:'Seorang murid mengukur bearing sudutan menggunakan jangka sudut. <span class="zh">(学生用量角器测量方位角。)</span>',
+    svg: svgBearing(90,'X','Y',true),
+    parts:[{q:'(a) Nyatakan unit bagi bearing sudutan.',m:1},{q:'(b) Dari arah manakah bearing sentiasa diukur?',m:1},{q:'(c) Berdasarkan rajah, berapakah bearing Y dari X?',m:2}],
+    hints:['Unit = darjah (°).','Sentiasa dari Utara (0°) ikut pusingan jam.'],
+    scheme:'(a) Darjah (°) [1m]\n(b) Utara (0°) mengikut pusingan jam [1m]\n(c) 90° [2m]' },
+  { id:'s6', diff:'Rendah', title:'Bayang-Bayang pada Waktu Pagi', marks:4,
+    stimulus:'Pada waktu pagi, bayang-bayang tiang bendera menghala ke satu arah tertentu. <span class="zh">(早晨旗杆的影子指向某方向。)</span>',
+    svg:'',
+    parts:[{q:'(a) Di manakah kedudukan matahari pada waktu pagi?',m:2},{q:'(b) Ke arah manakah bayang-bayang tiang bendera itu jatuh?',m:2}],
+    hints:['Matahari terbit di sebelah Timur.','Bayang-bayang jatuh bertentangan dengan matahari.'],
+    scheme:'(a) Timur [2m]\n(b) Barat [2m]' },
+  { id:'s7', diff:'Rendah', title:'Arah Perantaraan & Darjah', marks:4,
+    stimulus:'Jadual menunjukkan dua bacaan kompas: 135° dan 315°. <span class="zh">(指南针显示135°和315°。)</span>',
+    svg:'',
+    parts:[{q:'(a) Apakah arah mata angin bagi 135°?',m:2},{q:'(b) Apakah arah mata angin bagi 315°?',m:2}],
+    hints:['135° antara Timur (90°) dan Selatan (180°).','315° antara Barat (270°) dan Utara (360°).'],
+    scheme:'(a) Tenggara (TG) [2m]\n(b) Barat Laut (BL) [2m]' },
+  { id:'s8', diff:'Rendah', title:'Putaran Bumi', marks:4,
+    stimulus:'Putaran bumi menyebabkan matahari kelihatan bergerak di langit. <span class="zh">(地球自转造成太阳东升西落。)</span>',
+    svg:'',
+    parts:[{q:'(a) Nyatakan arah putaran bumi pada paksinya.',m:2},{q:'(b) Nyatakan arah matahari terbenam pada waktu petang.',m:2}],
+    hints:['Bumi berputar dari Barat ke Timur.','Matahari terbenam di sebelah Barat.'],
+    scheme:'(a) Dari Barat ke Timur [2m]\n(b) Barat [2m]' },
+  { id:'s9', diff:'Rendah', title:'Pengiraan Bearing > 180° Mudah', marks:4,
+    stimulus:'Jangka sudut diletakkan di sebelah kiri titik rujukan. Sudut dari Selatan ke sasaran ialah 40°. <span class="zh">(量角器放左侧，从南量得40°。)</span>',
+    svg: svgBearing(220,'A','B',false),
+    parts:[{q:'(a) Tunjukkan pengiraan bearing sudutan B dari A.',m:2},{q:'(b) Namakan arah mata angin yang paling hampir dengan bearing itu.',m:2}],
+    hints:['Tambahkan 180° + 40°.','220° sangat hampir dengan 225° (Barat Daya).'],
+    scheme:'(a) 180° + 40° = 220° [2m]\n(b) Barat Daya (BD) [2m]' },
+  { id:'s10', diff:'Rendah', title:'Langkah Pertama Kompas', marks:4,
+    stimulus:'Murid-murid ingin menentukan arah kantin dari tapak perhimpunan. <span class="zh">(从集会广场辨别食堂方向。)</span>',
+    svg:'',
+    parts:[{q:'(a) Mengapakah kompas perlu diletakkan di permukaan rata?',m:2},{q:'(b) Dengan huruf apakah jarum kompas perlu disejajarkan?',m:2}],
+    hints:['Supaya jarum dapat bergerak bebas dan stabil.','Sejajarkan dengan huruf U (Utara).'],
+    scheme:'(a) Supaya jarum boleh berpusing bebas dan bacaan tepat [2m]\n(b) Huruf U (Utara) [2m]' },
+
+  // 6 Sederhana
+  { id:'s11', diff:'Sederhana', title:'Laluan Pendakian 4 Titik Rujukan', marks:6,
+    stimulus:'Sekumpulan pelajar mendaki dari Kem A → Kem B → Kem C → Kem D. <span class="zh">(登山路线经4个检查站。)</span>',
+    svg: svgTownGrid([{k:'A',label:'Kem A',x:65,y:135},{k:'B',label:'Kem B',x:125,y:75},{k:'C',label:'Kem C',x:190,y:75},{k:'D',label:'Kem D',x:190,y:140}],'A','B'),
+    parts:[{q:'(a) Nyatakan arah Kem B dari Kem A.',m:2},{q:'(b) Nyatakan arah Kem C dari Kem B.',m:2},{q:'(c) Nyatakan arah Kem D dari Kem C.',m:2}],
+    hints:['Kem A ke B = atas kanan.','Kem B ke C = lurus ke kanan.','Kem C ke D = lurus ke bawah.'],
+    scheme:'(a) Timur Laut (TL) [2m]\n(b) Timur (T) [2m]\n(c) Selatan (S) [2m]' },
+  { id:'s12', diff:'Sederhana', title:'Bearing Hadapan & Bearing Belakang', marks:6,
+    stimulus:'Bearing sudutan Pejabat Pos dari Balai Polis ialah 60°. <span class="zh">(邮局相对警察局的方位角是60°。)</span>',
+    svg: svgBearing(60,'BP','PP',true),
+    parts:[{q:'(a) Lukis/nyatakan kedudukan jangka sudut untuk mencari bearing PP dari BP.',m:2},{q:'(b) Hitung bearing belakang (Balai Polis dari Pejabat Pos).',m:2},{q:'(c) Apakah formula bagi bearing belakang jika bearing asal < 180°?',m:2}],
+    hints:['Bearing < 180° → jangka sudut di kanan.','Bearing belakang = 60° + 180°.'],
+    scheme:'(a) Sebelah kanan titik BP [2m]\n(b) 60° + 180° = 240° [2m]\n(c) Bearing asal + 180° [2m]' },
+  { id:'s13', diff:'Sederhana', title:'Pengiraan Bearing > 180° Dua Cara', marks:6,
+    stimulus:'Sudut lawan jam dari arah Utara ke titik Q ialah 55°. <span class="zh">(从北逆时针到Q点为55°。)</span>',
+    svg: svgBearing(305,'P','Q',false),
+    parts:[{q:'(a) Hitung bearing sudutan Q dari P menggunakan kaedah tolak daripada 360°.',m:2},{q:'(b) Berapakah sudut yang diukur dari arah Selatan (180°)?',m:2},{q:'(c) Nyatakan arah mata angin bagi titik Q dari P.',m:2}],
+    hints:['360° − 55° = ?','Bearing − 180° = sudut dari Selatan.'],
+    scheme:'(a) 360° − 55° = 305° [2m]\n(b) 305° − 180° = 125° [2m]\n(c) Barat Laut (BL) [2m]' },
+  { id:'s14', diff:'Sederhana', title:'Kesesuaian Penggunaan Matahari Waktu Petang', marks:6,
+    stimulus:'Pada pukul 6.00 petang, Siew Ling sesat di tepi pantai dan melihat matahari terbenam di hadapannya. <span class="zh">(傍晚6点秀玲面对日落。)</span>',
+    svg:'',
+    parts:[{q:'(a) Arah apakah yang berada di hadapan Siew Ling?',m:2},{q:'(b) Arah apakah di sebelah tangan kiri dan kanannya?',m:2},{q:'(c) Jika rumahnya berada di sebelah Timur, ke arah manakah dia perlu berpaling?',m:2}],
+    hints:['Matahari terbenam = Barat.','Tangan kiri = Selatan, Tangan kanan = Utara.','Timur berada tepat di belakangnya (180°).'],
+    scheme:'(a) Barat [2m]\n(b) Tangan kiri: Selatan [1m], Tangan kanan: Utara [1m]\n(c) Berpaling ke belakang (180°) [2m]' },
+  { id:'s15', diff:'Sederhana', title:'Susunan Langkah Kompas di Lapangan', marks:6,
+    stimulus:'Seorang pelajar gagal mendapat bacaan arah masjid yang tepat ketika menggunakan kompas di tepi pagar sekolah. <span class="zh">(学生在铁栅栏旁测量失败。)</span>',
+    svg:'',
+    parts:[{q:'(a) Mengapakah bacaan kompasnya tidak tepat?',m:2},{q:'(b) Apakah dua tindakan pembetulan yang perlu dilakukannya?',m:4}],
+    hints:['Pagar sekolah diperbuat daripada besi.','Jauhkan diri dari pagar dan letakkan kompas di permukaan rata.'],
+    scheme:'(a) Tarikan magnet pagar besi menyebabkan jarum kompas terpesong [2m]\n(b) Menjauhi pagar besi/objek logam [2m]; meletakkan kompas di permukaan rata & sejajarkan jarum dengan U [2m]' },
+  { id:'s16', diff:'Sederhana', title:'Bearing dan Arah Mata Angin Peta', marks:6,
+    stimulus:'Sebuah menara tinjau berada pada bearing 225° dari jambatan. <span class="zh">(瞭望塔在桥梁的225°方向。)</span>',
+    svg: svgBearing(225,'J','M',true),
+    parts:[{q:'(a) Nyatakan arah mata angin menara tinjau dari jambatan.',m:2},{q:'(b) Hitung sudut dari arah Selatan (180°) ke garisan JM.',m:2},{q:'(c) Nyatakan bearing jambatan dari menara tinjau.',m:2}],
+    hints:['225° ialah Barat Daya.','225° − 180° = 45°.','Bearing belakang = 225° − 180°.'],
+    scheme:'(a) Barat Daya (BD) [2m]\n(b) 225° − 180° = 45° [2m]\n(c) 225° − 180° = 45° (Timur Laut) [2m]' },
+
+  // 4 Tinggi / KBAT
+  { id:'s17', diff:'Tinggi', title:'KBAT: Menilai Ketepatan Kompas di Tapak Letak Kereta', marks:6,
+    stimulus:'Sekumpulan pelajar membuat kerja lapangan di tapak letak kereta berbumbung yang dikelilingi kereta dan tiang besi. Mereka melaporkan semua arah kompas berubah-ubah. <span class="zh">(学生在充满铁柱和汽车的停车场测得方位不断变化。)</span>',
+    svg:'',
+    parts:[{q:'(a) Jelaskan punca saintifik mengapa jarum kompas tidak stabil di lokasi tersebut.',m:2},{q:'(b) Cadangkan lokasi alternatif yang lebih sesuai dan berikan sebab.',m:2},{q:'(c) Jika kompas tiada, bagaimanakah mereka boleh menentukan arah pada pukul 8.00 pagi?',m:2}],
+    hints:['Logam besi mengganggu medan magnet bumi.','Pilih padang terbuka/kawasan lapang.','Gunakan kedudukan matahari terbit di Timur.'],
+    scheme:'(a) Besi daripada kereta dan tiang besi mengenakan tarikan magnet lalu mempesongkan jarum kompas [2m]\n(b) Kawasan lapang / padang sekolah kerana bebas gangguan besi dan magnet [2m]\n(c) Berdiri menghadap matahari terbit (Timur), belakang Barat, tangan kiri Utara, tangan kanan Selatan [2m]' },
+  { id:'s18', diff:'Tinggi', title:'KBAT: Merancang Laluan Menyelamat Menggunakan Bearing', marks:6,
+    stimulus:'Pasukan penyelamat bergerak dari Pangkalan (0,0) ke Lokasi A pada bearing 45°, kemudian ke Lokasi B pada bearing 135°. <span class="zh">(救援队先往45°走，再往135°走。)</span>',
+    svg: svgTownGrid([{k:'P',label:'Pangkalan',x:55,y:115},{k:'A',label:'Lokasi A',x:125,y:50},{k:'B',label:'Lokasi B',x:195,y:115}],'P','A'),
+    parts:[{q:'(a) Nyatakan arah mata angin bagi setiap peringkat perjalanan.',m:2},{q:'(b) Jika jarak Pangkalan–A sama dengan A–B, apakah arah Pangkalan dari Lokasi B?',m:2},{q:'(c) Nyatakan bearing sudutan untuk pulang terus dari B ke Pangkalan.',m:2}],
+    hints:['45° = Timur Laut, 135° = Tenggara.','Lokasi B berada tepat di sebelah Timur Pangkalan.','Pulang dari B ke Pangkalan = arah Barat (270°).'],
+    scheme:'(a) P→A: Timur Laut; A→B: Tenggara [2m]\n(b) Barat (T) [2m]\n(c) 270° [2m]' },
+  { id:'s19', diff:'Tinggi', title:'KBAT: Kesilapan Bacaan Jangka Sudut > 180°', marks:6,
+    stimulus:'Ramesh mengukur bearing sebuah masjid dari rumahnya dan menulis jawapan 60°. Namun, pada peta masjid itu terletak di sebelah Barat Daya rumahnya. <span class="zh">(拉梅什测得清真寺方位角为60°，但地图显示在西南方。)</span>',
+    svg: svgBearing(240,'R','M',false),
+    parts:[{q:'(a) Kenal pasti kesilapan yang dilakukan oleh Ramesh.',m:2},{q:'(b) Hitung bearing sudutan sebenar masjid tersebut.',m:2},{q:'(c) Mengapakah kesilapan ini sering berlaku dalam peperiksaan?',m:2}],
+    hints:['Ramesh terlupa menambah 180° apabila meletakkan jangka sudut di sebelah kiri.','180° + 60° = 240°.'],
+    scheme:'(a) Ramesh tidak menambah 180° pada bacaan jangka sudut sebelah kiri [2m]\n(b) 180° + 60° = 240° [2m]\n(c) Murid membaca sudut dari Selatan (180°) tetapi menganggap ia dari Utara (0°) [2m]' },
+  { id:'s20', diff:'Tinggi', title:'KBAT: Teknologi Moden vs. Kompas Magnetik', marks:6,
+    stimulus:'Kini ramai pelancong menggunakan GPS telefon pintar berbanding kompas magnetik tradisional. <span class="zh">(现代游客常用GPS取代传统指南针。)</span>',
+    svg:'',
+    parts:[{q:'(a) Nyatakan satu kelebihan GPS berbanding kompas magnetik.',m:2},{q:'(b) Mengapakah kemahiran membaca kompas magnetik masih penting ketika mendaki hutan?',m:2},{q:'(c) Berikan satu contoh aplikasi moden lain yang membantu penentuan arah.',m:2}],
+    hints:['GPS memberi laluan tepat dan peta digital.','Di dalam hutan tiada isyarat internet/bateri boleh habis.','Contoh: Navigator, Google Maps, aplikasi kompas.'],
+    scheme:'(a) Memberi lokasi/laluan tepat dengan cepat serta memaparkan jarak [2m]\n(b) Tidak memerlukan bateri atau liputan internet/satelit di hutan tebal [2m]\n(c) Aplikasi kompas telefon pintar / Navigator / Peta digital [2m]' }
+];
+
+// ==================== QUIZ ENGINE ====================
+let activeFilter = 'all';
+let quizList = [];
+let quizIdx = 0;
+let sessionCorrect = 0;
+let hintLevel = 0;
+
+function getFilteredQuiz() {
+  return activeFilter === 'all' ? [...QUIZ_QUESTIONS] : QUIZ_QUESTIONS.filter(q => q.sub === activeFilter);
+}
+function startQuiz(list) {
+  quizList = list;
+  quizIdx = 0;
+  sessionCorrect = 0;
+  hintLevel = 0;
+  renderQuizQuestion();
+}
+function renderQuizQuestion() {
+  const container = document.getElementById('quiz-container');
+  const total = quizList.length;
+  if (!total) { container.innerHTML = '<p>Tiada soalan.</p>'; return; }
+  if (quizIdx >= total) {
+    container.innerHTML = `<div class="key-box" style="text-align:center;padding:24px;">
+      <h3 style="margin-top:0;color:var(--primary-dark);">🎉 Tahniah! Sesi Tamat <span class="zh">(测验完成)</span></h3>
+      <p style="font-size:1.1rem;font-weight:800;">Skor Sesi Ini: ${sessionCorrect} / ${total}</p>
+      <button class="btn btn-primary" onclick="startQuiz(getFilteredQuiz())">Cuba Semula <span class="zh">(再做一次)</span></button>
+    </div>`;
+    return;
+  }
+  const q = quizList[quizIdx];
+  document.getElementById('quiz-progress-text').textContent = `Soalan ${quizIdx+1} daripada ${total}`;
+  document.getElementById('quiz-session-score').textContent = `Betul Sesi Ini: ${sessionCorrect}`;
+  document.getElementById('quiz-progress-bar').style.width = `${Math.round(((quizIdx)/total)*100)}%`;
+
+  let bodyHtml = '';
+  if (q.type === 'OAP') {
+    const letters = ['A','B','C','D'];
+    bodyHtml = `<div class="options-list">` + q.opts.map((opt,i) =>
+      `<button class="opt-btn" onclick="gradeOAP(${i})"><span class="opt-key">${letters[i]}</span><span>${opt}</span></button>`
+    ).join('') + `</div>`;
+  } else if (q.type === 'TF') {
+    bodyHtml = `<div class="options-list" style="grid-template-columns:1fr 1fr;">
+      <button class="opt-btn" onclick="gradeTF(true)"><span class="opt-key">✓</span><span>Betul <span class="zh">(正确)</span></span></button>
+      <button class="opt-btn" onclick="gradeTF(false)"><span class="opt-key">✕</span><span>Salah <span class="zh">(错误)</span></span></button>
+    </div>`;
+  } else if (q.type === 'FILL') {
+    bodyHtml = `<div style="display:flex;gap:8px;align-items:center;margin:14px 0;flex-wrap:wrap;">
+      <input type="text" id="fill-input" placeholder="Taip jawapan anda...">
+      <button class="btn btn-primary" onclick="gradeFill()">Semak Jawapan <span class="zh">提交</span></button>
+    </div>`;
+  } else if (q.type === 'MATCH') {
+    const rightOpts = [...q.pairs.map(p => p.r)].sort();
+    bodyHtml = q.pairs.map((p,i) => `<div class="match-row">
+      <strong>${p.l}</strong>
+      <select id="match-sel-${i}">
+        <option value="">-- Pilih --</option>
+        ${rightOpts.map(r => `<option value="${r}">${r}</option>`).join('')}
+      </select>
+    </div>`).join('') + `<button class="btn btn-primary" style="margin-top:8px;" onclick="gradeMatch()">Semak Padanan <span class="zh">检查配对</span></button>`;
+  } else if (q.type === 'SEQ') {
+    if (!q._shuffled) q._shuffled = [...q.items].sort(() => Math.random()-0.5);
+    bodyHtml = `<div id="seq-list">` + q._shuffled.map((item,i) => `<div class="seq-item">
+      <span><strong>${i+1}.</strong> ${item}</span>
+      <div class="seq-btns">
+        <button onclick="moveSeq(${i},-1)">↑</button>
+        <button onclick="moveSeq(${i},1)">↓</button>
+      </div>
+    </div>`).join('') + `</div><button class="btn btn-primary" style="margin-top:8px;" onclick="gradeSeq()">Semak Urutan <span class="zh">检查顺序</span></button>`;
+  }
+
+  container.innerHTML = `
+    <div style="margin-bottom:8px;">
+      <span class="badge badge-teal">${q.sub}</span>
+      <span class="badge badge-amber">${q.type === 'OAP' ? 'OAP' : 'OPB ('+q.type+')'}</span>
+    </div>
+    <p style="font-size:1.05rem;font-weight:700;margin:8px 0 4px;">${q.q}</p>
+    <p class="zh" style="margin:0 0 10px;font-size:0.92rem;">${q.zh}</p>
+    ${q.svg ? `<div class="svg-wrap" style="margin-bottom:12px;">${q.svg}</div>` : ''}
+    <div id="quiz-interaction">${bodyHtml}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      <button class="btn btn-sm btn-outline" onclick="showNextHint()">💡 Tunjuk Pembayang Seterusnya (+1 Langkah)</button>
+      <button class="btn btn-sm btn-outline" onclick="resetHints()">↺ Set Semula Pembayang</button>
+    </div>
+    <div id="hint-area"></div>
+    <div id="quiz-feedback"></div>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;">
+      <button class="btn btn-sm btn-outline" ${quizIdx===0?'disabled':''} onclick="quizIdx--;hintLevel=0;renderQuizQuestion();">← Sebelum</button>
+      <button class="btn btn-sm btn-primary" onclick="quizIdx++;hintLevel=0;renderQuizQuestion();">Soalan Seterusnya →</button>
+    </div>`;
+}
+window.moveSeq = function(idx, dir) {
+  const q = quizList[quizIdx];
+  const n = idx + dir;
+  if (n < 0 || n >= q._shuffled.length) return;
+  [q._shuffled[idx], q._shuffled[n]] = [q._shuffled[n], q._shuffled[idx]];
+  renderQuizQuestion();
+};
+window.showNextHint = function() {
+  const q = quizList[quizIdx];
+  if (hintLevel < q.hints.length) hintLevel++;
+  const area = document.getElementById('hint-area');
+  area.innerHTML = q.hints.slice(0, hintLevel).map((h,i) => `<div class="hint-box"><strong>Pembayang ${i+1}:</strong> ${h}</div>`).join('');
+};
+window.resetHints = function() {
+  hintLevel = 0;
+  document.getElementById('hint-area').innerHTML = '';
+};
+function recordResult(q, isCorrect, msg) {
+  const fb = document.getElementById('quiz-feedback');
+  fb.innerHTML = `<div class="feedback-box ${isCorrect?'feedback-ok':'feedback-err'}">${msg}</div>`;
+  if (isCorrect) {
+    sessionCorrect++;
+    if (!state.answeredIds[q.id]) {
+      state.score += 10;
+      state.correctCount++;
+      state.answeredIds[q.id] = true;
+    }
+  } else if (state.settings.autoMistake) {
+    if (!state.mistakes.find(m => m.id === q.id)) {
+      state.mistakes.push({ id:q.id, sub:q.sub, q:q.q, zh:q.zh, kind:'Kuiz' });
+    }
+  }
+  saveState();
+  renderBadges();
+}
+window.gradeOAP = function(choice) {
+  const q = quizList[quizIdx];
+  const btns = document.querySelectorAll('#quiz-interaction .opt-btn');
+  btns.forEach((b,i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('correct');
+    else if (i === choice) b.classList.add('wrong');
+  });
+  recordResult(q, choice === q.ans, choice === q.ans ? '✅ Syabas! Jawapan anda tepat.' : `❌ Kurang tepat. Jawapan betul: <strong>${q.opts[q.ans]}</strong>`);
+};
+window.gradeTF = function(choice) {
+  const q = quizList[quizIdx];
+  const btns = document.querySelectorAll('#quiz-interaction .opt-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[choice?0:1].classList.add(choice===q.ans?'correct':'wrong');
+  recordResult(q, choice === q.ans, choice === q.ans ? '✅ Betul!' : `❌ Salah. Jawapan tepat ialah <strong>${q.ans?'Betul':'Salah'}</strong>.`);
+};
+window.gradeFill = function() {
+  const q = quizList[quizIdx];
+  const val = document.getElementById('fill-input').value.trim().toLowerCase();
+  const ok = val === String(q.ans).toLowerCase();
+  recordResult(q, ok, ok ? `✅ Tepat! Jawapan ialah <strong>${q.ans}</strong>.` : `❌ Cuba lagi. Jawapan tepat: <strong>${q.ans}</strong>.`);
+};
+window.gradeMatch = function() {
+  const q = quizList[quizIdx];
+  let ok = true;
+  q.pairs.forEach((p,i) => {
+    const sel = document.getElementById('match-sel-'+i).value;
+    if (sel !== p.r) ok = false;
+  });
+  recordResult(q, ok, ok ? '✅ Semua padanan betul!' : '❌ Ada padanan yang kurang tepat. Sila semak semula.');
+};
+window.gradeSeq = function() {
+  const q = quizList[quizIdx];
+  const ok = q._shuffled.every((it,i) => it === q.items[i]);
+  recordResult(q, ok, ok ? '✅ Urutan langkah tepat!' : '❌ Urutan belum tepat. Cuba periksa langkah pertama dan terakhir.');
+};
+
+document.querySelectorAll('#quiz-filters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#quiz-filters .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    startQuiz(getFilteredQuiz());
+  });
+});
+document.getElementById('btn-random-5').addEventListener('click', () => {
+  const pool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5).slice(0,5);
+  startQuiz(pool);
+});
+
+// ==================== SUBJECTIVE / KBAT ====================
+let subjFilter = 'all';
+function renderSubj() {
+  const list = subjFilter === 'all' ? SUBJ_QUESTIONS : SUBJ_QUESTIONS.filter(s => s.diff === subjFilter);
+  const el = document.getElementById('subj-container');
+  el.innerHTML = list.map((s,idx) => {
+    const bClass = s.diff==='Rendah'?'badge-green':(s.diff==='Sederhana'?'badge-amber':'badge-red');
+    return `<div class="card" style="box-shadow:none;border-color:#cbd5e1;">
+      <div class="q-meta">
+        <strong>${idx+1}. ${s.title}</strong>
+        <div><span class="badge ${bClass}">${s.diff}</span> <span class="badge badge-teal">${s.marks} markah</span></div>
+      </div>
+      <p style="margin:6px 0;">${s.stimulus}</p>
+      ${s.svg ? `<div class="svg-wrap" style="margin:8px 0;">${s.svg}</div>` : ''}
+      ${s.parts.map(p => `<div class="subq-box">
+        <div><strong>${p.q}</strong> <span style="font-size:0.82rem;color:#64748b;">[${p.m} markah]</span></div>
+        <textarea placeholder="Tulis jawapan ringkas anda di sini..."></textarea>
+      </div>`).join('')}
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <button class="btn btn-sm btn-outline" onclick="showSubjHint('${s.id}')">💡 Tunjuk Pembayang Seterusnya (+1 Langkah / 下一步提示)</button>
+        <button class="btn btn-sm btn-primary" onclick="toggleScheme('${s.id}')">📋 Skema Pemarkahan <span class="zh">(评分标准)</span></button>
+      </div>
+      <div id="sh-${s.id}"></div>
+      <div id="sc-${s.id}" class="scheme-box" style="display:none;white-space:pre-line;"><strong>Skema Pemarkahan:</strong>\n${s.scheme}</div>
+    </div>`;
+  }).join('');
+}
+const subjHintStep = {};
+window.showSubjHint = function(id) {
+  const s = SUBJ_QUESTIONS.find(x => x.id === id);
+  subjHintStep[id] = Math.min((subjHintStep[id]||0)+1, s.hints.length);
+  document.getElementById('sh-'+id).innerHTML = s.hints.slice(0, subjHintStep[id]).map((h,i) => `<div class="hint-box"><strong>Langkah ${i+1}:</strong> ${h}</div>`).join('');
+};
+window.toggleScheme = function(id) {
+  const box = document.getElementById('sc-'+id);
+  const show = box.style.display === 'none';
+  box.style.display = show ? 'block' : 'none';
+  if (show && !state.subjOpened[id]) {
+    state.subjOpened[id] = true;
+    state.score += 5;
+    saveState();
+    renderBadges();
+  }
+};
+document.querySelectorAll('#subj-filters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#subj-filters .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    subjFilter = btn.dataset.sfilter;
+    renderSubj();
+  });
+});
+
+// ==================== BUKU KESILAPAN ====================
+function renderMistakes() {
+  const el = document.getElementById('mistakes-container');
+  if (!state.mistakes.length) {
+    el.innerHTML = `<div class="key-box" style="text-align:center;">🎉 Tiada kesilapan direkodkan lagi! Teruskan usaha cemerlang anda. <span class="zh">(太棒了，目前没有错题！)</span></div>`;
+    return;
+  }
+  el.innerHTML = state.mistakes.map(m => `<div class="subq-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div>
+      <span class="badge badge-red">${m.sub}</span>
+      <div style="font-weight:700;margin-top:4px;">${m.q}</div>
+      <div class="zh" style="font-size:0.86rem;">${m.zh}</div>
+    </div>
+    <button class="btn btn-sm btn-primary" onclick="retryMistake('${m.id}')">Ulang Cuba <span class="zh">重做</span></button>
+  </div>`).join('');
+}
+window.retryMistake = function(id) {
+  const q = QUIZ_QUESTIONS.find(x => x.id === id);
+  if (!q) return;
+  switchTab('kuiz');
+  startQuiz([q]);
+};
+document.getElementById('btn-clear-mistakes').addEventListener('click', () => {
+  state.mistakes = [];
+  saveState();
+  renderMistakes();
+});
+
+// ==================== PELEKAT & PENCAPAIAN ====================
+const BADGES = [
+  { id:'b1', name:'Pakar Kompas', zh:'指南针达人', desc:'Jawab betul sekurang-kurangnya 3 soalan kuiz.', check:() => state.correctCount >= 3, icon:'🧭' },
+  { id:'b2', name:'Juara Bearing', zh:'方位角大师', desc:'Kumpul sekurang-kurangnya 50 mata skor.', check:() => state.score >= 50, icon:'📐' },
+  { id:'b3', name:'Penjelajah Peta', zh:'地图探险家', desc:'Jawab betul sekurang-kurangnya 10 soalan kuiz.', check:() => state.correctCount >= 10, icon:'🗺️' },
+  { id:'b4', name:'Bintang Harian', zh:'每日之星', desc:'Capai streak harian ≥ 1 hari.', check:() => state.streak >= 1, icon:'⭐' },
+  { id:'b5', name:'Penyelesai KBAT', zh:'应用题高手', desc:'Semak 3 skema pemarkahan soalan subjektif.', check:() => Object.keys(state.subjOpened).length >= 3, icon:'🏆' }
+];
+function renderBadges() {
+  const el = document.getElementById('badges-container');
+  el.innerHTML = BADGES.map(b => {
+    const ok = b.check();
+    return `<div class="badge-card ${ok?'unlocked':'locked'}">
+      <div style="font-size:2.4rem;margin-bottom:6px;">${b.icon}</div>
+      <div style="font-weight:800;color:var(--primary-dark);">${b.name}</div>
+      <div class="zh" style="font-size:0.85rem;">${b.zh}</div>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:6px;">${b.desc}</div>
+      <div style="margin-top:8px;"><span class="badge ${ok?'badge-green':'badge-teal'}">${ok?'Dibuka ✓':'Belum Dibuka'}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== TABS & SETTINGS ====================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  if (tabId === 'kesilapan') renderMistakes();
+  if (tabId === 'pelekat') renderBadges();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+document.getElementById('set-zh').addEventListener('change', e => { state.settings.showZh = e.target.checked; saveState(); });
+document.getElementById('set-auto-mistake').addEventListener('change', e => { state.settings.autoMistake = e.target.checked; saveState(); });
+document.getElementById('btn-font-normal').addEventListener('click', () => { state.settings.textSize = 'normal'; saveState(); });
+document.getElementById('btn-font-large').addEventListener('click', () => { state.settings.textSize = 'large'; saveState(); });
+
+const modal = document.getElementById('confirm-modal');
+document.getElementById('btn-reset-all').addEventListener('click', () => modal.classList.add('show'));
+document.getElementById('modal-cancel').addEventListener('click', () => modal.classList.remove('show'));
+document.getElementById('modal-confirm').addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  state = { score:0, streak:1, lastDate:new Date().toISOString().slice(0,10), answeredIds:{}, correctCount:0, mistakes:[], subjOpened:{}, settings:{showZh:true,autoMistake:true,textSize:'normal'} };
+  saveState();
+  renderMistakes();
+  renderBadges();
+  startQuiz(getFilteredQuiz());
+  modal.classList.remove('show');
+});
+
+// ==================== INIT ====================
+loadState();
+updateHeader();
+renderW1();
+renderW2();
+startQuiz(getFilteredQuiz());
+renderSubj();
+renderMistakes();
+renderBadges();
+</script>
+</body>
+</html>

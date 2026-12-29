@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 7: Saliran 水系 — KSSM Geografi Tingkatan 1</title>
+<style>
+  :root {
+    --bg: #f1f7f6;
+    --surface: #ffffff;
+    --surface-alt: #e8f3f1;
+    --ink: #0f2924;
+    --muted: #4b6862;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --water: #0284c7;
+    --water-light: #e0f2fe;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --border: #c5ded9;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
+    --font-scale: 1;
+  }
+  body.large-text { --font-scale: 1.15; }
+  body.hide-zh .zh-text { display: none !important; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+    color: #fff;
+    padding: 14px 18px 10px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+  }
+  .header-top {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: calc(1.35rem * var(--font-scale));
+    font-weight: 800;
+  }
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: calc(0.84rem * var(--font-scale));
+    color: #e0f2fe;
+  }
+  .counters { display: flex; gap: 10px; align-items: center; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: calc(0.88rem * var(--font-scale));
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  nav.tabs {
+    max-width: 1120px;
+    margin: 10px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #f0f9ff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: calc(0.85rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+    border-color: #fff;
+  }
+  main.container {
+    max-width: 1120px;
+    margin: 20px auto 48px;
+    padding: 0 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: calc(1.2rem * var(--font-scale));
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 6px;
+  }
+  .zh-note { color: var(--muted); font-weight: 600; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .info-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary-dark); display: block; margin-bottom: 4px; }
+  table.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: calc(0.9rem * var(--font-scale));
+  }
+  table.compare-table th, table.compare-table td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.compare-table th {
+    background: var(--water-light);
+    color: #0c4a6e;
+    font-weight: 700;
+  }
+  .svg-frame {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-frame svg { max-width: 100%; height: auto; }
+  .svg-caption { font-size: calc(0.84rem * var(--font-scale)); color: var(--muted); margin-top: 6px; font-weight: 600; }
+  .widget-box {
+    background: #f0f9ff;
+    border: 2px solid #7dd3fc;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .widget-badge {
+    background: var(--water);
+    color: #fff;
+    font-size: calc(0.76rem * var(--font-scale));
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .pill-btn {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: calc(0.84rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: calc(0.88rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-secondary { background: var(--surface); color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-danger { background: var(--err); color: #fff; }
+  .marker-dot { cursor: pointer; transition: opacity 0.15s ease; }
+  .marker-dot:hover { opacity: 0.8; }
+  .quiz-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0 16px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--water)); width: 0%; }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .tag { background: var(--primary-light); color: var(--primary-dark); font-size: calc(0.76rem * var(--font-scale)); font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+  .tag-diff-r { background: #dcfce7; color: #166534; }
+  .tag-diff-s { background: #fef3c7; color: #92400e; }
+  .tag-diff-t { background: #fee2e2; color: #991b1b; }
+  .option-list { display: grid; gap: 9px; margin: 12px 0; }
+  .option-btn {
+    text-align: left;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: calc(0.92rem * var(--font-scale));
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+  .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; font-weight: 700; }
+  .feedback-box { border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback-ok { background: var(--ok-bg); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--err-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .hint-list { margin: 8px 0 0; padding-left: 20px; }
+  .hint-list li { margin-bottom: 5px; background: var(--accent-light); padding: 6px 10px; border-radius: 8px; }
+  .scheme-box { background: #f8fafc; border: 1px dashed var(--primary); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+  .subq-block { background: var(--surface-alt); border-radius: 10px; padding: 12px; margin-top: 10px; }
+  .subq-block input, .match-item select, .opb-row input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: calc(0.9rem * var(--font-scale));
+    margin-top: 6px;
+    background: #fff;
+  }
+  .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+  .match-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .badge-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; background: var(--surface); }
+  .badge-card.unlocked { border-color: var(--primary); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+  .badge-card.locked { opacity: 0.58; filter: grayscale(0.75); }
+  .setting-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { background: #fff; border-radius: 16px; padding: 22px; max-width: 420px; width: 100%; }
+  .nav-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  input[type="range"] { width: 100%; max-width: 420px; accent-color: var(--water); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="title-block">
+      <h1>Bab 7: Saliran 水系</h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa 双语互动复习</p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="hdrStreak">1</span> <span class="zh-text">连续天数</span></div>
+      <div class="counter-pill">⭐ <span id="hdrScore">0</span> <span class="zh-text">分数</span></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh-text">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh-text">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh-text">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh-text">(错题本)</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh-text">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh-text">(设置)</span></button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: RINGKASAN -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <div class="card">
+      <h2>7.1 Pandang Darat Fizikal Peringkat Aliran Sungai <span class="zh-note zh-text">(河流上、中、下游的自然景观)</span></h2>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Peringkat <span class="zh-text">(阶段)</span></th>
+            <th>Kecerunan &amp; Aliran <span class="zh-text">(坡度与流速)</span></th>
+            <th>Tindakan Utama <span class="zh-text">(主要作用)</span></th>
+            <th>Bentuk Muka Bumi <span class="zh-text">(形成地形)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hulu Sungai</strong><br><span class="zh-text">(上游)</span></td>
+            <td>Cerun curam, aliran air deras</td>
+            <td>Hakisan menegak <span class="zh-text">(下蚀)</span></td>
+            <td>Lurah berbentuk 'V', air terjun, jeram, lubang periuk</td>
+          </tr>
+          <tr>
+            <td><strong>Tengah Sungai</strong><br><span class="zh-text">(中游)</span></td>
+            <td>Cerun sederhana landai, aliran sederhana deras</td>
+            <td>Hakisan melebar <span class="zh-text">(侧蚀)</span> &amp; pengangkutan</td>
+            <td>Lurah berbentuk 'U', susuh bukit berpanca, likuan sungai</td>
+          </tr>
+          <tr>
+            <td><strong>Hilir Sungai</strong><br><span class="zh-text">(下游)</span></td>
+            <td>Cerun sangat landai, aliran perlahan</td>
+            <td>Pemendapan <span class="zh-text">(沉积)</span> yang giat</td>
+            <td>Dataran banjir, tetambak, tasik ladam, delta</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div><strong>Widget 1: Penjelajah Peringkat Aliran Sungai &amp; Tasik Ladam</strong> <span class="zh-note zh-text">(河流阶段与牛轭湖形成模拟器)</span></div>
+          <span class="widget-badge">Interaktif 互动</span>
+        </div>
+        <div class="pill-row">
+          <button class="pill-btn active" id="w1ModeRiver">Profil Aliran Sungai <span class="zh-text">(河流纵剖面)</span></button>
+          <button class="pill-btn" id="w1ModeOxbow">4 Tahap Tasik Ladam <span class="zh-text">(牛轭湖4阶段)</span></button>
+        </div>
+        <div id="w1RiverCtrl">
+          <label for="riverSlider"><strong>Gerakkan peluncur (0–100%):</strong> <span id="riverStageLabel" style="color:var(--water);font-weight:700;">Peringkat Hulu (上游)</span></label><br>
+          <input type="range" id="riverSlider" min="0" max="100" value="15">
+        </div>
+        <div id="w1OxbowCtrl" style="display:none;">
+          <div class="pill-row" id="oxbowStepBtns">
+            <button class="pill-btn active" data-ox="1">Tahap 1: Likuan</button>
+            <button class="pill-btn" data-ox="2">Tahap 2: Hakisan Tebing</button>
+            <button class="pill-btn" data-ox="3">Tahap 3: Pemotongan</button>
+            <button class="pill-btn" data-ox="4">Tahap 4: Tasik Ladam</button>
+          </div>
+        </div>
+        <div class="svg-frame" id="w1SvgFrame"></div>
+        <div class="info-box" id="w1InfoBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>7.2 Sungai dan Tasik Utama di Malaysia <span class="zh-note zh-text">(马来西亚的主要河流与湖泊)</span></h2>
+      <div class="grid-2">
+        <div class="info-box"><strong>Sungai Semenanjung</strong>Sg. Pahang (terpanjang di Semenanjung), Sg. Perak (Temenggor, Chenderoh, Bersia, Kenering), Sg. Kelantan, Sg. Terengganu (Kenyir), Sg. Muda, Sg. Bernam (sempadan Perak–Selangor), Sg. Endau, Sg. Golok (Malaysia–Thailand).</div>
+        <div class="info-box"><strong>Sungai Sabah &amp; Sarawak</strong>Sg. Rajang (terpanjang di Malaysia — 563 km, Empangan Bakun &amp; Murum), Sg. Baram, Sg. Lupar, Sg. Limbang, Sg. Kinabatangan (terpanjang di Sabah), Sg. Segama, Sg. Padas.</div>
+        <div class="info-box"><strong>Tasik Semula Jadi <span class="zh-text">(天然湖)</span></strong>Tasik Bera (terbesar di Malaysia, Pahang), Tasik Chini (Pahang), Loagan Bunut (Sarawak).</div>
+        <div class="info-box"><strong>Tasik Buatan Manusia <span class="zh-text">(人造湖)</span></strong>Tasik Kenyir (terbesar di Asia Tenggara, Terengganu), Tasik Temenggor, Tasik Chenderoh, Tasik Bakun, Tasik Putrajaya.</div>
+      </div>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div><strong>Widget 2: Peta Interaktif Sungai &amp; Tasik Utama Malaysia</strong> <span class="zh-note zh-text">(马来西亚主要河湖互动地图)</span></div>
+          <span class="widget-badge">Interaktif 互动</span>
+        </div>
+        <div class="pill-row" id="mapLayerBtns">
+          <button class="pill-btn active" data-mlayer="all">Semua 全部</button>
+          <button class="pill-btn" data-mlayer="sungai">Sungai Utama 主要河流</button>
+          <button class="pill-btn" data-mlayer="semulajadi">Tasik Semula Jadi 天然湖</button>
+          <button class="pill-btn" data-mlayer="buatan">Tasik Buatan 人造湖</button>
+        </div>
+        <div class="svg-frame">
+          <svg id="myMapSvg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Peta Sungai dan Tasik Utama Malaysia">
+            <rect x="0" y="0" width="640" height="260" rx="10" fill="#e0f2fe"/>
+            <path d="M95 45 L145 55 L178 125 L208 188 L188 205 L142 152 L112 95 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
+            <path d="M315 178 L420 135 L465 112 L490 128 L435 178 L345 208 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
+            <path d="M465 112 L515 58 L572 78 L555 128 L490 128 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
+            <text x="275" y="135" fill="#0369a1" font-size="11" font-weight="700">Laut China Selatan</text>
+            <g id="mapMarkers"></g>
+          </svg>
+        </div>
+        <div id="mapDetail" class="info-box">Klik mana-mana penanda pada peta untuk melihat maklumat panjang, negeri, fungsi sempadan dan empangan hidroelektrik. 点击地图标记查看详情。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>7.3 Kepentingan Sungai dan Tasik di Malaysia <span class="zh-note zh-text">(河流与湖泊的重要性)</span></h2>
+      <div class="grid-2">
+        <div class="info-box"><strong>1. Penjanaan Kuasa Hidroelektrik <span class="zh-text">(水力发电)</span></strong>Empangan Kenyir, Bakun, Temenggor, Pergau dan Tenom Pangi.</div>
+        <div class="info-box"><strong>2. Sumber Air Domestik &amp; Perindustrian <span class="zh-text">(家庭与工业用水)</span></strong>Sungai Pahang, Sungai Muda, Sungai Selangor.</div>
+        <div class="info-box"><strong>3. Pengairan Pertanian <span class="zh-text">(农业灌溉)</span></strong>Rancangan Pengairan Muda (Sg. Muda) dan Kemubu (Sg. Kelantan) — padi 2 kali setahun.</div>
+        <div class="info-box"><strong>4. Pengangkutan &amp; Perhubungan <span class="zh-text">(水上交通)</span></strong>Sungai Rajang &amp; Kinabatangan menghubungkan pedalaman Sabah/Sarawak.</div>
+        <div class="info-box"><strong>5. Sempadan Semula Jadi <span class="zh-text">(天然边界)</span></strong>Sungai Golok (Malaysia–Thailand) dan Sungai Bernam (Perak–Selangor).</div>
+        <div class="info-box"><strong>6. Rekreasi, Pelancongan &amp; Sumber Protein <span class="zh-text">(旅游与淡水渔业)</span></strong>Taman Negara Sg. Tembeling, Tasik Kenyir, Tasik Bera, Sg. Melaka; ikan patin &amp; tilapia.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Mod Kuiz <span class="zh-note zh-text">(测验 — 40 Soalan OAP &amp; OPB)</span></h2>
+          <div id="quizProgressText" class="zh-note">Soalan 1 daripada 40</div>
+        </div>
+        <button class="btn btn-accent" id="btnRandom5">Mula Sesi Rawak 5 Soalan <span class="zh-text">(随机5题)</span></button>
+      </div>
+      <div class="pill-row" id="quizFilterRow">
+        <button class="pill-btn active" data-filter="all">Semua (40)</button>
+        <button class="pill-btn" data-filter="7.1a">7.1a Hulu &amp; Tengah</button>
+        <button class="pill-btn" data-filter="7.1b">7.1b Hilir &amp; Tasik Ladam</button>
+        <button class="pill-btn" data-filter="7.2">7.2 Sungai &amp; Tasik</button>
+        <button class="pill-btn" data-filter="7.3">7.3 Kepentingan</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="quizProgressBar"></div></div>
+      <div id="quizContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="quizPrev">← Sebelumnya</button>
+        <button class="btn" id="quizNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Soalan Subjektif / KBAT <span class="zh-note zh-text">(应用题 — 20 Soalan Nisbah 5:3:2)</span></h2>
+          <div id="subProgressText" class="zh-note">Soalan 1 daripada 20</div>
+        </div>
+        <div class="pill-row" id="subDiffRow">
+          <button class="pill-btn active" data-diff="all">Semua (20)</button>
+          <button class="pill-btn" data-diff="R">Rendah (10)</button>
+          <button class="pill-btn" data-diff="S">Sederhana (6)</button>
+          <button class="pill-btn" data-diff="T">Tinggi / KBAT (4)</button>
+        </div>
+      </div>
+      <div id="subContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="subPrev">← Sebelumnya</button>
+        <button class="btn" id="subNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Buku Kesilapan <span class="zh-note zh-text">(错题本)</span></h2>
+          <div class="zh-note">Rekod automatik jawapan salah untuk ulang kaji dan cuba semula.</div>
+        </div>
+        <button class="btn btn-danger" id="btnClearMistakes">Padam Semua <span class="zh-text">(清空错题)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh-note zh-text">(贴纸与成就徽章)</span></h2>
+      <p id="achievementSummary"></p>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh-note zh-text">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Papar Terjemahan 华语 [中文]</strong><div class="zh-note">Tunjukkan istilah dwibahasa Bahasa Melayu + 华语.</div></div>
+        <input type="checkbox" id="toggleZh" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><div class="zh-note">自动将错题存入错题本。</div></div>
+        <input type="checkbox" id="toggleAutoSave" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div><strong>Saiz Teks <span class="zh-text">(字体大小)</span></strong><div class="zh-note">Pilih Biasa atau Besar.</div></div>
+        <div class="pill-row" style="margin:0;">
+          <button class="pill-btn active" id="fontNormal">Biasa</button>
+          <button class="pill-btn" id="fontLarge">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border:none;">
+        <div><strong>Set Semula Semua Kemajuan <span class="zh-text">(重置进度)</span></strong><div class="zh-note">Padam skor, buku kesilapan dan lencana.</div></div>
+        <button class="btn btn-danger" id="btnOpenReset">Set Semula <span class="zh-text">(重置)</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 style="margin-top:0;">Sahkan Set Semula <span class="zh-text">(确认重置)</span></h3>
+    <p>Adakah anda pasti mahu memadamkan semua skor, rekod Buku Kesilapan dan lencana pencapaian?</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-secondary" id="btnCancelReset">Batal <span class="zh-text">(取消)</span></button>
+      <button class="btn btn-danger" id="btnConfirmReset">Ya, Padam Semua <span class="zh-text">(确认清空)</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'kssm_geo_t1_bab7_state_v1';
+  const defaultState = { streak: 1, score: 0, showZh: true, autoSaveMistakes: true, largeText: false, answeredQuiz: {}, mistakes: [], completedSub: [], unlockedBadges: [] };
+  let state = loadState();
+  function loadState() {
+    try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState); }
+    catch (e) { return Object.assign({}, defaultState); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateHeader(); checkBadges();
+  }
+  function updateHeader() {
+    document.getElementById('hdrStreak').textContent = state.streak;
+    document.getElementById('hdrScore').textContent = state.score;
+    document.body.classList.toggle('hide-zh', !state.showZh);
+    document.body.classList.toggle('large-text', !!state.largeText);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'kesilapan') renderMistakes();
+      if (btn.dataset.tab === 'pelekat') renderBadges();
+    });
+  });
+
+  // Widget 1: River Stages & Oxbow Lake
+  let w1Mode = 'river', oxStage = 1;
+  function renderRiverSvg(val) {
+    const stage = val < 34 ? 'hulu' : (val < 68 ? 'tengah' : 'hilir');
+    const lbl = stage === 'hulu' ? 'Peringkat Hulu (上游)' : (stage === 'tengah' ? 'Peringkat Tengah (中游)' : 'Peringkat Hilir (下游)');
+    document.getElementById('riverStageLabel').textContent = lbl;
+    const cx = 40 + (val / 100) * 520;
+    const cy = 35 + Math.pow(val / 100, 0.72) * 125;
+    document.getElementById('w1SvgFrame').innerHTML = `<svg viewBox="0 0 600 185" width="600" height="185" role="img" aria-label="Profil memanjang sungai">
+      <rect x="0" y="0" width="600" height="185" rx="10" fill="#e0f2fe"/>
+      <path d="M0 28 Q160 120 330 148 T600 164 L600 185 L0 185 Z" fill="#a7f3d0" stroke="#0f766e" stroke-width="2"/>
+      <path d="M25 32 Q170 118 330 146 T595 162" fill="none" stroke="#0284c7" stroke-width="5"/>
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+      <text x="85" y="24" font-size="11.5" font-weight="700" fill="#0f2924">Hulu 上游</text>
+      <text x="295" y="130" font-size="11.5" font-weight="700" fill="#0f2924">Tengah 中游</text>
+      <text x="510" y="148" font-size="11.5" font-weight="700" fill="#0f2924">Hilir 下游</text>
+    </svg>`;
+    const infos = {
+      hulu: '<strong>Peringkat Hulu (上游):</strong> Cerun curam, aliran deras, hakisan menegak giat → Lurah V, air terjun, jeram, lubang periuk.',
+      tengah: '<strong>Peringkat Tengah (中游):</strong> Cerun sederhana landai, hakisan melebar & pengangkutan → Lurah U, susuh bukit berpanca, likuan sungai.',
+      hilir: '<strong>Peringkat Hilir (下游):</strong> Cerun sangat landai, aliran perlahan, pemendapan giat → Dataran banjir, tetambak, tasik ladam, delta.'
+    };
+    document.getElementById('w1InfoBox').innerHTML = infos[stage];
+  }
+  function renderOxbowSvg(st) {
+    const paths = {
+      1: '<path d="M20 90 Q140 90 190 40 Q250 5 300 40 Q340 90 470 90" fill="none" stroke="#0284c7" stroke-width="18" stroke-linecap="round"/>',
+      2: '<path d="M20 90 Q165 90 215 35 Q250 5 285 35 Q335 90 470 90" fill="none" stroke="#0284c7" stroke-width="20" stroke-linecap="round"/>',
+      3: '<path d="M20 90 L470 90" fill="none" stroke="#0284c7" stroke-width="16"/><path d="M195 70 Q250 5 305 70" fill="none" stroke="#0284c7" stroke-width="14"/>',
+      4: '<path d="M20 95 L470 95" fill="none" stroke="#0284c7" stroke-width="16"/><path d="M195 62 Q250 8 305 62" fill="none" stroke="#0284c7" stroke-width="14" stroke-linecap="round"/>'
+    };
+    const txts = {
+      1: '<strong>Tahap 1:</strong> Likuan sungai terbentuk di kawasan tanah pamah yang landai.',
+      2: '<strong>Tahap 2:</strong> Hakisan giat di tebing cekung menyebabkan leher likuan semakin sempit.',
+      3: '<strong>Tahap 3:</strong> Semasa banjir, aliran sungai memotong leher likuan menjadi lurus.',
+      4: '<strong>Tahap 4:</strong> Pemendapan menutup likuan terputus lalu membentuk <strong>Tasik Ladam (牛轭湖)</strong>.'
+    };
+    document.getElementById('w1SvgFrame').innerHTML = `<svg viewBox="0 0 500 130" width="500" height="130" role="img" aria-label="Pembentukan Tasik Ladam">
+      <rect x="0" y="0" width="500" height="130" rx="10" fill="#dcfce7"/>${paths[st]}
+      <text x="250" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2924">Pembentukan Tasik Ladam — Tahap ${st}/4</text>
+    </svg>`;
+    document.getElementById('w1InfoBox').innerHTML = txts[st];
+  }
+  document.getElementById('w1ModeRiver').addEventListener('click', () => {
+    w1Mode = 'river';
+    document.getElementById('w1ModeRiver').classList.add('active');
+    document.getElementById('w1ModeOxbow').classList.remove('active');
+    document.getElementById('w1RiverCtrl').style.display = 'block';
+    document.getElementById('w1OxbowCtrl').style.display = 'none';
+    renderRiverSvg(Number(document.getElementById('riverSlider').value));
+  });
+  document.getElementById('w1ModeOxbow').addEventListener('click', () => {
+    w1Mode = 'oxbow';
+    document.getElementById('w1ModeOxbow').classList.add('active');
+    document.getElementById('w1ModeRiver').classList.remove('active');
+    document.getElementById('w1RiverCtrl').style.display = 'none';
+    document.getElementById('w1OxbowCtrl').style.display = 'block';
+    renderOxbowSvg(oxStage);
+  });
+  document.getElementById('riverSlider').addEventListener('input', e => renderRiverSvg(Number(e.target.value)));
+  document.querySelectorAll('#oxbowStepBtns .pill-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#oxbowStepBtns .pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      oxStage = Number(b.dataset.ox);
+      renderOxbowSvg(oxStage);
+    });
+  });
+  renderRiverSvg(15);
+
+  // Widget 2: Map markers
+  const markers = [
+    { x: 162, y: 122, type: 'sungai', color: '#0284c7', label: 'Sungai Pahang', info: '<strong>Sungai Pahang 彭亨河:</strong> Sungai terpanjang di Semenanjung Malaysia; sumber air domestik.' },
+    { x: 125, y: 88, type: 'sungai', color: '#0284c7', label: 'Sungai Perak', info: '<strong>Sungai Perak 霹雳河:</strong> Terdapat Empangan Temenggor, Chenderoh, Bersia & Kenering.' },
+    { x: 142, y: 55, type: 'sungai', color: '#0284c7', label: 'Sungai Golok', info: '<strong>Sungai Golok 哥乐河:</strong> Sempadan antarabangsa Malaysia–Thailand.' },
+    { x: 375, y: 170, type: 'sungai', color: '#0284c7', label: 'Sungai Rajang', info: '<strong>Sungai Rajang 拉让江 (Sarawak):</strong> Sungai terpanjang di Malaysia (563 km); pengangkutan pedalaman & Empangan Bakun/Murum.' },
+    { x: 545, y: 105, type: 'sungai', color: '#0284c7', label: 'Sungai Kinabatangan', info: '<strong>Sungai Kinabatangan 京那巴当岸河 (Sabah):</strong> Sungai terpanjang di Sabah.' },
+    { x: 168, y: 138, type: 'semulajadi', color: '#16a34a', label: 'Tasik Bera', info: '<strong>Tasik Bera 百乐湖 (Pahang):</strong> Tasik semula jadi terbesar di Malaysia.' },
+    { x: 178, y: 126, type: 'semulajadi', color: '#16a34a', label: 'Tasik Chini', info: '<strong>Tasik Chini 珍尼湖 (Pahang):</strong> Tasik semula jadi terkenal untuk pelancongan.' },
+    { x: 165, y: 86, type: 'buatan', color: '#d97706', label: 'Tasik Kenyir', info: '<strong>Tasik Kenyir 肯逸湖 (Terengganu):</strong> Tasik buatan manusia terbesar di Asia Tenggara; hidroelektrik.' },
+    { x: 425, y: 160, type: 'buatan', color: '#d97706', label: 'Tasik Bakun', info: '<strong>Tasik Bakun 巴贡水坝湖 (Sarawak):</strong> Empangan hidroelektrik utama.' }
+  ];
+  function renderMarkers(filter) {
+    const g = document.getElementById('mapMarkers');
+    const list = filter === 'all' ? markers : markers.filter(m => m.type === filter);
+    g.innerHTML = list.map(m => `<g class="marker-dot" data-idx="${markers.indexOf(m)}">
+      <circle cx="${m.x}" cy="${m.y}" r="8" fill="${m.color}" stroke="#fff" stroke-width="2"/><title>${m.label}</title></g>`).join('');
+    g.querySelectorAll('.marker-dot').forEach(el => {
+      el.addEventListener('click', () => { document.getElementById('mapDetail').innerHTML = markers[Number(el.dataset.idx)].info; });
+    });
+  }
+  document.querySelectorAll('#mapLayerBtns .pill-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#mapLayerBtns .pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderMarkers(b.dataset.mlayer);
+    });
+  });
+  renderMarkers('all');
+
+  // 40 Quiz Questions (25 OAP + 15 OPB)
+  const subtopicLabels = { '7.1a': '7.1a Hulu & Tengah', '7.1b': '7.1b Hilir & Tasik Ladam', '7.2': '7.2 Sungai & Tasik', '7.3': '7.3 Kepentingan' };
+  const oapBank = [
+    ['7.1a', 'Di peringkat hulu sungai, tindakan sungai yang paling giat ialah ___.', ['Hakisan menegak', 'Pemendapan', 'Pembentukan delta', 'Pembentukan tasik ladam'], 0, 'Cerun curam menyebabkan hakisan menegak yang giat.'],
+    ['7.1a', 'Antara berikut, bentuk muka bumi yang terhasil di peringkat hulu ialah ___.', ['Delta', 'Air terjun dan jeram', 'Tetambak', 'Tasik ladam'], 1, 'Air terjun, jeram, lurah V dan lubang periuk.'],
+    ['7.1a', 'Lurah sungai di peringkat hulu berbentuk ___.', ["Huruf 'V'", "Huruf 'U'", "Huruf 'L'", "Dataran rata"], 0, "Lurah sempit berbentuk 'V'."],
+    ['7.1a', 'Ciri utama peringkat tengah sungai ialah ___.', ['Cerun sangat curam', 'Lurah berbentuk U dan likuan sungai', 'Terbentuknya delta', 'Tiada hakisan'], 1, "Peringkat tengah membentuk lurah 'U', susuh bukit berpanca dan likuan."],
+    ['7.1a', 'Lubang periuk terbentuk akibat tindakan ___.', ['Hakisan pusaran air dan batu', 'Pemendapan lumpur', 'Angin', 'Pasang surut'], 0, 'Batuan berpusing dalam pusaran air menghakis dasar sungai.'],
+    ['7.1a', 'Susuh bukit berpanca lazimnya terdapat di peringkat ___.', ['Hulu', 'Tengah', 'Hilir', 'Muara laut'], 1, 'Susuh bukit berpanca terbentuk di peringkat tengah.'],
+    ['7.1b', 'Di peringkat hilir sungai, proses yang paling dominan ialah ___.', ['Hakisan menegak', 'Pemendapan', 'Gletser', 'Gempa bumi'], 1, 'Aliran perlahan menyebabkan bahan mendak dimendapkan.'],
+    ['7.1b', 'Bentuk muka bumi di muara sungai yang terhasil daripada pemendapan ialah ___.', ['Air terjun', 'Delta', 'Jeram', 'Lurah V'], 1, 'Delta terbentuk di muara sungai.'],
+    ['7.1b', 'Tasik ladam terbentuk daripada ___.', ['Likuan sungai yang terputus', 'Letusan gunung berapi', 'Empangan manusia', 'Air terjun'], 0, 'Likuan terputus semasa banjir membentuk tasik ladam.'],
+    ['7.1b', 'Tetambak dan dataran banjir terbentuk di peringkat ___.', ['Hulu', 'Tengah', 'Hilir', 'Gunung'], 2, 'Terbentuk akibat limpahan dan pemendapan di hilir.'],
+    ['7.1b', 'Aliran air di peringkat hilir adalah ___.', ['Sangat deras', 'Sederhana deras', 'Perlahan', 'Membeku'], 2, 'Cerun sangat landai menjadikan aliran perlahan.'],
+    ['7.1b', 'Faktor utama pembentukan delta ialah ___.', ['Kecerunan curam', 'Pemendapan kelodak di muara', 'Hakisan menegak', 'Air terjun tinggi'], 1, 'Kelodak dimendapkan apabila sungai memasuki laut.'],
+    ['7.2', 'Sungai terpanjang di Malaysia ialah ___.', ['Sungai Pahang', 'Sungai Rajang', 'Sungai Kinabatangan', 'Sungai Perak'], 1, 'Sungai Rajang di Sarawak (~563 km).'],
+    ['7.2', 'Sungai terpanjang di Semenanjung Malaysia ialah ___.', ['Sungai Pahang', 'Sungai Perak', 'Sungai Muda', 'Sungai Kelantan'], 0, 'Sungai Pahang.'],
+    ['7.2', 'Sungai terpanjang di Sabah ialah ___.', ['Sungai Segama', 'Sungai Padas', 'Sungai Kinabatangan', 'Sungai Baram'], 2, 'Sungai Kinabatangan.'],
+    ['7.2', 'Tasik semula jadi terbesar di Malaysia ialah ___.', ['Tasik Kenyir', 'Tasik Bera', 'Tasik Chini', 'Tasik Bakun'], 1, 'Tasik Bera di Pahang.'],
+    ['7.2', 'Tasik buatan manusia terbesar di Asia Tenggara ialah ___.', ['Tasik Kenyir', 'Tasik Bera', 'Tasik Temenggor', 'Tasik Putrajaya'], 0, 'Tasik Kenyir di Terengganu.'],
+    ['7.2', 'Sungai yang menjadi sempadan Malaysia dan Thailand ialah ___.', ['Sungai Golok', 'Sungai Bernam', 'Sungai Endau', 'Sungai Rajang'], 0, 'Sungai Golok.'],
+    ['7.2', 'Loagan Bunut merupakan tasik semula jadi di negeri ___.', ['Pahang', 'Sabah', 'Sarawak', 'Perak'], 2, 'Loagan Bunut terletak di Sarawak.'],
+    ['7.3', 'Empangan Bakun dan Murum terletak di ___.', ['Sabah', 'Sarawak', 'Perak', 'Terengganu'], 1, 'Terletak di lembangan Sungai Rajang, Sarawak.'],
+    ['7.3', 'Rancangan Pengairan Kemubu menggunakan sumber air dari ___.', ['Sungai Muda', 'Sungai Kelantan', 'Sungai Pahang', 'Sungai Perak'], 1, 'Mengairi sawah padi di Kelantan.'],
+    ['7.3', 'Sungai Bernam menjadi sempadan semula jadi antara ___.', ['Perak dan Selangor', 'Johor dan Pahang', 'Kedah dan Perlis', 'Sabah dan Sarawak'], 0, 'Sempadan Perak–Selangor.'],
+    ['7.3', 'Fungsi utama Sungai Rajang di pedalaman Sarawak ialah ___.', ['Pengangkutan dan perhubungan air', 'Pengairan teh', 'Pelabuhan antarabangsa laut dalam', 'Sempadan antarabangsa'], 0, 'Menghubungkan kawasan pedalaman yang sukar dilalui jalan darat.'],
+    ['7.3', 'Empangan Tenom Pangi terletak di negeri ___.', ['Sabah', 'Sarawak', 'Pahang', 'Kedah'], 0, 'Terletak di Sungai Padas, Sabah.'],
+    ['7.3', 'Antara berikut, contoh aktiviti perikanan air tawar di sungai ialah ___.', ['Ternakan ikan patin dan tilapia', 'Tangkapan ikan yu', 'Perlombongan petroleum', 'Penanaman kelapa sawit'], 0, 'Ikan patin dan tilapia merupakan sumber protein air tawar.']
+  ];
+  const quizQuestions = oapBank.map((item, idx) => ({
+    id: 'Q' + (idx + 1), type: 'OAP', subtopic: item[0], diff: idx % 5 === 4 ? 'T' : 'R',
+    prompt: item[1], options: item[2], answer: item[3], explanation: item[4],
+    hints: ['Kenal pasti kata kunci dalam ' + subtopicLabels[item[0]] + '.', 'Semak jadual atau peta di Tab Ringkasan.']
+  }));
+  const opbBank = [
+    ['7.1a', 'TF', 'Betul atau Salah: Hakisan menegak paling giat di peringkat hulu sungai.', ['Betul', 'Salah'], 0, 'Peringkat hulu bercerun curam dan aliran deras.'],
+    ['7.1a', 'TF', "Betul atau Salah: Lurah berbentuk 'U' terbentuk di peringkat hulu.", ['Betul', 'Salah'], 1, "Lurah berbentuk 'U' terbentuk di peringkat tengah."],
+    ['7.1b', 'TF', 'Betul atau Salah: Tasik ladam terbentuk akibat pemendapan di peringkat hilir.', ['Betul', 'Salah'], 0, 'Likuan sungai terputus dan ditutup oleh pemendapan.'],
+    ['7.1b', 'FILL', 'Lengkapkan: Bentuk muka bumi di muara sungai hasil pemendapan kelodak ialah ___.', 'delta', 'Delta terbentuk di muara sungai.'],
+    ['7.1a', 'MATCH', 'Padankan bentuk muka bumi dengan peringkat sungai:', [
+      { left: 'Air terjun', opts: ['Pilih...', 'Hulu', 'Tengah', 'Hilir'], ans: 'Hulu' },
+      { left: 'Susuh bukit berpanca', opts: ['Pilih...', 'Hulu', 'Tengah', 'Hilir'], ans: 'Tengah' },
+      { left: 'Delta', opts: ['Pilih...', 'Hulu', 'Tengah', 'Hilir'], ans: 'Hilir' }
+    ], 'Air terjun (Hulu), Susuh bukit berpanca (Tengah), Delta (Hilir).'],
+    ['7.2', 'MATCH', 'Kelaskan tasik berikut:', [
+      { left: 'Tasik Bera', opts: ['Pilih...', 'Semula Jadi', 'Buatan Manusia'], ans: 'Semula Jadi' },
+      { left: 'Tasik Kenyir', opts: ['Pilih...', 'Semula Jadi', 'Buatan Manusia'], ans: 'Buatan Manusia' },
+      { left: 'Tasik Chini', opts: ['Pilih...', 'Semula Jadi', 'Buatan Manusia'], ans: 'Semula Jadi' }
+    ], 'Bera & Chini = Semula Jadi; Kenyir = Buatan Manusia.'],
+    ['7.2', 'TF', 'Betul atau Salah: Sungai Pahang ialah sungai terpanjang di Malaysia.', ['Betul', 'Salah'], 1, 'Sungai Rajang ialah terpanjang di Malaysia.'],
+    ['7.2', 'FILL', 'Lengkapkan: Tasik semula jadi terbesar di Malaysia ialah Tasik ___.', 'Bera', 'Tasik Bera di Pahang.'],
+    ['7.2', 'FILL', 'Lengkapkan: Tasik buatan manusia terbesar di Asia Tenggara ialah Tasik ___.', 'Kenyir', 'Tasik Kenyir di Terengganu.'],
+    ['7.3', 'TF', 'Betul atau Salah: Rancangan Pengairan Muda dijalankan di Sungai Muda.', ['Betul', 'Salah'], 0, 'Menyokong penanaman padi dua kali setahun.'],
+    ['7.3', 'TF', 'Betul atau Salah: Sungai Endau menjadi sempadan Johor dan Pahang.', ['Betul', 'Salah'], 0, 'Sungai Endau mengalir sebagai sempadan Johor–Pahang.'],
+    ['7.3', 'FILL', 'Lengkapkan: Sungai yang menjadi sempadan Malaysia–Thailand ialah Sungai ___.', 'Golok', 'Sungai Golok.'],
+    ['7.1b', 'SEQ', 'Susun tahap pembentukan Tasik Ladam:', [
+      'Likuan → Hakisan tebing cekung → Pemotongan leher → Tasik ladam',
+      'Tasik ladam → Air terjun → Delta'
+    ], 0, 'Urutan proses likuan terputus membentuk tasik ladam.'],
+    ['7.2', 'TF', 'Betul atau Salah: Empangan Chenderoh terletak di Sungai Perak.', ['Betul', 'Salah'], 0, 'Sungai Perak mempunyai Temenggor, Chenderoh, Bersia, Kenering.'],
+    ['7.3', 'FILL', 'Lengkapkan: Sungai terpanjang di Sabah ialah Sungai ___.', 'Kinabatangan', 'Sungai Kinabatangan.']
+  ];
+  opbBank.forEach((item, idx) => {
+    quizQuestions.push({
+      id: 'Q' + (26 + idx), type: 'OPB', format: item[1], subtopic: item[0], diff: idx % 4 === 3 ? 'T' : 'S',
+      prompt: item[2], options: item[3], answer: item[4], explanation: item[5],
+      hints: ['Semak maklumat penting dalam ' + subtopicLabels[item[0]] + '.']
+    });
+  });
+
+  // 20 Subjective / KBAT (10 R, 6 S, 4 T)
+  const subSeeds = [
+    ['R', '7.1a', 'Tiga Peringkat Sungai', 'Namakan tiga peringkat aliran sungai.', '3m', ['Hulu, Tengah, Hilir.'], 'Peringkat hulu (1m), tengah (1m), hilir (1m).'],
+    ['R', '7.1a', 'Bentuk Muka Bumi Hulu', 'Senaraikan 3 bentuk muka bumi di peringkat hulu sungai.', '3m', ['Lurah V, air terjun, jeram.'], 'Lurah berbentuk V, air terjun, jeram, lubang periuk (3m).'],
+    ['R', '7.1b', 'Bentuk Muka Bumi Hilir', 'Senaraikan 3 bentuk muka bumi di peringkat hilir sungai.', '3m', ['Dataran banjir, tetambak, delta.'], 'Dataran banjir, tetambak, tasik ladam, delta (3m).'],
+    ['R', '7.2', 'Sungai Terpanjang', 'Namakan sungai terpanjang di Malaysia dan di Semenanjung Malaysia.', '2m', ['Rajang dan Pahang.'], 'Malaysia: Sungai Rajang (1m); Semenanjung: Sungai Pahang (1m).'],
+    ['R', '7.2', 'Tasik Semula Jadi', 'Namakan 2 tasik semula jadi di Malaysia.', '2m', ['Bera, Chini, Loagan Bunut.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '7.2', 'Tasik Buatan Manusia', 'Namakan 2 tasik buatan manusia di Malaysia.', '2m', ['Kenyir, Temenggor, Bakun.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '7.3', 'Empangan Hidroelektrik', 'Senaraikan 2 empangan penjanaan kuasa hidroelektrik di Malaysia.', '2m', ['Kenyir, Bakun, Temenggor, Pergau.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '7.3', 'Rancangan Pengairan', 'Namakan 2 rancangan pengairan padi utama di Malaysia.', '2m', ['Muda dan Kemubu.'], 'Rancangan Pengairan Muda (1m) & Kemubu (1m).'],
+    ['R', '7.3', 'Sempadan Sungai', 'Namakan sungai yang menjadi sempadan Malaysia–Thailand dan Perak–Selangor.', '2m', ['Golok & Bernam.'], 'Sungai Golok (1m); Sungai Bernam (1m).'],
+    ['R', '7.3', 'Sumber Protein', 'Berikan 2 contoh ikan air tawar yang diternak di sungai/tasik Malaysia.', '2m', ['Patin, tilapia.'], 'Ikan patin (1m), ikan tilapia (1m).'],
+    ['S', '7.1a', 'Perbandingan Hulu & Hilir', 'Bandingkan peringkat hulu dan hilir dari segi kecerunan dan tindakan utama.', '6m', ['Curam vs landai; hakisan vs pemendapan.'], 'Hulu: curam, deras, hakisan menegak (3m). Hilir: landai, perlahan, pemendapan (3m).'],
+    ['S', '7.1b', 'Pembentukan Tasik Ladam', 'Terangkan proses pembentukan tasik ladam secara ringkas.', '6m', ['Likuan → hakisan tebing cekung → banjir → pemendapan.'], 'Hakisan tebing cekung (2m), leher terpotong semasa banjir (2m), pemendapan menutup likuan (2m).'],
+    ['S', '7.2', 'Tasik Bera vs Tasik Kenyir', 'Bandingkan Tasik Bera dan Tasik Kenyir dari segi asal usul dan fungsi.', '4m', ['Semula jadi vs buatan manusia.'], 'Tasik Bera: semula jadi, Pahang, ekopelancongan (2m). Tasik Kenyir: buatan manusia, Terengganu, hidroelektrik (2m).'],
+    ['S', '7.3', 'Peranan Sungai Rajang', 'Jelaskan mengapa Sungai Rajang sangat penting untuk pengangkutan di Sarawak.', '4m', ['Jalan darat terhad di pedalaman.'], 'Menghubungkan pedalaman sukar dilalui jalan raya (2m), mengangkut penumpang & barangan (2m).'],
+    ['S', '7.3', 'Pengairan Pertanian', 'Bagaimanakah Rancangan Pengairan Muda membantu petani di Dataran Kedah-Perlis?', '4m', ['Tanaman padi dua kali setahun.'], 'Membekalkan air berterusan (2m), membolehkan penanaman padi dua kali setahun (2m).'],
+    ['S', '7.3', 'Pelancongan Tasik & Sungai', 'Berikan 2 contoh lokasi pelancongan air di Malaysia dan tarikannya.', '4m', ['Sg. Melaka, Taman Negara, Tasik Kenyir.'], 'Contoh lokasi (2m) dan tarikan pelancongan/rekreasi (2m).'],
+    ['T', '7.3', 'KBAT — Pencemaran Sungai', 'Cadangkan 3 langkah berkesan untuk mengatasi pencemaran sungai di kawasan bandar.', '6m', ['Kuat kuasa undang-undang, perangkap sampah, kesedaran.'], 'Penguatkuasaan undang-undang (2m), perangkap sampah & rawatan sisa (2m), kempen kesedaran awam (2m).'],
+    ['T', '7.3', 'KBAT — Banjir Kilat', 'Mengapakah banjir kilat sering berlaku di lembangan sungai berhampiran bandar?', '6m', ['Longkang tersumbat, permukaan tidak telap air.'], 'Pembangunan pesat kurangkan resapan (2m), sampah menyumbat parit (2m), sungai cetek akibat kelodak (2m).'],
+    ['T', '7.3', 'KBAT — Pembinaan Empangan', 'Bincangkan satu kebaikan dan satu kesan negatif pembinaan empangan hidroelektrik.', '6m', ['Tenaga boleh baharu vs kemusnahan hutan.'], 'Kebaikan: tenaga elektrik bersih/boleh baharu (3m). Negatif: penenggelaman hutan & habitat flora/fauna (3m).'],
+    ['T', '7.3', 'KBAT — Kelestarian Air', 'Bagaimanakah murid boleh menyumbang dalam memelihara sungai sebagai sumber air negara?', '6m', ['Jimat air, tidak buang sampah, kempen.'], 'Tidak membuang sampah ke longkang/sungai (2m), menjimatkan penggunaan air (2m), sertai program kesedaran (2m).']
+  ];
+  const subQuestions = subSeeds.map((s, idx) => ({ id: 'S' + (idx + 1), diff: s[0], subtopic: s[1], title: s[2], prompt: s[3], marks: s[4], hints: s[5], scheme: s[6] }));
+
+  let quizFilter = 'all', quizList = [...quizQuestions], quizIndex = 0, quizHintStep = 0;
+  function applyQuizFilter(filter, randomFive = false) {
+    quizFilter = filter;
+    document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    let base = filter === 'all' ? [...quizQuestions] : quizQuestions.filter(q => q.subtopic === filter);
+    if (randomFive) base = base.sort(() => Math.random() - 0.5).slice(0, 5);
+    quizList = base; quizIndex = 0; quizHintStep = 0; renderQuiz();
+  }
+  function recordMistake(id, sourceType, prompt, correctText) {
+    if (!state.autoSaveMistakes) return;
+    if (!state.mistakes.some(m => m.id === id)) { state.mistakes.push({ id, sourceType, prompt, correctText }); saveState(); }
+  }
+  function renderQuiz() {
+    const q = quizList[quizIndex]; if (!q) return;
+    document.getElementById('quizProgressText').textContent = `Soalan ${quizIndex + 1} daripada ${quizList.length} (${q.id} • ${q.type})`;
+    document.getElementById('quizProgressBar').style.width = `${((quizIndex + 1) / quizList.length) * 100}%`;
+    const saved = state.answeredQuiz[q.id];
+    let html = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag">${q.type}</span></div><p><strong>${q.prompt}</strong></p>`;
+    if (q.type === 'OAP' || q.format === 'TF' || q.format === 'SEQ') {
+      html += `<div class="option-list">`;
+      q.options.forEach((opt, i) => {
+        let cls = 'option-btn';
+        if (saved !== undefined) { if (i === q.answer) cls += ' correct'; else if (i === saved.chosen && !saved.isCorrect) cls += ' wrong'; }
+        const pre = q.type === 'OAP' ? ['A','B','C','D'][i] + '. ' : '';
+        html += `<button class="${cls}" data-opt="${i}" ${saved !== undefined ? 'disabled' : ''}>${pre}${opt}</button>`;
+      });
+      html += `</div>`;
+    } else if (q.format === 'FILL') {
+      html += `<div class="opb-row"><input type="text" id="fillInput" placeholder="Taip jawapan..." value="${saved ? (saved.val || '') : ''}" ${saved ? 'disabled' : ''}><button class="btn" id="btnCheckFill" style="margin-top:8px;" ${saved ? 'disabled' : ''}>Semak</button></div>`;
+    } else if (q.format === 'MATCH') {
+      html += `<div class="match-grid">` + q.options.map((r, rIdx) => `<div class="match-item"><strong>${r.left}</strong><select class="match-sel" data-row="${rIdx}" ${saved ? 'disabled' : ''}>` + r.opts.map(o => `<option value="${o}" ${saved && saved.vals && saved.vals[rIdx] === o ? 'selected' : ''}>${o}</option>`).join('') + `</select></div>`).join('') + `</div><button class="btn" id="btnCheckMatch" ${saved ? 'disabled' : ''}>Semak Padanan</button>`;
+    }
+    html += `<div class="pill-row"><button class="btn btn-secondary" id="btnNextHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${quizHintStep}/${q.hints.length}</button><button class="btn btn-secondary" id="btnResetHint">Set Semula Pembayang</button></div>`;
+    if (quizHintStep > 0) html += `<ol class="hint-list">` + q.hints.slice(0, quizHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>`;
+    if (saved !== undefined) html += `<div class="feedback-box ${saved.isCorrect ? 'feedback-ok' : 'feedback-err'}"><strong>${saved.isCorrect ? 'Betul! 正确 (+10)' : 'Kurang tepat. 再接再厉'}</strong> — ${q.explanation}</div>`;
+    const c = document.getElementById('quizContainer'); c.innerHTML = html;
+    c.querySelectorAll('.option-btn').forEach(btn => btn.addEventListener('click', () => {
+      const chosen = Number(btn.dataset.opt), ok = chosen === q.answer;
+      state.answeredQuiz[q.id] = { chosen, isCorrect: ok };
+      if (ok) state.score += 10; else recordMistake(q.id, 'Kuiz', q.prompt, q.options[q.answer]);
+      saveState(); renderQuiz();
+    }));
+    const fb = document.getElementById('btnCheckFill');
+    if (fb) fb.addEventListener('click', () => {
+      const val = document.getElementById('fillInput').value.trim(), ok = val.toLowerCase() === q.answer.toLowerCase();
+      state.answeredQuiz[q.id] = { val, isCorrect: ok };
+      if (ok) state.score += 10; else recordMistake(q.id, 'Kuiz', q.prompt, q.answer);
+      saveState(); renderQuiz();
+    });
+    const mb = document.getElementById('btnCheckMatch');
+    if (mb) mb.addEventListener('click', () => {
+      const vals = Array.from(c.querySelectorAll('.match-sel')).map(s => s.value), ok = q.options.every((r, i) => vals[i] === r.ans);
+      state.answeredQuiz[q.id] = { vals, isCorrect: ok };
+      if (ok) state.score += 15; else recordMistake(q.id, 'Kuiz', q.prompt, q.options.map(r => `${r.left} → ${r.ans}`).join('; '));
+      saveState(); renderQuiz();
+    });
+    document.getElementById('btnNextHint').addEventListener('click', () => { if (quizHintStep < q.hints.length) { quizHintStep++; renderQuiz(); } });
+    document.getElementById('btnResetHint').addEventListener('click', () => { quizHintStep = 0; renderQuiz(); });
+  }
+  document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.addEventListener('click', () => applyQuizFilter(b.dataset.filter, false)));
+  document.getElementById('btnRandom5').addEventListener('click', () => applyQuizFilter(quizFilter, true));
+  document.getElementById('quizPrev').addEventListener('click', () => { if (quizIndex > 0) { quizIndex--; quizHintStep = 0; renderQuiz(); } });
+  document.getElementById('quizNext').addEventListener('click', () => { if (quizIndex < quizList.length - 1) { quizIndex++; quizHintStep = 0; renderQuiz(); } });
+
+  let subDiff = 'all', subList = [...subQuestions], subIndex = 0, subHintStep = 0, showScheme = false;
+  function applySubDiff(d) {
+    subDiff = d;
+    document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === d));
+    subList = d === 'all' ? [...subQuestions] : subQuestions.filter(q => q.diff === d);
+    subIndex = 0; subHintStep = 0; showScheme = false; renderSub();
+  }
+  function renderSub() {
+    const q = subList[subIndex]; if (!q) return;
+    const dc = q.diff === 'R' ? 'tag-diff-r' : (q.diff === 'S' ? 'tag-diff-s' : 'tag-diff-t');
+    const dn = q.diff === 'R' ? 'Rendah 低阶' : (q.diff === 'S' ? 'Sederhana 中阶' : 'Tinggi / KBAT 高阶');
+    document.getElementById('subProgressText').textContent = `Soalan ${subIndex + 1} daripada ${subList.length} (${q.id} • ${q.marks})`;
+    const c = document.getElementById('subContainer');
+    c.innerHTML = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag ${dc}">${dn}</span><span class="tag">${q.marks}</span></div>
+      <h3>${q.title}</h3><p>${q.prompt}</p>
+      <div class="subq-block"><label><strong>(a) Jawapan anda 你的作答:</strong></label><input type="text" id="subAnsInput" placeholder="Tulis isi utama jawapan anda..."></div>
+      <div class="pill-row">
+        <button class="btn" id="btnSubDone">Tanda Selesai &amp; +20 Skor</button>
+        <button class="btn btn-secondary" id="btnSubHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${subHintStep}/${q.hints.length}</button>
+        <button class="btn btn-secondary" id="btnSubResetHint">Set Semula Pembayang</button>
+        <button class="btn btn-secondary" id="btnToggleScheme">${showScheme ? 'Sembunyi' : 'Lihat'} Skema Pemarkahan 评分标准</button>
+      </div>
+      ${subHintStep > 0 ? `<ol class="hint-list">` + q.hints.slice(0, subHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>` : ''}
+      ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan 评分标准:</strong><br>${q.scheme}</div>` : ''}`;
+    document.getElementById('btnSubDone').addEventListener('click', () => {
+      if (!document.getElementById('subAnsInput').value.trim()) { recordMistake(q.id, 'Subjektif', q.prompt, q.scheme); alert('Sila tulis jawapan ringkas terlebih dahulu.'); return; }
+      if (!state.completedSub.includes(q.id)) { state.completedSub.push(q.id); state.score += 20; saveState(); }
+      showScheme = true; renderSub();
+    });
+    document.getElementById('btnSubHint').addEventListener('click', () => { if (subHintStep < q.hints.length) { subHintStep++; renderSub(); } });
+    document.getElementById('btnSubResetHint').addEventListener('click', () => { subHintStep = 0; renderSub(); });
+    document.getElementById('btnToggleScheme').addEventListener('click', () => { showScheme = !showScheme; renderSub(); });
+  }
+  document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.addEventListener('click', () => applySubDiff(b.dataset.diff)));
+  document.getElementById('subPrev').addEventListener('click', () => { if (subIndex > 0) { subIndex--; subHintStep = 0; showScheme = false; renderSub(); } });
+  document.getElementById('subNext').addEventListener('click', () => { if (subIndex < subList.length - 1) { subIndex++; subHintStep = 0; showScheme = false; renderSub(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById('mistakesList');
+    if (!state.mistakes.length) { el.innerHTML = '<div class="info-box">Tiada rekod kesilapan buat masa ini. 暂无错题记录。</div>'; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="info-box" style="margin-bottom:10px;"><strong>[${m.sourceType} • ${m.id}] ${m.prompt}</strong><div style="margin-top:4px;color:var(--ok);">Jawapan / Skema: ${m.correctText}</div></div>`).join('');
+  }
+  document.getElementById('btnClearMistakes').addEventListener('click', () => { state.mistakes = []; saveState(); renderMistakes(); });
+
+  const badges = [
+    { id: 'aliran', title: 'Pakar Aliran Sungai', zh: '河流阶段达人', req: 50, color: '#0284c7' },
+    { id: 'tasik', title: 'Penjelajah Tasik & Sungai', zh: '河湖探险家', req: 120, color: '#0f766e' },
+    { id: 'penjaga', title: 'Penjaga Sumber Air', zh: '水源守护者', req: 220, color: '#d97706' }
+  ];
+  function checkBadges() { badges.forEach(b => { if (state.score >= b.req && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id); }); }
+  function renderBadges() {
+    checkBadges();
+    document.getElementById('achievementSummary').textContent = `Lencana dibuka: ${state.unlockedBadges.length} / ${badges.length} • Skor semasa: ${state.score}`;
+    document.getElementById('badgeGrid').innerHTML = badges.map(b => {
+      const ok = state.unlockedBadges.includes(b.id);
+      return `<div class="badge-card ${ok ? 'unlocked' : 'locked'}"><svg viewBox="0 0 80 80" width="68" height="68"><circle cx="40" cy="40" r="34" fill="${ok ? b.color : '#94a3b8'}" opacity="0.18"/><polygon points="40,10 49,29 70,32 54,47 58,68 40,58 22,68 26,47 10,32 31,29" fill="${ok ? b.color : '#94a3b8'}"/></svg><div><strong>${b.title}</strong></div><div class="zh-note">${b.zh}</div><div style="font-size:0.82rem;margin-top:4px;">${ok ? '✓ Diperoleh' : `Perlukan ${b.req} skor`}</div></div>`;
+    }).join('');
+  }
+
+  const toggleZh = document.getElementById('toggleZh'), toggleAutoSave = document.getElementById('toggleAutoSave');
+  const fontNormal = document.getElementById('fontNormal'), fontLarge = document.getElementById('fontLarge'), resetModal = document.getElementById('resetModal');
+  toggleZh.checked = !!state.showZh; toggleAutoSave.checked = !!state.autoSaveMistakes;
+  fontNormal.classList.toggle('active', !state.largeText); fontLarge.classList.toggle('active', !!state.largeText);
+  toggleZh.addEventListener('change', () => { state.showZh = toggleZh.checked; saveState(); });
+  toggleAutoSave.addEventListener('change', () => { state.autoSaveMistakes = toggleAutoSave.checked; saveState(); });
+  fontNormal.addEventListener('click', () => { state.largeText = false; fontNormal.classList.add('active'); fontLarge.classList.remove('active'); saveState(); });
+  fontLarge.addEventListener('click', () => { state.largeText = true; fontLarge.classList.add('active'); fontNormal.classList.remove('active'); saveState(); });
+  document.getElementById('btnOpenReset').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('btnConfirmReset').addEventListener('click', () => { state = Object.assign({}, defaultState); saveState(); resetModal.classList.remove('open'); renderQuiz(); renderSub(); renderMistakes(); renderBadges(); });
+
+  updateHeader(); renderQuiz(); renderSub(); renderMistakes(); renderBadges();
+})();
+</script>
+</body>
+</html>

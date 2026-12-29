@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 9: Petempatan di Malaysia 马来西亚的聚落 — KSSM Geografi Tingkatan 1</title>
+<style>
+  :root {
+    --bg: #f3f7f9;
+    --surface: #ffffff;
+    --surface-alt: #eaf2f6;
+    --ink: #0f2537;
+    --muted: #4c6475;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --bandar: #1d4ed8;
+    --bandar-bg: #dbeafe;
+    --luar: #15803d;
+    --luar-bg: #dcfce7;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --border: #c6d7e2;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 37, 55, 0.08);
+    --font-scale: 1;
+  }
+  body.large-text { --font-scale: 1.15; }
+  body.hide-zh .zh-text { display: none !important; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+  }
+  header.app-header {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff; padding: 14px 18px 10px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+  }
+  .header-top {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .title-block h1 { margin: 0; font-size: calc(1.32rem * var(--font-scale)); font-weight: 800; }
+  .title-block p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); color: #dbeafe; }
+  .counters { display: flex; gap: 10px; align-items: center; }
+  .counter-pill {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px; padding: 6px 14px; font-size: calc(0.88rem * var(--font-scale)); font-weight: 700;
+  }
+  nav.tabs {
+    max-width: 1120px; margin: 10px auto 0;
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.14); color: #eff6ff;
+    border: 1px solid rgba(255,255,255,0.24); border-radius: 10px;
+    padding: 8px 13px; font-size: calc(0.85rem * var(--font-scale)); font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn.active { background: #fff; color: var(--primary-dark); border-color: #fff; }
+  main.container { max-width: 1120px; margin: 20px auto 48px; padding: 0 16px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 10px; font-size: calc(1.2rem * var(--font-scale));
+    color: var(--primary-dark); border-bottom: 2px solid var(--primary-light); padding-bottom: 6px;
+  }
+  .zh-note { color: var(--muted); font-weight: 600; }
+  table.compare-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: calc(0.9rem * var(--font-scale)); }
+  table.compare-table th, table.compare-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  table.compare-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+  .info-box { background: var(--surface-alt); border-left: 4px solid var(--primary); border-radius: 10px; padding: 12px 14px; }
+  .info-box strong { color: var(--primary-dark); display: block; margin-bottom: 4px; }
+  .svg-frame { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin: 10px 0; text-align: center; overflow-x: auto; }
+  .svg-frame svg { max-width: 100%; height: auto; }
+  .widget-box { background: #f0f9ff; border: 2px solid #93c5fd; border-radius: var(--radius); padding: 16px; margin: 16px 0; }
+  .widget-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .widget-badge { background: #1d4ed8; color: #fff; font-size: calc(0.76rem * var(--font-scale)); font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .pill-btn {
+    background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 13px; font-size: calc(0.84rem * var(--font-scale)); font-weight: 700; cursor: pointer;
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn { background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 9px 15px; font-size: calc(0.88rem * var(--font-scale)); font-weight: 700; cursor: pointer; }
+  .btn-secondary { background: var(--surface); color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-accent { background: var(--amber); color: #fff; }
+  .btn-danger { background: var(--err); color: #fff; }
+  .quiz-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0 16px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #1d4ed8); width: 0%; }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .tag { background: var(--primary-light); color: var(--primary-dark); font-size: calc(0.76rem * var(--font-scale)); font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+  .tag-diff-r { background: #dcfce7; color: #166534; }
+  .tag-diff-s { background: #fef3c7; color: #92400e; }
+  .tag-diff-t { background: #fee2e2; color: #991b1b; }
+  .option-list { display: grid; gap: 9px; margin: 12px 0; }
+  .option-btn { text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: calc(0.92rem * var(--font-scale)); color: var(--ink); cursor: pointer; }
+  .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+  .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; font-weight: 700; }
+  .feedback-box { border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback-ok { background: var(--ok-bg); border: 1px solid #86efac; color: #14532d; }
+  .feedback-err { background: var(--err-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .hint-list { margin: 8px 0 0; padding-left: 20px; }
+  .hint-list li { margin-bottom: 5px; background: var(--amber-bg); padding: 6px 10px; border-radius: 8px; }
+  .scheme-box { background: #f8fafc; border: 1px dashed var(--primary); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+  .subq-block { background: var(--surface-alt); border-radius: 10px; padding: 12px; margin-top: 10px; }
+  .subq-block input, .match-item select, .opb-row input[type="text"] { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: calc(0.9rem * var(--font-scale)); margin-top: 6px; background: #fff; }
+  .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+  .match-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .badge-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; background: var(--surface); }
+  .badge-card.unlocked { border-color: var(--primary); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+  .badge-card.locked { opacity: 0.58; filter: grayscale(0.75); }
+  .setting-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { background: #fff; border-radius: 16px; padding: 22px; max-width: 420px; width: 100%; }
+  .nav-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="title-block">
+      <h1>Bab 9: Petempatan di Malaysia 马来西亚的聚落</h1>
+      <p>Geografi Tingkatan 1 KSSM • Aplikasi Ulang Kaji Dwibahasa 双语互动复习</p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="hdrStreak">1</span> <span class="zh-text">连续天数</span></div>
+      <div class="counter-pill">⭐ <span id="hdrScore">0</span> <span class="zh-text">分数</span></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan <span class="zh-text">(总结)</span></button>
+    <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh-text">(测验)</span></button>
+    <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh-text">(应用题)</span></button>
+    <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh-text">(错题本)</span></button>
+    <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh-text">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh-text">(设置)</span></button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: RINGKASAN -->
+  <section id="tab-ringkasan" class="tab-panel active">
+    <div class="card">
+      <h2>9.1 Jenis Petempatan di Malaysia <span class="zh-note zh-text">(马来西亚的聚落类型)</span></h2>
+      <table class="compare-table">
+        <thead>
+          <tr><th>Kriteria <span class="zh-text">(比较项目)</span></th><th>Petempatan Bandar <span class="zh-text">(城市聚落)</span></th><th>Petempatan Luar Bandar <span class="zh-text">(乡村聚落)</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Jumlah Penduduk</strong> <span class="zh-text">(人口数量)</span></td><td>Padat (&gt; 10,000 orang)</td><td>Kurang padat (&lt; 10,000 orang)</td></tr>
+          <tr><td><strong>Kemudahan Asas</strong> <span class="zh-text">(基础设施)</span></td><td>Moden &amp; lengkap (hospital pakar, universiti, pusat beli-belah, LRT/MRT)</td><td>Terhad / asas sahaja (klinik kesihatan, sekolah rendah, balai raya)</td></tr>
+          <tr><td><strong>Kediaman</strong> <span class="zh-text">(住宅类型)</span></td><td>Moden &amp; bertingkat (kondominium, pangsapuri)</td><td>Tradisional &amp; rumah kampung sesebuah (kayu/batu)</td></tr>
+          <tr><td><strong>Kegiatan Ekonomi</strong> <span class="zh-text">(经济活动)</span></td><td>Perindustrian, perdagangan, perkhidmatan, kewangan, pentadbiran</td><td>Pertanian, perikanan, penternakan, pembalakan, industri desa</td></tr>
+          <tr><td><strong>Contoh Lokasi</strong> <span class="zh-text">(例子)</span></td><td>Kuala Lumpur, George Town, Johor Bahru, Kuching, Kota Kinabalu</td><td>Kampung tradisi, perkampungan nelayan, petempatan Orang Asli, FELDA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>9.2 Pola Petempatan di Malaysia <span class="zh-note zh-text">(马来西亚的聚落形态)</span></h2>
+      <div class="grid-4">
+        <div class="info-box"><strong>1. Berpusat <span class="zh-text">(集中型)</span></strong>Rapat-rapat di persimpangan jalan raya, pusat bandar atau perlombongan (KL, Ipoh, Georgetown).</div>
+        <div class="info-box"><strong>2. Berjajar / Linear <span class="zh-text">(线状型)</span></strong>Selari &amp; memanjang mengikut jalan raya, sungai, tali air atau pantai (Sungai Rajang, pantai Kelantan).</div>
+        <div class="info-box"><strong>3. Berkelompok <span class="zh-text">(群集型)</span></strong>Terancang mengikut blok di rancangan FELDA, ladang &amp; taman perumahan (FELDA Jengka, Trolak, Sahabat).</div>
+        <div class="info-box"><strong>4. Berselerak <span class="zh-text">(散居型)</span></strong>Berjauhan &amp; tidak teratur di atas tanah persendirian (kebun kecil, dusun, sawah padi di Kedah &amp; Kelantan).</div>
+      </div>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div><strong>Widget 1: Penjelajah Pola Petempatan &amp; Peta Lakar</strong> <span class="zh-note zh-text">(聚落形态识别与地形匹配模拟器)</span></div>
+          <span class="widget-badge">Interaktif 互动</span>
+        </div>
+        <div class="pill-row" id="polaBtns">
+          <button class="pill-btn active" data-pola="berpusat">Berpusat 集中型</button>
+          <button class="pill-btn" data-pola="berjajar">Berjajar 线状型</button>
+          <button class="pill-btn" data-pola="berkelompok">Berkelompok 群集型</button>
+          <button class="pill-btn" data-pola="berselerak">Berselerak 散居型</button>
+        </div>
+        <div class="svg-frame" id="polaSvgWrap"></div>
+        <div id="polaDetail" class="info-box"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>9.3 Fungsi Petempatan Bandar dan Luar Bandar <span class="zh-note zh-text">(城市与乡村聚落的功能)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Fungsi Petempatan Bandar <span class="zh-text">(城市功能)</span></strong>
+          • <b>Ekonomi:</b> Perindustrian (Shah Alam, Bayan Lepas, Pasir Gudang), Pelabuhan (Pelabuhan Klang, Bintulu, Tanjung Pelepas), Perlombongan (Kerteh, Miri), Pelancongan (Melaka, Port Dickson), ICT (Cyberjaya).<br>
+          • <b>Sosial:</b> Pendidikan (Bangi, Sintok, Skudai, Tanjung Malim), Satelit (PJ, Subang Jaya, Senawang).<br>
+          • <b>Governan:</b> Pentadbiran (Putrajaya, Ipoh, Kuantan), Diraja (Klang, Kuala Kangsar, Pekan, Arau, Seri Menanti, Muar), Pertahanan (Lumut, Port Dickson).
+        </div>
+        <div class="info-box">
+          <strong>Fungsi Petempatan Luar Bandar <span class="zh-text">(乡村功能)</span></strong>
+          • <b>Ekonomi:</b> Pertanian (padi, getah, sawit), perikanan (Kuala Kedah, Pulau Ketam), penternakan, pembalakan &amp; industri desa/IKS (batik, keropok lekor, labu sayong).<br>
+          • <b>Sosial:</b> Klinik desa, sekolah, masjid/surau, balai raya &amp; pejabat pos mini.<br>
+          • <b>Governan:</b> Penghulu / Ketua Kampung &amp; JKKK / MPKK.<br>
+          • <b>Saling Bergantung:</b> Bandar bekal barang kilang &amp; pakar; luar bandar bekal bahan mentah, makanan &amp; tenaga kerja.
+        </div>
+      </div>
+
+      <div class="widget-box">
+        <div class="widget-header">
+          <div><strong>Widget 2: Klasifikasi Fungsi Bandar &amp; Luar Bandar Malaysia</strong> <span class="zh-note zh-text">(马来西亚城乡功能分类模拟器)</span></div>
+          <span class="widget-badge">Simulator 模拟</span>
+        </div>
+        <div class="pill-row" id="townBtns">
+          <button class="pill-btn active" data-town="cyberjaya">Cyberjaya</button>
+          <button class="pill-btn" data-town="lumut">Lumut</button>
+          <button class="pill-btn" data-town="kkangsar">Kuala Kangsar</button>
+          <button class="pill-btn" data-town="bayan">Bayan Lepas</button>
+          <button class="pill-btn" data-town="bangi">Bangi</button>
+          <button class="pill-btn" data-town="jengka">FELDA Jengka</button>
+          <button class="pill-btn" data-town="kkedah">Kuala Kedah</button>
+        </div>
+        <div id="townPrompt" class="info-box" style="margin-bottom:10px;"></div>
+        <div class="pill-row" id="townChoices"></div>
+        <div id="townFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-kuiz" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Mod Kuiz <span class="zh-note zh-text">(测验 — 40 Soalan OAP &amp; OPB)</span></h2>
+          <div id="quizProgressText" class="zh-note">Soalan 1 daripada 40</div>
+        </div>
+        <button class="btn btn-accent" id="btnRandom5">Mula Sesi Rawak 5 Soalan <span class="zh-text">(随机5题)</span></button>
+      </div>
+      <div class="pill-row" id="quizFilterRow">
+        <button class="pill-btn active" data-filter="all">Semua (40)</button>
+        <button class="pill-btn" data-filter="9.1">9.1 Jenis Petempatan</button>
+        <button class="pill-btn" data-filter="9.2">9.2 Pola Petempatan</button>
+        <button class="pill-btn" data-filter="9.3a">9.3a Fungsi Bandar</button>
+        <button class="pill-btn" data-filter="9.3b">9.3b Fungsi Luar Bandar &amp; Saling Bergantung</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="quizProgressBar"></div></div>
+      <div id="quizContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="quizPrev">← Sebelumnya</button>
+        <button class="btn" id="quizNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-subjektif" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Soalan Subjektif / KBAT <span class="zh-note zh-text">(应用题 — 20 Soalan Nisbah 5:3:2)</span></h2>
+          <div id="subProgressText" class="zh-note">Soalan 1 daripada 20</div>
+        </div>
+        <div class="pill-row" id="subDiffRow">
+          <button class="pill-btn active" data-diff="all">Semua (20)</button>
+          <button class="pill-btn" data-diff="R">Rendah (10)</button>
+          <button class="pill-btn" data-diff="S">Sederhana (6)</button>
+          <button class="pill-btn" data-diff="T">Tinggi / KBAT (4)</button>
+        </div>
+      </div>
+      <div id="subContainer"></div>
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="subPrev">← Sebelumnya</button>
+        <button class="btn" id="subNext">Seterusnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-kesilapan" class="tab-panel">
+    <div class="card">
+      <div class="quiz-toolbar">
+        <div>
+          <h2 style="border:none;margin:0;padding:0;">Buku Kesilapan <span class="zh-note zh-text">(错题本)</span></h2>
+          <div class="zh-note">Rekod automatik jawapan salah untuk ulang kaji.</div>
+        </div>
+        <button class="btn btn-danger" id="btnClearMistakes">Padam Semua <span class="zh-text">(清空错题)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-pelekat" class="tab-panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh-note zh-text">(贴纸与成就徽章)</span></h2>
+      <p id="achievementSummary"></p>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-tetapan" class="tab-panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh-note zh-text">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Papar Terjemahan 华语 [中文]</strong><div class="zh-note">Tunjukkan istilah dwibahasa Bahasa Melayu + 华语.</div></div>
+        <input type="checkbox" id="toggleZh" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><div class="zh-note">自动将错题存入错题本。</div></div>
+        <input type="checkbox" id="toggleAutoSave" checked style="width:22px;height:22px;">
+      </div>
+      <div class="setting-row">
+        <div><strong>Saiz Teks <span class="zh-text">(字体大小)</span></strong><div class="zh-note">Pilih Biasa atau Besar.</div></div>
+        <div class="pill-row" style="margin:0;">
+          <button class="pill-btn active" id="fontNormal">Biasa</button>
+          <button class="pill-btn" id="fontLarge">Besar</button>
+        </div>
+      </div>
+      <div class="setting-row" style="border:none;">
+        <div><strong>Set Semula Semua Kemajuan <span class="zh-text">(重置进度)</span></strong><div class="zh-note">Padam skor, buku kesilapan dan lencana.</div></div>
+        <button class="btn btn-danger" id="btnOpenReset">Set Semula <span class="zh-text">(重置)</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 style="margin-top:0;">Sahkan Set Semula <span class="zh-text">(确认重置)</span></h3>
+    <p>Adakah anda pasti mahu memadamkan semua skor, rekod Buku Kesilapan dan lencana?</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-secondary" id="btnCancelReset">Batal <span class="zh-text">(取消)</span></button>
+      <button class="btn btn-danger" id="btnConfirmReset">Ya, Padam Semua <span class="zh-text">(确认清空)</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'kssm_geo_t1_bab9_state_v1';
+  const defaultState = { streak: 1, score: 0, showZh: true, autoSaveMistakes: true, largeText: false, answeredQuiz: {}, mistakes: [], completedSub: [], unlockedBadges: [] };
+  let state = loadState();
+  function loadState() {
+    try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState); }
+    catch (e) { return Object.assign({}, defaultState); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateHeader(); checkBadges();
+  }
+  function updateHeader() {
+    document.getElementById('hdrStreak').textContent = state.streak;
+    document.getElementById('hdrScore').textContent = state.score;
+    document.body.classList.toggle('hide-zh', !state.showZh);
+    document.body.classList.toggle('large-text', !!state.largeText);
+  }
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'kesilapan') renderMistakes();
+      if (btn.dataset.tab === 'pelekat') renderBadges();
+    });
+  });
+
+  // Widget 1: Pola Petempatan SVG Explorer
+  const polaData = {
+    berpusat: {
+      svg: `<svg viewBox="0 0 320 140" width="320" height="140"><rect width="320" height="140" fill="#ecfdf5"/><line x1="0" y1="70" x2="320" y2="70" stroke="#475569" stroke-width="8"/><line x1="160" y1="0" x2="160" y2="140" stroke="#475569" stroke-width="8"/>
+      <rect x="128" y="38" width="20" height="18" fill="#1d4ed8"/><rect x="172" y="38" width="20" height="18" fill="#1d4ed8"/><rect x="128" y="84" width="20" height="18" fill="#1d4ed8"/><rect x="172" y="84" width="20" height="18" fill="#1d4ed8"/><rect x="102" y="42" width="18" height="16" fill="#1d4ed8"/><rect x="198" y="82" width="18" height="16" fill="#1d4ed8"/></svg>`,
+      text: '<strong>Pola Berpusat (集中型):</strong> Bangunan rapat-rapat di persimpangan jalan raya/kereta api atau pusat bandar (Kuala Lumpur, Ipoh, Georgetown, Bandar Tun Razak).'
+    },
+    berjajar: {
+      svg: `<svg viewBox="0 0 320 140" width="320" height="140"><rect width="320" height="140" fill="#ecfdf5"/><path d="M0 78 Q90 60 160 76 T320 70" fill="none" stroke="#0284c7" stroke-width="12"/>
+      <rect x="28" y="48" width="18" height="14" fill="#d97706"/><rect x="70" y="44" width="18" height="14" fill="#d97706"/><rect x="115" y="46" width="18" height="14" fill="#d97706"/><rect x="165" y="52" width="18" height="14" fill="#d97706"/><rect x="212" y="46" width="18" height="14" fill="#d97706"/><rect x="260" y="44" width="18" height="14" fill="#d97706"/></svg>`,
+      text: '<strong>Pola Berjajar / Linear (线状型):</strong> Rumah dibina selari memanjang mengikut jalan raya, sungai, tali air atau pinggir pantai (Sungai Rajang, pantai Kelantan/Terengganu).'
+    },
+    berkelompok: {
+      svg: `<svg viewBox="0 0 320 140" width="320" height="140"><rect width="320" height="140" fill="#ecfdf5"/><rect x="36" y="26" width="90" height="88" rx="8" fill="#fef3c7" stroke="#b45309" stroke-dasharray="4"/><rect x="184" y="26" width="90" height="88" rx="8" fill="#fef3c7" stroke="#b45309" stroke-dasharray="4"/>
+      <rect x="52" y="42" width="18" height="16" fill="#0f766e"/><rect x="86" y="42" width="18" height="16" fill="#0f766e"/><rect x="52" y="76" width="18" height="16" fill="#0f766e"/><rect x="86" y="76" width="18" height="16" fill="#0f766e"/><rect x="200" y="42" width="18" height="16" fill="#0f766e"/><rect x="234" y="42" width="18" height="16" fill="#0f766e"/><rect x="200" y="76" width="18" height="16" fill="#0f766e"/><rect x="234" y="76" width="18" height="16" fill="#0f766e"/></svg>`,
+      text: '<strong>Pola Berkelompok (群集型):</strong> Susun atur terancang mengikut blok di rancangan FELDA, ladang & taman perumahan (FELDA Jengka, Felda Trolak, Felda Air Tawar, Felda Sahabat).'
+    },
+    berselerak: {
+      svg: `<svg viewBox="0 0 320 140" width="320" height="140"><rect width="320" height="140" fill="#ecfdf5"/><rect x="28" y="22" width="18" height="15" fill="#7c3aed"/><rect x="118" y="34" width="18" height="15" fill="#7c3aed"/><rect x="238" y="20" width="18" height="15" fill="#7c3aed"/><rect x="64" y="88" width="18" height="15" fill="#7c3aed"/><rect x="180" y="96" width="18" height="15" fill="#7c3aed"/><rect x="272" y="78" width="18" height="15" fill="#7c3aed"/></svg>`,
+      text: '<strong>Pola Berselerak (散居型):</strong> Rumah dibina berjauhan & tidak teratur di atas tanah persendirian (kebun kecil, dusun, sawah padi tradisi).'
+    }
+  };
+  function renderPola(k) {
+    document.querySelectorAll('#polaBtns .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.pola === k));
+    document.getElementById('polaSvgWrap').innerHTML = polaData[k].svg;
+    document.getElementById('polaDetail').innerHTML = polaData[k].text;
+  }
+  document.querySelectorAll('#polaBtns .pill-btn').forEach(b => b.addEventListener('click', () => renderPola(b.dataset.pola)));
+  renderPola('berpusat');
+
+  // Widget 2: Town Function Classifier
+  const towns = {
+    cyberjaya: { q: 'Apakah fungsi utama <strong>Cyberjaya</strong>?', opts: ['Ekonomi (Bandar ICT)', 'Governan (Bandar Diraja)', 'Luar Bandar (Perikanan)'], ans: 0, exp: 'Cyberjaya ialah Bandar Teknologi Maklumat / ICT.' },
+    lumut: { q: 'Apakah fungsi utama <strong>Lumut, Perak</strong>?', opts: ['Ekonomi (ICT)', 'Governan (Bandar Pertahanan)', 'Sosial (Pendidikan)'], ans: 1, exp: 'Lumut mempunyai pangkalan tentera laut (Bandar Pertahanan).' },
+    kkangsar: { q: 'Apakah fungsi utama <strong>Kuala Kangsar</strong>?', opts: ['Governan (Bandar Diraja)', 'Ekonomi (Pelabuhan)', 'Ekonomi (Perlombongan)'], ans: 0, exp: 'Kuala Kangsar ialah Bandar Diraja Perak.' },
+    bayan: { q: 'Apakah fungsi utama <strong>Bayan Lepas</strong>?', opts: ['Ekonomi (Bandar Perindustrian)', 'Governan (Pentadbiran)', 'Luar Bandar (Industri desa)'], ans: 0, exp: 'Bayan Lepas terkenal dengan industri elektronik & kilang.' },
+    bangi: { q: 'Apakah fungsi utama <strong>Bangi</strong>?', opts: ['Sosial (Bandar Pendidikan)', 'Ekonomi (Perlombongan)', 'Governan (Pertahanan)'], ans: 0, exp: 'Bangi menempatkan UKM (Bandar Pendidikan).' },
+    jengka: { q: 'Apakah fungsi utama <strong>FELDA Jengka</strong>?', opts: ['Luar Bandar (Pertanian / Sawit)', 'Bandar Diraja', 'Bandar Pelabuhan'], ans: 0, exp: 'Rancangan kemajuan tanah untuk pertanian kelapa sawit & getah.' },
+    kkedah: { q: 'Apakah fungsi utama <strong>Kuala Kedah</strong>?', opts: ['Luar Bandar (Perikanan)', 'Bandar ICT', 'Bandar Satelit'], ans: 0, exp: 'Perkampungan nelayan & kegiatan perikanan.' }
+  };
+  function renderTown(k) {
+    document.querySelectorAll('#townBtns .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.town === k));
+    const t = towns[k];
+    document.getElementById('townPrompt').innerHTML = t.q;
+    document.getElementById('townFeedback').innerHTML = '';
+    const ch = document.getElementById('townChoices');
+    ch.innerHTML = t.opts.map((o, i) => `<button class="btn btn-secondary" data-ti="${i}">${o}</button>`).join('');
+    ch.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+      const ok = Number(btn.dataset.ti) === t.ans;
+      document.getElementById('townFeedback').innerHTML = `<div class="feedback-box ${ok ? 'feedback-ok' : 'feedback-err'}"><strong>${ok ? 'Tepat! 正确' : 'Cuba lagi 再试一次'}</strong> — ${t.exp}</div>`;
+    }));
+  }
+  document.querySelectorAll('#townBtns .pill-btn').forEach(b => b.addEventListener('click', () => renderTown(b.dataset.town)));
+  renderTown('cyberjaya');
+
+  // 40 Quiz Questions (25 OAP + 15 OPB)
+  const subtopicLabels = { '9.1': '9.1 Jenis Petempatan', '9.2': '9.2 Pola Petempatan', '9.3a': '9.3a Fungsi Bandar', '9.3b': '9.3b Fungsi Luar Bandar & Saling Bergantung' };
+  const oapBank = [
+    ['9.1', 'Petempatan bandar mempunyai jumlah penduduk melebihi ___.', ['1,000 orang', '5,000 orang', '10,000 orang', '500 orang'], 2, 'Bandar: > 10,000 orang.'],
+    ['9.1', 'Ciri kediaman utama di petempatan bandar ialah ___.', ['Rumah kayu sesebuah', 'Kondominium dan pangsapuri', 'Pondok ladang', 'Rumah panjang buluh'], 1, 'Kediaman moden bertingkat.'],
+    ['9.1', 'Antara berikut, kegiatan ekonomi utama di luar bandar ialah ___.', ['Kewangan antarabangsa', 'Pertanian, perikanan dan industri desa', 'Perbankan pelaburan', 'Teknologi maklumat'], 1, 'Berasaskan sumber semula jadi.'],
+    ['9.1', 'Kemudahan asas di petempatan luar bandar ialah ___.', ['LRT/MRT', 'Klinik kesihatan, sekolah rendah dan balai raya', 'Hospital pakar bertaraf dunia', 'Menara kewangan'], 1, 'Kemudahan asas/terhad sahaja.'],
+    ['9.1', 'Contoh petempatan bandar di Sarawak ialah ___.', ['Kapit', 'Kuching', 'Belaga', 'Bario'], 1, 'Kuching ialah ibu negeri Sarawak.'],
+    ['9.1', 'Petempatan luar bandar merujuk kepada kawasan berpenduduk ___.', ['Melebihi 10,000 orang', 'Kurang daripada 10,000 orang', 'Melebihi 100,000 orang', 'Tiada penduduk'], 1, 'Luar bandar: < 10,000 orang.'],
+    ['9.2', 'Pola petempatan di persimpangan jalan raya atau pusat bandar ialah ___.', ['Berselerak', 'Berjajar', 'Berpusat', 'Berkelompok'], 2, 'Rumah rapat-rapat di kawasan tumpuan.'],
+    ['9.2', 'Rumah dibina selari memanjang mengikut sungai atau jalan raya dikenali sebagai pola ___.', ['Berjajar / Linear', 'Berpusat', 'Berkelompok', 'Berselerak'], 0, 'Mengikut jajaran sungai/jalan/pantai.'],
+    ['9.2', 'Rancangan FELDA Trolak dan FELDA Sahabat mempunyai pola petempatan ___.', ['Berselerak', 'Berkelompok', 'Berjajar', 'Tidak teratur'], 1, 'Susun atur terancang secara berkelompok.'],
+    ['9.2', 'Pola petempatan berselerak biasanya terdapat di kawasan ___.', ['Pusat bandar raya', 'Kebun kecil, dusun dan sawah padi tradisi', 'Persimpangan LRT', 'Pelabuhan kontena'], 1, 'Dibina berjauhan di atas tanah persendirian.'],
+    ['9.2', 'Contoh lokasi pola berpusat di Kuala Lumpur ialah ___.', ['Bandar Tun Razak', 'Felda Jengka', 'Kampung nelayan', 'Kebun kecil'], 0, 'Tersusun rapat di kawasan tumpuan.'],
+    ['9.2', 'Sepanjang Sungai Rajang dan pantai Kelantan mempunyai pola ___.', ['Berjajar', 'Berpusat', 'Berkelompok', 'Berselerak'], 0, 'Mengikut aliran sungai dan pinggir pantai.'],
+    ['9.3a', 'Bandar Cyberjaya terkenal dengan fungsi sebagai ___.', ['Bandar Diraja', 'Bandar Teknologi Maklumat / ICT', 'Bandar Pertahanan', 'Bandar Perlombongan'], 1, 'Pusat ICT Malaysia.'],
+    ['9.3a', 'Lumut di Perak dan Port Dickson berfungsi sebagai ___.', ['Bandar Pertahanan', 'Bandar ICT', 'Bandar Pelabuhan utama', 'Bandar Industri Desa'], 0, 'Menempatkan pangkalan tentera.'],
+    ['9.3a', 'Kuala Kangsar, Klang dan Pekan ialah contoh ___.', ['Bandar Diraja', 'Bandar Satelit', 'Bandar ICT', 'Bandar Perlombongan'], 0, 'Tempat bersemayam Sultan/Raja.'],
+    ['9.3a', 'Shah Alam, Bayan Lepas dan Pasir Gudang ialah bandar ___.', ['Pertahanan', 'Perindustrian', 'Diraja', 'Pertanian'], 1, 'Pusat perkilangan dan pembuatan.'],
+    ['9.3a', 'Pelabuhan Klang, Bintulu dan Tanjung Pelepas ialah bandar ___.', ['Pelabuhan', 'Pendidikan', 'Diraja', 'Pertahanan'], 0, 'Mengendalikan eksport dan import.'],
+    ['9.3a', 'Petaling Jaya, Subang Jaya dan Senawang berperanan sebagai ___.', ['Bandar Satelit', 'Bandar Diraja', 'Bandar Nelayan', 'Bandar Pertahanan'], 0, 'Bandar sokongan kepada bandar utama.'],
+    ['9.3a', 'Sintok (Kedah), Skudai (Johor) dan Tanjung Malim ialah bandar ___.', ['Pendidikan', 'Perlombongan', 'Pertahanan', 'Pelabuhan'], 0, 'Menempatkan universiti awam utama.'],
+    ['9.3b', 'Contoh industri desa / IKS di luar bandar ialah ___.', ['Kilang semikonduktor', 'Batik, kraf tangan, keropok lekor & labu sayong', 'Bank antarabangsa', 'Pembinaan kapal'], 1, 'Industri kecil dan sederhana berasaskan tradisi tempatan.'],
+    ['9.3b', 'Pentadbiran peringkat kampung diuruskan oleh ___.', ['Menteri Kewangan', 'Penghulu / Ketua Kampung & JKKK/MPKK', 'Duta besar', 'Pengurus bank'], 1, 'Mengurus hal ehwal komuniti kampung.'],
+    ['9.3b', 'Peranan utama kawasan luar bandar kepada bandar ialah membekalkan ___.', ['Kereta mewah', 'Bahan mentah pertanian, makanan & tenaga kerja', 'Perkhidmatan pakar ICT', 'Menara pejabat'], 1, 'Menyokong keperluan asas bandar.'],
+    ['9.3b', 'Peranan utama bandar kepada luar bandar ialah membekalkan ___.', ['Ikan segar harian', 'Barangan kilang, perkhidmatan pakar & pasaran', 'Kayu balak mentah', 'Buah-buahan dusun'], 1, 'Menyediakan pasaran dan teknologi.'],
+    ['9.3b', 'Kuala Kedah dan Pulau Ketam terkenal dengan aktiviti ___.', ['Perikanan', 'ICT', 'Perlombongan gas', 'Pentadbiran persekutuan'], 0, 'Perkampungan nelayan.'],
+    ['9.3b', 'Fungsi sosial petempatan luar bandar termasuk penyediaan ___.', ['Pejabat penghulu, balai raya, klinik desa & masjid', 'Menara berkembar', 'Stesen MRT', 'Bursa saham'], 0, 'Kemudahan komuniti setempat.']
+  ];
+  const quizQuestions = oapBank.map((item, idx) => ({
+    id: 'Q' + (idx + 1), type: 'OAP', subtopic: item[0], diff: idx % 5 === 4 ? 'T' : 'R',
+    prompt: item[1], options: item[2], answer: item[3], explanation: item[4],
+    hints: ['Rujuk nota di Tab Ringkasan bagi ' + subtopicLabels[item[0]] + '.']
+  }));
+  const opbBank = [
+    ['9.1', 'TF', 'Betul atau Salah: Petempatan luar bandar mempunyai penduduk kurang daripada 10,000 orang.', ['Betul', 'Salah'], 0, 'Betul (<10,000 orang).'],
+    ['9.1', 'TF', 'Betul atau Salah: Kondominium dan LRT/MRT ialah ciri petempatan luar bandar.', ['Betul', 'Salah'], 1, 'Itu ialah ciri petempatan bandar.'],
+    ['9.2', 'MATCH', 'Padankan pola petempatan dengan lokasinya:', [
+      { left: 'Persimpangan jalan raya', opts: ['Pilih...', 'Berpusat', 'Berjajar', 'Berkelompok'], ans: 'Berpusat' },
+      { left: 'Sepanjang Sungai Rajang', opts: ['Pilih...', 'Berpusat', 'Berjajar', 'Berkelompok'], ans: 'Berjajar' },
+      { left: 'FELDA Trolak / Sahabat', opts: ['Pilih...', 'Berpusat', 'Berjajar', 'Berkelompok'], ans: 'Berkelompok' }
+    ], 'Persimpangan (Berpusat), Sungai (Berjajar), FELDA (Berkelompok).'],
+    ['9.3a', 'MATCH', 'Padankan bandar dengan fungsi utamanya:', [
+      { left: 'Cyberjaya', opts: ['Pilih...', 'Bandar ICT', 'Bandar Diraja', 'Bandar Pertahanan'], ans: 'Bandar ICT' },
+      { left: 'Kuala Kangsar', opts: ['Pilih...', 'Bandar ICT', 'Bandar Diraja', 'Bandar Pertahanan'], ans: 'Bandar Diraja' },
+      { left: 'Lumut', opts: ['Pilih...', 'Bandar ICT', 'Bandar Diraja', 'Bandar Pertahanan'], ans: 'Bandar Pertahanan' }
+    ], 'Cyberjaya (ICT), Kuala Kangsar (Diraja), Lumut (Pertahanan).'],
+    ['9.3a', 'MATCH', 'Padankan bandar dengan fungsi ekonomi/sosial:', [
+      { left: 'Bintulu', opts: ['Pilih...', 'Pelabuhan / Petroleum', 'Pendidikan tinggi'], ans: 'Pelabuhan / Petroleum' },
+      { left: 'Bangi', opts: ['Pilih...', 'Pelabuhan / Petroleum', 'Pendidikan tinggi'], ans: 'Pendidikan tinggi' }
+    ], 'Bintulu (Pelabuhan/Petroleum); Bangi (Pendidikan tinggi).'],
+    ['9.1', 'FILL', 'Lengkapkan: Petempatan bandar mempunyai penduduk melebihi ___ orang.', '10000', 'Melebihi 10,000 orang.'],
+    ['9.2', 'TF', 'Betul atau Salah: Pola berselerak dibina secara terancang mengikut blok.', ['Betul', 'Salah'], 1, 'Berkelompok yang terancang; berselerak tidak teratur.'],
+    ['9.2', 'TF', 'Betul atau Salah: Pola berjajar juga dikenali sebagai pola linear.', ['Betul', 'Salah'], 0, 'Berjajar / Linear (线状型).'],
+    ['9.3b', 'TF', 'Betul atau Salah: Industri desa seperti batik dan keropok lekor memajukan ekonomi luar bandar.', ['Betul', 'Salah'], 0, 'IKS menjana pendapatan penduduk kampung.'],
+    ['9.3b', 'TF', 'Betul atau Salah: Bandar dan luar bandar tidak saling bergantung antara satu sama lain.', ['Betul', 'Salah'], 1, 'Kedua-duanya saling bergantung.'],
+    ['9.3a', 'FILL', 'Lengkapkan: Pusat Pentadbiran Kerajaan Persekutuan terletak di ___.', 'Putrajaya', 'Putrajaya.'],
+    ['9.3b', 'FILL', 'Lengkapkan: Pentadbiran peringkat kampung diuruskan oleh Penghulu dan ___.', 'JKKK', 'JKKK / MPKK.'],
+    ['9.2', 'FILL', 'Lengkapkan: Rumah rapat-rapat di pusat bandar ialah pola ___.', 'berpusat', 'Pola berpusat.'],
+    ['9.1', 'TF', 'Betul atau Salah: Perkampungan Orang Asli tergolong sebagai petempatan luar bandar.', ['Betul', 'Salah'], 0, 'Ya, luar bandar.'],
+    ['9.3a', 'TF', 'Betul atau Salah: Melaka dan Port Dickson merupakan bandar pelancongan.', ['Betul', 'Salah'], 0, 'Terkenal dengan pelancongan sejarah & pantai.']
+  ];
+  opbBank.forEach((item, idx) => {
+    quizQuestions.push({
+      id: 'Q' + (26 + idx), type: 'OPB', format: item[1], subtopic: item[0], diff: idx % 4 === 3 ? 'T' : 'S',
+      prompt: item[2], options: item[3], answer: item[4], explanation: item[5],
+      hints: ['Semak semula isi penting dalam ' + subtopicLabels[item[0]] + '.']
+    });
+  });
+
+  // 20 Subjective / KBAT (10 R, 6 S, 4 T)
+  const subSeeds = [
+    ['R', '9.1', 'Jenis Petempatan', 'Namakan dua jenis petempatan di Malaysia.', '2m', ['Bandar dan luar bandar.'], 'Petempatan bandar (1m) dan luar bandar (1m).'],
+    ['R', '9.1', 'Jumlah Penduduk Bandar', 'Berapakah had minimum jumlah penduduk bagi sesuatu petempatan bandar?', '1m', ['Sepuluh ribu.'], 'Melebihi 10,000 orang (1m).'],
+    ['R', '9.2', 'Empat Pola Petempatan', 'Senaraikan empat pola petempatan di Malaysia.', '4m', ['Berpusat, berjajar, berkelompok, berselerak.'], '1m bagi setiap pola yang betul (4m).'],
+    ['R', '9.2', 'Contoh Pola Berkelompok', 'Berikan dua contoh lokasi pola petempatan berkelompok.', '2m', ['Rancangan FELDA.'], 'Felda Trolak, Felda Air Tawar, Felda Sahabat (mana-mana 2 = 2m).'],
+    ['R', '9.3a', 'Bandar Diraja', 'Namakan dua Bandar Diraja di Malaysia.', '2m', ['Kuala Kangsar, Klang, Pekan.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '9.3a', 'Bandar Perindustrian', 'Namakan dua bandar perindustrian di Malaysia.', '2m', ['Shah Alam, Bayan Lepas, Pasir Gudang.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '9.3a', 'Bandar ICT', 'Namakan sebuah bandar yang berfungsi sebagai pusat Teknologi Maklumat (ICT).', '1m', ['Cyberjaya.'], 'Cyberjaya (1m).'],
+    ['R', '9.3b', 'Industri Desa', 'Berikan dua contoh produk industri desa / IKS di luar bandar.', '2m', ['Batik, keropok lekor, labu sayong.'], 'Mana-mana dua yang betul (2m).'],
+    ['R', '9.3b', 'Pentadbiran Kampung', 'Siapakah yang mengetuai urusan pentadbiran di peringkat kampung/mukim?', '2m', ['Penghulu / Ketua Kampung.'], 'Penghulu / Ketua Kampung dan JKKK/MPKK (2m).'],
+    ['R', '9.3b', 'Kemudahan Sosial Kampung', 'Senaraikan dua kemudahan sosial di kawasan luar bandar.', '2m', ['Klinik desa, balai raya, sekolah.'], 'Mana-mana dua yang betul (2m).'],
+    ['S', '9.1', 'Perbandingan Bandar vs Luar Bandar', 'Bandingkan petempatan bandar dan luar bandar dari segi jumlah penduduk, kediaman dan kegiatan ekonomi.', '6m', ['Padat vs kurang padat; moden vs tradisional.'], 'Penduduk >10,000 vs <10,000 (2m); Bertingkat vs sesebuah (2m); Moden vs sumber semula jadi (2m).'],
+    ['S', '9.2', 'Pola Berjajar di Sungai', 'Mengapakah petempatan berjajar sering terbentuk di sepanjang sungai atau jalan raya?', '4m', ['Kemudahan air & pengangkutan.'], 'Sumber air & pengangkutan (2m), memudahkan pergerakan & aktiviti harian (2m).'],
+    ['S', '9.2', 'Pola Berpusat di Persimpangan', 'Jelaskan dua sebab pola berpusat berkembang di persimpangan jalan raya.', '4m', ['Ketersampaian tinggi & pusat perniagaan.'], 'Mudah diakses dari pelbagai arah (2m), menjadi tumpuan perniagaan & kemudahan (2m).'],
+    ['S', '9.3b', 'Saling Bergantung Bandar-Desa', 'Jelaskan bagaimana bandar dan luar bandar saling bergantung dari segi ekonomi.', '4m', ['Makanan/bahan mentah vs barang kilang.'], 'Luar bandar bekal makanan & bahan mentah (2m); bandar bekal barang kilang & pasaran (2m).'],
+    ['S', '9.3a', 'Fungsi Bandar Satelit', 'Terangkan peranan bandar satelit seperti Petaling Jaya dan Senawang.', '4m', ['Mengurangkan kesesakan bandar utama.'], 'Menampung penduduk & kawasan perumahan (2m), menempatkan kawasan industri sokongan (2m).'],
+    ['S', '9.3b', 'Peranan FELDA', 'Bagaimanakah rancangan pembangunan tanah FELDA mengubah pola petempatan?', '4m', ['Berkelompok dan terancang.'], 'Membentuk pola berkelompok terancang (2m), lengkap dengan kemudahan asas & pertanian (2m).'],
+    ['T', '9.3b', 'KBAT — Mengurangkan Hijrah Belia', 'Cadangkan 3 langkah memajukan industri desa dan ekopelancongan untuk mengurangkan penghijrahan belia ke bandar.', '6m', ['Pemasaran digital, inap desa, modal.'], 'Promosi e-dagang produk IKS (2m), bangunkan inap desa/ekopelancongan (2m), sediakan bantuan modal & latihan (2m).'],
+    ['T', '9.1', 'KBAT — Kemudahan di Luar Bandar', 'Pada pendapat anda, mengapakah penyediaan internet berkelajuan tinggi penting di petempatan luar bandar?', '6m', ['Pendidikan, perniagaan & kesihatan.'], 'Memudahkan pembelajaran dalam talian (2m), meluaskan pasaran industri desa (2m), mengurangkan jurang bandar-desa (2m).'],
+    ['T', '9.2', 'KBAT — Risiko Pola Berjajar di Pantai', 'Nilaikan risiko yang mungkin dihadapi oleh petempatan berjajar di pinggir pantai.', '6m', ['Hakisan, banjir, ribut.'], 'Hakisan pantai & kenaikan aras laut (2m), banjir kilat/ribut (2m), perlu benteng & perancangan selamat (2m).'],
+    ['T', '9.3a', 'KBAT — Bandar Lestari', 'Bagaimanakah pihak berkuasa dapat memastikan pembangunan bandar kekal lestari untuk masa depan?', '6m', ['Pengangkutan hijau, taman, kitar semula.'], 'Perluas pengangkutan awam hijau (2m), kekalkan kawasan hijau/taman (2m), amalkan pengurusan sisa 3R (2m).']
+  ];
+  const subQuestions = subSeeds.map((s, idx) => ({ id: 'S' + (idx + 1), diff: s[0], subtopic: s[1], title: s[2], prompt: s[3], marks: s[4], hints: s[5], scheme: s[6] }));
+
+  let quizFilter = 'all', quizList = [...quizQuestions], quizIndex = 0, quizHintStep = 0;
+  function applyQuizFilter(filter, randomFive = false) {
+    quizFilter = filter;
+    document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    let base = filter === 'all' ? [...quizQuestions] : quizQuestions.filter(q => q.subtopic === filter);
+    if (randomFive) base = base.sort(() => Math.random() - 0.5).slice(0, 5);
+    quizList = base; quizIndex = 0; quizHintStep = 0; renderQuiz();
+  }
+  function recordMistake(id, sourceType, prompt, correctText) {
+    if (!state.autoSaveMistakes) return;
+    if (!state.mistakes.some(m => m.id === id)) { state.mistakes.push({ id, sourceType, prompt, correctText }); saveState(); }
+  }
+  function renderQuiz() {
+    const q = quizList[quizIndex]; if (!q) return;
+    document.getElementById('quizProgressText').textContent = `Soalan ${quizIndex + 1} daripada ${quizList.length} (${q.id} • ${q.type})`;
+    document.getElementById('quizProgressBar').style.width = `${((quizIndex + 1) / quizList.length) * 100}%`;
+    const saved = state.answeredQuiz[q.id];
+    let html = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag">${q.type}</span></div><p><strong>${q.prompt}</strong></p>`;
+    if (q.type === 'OAP' || q.format === 'TF') {
+      html += `<div class="option-list">`;
+      q.options.forEach((opt, i) => {
+        let cls = 'option-btn';
+        if (saved !== undefined) { if (i === q.answer) cls += ' correct'; else if (i === saved.chosen && !saved.isCorrect) cls += ' wrong'; }
+        const pre = q.type === 'OAP' ? ['A','B','C','D'][i] + '. ' : '';
+        html += `<button class="${cls}" data-opt="${i}" ${saved !== undefined ? 'disabled' : ''}>${pre}${opt}</button>`;
+      });
+      html += `</div>`;
+    } else if (q.format === 'FILL') {
+      html += `<div class="opb-row"><input type="text" id="fillInput" placeholder="Taip jawapan..." value="${saved ? (saved.val || '') : ''}" ${saved ? 'disabled' : ''}><button class="btn" id="btnCheckFill" style="margin-top:8px;" ${saved ? 'disabled' : ''}>Semak</button></div>`;
+    } else if (q.format === 'MATCH') {
+      html += `<div class="match-grid">` + q.options.map((r, rIdx) => `<div class="match-item"><strong>${r.left}</strong><select class="match-sel" data-row="${rIdx}" ${saved ? 'disabled' : ''}>` + r.opts.map(o => `<option value="${o}" ${saved && saved.vals && saved.vals[rIdx] === o ? 'selected' : ''}>${o}</option>`).join('') + `</select></div>`).join('') + `</div><button class="btn" id="btnCheckMatch" ${saved ? 'disabled' : ''}>Semak Padanan</button>`;
+    }
+    html += `<div class="pill-row"><button class="btn btn-secondary" id="btnNextHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${quizHintStep}/${q.hints.length}</button><button class="btn btn-secondary" id="btnResetHint">Set Semula Pembayang</button></div>`;
+    if (quizHintStep > 0) html += `<ol class="hint-list">` + q.hints.slice(0, quizHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>`;
+    if (saved !== undefined) html += `<div class="feedback-box ${saved.isCorrect ? 'feedback-ok' : 'feedback-err'}"><strong>${saved.isCorrect ? 'Betul! 正确 (+10)' : 'Kurang tepat. 再接再厉'}</strong> — ${q.explanation}</div>`;
+    const c = document.getElementById('quizContainer'); c.innerHTML = html;
+    c.querySelectorAll('.option-btn').forEach(btn => btn.addEventListener('click', () => {
+      const chosen = Number(btn.dataset.opt), ok = chosen === q.answer;
+      state.answeredQuiz[q.id] = { chosen, isCorrect: ok };
+      if (ok) state.score += 10; else recordMistake(q.id, 'Kuiz', q.prompt, q.options[q.answer]);
+      saveState(); renderQuiz();
+    }));
+    const fb = document.getElementById('btnCheckFill');
+    if (fb) fb.addEventListener('click', () => {
+      const val = document.getElementById('fillInput').value.trim(), ok = val.toLowerCase().replace(',','') === q.answer.toLowerCase().replace(',','');
+      state.answeredQuiz[q.id] = { val, isCorrect: ok };
+      if (ok) state.score += 10; else recordMistake(q.id, 'Kuiz', q.prompt, q.answer);
+      saveState(); renderQuiz();
+    });
+    const mb = document.getElementById('btnCheckMatch');
+    if (mb) mb.addEventListener('click', () => {
+      const vals = Array.from(c.querySelectorAll('.match-sel')).map(s => s.value), ok = q.options.every((r, i) => vals[i] === r.ans);
+      state.answeredQuiz[q.id] = { vals, isCorrect: ok };
+      if (ok) state.score += 15; else recordMistake(q.id, 'Kuiz', q.prompt, q.options.map(r => `${r.left} → ${r.ans}`).join('; '));
+      saveState(); renderQuiz();
+    });
+    document.getElementById('btnNextHint').addEventListener('click', () => { if (quizHintStep < q.hints.length) { quizHintStep++; renderQuiz(); } });
+    document.getElementById('btnResetHint').addEventListener('click', () => { quizHintStep = 0; renderQuiz(); });
+  }
+  document.querySelectorAll('#quizFilterRow .pill-btn').forEach(b => b.addEventListener('click', () => applyQuizFilter(b.dataset.filter, false)));
+  document.getElementById('btnRandom5').addEventListener('click', () => applyQuizFilter(quizFilter, true));
+  document.getElementById('quizPrev').addEventListener('click', () => { if (quizIndex > 0) { quizIndex--; quizHintStep = 0; renderQuiz(); } });
+  document.getElementById('quizNext').addEventListener('click', () => { if (quizIndex < quizList.length - 1) { quizIndex++; quizHintStep = 0; renderQuiz(); } });
+
+  let subDiff = 'all', subList = [...subQuestions], subIndex = 0, subHintStep = 0, showScheme = false;
+  function applySubDiff(d) {
+    subDiff = d;
+    document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === d));
+    subList = d === 'all' ? [...subQuestions] : subQuestions.filter(q => q.diff === d);
+    subIndex = 0; subHintStep = 0; showScheme = false; renderSub();
+  }
+  function renderSub() {
+    const q = subList[subIndex]; if (!q) return;
+    const dc = q.diff === 'R' ? 'tag-diff-r' : (q.diff === 'S' ? 'tag-diff-s' : 'tag-diff-t');
+    const dn = q.diff === 'R' ? 'Rendah 低阶' : (q.diff === 'S' ? 'Sederhana 中阶' : 'Tinggi / KBAT 高阶');
+    document.getElementById('subProgressText').textContent = `Soalan ${subIndex + 1} daripada ${subList.length} (${q.id} • ${q.marks})`;
+    const c = document.getElementById('subContainer');
+    c.innerHTML = `<div class="q-meta"><span class="tag">${subtopicLabels[q.subtopic]}</span><span class="tag ${dc}">${dn}</span><span class="tag">${q.marks}</span></div>
+      <h3>${q.title}</h3><p>${q.prompt}</p>
+      <div class="subq-block"><label><strong>(a) Jawapan anda 你的作答:</strong></label><input type="text" id="subAnsInput" placeholder="Tulis isi utama jawapan anda..."></div>
+      <div class="pill-row">
+        <button class="btn" id="btnSubDone">Tanda Selesai &amp; +20 Skor</button>
+        <button class="btn btn-secondary" id="btnSubHint">Tunjuk Pembayang Seterusnya (+1 Langkah) ${subHintStep}/${q.hints.length}</button>
+        <button class="btn btn-secondary" id="btnSubResetHint">Set Semula Pembayang</button>
+        <button class="btn btn-secondary" id="btnToggleScheme">${showScheme ? 'Sembunyi' : 'Lihat'} Skema Pemarkahan 评分标准</button>
+      </div>
+      ${subHintStep > 0 ? `<ol class="hint-list">` + q.hints.slice(0, subHintStep).map(h => `<li>${h}</li>`).join('') + `</ol>` : ''}
+      ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan 评分标准:</strong><br>${q.scheme}</div>` : ''}`;
+    document.getElementById('btnSubDone').addEventListener('click', () => {
+      if (!document.getElementById('subAnsInput').value.trim()) { recordMistake(q.id, 'Subjektif', q.prompt, q.scheme); alert('Sila tulis jawapan ringkas terlebih dahulu.'); return; }
+      if (!state.completedSub.includes(q.id)) { state.completedSub.push(q.id); state.score += 20; saveState(); }
+      showScheme = true; renderSub();
+    });
+    document.getElementById('btnSubHint').addEventListener('click', () => { if (subHintStep < q.hints.length) { subHintStep++; renderSub(); } });
+    document.getElementById('btnSubResetHint').addEventListener('click', () => { subHintStep = 0; renderSub(); });
+    document.getElementById('btnToggleScheme').addEventListener('click', () => { showScheme = !showScheme; renderSub(); });
+  }
+  document.querySelectorAll('#subDiffRow .pill-btn').forEach(b => b.addEventListener('click', () => applySubDiff(b.dataset.diff)));
+  document.getElementById('subPrev').addEventListener('click', () => { if (subIndex > 0) { subIndex--; subHintStep = 0; showScheme = false; renderSub(); } });
+  document.getElementById('subNext').addEventListener('click', () => { if (subIndex < subList.length - 1) { subIndex++; subHintStep = 0; showScheme = false; renderSub(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById('mistakesList');
+    if (!state.mistakes.length) { el.innerHTML = '<div class="info-box">Tiada rekod kesilapan buat masa ini. 暂无错题记录。</div>'; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="info-box" style="margin-bottom:10px;"><strong>[${m.sourceType} • ${m.id}] ${m.prompt}</strong><div style="margin-top:4px;color:var(--ok);">Jawapan / Skema: ${m.correctText}</div></div>`).join('');
+  }
+  document.getElementById('btnClearMistakes').addEventListener('click', () => { state.mistakes = []; saveState(); renderMistakes(); });
+
+  const badges = [
+    { id: 'pola', title: 'Pakar Pola Petempatan', zh: '聚落形态达人', req: 50, color: '#0f766e' },
+    { id: 'bandar', title: 'Perancang Bandar & Desa', zh: '城乡规划师', req: 120, color: '#1d4ed8' },
+    { id: 'penjelajah', title: 'Penjelajah Malaysia', zh: '马来西亚探索家', req: 220, color: '#b45309' }
+  ];
+  function checkBadges() { badges.forEach(b => { if (state.score >= b.req && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id); }); }
+  function renderBadges() {
+    checkBadges();
+    document.getElementById('achievementSummary').textContent = `Lencana dibuka: ${state.unlockedBadges.length} / ${badges.length} • Skor semasa: ${state.score}`;
+    document.getElementById('badgeGrid').innerHTML = badges.map(b => {
+      const ok = state.unlockedBadges.includes(b.id);
+      return `<div class="badge-card ${ok ? 'unlocked' : 'locked'}"><svg viewBox="0 0 80 80" width="68" height="68"><circle cx="40" cy="40" r="34" fill="${ok ? b.color : '#94a3b8'}" opacity="0.18"/><polygon points="40,10 49,29 70,32 54,47 58,68 40,58 22,68 26,47 10,32 31,29" fill="${ok ? b.color : '#94a3b8'}"/></svg><div><strong>${b.title}</strong></div><div class="zh-note">${b.zh}</div><div style="font-size:0.82rem;margin-top:4px;">${ok ? '✓ Diperoleh' : `Perlukan ${b.req} skor`}</div></div>`;
+    }).join('');
+  }
+
+  const toggleZh = document.getElementById('toggleZh'), toggleAutoSave = document.getElementById('toggleAutoSave');
+  const fontNormal = document.getElementById('fontNormal'), fontLarge = document.getElementById('fontLarge'), resetModal = document.getElementById('resetModal');
+  toggleZh.checked = !!state.showZh; toggleAutoSave.checked = !!state.autoSaveMistakes;
+  fontNormal.classList.toggle('active', !state.largeText); fontLarge.classList.toggle('active', !!state.largeText);
+  toggleZh.addEventListener('change', () => { state.showZh = toggleZh.checked; saveState(); });
+  toggleAutoSave.addEventListener('change', () => { state.autoSaveMistakes = toggleAutoSave.checked; saveState(); });
+  fontNormal.addEventListener('click', () => { state.largeText = false; fontNormal.classList.add('active'); fontLarge.classList.remove('active'); saveState(); });
+  fontLarge.addEventListener('click', () => { state.largeText = true; fontLarge.classList.add('active'); fontNormal.classList.remove('active'); saveState(); });
+  document.getElementById('btnOpenReset').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('btnConfirmReset').addEventListener('click', () => { state = Object.assign({}, defaultState); saveState(); resetModal.classList.remove('open'); renderQuiz(); renderSub(); renderMistakes(); renderBadges(); });
+
+  updateHeader(); renderQuiz(); renderSub(); renderMistakes(); renderBadges();
+})();
+</script>
+</body>
+</html>
