@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Ulang Kaji UASA: Sejarah Tingkatan 1 (Bab 1–8) 中一历史年终总复习</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c5c;
+      --primary-soft: #e0f2fe;
+      --emerald: #065f46;
+      --emerald-soft: #d1fae5;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.15; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.6;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c5c 52%, #065f46 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border-bottom: 4px solid #d97706;
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-title { margin: 0; font-size: calc(20px * var(--scale)); font-weight: 800; letter-spacing: -0.2px; }
+    .app-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); color: #bae6fd; }
+    .hud { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(253,230,138,0.5);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+    }
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-tabs {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--bg); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(15,76,92,0.35);
+    }
+    main { max-width: 1220px; margin: 18px auto 64px; padding: 0 14px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--primary); }
+    h3 { margin: 14px 0 8px; font-size: calc(15.5px * var(--scale)); color: var(--text); }
+    .zh { color: var(--accent); font-weight: 600; }
+    .section-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: calc(12px * var(--scale));
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .acronym {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-weight: 800;
+      font-size: calc(12px * var(--scale));
+      margin: 4px 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .info-box.teal { border-left: 4px solid #0f4c5c; background: #f0f9ff; }
+    .info-box.gold { border-left: 4px solid #d97706; background: #fffbeb; }
+    .info-box.emerald { border-left: 4px solid #059669; background: #ecfdf5; }
+    .info-box.indigo { border-left: 4px solid #4338ca; background: #eef2ff; }
+    .widget-box {
+      background: #f0f9ff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .widget-box.emerald { background: #f0fdf4; border-color: var(--emerald); }
+    .svg-container {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    svg { max-width: 100%; height: auto; display: inline-block; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn.sm { padding: 6px 11px; font-size: calc(12px * var(--scale)); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+      font-weight: 500;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0f9ff; }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .feedback.ok { border-color: var(--success); background: var(--success-soft); }
+    .feedback.err { border-color: var(--danger); background: var(--danger-soft); }
+    .subq {
+      margin: 9px 0;
+      padding: 11px 13px;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-2);
+      border-radius: 0 10px 10px 0;
+    }
+    .scheme-box {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--emerald);
+      background: #ecfdf5;
+    }
+    .hint-item {
+      margin: 6px 0;
+      padding: 8px 11px;
+      background: var(--accent-soft);
+      border-left: 3px solid #d97706;
+      border-radius: 0 8px 8px 0;
+      font-size: calc(13.5px * var(--scale));
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #e2e8f0; font-weight: 700; color: var(--text); }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tag.high { background: var(--danger-soft); color: #991b1b; }
+    .tag.mid { background: var(--indigo-soft); color: var(--indigo); }
+    .tag.ch { background: var(--accent-soft); color: #92400e; }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .badge-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .badge-card.unlocked { border-color: #d97706; background: #fffbeb; }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.65); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    select {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .classify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 10px; margin-top: 8px; }
+    .classify-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #ef4444;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: calc(13px * var(--scale));
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .timeline-node {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .timeline-node.selected { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="app-title">Master Ulang Kaji UASA: Sejarah Tingkatan 1 (Bab 1–8) <span class="zh" style="color:#fde68a;">中一历史年终总复习</span></h1>
+        <p class="app-sub">Persediaan Lengkap Peperiksaan Akhir Tahun • Peta Memori &amp; Simulasi UASA <span class="zh" style="color:#fde68a;">完整应试宝典与模拟考</span></p>
+      </div>
+      <div class="hud">
+        <div class="hud-pill" id="streak-pill">🔥 1 Hari <span class="zh" style="color:#fef08a;">连续天数</span></div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Mata <span class="zh" style="color:#fef08a;">分数</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="peta">🗺️ Peta Memori Agung <span class="zh">全册核心记忆总表</span></button>
+      <button class="tab-btn" data-tab="kuiz">🎯 Mod Kuiz UASA <span class="zh">全册客观题库 — 60 Soalan</span></button>
+      <button class="tab-btn" data-tab="kbat">📝 Soalan Subjektif / KBAT <span class="zh">全册结构与高思维题 — 20 Soalan</span></button>
+      <button class="tab-btn" data-tab="kesilapan" id="tab-btn-kesilapan">📕 Buku Kesilapan <span class="zh">错题本</span> (0)</button>
+      <button class="tab-btn" data-tab="pelekat">🏆 Pelekat &amp; Pencapaian <span class="zh">贴纸</span></button>
+      <button class="tab-btn" data-tab="tetapan">⚙️ Tetapan <span class="zh">设置</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-peta" class="panel active"></section>
+    <section id="panel-kuiz" class="panel"></section>
+    <section id="panel-kbat" class="panel"></section>
+    <section id="panel-kesilapan" class="panel"></section>
+    <section id="panel-pelekat" class="panel"></section>
+    <section id="panel-tetapan" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Set Semula Semua Kemajuan? <span class="zh">重置进度</span></h2>
+      <p>Tindakan ini akan memadam semua skor, hari berturut-turut, buku kesilapan, rekod soalan selesai dan pelekat anda bagi keseluruhan Bab 1–8.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="btn-cancel-reset">Batal <span class="zh">取消</span></button>
+        <button class="btn danger" id="btn-confirm-reset">Set Semula <span class="zh">确认重置</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_sej_f1_master_uasa_v1";
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        lastDate: new Date().toISOString().slice(0, 10),
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        quizResults: {},
+        mistakes: [],
+        completedKbat: [],
+        unlockedBadges: ["perintis_uasa"],
+        matrixMatched: []
+      });
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) { return defaultState(); }
+      }
+      let state = loadState();
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {} }
+
+      // Data Widget 1: Matriks Perbandingan Agung Tamadun Dunia (20 Petunjuk)
+      const MATRIX_CLUES = [
+        { id: "m1", clue: "Sungai Tigris & Euphrates", ans: "Mesopotamia", bab: "Bab 5" },
+        { id: "m2", clue: "Tulisan Kuneiform & Ziggurat", ans: "Mesopotamia", bab: "Bab 5" },
+        { id: "m3", clue: "Kod Hammurabi (undang-undang)", ans: "Mesopotamia", bab: "Bab 5" },
+        { id: "m4", clue: "Sungai Nil & tulisan Hieroglif", ans: "Mesir Purba", bab: "Bab 5" },
+        { id: "m5", clue: "Piramid, kertas Papirus & Mumia", ans: "Mesir Purba", bab: "Bab 5" },
+        { id: "m6", clue: "Bandar terancang Mohenjo-Daro & Harappa", ans: "Indus", bab: "Bab 5" },
+        { id: "m7", clue: "Tulisan Piktograf & sistem pembetungan grid", ans: "Indus", bab: "Bab 5" },
+        { id: "m8", clue: "Tulisan Ideogram & Mandat Syurga", ans: "Huang He", bab: "Bab 5" },
+        { id: "m9", clue: "Sutera, kompas magnetik & wang syiling", ans: "Huang He", bab: "Bab 5" },
+        { id: "m10", clue: "Polis (Acropolis & Agora) dan demokrasi Athens", ans: "Yunani / Rom", bab: "Bab 6" },
+        { id: "m11", clue: "Evolusi M-O-A-T-D & ketenteraan Sparta", ans: "Yunani / Rom", bab: "Bab 6" },
+        { id: "m12", clue: "Colosseum, Pantheon & Akueduk", ans: "Yunani / Rom", bab: "Bab 6" },
+        { id: "m13", clue: "Tembok Hadrian & Tempat Mandi Awam", ans: "Yunani / Rom", bab: "Bab 6" },
+        { id: "m14", clue: "Perang Kalinga & Tiang Asoka (Dinasti Maurya)", ans: "India / China", bab: "Bab 7" },
+        { id: "m15", clue: "Qin Shi Huang & penyeragaman tulisan", ans: "India / China", bab: "Bab 7" },
+        { id: "m16", clue: "Peperiksaan Awam Xiucai → Juren → Jinshi", ans: "India / China", bab: "Bab 7" },
+        { id: "m17", clue: "Piagam Madinah (perlembagaan bertulis pertama)", ans: "Tamadun Islam", bab: "Bab 8" },
+        { id: "m18", clue: "Baitul Hikmah di Baghdad & Al-Khawarizmi", ans: "Tamadun Islam", bab: "Bab 8" },
+        { id: "m19", clue: "Ibn Sina (Al-Qanun fi al-Tibb) & Jabir bin Hayyan", ans: "Tamadun Islam", bab: "Bab 8" },
+        { id: "m20", clue: "Istana Alhambra, Masjid Cordova & Taj Mahal", ans: "Tamadun Islam", bab: "Bab 8" }
+      ];
+      const MATRIX_CATS = ["Mesopotamia", "Mesir Purba", "Indus", "Huang He", "Yunani / Rom", "India / China", "Tamadun Islam"];
+
+      // Data Widget 2: Garis Masa Bersepadu 12 Peristiwa (Bab 1-8)
+      const TIMELINE_MASTER = [
+        { order: 1, label: "Zaman Air Batu (Miosen–Holosen & Pentas Sunda)", bab: "Bab 2" },
+        { order: 2, label: "Zaman Paleolitik (Perak Man, Kota Tampan)", bab: "Bab 3" },
+        { order: 3, label: "Zaman Neolitik (menetap, bertani & tembikar)", bab: "Bab 3" },
+        { order: 4, label: "Zaman Logam (gangsa, besi & Ban Chiang)", bab: "Bab 3" },
+        { order: 5, label: "Tamadun Mesopotamia (~3500 SM — Kuneiform)", bab: "Bab 5" },
+        { order: 6, label: "Tamadun Mesir Purba (~3100 SM — Piramid)", bab: "Bab 5" },
+        { order: 7, label: "Tamadun Indus (Mohenjo-Daro & Harappa)", bab: "Bab 5" },
+        { order: 8, label: "Tamadun Huang He (Dinasti Shang — Ideogram)", bab: "Bab 5" },
+        { order: 9, label: "Tamadun Yunani (Demokrasi Athens) & Rom (Colosseum)", bab: "Bab 6" },
+        { order: 10, label: "Dinasti Maurya (Asoka) & Dinasti Qin–Han (China)", bab: "Bab 7" },
+        { order: 11, label: "Wahyu Pertama (610 M) & Piagam Madinah (622 M)", bab: "Bab 8" },
+        { order: 12, label: "Zaman Bani Abbasiyah (Baitul Hikmah di Baghdad)", bab: "Bab 8" }
+      ];
+
+      // 60 Soalan Kuiz UASA (40 OAP: 5 setiap Bab 1-8 + 20 OPB)
+      const QUIZ_QUESTIONS = [
+        // Bab 1 (5 OAP)
+        { id: "B1-1", type: "oap", group: "B1-2", bab: "Bab 1", q: "Perkataan 'sejarah' berasal daripada perkataan Arab 'syajaratun' yang bermaksud...", zh: "历史一词源于阿拉伯语 syajaratun，意思是？", opts: ["Buku", "Pokok", "Sungai", "Kerajaan"], ans: 1, exp: "Syajaratun bermaksud pokok — melambangkan salasilah, riwayat dan keturunan." },
+        { id: "B1-2", type: "oap", group: "B1-2", bab: "Bab 1", q: "Sejarawan manakah yang memperkenalkan konsep 'tamadun' dalam karyanya Muqaddimah?", zh: "哪位历史学家在《历史绪论》中探讨了文明兴衰？", opts: ["Herodotus", "E.H. Carr", "Ibn Khaldun", "Khoo Kay Kim"], ans: 2, exp: "Ibn Khaldun membincangkan sejarah masyarakat dan tamadun dalam Muqaddimah." },
+        { id: "B1-3", type: "oap", group: "B1-2", bab: "Bab 1", q: "Manakah antara berikut merupakan contoh sumber primer?", zh: "以下哪一项属于一手史料 (Sumber Primer)？", opts: ["Buku teks", "Batu bersurat", "Akhbar harian", "Ensiklopedia"], ans: 1, exp: "Sumber primer bersifat asli dan belum diolah seperti fosil, artifak, batu bersurat dan manuskrip." },
+        { id: "B1-4", type: "oap", group: "B1-2", bab: "Bab 1", q: "Kaedah penyelidikan sejarah melalui penggalian bahan tinggalan purba dikenali sebagai kaedah...", zh: "通过发掘古代遗迹研究历史的方法称为？", opts: ["Bertulis", "Lisan", "Arkeologi", "Tafsiran"], ans: 2, exp: "Kaedah arkeologi menggali dan menganalisis artifak serta ekofak." },
+        { id: "B1-5", type: "oap", group: "B1-2", bab: "Bab 1", q: "Satu alaf dalam kronologi sejarah bersamaan dengan tempoh...", zh: "历史时间概念中“一千年”(1 alaf) 等于？", opts: ["10 tahun", "100 tahun", "500 tahun", "1,000 tahun"], ans: 3, exp: "Dekad = 10 tahun, Abad = 100 tahun, Alaf = 1,000 tahun." },
+        // Bab 2 (5 OAP)
+        { id: "B2-1", type: "oap", group: "B1-2", bab: "Bab 2", q: "Urutan 4 tahap Zaman Air Batu yang betul (akronim M-P-P-H) ialah...", zh: "冰河时代四个阶段的正确顺序 (M-P-P-H) 是？", opts: ["Miosen → Pliosen → Pleistosen → Holosen", "Holosen → Miosen → Pliosen → Pleistosen", "Pleistosen → Holosen → Miosen → Pliosen", "Pliosen → Miosen → Holosen → Pleistosen"], ans: 0, exp: "Akronim M-P-P-H: Miosen, Pliosen, Pleistosen, Holosen." },
+        { id: "B2-2", type: "oap", group: "B1-2", bab: "Bab 2", q: "Pada tahap manakah manusia mula mengetahui cara membuat api?", zh: "人类在哪一个冰河阶段学会了生火？", opts: ["Miosen", "Pliosen", "Pleistosen", "Holosen"], ans: 2, exp: "Pada Zaman Pleistosen berlaku 11 kali glasier utama dan manusia tahu membuat api." },
+        { id: "B2-3", type: "oap", group: "B1-2", bab: "Bab 2", q: "Pentas Sunda merujuk kepada kawasan daratan luas yang pernah menyatukan...", zh: "巽他古陆 (Pentas Sunda) 曾将哪些地区连接成陆地？", opts: ["Eropah dan Amerika", "Kepulauan Asia Tenggara", "Afrika dan Australia", "Jepun dan Korea"], ans: 1, exp: "Paras air laut yang rendah semasa Zaman Air Batu menyatukan pulau-pulau di Asia Tenggara." },
+        { id: "B2-4", type: "oap", group: "B1-2", bab: "Bab 2", q: "Berapakah jumlah benua dan lautan utama di dunia?", zh: "世界上有多少个大洲和大洋？", opts: ["5 benua, 7 lautan", "7 benua, 5 lautan", "6 benua, 4 lautan", "7 benua, 3 lautan"], ans: 1, exp: "Dunia mempunyai 7 benua dan 5 lautan utama." },
+        { id: "B2-5", type: "oap", group: "B1-2", bab: "Bab 2", q: "Apakah kesan utama kecairan air batu pada Zaman Air Batu Akhir?", zh: "末次冰期冰层融化的主要后果是？", opts: ["Paras air laut meningkat", "Suhu dunia membeku", "Semua lautan kering", "Benua semakin bercantum"], ans: 0, exp: "Peningkatan suhu mencairkan ais lalu menaikkan paras air laut dan membentuk pulau/tasik." },
+        // Bab 3 (5 OAP)
+        { id: "B3-1", type: "oap", group: "B3", bab: "Bab 3", q: "Urutan 4 zaman prasejarah (akronim P-M-N-L) ialah...", zh: "史前时代四个阶段的顺序 (P-M-N-L) 是？", opts: ["Paleolitik → Mesolitik → Neolitik → Logam", "Neolitik → Paleolitik → Logam → Mesolitik", "Logam → Neolitik → Mesolitik → Paleolitik", "Mesolitik → Paleolitik → Neolitik → Logam"], ans: 0, exp: "Tangga kemajuan manusia: Paleolitik → Mesolitik → Neolitik → Logam." },
+        { id: "B3-2", type: "oap", group: "B3", bab: "Bab 3", q: "Di manakah rangka 'Perak Man' berusia ~11,000–10,000 SM ditemukan?", zh: "“霹雳人”(Perak Man) 遗骸发现于哪里？", opts: ["Gua Niah, Sarawak", "Lenggong / Kota Tampan, Perak", "Gua Cha, Kelantan", "Kampung Sungai Lang, Selangor"], ans: 1, exp: "Perak Man ditemukan di Lenggong, Perak." },
+        { id: "B3-3", type: "oap", group: "B3", bab: "Bab 3", q: "Perubahan paling ketara dalam kehidupan manusia pada Zaman Neolitik ialah...", zh: "新石器时代人类生活最显著的变化是？", opts: ["Mula tinggal menetap, bertani dan menternak", "Masih berpindah-randah sepenuhnya", "Hanya menggunakan batu kasar", "Tidak mempunyai tembikar"], ans: 0, exp: "Revolusi pertanian membolehkan masyarakat Neolitik hidup menetap." },
+        { id: "B3-4", type: "oap", group: "B3", bab: "Bab 3", q: "Tapak prasejarah Gua Lascaux yang terkenal dengan lukisan gua terletak di...", zh: "以洞穴壁画闻名的拉斯科洞穴位于？", opts: ["Perancis", "Thailand", "Britain", "Malaysia"], ans: 0, exp: "Gua Lascaux terletak di Perancis; Stonehenge di Britain; Ban Chiang di Thailand." },
+        { id: "B3-5", type: "oap", group: "B3", bab: "Bab 3", q: "Peralatan batu kecil, nipis dan bergerigi yang wujud pada Zaman Mesolitik dikenali sebagai...", zh: "中石器时代细小锋利的石器称为？", opts: ["Megalit", "Mikrolit", "Kuneiform", "Hieroglif"], ans: 1, exp: "Mikrolit ialah artifak batu kecil tajam yang sering digunakan pada panah atau perangkap." },
+        // Bab 4 (5 OAP)
+        { id: "B4-1", type: "oap", group: "B4-5", bab: "Bab 4", q: "Perkataan Latin 'civitas' yang menjadi asal istilah tamadun bermaksud...", zh: "拉丁语 civitas 意思是？", opts: ["Bandar", "Perang", "Hutan", "Sungai"], ans: 0, exp: "Civitas bermaksud bandar yang teratur." },
+        { id: "B4-2", type: "oap", group: "B4-5", bab: "Bab 4", q: "Mengikut pandangan Islam, konsep tamadun merangkumi pembangunan...", zh: "根据伊斯兰观点，文明涵盖哪两方面的发展？", opts: ["Lahiriah sahaja", "Rohaniah sahaja", "Lahiriah dan rohaniah", "Ketenteraan sahaja"], ans: 2, exp: "Tamadun Islam menekankan keseimbangan pembangunan fizikal (lahiriah) dan nilai akhlak/iman (rohaniah)." },
+        { id: "B4-3", type: "oap", group: "B4-5", bab: "Bab 4", q: "Tokoh Barat yang menyatakan tamadun memperkasakan politik, ekonomi, sosial dan seni ialah...", zh: "提出文明包含政治、经济、社会与艺术发展的西方学者是？", opts: ["Ibn Khaldun", "Arnold J. Toynbee", "Syed Muhammad Naquib al-Attas", "Herodotus"], ans: 1, exp: "Arnold J. Toynbee merupakan sejarawan Barat terkenal." },
+        { id: "B4-4", type: "oap", group: "B4-5", bab: "Bab 4", q: "Apakah fungsi utama penciptaan sistem tulisan dalam tamadun awal?", zh: "早期文明发明文字的主要作用是？", opts: ["Menyimpan rekod dan urusan pentadbiran", "Menghiasi gua sahaja", "Menghentikan perdagangan", "Mengurangkan jumlah penduduk"], ans: 0, exp: "Sistem tulisan membezakan zaman sejarah daripada prasejarah dan membolehkan penyimpanan rekod." },
+        { id: "B4-5", type: "oap", group: "B4-5", bab: "Bab 4", q: "Keempat-empat tamadun awal dunia muncul di kawasan...", zh: "世界四大早期文明都兴起于哪里？", opts: ["Puncak gunung", "Lembah sungai yang subur", "Kawasan gurun kering", "Kawasan kutub"], ans: 1, exp: "Lembah sungai menyediakan tanah subur, bekalan air dan kemudahan pengangkutan." },
+        // Bab 5 (5 OAP)
+        { id: "B5-1", type: "oap", group: "B4-5", bab: "Bab 5", q: "Tamadun Mesopotamia berkembang di antara dua sungai iaitu...", zh: "美索不达米亚文明位于哪两条河流之间？", opts: ["Nil dan Indus", "Tigris dan Euphrates", "Huang He dan Yangtze", "Indus dan Ganges"], ans: 1, exp: "Mesopotamia bermaksud 'tanah di antara dua sungai' (Tigris & Euphrates)." },
+        { id: "B5-2", type: "oap", group: "B4-5", bab: "Bab 5", q: "Sistem tulisan berbentuk gambar dalam Tamadun Mesir Purba ialah...", zh: "古埃及的象形文字称为？", opts: ["Kuneiform", "Hieroglif", "Ideogram", "Piktograf"], ans: 1, exp: "Mesir Purba = Hieroglif; Mesopotamia = Kuneiform; Indus = Piktograf; Huang He = Ideogram." },
+        { id: "B5-3", type: "oap", group: "B4-5", bab: "Bab 5", q: "Sumbangan terbesar Tamadun Indus kepada dunia ialah perancangan bandar terancang iaitu...", zh: "印度河文明最著名的规划城市是？", opts: ["Mohenjo-Daro dan Harappa", "Babylon dan Ur", "Memphis dan Thebes", "Athens dan Sparta"], ans: 0, exp: "Mohenjo-Daro dan Harappa dibina mengikut grid tepat beserta sistem pembetungan." },
+        { id: "B5-4", type: "oap", group: "B4-5", bab: "Bab 5", q: "Konsep kepercayaan raja menerima kuasa daripada syurga dalam Tamadun Huang He ialah...", zh: "黄河文明中“天命”的观念称为？", opts: ["Assabiyah", "Mandat Syurga", "Syura", "Demokrasi"], ans: 1, exp: "Mandat Syurga memberi keabsahan pemerintahan raja." },
+        { id: "B5-5", type: "oap", group: "B4-5", bab: "Bab 5", q: "Bangunan Ziggurat dalam Tamadun Mesopotamia berfungsi sebagai...", zh: "美索不达米亚的塔庙 (Ziggurat) 用途是？", opts: ["Tempat beribadat", "Kolam mandi awam", "Tembok pertahanan", "Pelabuhan laut"], ans: 0, exp: "Ziggurat ialah pusat ibadat masyarakat Mesopotamia." },
+        // Bab 6 (5 OAP)
+        { id: "B6-1", type: "oap", group: "B6-7", bab: "Bab 6", q: "Apakah pusat keagamaan dan pentadbiran tertinggi di dalam sebuah 'polis' Yunani?", zh: "希腊城邦 (Polis) 中最高的宗教与行政中心是？", opts: ["Agora", "Acropolis", "Colosseum", "Forum"], ans: 1, exp: "Acropolis terletak di kawasan tinggi; Agora ialah pusat perhimpunan/pasar." },
+        { id: "B6-2", type: "oap", group: "B6-7", bab: "Bab 6", q: "Urutan evolusi sistem pemerintahan di Athens (M-O-A-T-D) yang betul ialah...", zh: "雅典政体演变 (M-O-A-T-D) 的正确顺序是？", opts: ["Monarki → Oligarki → Aristokrasi → Tirani → Demokrasi", "Demokrasi → Monarki → Tirani → Oligarki → Aristokrasi", "Oligarki → Monarki → Demokrasi → Tirani → Aristokrasi", "Monarki → Aristokrasi → Oligarki → Tirani → Demokrasi"], ans: 0, exp: "Akronim M-O-A-T-D memudahkan ingatan 5 tahap pemerintahan Athens." },
+        { id: "B6-3", type: "oap", group: "B6-7", bab: "Bab 6", q: "Negara-kota Yunani yang terkenal dengan sistem pendidikan dan disiplin ketenteraan ketat ialah...", zh: "以严格军事训练闻名的希腊城邦是？", opts: ["Athens", "Sparta", "Corinth", "Thebes"], ans: 1, exp: "Sparta mengutamakan kekuatan tentera." },
+        { id: "B6-4", type: "oap", group: "B6-7", bab: "Bab 6", q: "Apakah fungsi utama pembinaan 'Akueduk' dalam Tamadun Rom?", zh: "罗马高架引水渠 (Akueduk) 的功能是？", opts: ["Pertandingan gladiator", "Menyalurkan bekalan air bersih ke bandar", "Tembok sempadan", "Tempat menyembah dewa"], ans: 1, exp: "Akueduk membekalkan air ke tempat mandi awam dan penduduk bandar Rom." },
+        { id: "B6-5", type: "oap", group: "B6-7", bab: "Bab 6", q: "Binaan ikonik Rom berbentuk bulat dengan kubah besar yang digunakan sebagai tempat ibadat ialah...", zh: "罗马以巨大圆顶著称的宗教建筑是？", opts: ["Pantheon", "Colosseum", "Tembok Hadrian", "Ziggurat"], ans: 0, exp: "Pantheon terkenal dengan kubahnya; Colosseum ialah gelanggang pertunjukan/gladiator." },
+        // Bab 7 (5 OAP)
+        { id: "B7-1", type: "oap", group: "B6-7", bab: "Bab 7", q: "Peristiwa manakah yang menyebabkan Asoka bertukar daripada perluasan fizikal kepada perluasan keagamaan?", zh: "哪场战争促使阿育王转向以宗教与和平教化扩展帝国？", opts: ["Perang Al-Basus", "Perang Kalinga", "Perang Badar", "Perang Troy"], ans: 1, exp: "Kematian besar-besaran dalam Perang Kalinga menyedarkan Asoka untuk menyebarkan agama Buddha secara aman." },
+        { id: "B7-2", type: "oap", group: "B6-7", bab: "Bab 7", q: "Siapakah maharaja Dinasti Qin yang terkenal dengan penyatuan China dan penyeragaman tulisan?", zh: "秦朝统一中国并统一文字的皇帝是？", opts: ["Han Wu Di", "Qin Shi Huang", "Asoka", "Chandragupta"], ans: 1, exp: "Qin Shi Huang menyeragamkan tulisan, timbangan, sukatan dan membina Tembok Besar China." },
+        { id: "B7-3", type: "oap", group: "B6-7", bab: "Bab 7", q: "Falsafah utama yang ditekankan semasa pemerintahan Dinasti Han ialah...", zh: "汉朝推崇的主要思想是？", opts: ["Konfusianisme", "Assabiyah", "Wathani", "Demokrasi"], ans: 0, exp: "Dinasti Han menjadikan Konfusianisme asas pendidikan dan peperiksaan awam." },
+        { id: "B7-4", type: "oap", group: "B6-7", bab: "Bab 7", q: "Urutan 3 tahap Peperiksaan Perkhidmatan Awam Tamadun China ialah...", zh: "中国古代科举考试的三个正确层级顺序是？", opts: ["Xiucai → Juren → Jinshi", "Jinshi → Juren → Xiucai", "Juren → Xiucai → Jinshi", "Xiucai → Jinshi → Juren"], ans: 0, exp: "Tahap pertama Xiucai, tahap kedua Juren, tahap tertinggi Jinshi." },
+        { id: "B7-5", type: "oap", group: "B6-7", bab: "Bab 7", q: "Mengapakah Peperiksaan Awam Tamadun China dikawal dengan sangat ketat?", zh: "为什么中国科举考试监管极其严格？", opts: ["Mengelakkan penipuan dan memilih pegawai yang benar-benar layak", "Menghalang rakyat belajar", "Mengurangkan bilangan petani", "Untuk tujuan peperangan"], ans: 0, exp: "Keadilan dan ketelusan memastikan pentadbiran kerajaan berkualiti." },
+        // Bab 8 (5 OAP)
+        { id: "B8-1", type: "oap", group: "B8", bab: "Bab 8", q: "Zaman Jahiliah bermula selepas runtuhnya Empangan Maarib di Yaman sekitar tahun...", zh: "蒙昧时代始于哪一年的马里卜水坝垮塌后？", opts: ["100 M", "300 M", "610 M", "622 M"], ans: 1, exp: "Runtuhnya Empangan Maarib (~300 M) membawa kemerosotan hingga wahyu pertama (610 M)." },
+        { id: "B8-2", type: "oap", group: "B8", bab: "Bab 8", q: "Apakah perlembagaan bertulis pertama di dunia yang digubal oleh Nabi Muhammad SAW di Madinah?", zh: "先知穆罕默德在麦地那制定的世界第一部成文宪法是？", opts: ["Kod Hammurabi", "Piagam Madinah", "Tiang Asoka", "Mushaf Uthmani"], ans: 1, exp: "Piagam Madinah (622 M) menjamin kebebasan beragama dan perpaduan kaum." },
+        { id: "B8-3", type: "oap", group: "B8", bab: "Bab 8", q: "Khalifah manakah yang menubuhkan jabatan Diwan dan memperkenalkan kalendar Hijrah?", zh: "哪位哈里发建立了迪万(Diwan)部门并推行伊斯兰历？", opts: ["Abu Bakar al-Siddiq", "Umar bin al-Khattab", "Uthman bin Affan", "Ali bin Abi Talib"], ans: 1, exp: "Umar bin al-Khattab mengetuai zaman keemasan perluasan empayar dan pembaharuan pentadbiran." },
+        { id: "B8-4", type: "oap", group: "B8", bab: "Bab 8", q: "Pusat penterjemahan dan keilmuan agung di Baghdad pada zaman Bani Abbasiyah ialah...", zh: "阿拔斯王朝在巴格达设立的著名学术中心是？", opts: ["Baitul Hikmah", "Istana Alhambra", "Masjid Cordova", "Acropolis"], ans: 0, exp: "Baitul Hikmah (智慧宫) menjadi nadi perkembangan sains dunia." },
+        { id: "B8-5", type: "oap", group: "B8", bab: "Bab 8", q: "Tokoh Islam yang digelar 'Bapa Algebra' atas sumbangan matematiknya ialah...", zh: "被称为“代数之父”的伊斯兰数学家是？", opts: ["Ibn Sina", "Al-Khawarizmi", "Al-Biruni", "Ibn Battuta"], ans: 1, exp: "Al-Khawarizmi menghasilkan karya al-Jabr dan asas algoritma." },
+
+        // 20 OPB (Cross-chapter Betul/Salah, Padanan, Pengelasan)
+        { id: "O1", type: "tf", group: "B1-2", bab: "Bab 1", q: "Betul atau Salah: Buku teks dan akhbar merupakan contoh sumber sekunder.", zh: "判断：课本与报纸属于二手史料。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — bahan yang telah diolah dan diterbitkan ialah sumber sekunder." },
+        { id: "O2", type: "tf", group: "B1-2", bab: "Bab 2", q: "Betul atau Salah: Zaman Miosen ialah tahap paling akhir dalam Zaman Air Batu.", zh: "判断：中新世(Miosen)是冰河时代最后的阶段。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — tahap terakhir ialah Holosen (M-P-P-H)." },
+        { id: "O3", type: "tf", group: "B3", bab: "Bab 3", q: "Betul atau Salah: Masyarakat Zaman Paleolitik sudah pandai melebur logam.", zh: "判断：旧石器时代的人类已经懂得冶炼金属。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — teknologi peleburan logam bermula pada Zaman Logam." },
+        { id: "O4", type: "tf", group: "B4-5", bab: "Bab 4", q: "Betul atau Salah: Ibn Khaldun menekankan pembangunan lahiriah dan rohaniah dalam konsep tamadun.", zh: "判断：伊本·赫勒敦强调物质与精神文明并重。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — dalam bukunya Muqaddimah." },
+        { id: "O5", type: "tf", group: "B4-5", bab: "Bab 5", q: "Betul atau Salah: Tulisan Kuneiform berasal daripada Tamadun Indus.", zh: "判断：楔形文字起源于印度河文明。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — Kuneiform berasal daripada Mesopotamia." },
+        { id: "O6", type: "tf", group: "B6-7", bab: "Bab 6", q: "Betul atau Salah: Tembok Hadrian dibina oleh Tamadun Rom untuk pertahanan.", zh: "判断：哈德良长城是罗马帝国为防御而建。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — melindungi sempadan utara empayar Rom di Britain." },
+        { id: "O7", type: "tf", group: "B6-7", bab: "Bab 7", q: "Betul atau Salah: Dinasti Han menggunakan falsafah Konfusianisme dalam sistem pendidikannya.", zh: "判断：汉朝在教育体系中推崇儒家思想。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — di bawah Maharaja Han Wu Di." },
+        { id: "O8", type: "tf", group: "B8", bab: "Bab 8", q: "Betul atau Salah: Pembukaan Kota Makkah pada tahun 630 M berlaku secara aman.", zh: "判断：公元630年光复麦加是在和平无流血中完成的。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — tanpa pertumpahan darah." },
+        { id: "O9", type: "tf", group: "B8", bab: "Bab 8", q: "Betul atau Salah: Dalam etika perang Islam, tentera dilarang merosakkan tanaman musuh.", zh: "判断：伊斯兰战争伦理禁止军队破坏农作物。", opts: ["Betul (对)", "Salah (错)"], ans: 0, exp: "Betul — juga dilarang membunuh wanita, kanak-kanak dan orang tua." },
+        { id: "O10", type: "tf", group: "B8", bab: "Bab 8", q: "Betul atau Salah: Istana Alhambra terletak di India.", zh: "判断：阿尔罕布拉宫位于印度。", opts: ["Betul (对)", "Salah (错)"], ans: 1, exp: "Salah — Istana Alhambra di Granada, Sepanyol; Taj Mahal di Agra, India." },
+        { id: "O11", type: "match", group: "B6-7", bab: "Bab 7", q: "Padankan 'Asoka' dengan sumbangannya:", zh: "配对：阿育王的贡献是？", opts: ["Tiang Asoka & perluasan keagamaan", "Kod Hammurabi", "Demokrasi Athens"], ans: 0, exp: "Asoka membina Tiang Asoka selepas Perang Kalinga." },
+        { id: "O12", type: "match", group: "B6-7", bab: "Bab 7", q: "Padankan 'Qin Shi Huang' dengan pembaharuannya:", zh: "配对：秦始皇的改革是？", opts: ["Penyeragaman tulisan & Tembok Besar", "Mushaf Uthmani", "Akueduk"], ans: 0, exp: "Qin Shi Huang menyatukan China pada era Dinasti Qin." },
+        { id: "O13", type: "match", group: "B8", bab: "Bab 8", q: "Padankan 'Uthman bin Affan' dengan jasanya:", zh: "配对：奥斯曼哈里发的贡献是？", opts: ["Membukukan Mushaf Uthmani", "Perang Riddah", "Kalendar Hijrah"], ans: 0, exp: "Uthman menyatukan naskhah al-Quran dan membina armada laut pertama." },
+        { id: "O14", type: "match", group: "B8", bab: "Bab 8", q: "Padankan 'Ibn Sina' dengan karyanya:", zh: "配对：伊本·西那的代表作是？", opts: ["Al-Qanun fi al-Tibb", "Al-Jabr", "Muqaddimah"], ans: 0, exp: "Kitab perubatan terkenal rujukan dunia." },
+        { id: "O15", type: "match", group: "B4-5", bab: "Bab 5", q: "Padankan 'Huang He' dengan sistem tulisannya:", zh: "配对：黄河文明的文字系统是？", opts: ["Ideogram", "Kuneiform", "Hieroglif"], ans: 0, exp: "Tulisan awal China berbentuk ideogram." },
+        { id: "O16", type: "classify", group: "B4-5", bab: "Bab 5", q: "Kelaskan sistem tulisan mengikut tamadun awal:", zh: "将文字系统归类到对应早期文明：", items: [
+          { label: "Kuneiform", ans: "Mesopotamia" },
+          { label: "Hieroglif", ans: "Mesir Purba" },
+          { label: "Piktograf", ans: "Indus" },
+          { label: "Ideogram", ans: "Huang He" }
+        ], cats: ["Mesopotamia", "Mesir Purba", "Indus", "Huang He"], exp: "4 Sungai = 4 Tulisan utama Bab 5." },
+        { id: "O17", type: "classify", group: "B1-2", bab: "Bab 1", q: "Kelaskan sumber sejarah berikut kepada Primer atau Sekunder:", zh: "将史料归类为一手或二手：", items: [
+          { label: "Batu bersurat", ans: "Primer" },
+          { label: "Fosil purba", ans: "Primer" },
+          { label: "Buku teks", ans: "Sekunder" },
+          { label: "Akhbar", ans: "Sekunder" }
+        ], cats: ["Primer", "Sekunder"], exp: "Primer = asli belum diolah; Sekunder = telah diolah/diterbitkan." },
+        { id: "O18", type: "classify", group: "B3", bab: "Bab 3", q: "Kelaskan lokasi prasejarah berikut kepada 'Dunia' atau 'Malaysia':", zh: "将史前遗址归类为世界或马来西亚：", items: [
+          { label: "Gua Lascaux", ans: "Dunia" },
+          { label: "Stonehenge", ans: "Dunia" },
+          { label: "Gua Niah", ans: "Malaysia" },
+          { label: "Kota Tampan", ans: "Malaysia" }
+        ], cats: ["Dunia", "Malaysia"], exp: "Lascaux & Stonehenge (Dunia); Gua Niah & Kota Tampan (Malaysia)." },
+        { id: "O19", type: "classify", group: "B6-7", bab: "Bab 6", q: "Kelaskan binaan berikut kepada 'Yunani' atau 'Rom':", zh: "将建筑归类为希腊或罗马：", items: [
+          { label: "Acropolis", ans: "Yunani" },
+          { label: "Agora", ans: "Yunani" },
+          { label: "Colosseum", ans: "Rom" },
+          { label: "Akueduk", ans: "Rom" }
+        ], cats: ["Yunani", "Rom"], exp: "Acropolis & Agora (Polis Yunani); Colosseum & Akueduk (Rom)." },
+        { id: "O20", type: "classify", group: "B8", bab: "Bab 8", q: "Kelaskan sumbangan 4 Khulafa al-Rasyidin:", zh: "配对四大正统哈里发贡献：", items: [
+          { label: "Perang Riddah", ans: "Abu Bakar" },
+          { label: "Diwan & Kalendar Hijrah", ans: "Umar" },
+          { label: "Mushaf Uthmani", ans: "Uthman" },
+          { label: "Kestabilan negara", ans: "Ali" }
+        ], cats: ["Abu Bakar", "Umar", "Uthman", "Ali"], exp: "Akronim A-U-U-A Bab 8." }
+      ];
+
+      // 20 Soalan Subjektif / KBAT (Bab 1-8, nisbah 5:3:2)
+      const KBAT_BANK = [
+        { n: 1, d: "Rendah", b: "Bab 1", t: "Pengertian & Sumber Sejarah", z: "历史的定义与史料", stim: "Sejarah direkodkan berdasarkan penyelidikan terhadap sumber primer dan sekunder.", a: "Apakah maksud 'syajaratun'?", b: "Berikan dua contoh sumber primer.", c: "Mengapakah sumber primer penting?", marks: 6, hints: ["Pokok (salasilah).", "Fosil, artifak, batu bersurat.", "Bersifat asli dan belum diolah."], scheme: ["(a) Pokok [1m]", "(b) 2 contoh [2m]", "(c) Keaslian bukti [3m]"] },
+        { n: 2, d: "Rendah", b: "Bab 1", t: "Kaedah Penyelidikan & Kepentingan", z: "研究方法与重要性", stim: "Tiga kaedah penyelidikan sejarah ialah bertulis, lisan dan arkeologi.", a: "Nyatakan dua kaedah penyelidikan sejarah.", b: "Apakah maksud 'dekad' dan 'abad'?", c: "Berikan satu kepentingan mempelajari sejarah (I-M-P-A-K).", marks: 6, hints: ["Bertulis, lisan, arkeologi.", "Dekad=10 tahun, Abad=100 tahun.", "Mengenal asal usul / iktibar / patriotisme."], scheme: ["(a) 2 kaedah [2m]", "(b) 10 & 100 tahun [2m]", "(c) 1 kepentingan [2m]"] },
+        { n: 3, d: "Rendah", b: "Bab 2", t: "Empat Tahap Zaman Air Batu", z: "冰河时代四个阶段", stim: "Suhu bumi menurun dan mengalami pembekuan sepanjang Zaman Air Batu.", a: "Senaraikan 4 tahap Zaman Air Batu mengikut urutan (M-P-P-H).", b: "Bilakah manusia mula membuat api?", c: "Nyatakan satu kesan kecairan air batu.", marks: 6, hints: ["Miosen, Pliosen, Pleistosen, Holosen.", "Zaman Pleistosen.", "Paras air laut meningkat."], scheme: ["(a) 4 tahap [3m]", "(b) Pleistosen [1m]", "(c) Air laut naik [2m]"] },
+        { n: 4, d: "Rendah", b: "Bab 2", t: "Pentas Sunda di Asia Tenggara", z: "东南亚巽他古陆", stim: "Semasa paras air laut rendah, kepulauan Asia Tenggara bersambung menjadi daratan luas.", a: "Apakah nama daratan luas tersebut?", b: "Berapakah bilangan benua dan lautan di dunia?", c: "Bagaimanakah manusia berhijrah pada zaman itu?", marks: 6, hints: ["Pentas Sunda.", "7 benua, 5 lautan.", "Melalui jambatan darat."], scheme: ["(a) Pentas Sunda [2m]", "(b) 7 & 5 [2m]", "(c) Jambatan darat [2m]"] },
+        { n: 5, d: "Rendah", b: "Bab 3", t: "Lokasi Prasejarah Malaysia", z: "马来西亚史前遗址", stim: "Malaysia memiliki banyak bukti tinggalan Zaman Prasejarah.", a: "Namakan lokasi penemuan rangka Perak Man.", b: "Namakan dua tapak prasejarah lain di Malaysia.", c: "Apakah maksud Zaman Prasejarah?", marks: 6, hints: ["Lenggong / Kota Tampan, Perak.", "Gua Niah, Gua Cha, Bukit Tengkorak.", "Zaman sebelum manusia mengenal tulisan."], scheme: ["(a) Lenggong [2m]", "(b) 2 tapak [2m]", "(c) Sebelum tulisan [2m]"] },
+        { n: 6, d: "Rendah", b: "Bab 4", t: "Konsep Tamadun Islam vs Barat", z: "伊斯兰与西方文明观", stim: "Pandangan Islam dan Barat mempunyai penekanan berbeza tentang konsep tamadun.", a: "Apakah maksud perkataan Latin 'civitas'?", b: "Nyatakan satu aspek utama tamadun mengikut Islam.", c: "Namakan seorang tokoh Barat yang membincangkan tamadun.", marks: 6, hints: ["Bandar.", "Pembangunan lahiriah dan rohaniah.", "Arnold J. Toynbee."], scheme: ["(a) Bandar [2m]", "(b) Lahiriah & rohaniah [2m]", "(c) Toynbee [2m]"] },
+        { n: 7, d: "Rendah", b: "Bab 5", t: "Empat Sungai & Tulisan Awal", z: "四大河谷与早期文字", stim: "4 Sungai = 4 Tulisan ialah formula utama Bab 5.", a: "Namakan sungai bagi Tamadun Mesopotamia.", b: "Apakah sistem tulisan Tamadun Mesir Purba?", c: "Namakan dua bandar terancang Tamadun Indus.", marks: 6, hints: ["Tigris & Euphrates.", "Hieroglif.", "Mohenjo-Daro & Harappa."], scheme: ["(a) 2 sungai [2m]", "(b) Hieroglif [2m]", "(c) 2 bandar [2m]"] },
+        { n: 8, d: "Rendah", b: "Bab 6", t: "Polis Yunani & Seni Bina Rom", z: "希腊城邦与罗马建筑", stim: "Yunani terkenal dengan demokrasi manakala Rom terkenal dengan seni bina.", a: "Apakah perbezaan fungsi Acropolis dan Agora?", b: "Namakan dua binaan ikonik Tamadun Rom.", c: "Apakah fungsi Akueduk?", marks: 6, hints: ["Acropolis pusat tertinggi/agama; Agora pasar/himpunan.", "Colosseum, Pantheon, Akueduk.", "Menyalurkan air bersih ke bandar."], scheme: ["(a) Perbezaan [2m]", "(b) 2 binaan [2m]", "(c) Bekalan air [2m]"] },
+        { n: 9, d: "Rendah", b: "Bab 7", t: "Tamadun India & China", z: "印度与中华文明", stim: "Kedua-dua tamadun Asia ini meninggalkan warisan pentadbiran dan pendidikan.", a: "Apakah nama peperangan yang mengubah dasar Asoka?", b: "Senaraikan 3 tahap peperiksaan awam China.", c: "Siapakah maharaja pertama Dinasti Qin?", marks: 6, hints: ["Perang Kalinga.", "Xiucai → Juren → Jinshi.", "Qin Shi Huang."], scheme: ["(a) Perang Kalinga [2m]", "(b) 3 tahap [2m]", "(c) Qin Shi Huang [2m]"] },
+        { n: 10, d: "Rendah", b: "Bab 8", t: "Khulafa al-Rasyidin & Sumbangan Islam", z: "正统哈里发与伊斯兰贡献", stim: "Akronim A-U-U-A memudahkan ingatan 4 Khulafa al-Rasyidin.", a: "Senaraikan 4 Khulafa al-Rasyidin mengikut urutan.", b: "Apakah peranan Baitul Hikmah?", c: "Namakan dua contoh seni bina Islam terkenal.", marks: 6, hints: ["Abu Bakar, Umar, Uthman, Ali.", "Pusat penterjemahan & keilmuan di Baghdad.", "Masjid Cordova, Istana Alhambra, Taj Mahal, Masjid Sultan Ahmed."], scheme: ["(a) 4 khalifah [2m]", "(b) Baitul Hikmah [2m]", "(c) 2 binaan [2m]"] },
+
+        { n: 11, d: "Sederhana", b: "Bab 1", t: "Tafsiran Berbeza dalam Sejarah", z: "历史诠释的差异", stim: "Dua sejarawan mungkin memberikan tafsiran berbeza terhadap satu peristiwa yang sama.", a: "Jelaskan dua sebab wujudnya perbezaan tafsiran sejarah.", b: "Mengapakah sejarawan perlu bersikap jujur dan bertanggungjawab?", c: "Bagaimana pelajar dapat mengelak daripada terpedaya dengan maklumat sejarah palsu?", marks: 8, hints: ["Perbezaan sumber, pandangan, tujuan penulisan.", "Menjamin kebenaran fakta dan keharmonian masyarakat.", "Merujuk sumber primer/buku teks sahih."], scheme: ["(a) 2 sebab [3m]", "(b) Sikap jujur [3m]", "(c) Semak sumber [2m]"] },
+        { n: 12, d: "Sederhana", b: "Bab 3", t: "Evolusi Paleolitik ke Logam", z: "从旧石器到金属时代的演进", stim: "Kehidupan manusia berubah daripada nomad kepada masyarakat bertani dan melebur logam.", a: "Bandingkan tempat kediaman manusia Paleolitik dan Neolitik.", b: "Mengapakah penguasaan teknologi peleburan logam penting?", c: "Nyatakan satu contoh kesinambungan sumbangan prasejarah hari ini.", marks: 8, hints: ["Gua/bawah tanah vs rumah menetap di lembah sungai.", "Menghasilkan alat lebih kuat dan meningkatkan pertanian/perdagangan.", "Pertanian, tembikar, penternakan."], scheme: ["(a) Perbandingan [3m]", "(b) Kepentingan logam [3m]", "(c) 1 kesinambungan [2m]"] },
+        { n: 13, d: "Sederhana", b: "Bab 5", t: "Kepentingan Lembah Sungai", z: "河谷对早期文明的意义", stim: "Semua tamadun awal dunia berkembang di lembangan sungai utama.", a: "Terangkan tiga faktor lembah sungai dipilih sebagai lokasi petempatan.", b: "Bagaimanakah masyarakat Mesopotamia mengawal banjir sungai?", c: "Mengapakah sungai perlu dipelihara hari ini?", marks: 8, hints: ["Tanah subur, sumber air/makanan, laluan pengangkutan.", "Membina empangan dan sistem saliran/terusan.", "Mengelak pencemaran dan menjamin bekalan air bersih."], scheme: ["(a) 3 faktor [3m]", "(b) Empangan/terusan [3m]", "(c) Pemuliharaan [2m]"] },
+        { n: 14, d: "Sederhana", b: "Bab 6", t: "Evolusi Demokrasi Athens", z: "雅典民主制的演变", stim: "Athens melalui 5 tahap pemerintahan daripada Monarki hingga Demokrasi.", a: "Terangkan perbezaan antara Monarki dan Demokrasi.", b: "Jelaskan mengapa rakyat Athens mahu menyingkirkan sistem Tirani.", c: "Apakah ciri demokrasi yang masih diamalkan di Malaysia?", marks: 8, hints: ["Raja mutlak vs kuasa rakyat memilih pemimpin.", "Pemerintah Tirani zalim dan menindas rakyat.", "Pilihan raya bebas dan kebebasan bersuara."], scheme: ["(a) Perbezaan [3m]", "(b) Tolak Tirani [3m]", "(c) Kaitan Malaysia [2m]"] },
+        { n: 15, d: "Sederhana", b: "Bab 7", t: "Peperiksaan Awam Tamadun China", z: "中国古代科举制", stim: "Dinasti Han memantapkan sistem peperiksaan awam berasaskan Konfusianisme.", a: "Jelaskan dua tujuan pelaksanaan peperiksaan awam.", b: "Mengapakah sistem ini dikawal ketat daripada penipuan?", c: "Bandingkan nilai ketekunan pelajar dahulu dengan pelajar kini.", marks: 8, hints: ["Memilih pegawai berkebolehan dan mengukuhkan pentadbiran.", "Menjamin keadilan dan integriti kerajaan.", "Belajar bersungguh-sungguh dan berdisiplin untuk masa depan."], scheme: ["(a) 2 tujuan [3m]", "(b) Kawalan ketat [3m]", "(c) Perbandingan nilai [2m]"] },
+        { n: 16, d: "Sederhana", b: "Bab 8", t: "Piagam Madinah & Masyarakat Majmuk", z: "麦地那宪章与多元社会", stim: "Piagam Madinah menyatukan golongan Islam dan bukan Islam di bawah satu undang-undang.", a: "Jelaskan dua prinsip utama Piagam Madinah.", b: "Mengapakah semangat Assabiyah bertentangan dengan Piagam Madinah?", c: "Kaitkan Piagam Madinah dengan perpaduan kaum di Malaysia.", marks: 8, hints: ["Kebebasan beragama & perlindungan adil.", "Assabiyah memecahbelahkan kaum sedangkan piagam menyatukan.", "Sejajar dengan Rukun Negara."], scheme: ["(a) 2 prinsip [3m]", "(b) Assabiyah [3m]", "(c) Kaitan Malaysia [2m]"] },
+
+        { n: 17, d: "Tinggi / KBAT", b: "Bab 2", t: "Kesan Perubahan Iklim Global", z: "KBAT：全球气候变暖的影响", stim: "Ahli sains meramalkan suhu dunia terus meningkat dan mencairkan ais kutub seperti Zaman Air Batu Akhir.", a: "Analisis tiga kesan buruk jika paras air laut dunia terus meningkat.", b: "Cadangkan dua tindakan negara untuk mengurangkan pemanasan global.", c: "Apakah peranan anda sebagai murid untuk melestarikan alam sekitar?", marks: 10, hints: ["Banjir besar, pulau tenggelam, kehilangan habitat.", "Tenaga boleh baharu, pengangkutan awam, tanam pokok.", "Jimat elektrik/air, amalkan kitar semula."], scheme: ["(a) 3 kesan [4m]", "(b) 2 tindakan negara [4m]", "(c) Peranan murid [2m]"] },
+        { n: 18, d: "Tinggi / KBAT", b: "Bab 5", t: "Warisan Perancangan Bandar Indus", z: "KBAT：印度河城市规划的启示", stim: "Mohenjo-Daro dan Harappa memiliki sistem pembetungan dan grid jalan yang tersusun sejak ribuan tahun dahulu.", a: "Jelaskan tiga kebaikan perancangan bandar secara sistematik.", b: "Cadangkan dua ciri bandar pintar yang perlu ada di Malaysia.", c: "Nilaikan peranan masyarakat dalam menjaga kebersihan bandar.", marks: 10, hints: ["Kesihatan awam terjaga, kurang banjir kilat, trafik lancar.", "Pengangkutan hijau, tenaga solar, sistem saliran moden.", "Membuang sampah di tempat betul dan bergotong-royong."], scheme: ["(a) 3 kebaikan [4m]", "(b) 2 ciri bandar pintar [4m]", "(c) Penilaian masyarakat [2m]"] },
+        { n: 19, d: "Tinggi / KBAT", b: "Bab 7", t: "Kepimpinan Damai Asoka", z: "KBAT：阿育王和平治国的启示", stim: "Selepas Perang Kalinga, Maharaja Asoka memilih keamanan dan kesejahteraan rakyat.", a: "Nilaikan mengapa pendekatan keamanan lebih berjaya berbanding peperangan.", b: "Cadangkan dua cara pemimpin negara menjaga keharmonian serantau.", c: "Bagaimana pelajar dapat menyelesaikan konflik di sekolah secara aman?", marks: 10, hints: ["Menjimatkan nyawa, menstabilkan ekonomi, mengukuhkan kepercayaan.", "Diplomasi, perjanjian damai, kerjasama ekonomi.", "Berbincang secara baik dan saling menghormati."], scheme: ["(a) Penilaian keamanan [4m]", "(b) 2 cara pemimpin [4m]", "(c) Penyelesaian konflik [2m]"] },
+        { n: 20, d: "Tinggi / KBAT", b: "Bab 8", t: "Legasi Ilmu Islam & Sains Moden", z: "KBAT：伊斯兰科学遗产与现代科技", stim: "Baitul Hikmah melahirkan tokoh seperti Al-Khawarizmi, Ibn Sina dan Al-Biruni.", a: "Analisis bagaimana sumbangan tokoh Islam mempengaruhi kehidupan moden hari ini.", b: "Cadangkan dua langkah untuk melahirkan lebih ramai saintis di Malaysia.", c: "Mengapakah budaya membaca ('Iqra'') penting dalam menghadapi cabaran masa depan?", marks: 10, hints: ["Algebra/algoritma asas komputer; perubatan asas hospital moden.", "Pembiayaan R&D, pendidikan STEM, biasiswa penyelidikan.", "Membentuk masyarakat berilmu dan berdaya saing tinggi."], scheme: ["(a) Analisis sumbangan [4m]", "(b) 2 langkah [4m]", "(c) Budaya membaca [2m]"] }
+      ];
+
+      const BADGES = [
+        { id: "perintis_uasa", name: "Perintis Ulang Kaji UASA", zh: "UASA复习先锋", desc: "Memulakan ulang kaji keseluruhan Bab 1 hingga Bab 8.", req: () => true },
+        { id: "penakluk_1_4", name: "Penakluk Bab 1–4", zh: "上册征服者 (第1–4章)", desc: "Mencapai 50 mata dalam ulang kaji.", req: () => state.score >= 50 },
+        { id: "sarjana_5_8", name: "Sarjana Bab 5–8", zh: "下册大师 (第5–8章)", desc: "Memadankan sekurang-kurangnya 10 petunjuk dalam Matriks Tamadun.", req: () => state.matrixMatched.length >= 10 },
+        { id: "juara_uasa", name: "Juara UASA Sejarah Tingkatan 1", zh: "中一历史UASA总冠军", desc: "Menyelesaikan 6 soalan KBAT & mencapai 150 mata.", req: () => state.completedKbat.length >= 6 && state.score >= 150 }
+      ];
+
+      let matrixSel = "m1";
+      let matrixFb = "Pilih satu petunjuk tamadun, kemudian klik tamadun yang tepat!";
+      let timelinePickOrder = [];
+      let timelineChecked = false;
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let simTimerId = null;
+      let simSeconds = 0;
+      let kbatIndex = 0;
+      const kbatHintStep = {};
+      const kbatSchemeOpen = {};
+
+      function updateHUD() {
+        document.getElementById("streak-pill").innerHTML = `🔥 ${state.streak} Hari <span class="zh" style="color:#fef08a;">连续天数</span>`;
+        document.getElementById("score-pill").innerHTML = `⭐ ${state.score} Mata <span class="zh" style="color:#fef08a;">分数</span>`;
+        document.getElementById("tab-btn-kesilapan").innerHTML = `📕 Buku Kesilapan <span class="zh">错题本</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        for (const b of BADGES) {
+          if (b.req() && !state.unlockedBadges.includes(b.id)) state.unlockedBadges.push(b.id);
+        }
+        saveState();
+      }
+
+      function recordMistake(id, bab, prompt, correctAns) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === id)) {
+          state.mistakes.unshift({ id, bab, prompt, correctAns });
+          saveState();
+        }
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+        if (name === "kesilapan") renderKesilapan();
+        if (name === "pelekat") renderPelekat();
+        if (name === "tetapan") renderTetapan();
+      }
+
+      function renderPeta() {
+        const activeM = MATRIX_CLUES.find((x) => x.id === matrixSel);
+        document.getElementById("panel-peta").innerHTML = `
+          <div class="card">
+            <span class="section-badge">Bahagian A • Bab 1 – Bab 3 <span class="zh" style="color:#fde68a;">基础与史前</span></span>
+            <h2>Asas Sejarah, Zaman Air Batu &amp; Zaman Prasejarah</h2>
+            <div class="grid-3">
+              <div class="info-box teal">
+                <strong>Bab 1: Mengenali Sejarah <span class="zh">认识历史</span></strong><br/>
+                • <em>Syajaratun</em> (pokok)<br/>
+                • 5 Sejarawan: Herodotus, E.H. Carr, Ibn Khaldun, Khoo Kay Kim, Muhd Yusof Ibrahim<br/>
+                • Konsep SM vs M • Sumber Primer vs Sekunder<br/>
+                • 3 Kaedah: Bertulis, Lisan, Arkeologi<br/>
+                <span class="acronym">Kepentingan: I-M-P-A-K</span>
+              </div>
+              <div class="info-box gold">
+                <strong>Bab 2: Zaman Air Batu <span class="zh">冰河时代</span></strong><br/>
+                • 7 Benua &amp; 5 Lautan<br/>
+                • <span class="acronym">4 Tahap: M-P-P-H</span><br/>
+                  Miosen → Pliosen → Pleistosen (api) → Holosen<br/>
+                • <span class="acronym">Ciri: A-T-B-H-S</span><br/>
+                • <strong>Pentas Sunda</strong> menyatukan Asia Tenggara
+              </div>
+              <div class="info-box emerald">
+                <strong>Bab 3: Zaman Prasejarah <span class="zh">史前时代</span></strong><br/>
+                • <span class="acronym">4 Tangga: P-M-N-L</span><br/>
+                  Paleolitik → Mesolitik → Neolitik → Logam<br/>
+                • Dunia: Lascaux, Stonehenge, Ban Chiang<br/>
+                • Malaysia: Kota Tampan (Perak Man), Gua Niah, Bukit Tengkorak, Gua Cha, Kg. Sungai Lang
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="section-badge">Bahagian B • Bab 4 – Bab 7 <span class="zh" style="color:#fde68a;">世界四大与四大提升文明</span></span>
+            <h2>Tamadun Awal &amp; Peningkatan Tamadun Dunia</h2>
+            <div class="info-box indigo" style="margin-bottom:12px;">
+              <strong>Bab 4: Mengenali Tamadun <span class="zh">认识文明</span></strong> — Etimologi (<em>civitas, civilisation, mudun, peradaban</em>). Islam (lahiriah &amp; rohaniah: Ibn Khaldun, Syed Muhammad Naquib al-Attas) vs Barat (lahiriah: Arnold J. Toynbee). 9 Ciri Tamadun termasuk piramid Organisasi Sosial.
+            </div>
+            <table>
+              <tr><th>Tamadun Awal (Bab 5)</th><th>Sungai Utama</th><th>Tulisan</th><th>Monumen / Sumbangan Utama</th></tr>
+              <tr><td><strong>Mesopotamia</strong></td><td>Tigris &amp; Euphrates</td><td>Kuneiform</td><td>Ziggurat &amp; Kod Hammurabi</td></tr>
+              <tr><td><strong>Mesir Purba</strong></td><td>Nil</td><td>Hieroglif</td><td>Piramid, Papirus &amp; Mumia</td></tr>
+              <tr><td><strong>Indus</strong></td><td>Indus</td><td>Piktograf</td><td>Bandar Terancang Mohenjo-Daro &amp; Harappa</td></tr>
+              <tr><td><strong>Huang He</strong></td><td>Huang He</td><td>Ideogram</td><td>Sutera, Kompas &amp; Mandat Syurga</td></tr>
+            </table>
+            <div class="grid-2" style="margin-top:12px;">
+              <div class="info-box teal">
+                <strong>Bab 6: Yunani &amp; Rom <span class="zh">希腊与罗马</span></strong><br/>
+                • Polis: Acropolis &amp; Agora<br/>
+                • Evolusi Athens <span class="acronym">M-O-A-T-D</span> vs Ketenteraan Sparta<br/>
+                • 7 Seni Bina Rom: Colosseum, Pantheon, Amfiteater, Akueduk, Jalan Raya, Tembok Hadrian, Tempat Mandi Awam
+              </div>
+              <div class="info-box gold">
+                <strong>Bab 7: India &amp; China <span class="zh">印度与中华</span></strong><br/>
+                • India: Lembah Ganges, Perluasan Fizikal vs Keagamaan (Asoka, Perang Kalinga, Tiang Asoka)<br/>
+                • China: Dinasti Qin (Qin Shi Huang) vs Dinasti Han (Han Wu Di, Konfusianisme)<br/>
+                • Peperiksaan Awam: <strong>Xiucai → Juren → Jinshi</strong>
+              </div>
+            </div>
+
+            <div class="widget-box">
+              <h3>Widget 1: Matriks Perbandingan Agung Tamadun Dunia (Bab 4–8) <span class="zh">世界五大文明大比拼模拟器</span> (${state.matrixMatched.length}/20)</h3>
+              <div class="grid-2">
+                <div>
+                  <strong>1. Pilih Petunjuk (20 Petunjuk):</strong>
+                  <div class="pill-row" style="max-height:210px; overflow-y:auto;">
+                    ${MATRIX_CLUES.map((c, i) => {
+                      const done = state.matrixMatched.includes(c.id);
+                      return `<button class="chip ${matrixSel === c.id ? "active" : ""}" data-mclue="${c.id}">${done ? "✅ " : ""}${i + 1}. ${c.clue.slice(0, 25)}...</button>`;
+                    }).join("")}
+                  </div>
+                </div>
+                <div>
+                  <strong>2. Petunjuk Aktif:</strong>
+                  <div class="info-box" style="margin:6px 0;">${activeM.clue} <span class="tag ch">${activeM.bab}</span></div>
+                  <strong>3. Padankan dengan Tamadun:</strong>
+                  <div class="pill-row">
+                    ${MATRIX_CATS.map((cat) => `<button class="btn sm" data-mcat="${cat}">${cat}</button>`).join("")}
+                  </div>
+                  <div class="feedback">${matrixFb}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="section-badge" style="background:var(--emerald);">Bahagian C • Bab 8 <span class="zh" style="color:#fde68a;">伊斯兰文明</span></span>
+            <h2>Tamadun Islam &amp; Sumbangannya</h2>
+            <p>
+              <strong>Zaman Jahiliah:</strong> <span class="acronym">A-S-E-P</span> &amp; Assabiyah •
+              <strong>Nabi Muhammad SAW:</strong> <span class="acronym">W-D-H-P-W</span> (Gua Hira, Hijrah, Piagam Madinah, Pembukaan Makkah) •
+              <strong>4 Khulafa al-Rasyidin:</strong> <span class="acronym">A-U-U-A</span> (Abu Bakar, Umar, Uthman, Ali) •
+              <strong>Tokoh Ilmu:</strong> Al-Khawarizmi, Ibn Sina, Al-Biruni, Ibn Battuta, Baitul Hikmah •
+              <strong>Seni Bina:</strong> Masjid Cordova, Istana Alhambra, Taj Mahal, Masjid Sultan Ahmed.
+            </p>
+            <div class="widget-box emerald">
+              <h3>Widget 2: Garis Masa Bersepadu Dunia &amp; Tamadun (12 Peristiwa Bab 1–8) <span class="zh">全册历史大时间轴</span></h3>
+              <p style="margin:4px 0 8px;">Klik peristiwa mengikut urutan kronologi sebenar (dari paling awal hingga paling terkini): <strong>${timelinePickOrder.length} / 12</strong> dipilih.</p>
+              <div class="svg-container">
+                <svg viewBox="0 0 600 54" width="600" height="54">
+                  <line x1="20" y1="27" x2="580" y2="27" stroke="#065f46" stroke-width="4" stroke-linecap="round"/>
+                  ${TIMELINE_MASTER.map((_, i) => `<circle cx="${25 + i * 50}" cy="27" r="9" fill="${i < timelinePickOrder.length ? "#d97706" : "#cbd5e1"}" stroke="#fff" stroke-width="2"/>`).join("")}
+                </svg>
+              </div>
+              <div class="grid-3">
+                ${TIMELINE_MASTER.slice().sort((a, b) => a.label.localeCompare(b.label)).map((ev) => {
+                  const pos = timelinePickOrder.indexOf(ev.order);
+                  return `<button class="timeline-node ${pos !== -1 ? "selected" : ""}" data-torder="${ev.order}">${pos !== -1 ? `#${pos + 1} ` : ""}${ev.label} <span class="tag ch">${ev.bab}</span></button>`;
+                }).join("")}
+              </div>
+              <div class="row-flex" style="margin-top:10px;">
+                <div>
+                  <button class="btn emerald sm" id="btn-check-timeline">Semak Urutan <span class="zh">检查顺序</span></button>
+                  <button class="btn sm" id="btn-reset-timeline">Ulang Semula</button>
+                </div>
+                ${timelineChecked ? `<span style="font-weight:800; color:var(--emerald);">Skor kronologi: ${timelinePickOrder.filter((v, i) => v === i + 1).length} / 12 tepat!</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKuiz() {
+        const filters = [
+          ["ALL", "Semua (60)"],
+          ["B1-2", "Bab 1–2 Asas & Air Batu"],
+          ["B3", "Bab 3 Prasejarah"],
+          ["B4-5", "Bab 4–5 Tamadun Awal"],
+          ["B6-7", "Bab 6–7 Yunani, Rom, India & China"],
+          ["B8", "Bab 8 Tamadun Islam"]
+        ];
+        const q = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const res = state.quizResults[q.id];
+        let body = "";
+        if (q.type === "classify") {
+          body = `<div class="classify-grid">
+            ${q.items.map((it, idx) => `
+              <div class="classify-item">
+                <strong>${it.label}</strong>
+                <select data-classify-idx="${idx}">
+                  <option value="">-- Pilih --</option>
+                  ${q.cats.map((c) => `<option value="${c}" ${res && res.picks && res.picks[idx] === c ? "selected" : ""}>${c}</option>`).join("")}
+                </select>
+              </div>`).join("")}
+          </div>
+          <button class="btn primary" id="btn-check-classify" style="margin-top:10px;">Semak Jawapan <span class="zh">检查答案</span></button>`;
+        } else {
+          body = q.opts.map((opt, idx) => {
+            let cls = "opt-btn";
+            if (res) {
+              if (idx === q.ans) cls += " correct";
+              else if (idx === res.choice && !res.correct) cls += " wrong";
+            }
+            return `<button class="${cls}" data-qopt="${idx}">${opt}</button>`;
+          }).join("");
+        }
+
+        const mm = String(Math.floor(simSeconds / 60)).padStart(2, "0");
+        const ss = String(simSeconds % 60).padStart(2, "0");
+
+        document.getElementById("panel-kuiz").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mod Kuiz UASA <span class="zh">全册客观题库</span> — Soalan ${quizCursor + 1} daripada ${quizQueue.length}</h2>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                ${simSeconds > 0 ? `<span class="timer-pill">⏱️ ${mm}:${ss}</span>` : ""}
+                <button class="btn accent" id="btn-sim-20">Simulasi Peperiksaan UASA (20 Soalan Rawak <span class="zh">模拟考20题</span>)</button>
+              </div>
+            </div>
+            <div class="pill-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-box">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;"><span class="tag ch">${q.bab}</span> • ${q.id} • ${q.type.toUpperCase()}</div>
+              <h3>${q.q} <span class="zh">(${q.zh})</span></h3>
+              ${body}
+              ${res ? `<div class="feedback ${res.correct ? "ok" : "err"}"><strong>${res.correct ? "✅ Betul! (+5 mata)" : "❌ Kurang tepat"}</strong> — ${q.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:14px;">
+                <button class="btn" id="btn-q-prev" ${quizCursor === 0 ? "disabled" : ""}>← Sebelumnya</button>
+                <button class="btn primary" id="btn-q-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Seterusnya →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderKbat() {
+        const k = KBAT_BANK[kbatIndex];
+        const hLevel = kbatHintStep[k.n] || 0;
+        const showScheme = Boolean(kbatSchemeOpen[k.n]);
+        const done = state.completedKbat.includes(k.n);
+        const tagCls = k.d.includes("Tinggi") ? "high" : k.d.includes("Sederhana") ? "mid" : "";
+
+        document.getElementById("panel-kbat").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Soalan Subjektif / KBAT <span class="zh">全册结构与高思维题</span> — ${k.n} / 20</h2>
+              <select id="kbat-select">
+                ${KBAT_BANK.map((x, i) => `<option value="${i}" ${i === kbatIndex ? "selected" : ""}>#${x.n} [${x.b}]: ${x.t} (${x.d})</option>`).join("")}
+              </select>
+            </div>
+            <p><span class="tag ch">${k.b}</span> <span class="tag ${tagCls}">${k.d}</span> <strong>${k.marks} Markah</strong></p>
+            <h3>${k.t} <span class="zh">(${k.z})</span></h3>
+            <p class="info-box">${k.stim}</p>
+            <div class="subq"><strong>(a)</strong> ${k.a}</div>
+            <div class="subq"><strong>(b)</strong> ${k.b}</div>
+            <div class="subq"><strong>(c)</strong> ${k.c}</div>
+            <div class="pill-row" style="margin-top:12px;">
+              <button class="btn primary" id="btn-kbat-hint" ${hLevel >= k.hints.length ? "disabled" : ""}>Tunjuk Pembayang Seterusnya (+1 Langkah <span class="zh">下一步提示</span> ${hLevel}/${k.hints.length})</button>
+              <button class="btn" id="btn-kbat-reset-hint">Set Semula Pembayang</button>
+              <button class="btn accent" id="btn-kbat-scheme">Skema Pemarkahan UASA <span class="zh">评分标准</span></button>
+              <button class="btn emerald" id="btn-kbat-done">${done ? "✅ Selesai" : "Tandakan Selesai (+10 mata)"}</button>
+            </div>
+            ${hLevel > 0 ? k.hints.slice(0, hLevel).map((h, i) => `<div class="hint-item"><strong>Langkah ${i + 1}:</strong> ${h}</div>`).join("") : ""}
+            ${showScheme ? `<div class="scheme-box"><strong>Skema Pemarkahan UASA <span class="zh">评分标准</span>:</strong><ul>${k.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderKesilapan() {
+        document.getElementById("panel-kesilapan").innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Buku Kesilapan <span class="zh">错题本</span></h2>
+              <button class="btn danger sm" id="btn-clear-mistakes">Padam Semua <span class="zh">清空错题</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? `<p class="info-box">Tahniah! Tiada soalan salah direkodkan buat masa ini.</p>`
+              : state.mistakes.map((m) => `<div class="subq"><span class="tag ch">${m.bab || "UASA"}</span> <strong>${m.id}:</strong> ${m.prompt}<br/><span style="color:var(--emerald);"><strong>Jawapan tepat:</strong> ${m.correctAns}</span></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderPelekat() {
+        checkBadges();
+        document.getElementById("panel-pelekat").innerHTML = `
+          <div class="card">
+            <h2>Pelekat &amp; Pencapaian <span class="zh">贴纸</span></h2>
+            <p>Hari berturut-turut: <strong>${state.streak} hari</strong> • Soalan KBAT Selesai: <strong>${state.completedKbat.length} / 20</strong> • Matriks Tamadun: <strong>${state.matrixMatched.length} / 20</strong> • Jumlah Mata: <strong>${state.score}</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "unlocked" : "locked"}">
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="${ok ? "#b45309" : "#94a3b8"}"/><text x="23" y="29" text-anchor="middle" font-size="20" fill="#fff">${ok ? "★" : "🔒"}</text></svg>
+                  <div style="margin-top:6px;"><strong>${b.name}</strong><br/><span class="zh">${b.zh}</span></div>
+                  <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTetapan() {
+        document.getElementById("panel-tetapan").innerHTML = `
+          <div class="card">
+            <h2>Tetapan <span class="zh">设置</span></h2>
+            <div class="toggle-row">
+              <div><strong>Papar Terjemahan 华语 [中文]</strong><br/><span style="font-size:13px; color:var(--muted);">Tunjukkan istilah dwibahasa dan pembayang.</span></div>
+              <input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong></div>
+              <input type="checkbox" id="opt-auto-err" ${state.autoSaveMistakes ? "checked" : ""} />
+            </div>
+            <div class="toggle-row">
+              <div><strong>Saiz Teks Besar <span class="zh">大字体</span></strong></div>
+              <input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} />
+            </div>
+            <div style="margin-top:18px;">
+              <button class="btn danger" id="btn-open-reset">Set Semula Semua Kemajuan <span class="zh">重置进度</span></button>
+            </div>
+          </div>
+        `;
+      }
+
+      function startSimTimer() {
+        if (simTimerId) clearInterval(simTimerId);
+        simSeconds = 20 * 60;
+        simTimerId = setInterval(() => {
+          if (simSeconds > 0) {
+            simSeconds -= 1;
+            const el = document.querySelector(".timer-pill");
+            if (el) {
+              const mm = String(Math.floor(simSeconds / 60)).padStart(2, "0");
+              const ss = String(simSeconds % 60).padStart(2, "0");
+              el.textContent = `⏱️ ${mm}:${ss}`;
+            }
+          } else {
+            clearInterval(simTimerId);
+          }
+        }, 1000);
+      }
+
+      function init() {
+        updateHUD();
+        renderPeta();
+        renderKuiz();
+        renderKbat();
+        renderKesilapan();
+        renderPelekat();
+        renderTetapan();
+
+        document.getElementById("nav-tabs").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "kbat-select") { kbatIndex = Number(e.target.value); renderKbat(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHUD(); }
+          if (e.target.id === "opt-auto-err") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHUD(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          const mc = e.target.closest("[data-mclue]");
+          if (mc) { matrixSel = mc.dataset.mclue; renderPeta(); return; }
+          const mcat = e.target.closest("[data-mcat]");
+          if (mcat) {
+            const c = MATRIX_CLUES.find((x) => x.id === matrixSel);
+            if (mcat.dataset.mcat === c.ans) {
+              if (!state.matrixMatched.includes(c.id)) {
+                state.matrixMatched.push(c.id);
+                state.score += 3;
+                saveState(); checkBadges(); updateHUD();
+              }
+              matrixFb = `✅ Tepat! (${c.bab}) — <strong>${c.clue}</strong> ialah <strong>${c.ans}</strong>.`;
+            } else {
+              matrixFb = `❌ Kurang tepat. Sila ulang kaji <strong>${c.bab}</strong> untuk petunjuk "${c.clue}".`;
+            }
+            renderPeta();
+            return;
+          }
+
+          const to = e.target.closest("[data-torder]");
+          if (to) {
+            const num = Number(to.dataset.torder);
+            if (!timelinePickOrder.includes(num)) timelinePickOrder.push(num);
+            else timelinePickOrder = timelinePickOrder.filter((x) => x !== num);
+            timelineChecked = false;
+            renderPeta();
+            return;
+          }
+          if (e.target.id === "btn-check-timeline") { timelineChecked = true; renderPeta(); return; }
+          if (e.target.id === "btn-reset-timeline") { timelinePickOrder = []; timelineChecked = false; renderPeta(); return; }
+
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.group === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-sim-20") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 20);
+            quizCursor = 0;
+            startSimTimer();
+            renderKuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-qopt]");
+          if (qOpt) {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.qopt);
+            const correct = choice === q.ans;
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.bab, q.q, q.opts[q.ans]);
+            state.quizResults[q.id] = { choice, correct };
+            saveState(); checkBadges(); updateHUD(); renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-check-classify") {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const selects = Array.from(document.querySelectorAll("[data-classify-idx]"));
+            const picks = selects.map((s) => s.value);
+            const correct = picks.every((p, i) => p === q.items[i].ans);
+            if (!state.quizResults[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.bab, q.q, q.items.map((x) => `${x.label}: ${x.ans}`).join(", "));
+            state.quizResults[q.id] = { picks, correct };
+            saveState(); checkBadges(); updateHUD(); renderKuiz();
+            return;
+          }
+          if (e.target.id === "btn-q-prev" && quizCursor > 0) { quizCursor -= 1; renderKuiz(); }
+          if (e.target.id === "btn-q-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderKuiz(); }
+
+          if (e.target.id === "btn-kbat-hint") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatHintStep[k.n] = Math.min(k.hints.length, (kbatHintStep[k.n] || 0) + 1);
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-reset-hint") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatHintStep[k.n] = 0;
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-scheme") {
+            const k = KBAT_BANK[kbatIndex];
+            kbatSchemeOpen[k.n] = !kbatSchemeOpen[k.n];
+            renderKbat();
+          }
+          if (e.target.id === "btn-kbat-done") {
+            const k = KBAT_BANK[kbatIndex];
+            if (!state.completedKbat.includes(k.n)) {
+              state.completedKbat.push(k.n);
+              state.score += 10;
+              saveState(); checkBadges(); updateHUD();
+            }
+            renderKbat();
+          }
+          if (e.target.id === "btn-clear-mistakes") {
+            state.mistakes = [];
+            saveState(); updateHUD(); renderKesilapan();
+          }
+          if (e.target.id === "btn-open-reset") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "btn-cancel-reset") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "btn-confirm-reset") {
+            state = defaultState();
+            saveState();
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHUD(); renderPeta(); renderKuiz(); renderKbat(); renderKesilapan(); renderPelekat(); renderTetapan();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

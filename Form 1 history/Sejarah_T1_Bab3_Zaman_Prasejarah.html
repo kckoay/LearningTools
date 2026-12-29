@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 3: Zaman Prasejarah 史前时代 • Sejarah Tingkatan 1 KSSM</title>
+<style>
+  :root {
+    --bg: #f6f2ec;
+    --surface: #ffffff;
+    --surface-alt: #efe8de;
+    --primary: #7c3f1d;
+    --primary-dark: #542810;
+    --primary-light: #f3e0d3;
+    --accent: #1d6f62;
+    --accent-light: #d7f0eb;
+    --warm: #b45309;
+    --warm-light: #fef3c7;
+    --danger: #b91c1c;
+    --danger-light: #fee2e2;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --text: #221a14;
+    --text-muted: #615246;
+    --border: #d8cbbe;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(84, 40, 16, 0.08);
+    --font-size-base: 15px;
+  }
+  body.text-large { --font-size-base: 18px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    padding-bottom: 48px;
+  }
+  body.hide-zh .zh { display: none !important; }
+
+  header {
+    background: linear-gradient(135deg, #4b230f 0%, #7c3f1d 55%, #1d6f62 100%);
+    color: #fff;
+    padding: 18px 16px 0 16px;
+    box-shadow: 0 4px 18px rgba(75, 35, 15, 0.22);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner { max-width: 1120px; margin: 0 auto; }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .title-block h1 { font-size: 1.35em; font-weight: 800; line-height: 1.25; }
+  .title-block p { font-size: 0.85em; opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat-pill {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.86em;
+    font-weight: 700;
+  }
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.92);
+    border: none;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 14px;
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.22); }
+  .tab-btn.active { background: var(--bg); color: var(--primary-dark); }
+
+  main { max-width: 1120px; margin: 20px auto; padding: 0 14px; }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .section-title {
+    font-size: 1.18em;
+    color: var(--primary-dark);
+    font-weight: 800;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78em; font-weight: 700; }
+  .badge-primary { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-accent { background: var(--accent-light); color: #124d44; }
+  .badge-warm { background: var(--warm-light); color: #92400e; }
+  .badge-danger { background: var(--danger-light); color: var(--danger); }
+  .badge-success { background: var(--success-light); color: var(--success); }
+
+  .memory-box {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-left: 5px solid var(--warm);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+  .mini-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .mini-card h4 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1em; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88em; }
+  th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--primary); color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #fbf8f4; }
+
+  .svg-wrap {
+    background: #fcfaf7;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 0.92em;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); }
+  .btn-accent:hover { background: #14544a; }
+  .btn-warm { background: var(--warm); }
+  .btn-warm:hover { background: #92400e; }
+  .btn-danger { background: var(--danger); }
+  .btn-danger:hover { background: #991b1b; }
+  .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-sm { padding: 6px 11px; font-size: 0.84em; }
+
+  .pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.85em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .widget-box {
+    background: linear-gradient(180deg, #faf5ee 0%, #f1e6d8 100%);
+    border: 2px solid #c9a684;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .widget-header h3 { color: var(--primary-dark); font-size: 1.06em; }
+
+  .quiz-progress { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-weight: 700; color: var(--primary-dark); }
+  .progress-track { width: 100%; height: 10px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.3s; }
+
+  .option-btn {
+    display: block; width: 100%; text-align: left; background: #fff;
+    border: 1.5px solid var(--border); border-radius: 11px; padding: 11px 14px;
+    margin-bottom: 9px; font-size: 0.95em; color: var(--text); cursor: pointer;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #fdf6f0; }
+  .option-btn.correct { background: var(--success-light); border-color: var(--success); color: #0d4f26; font-weight: 700; }
+  .option-btn.wrong { background: var(--danger-light); border-color: var(--danger); color: #7f1d1d; }
+  .feedback-box { border-radius: 11px; padding: 12px 14px; margin-top: 12px; font-size: 0.93em; }
+  .feedback-ok { background: var(--success-light); border: 1px solid var(--success); color: #14532d; }
+  .feedback-no { background: var(--danger-light); border: 1px solid var(--danger); color: #7f1d1d; }
+
+  .seq-item { background: #fff; border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  select.match-select { padding: 7px 10px; border-radius: 8px; border: 1.5px solid var(--border); font-size: 0.9em; background: #fff; }
+
+  .hint-box { background: #fffbeb; border-left: 4px solid var(--warm); border-radius: 8px; padding: 9px 12px; margin-top: 8px; font-size: 0.92em; }
+  .scheme-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.92em; }
+
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .sticker-card { background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+  .sticker-card.unlocked { border-color: var(--accent); background: linear-gradient(180deg, #fff 0%, #eaf7f4 100%); }
+  .sticker-card.locked { opacity: 0.58; filter: grayscale(0.75); }
+
+  .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); gap: 14px; }
+  .setting-row:last-child { border-bottom: none; }
+  .switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider-toggle { position: absolute; cursor: pointer; inset: 0; background: #cbbbaa; border-radius: 999px; transition: .25s; }
+  .slider-toggle:before { content: ""; position: absolute; height: 22px; width: 22px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .25s; }
+  input:checked + .slider-toggle { background: var(--accent); }
+  input:checked + .slider-toggle:before { transform: translateX(22px); }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(34,26,20,0.55); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="title-block">
+        <h1>Bab 3: Zaman Prasejarah <span class="zh">史前时代</span></h1>
+        <p>Sejarah Tingkatan 1 KSSM • Aplikasi Ulang Kaji Interaktif &amp; Teknik Memori <span class="zh">互动复习与记忆法</span></p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">🔥 Streak <span class="zh">连续天数</span>: <span id="stat-streak">1</span></div>
+        <div class="stat-pill">⭐ Skor <span class="zh">分数</span>: <span id="stat-score">0</span></div>
+        <div class="stat-pill">📝 Kesilapan <span class="zh">错题</span>: <span id="stat-mistakes">0</span></div>
+      </div>
+    </div>
+    <nav class="tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="summary">1. Ringkasan &amp; Peta Minda <span class="zh">(总结与记忆法)</span></button>
+      <button class="tab-btn" data-tab="quiz">2. Mod Kuiz <span class="zh">(测验)</span></button>
+      <button class="tab-btn" data-tab="kbat">3. Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+      <button class="tab-btn" data-tab="mistakes">4. Buku Kesilapan <span class="zh">(错题本)</span></button>
+      <button class="tab-btn" data-tab="stickers">5. Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+      <button class="tab-btn" data-tab="settings">6. Tetapan <span class="zh">(设置)</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: RINGKASAN & PETA MINDA -->
+  <section id="tab-summary" class="tab-panel active">
+
+    <!-- 3.1 Maksud Zaman Prasejarah -->
+    <div class="card">
+      <h2 class="section-title">3.1 Maksud Zaman Prasejarah <span class="zh">史前时代的定义</span> <span class="badge badge-primary">P-M-N-L</span></h2>
+      <p><strong>Zaman Prasejarah</strong> ialah zaman sebelum manusia mengetahui dan mengenal tulisan <span class="zh">(尚未认识文字的时代)</span>. Dalam bahasa Sanskrit dikenali sebagai <strong>nirleka</strong> (<em>nir</em> = tiada, <em>leka</em> = tulisan). Terbahagi kepada <strong>Zaman Batu</strong> <span class="zh">(石器时代)</span> dan <strong>Zaman Logam</strong> <span class="zh">(金属时代)</span>.</p>
+      <div class="memory-box">
+        <strong>🪜 Kisah Evolusi "4 Tangga Kemajuan" (P-M-N-L 四阶进化口诀):</strong>
+      </div>
+      <div class="grid-4">
+        <div class="mini-card">
+          <h4>1. P — Paleolitik <span class="zh">(旧石器)</span></h4>
+          <p><small>2.5 juta thn – 8,000 SM</small><br>Zaman Batu Lama. Teknologi batu kasar/ringkas (alat batu repihan); hidup berpindah-randah (<strong>nomad</strong>).</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. M — Mesolitik <span class="zh">(中石器)</span></h4>
+          <p><small>12,000 – 4,000 SM</small><br>Zaman Batu Pertengahan (<strong>Hoabinhian</strong> di Asia Tenggara). Tinggal di pinggir sungai/laut; tangkap ikan &amp; kumpul kerang.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. N — Neolitik <span class="zh">(新石器)</span></h4>
+          <p><small>10,000 – 2,000 SM</small><br>Zaman Batu Baharu. <strong>Revolusi Pertanian!</strong> Alat batu dilicinkan (beliung), bercucuk tanam, menternak, tembikar, menetap &amp; sistem barter.</p>
+        </div>
+        <div class="mini-card">
+          <h4>4. L — Logam <span class="zh">(金属时代)</span></h4>
+          <p><small>3,500 SM – 500 M</small><br>Inovasi <strong>gangsa &amp; besi</strong> (kapak, tulang mawas, sabit); pelayaran &amp; perdagangan maritim; wujud pemimpin &amp; kepercayaan tersusun.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.2 Lokasi Dunia & Asia Tenggara -->
+    <div class="card">
+      <h2 class="section-title">3.2 Lokasi Zaman Prasejarah di Dunia &amp; Asia Tenggara <span class="zh">世界与东南亚遗址</span></h2>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 270" width="760" aria-label="Peta Tapak Prasejarah Dunia dan Asia Tenggara">
+          <rect x="0" y="0" width="760" height="270" rx="12" fill="#e9f2f7"/>
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#542810">Tapak Warisan Prasejarah Dunia (世界遗址) &amp; Asia Tenggara (东南亚遗址)</text>
+          <!-- Stylized Eurasia + SEA blobs -->
+          <path d="M55,75 L220,62 L325,95 L295,155 L175,160 L85,135 Z" fill="#dfd2bf" stroke="#a68d70" stroke-width="1.5"/>
+          <path d="M320,82 L540,70 L615,125 L555,175 L410,168 L325,135 Z" fill="#d9c8b0" stroke="#a68d70" stroke-width="1.5"/>
+          <path d="M495,175 L585,178 L635,235 L520,240 Z" fill="#cce5dc" stroke="#1d6f62" stroke-width="1.5"/>
+          <!-- World Pins -->
+          <circle cx="135" cy="95" r="6" fill="#7c3f1d"/><text x="135" y="84" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#4b230f">Stonehenge (Britain)</text>
+          <circle cx="165" cy="122" r="6" fill="#7c3f1d"/><text x="165" y="138" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#4b230f">Chauvet &amp; Lascaux (Perancis)</text>
+          <circle cx="110" cy="138" r="6" fill="#7c3f1d"/><text x="108" y="154" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#4b230f">Altamira (Sepanyol)</text>
+          <circle cx="295" cy="125" r="6" fill="#7c3f1d"/><text x="295" y="114" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#4b230f">Catal Huyuk &amp; Gobekli Tepe (Turki)</text>
+          <circle cx="435" cy="140" r="6" fill="#7c3f1d"/><text x="435" y="155" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#4b230f">Bhimbetka (India)</text>
+          <circle cx="535" cy="105" r="6" fill="#7c3f1d"/><text x="535" y="94" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#4b230f">Zhoukoudian (China)</text>
+          <!-- SEA Pins -->
+          <circle cx="525" cy="195" r="6" fill="#1d6f62"/><text x="445" y="199" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#124d44">Gua Padah-lin (Myanmar) • Ban Chiang (Thailand)</text>
+          <circle cx="585" cy="196" r="6" fill="#1d6f62"/><text x="655" y="199" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#124d44">Sa Huynh (Vietnam)</text>
+          <circle cx="555" cy="218" r="6" fill="#b45309"/><text x="555" y="233" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">Lenggong &amp; Gua Niah (Malaysia)</text>
+          <circle cx="610" cy="222" r="6" fill="#1d6f62"/><text x="678" y="226" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#124d44">Gua Tabon (Filipina)</text>
+          <circle cx="580" cy="242" r="6" fill="#1d6f62"/><text x="580" y="257" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#124d44">Gua Liang Bua (Indonesia)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 3.3 Ciri-ciri Kehidupan Manusia Zaman Prasejarah -->
+    <div class="card">
+      <h2 class="section-title">3.3 Ciri-ciri Kehidupan Manusia Zaman Prasejarah <span class="zh">史前人类生活特征对比</span> <span class="badge badge-warm">T-P-K-E-O-K</span></h2>
+      <table>
+        <thead>
+          <tr><th>Aspek (维度)</th><th>Paleolitik <span class="zh">(旧石器)</span></th><th>Mesolitik <span class="zh">(中石器)</span></th><th>Neolitik <span class="zh">(新石器)</span></th><th>Logam <span class="zh">(金属时代)</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Tempat Kediaman</strong><br><small class="zh">居所</small></td><td>Gua &amp; lubang bawah tanah</td><td>Gua &amp; pinggir sungai/laut</td><td>Rumah tetap di lembah sungai</td><td>Rumah lebih kukuh (batu/kayu)</td></tr>
+          <tr><td><strong>2. Peralatan</strong><br><small class="zh">工具</small></td><td>Batu kasar, kayu &amp; tulang</td><td>Lebih halus, mikrolit &amp; panah</td><td>Batu licin (beliung) &amp; tembikar</td><td>Alat gangsa &amp; besi</td></tr>
+          <tr><td><strong>3. Kegiatan Ekonomi</strong><br><small class="zh">经济活动</small></td><td>Memburu &amp; mengumpul</td><td>Memburu, tangkap ikan &amp; kerang</td><td>Bercucuk tanam, ternak &amp; barter</td><td>Perdagangan, pertanian maju &amp; pertukangan</td></tr>
+          <tr><td><strong>4. Organisasi Sosial</strong><br><small class="zh">社会组织</small></td><td>Kelompok kecil / nomad</td><td>Masih kecil / nomad</td><td>Wujud ketua &amp; pembahagian kerja</td><td>Masyarakat tersusun &amp; pemimpin</td></tr>
+          <tr><td><strong>5. Olah Seni</strong><br><small class="zh">艺术文化</small></td><td>Lukisan gua (realisme)</td><td>Lukisan gua</td><td>Corak geometri pada tembikar</td><td>Ukiran halus gendang gangsa</td></tr>
+          <tr><td><strong>6. Kepercayaan</strong><br><small class="zh">信仰</small></td><td>Animisme (kuasa alam)</td><td>Animisme</td><td>Upacara pengebumian &amp; kuasa alam</td><td>Ritual tersusun &amp; binaan batu</td></tr>
+        </tbody>
+      </table>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box" id="widget-evolusi">
+        <div class="widget-header">
+          <h3>🏕️ Widget 1: Mesin Evolusi Zaman Prasejarah "P-M-N-L" <span class="zh">(史前生活特征配对模拟器)</span></h3>
+          <span class="badge badge-primary" id="w1-stage-lbl">Pilih Tahap: Paleolitik</span>
+        </div>
+        <div class="pill-bar" id="w1-stage-btns">
+          <button class="pill active" onclick="setW1Stage(0, this)">Paleolitik (旧石器)</button>
+          <button class="pill" onclick="setW1Stage(1, this)">Mesolitik (中石器)</button>
+          <button class="pill" onclick="setW1Stage(2, this)">Neolitik (新石器)</button>
+          <button class="pill" onclick="setW1Stage(3, this)">Logam (金属)</button>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <div class="svg-wrap" style="margin:0;">
+            <svg viewBox="0 0 320 190" width="320" id="w1-scene-svg">
+              <rect x="0" y="0" width="320" height="190" rx="10" fill="#d9eef5"/>
+              <rect x="0" y="135" width="320" height="55" fill="#7aa66a"/>
+              <g id="w1-svg-art"></g>
+            </svg>
+          </div>
+          <div>
+            <div style="margin-bottom:8px;">
+              <label style="font-size:0.86em;font-weight:700;">Kediaman (居所):</label>
+              <select class="match-select" id="w1-sel-home">
+                <option value="0">Gua &amp; lubang bawah tanah</option>
+                <option value="1">Gua &amp; pinggir sungai</option>
+                <option value="2">Rumah tetap di lembah sungai</option>
+                <option value="3">Rumah kukuh batu/kayu tersusun</option>
+              </select>
+            </div>
+            <div style="margin-bottom:8px;">
+              <label style="font-size:0.86em;font-weight:700;">Peralatan (工具):</label>
+              <select class="match-select" id="w1-sel-tool">
+                <option value="0">Batu kasar / repihan</option>
+                <option value="1">Mikrolit &amp; panah</option>
+                <option value="2">Batu licin (beliung) &amp; tembikar</option>
+                <option value="3">Kapak &amp; gendang gangsa/besi</option>
+              </select>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label style="font-size:0.86em;font-weight:700;">Ekonomi (经济):</label>
+              <select class="match-select" id="w1-sel-econ">
+                <option value="0">Memburu &amp; mengumpul buah liar</option>
+                <option value="1">Tangkap ikan &amp; kumpul kerang</option>
+                <option value="2">Bercucuk tanam, ternak &amp; barter</option>
+                <option value="3">Perdagangan maritim &amp; pertukangan</option>
+              </select>
+            </div>
+            <button class="btn btn-accent btn-sm" onclick="checkW1Equip()">Semak Padanan Zaman ✓</button>
+            <div id="w1-equip-fb" style="margin-top:8px; font-size:0.88em; font-weight:700;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.4 Sumbangan Zaman Prasejarah -->
+    <div class="card">
+      <h2 class="section-title">3.4 Kesinambungan Sumbangan Zaman Prasejarah <span class="zh">史前时代的延续贡献</span> <span class="badge badge-accent">P-B-T-P-L</span></h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>1. Pertanian &amp; Penternakan <span class="zh">(农业与畜牧)</span></h4>
+          <p>Padi, gandum &amp; barli bermula pada Zaman Neolitik; kini menjadi industri pertanian &amp; penternakan komersial (cth: Kundasang, Sabah).</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. Peralatan Batu → Logam → Mesin <span class="zh">(工具演变)</span></h4>
+          <p>Batu → gangsa/besi (parang, keris, kapak) → jentera moden hari ini.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. Tembikar → Seramik <span class="zh">(陶器工艺)</span></h4>
+          <p>Dahulu bekas makanan &amp; ritual; kini industri kraf seperti <strong>labu sayong</strong> di Kuala Kangsar, Perak.</p>
+        </div>
+        <div class="mini-card">
+          <h4>4. Ideofak &amp; Monumen Seni Bina <span class="zh">(巨石与建筑)</span></h4>
+          <p>Adat pengebumian menghormati mayat (Gua Cha, keranda kayu Sabah) &amp; binaan megalitik berkembang menjadi seni bina moden seperti <strong>KLCC</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.5 Zaman Prasejarah di Malaysia -->
+    <div class="card">
+      <h2 class="section-title">3.5 Zaman Prasejarah di Malaysia <span class="zh">马来西亚的史前时代</span></h2>
+      <p>Penemuan tinggalan manusia menunjukkan manusia telah menetap di Malaysia sejak <strong>40,000 tahun yang lalu</strong>.</p>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box" id="widget-my-map">
+        <div class="widget-header">
+          <h3>🗺️ Widget 2: Ekspedisi Arkeologi Malaysia <span class="zh">(马来西亚考古探险地图)</span></h3>
+          <span class="badge badge-accent" id="w2-count-badge">Tapak Diselesaikan: 0 / 6</span>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <div class="svg-wrap" style="margin:0;">
+            <svg viewBox="0 0 380 210" width="380">
+              <rect x="0" y="0" width="380" height="210" rx="10" fill="#d6eefc"/>
+              <!-- Semenanjung -->
+              <path d="M55,40 L95,42 L112,88 L128,132 L115,155 L92,140 L72,102 L58,68 Z" fill="#82b87c" stroke="#386641" stroke-width="1.5"/>
+              <!-- Sarawak & Sabah -->
+              <path d="M185,120 L255,95 L295,62 L322,78 L312,115 L252,135 L195,155 Z" fill="#82b87c" stroke="#386641" stroke-width="1.5"/>
+              <text x="85" y="172" text-anchor="middle" font-size="10" font-weight="bold" fill="#0b3d20">Semenanjung</text>
+              <text x="255" y="168" text-anchor="middle" font-size="10" font-weight="bold" fill="#0b3d20">Sarawak &amp; Sabah</text>
+              <!-- Pins -->
+              <g style="cursor:pointer" onclick="selectSite(0)"><circle cx="72" cy="68" r="7" fill="#7c3f1d"/><text x="72" y="57" text-anchor="middle" font-size="8.5" font-weight="bold">Kota Tampan</text></g>
+              <g style="cursor:pointer" onclick="selectSite(1)"><circle cx="96" cy="62" r="7" fill="#1d6f62"/><text x="115" y="53" text-anchor="middle" font-size="8.5" font-weight="bold">Gua Cha</text></g>
+              <g style="cursor:pointer" onclick="selectSite(2)"><circle cx="105" cy="98" r="7" fill="#b45309"/><text x="135" y="102" text-anchor="middle" font-size="8.5" font-weight="bold">Sg. Tembeling</text></g>
+              <g style="cursor:pointer" onclick="selectSite(3)"><circle cx="88" cy="118" r="7" fill="#991b1b"/><text x="48" y="122" text-anchor="middle" font-size="8.5" font-weight="bold">Kg. Sg. Lang</text></g>
+              <g style="cursor:pointer" onclick="selectSite(4)"><circle cx="242" cy="114" r="7" fill="#7c3f1d"/><text x="242" y="103" text-anchor="middle" font-size="8.5" font-weight="bold">Gua Niah</text></g>
+              <g style="cursor:pointer" onclick="selectSite(5)"><circle cx="304" cy="86" r="7" fill="#b45309"/><text x="304" y="75" text-anchor="middle" font-size="8.5" font-weight="bold">Bt. Tengkorak</text></g>
+            </svg>
+          </div>
+          <div>
+            <div class="mini-card" id="w2-site-box" style="background:#fff;">
+              <strong>Klik mana-mana pin pada peta Malaysia!</strong><br>
+              <small class="zh">点击地图上的任意遗址图钉查看文物并分类。</small>
+            </div>
+            <div id="w2-class-btns" style="display:none; margin-top:10px; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-outline" onclick="classifySite('Paleolitik')">Paleolitik</button>
+              <button class="btn btn-sm btn-outline" onclick="classifySite('Mesolitik')">Mesolitik</button>
+              <button class="btn btn-sm btn-outline" onclick="classifySite('Neolitik')">Neolitik</button>
+              <button class="btn btn-sm btn-outline" onclick="classifySite('Logam')">Logam</button>
+            </div>
+            <div id="w2-site-fb" style="margin-top:6px; font-size:0.86em; font-weight:700;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div class="pill-bar" id="quiz-filters"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-warm" onclick="startRandom5()">🎲 Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+        <button class="btn btn-outline" onclick="setQuizFilter('ALL')">📋 Papar Semua (40)</button>
+      </div>
+      <div class="quiz-progress">
+        <span id="quiz-counter">Soalan 1 daripada 40</span>
+        <span id="quiz-type-badge" class="badge badge-primary">OAP</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+      <div id="quiz-body"></div>
+      <div style="display:flex; justify-content:space-between; margin-top:16px; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" id="btn-quiz-prev" onclick="navQuiz(-1)">⬅ Sebelum</button>
+        <button class="btn" id="btn-quiz-next" onclick="navQuiz(1)">Seterusnya ➡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-kbat" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 class="section-title" style="margin:0;">Soalan Subjektif &amp; KBAT (20 Soalan) <span class="zh">应用题与高阶思维</span></h2>
+        <div class="pill-bar" style="margin:0;" id="kbat-filters">
+          <button class="pill active" onclick="filterKbat('ALL', this)">Semua (20)</button>
+          <button class="pill" onclick="filterKbat('Rendah', this)">Rendah (10)</button>
+          <button class="pill" onclick="filterKbat('Sederhana', this)">Sederhana (6)</button>
+          <button class="pill" onclick="filterKbat('Tinggi', this)">KBAT Tinggi (4)</button>
+        </div>
+      </div>
+      <div id="kbat-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 class="section-title" style="margin:0;">Buku Kesilapan <span class="zh">错题本</span></h2>
+        <button class="btn btn-danger btn-sm" onclick="clearMistakes()">🗑️ Padam Semua <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">Pelekat &amp; Pencapaian <span class="zh">贴纸与成就</span></h2>
+      <div class="badge-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">Tetapan Aplikasi <span class="zh">设置</span></h2>
+      <div class="setting-row">
+        <div><strong>Papar Terjemahan 华语 [中文]</strong><br><small style="color:var(--text-muted);">Tunjukkan atau sembunyikan istilah bahasa Cina.</small></div>
+        <label class="switch"><input type="checkbox" id="set-zh" checked onchange="saveSettings()"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><br><small style="color:var(--text-muted);">Rekod soalan salah secara automatik.</small></div>
+        <label class="switch"><input type="checkbox" id="set-autosave" checked onchange="saveSettings()"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Saiz Teks Besar <span class="zh">(大号字体)</span></strong><br><small style="color:var(--text-muted);">Besarkan teks untuk telefon dan iPad.</small></div>
+        <label class="switch"><input type="checkbox" id="set-large" onchange="saveSettings()"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></strong><br><small style="color:var(--text-muted);">Padam skor, streak, buku kesilapan, dan lencana.</small></div>
+        <button class="btn btn-danger" onclick="openResetModal()">Set Semula <span class="zh">重置</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-box">
+    <h3 style="color:var(--danger); margin-bottom:8px;">⚠️ Sahkan Set Semula <span class="zh">(确认重置)</span></h3>
+    <p style="font-size:0.93em; margin-bottom:18px;">Adakah anda pasti mahu memadam semua skor, buku kesilapan, dan pencapaian?</p>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-outline" onclick="closeResetModal()">Batal</button>
+      <button class="btn btn-danger" onclick="confirmReset()">Ya, Set Semula</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'sejarah_t1_bab3_state_v1';
+let state = {
+  score: 0, streak: 1, answeredCorrect: 0, w1Solved: 0, w2Solved: [],
+  mistakes: [], settings: { showZh: true, autoSaveMistakes: true, largeText: false }
+};
+function loadState() {
+  try { const r = localStorage.getItem(STORAGE_KEY); if (r) state = Object.assign(state, JSON.parse(r)); } catch (e) {}
+  applySettings(); updateHeaderStats();
+}
+function persistState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} updateHeaderStats(); }
+function updateHeaderStats() {
+  document.getElementById('stat-score').textContent = state.score;
+  document.getElementById('stat-streak').textContent = state.streak;
+  document.getElementById('stat-mistakes').textContent = state.mistakes.length;
+}
+function applySettings() {
+  document.body.classList.toggle('hide-zh', !state.settings.showZh);
+  document.body.classList.toggle('text-large', !!state.settings.largeText);
+  document.getElementById('set-zh').checked = state.settings.showZh;
+  document.getElementById('set-autosave').checked = state.settings.autoSaveMistakes;
+  document.getElementById('set-large').checked = state.settings.largeText;
+}
+function saveSettings() {
+  state.settings.showZh = document.getElementById('set-zh').checked;
+  state.settings.autoSaveMistakes = document.getElementById('set-autosave').checked;
+  state.settings.largeText = document.getElementById('set-large').checked;
+  applySettings(); persistState();
+}
+function openResetModal() { document.getElementById('reset-modal').classList.add('open'); }
+function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+function confirmReset() {
+  state = { score: 0, streak: 1, answeredCorrect: 0, w1Solved: 0, w2Solved: [], mistakes: [], settings: { showZh: true, autoSaveMistakes: true, largeText: false } };
+  persistState(); applySettings(); closeResetModal(); renderMistakes(); renderStickers();
+  document.getElementById('w2-count-badge').textContent = 'Tapak Diselesaikan: 0 / 6';
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const t = btn.dataset.tab;
+    document.getElementById('tab-' + t).classList.add('active');
+    if (t === 'mistakes') renderMistakes();
+    if (t === 'stickers') renderStickers();
+  });
+});
+
+// ===================== WIDGET 1: EVOLUSI P-M-N-L =====================
+let w1Stage = 0;
+const w1Names = ['Paleolitik (旧石器)', 'Mesolitik (中石器)', 'Neolitik (新石器)', 'Logam (金属)'];
+const w1Arts = [
+  '<path d="M40,135 Q95,45 165,135 Z" fill="#6b5b52"/><ellipse cx="100" cy="120" rx="22" ry="18" fill="#2b211c"/><circle cx="215" cy="128" r="10" fill="#d97706"/><text x="160" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#542810">Gua &amp; Api (洞穴与火)</text>',
+  '<path d="M35,135 Q85,60 135,135 Z" fill="#7c6c63"/><rect x="160" y="135" width="160" height="55" fill="#2b8ab8"/><circle cx="210" cy="128" r="8" fill="#f59e0b"/><text x="160" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#124d44">Pinggir Sungai &amp; Kerang (河畔捕鱼)</text>',
+  '<rect x="55" y="95" width="80" height="45" fill="#a67c52"/><polygon points="45,95 95,62 145,95" fill="#7c3f1d"/><rect x="175" y="118" width="90" height="17" fill="#d4a017"/><text x="160" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3f1d">Rumah Tetap &amp; Pertanian (定居农业)</text>',
+  '<rect x="40" y="88" width="90" height="50" fill="#8b5a2b"/><polygon points="30,88 85,55 140,88" fill="#4b230f"/><rect x="165" y="82" width="100" height="56" fill="#6b7280"/><polygon points="155,82 215,50 275,82" fill="#374151"/><circle cx="215" cy="155" r="12" fill="#d97706"/><text x="160" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#374151">Perkampungan Logam (金属聚落)</text>'
+];
+function setW1Stage(idx, btn) {
+  w1Stage = idx;
+  document.querySelectorAll('#w1-stage-btns .pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('w1-stage-lbl').textContent = 'Pilih Tahap: ' + w1Names[idx];
+  document.getElementById('w1-svg-art').innerHTML = w1Arts[idx];
+  document.getElementById('w1-equip-fb').textContent = '';
+}
+function checkW1Equip() {
+  const h = parseInt(document.getElementById('w1-sel-home').value, 10);
+  const t = parseInt(document.getElementById('w1-sel-tool').value, 10);
+  const e = parseInt(document.getElementById('w1-sel-econ').value, 10);
+  const fb = document.getElementById('w1-equip-fb');
+  if (h === w1Stage && t === w1Stage && e === w1Stage) {
+    fb.style.color = 'var(--success)';
+    fb.textContent = '✓ Syabas! Semua ciri tepat untuk Zaman ' + w1Names[w1Stage] + '. (+10 mata)';
+    state.score += 10; state.w1Solved++; persistState();
+  } else {
+    fb.style.color = 'var(--danger)';
+    fb.textContent = '✗ Ada pilihan yang tidak sepadan. Rujuk jadual T-P-K-E-O-K di atas!';
+  }
+}
+
+// ===================== WIDGET 2: EKSPEDISI ARKEOLOGI MALAYSIA =====================
+const mySites = [
+  { name:'Kota Tampan (Perak)', artifact:'Kapak genggam & bengkel alat batu (hand-axe)', era:'Paleolitik' },
+  { name:'Gua Cha (Kelantan)', artifact:'Sisa makanan, alat kerikil repih & rangka pengebumian', era:'Mesolitik' },
+  { name:'Sungai Tembeling (Pahang)', artifact:'Pisau Tembeling (menuai padi) & alat besi', era:'Logam' },
+  { name:'Kampung Sungai Lang (Selangor)', artifact:'Gendang gangsa Dong Son (铜鼓)', era:'Logam' },
+  { name:'Gua Niah (Sarawak)', artifact:'Tengkorak manusia 40,000 tahun & tembikar', era:'Paleolitik' },
+  { name:'Bukit Tengkorak (Sabah)', artifact:'Pusat pembuatan tembikar (陶器制造中心)', era:'Neolitik' }
+];
+let curSite = null;
+function selectSite(idx) {
+  curSite = idx;
+  const s = mySites[idx];
+  document.getElementById('w2-site-box').innerHTML = `<strong>📍 ${s.name}</strong><br><small>Artifak ditemui:</small> ${s.artifact}`;
+  document.getElementById('w2-class-btns').style.display = 'flex';
+  document.getElementById('w2-site-fb').textContent = '';
+}
+function classifySite(guess) {
+  if (curSite === null) return;
+  const s = mySites[curSite];
+  const fb = document.getElementById('w2-site-fb');
+  if (guess === s.era) {
+    fb.style.color = 'var(--success)';
+    fb.textContent = `✓ Betul! ${s.name} ialah tapak Zaman ${s.era}. (+10 mata)`;
+    if (!state.w2Solved.includes(curSite)) {
+      state.w2Solved.push(curSite);
+      state.score += 10;
+      persistState();
+    }
+    document.getElementById('w2-count-badge').textContent = `Tapak Diselesaikan: ${state.w2Solved.length} / 6`;
+  } else {
+    fb.style.color = 'var(--danger)';
+    fb.textContent = `✗ Kurang tepat. Cuba semak jenis artifaknya!`;
+  }
+}
+
+// ===================== 40 SOALAN KUIZ (25 OAP + 15 OPB) =====================
+const quizQuestions = [
+  { id:1, cat:'3.1', type:'OAP', q:'Dalam bahasa Sanskrit, Zaman Prasejarah dikenali sebagai "nirleka" yang bermaksud... (无文字的时代)', opts:['Tiada rumah','Tiada tulisan','Tiada raja','Tiada sungai'], ans:1, exp:'Nirleka bermaksud nir (tidak ada) dan leka (tulisan).' },
+  { id:2, cat:'3.1', type:'OAP', q:'Apakah dua zaman utama dalam Zaman Prasejarah?', opts:['Zaman Kuno & Moden','Zaman Batu & Zaman Logam','Zaman Emas & Perak','Zaman Ais & Panas'], ans:1, exp:'Zaman Prasejarah terbahagi kepada Zaman Batu dan Zaman Logam.' },
+  { id:3, cat:'3.1', type:'OAP', q:'Zaman manakah yang dikenali sebagai Zaman Batu Baru?', opts:['Paleolitik','Mesolitik','Neolitik','Logam'], ans:2, exp:'Zaman Neolitik ialah Zaman Batu Baru (Revolusi Pertanian).' },
+  { id:4, cat:'3.1', type:'OAP', q:'Di Asia Tenggara, Zaman Mesolitik turut dikenali sebagai... (中石器时代在东南亚称为？)', opts:['Zaman Hoabinhian','Zaman Jurasik','Zaman Miosen','Zaman Kuneiform'], ans:0, exp:'Di Asia Tenggara, ciri alatan kerikil repih menyerupai budaya Hoabinhian.' },
+  { id:5, cat:'3.2', type:'OAP', q:'Di negara manakah terletaknya tapak megalit Stonehenge yang dikaitkan dengan upacara ritual?', opts:['Perancis','Britain','Sepanyol','Turki'], ans:1, exp:'Stonehenge terletak di Britain dan dibina antara 3,700 hingga 1,600 SM.' },
+  { id:6, cat:'3.2', type:'OAP', q:'Lukisan dinding gua yang terkenal di Gua Chauvet dan Lascaux terletak di negara...', opts:['Perancis','India','China','Thailand'], ans:0, exp:'Gua Chauvet dan Lascaux di Perancis terkenal dengan lukisan gua bersifat realisme.' },
+  { id:7, cat:'3.2', type:'OAP', q:'Rangka "Peking Man" ditemui di tapak prasejarah...', opts:['Bhimbetka, India','Zhoukoudian, China','Altamira, Sepanyol','Ban Chiang, Thailand'], ans:1, exp:'Zhoukoudian di China menyimpan bukti rangka Peking Man.' },
+  { id:8, cat:'3.2', type:'OAP', q:'Tapak prasejarah Catal Huyuk dan Gobekli Tepe terletak di...', opts:['Turki','Iran','Vietnam','Filipina'], ans:0, exp:'Kedua-dua tapak awal terkenal ini terletak di Turki.' },
+  { id:9, cat:'3.2', type:'OAP', q:'Antara berikut, yang manakah tapak Zaman Neolitik dan Logam di Thailand yang terkenal dengan tembikar & logam?', opts:['Gua Tabon','Sa Huynh','Ban Chiang','Gua Padah-lin'], ans:2, exp:'Ban Chiang di Thailand berusia 3,600–500 SM.' },
+  { id:10, cat:'3.3', type:'OAP', q:'Apakah maksud gaya hidup "nomad" pada Zaman Paleolitik? (游牧/迁徙生活)', opts:['Tinggal tetap di bandar','Berpindah-randah mencari makanan','Bekerja di kilang','Menjadi pelayar'], ans:1, exp:'Nomad ialah kaum yang berpindah-randah dari satu tempat ke tempat lain.' },
+  { id:11, cat:'3.3', type:'OAP', q:'Alatan batu kecil, nipis dan bergerigi tajam pada Zaman Mesolitik dikenali sebagai...', opts:['Mikrolit','Beliung','Tulang mawas','Tembikar'], ans:0, exp:'Mikrolit ialah artifak batu kecil bergerigi tajam untuk memburu.' },
+  { id:12, cat:'3.3', type:'OAP', q:'Bilakah manusia mula bercucuk tanam, menternak binatang dan mengamalkan sistem barter?', opts:['Paleolitik','Mesolitik','Neolitik','Pleistosen'], ans:2, exp:'Aktiviti pertanian dan penternakan bermula pesat pada Zaman Neolitik.' },
+  { id:13, cat:'3.3', type:'OAP', q:'Kepercayaan bahawa setiap objek (pokok, batu, sungai) mempunyai semangat dipanggil... (泛灵论)', opts:['Animisme','Monoteisme','Estetika','Realisme'], ans:0, exp:'Animisme mempercayai setiap benda mempunyai kuasa dan semangat.' },
+  { id:14, cat:'3.3', type:'OAP', q:'Corak geometri yang menghiasi permukaan tembikar Zaman Neolitik dikenali sebagai...', opts:['Realisme','Simbolisme','Epigrafi','Paleografi'], ans:1, exp:'Pola geometri pada tembikar merupakan lambang simbolisme.' },
+  { id:15, cat:'3.3', type:'OAP', q:'Antara berikut, manakah peralatan besi yang digunakan pada Zaman Logam?', opts:['Kapak genggam kasar','Tulang mawas & sabit','Mikrolit batu','Bantal batu'], ans:1, exp:'Tulang mawas, kapak bersoket dan sabit merupakan peralatan Zaman Logam.' },
+  { id:16, cat:'3.3', type:'OAP', q:'Pada zaman manakah gendang gangsa dengan ukiran halus dihasilkan?', opts:['Paleolitik','Mesolitik','Neolitik','Logam'], ans:3, exp:'Gendang gangsa merupakan lambang nilai estetika Zaman Logam.' },
+  { id:17, cat:'3.4', type:'OAP', q:'Industri kraf moden Malaysia manakah merupakan kesinambungan pembuatan tembikar Zaman Prasejarah?', opts:['Tenunan songket','Labu sayong (Kuala Kangsar)','Ukiran ais','Pertukangan emas'], ans:1, exp:'Industri labu sayong di Kuala Kangsar, Perak meneruskan tradisi tembikar.' },
+  { id:18, cat:'3.4', type:'OAP', q:'Amalan mengebumikan mayat bersama "bantal batu" atau keranda kayu merupakan contoh...', opts:['Artifak senjata','Ideofak (kepercayaan kematian)','Ekofak makanan','Monumen moden'], ans:1, exp:'Ideofak membuktikan manusia menghormati mayat dan percaya kehidupan selepas mati.' },
+  { id:19, cat:'3.4', type:'OAP', q:'Tanaman utama yang diusahakan sejak Zaman Neolitik ialah...', opts:['Kelapa sawit & getah','Padi, gandum dan barli','Koko & kopi','Tebu & nanas'], ans:1, exp:'Padi, gandum dan barli ialah tanaman awal Zaman Neolitik.' },
+  { id:20, cat:'3.5', type:'OAP', q:'Di manakah rangka manusia prasejarah "Perak Man" ditemui?', opts:['Gua Niah, Sarawak','Lenggong, Perak','Gua Cha, Kelantan','Klang, Selangor'], ans:1, exp:'Perak Man ditemui di Lenggong, Perak (11,000–10,000 SM).' },
+  { id:21, cat:'3.5', type:'OAP', q:'Sejak bilakah bukti penemuan menunjukkan manusia telah menetap di Malaysia?', opts:['4,000 tahun lalu','10,000 tahun lalu','40,000 tahun lalu','400,000 tahun lalu'], ans:2, exp:'Tinggalan Zaman Paleolitik di Malaysia berusia sekitar 40,000 tahun lalu.' },
+  { id:22, cat:'3.5', type:'OAP', q:'Apakah nama alat yang dikaitkan dengan penanaman dan penuaian padi di Pahang?', opts:['Pisau Tembeling','Tulang Mawas','Kapak Perak','Gendang Lang'], ans:0, exp:'Pisau Tembeling digunakan untuk menuai padi di Pahang.' },
+  { id:23, cat:'3.5', type:'OAP', q:'Tapak manakah di Sabah yang terkenal sebagai pusat pembuatan tembikar Zaman Neolitik?', opts:['Tingkayu','Bukit Tengkorak','Lembah Mansuli','Gua Madai'], ans:1, exp:'Bukit Tengkorak di Sabah terkenal dengan penemuan tembikar Zaman Neolitik.' },
+  { id:24, cat:'3.5', type:'OAP', q:'Gendang gangsa ditemui di lokasi Zaman Logam Malaysia iaitu...', opts:['Kampung Sungai Lang, Selangor','Kota Tampan, Perak','Gua Kecil, Pahang','Bukit Tegun Lembu, Perlis'], ans:0, exp:'Gendang gangsa dan loceng gangsa ditemui di Selangor (Kampung Sungai Lang / Klang).' },
+  { id:25, cat:'3.5', type:'OAP', q:'Replika batu megalit yang berkait dengan ritual di Negeri Sembilan terletak di...', opts:['Pengkalan Kempas','Kuala Selinsing','Lembah Nenggiri','Gua Senyum'], ans:0, exp:'Pengkalan Kempas di Negeri Sembilan terkenal dengan budaya megalit.' },
+
+  // 15 OPB
+  { id:26, cat:'3.1', type:'OPB', format:'SEQ', q:'Susun 4 tahap Zaman Prasejarah (P-M-N-L) dari paling awal hingga terkini:', items:['Zaman Neolitik','Zaman Paleolitik','Zaman Logam','Zaman Mesolitik'], correctOrder:[1,3,0,2], exp:'Urutan betul: Paleolitik → Mesolitik → Neolitik → Logam.' },
+  { id:27, cat:'3.2', type:'OPB', format:'MATCH', q:'Padankan lokasi Zaman Prasejarah dunia dengan negaranya:', pairs:[['Stonehenge','Britain'],['Gua Lascaux','Perancis'],['Ban Chiang','Thailand'],['Zhoukoudian','China']], exp:'Semua lokasi ini diiktiraf sebagai tapak penting dunia.' },
+  { id:28, cat:'3.5', type:'OPB', format:'MATCH', q:'Padankan tapak arkeologi Malaysia dengan zaman utamanya:', pairs:[['Kota Tampan (Perak)','Paleolitik'],['Gua Cha (Kelantan)','Mesolitik / Neolitik'],['Bukit Tengkorak (Sabah)','Neolitik'],['Kampung Sungai Lang (Selangor)','Logam']], exp:'Malaysia memiliki bukti lengkap merentas keempat-empat zaman.' },
+  { id:29, cat:'3.3', type:'OPB', format:'MATCH', q:'Padankan peralatan berikut dengan zamannya:', pairs:[['Alat batu repihan kasar','Paleolitik'],['Mikrolit & panah','Mesolitik'],['Beliung licin & tembikar','Neolitik'],['Tulang mawas & sabit besi','Logam']], exp:'Inovasi peralatan semakin canggih mengikut peredaran masa.' },
+  { id:30, cat:'3.1', type:'OPB', format:'TF', q:'Betul atau Salah: Zaman Prasejarah bermaksud zaman selepas manusia mencipta tulisan.', ans:false, exp:'Salah! Zaman Prasejarah ialah zaman SEBELUM manusia mengenal tulisan.' },
+  { id:31, cat:'3.3', type:'OPB', format:'TF', q:'Betul atau Salah: Manusia Zaman Neolitik masih bergantung sepenuhnya kepada sumber hutan dan hidup berpindah-randah.', ans:false, exp:'Salah! Mereka telah menetap tetap dan bercucuk tanam.' },
+  { id:32, cat:'3.3', type:'OPB', format:'TF', q:'Betul atau Salah: Animisme ialah kepercayaan bahawa setiap benda mempunyai kuasa dan semangat.', ans:true, exp:'Betul! Animisme diamalkan sejak Zaman Paleolitik.' },
+  { id:33, cat:'3.4', type:'OPB', format:'TF', q:'Betul atau Salah: Pengetahuan membuat tembikar Zaman Prasejarah pupus sepenuhnya dan tidak lagi diamalkan hari ini.', ans:false, exp:'Salah! Ia berterusan hingga kini seperti industri labu sayong.' },
+  { id:34, cat:'3.5', type:'OPB', format:'TF', q:'Betul atau Salah: Di Malaysia, lukisan gua biasanya menggunakan arang dan oker merah.', ans:true, exp:'Betul! Arang dan oker merah digunakan untuk menggambarkan aktiviti memburu & ritual.' },
+  { id:35, cat:'3.2', type:'OPB', format:'TF', q:'Betul atau Salah: Gua Liang Bua terletak di Pulau Flores, Indonesia.', ans:true, exp:'Betul! Gua Liang Bua ialah salah satu tapak prasejarah terkenal di Asia Tenggara.' },
+  { id:36, cat:'3.3', type:'OPB', format:'TF', q:'Betul atau Salah: Sistem barter (tukar barang) bermula pada Zaman Paleolitik.', ans:false, exp:'Salah! Sistem barter bermula pada Zaman Neolitik apabila wujud lebihan hasil.' },
+  { id:37, cat:'3.4', type:'OPB', format:'TF', q:'Betul atau Salah: Menara Berkembar Petronas (KLCC) melambangkan kesinambungan kebolehan manusia membina monumen sejak Zaman Prasejarah.', ans:true, exp:'Betul! Kepakaran membina monumen terus berkembang ke zaman moden.' },
+  { id:38, cat:'3.5', type:'OPB', format:'TF', q:'Betul atau Salah: Penemuan manik di Kuala Selinsing, Perak membuktikan kemahiran perhiasan masyarakat prasejarah.', ans:true, exp:'Betul! Manik ditemui di Kuala Selinsing (Perak) dan Lembah Bernam (Selangor).' },
+  { id:39, cat:'3.2', type:'OPB', format:'MATCH', q:'Padankan tapak Asia Tenggara dengan negaranya:', pairs:[['Gua Tabon','Filipina'],['Sa Huynh','Vietnam'],['Gua Padah-lin','Myanmar'],['Lenggong','Malaysia']], exp:'Penemuan ini membuktikan ketinggian pencapaian rantau Asia Tenggara.' },
+  { id:40, cat:'3.3', type:'OPB', format:'TF', q:'Betul atau Salah: Pemimpin dan sistem pentadbiran tersusun mula wujud dengan jelas pada Zaman Logam.', ans:true, exp:'Betul! Pemimpin menyelesaikan masalah dan membentuk aturan masyarakat.' }
+];
+
+let activeQuizList = [...quizQuestions], quizPos = 0;
+function renderQuizFilters() {
+  const cats = [['ALL','Semua (40)'],['3.1','3.1 & 3.2 Maksud & Lokasi Dunia'],['3.3','3.3 Ciri Kehidupan (P-M-N-L)'],['3.4','3.4 Sumbangan'],['3.5','3.5 Lokasi Malaysia']];
+  document.getElementById('quiz-filters').innerHTML = cats.map(([k,l]) => `<button class="pill ${k==='ALL'?'active':''}" data-cat="${k}" onclick="setQuizFilter('${k}')">${l}</button>`).join('');
+}
+function setQuizFilter(cat) {
+  document.querySelectorAll('#quiz-filters .pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+  activeQuizList = cat === 'ALL' ? [...quizQuestions] : quizQuestions.filter(q => q.cat === cat || (cat === '3.1' && q.cat === '3.2'));
+  quizPos = 0; renderCurrentQuiz();
+}
+function startRandom5() { activeQuizList = [...quizQuestions].sort(() => Math.random()-0.5).slice(0,5); quizPos = 0; renderCurrentQuiz(); }
+function navQuiz(d) { const n = quizPos + d; if (n >= 0 && n < activeQuizList.length) { quizPos = n; renderCurrentQuiz(); } }
+function recordResult(q, ok, txt) {
+  if (ok) { state.score += 10; state.answeredCorrect++; }
+  else if (state.settings.autoSaveMistakes && !state.mistakes.find(m => m.id === q.id)) {
+    state.mistakes.push({ id: q.id, q: q.q, exp: q.exp, userAns: txt || 'Kurang tepat' });
+  }
+  persistState();
+}
+function renderCurrentQuiz() {
+  const q = activeQuizList[quizPos];
+  document.getElementById('quiz-counter').textContent = `Soalan ${quizPos+1} daripada ${activeQuizList.length}`;
+  document.getElementById('quiz-type-badge').textContent = q.type === 'OAP' ? 'OAP (Aneka Pilihan)' : `OPB (${q.format})`;
+  document.getElementById('quiz-progress-fill').style.width = `${((quizPos+1)/activeQuizList.length)*100}%`;
+  document.getElementById('btn-quiz-prev').disabled = quizPos === 0;
+  document.getElementById('btn-quiz-next').disabled = quizPos === activeQuizList.length - 1;
+  const body = document.getElementById('quiz-body');
+  if (q.type === 'OAP') {
+    const L = ['A','B','C','D'];
+    body.innerHTML = `<p style="font-weight:700;margin-bottom:12px;">${q.id}. ${q.q}</p>` +
+      q.opts.map((o,i) => `<button class="option-btn" onclick="gradeOAP(${i},this)"><strong>${L[i]}.</strong> ${o}</button>`).join('') + `<div id="q-fb"></div>`;
+  } else if (q.format === 'TF') {
+    body.innerHTML = `<p style="font-weight:700;margin-bottom:12px;">${q.id}. ${q.q}</p>
+      <div style="display:flex;gap:10px;"><button class="btn btn-outline" onclick="gradeTF(true)">✓ Betul</button><button class="btn btn-outline" onclick="gradeTF(false)">✗ Salah</button></div><div id="q-fb"></div>`;
+  } else if (q.format === 'SEQ') {
+    window._seqOrder = q.items.map((_,i) => i); renderSeqUI(q);
+  } else if (q.format === 'MATCH') {
+    const rights = q.pairs.map(p => p[1]).sort(() => Math.random()-0.5);
+    body.innerHTML = `<p style="font-weight:700;margin-bottom:12px;">${q.id}. ${q.q}</p>` +
+      q.pairs.map((p,i) => `<div class="seq-item"><span style="flex:1;font-weight:600;">${p[0]}</span>
+        <select class="match-select" style="flex:1.2;" id="match-${i}"><option value="">-- Pilih --</option>${rights.map(r => `<option value="${r}">${r}</option>`).join('')}</select></div>`).join('') +
+      `<button class="btn btn-accent" style="margin-top:8px;" onclick="gradeMatch()">Semak Padanan ✓</button><div id="q-fb"></div>`;
+  }
+}
+function gradeOAP(idx, btn) {
+  const q = activeQuizList[quizPos], all = document.querySelectorAll('#quiz-body .option-btn');
+  all.forEach(b => b.disabled = true);
+  const ok = idx === q.ans;
+  btn.classList.add(ok?'correct':'wrong'); if (!ok) all[q.ans].classList.add('correct');
+  recordResult(q, ok, q.opts[idx]);
+  document.getElementById('q-fb').innerHTML = `<div class="feedback-box ${ok?'feedback-ok':'feedback-no'}"><strong>${ok?'✓ Betul! (+10 mata)':'✗ Salah.'}</strong> ${q.exp}</div>`;
+}
+function gradeTF(v) {
+  const q = activeQuizList[quizPos], ok = v === q.ans;
+  recordResult(q, ok, v?'Betul':'Salah');
+  document.getElementById('q-fb').innerHTML = `<div class="feedback-box ${ok?'feedback-ok':'feedback-no'}"><strong>${ok?'✓ Betul! (+10 mata)':'✗ Salah.'}</strong> ${q.exp}</div>`;
+}
+function renderSeqUI(q) {
+  document.getElementById('quiz-body').innerHTML = `<p style="font-weight:700;margin-bottom:10px;">${q.id}. ${q.q}</p>` +
+    window._seqOrder.map((oi,p) => `<div class="seq-item"><span><strong>${p+1}.</strong> ${q.items[oi]}</span><span><button onclick="moveSeq(${p},-1)">↑</button> <button onclick="moveSeq(${p},1)">↓</button></span></div>`).join('') +
+    `<button class="btn btn-accent" onclick="gradeSeq()">Semak Urutan ✓</button><div id="q-fb"></div>`;
+}
+function moveSeq(p,d) { const t = p+d; if(t<0||t>=window._seqOrder.length) return; [window._seqOrder[p],window._seqOrder[t]]=[window._seqOrder[t],window._seqOrder[p]]; renderSeqUI(activeQuizList[quizPos]); }
+function gradeSeq() {
+  const q = activeQuizList[quizPos], ok = JSON.stringify(window._seqOrder) === JSON.stringify(q.correctOrder);
+  recordResult(q, ok, 'Urutan kurang tepat');
+  document.getElementById('q-fb').innerHTML = `<div class="feedback-box ${ok?'feedback-ok':'feedback-no'}"><strong>${ok?'✓ Urutan Tepat! (+10 mata)':'✗ Urutan kurang tepat.'}</strong> ${q.exp}</div>`;
+}
+function gradeMatch() {
+  const q = activeQuizList[quizPos]; let ok = true;
+  q.pairs.forEach((p,i) => { if(document.getElementById('match-'+i).value !== p[1]) ok = false; });
+  recordResult(q, ok, 'Padanan kurang tepat');
+  document.getElementById('q-fb').innerHTML = `<div class="feedback-box ${ok?'feedback-ok':'feedback-no'}"><strong>${ok?'✓ Semua Betul! (+10 mata)':'✗ Ada padanan yang salah.'}</strong> ${q.exp}</div>`;
+}
+
+// ===================== 20 SOALAN SUBJEKTIF / KBAT (5:3:2) =====================
+const kbatQuestions = [
+  { id:1, lvl:'Rendah', title:'Maksud Zaman Prasejarah', stim:'Zaman Prasejarah juga dipanggil nirleka.', qs:['(a) Apakah maksud Zaman Prasejarah? [2m]','(b) Senaraikan 2 bahagian utama Zaman Prasejarah. [2m]'], hints:['Berkaitan tulisan.','Batu dan...'], scheme:'(a) Zaman sebelum manusia mengenal tulisan [2m]. (b) Zaman Batu & Zaman Logam [2m].' },
+  { id:2, lvl:'Rendah', title:'4 Tahap Kemajuan', stim:'Gunakan akronim P-M-N-L.', qs:['(a) Senaraikan 4 tahap Zaman Prasejarah mengikut kronologi. [4m]'], hints:['Paleolitik → ...'], scheme:'Paleolitik, Mesolitik, Neolitik, Logam [4m].' },
+  { id:3, lvl:'Rendah', title:'Zaman Hoabinhian', stim:'Di Asia Tenggara, istilah Mesolitik diganti dengan Hoabinhian.', qs:['(a) Mengapakah Zaman Mesolitik di Asia Tenggara dikenali sebagai Hoabinhian? [2m]'], hints:['Bandingkan dengan Eropah & alatan kerikil repih.'], scheme:'Unsur Mesolitik Eropah tidak ditemui; penggunaan alatan kerikil repih lebih banyak ditemui [2m].' },
+  { id:4, lvl:'Rendah', title:'Lokasi Dunia Terkenal', stim:'Banyak tapak diiktiraf oleh UNESCO.', qs:['(a) Namakan negara bagi: (i) Stonehenge, (ii) Altamira, (iii) Zhoukoudian. [3m]'], hints:['Eropah Barat & Asia Timur.'], scheme:'(i) Britain, (ii) Sepanyol, (iii) China [3m].' },
+  { id:5, lvl:'Rendah', title:'Lokasi Asia Tenggara', stim:'Tapak di Asia Tenggara setanding dengan dunia luar.', qs:['(a) Namakan 3 tapak prasejarah di Asia Tenggara selain Malaysia. [3m]'], hints:['Thailand, Vietnam, Filipina, Indonesia, Myanmar.'], scheme:'Ban Chiang, Sa Huynh, Gua Tabon, Gua Liang Bua, Gua Padah-lin (mana-mana 3) [3m].' },
+  { id:6, lvl:'Rendah', title:'Maksud Animisme', stim:'Manusia awal sangat bergantung kepada alam.', qs:['(a) Apakah maksud kepercayaan animisme? [2m]'], hints:['Semangat pada objek alam.'], scheme:'Kepercayaan bahawa setiap objek (pokok, batu, sungai, matahari) mempunyai kuasa dan semangat [2m].' },
+  { id:7, lvl:'Rendah', title:'Alatan Zaman Logam', stim:'Manusia menguasai peleburan & acuan logam.', qs:['(a) Namakan 3 peralatan besi/gangsa pada Zaman Logam. [3m]'], hints:['Digunakan untuk bertani & memburu.'], scheme:'Kapak bersoket, tulang mawas, beliung, mata lembing, pisau bersoket, sabit (mana-mana 3) [3m].' },
+  { id:8, lvl:'Rendah', title:'Perak Man', stim:'Rangka berusia 11,000 – 10,000 SM.', qs:['(a) Di manakah rangka Perak Man ditemui? [1m]','(b) Nyatakan satu kepentingan penemuan ini. [2m]'], hints:['Lenggong, negeri Perak.'], scheme:'(a) Lenggong, Perak [1m]. (b) Bukti kewujudan manusia prasejarah di Malaysia [2m].' },
+  { id:9, lvl:'Rendah', title:'Tembikar & Manik Malaysia', stim:'Bukti inovasi seni & kraf tempatan.', qs:['(a) Namakan satu lokasi penemuan tembikar & satu lokasi penemuan manik di Malaysia. [2m]'], hints:['Sabah/Sarawak untuk tembikar; Perak/Selangor untuk manik.'], scheme:'Tembikar: Gua Niah / Bukit Tengkorak [1m]. Manik: Kuala Selinsing / Lembah Bernam [1m].' },
+  { id:10, lvl:'Rendah', title:'Tanaman Awal', stim:'Bermula sejak Zaman Neolitik.', qs:['(a) Namakan 3 tanaman awal yang diusahakan manusia Zaman Neolitik. [3m]'], hints:['Bijiran asas makanan.'], scheme:'Padi, gandum dan barli [3m].' },
+  { id:11, lvl:'Sederhana', title:'Perbandingan Paleolitik vs Neolitik', stim:'Berlaku perubahan besar dari segi alatan & tempat tinggal.', qs:['(a) Bandingkan peralatan Zaman Paleolitik dengan Zaman Neolitik. [4m]'], hints:['Batu kasar vs batu licin & beliung.'], scheme:'Paleolitik: batu kasar, ringkas & bentuk sedia ada [2m]. Neolitik: batu dilicinkan, lebih halus/kemas seperti beliung & tembikar [2m].' },
+  { id:12, lvl:'Sederhana', title:'Kesan Revolusi Pertanian', stim:'Manusia mula bercucuk tanam & menternak pada Zaman Neolitik.', qs:['(a) Terangkan dua kesan aktiviti pertanian terhadap cara hidup manusia. [4m]'], hints:['Tidak lagi nomad; lebihan makanan.'], scheme:'Hidup menetap tetap [2m]; wujud pembahagian kerja / sistem barter / ketua masyarakat [2m].' },
+  { id:13, lvl:'Sederhana', title:'Kepentingan Api', stim:'Pengetahuan membuat api berkesan sekitar 10,000 SM.', qs:['(a) Jelaskan dua kepentingan api kepada manusia Zaman Prasejarah. [4m]'], hints:['Memasak, menghalau binatang, memanaskan badan.'], scheme:'Memasak makanan, memanaskan badan, menerangi gua & menghalau binatang buas (mana-mana 2) [4m].' },
+  { id:14, lvl:'Sederhana', title:'Perubahan Organisasi Sosial', stim:'Dari kelompok kecil kepada masyarakat tersusun.', qs:['(a) Mengapakah pemimpin diperlukan dalam organisasi sosial Zaman Neolitik dan Logam? [4m]'], hints:['Selesaikan masalah & buat peraturan.'], scheme:'Menyelesaikan masalah masyarakat [2m] dan membentuk aturan kehidupan untuk keselamatan serta keharmonian [2m].' },
+  { id:15, lvl:'Sederhana', title:'Kesinambungan Labu Sayong', stim:'Kuala Kangsar terkenal dengan labu sayong.', qs:['(a) Bagaimanakah industri tembikar hari ini meneruskan warisan Zaman Prasejarah? [4m]'], hints:['Fungsi bekas air/makanan & nilai ekonomi/seni.'], scheme:'Mengekalkan kemahiran tanah liat & corak hiasan [2m], kini dijadikan industri komersial & tarikan pelancongan [2m].' },
+  { id:16, lvl:'Sederhana', title:'Fungsi Lukisan Gua', stim:'Menggunakan arang dan oker merah.', qs:['(a) Jelaskan maksud di sebalik lukisan gua di Gua Chauvet dan di Malaysia. [4m]'], hints:['Komunikasi & aktiviti harian.'], scheme:'Cara komunikasi menyampaikan maklumat [2m] dan menggambarkan aktiviti memburu serta amalan ritual [2m].' },
+  { id:17, lvl:'Tinggi', title:'KBAT: Kelangsungan Hidup', stim:'Teknologi Zaman Paleolitik amat terhad.', qs:['(a) Mengapakah manusia Zaman Prasejarah berjaya meneruskan kelangsungan hidup hingga hari ini? [4m]'], hints:['Inovasi, kerjasama & penyesuaian dengan alam.'], scheme:'Daya inovasi mencipta alatan lebih baik [2m], kerjasama dalam kumpulan & kebijaksanaan menyesuaikan diri dengan alam semula jadi [2m].' },
+  { id:18, lvl:'Tinggi', title:'KBAT: Pemeliharaan Tapak Warisan', stim:'Gua Niah dan Lenggong merupakan khazanah negara.', qs:['(a) Cadangkan dua langkah untuk memelihara dan memulihara tapak arkeologi negara. [4m]','(b) Mengapakah ia penting untuk generasi akan datang? [2m]'], hints:['Undang-undang, pendidikan & pelancongan mampan.'], scheme:'(a) Penguatkuasaan undang-undang, kempen kesedaran & pengiktirafan UNESCO [4m]. (b) Bukti sejarah/identiti negara & sumber penyelidikan [2m].' },
+  { id:19, lvl:'Tinggi', title:'KBAT: Sistem Barter vs Mata Wang', stim:'Masyarakat Neolitik & Logam menjalankan pertukaran barang.', qs:['(a) Pada pendapat anda, mengapakah sistem barter mempunyai kelemahan berbanding mata wang moden? [4m]'], hints:['Kesukaran membawa barang & mencari kehendak serentak.'], scheme:'Sukar mencari pihak yang mahukan barang sama (kehendak serentak) [2m] dan barang tidak tahan lama/sukar diukur nilainya [2m].' },
+  { id:20, lvl:'Tinggi', title:'KBAT: Inovasi Masa Depan', stim:'Alatan berevolusi dari batu ke logam ke mesin.', qs:['(a) Nilai bagaimana semangat inovasi manusia prasejarah boleh menginspirasi pelajar hari ini. [4m]'], hints:['Kreativiti, tidak berputus asa & selesaikan masalah harian.'], scheme:'Menggalakkan sikap kreatif menyelesaikan masalah [2m], tabah mencuba idea baharu & memanfaatkan sumber secara lestari [2m].' }
+];
+const hintStepMap = {};
+function filterKbat(lvl, btn) {
+  document.querySelectorAll('#kbat-filters .pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const list = lvl === 'ALL' ? kbatQuestions : kbatQuestions.filter(k => k.lvl === lvl);
+  document.getElementById('kbat-list').innerHTML = list.map(k => {
+    const bc = k.lvl==='Rendah'?'badge-success':k.lvl==='Sederhana'?'badge-warm':'badge-danger';
+    return `<div class="mini-card" style="background:#fff;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+        <h4 style="margin:0;">Soalan ${k.id}: ${k.title}</h4><span class="badge ${bc}">Tahap: ${k.lvl}</span>
+      </div>
+      <p style="background:var(--surface-alt);padding:8px 10px;border-radius:8px;font-size:0.9em;margin-bottom:8px;"><strong>Rangsangan:</strong> ${k.stim}</p>
+      ${k.qs.map(q => `<p style="font-size:0.93em;margin-bottom:4px;">${q}</p>`).join('')}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn btn-sm btn-warm" onclick="showKbatHint(${k.id})">💡 Tunjuk Pembayang Seterusnya (+1 Langkah)</button>
+        <button class="btn btn-sm btn-accent" onclick="toggleScheme(${k.id})">📋 Skema Pemarkahan (评分标准)</button>
+      </div>
+      <div id="khint-${k.id}"></div>
+      <div id="kscheme-${k.id}" class="scheme-box" style="display:none;"><strong>Skema Pemarkahan:</strong> ${k.scheme}</div>
+    </div>`;
+  }).join('');
+}
+function showKbatHint(id) {
+  const k = kbatQuestions.find(x => x.id === id), s = hintStepMap[id] || 0;
+  if (s < k.hints.length) { document.getElementById('khint-'+id).innerHTML += `<div class="hint-box"><strong>Pembayang ${s+1}:</strong> ${k.hints[s]}</div>`; hintStepMap[id] = s + 1; }
+}
+function toggleScheme(id) { const el = document.getElementById('kscheme-'+id); el.style.display = el.style.display==='none'?'block':'none'; }
+
+function renderMistakes() {
+  const box = document.getElementById('mistakes-list');
+  if (!state.mistakes.length) { box.innerHTML = `<div class="mini-card" style="text-align:center;padding:24px;">🎉 Tiada kesilapan direkodkan! <span class="zh">(目前没有错题记录！)</span></div>`; return; }
+  box.innerHTML = state.mistakes.map(m => `<div class="mini-card" style="background:#fff;border-left:4px solid var(--danger);margin-bottom:10px;"><strong>Soalan ${m.id}:</strong> ${m.q}<br><small style="color:var(--danger);">Jawapan anda: ${m.userAns}</small><br><small style="color:var(--success);"><strong>Penjelasan:</strong> ${m.exp}</small></div>`).join('');
+}
+function clearMistakes() { state.mistakes = []; persistState(); renderMistakes(); }
+
+function renderStickers() {
+  const badges = [
+    { icon:'🦴', title:'Penemu Perak Man', zh:'霹雳人发现者', desc:'Selesaikan sekurang-kurangnya 2 tapak di Ekspedisi Malaysia.', unlocked: state.w2Solved.length >= 2 },
+    { icon:'🌾', title:'Pakar Revolusi Neolitik', zh:'新石器革命大师', desc:'Lengkapkan sekurang-kurangnya 1 tahap di Widget 1.', unlocked: state.w1Solved >= 1 },
+    { icon:'🗺️', title:'Ahli Arkeologi Malaysia', zh:'马来西亚考古专家', desc:'Lengkapkan semua 6 tapak pada peta Malaysia.', unlocked: state.w2Solved.length >= 6 },
+    { icon:'🔥', title:'Pengumpul Skor', zh:'积分达人', desc:'Capai skor 100 mata atau lebih.', unlocked: state.score >= 100 }
+  ];
+  document.getElementById('stickers-grid').innerHTML = badges.map(b => `<div class="sticker-card ${b.unlocked?'unlocked':'locked'}">
+    <div style="font-size:2.4em;margin-bottom:6px;">${b.icon}</div>
+    <h4 style="color:var(--primary-dark);">${b.title}</h4>
+    <div class="zh" style="font-size:0.86em;color:var(--accent);font-weight:700;">${b.zh}</div>
+    <p style="font-size:0.84em;color:var(--text-muted);margin-top:6px;">${b.desc}</p>
+    <div style="margin-top:8px;"><span class="badge ${b.unlocked?'badge-success':'badge-primary'}">${b.unlocked?'✓ Dibuka (已解锁)':'🔒 Belum dibuka'}</span></div>
+  </div>`).join('');
+}
+
+loadState();
+setW1Stage(0);
+renderQuizFilters();
+renderCurrentQuiz();
+filterKbat('ALL');
+renderMistakes();
+renderStickers();
+</script>
+</body>
+</html>

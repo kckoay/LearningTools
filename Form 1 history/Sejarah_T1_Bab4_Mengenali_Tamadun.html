@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 4: Mengenali Tamadun 认识文明 | Sejarah Tingkatan 1 KSSM</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #1f2428;
+    --muted: #5a6470;
+    --primary: #1b4f72;
+    --primary-light: #e8f1f8;
+    --accent: #b7791f;
+    --accent-light: #fdf4e3;
+    --islam: #1e6b52;
+    --islam-light: #e6f4ef;
+    --barat: #3b5998;
+    --barat-light: #eaeff8;
+    --danger: #b03a2e;
+    --danger-light: #fbeee6;
+    --ok: #1e8449;
+    --ok-light: #e9f7ef;
+    --border: #dfd9cc;
+    --shadow: 0 4px 16px rgba(31, 36, 40, 0.06);
+    --radius: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding-bottom: 60px;
+  }
+  body.big-text { font-size: 18px; }
+  body.hide-zh .zh { display: none !important; }
+  .zh {
+    color: #7c5820;
+    font-weight: 500;
+    font-size: 0.92em;
+  }
+  header {
+    background: linear-gradient(135deg, #163f5c 0%, #1b4f72 60%, #246a73 100%);
+    color: #fff;
+    padding: 18px 16px 0;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.14);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+  .brand h1 {
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .brand h1 .zh { color: #f7d996; font-size: 0.92em; }
+  .brand p {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+  .brand p .zh { color: #d8eef4; }
+  .stats-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-pill .zh { color: #ffe7a8; font-weight: 500; }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 0;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.82);
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.08); border-radius: 8px 8px 0 0; }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: #f4c150;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px 8px 0 0;
+  }
+  .tab-btn .zh { color: rgba(255,235,180,0.9); font-size: 0.85em; }
+  main {
+    max-width: 1080px;
+    margin: 20px auto;
+    padding: 0 14px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h3 {
+    color: var(--ink);
+    font-size: 1.05rem;
+    margin: 14px 0 8px;
+  }
+  .badge-sec {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .info-box {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: #faf9f5;
+  }
+  .info-box.islam { background: var(--islam-light); border-color: #b7dfd1; }
+  .info-box.barat { background: var(--barat-light); border-color: #c6d4ef; }
+  .info-box.amber { background: var(--accent-light); border-color: #eed6a1; }
+  .svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 12px 0;
+    text-align: center;
+    background: #fcfbf7;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn.outline { background: #fff; color: var(--primary); }
+  .btn.accent { background: var(--accent); border-color: var(--accent); }
+  .btn.danger { background: var(--danger); border-color: var(--danger); }
+  .btn.ok { background: var(--ok); border-color: var(--ok); }
+  .btn.sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .pill.active .zh { color: #ffe7a8; }
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .tag.rendah { background: var(--ok-light); color: var(--ok); }
+  .tag.sederhana { background: var(--accent-light); color: #8c5a0d; }
+  .tag.tinggi { background: var(--danger-light); color: var(--danger); }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    margin: 8px 0;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #faf9f6;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.94rem;
+    color: var(--ink);
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { border-color: var(--ok); background: var(--ok-light); color: #145a32; font-weight: 600; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #78281f; }
+  .feedback {
+    margin-top: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-light); border: 1px solid #a9dfbf; color: #145a32; }
+  .feedback.bad { background: var(--danger-light); border: 1px solid #f5b7b1; color: #78281f; }
+  .hint-box {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.9rem;
+  }
+  .scheme-box {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-left: 4px solid var(--islam);
+    background: var(--islam-light);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.9rem;
+  }
+  .match-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 6px 0;
+    background: #fcfbf8;
+  }
+  .match-row select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+  .widget-box {
+    border: 2px solid #d5c7a3;
+    background: #fffdf8;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .widget-title {
+    color: #7c5820;
+    font-weight: 700;
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+  }
+  .sort-item {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .city-step-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    margin: 6px 0;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+  .city-step-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+  .city-step-btn.done { border-color: var(--ok); background: var(--ok-light); color: #145a32; font-weight: 600; }
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .badge-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    background: #faf9f6;
+    opacity: 0.58;
+    transition: all 0.2s;
+  }
+  .badge-card.unlocked {
+    opacity: 1;
+    background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(183,121,31,0.16);
+  }
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+  table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+  table.data-tbl th, table.data-tbl td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.data-tbl th {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <h1>Bab 4: Mengenali Tamadun <span class="zh">(认识文明)</span></h1>
+        <p>Sejarah Tingkatan 1 KSSM • Aplikasi Ulang Kaji Interaktif &amp; Teknik Memori <span class="zh">(互动复习与记忆法)</span></p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">🔥 <span id="stat-streak">0</span> <span class="zh">连续天数</span></div>
+        <div class="stat-pill">⭐ Skor: <span id="stat-score">0</span> <span class="zh">分数</span></div>
+      </div>
+    </div>
+    <nav class="tabs" id="main-tabs">
+      <button class="tab-btn active" data-tab="ringkasan">1. Ringkasan &amp; Peta Minda <span class="zh">(总结与记忆法)</span></button>
+      <button class="tab-btn" data-tab="kuiz">2. Mod Kuiz <span class="zh">(测验)</span></button>
+      <button class="tab-btn" data-tab="subjektif">3. Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+      <button class="tab-btn" data-tab="kesilapan">4. Buku Kesilapan <span class="zh">(错题本)</span></button>
+      <button class="tab-btn" data-tab="pelekat">5. Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+      <button class="tab-btn" data-tab="tetapan">6. Tetapan <span class="zh">(设置)</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: RINGKASAN & PETA MINDA -->
+  <section id="tab-ringkasan" class="panel active">
+    <!-- 4.1 -->
+    <div class="card">
+      <h2><span class="badge-sec">4.1</span> Maksud Tamadun <span class="zh">(文明的定义)</span></h2>
+      <p>Pada umumnya, tamadun ditakrifkan sebagai suatu pencapaian tertinggi oleh sesuatu masyarakat dalam pelbagai bidang kehidupan. Gunakan peta etimologi <strong>"4 Bahasa = 1 Makna Besar"</strong> <span class="zh">(四语词源连接法)</span> untuk mengingati asal usul perkataan tamadun:</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 270" width="760" height="270" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hubGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1b4f72"/>
+              <stop offset="100%" stop-color="#246a73"/>
+            </linearGradient>
+          </defs>
+          <line x1="380" y1="135" x2="155" y2="62" stroke="#b7791f" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="380" y1="135" x2="605" y2="62" stroke="#b7791f" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="380" y1="135" x2="155" y2="208" stroke="#1e6b52" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="380" y1="135" x2="605" y2="208" stroke="#1e6b52" stroke-width="3" stroke-dasharray="6,4"/>
+          <!-- Center hub -->
+          <circle cx="380" cy="135" r="58" fill="url(#hubGrad)" stroke="#f4c150" stroke-width="4"/>
+          <text x="380" y="128" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">TAMADUN</text>
+          <text x="380" y="148" text-anchor="middle" fill="#ffe7a8" font-size="13">文明 (4 Bahasa)</text>
+          <text x="380" y="165" text-anchor="middle" fill="#d8eef4" font-size="10">1 Makna Besar</text>
+          <!-- Yunani -->
+          <rect x="20" y="20" width="245" height="84" rx="12" fill="#e8f1f8" stroke="#1b4f72" stroke-width="2"/>
+          <text x="142" y="42" text-anchor="middle" fill="#1b4f72" font-size="13" font-weight="bold">1. Bahasa Yunani (希腊语)</text>
+          <text x="142" y="63" text-anchor="middle" fill="#1f2428" font-size="13" font-weight="bold">"Civitas"</text>
+          <text x="142" y="83" text-anchor="middle" fill="#4a5568" font-size="11.5">Bandar atau kota (城市)</text>
+          <!-- Inggeris -->
+          <rect x="495" y="20" width="245" height="84" rx="12" fill="#eaeff8" stroke="#3b5998" stroke-width="2"/>
+          <text x="617" y="42" text-anchor="middle" fill="#3b5998" font-size="13" font-weight="bold">2. Bahasa Inggeris (英语)</text>
+          <text x="617" y="63" text-anchor="middle" fill="#1f2428" font-size="13" font-weight="bold">"Civilisation"</text>
+          <text x="617" y="81" text-anchor="middle" fill="#4a5568" font-size="10.5">Tahap pembangunan paling maju</text>
+          <text x="617" y="95" text-anchor="middle" fill="#4a5568" font-size="10">(人类与社会发展的最高阶段)</text>
+          <!-- Arab -->
+          <rect x="20" y="166" width="245" height="86" rx="12" fill="#e6f4ef" stroke="#1e6b52" stroke-width="2"/>
+          <text x="142" y="187" text-anchor="middle" fill="#1e6b52" font-size="13" font-weight="bold">3. Bahasa Arab (阿拉伯语)</text>
+          <text x="142" y="206" text-anchor="middle" fill="#1f2428" font-size="12" font-weight="bold">Mudun • Madain • Madana</text>
+          <text x="142" y="224" text-anchor="middle" fill="#4a5568" font-size="10.5">Tinggi budi bahasa &amp; pembukaan bandar</text>
+          <text x="142" y="239" text-anchor="middle" fill="#1e6b52" font-size="10">(高尚品德与开辟城市 • Hadharah / Hadari)</text>
+          <!-- Melayu -->
+          <rect x="495" y="166" width="245" height="86" rx="12" fill="#fdf4e3" stroke="#b7791f" stroke-width="2"/>
+          <text x="617" y="187" text-anchor="middle" fill="#8c5a0d" font-size="13" font-weight="bold">4. Bahasa Melayu (马来语)</text>
+          <text x="617" y="206" text-anchor="middle" fill="#1f2428" font-size="13" font-weight="bold">"Peradaban"</text>
+          <text x="617" y="224" text-anchor="middle" fill="#4a5568" font-size="10.5">Pembangunan lahiriah &amp; rohaniah</text>
+          <text x="617" y="239" text-anchor="middle" fill="#8c5a0d" font-size="10">(物质与精神文明的双重发展)</text>
+        </svg>
+      </div>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Bahasa Yunani <span class="zh">(希腊语)</span>:</strong> Perkataan <em>civitas</em> bermaksud bandar atau kota <span class="zh">(城市)</span>, berkait rapat dengan sistem kerajaan, sains, dan industri.
+        </div>
+        <div class="info-box">
+          <strong>Bahasa Inggeris <span class="zh">(英语)</span>:</strong> <em>Civilisation</em> bermaksud tahap pembangunan manusia dan organisasi yang paling maju <span class="zh">(人类与社会发展的最高阶段)</span>.
+        </div>
+        <div class="info-box islam">
+          <strong>Bahasa Arab <span class="zh">(阿拉伯语)</span>:</strong> <em>Mudun</em>, <em>madain</em>, dan <em>madana</em> bermaksud tinggi budi bahasa dan pembukaan bandar <span class="zh">(高尚品德与开辟城市)</span>. Turut dikaitkan dengan <em>hadharah</em> <span class="zh">(城市文明)</span> dan <em>hadari</em> <span class="zh">(定居/土地/房屋)</span>.
+        </div>
+        <div class="info-box amber">
+          <strong>Bahasa Melayu <span class="zh">(马来语)</span>:</strong> <em>Peradaban</em> merujuk kepada pencapaian kemajuan masyarakat dari aspek lahiriah dan rohaniah <span class="zh">(物质与精神发展)</span> termasuk ilmu, kesenian, kesusasteraan, dan akhlak.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.2 -->
+    <div class="card">
+      <h2><span class="badge-sec">4.2</span> Konsep Tamadun: Islam vs. Barat <span class="zh">(文明的概念：伊斯兰视角 vs 西方视角)</span></h2>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 220" width="760" height="220" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="16" width="340" height="188" rx="14" fill="#e6f4ef" stroke="#1e6b52" stroke-width="2.5"/>
+          <text x="186" y="42" text-anchor="middle" fill="#1e6b52" font-size="15" font-weight="bold">Sudut Pandangan Islam (伊斯兰观点)</text>
+          <rect x="44" y="56" width="132" height="44" rx="8" fill="#1e6b52"/>
+          <text x="110" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">LAHIRIAH (物质)</text>
+          <text x="110" y="92" text-anchor="middle" fill="#d8f3e8" font-size="10">Kota, Ekonomi, Seni</text>
+          <rect x="196" y="56" width="132" height="44" rx="8" fill="#b7791f"/>
+          <text x="262" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">ROHANIAH (精神)</text>
+          <text x="262" y="92" text-anchor="middle" fill="#fff1cc" font-size="10">Akhlak, Agama, Budi</text>
+          <text x="186" y="122" text-anchor="middle" fill="#1f2428" font-size="11.5" font-weight="bold">Berasaskan al-Quran dan hadis</text>
+          <text x="186" y="143" text-anchor="middle" fill="#1e6b52" font-size="11">• Ibn Khaldun: Umran &amp; Hadharah (Muqaddimah)</text>
+          <text x="186" y="162" text-anchor="middle" fill="#1e6b52" font-size="11">• Syed Muhammad Naquib al-Attas:</text>
+          <text x="186" y="178" text-anchor="middle" fill="#4a5568" font-size="10.5">kehalusan tatasusila &amp; kebudayaan yang luhur</text>
+
+          <circle cx="380" cy="110" r="24" fill="#b7791f"/>
+          <text x="380" y="115" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">VS</text>
+
+          <rect x="404" y="16" width="340" height="188" rx="14" fill="#eaeff8" stroke="#3b5998" stroke-width="2.5"/>
+          <text x="574" y="42" text-anchor="middle" fill="#3b5998" font-size="15" font-weight="bold">Sudut Pandangan Barat (西方观点)</text>
+          <rect x="454" y="56" width="240" height="44" rx="8" fill="#3b5998"/>
+          <text x="574" y="76" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">KEBENDAAN / LAHIRIAH (物质建设为主)</text>
+          <text x="574" y="92" text-anchor="middle" fill="#dce6fa" font-size="10">Pembandaran, Penulisan, Undang-undang</text>
+          <text x="574" y="122" text-anchor="middle" fill="#1f2428" font-size="11.5" font-weight="bold">Lebih menekankan kemajuan fizikal</text>
+          <text x="574" y="143" text-anchor="middle" fill="#3b5998" font-size="11">• Arnold J. Toynbee:</text>
+          <text x="574" y="162" text-anchor="middle" fill="#4a5568" font-size="10.5">sistem masyarakat yang memperkasakan politik,</text>
+          <text x="574" y="178" text-anchor="middle" fill="#4a5568" font-size="10.5">ekonomi, sosial, kesenian dan kebudayaan</text>
+        </svg>
+      </div>
+
+      <!-- Widget 1 -->
+      <div class="widget-box">
+        <div class="widget-title">⚖️ Widget Interaktif 1: Timbangan Konsep Tamadun — Islam vs. Barat <span class="zh">(文明理念天平模拟器)</span></div>
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">Pilih kategori yang tepat bagi 12 kata kunci / petikan berikut untuk menyeimbangkan penimbang konsep tamadun.</p>
+        <div class="svg-wrap" style="padding:6px;">
+          <svg id="balance-svg" viewBox="0 0 560 115" width="560" height="115" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="280,105 262,105 271,65 289,65 298,105" fill="#7c5820"/>
+            <g id="balance-beam" transform="rotate(0 280 58)">
+              <rect x="90" y="54" width="380" height="8" rx="4" fill="#1b4f72"/>
+              <circle cx="280" cy="58" r="8" fill="#f4c150" stroke="#7c5820" stroke-width="2"/>
+              <rect x="75" y="62" width="110" height="32" rx="8" fill="#e6f4ef" stroke="#1e6b52" stroke-width="2"/>
+              <text x="130" y="82" text-anchor="middle" fill="#1e6b52" font-size="11.5" font-weight="bold">Islam: <tspan id="bal-islam">0</tspan></text>
+              <rect x="375" y="62" width="110" height="32" rx="8" fill="#eaeff8" stroke="#3b5998" stroke-width="2"/>
+              <text x="430" y="82" text-anchor="middle" fill="#3b5998" font-size="11.5" font-weight="bold">Barat: <tspan id="bal-barat">0</tspan></text>
+            </g>
+            <text x="280" y="24" text-anchor="middle" fill="#5a6470" font-size="11.5" id="bal-status">Etimologi (词源): <tspan id="bal-etim">0</tspan> • Selesai: <tspan id="bal-done">0</tspan>/12</text>
+          </svg>
+        </div>
+        <div id="widget1-list"></div>
+        <div style="margin-top:10px;">
+          <button class="btn sm outline" onclick="initWidget1()">Set Semula Timbangan <span class="zh">(重置天平)</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.3 -->
+    <div class="card">
+      <h2><span class="badge-sec">4.3</span> Ciri-ciri Tamadun Awal Dunia <span class="zh">(世界早期文明的九大特征)</span></h2>
+      <p>Gunakan cerita pembinaan kota <strong>"9 Rukun Kota Tamadun"</strong> <span class="zh">(九大文明支柱故事法)</span> yang dibahagikan kepada 3 kumpulan logik:</p>
+      <div class="grid-3">
+        <div class="info-box">
+          <h3>Kumpulan A: Asas Ekonomi &amp; Bandar <span class="zh">(经济与城市基础)</span></h3>
+          <p><strong>1. Pertanian &amp; Perdagangan <span class="zh">(农业与贸易)</span>:</strong> Sistem pengairan/terusan meningkatkan hasil → lebihan didagangkan (barter &amp; jarak jauh).</p>
+          <p><strong>2. Sistem Pemerintahan <span class="zh">(政府与行政制度)</span>:</strong> Raja/pemimpin dibantu bangsawan &amp; pendeta mengurus undang-undang.</p>
+          <p><strong>3. Pembentukan Bandar <span class="zh">(城市的形成)</span>:</strong> Petempatan kekal berkembang menjadi pusat pentadbiran, ekonomi &amp; agama (Ur, Mohenjo-Daro, Memphis, Anyang).</p>
+        </div>
+        <div class="info-box amber">
+          <h3>Kumpulan B: Masyarakat &amp; Budaya <span class="zh">(社会与文化)</span></h3>
+          <p><strong>4. Pengkhususan Pekerjaan <span class="zh">(职业分工)</span>:</strong> Wujud petani, tukang, pedagang, tentera, artisan &amp; pentadbir.</p>
+          <p><strong>5. Teknologi <span class="zh">(科技发明)</span>:</strong> Penciptaan roda, bajak, kapal layar, sistem pengairan &amp; logam gangsa/besi.</p>
+          <p><strong>6. Organisasi Sosial <span class="zh">(社会阶层结构)</span>:</strong> Susun lapis masyarakat berbentuk piramid berdasarkan pekerjaan, kekayaan &amp; pengaruh.</p>
+        </div>
+        <div class="info-box islam">
+          <h3>Kumpulan C: Ilmu, Kepercayaan &amp; Seni <span class="zh">(宗教、文字与艺术)</span></h3>
+          <p><strong>7. Agama &amp; Kepercayaan <span class="zh">(宗教与信仰)</span>:</strong> Politeisme (banyak tuhan berkaitan kuasa alam); rumah ibadat besar seperti Ziggurat &amp; Piramid.</p>
+          <p><strong>8. Tulisan &amp; Penyimpanan Rekod <span class="zh">(文字与记录保存)</span>:</strong> Kuneiform, hieroglif, piktograf &amp; ideogram untuk merekod cukai, perdagangan &amp; agama.</p>
+          <p><strong>9. Kesenian &amp; Kesusasteraan <span class="zh">(艺术与文学)</span>:</strong> Patung, lukisan dinding, tembikar berukir, puisi &amp; epik.</p>
+        </div>
+      </div>
+
+      <h3>Piramid Organisasi Sosial Tamadun Awal <span class="zh">(早期文明社会阶层金字塔)</span></h3>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 230" width="640" height="230" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="320,16 250,64 390,64" fill="#1b4f72" stroke="#fff" stroke-width="2"/>
+          <text x="320" y="52" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="bold">Raja / Firaun (国王)</text>
+          <polygon points="246,68 394,68 438,114 202,114" fill="#2e86ab" stroke="#fff" stroke-width="2"/>
+          <text x="320" y="96" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Bangsawan / Pendeta / Wazir (贵族与祭司)</text>
+          <polygon points="198,118 442,118 492,166 148,166" fill="#b7791f" stroke="#fff" stroke-width="2"/>
+          <text x="320" y="146" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Rakyat Biasa: Petani, Saudagar &amp; Artisan (平民/农夫/工匠)</text>
+          <polygon points="144,170 496,170 546,216 94,216" fill="#7f8c8d" stroke="#fff" stroke-width="2"/>
+          <text x="320" y="198" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Hamba (奴隶 — Paling Bawah)</text>
+        </svg>
+      </div>
+
+      <!-- Widget 2 -->
+      <div class="widget-box">
+        <div class="widget-title">🏛️ Widget Interaktif 2: Pembina Kota Tamadun Awal <span class="zh">(早期文明城市建造模拟器)</span></div>
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">Klik setiap keputusan untuk membuka kesemua <strong>9 Ciri Tamadun</strong> dan lihat lembah sungai berubah menjadi kota bertembok yang maju!</p>
+        <div class="grid-2" style="align-items:center;">
+          <div class="svg-wrap" style="margin:0;">
+            <svg id="city-svg" viewBox="0 0 380 230" width="380" height="230" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="380" height="230" fill="#e6f2f5"/>
+              <path d="M0,150 Q190,130 380,155 L380,230 L0,230 Z" fill="#cbe5b0"/>
+              <!-- River -->
+              <path d="M0,185 Q120,165 240,192 T380,180 L380,220 Q240,225 120,200 T0,215 Z" fill="#4fa3d1"/>
+              <!-- 1. Pertanian -->
+              <g id="c-layer-1" opacity="0.1">
+                <rect x="20" y="152" width="60" height="18" fill="#8dbb56" stroke="#5b7f2b"/>
+                <line x1="25" y1="158" x2="75" y2="158" stroke="#4f6d24" stroke-width="2"/>
+                <line x1="25" y1="164" x2="75" y2="164" stroke="#4f6d24" stroke-width="2"/>
+              </g>
+              <!-- 3. Bandar walls -->
+              <g id="c-layer-3" opacity="0">
+                <rect x="105" y="118" width="180" height="36" fill="#d9c6a3" stroke="#8a7248" stroke-width="2"/>
+                <rect x="175" y="132" width="40" height="22" fill="#5e4626"/>
+              </g>
+              <!-- 2. Pemerintahan palace -->
+              <g id="c-layer-2" opacity="0">
+                <rect x="130" y="92" width="52" height="30" fill="#c79e61" stroke="#6b4e24"/>
+                <polygon points="126,92 156,74 186,92" fill="#8c5a0d"/>
+              </g>
+              <!-- 7. Agama Ziggurat -->
+              <g id="c-layer-7" opacity="0">
+                <rect x="210" y="96" width="62" height="26" fill="#b78c52" stroke="#6b4e24"/>
+                <rect x="220" y="76" width="42" height="20" fill="#cfa465" stroke="#6b4e24"/>
+                <rect x="230" y="60" width="22" height="16" fill="#e6c486" stroke="#6b4e24"/>
+              </g>
+              <!-- 4. Pengkhususan Pekerjaan / granary -->
+              <g id="c-layer-4" opacity="0">
+                <circle cx="95" cy="145" r="11" fill="#e0b87a" stroke="#7c5820"/>
+                <circle cx="115" cy="145" r="11" fill="#e0b87a" stroke="#7c5820"/>
+              </g>
+              <!-- 5. Teknologi wheel / ship -->
+              <g id="c-layer-5" opacity="0">
+                <polygon points="295,190 340,190 330,202 305,202" fill="#6b4423"/>
+                <polygon points="317,190 317,160 338,180" fill="#fff"/>
+                <circle cx="305" cy="142" r="8" fill="none" stroke="#5e3a16" stroke-width="2.5"/>
+              </g>
+              <!-- 6. Organisasi Sosial -->
+              <g id="c-layer-6" opacity="0">
+                <polygon points="335,62 315,105 355,105" fill="#1b4f72"/>
+                <text x="335" y="118" text-anchor="middle" font-size="9" fill="#1b4f72" font-weight="bold">Piramid Sosial</text>
+              </g>
+              <!-- 8. Tulisan -->
+              <g id="c-layer-8" opacity="0">
+                <rect x="18" y="34" width="68" height="40" rx="4" fill="#e8d5b0" stroke="#7c5820"/>
+                <text x="52" y="51" text-anchor="middle" font-size="11" fill="#4a3210">▼◄▲►</text>
+                <text x="52" y="66" text-anchor="middle" font-size="8.5" fill="#4a3210">Rekod/文字</text>
+              </g>
+              <!-- 9. Kesenian -->
+              <g id="c-layer-9" opacity="0">
+                <rect x="15" y="92" width="42" height="32" rx="3" fill="#fff" stroke="#b7791f" stroke-width="2"/>
+                <circle cx="36" cy="108" r="9" fill="#b7791f"/>
+                <text x="36" y="136" text-anchor="middle" font-size="8.5" fill="#7c5820">Seni/艺术</text>
+              </g>
+              <text x="190" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#1b4f72">Kemajuan Kota: <tspan id="city-count">0</tspan>/9 Ciri</text>
+            </svg>
+          </div>
+          <div id="city-steps" style="max-height:260px;overflow-y:auto;padding-right:4px;"></div>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn sm outline" onclick="resetCity()">Bina Semula Kota <span class="zh">(重建城市)</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-kuiz" class="panel">
+    <div class="card">
+      <h2>Mod Kuiz <span class="zh">(测验 — 40 Soalan OAP &amp; OPB)</span></h2>
+      <div class="pills" id="quiz-filters"></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;">
+        <div id="quiz-progress" style="font-weight:700;color:var(--primary);">Soalan 1 daripada 40</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn sm accent" onclick="startRandom5()">🎲 Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+          <button class="btn sm outline" onclick="resetQuizFilter()">Papar Semua <span class="zh">(显示全部)</span></button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-subjektif" class="panel">
+    <div class="card">
+      <h2>Soalan Subjektif / KBAT <span class="zh">(应用题 — 20 Soalan Berstruktur)</span></h2>
+      <p style="font-size:0.9rem;color:var(--muted);">Mengikut nisbah kesukaran KSSM <strong>5:3:2</strong> (50% Rendah, 30% Sederhana, 20% Tinggi/KBAT). Gunakan pembayang langkah demi langkah sebelum menyemak skema pemarkahan.</p>
+      <div class="pills" id="subj-filters"></div>
+      <div id="subj-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-kesilapan" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2>Buku Kesilapan <span class="zh">(错题本)</span></h2>
+        <button class="btn sm danger" onclick="clearMistakes()">Padam Semua <span class="zh">(清空错题)</span></button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Semua soalan yang dijawab salah direkodkan secara automatik di sini untuk ulang kaji semula.</p>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-pelekat" class="panel">
+    <div class="card">
+      <h2>Pelekat &amp; Pencapaian <span class="zh">(贴纸与成就)</span></h2>
+      <p style="font-size:0.9rem;color:var(--muted);">Kumpul lencana tamadun dengan menyelesaikan kuiz, pembina kota, dan latihan harian.</p>
+      <div class="badge-grid" id="badges-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-tetapan" class="panel">
+    <div class="card">
+      <h2>Tetapan <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div>
+          <strong>Papar Terjemahan 华语 [中文]</strong>
+          <div style="font-size:0.84rem;color:var(--muted);">Tunjukkan atau sembunyikan terjemahan istilah Bahasa Cina.</div>
+        </div>
+        <input type="checkbox" id="opt-zh" checked onchange="toggleZh(this.checked)" style="width:20px;height:20px;cursor:pointer;">
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong>
+          <div style="font-size:0.84rem;color:var(--muted);">Rekod kesilapan secara automatik semasa kuiz.</div>
+        </div>
+        <input type="checkbox" id="opt-auto-err" checked onchange="state.autoErr=this.checked;saveState()" style="width:20px;height:20px;cursor:pointer;">
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Saiz Teks (Biasa / Besar)</strong>
+          <div style="font-size:0.84rem;color:var(--muted);">Sesuaikan saiz tulisan untuk telefon atau iPad.</div>
+        </div>
+        <select id="opt-font" onchange="setFontSize(this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);">
+          <option value="normal">Biasa (标准)</option>
+          <option value="big">Besar (大号)</option>
+        </select>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div>
+          <strong>Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></strong>
+          <div style="font-size:0.84rem;color:var(--muted);">Padam skor, streak, buku kesilapan, dan pelekat.</div>
+        </div>
+        <button class="btn danger sm" onclick="document.getElementById('reset-modal').classList.add('show')">Set Semula</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3 style="color:var(--danger);margin-bottom:8px;">Sahkan Set Semula <span class="zh">(确认重置)</span></h3>
+    <p style="font-size:0.92rem;margin-bottom:16px;">Adakah anda pasti mahu memadam semua skor, <em>streak</em>, rekod kesilapan, dan pencapaian?</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn outline sm" onclick="document.getElementById('reset-modal').classList.remove('show')">Batal</button>
+      <button class="btn danger sm" onclick="resetAllProgress()">Ya, Set Semula</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= STATE =================
+const STORE_KEY = 'sej_t1_bab4_state_v1';
+let state = {
+  score: 0,
+  streak: 1,
+  lastDay: new Date().toDateString(),
+  autoErr: true,
+  showZh: true,
+  bigText: false,
+  answeredQuiz: {},
+  mistakes: [],
+  cityUnlocked: [],
+  w1Solved: 0,
+  subjOpened: 0
+};
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s) state = Object.assign(state, s);
+  } catch (e) {}
+  const today = new Date().toDateString();
+  if (state.lastDay !== today) {
+    state.streak = (state.streak || 0) + 1;
+    state.lastDay = today;
+  }
+  saveState();
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  document.getElementById('stat-score').textContent = state.score;
+  document.getElementById('stat-streak').textContent = state.streak;
+  renderBadges();
+}
+function addScore(pts) {
+  state.score += pts;
+  saveState();
+}
+function addMistake(id, title, correctTxt) {
+  if (!state.autoErr) return;
+  if (!state.mistakes.find(m => m.id === id)) {
+    state.mistakes.unshift({ id, title, correctTxt, time: new Date().toLocaleTimeString() });
+    saveState();
+    renderMistakes();
+  }
+}
+
+// ================= TABS =================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'kesilapan') renderMistakes();
+    if (btn.dataset.tab === 'pelekat') renderBadges();
+  });
+});
+
+// ================= WIDGET 1: TIMBANGAN =================
+const W1_ITEMS = [
+  { t: 'Civitas (bandar/kota 城市)', cat: 'etim', exp: 'Berasal daripada bahasa Yunani yang bermaksud bandar atau kota.' },
+  { t: 'Hadharah (perbandaran 城市文明)', cat: 'etim', exp: 'Istilah bahasa Arab yang merujuk kepada perbandaran dan peradaban.' },
+  { t: 'Mudun, madain & madana', cat: 'etim', exp: 'Bahasa Arab: tinggi budi bahasa dan pembukaan bandar.' },
+  { t: 'Peradaban (物质与精神)', cat: 'etim', exp: 'Istilah bahasa Melayu bagi pembangunan lahiriah dan rohaniah.' },
+  { t: 'Ibn Khaldun (karya Muqaddimah)', cat: 'islam', exp: 'Tokoh Islam yang memperkenalkan konsep Umran dan Hadharah.' },
+  { t: 'Lahiriah & rohaniah berasaskan al-Quran', cat: 'islam', exp: 'Pandangan Islam menggabungkan kemajuan fizikal serta akhlak dan agama.' },
+  { t: 'Syed Muhammad Naquib al-Attas', cat: 'islam', exp: 'Tokoh Islam yang menekankan kehalusan tatasusila dan kebudayaan luhur.' },
+  { t: 'Konsep Umran (繁荣与定居)', cat: 'islam', exp: 'Digunakan oleh Ibn Khaldun untuk menggambarkan kehidupan bandar berakhlak.' },
+  { t: 'Arnold J. Toynbee', cat: 'barat', exp: 'Tokoh Barat yang melihat tamadun sebagai sistem politik, ekonomi, sosial & budaya.' },
+  { t: 'Fokus kebendaan semata-mata', cat: 'barat', exp: 'Pandangan Barat lebih mengaitkan tamadun dengan pembangunan fizikal/kebendaan.' },
+  { t: 'Pembandaran, penulisan & undang-undang', cat: 'barat', exp: 'Ciri pembangunan lahiriah yang ditekankan oleh sarjana Barat.' },
+  { t: 'Civilisation (pembangunan paling maju)', cat: 'etim', exp: 'Istilah bahasa Inggeris untuk tahap pembangunan manusia tertinggi.' }
+];
+let w1Status = {};
+function initWidget1() {
+  w1Status = {};
+  const list = document.getElementById('widget1-list');
+  list.innerHTML = '';
+  W1_ITEMS.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'sort-item';
+    row.innerHTML = `
+      <div style="flex:1;min-width:180px;"><strong>${i+1}.</strong> ${item.t}
+        <div id="w1-exp-${i}" style="font-size:0.82rem;color:var(--muted);margin-top:3px;"></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn sm outline" onclick="checkW1(${i},'islam',this)">Islam</button>
+        <button class="btn sm outline" onclick="checkW1(${i},'barat',this)">Barat</button>
+        <button class="btn sm outline" onclick="checkW1(${i},'etim',this)">Etimologi</button>
+      </div>`;
+    list.appendChild(row);
+  });
+  updateBalance();
+}
+function checkW1(idx, choice, btn) {
+  const item = W1_ITEMS[idx];
+  const expEl = document.getElementById('w1-exp-' + idx);
+  if (choice === item.cat) {
+    w1Status[idx] = item.cat;
+    expEl.style.color = '#1e8449';
+    expEl.textContent = '✅ Tepat! ' + item.exp;
+    btn.classList.remove('outline');
+    btn.classList.add('ok');
+    btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+    state.w1Solved = Object.keys(w1Status).length;
+    addScore(5);
+  } else {
+    expEl.style.color = '#b03a2e';
+    expEl.textContent = '❌ Cuba lagi — semak semula maksud istilah ini.';
+  }
+  updateBalance();
+}
+function updateBalance() {
+  const vals = Object.values(w1Status);
+  const ic = vals.filter(v => v === 'islam').length;
+  const bc = vals.filter(v => v === 'barat').length;
+  const ec = vals.filter(v => v === 'etim').length;
+  document.getElementById('bal-islam').textContent = ic;
+  document.getElementById('bal-barat').textContent = bc;
+  document.getElementById('bal-etim').textContent = ec;
+  document.getElementById('bal-done').textContent = vals.length;
+  const angle = Math.max(-12, Math.min(12, (bc - ic) * 4));
+  document.getElementById('balance-beam').setAttribute('transform', `rotate(${angle} 280 58)`);
+}
+
+// ================= WIDGET 2: CITY BUILDER =================
+const CITY_STEPS = [
+  { id: 1, label: 'Bina terusan pengairan → Pertanian & Perdagangan (农业与贸易)' },
+  { id: 2, label: 'Lantik Raja & gubal undang-undang → Sistem Pemerintahan (政府制度)' },
+  { id: 3, label: 'Satukan kampung jadi kota → Pembentukan Bandar (城市形成)' },
+  { id: 4, label: 'Agih tugas artisan & petani → Pengkhususan Pekerjaan (职业分工)' },
+  { id: 5, label: 'Cipta roda, bajak & kapal layar → Teknologi (科技发明)' },
+  { id: 6, label: 'Susun piramid masyarakat → Organisasi Sosial (社会阶层)' },
+  { id: 7, label: 'Bina Ziggurat / rumah ibadat → Agama & Kepercayaan (宗教信仰)' },
+  { id: 8, label: 'Cipta kuneiform/hieroglif → Tulisan & Penyimpanan Rekod (文字记录)' },
+  { id: 9, label: 'Ukir patung & tulis epik → Kesenian & Kesusasteraan (艺术文学)' }
+];
+function renderCity() {
+  const box = document.getElementById('city-steps');
+  box.innerHTML = '';
+  CITY_STEPS.forEach(s => {
+    const done = state.cityUnlocked.includes(s.id);
+    const layer = document.getElementById('c-layer-' + s.id);
+    if (layer) layer.setAttribute('opacity', done ? '1' : (s.id === 1 ? '0.15' : '0'));
+    const b = document.createElement('button');
+    b.className = 'city-step-btn' + (done ? ' done' : '');
+    b.textContent = (done ? '✅ ' : '⬜ ') + s.id + '. ' + s.label;
+    b.onclick = () => {
+      if (!state.cityUnlocked.includes(s.id)) {
+        state.cityUnlocked.push(s.id);
+        addScore(10);
+        renderCity();
+      }
+    };
+    box.appendChild(b);
+  });
+  document.getElementById('city-count').textContent = state.cityUnlocked.length;
+}
+function resetCity() {
+  state.cityUnlocked = [];
+  saveState();
+  renderCity();
+}
+
+// ================= QUIZ BANK: 40 QUESTIONS (25 OAP + 15 OPB) =================
+const QUIZ_CATS = [
+  { id: 'all', label: 'Semua (40)' },
+  { id: '4.1', label: '4.1 Maksud & Etimologi' },
+  { id: '4.2', label: '4.2 Islam vs. Barat' },
+  { id: '4.3a', label: '4.3a Bandar, Pemerintahan & Ekonomi' },
+  { id: '4.3b', label: '4.3b Sosial, Teknologi & Agama' },
+  { id: '4.3c', label: '4.3c Tulisan & Kesenian' }
+];
+const QUIZ_BANK = [
+  // 4.1 (8 questions: 5 OAP + 3 OPB)
+  { id:'q1', cat:'4.1', type:'mcq', q:'Apakah maksud perkataan "civitas" dalam bahasa Yunani? (希腊语 civitas 的意思是？)', opts:['Bandar atau kota (城市)','Rumah ibadat (庙宇)','Sistem perdagangan (贸易制度)','Ilmu astronomi (天文学)'], ans:0, exp:'Dalam bahasa Yunani, civitas bermaksud bandar atau kota.' },
+  { id:'q2', cat:'4.1', type:'mcq', q:'Dalam bahasa Inggeris, perkataan tamadun diterjemahkan sebagai:', opts:['Urbanisation','Civilisation','Culture','Revolution'], ans:1, exp:'Civilisation merujuk kepada tahap pembangunan manusia dan organisasi yang paling maju.' },
+  { id:'q3', cat:'4.1', type:'mcq', q:'Perkataan Arab "mudun, madain, dan madana" membawa maksud:', opts:['Pertanian tetap dan sistem barter','Tinggi budi bahasa dan pembukaan bandar (高尚品德与开辟城市)','Peperangan menakluk tanah jajahan','Pembinaan piramid dan ziggurat'], ans:1, exp:'Mudun, madain dan madana bermaksud tinggi budi bahasa serta pembukaan bandar.' },
+  { id:'q4', cat:'4.1', type:'mcq', q:'Istilah "hadari" dalam bahasa Arab merujuk kepada:', opts:['Perahu layar purba','Tanah, rumah, dan tempat tinggal tetap (定居)','Tulisan bergambar','Pemimpin agama'], ans:1, exp:'Hadari merujuk kepada tanah/rumah/menetap, manakala hadharah merujuk kepada perbandaran/peradaban.' },
+  { id:'q5', cat:'4.1', type:'mcq', q:'Dalam bahasa Melayu, "peradaban" merangkumi pembangunan:', opts:['Lahiriah sahaja (仅物质)','Rohaniah sahaja (仅精神)','Lahiriah dan rohaniah (物质与精神双重发展)','Ketenteraan semata-mata'], ans:2, exp:'Peradaban dalam bahasa Melayu menekankan pembangunan lahiriah dan rohaniah.' },
+  { id:'q6', cat:'4.1', type:'tf', q:'Perkataan "hadharah" berasal daripada bahasa Yunani. (hadharah 一词源自希腊语。)', ans:false, exp:'Salah. Hadharah berasal daripada bahasa Arab, bukan bahasa Yunani.' },
+  { id:'q7', cat:'4.1', type:'tf', q:'Tamadun dalam bahasa Inggeris meliputi kemajuan sains, industri, kebudayaan dan sistem kerajaan.', ans:true, exp:'Betul. Civilisation ialah tahap pembangunan manusia dan organisasi yang paling maju.' },
+  { id:'q8', cat:'4.1', type:'match', q:'Padankan kata akar berikut dengan bahasa asalnya: (将词根与起源语言配对)', pairs:[{l:'Civitas',opts:['Bahasa Yunani','Bahasa Arab','Bahasa Melayu','Bahasa Inggeris'],a:'Bahasa Yunani'},{l:'Mudun / Madain',opts:['Bahasa Yunani','Bahasa Arab','Bahasa Melayu','Bahasa Inggeris'],a:'Bahasa Arab'},{l:'Civilisation',opts:['Bahasa Yunani','Bahasa Arab','Bahasa Melayu','Bahasa Inggeris'],a:'Bahasa Inggeris'},{l:'Peradaban',opts:['Bahasa Yunani','Bahasa Arab','Bahasa Melayu','Bahasa Inggeris'],a:'Bahasa Melayu'}], exp:'Yunani=civitas, Arab=mudun/madain, Inggeris=civilisation, Melayu=peradaban.' },
+
+  // 4.2 (8 questions: 5 OAP + 3 OPB)
+  { id:'q9', cat:'4.2', type:'mcq', q:'Siapakah tokoh Islam yang menulis karya terkenal "Muqaddimah"?', opts:['Arnold J. Toynbee','Ibn Khaldun','Herodotus','Confucius'], ans:1, exp:'Ibn Khaldun menulis Muqaddimah dan memperkenalkan konsep Umran serta Hadharah.' },
+  { id:'q10', cat:'4.2', type:'mcq', q:'Pandangan Islam tentang tamadun adalah berasaskan:', opts:['Undang-undang Rom','Al-Quran dan hadis (古兰经与圣训)','Falsafah Yunani semata-mata','Sistem barter'], ans:1, exp:'Konsep tamadun Islam berteraskan al-Quran dan hadis.' },
+  { id:'q11', cat:'4.2', type:'mcq', q:'Tokoh Barat yang mendefinisikan tamadun sebagai sistem masyarakat yang memperkasakan politik, ekonomi, sosial, seni & budaya ialah:', opts:['Ibn Khaldun','Syed Muhammad Naquib al-Attas','Arnold J. Toynbee','Hammurabi'], ans:2, exp:'Arnold J. Toynbee merupakan tokoh sejarawan Barat.' },
+  { id:'q12', cat:'4.2', type:'mcq', q:'Menurut Syed Muhammad Naquib al-Attas, tamadun ialah:', opts:['Kemajuan mesin dan senjata','Keadaan kehidupan insan bermasyarakat yang mencapai kehalusan tatasusila dan kebudayaan luhur','Pembinaan bangunan pencakar langit sahaja','Penguasaan laluan perdagangan laut'], ans:1, exp:'Al-Attas menekankan kehalusan tatasusila dan kebudayaan yang luhur.' },
+  { id:'q13', cat:'4.2', type:'mcq', q:'Perbezaan utama konsep tamadun Islam berbanding Barat ialah:', opts:['Islam hanya mementingkan pertanian','Barat hanya mementingkan agama','Islam merangkumi aspek lahiriah dan rohaniah manakala Barat lebih fokus kebendaan','Barat menolak kemajuan bandar'], ans:2, exp:'Islam menyeimbangkan pembangunan lahiriah dan rohaniah; Barat lebih menekankan aspek lahiriah/kebendaan.' },
+  { id:'q14', cat:'4.2', type:'tf', q:'Ibn Khaldun menggunakan istilah "umran" untuk menjelaskan kehidupan bandar yang maju dan berakhlak.', ans:true, exp:'Betul. Umran dan hadharah digunakan oleh Ibn Khaldun dalam Muqaddimah.' },
+  { id:'q15', cat:'4.2', type:'tf', q:'Pandangan Barat menganggap nilai agama dan rohaniah sebagai teras utama pembentukan tamadun.', ans:false, exp:'Salah. Pandangan Barat lebih dikaitkan dengan pembangunan lahiriah atau kebendaan.' },
+  { id:'q16', cat:'4.2', type:'match', q:'Padankan tokoh dengan konsep tamadun yang tepat: (将学者与其文明概念配对)', pairs:[{l:'Ibn Khaldun',opts:['Umran & Hadharah','Kehalusan tatasusila','Sistem politik, ekonomi & sosial'],a:'Umran & Hadharah'},{l:'Syed Muhammad Naquib al-Attas',opts:['Umran & Hadharah','Kehalusan tatasusila','Sistem politik, ekonomi & sosial'],a:'Kehalusan tatasusila'},{l:'Arnold J. Toynbee',opts:['Umran & Hadharah','Kehalusan tatasusila','Sistem politik, ekonomi & sosial'],a:'Sistem politik, ekonomi & sosial'}], exp:'Ibn Khaldun=Umran/Hadharah; Al-Attas=kehalusan tatasusila; Toynbee=politik, ekonomi & sosial.' },
+
+  // 4.3a (8 questions: 5 OAP + 3 OPB)
+  { id:'q17', cat:'4.3a', type:'mcq', q:'Mengapakah tamadun awal dunia berkembang di lembah sungai? (为何早期文明在河谷发展？)', opts:['Tanah subur & bekalan air untuk pertanian','Jauh daripada pedagang','Bebas daripada bencana alam','Kawasan bergunung tinggi'], ans:0, exp:'Lembah sungai menyediakan air dan tanah subur yang sesuai untuk pertanian serta pengangkutan.' },
+  { id:'q18', cat:'4.3a', type:'mcq', q:'Lebihan hasil pertanian pada zaman tamadun awal telah mendorong wujudnya:', opts:['Peperangan saudara','Kegiatan perdagangan (sistem barter & jarak jauh)','Pengasingan bandar','Penghapusan tulisan'], ans:1, exp:'Lebihan makanan membolehkan penduduk berdagang dengan tempat lain.' },
+  { id:'q19', cat:'4.3a', type:'mcq', q:'Siapakah yang biasanya membantu raja dalam sistem pemerintahan tamadun awal?', opts:['Hamba perang','Golongan bangsawan dan pendeta (贵族与祭司)','Pelayar asing','Petani miskin'], ans:1, exp:'Raja dibantu oleh golongan bangsawan dan pendeta untuk mentadbir kota.' },
+  { id:'q20', cat:'4.3a', type:'mcq', q:'Antara berikut, yang manakah contoh bandar tamadun awal dunia?', opts:['Tokyo dan London','Ur, Mohenjo-Daro, Memphis dan Anyang','Putrajaya dan Cyberjaya','Paris dan Berlin'], ans:1, exp:'Ur, Mohenjo-Daro, Memphis dan Anyang ialah kota penting tamadun awal.' },
+  { id:'q21', cat:'4.3a', type:'mcq', q:'Tujuan utama pembinaan terusan dan sistem pengairan ialah untuk:', opts:['Memudahkan perlumbaan perahu','Meningkatkan hasil pertanian (提高农业产量)','Menghalang pedagang masuk','Menyimpan patung agama'], ans:1, exp:'Sistem pengairan membekalkan air ke kawasan tanaman dan meningkatkan hasil pertanian.' },
+  { id:'q22', cat:'4.3a', type:'tf', q:'Bandar tamadun awal berfungsi sebagai pusat pentadbiran, ekonomi, dan keagamaan.', ans:true, exp:'Betul. Petempatan kekal berkembang menjadi pusat pelbagai aktiviti utama.' },
+  { id:'q23', cat:'4.3a', type:'tf', q:'Perdagangan jarak jauh berlaku antara masyarakat Sumer dengan Mohenjo-Daro.', ans:true, exp:'Betul. Pedagang bertukar-tukar barangan dan bahan mentah seperti logam, emas dan besi.' },
+  { id:'q24', cat:'4.3a', type:'tf', q:'Petani dan buruh berada di lapisan paling atas dalam sistem pemerintahan kota awal.', ans:false, exp:'Salah. Raja dan golongan bangsawan/pendeta berada di lapisan pemerintahan tertinggi.' },
+
+  // 4.3b (8 questions: 5 OAP + 3 OPB)
+  { id:'q25', cat:'4.3b', type:'mcq', q:'Apakah kesan utama wujudnya pengkhususan pekerjaan? (职业分工的主要影响是什么？)', opts:['Meningkatkan produktiviti dan kualiti barang','Mengurangkan perdagangan','Menyebabkan kota runtuh','Menghapuskan golongan artisan'], ans:0, exp:'Apabila setiap orang fokus pada satu kemahiran, produktiviti meningkat.' },
+  { id:'q26', cat:'4.3b', type:'mcq', q:'Penciptaan roda pada zaman tamadun awal telah membantu:', opts:['Pengangkutan hasil pertanian dengan kereta kuda/lembu','Membuat tulisan di atas papirus','Membina terusan air','Menentukan tarikh perayaan'], ans:0, exp:'Roda membolehkan penggunaan kereta kuda dan kereta lembu untuk mengangkut hasil.' },
+  { id:'q27', cat:'4.3b', type:'mcq', q:'Logam apakah yang digunakan dalam teknologi tamadun awal untuk membuat peralatan seperti bajak?', opts:['Plastik dan getah','Tembaga, gangsa dan besi','Aluminium dan uranium','Kaca gentian'], ans:1, exp:'Logam tembaga, gangsa dan besi digunakan untuk mencipta peralatan pertanian dan pertukangan.' },
+  { id:'q28', cat:'4.3b', type:'mcq', q:'Apakah maksud kepercayaan "politeisme"? (多神教的意思是？)', opts:['Tidak percaya kepada tuhan','Kepercayaan kepada banyak tuhan (相信多位神明)','Kepercayaan kepada haiwan sahaja','Kepercayaan kepada raja sebagai penulis'], ans:1, exp:'Politeisme ialah kepercayaan kepada banyak tuhan yang dikaitkan dengan kuasa alam.' },
+  { id:'q29', cat:'4.3b', type:'mcq', q:'Binaan rumah ibadat besar seperti Ziggurat dan Piramid membuktikan kemajuan dalam:', opts:['Agama & kepercayaan serta teknologi seni bina','Sistem barter sahaja','Penulisan puisi','Permainan sukan'], ans:0, exp:'Rumah ibadat besar mencerminkan kekuatan agama dan kemahiran teknologi pembinaan.' },
+  { id:'q30', cat:'4.3b', type:'tf', q:'Dalam organisasi sosial tamadun awal, golongan hamba berada di puncak piramid.', ans:false, exp:'Salah. Raja/Firaun berada di puncak piramid, manakala hamba berada di paling bawah.' },
+  { id:'q31', cat:'4.3b', type:'match', q:'Susun 4 lapisan Piramid Organisasi Sosial dari ATAS ke BAWAH: (从上到下排列社会阶层)', pairs:[{l:'Tingkat 1 (Puncak 顶层)',opts:['Raja / Firaun','Bangsawan / Pendeta','Petani / Artisan','Hamba'],a:'Raja / Firaun'},{l:'Tingkat 2',opts:['Raja / Firaun','Bangsawan / Pendeta','Petani / Artisan','Hamba'],a:'Bangsawan / Pendeta'},{l:'Tingkat 3',opts:['Raja / Firaun','Bangsawan / Pendeta','Petani / Artisan','Hamba'],a:'Petani / Artisan'},{l:'Tingkat 4 (Bawah 底层)',opts:['Raja / Firaun','Bangsawan / Pendeta','Petani / Artisan','Hamba'],a:'Hamba'}], exp:'Urutan: Raja/Firaun → Bangsawan/Pendeta → Petani/Artisan → Hamba.' },
+  { id:'q32', cat:'4.3b', type:'tf', q:'Golongan pendeta mengetuai upacara korban di rumah ibadat tamadun awal.', ans:true, exp:'Betul. Pendeta memainkan peranan penting dalam hal keagamaan.' },
+
+  // 4.3c (8 questions: 5 OAP + 3 OPB)
+  { id:'q33', cat:'4.3c', type:'mcq', q:'Apakah fungsi utama penciptaan sistem tulisan dalam tamadun awal? (文字发明的主要作用是？)', opts:['Merekod pentadbiran, cukai, perdagangan dan keagamaan','Menulis mesej telefon','Membuat senjata perang','Melukis peta jalan raya moden'], ans:0, exp:'Tulisan digunakan untuk menyimpan rekod penting kerajaan dan ekonomi.' },
+  { id:'q34', cat:'4.3c', type:'mcq', q:'Tulisan kuneiform dan hieroglif merupakan contoh:', opts:['Alat pertanian','Sistem tulisan awal (早期文字系统)','Sistem pengairan','Pakaian bangsawan'], ans:1, exp:'Kuneiform (Mesopotamia) dan hieroglif (Mesir Purba) ialah sistem tulisan awal.' },
+  { id:'q35', cat:'4.3c', type:'mcq', q:'Apakah yang dihasilkan melalui ciri kesenian dan kesusasteraan tamadun awal?', opts:['Patung, lukisan dinding, tembikar berukir, puisi dan epik','Terusan air dan bajak','Kereta kebal besi','Wang kertas moden'], ans:0, exp:'Kesenian dan kesusasteraan mencerminkan kehalusan budaya masyarakat.' },
+  { id:'q36', cat:'4.3c', type:'mcq', q:'Di Mesir Purba, tulisan hieroglif ditulis di atas bahan menyerupai kertas yang dipanggil:', opts:['Papirus (纸莎草纸)','Plastik','Kain sutera','Kulit besi'], ans:0, exp:'Masyarakat Mesir Purba menghasilkan papirus dan dakwat hitam untuk menulis.' },
+  { id:'q37', cat:'4.3c', type:'mcq', q:'Penghasilan epik dan puisi pada zaman tamadun awal menggambarkan:', opts:['Kehalusan budaya dan pemikiran masyarakat','Kemerosotan ekonomi','Kekurangan makanan','Larangan berdagang'], ans:0, exp:'Kesusasteraan menunjukkan tahap budaya dan intelektual sesuatu tamadun.' },
+  { id:'q38', cat:'4.3c', type:'tf', q:'Piktograf dan ideogram termasuk dalam contoh sistem tulisan awal dunia.', ans:true, exp:'Betul. Piktograf dan ideogram ialah bentuk tulisan awal.' },
+  { id:'q39', cat:'4.3c', type:'tf', q:'Penyimpanan rekod tidak diperlukan dalam pentadbiran bandar yang ramai penduduk.', ans:false, exp:'Salah. Bandar yang besar memerlukan rekod untuk cukai, perdagangan dan pentadbiran.' },
+  { id:'q40', cat:'4.3c', type:'match', q:'Padankan ciri berikut dengan contohnya: (将特征与其例子配对)', pairs:[{l:'Tulisan & Rekod',opts:['Kuneiform & Hieroglif','Ziggurat & Piramid','Roda & Bajak'],a:'Kuneiform & Hieroglif'},{l:'Agama & Kepercayaan',opts:['Kuneiform & Hieroglif','Ziggurat & Piramid','Roda & Bajak'],a:'Ziggurat & Piramid'},{l:'Teknologi',opts:['Kuneiform & Hieroglif','Ziggurat & Piramid','Roda & Bajak'],a:'Roda & Bajak'}], exp:'Tulisan=Kuneiform/Hieroglif; Agama=Ziggurat/Piramid; Teknologi=Roda/Bajak.' }
+];
+
+let activeQuizCat = 'all';
+let activeQuizList = QUIZ_BANK;
+function renderQuizFilters() {
+  const wrap = document.getElementById('quiz-filters');
+  wrap.innerHTML = '';
+  QUIZ_CATS.forEach(c => {
+    const p = document.createElement('button');
+    p.className = 'pill' + (activeQuizCat === c.id ? ' active' : '');
+    p.textContent = c.label;
+    p.onclick = () => {
+      activeQuizCat = c.id;
+      activeQuizList = c.id === 'all' ? QUIZ_BANK : QUIZ_BANK.filter(x => x.cat === c.id);
+      renderQuizFilters();
+      renderQuiz();
+    };
+    wrap.appendChild(p);
+  });
+}
+function startRandom5() {
+  const copy = [...QUIZ_BANK].sort(() => Math.random() - 0.5).slice(0, 5);
+  activeQuizList = copy;
+  activeQuizCat = 'rand';
+  document.getElementById('quiz-progress').textContent = 'Sesi Rawak: 5 Soalan (随机5题)';
+  renderQuiz();
+}
+function resetQuizFilter() {
+  activeQuizCat = 'all';
+  activeQuizList = QUIZ_BANK;
+  renderQuizFilters();
+  renderQuiz();
+}
+function renderQuiz() {
+  const box = document.getElementById('quiz-container');
+  box.innerHTML = '';
+  if (activeQuizCat !== 'rand') {
+    document.getElementById('quiz-progress').textContent = `Menunjukkan ${activeQuizList.length} daripada 40 soalan`;
+  }
+  activeQuizList.forEach((q, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    let inner = `<div class="q-meta"><span class="tag">${q.cat} • ${q.type.toUpperCase()}</span><span>Soalan #${idx+1}</span></div>
+      <div style="font-weight:600;margin-bottom:8px;">${q.q}</div>`;
+    if (q.type === 'mcq') {
+      q.opts.forEach((opt, oi) => {
+        const letter = String.fromCharCode(65 + oi);
+        inner += `<button class="opt-btn" onclick="answerMCQ('${q.id}',${oi},this)"><strong>${letter}.</strong> ${opt}</button>`;
+      });
+    } else if (q.type === 'tf') {
+      inner += `<div style="display:flex;gap:10px;margin-top:8px;">
+        <button class="btn outline sm" onclick="answerTF('${q.id}',true,this)">✅ Betul (正确)</button>
+        <button class="btn outline sm" onclick="answerTF('${q.id}',false,this)">❌ Salah (错误)</button>
+      </div>`;
+    } else if (q.type === 'match') {
+      q.pairs.forEach((p, pi) => {
+        inner += `<div class="match-row"><span><strong>${p.l}</strong></span>
+          <select id="${q.id}-p-${pi}"><option value="">-- Pilih --</option>${p.opts.map(o => `<option value="${o}">${o}</option>`).join('')}</select>
+        </div>`;
+      });
+      inner += `<button class="btn sm" style="margin-top:8px;" onclick="answerMatch('${q.id}')">Semak Padanan (检查配对)</button>`;
+    }
+    inner += `<div class="feedback" id="fb-${q.id}"></div>`;
+    div.innerHTML = inner;
+    box.appendChild(div);
+  });
+}
+function showFb(id, ok, msg) {
+  const el = document.getElementById('fb-' + id);
+  el.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+  el.textContent = (ok ? '✅ Betul! ' : '❌ Kurang tepat. ') + msg;
+}
+function answerMCQ(qid, oi, btn) {
+  const q = QUIZ_BANK.find(x => x.id === qid);
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  if (oi === q.ans) {
+    btn.classList.add('correct');
+    if (!state.answeredQuiz[qid]) { state.answeredQuiz[qid] = true; addScore(10); }
+    showFb(qid, true, q.exp);
+  } else {
+    btn.classList.add('wrong');
+    parent.querySelectorAll('.opt-btn')[q.ans].classList.add('correct');
+    addMistake(qid, q.q, q.opts[q.ans]);
+    showFb(qid, false, 'Jawapan tepat: ' + q.opts[q.ans] + '. ' + q.exp);
+  }
+}
+function answerTF(qid, val, btn) {
+  const q = QUIZ_BANK.find(x => x.id === qid);
+  btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+  if (val === q.ans) {
+    btn.classList.remove('outline'); btn.classList.add('ok');
+    if (!state.answeredQuiz[qid]) { state.answeredQuiz[qid] = true; addScore(10); }
+    showFb(qid, true, q.exp);
+  } else {
+    btn.classList.remove('outline'); btn.classList.add('danger');
+    addMistake(qid, q.q, q.ans ? 'Betul' : 'Salah');
+    showFb(qid, false, q.exp);
+  }
+}
+function answerMatch(qid) {
+  const q = QUIZ_BANK.find(x => x.id === qid);
+  let allOk = true;
+  q.pairs.forEach((p, pi) => {
+    const val = document.getElementById(`${qid}-p-${pi}`).value;
+    if (val !== p.a) allOk = false;
+  });
+  if (allOk) {
+    if (!state.answeredQuiz[qid]) { state.answeredQuiz[qid] = true; addScore(15); }
+    showFb(qid, true, q.exp);
+  } else {
+    addMistake(qid, q.q, q.exp);
+    showFb(qid, false, 'Terdapat padanan yang belum tepat. ' + q.exp);
+  }
+}
+
+// ================= SUBJECTIVE / KBAT (20 QUESTIONS, 5:3:2 RATIO) =================
+const SUBJ_BANK = [
+  // 10 Rendah (50%)
+  { id:'s1', lvl:'Rendah', title:'Etimologi Bahasa Yunani (希腊语词源)', stim:'Istilah tamadun mempunyai pelbagai makna mengikut bahasa.', qs:['(a) Nyatakan maksud "civitas" dalam bahasa Yunani. [1m]','(b) Berikan satu aspek kemajuan dalam "civilisation". [1m]'], hints:['Langkah 1: Ingat peta "4 Bahasa = 1 Makna Besar".','Langkah 2: Yunani merujuk kepada petempatan bandar/kota.'], scheme:'(a) Bandar atau kota [1m]. (b) Sains / industri / sistem kerajaan / kebudayaan [1m].' },
+  { id:'s2', lvl:'Rendah', title:'Istilah Bahasa Arab (阿拉伯语词源)', stim:'Bahasa Arab mempunyai beberapa perkataan yang berkaitan dengan tamadun.', qs:['(a) Senaraikan dua perkataan Arab bagi tamadun. [2m]','(b) Apakah maksud "mudun"? [1m]'], hints:['Langkah 1: Pilih antara mudun, madain, madana, hadharah atau hadari.','Langkah 2: Mudun berkait dengan budi bahasa & kota.'], scheme:'(a) Mudun / madain / madana / hadharah / hadari [2m]. (b) Tinggi budi bahasa dan pembukaan bandar [1m].' },
+  { id:'s3', lvl:'Rendah', title:'Maksud Peradaban (马来语定义)', stim:'Dalam bahasa Melayu, tamadun dikenali sebagai peradaban.', qs:['(a) Nyatakan dua aspek pembangunan dalam peradaban. [2m]'], hints:['Langkah 1: Fikirkan aspek fizikal dan aspek rohani.'], scheme:'(a) Pembangunan lahiriah [1m] dan pembangunan rohaniah [1m].' },
+  { id:'s4', lvl:'Rendah', title:'Tokoh Ibn Khaldun (伊本·赫勒敦)', stim:'Ibn Khaldun menghasilkan karya terkenal Muqaddimah.', qs:['(a) Nyatakan dua istilah yang digunakan oleh Ibn Khaldun. [2m]'], hints:['Langkah 1: Kedua-duanya bermula dengan huruf U dan H.'], scheme:'(a) Umran [1m] dan Hadharah [1m].' },
+  { id:'s5', lvl:'Rendah', title:'Tokoh Arnold J. Toynbee', stim:'Arnold J. Toynbee merupakan sarjana Barat yang terkenal.', qs:['(a) Nyatakan dua bidang yang diperkasakan dalam tamadun menurut beliau. [2m]'], hints:['Langkah 1: Politik, ekonomi, sosial, kesenian dan kebudayaan.'], scheme:'(a) Mana-mana dua: politik / ekonomi / sosial / kesenian / kebudayaan [2m].' },
+  { id:'s6', lvl:'Rendah', title:'Lokasi Tamadun Awal (早期文明位置)', stim:'Tamadun awal dunia seperti Mesopotamia dan Mesir Purba lahir di lembah sungai.', qs:['(a) Nyatakan dua contoh bandar tamadun awal dunia. [2m]'], hints:['Langkah 1: Contohnya Ur, Mohenjo-Daro, Memphis atau Anyang.'], scheme:'(a) Mana-mana dua: Ur / Mohenjo-Daro / Memphis / Anyang [2m].' },
+  { id:'s7', lvl:'Rendah', title:'Pertanian dan Perdagangan', stim:'Pembinaan terusan meningkatkan hasil pertanian tamadun awal.', qs:['(a) Apakah yang dilakukan terhadap lebihan hasil pertanian? [1m]','(b) Nyatakan satu jenis perdagangan awal. [1m]'], hints:['Langkah 1: Lebihan ditukar dengan barang lain.'], scheme:'(a) Didagangkan / ditukar [1m]. (b) Sistem barter / perdagangan tempatan / jarak jauh [1m].' },
+  { id:'s8', lvl:'Rendah', title:'Pengkhususan Pekerjaan (职业分工)', stim:'Pertambahan penduduk mendorong pengkhususan pekerjaan.', qs:['(a) Berikan dua contoh pekerjaan dalam tamadun awal. [2m]'], hints:['Langkah 1: Fikirkan siapa yang membina rumah, berniaga atau menanam.'], scheme:'(a) Mana-mana dua: petani / tukang / pedagang / tentera / artisan / pentadbir [2m].' },
+  { id:'s9', lvl:'Rendah', title:'Teknologi Tamadun Awal', stim:'Masyarakat awal mencipta pelbagai alatan untuk memudahkan kehidupan.', qs:['(a) Nyatakan dua ciptaan teknologi tamadun awal. [2m]'], hints:['Langkah 1: Ingat roda, bajak, kapal layar atau logam.'], scheme:'(a) Mana-mana dua: roda / bajak / kapal layar / sistem pengairan / gangsa & besi [2m].' },
+  { id:'s10', lvl:'Rendah', title:'Tulisan Awal (早期文字)', stim:'Tulisan penting untuk menyimpan rekod kerajaan.', qs:['(a) Namakan dua contoh sistem tulisan awal dunia. [2m]'], hints:['Langkah 1: Satu dari Mesopotamia, satu dari Mesir Purba.'], scheme:'(a) Kuneiform / hieroglif / piktograf / ideogram [2m].' },
+  // 6 Sederhana (30%)
+  { id:'s11', lvl:'Sederhana', title:'Banding Beza Islam vs. Barat', stim:'Konsep tamadun dilihat secara berbeza oleh tokoh Islam dan Barat.', qs:['(a) Jelaskan perbezaan fokus antara sudut pandangan Islam dan Barat. [4m]'], hints:['Langkah 1: Islam = lahiriah + rohaniah (al-Quran & hadis).','Langkah 2: Barat = lebih fokus kebendaan/lahiriah.'], scheme:'Islam merangkumi lahiriah dan rohaniah berasaskan al-Quran/hadis [2m]. Barat lebih menekankan kebendaan seperti pembandaran, penulisan & undang-undang [2m].' },
+  { id:'s12', lvl:'Sederhana', title:'Fungsi Piramid Sosial', stim:'Susun lapis masyarakat tamadun awal berbentuk piramid.', qs:['(a) Terangkan dua lapisan teratas dalam piramid sosial. [2m]','(b) Mengapakah golongan hamba berada di bawah? [2m]'], hints:['Langkah 1: Puncak = Raja/Firaun, kedua = bangsawan/pendeta.','Langkah 2: Hamba terdiri daripada tawanan perang/dijual.'], scheme:'(a) Raja memerintah [1m]; bangsawan/pendeta membantu pentadbiran & agama [1m]. (b) Hamba tidak bebas/terdiri daripada hamba perang atau dijual [2m].' },
+  { id:'s13', lvl:'Sederhana', title:'Peranan Agama & Pendeta', stim:'Pembinaan Ziggurat dan Piramid berkait rapat dengan kepercayaan masyarakat awal.', qs:['(a) Mengapakah masyarakat awal mengamalkan politeisme? [2m]','(b) Jelaskan peranan golongan pendeta. [2m]'], hints:['Langkah 1: Mereka percaya kuasa alam dikawal oleh tuhan.','Langkah 2: Pendeta mengetuai upacara korban.'], scheme:'(a) Mengaitkan kuasa alam (matahari, sungai, hujan) dengan banyak tuhan [2m]. (b) Mengetuai upacara keagamaan/korban dan urusan rumah ibadat [2m].' },
+  { id:'s14', lvl:'Sederhana', title:'Hubungan Pertanian dengan Bandar', stim:'Lebihan pertanian membantu kemunculan bandar besar.', qs:['(a) Jelaskan bagaimana kampung berkembang menjadi bandar. [4m]'], hints:['Langkah 1: Pertanian tetap → penduduk bertambah.','Langkah 2: Kampung disatukan menjadi pusat pentadbiran, ekonomi & agama.'], scheme:'Petempatan kekal berkembang akibat pertanian [1m], penduduk bertambah [1m], wujud pengkhususan kerja & perdagangan [1m], lalu membentuk pusat pentadbiran/ekonomi [1m].' },
+  { id:'s15', lvl:'Sederhana', title:'Kepentingan Penyimpanan Rekod', stim:'Tulisan kuneiform dan hieroglif digunakan oleh golongan penulis.', qs:['(a) Huraikan tiga kepentingan tulisan kepada tamadun awal. [3m]'], hints:['Langkah 1: Kaitkan dengan cukai, perdagangan dan undang-undang/agama.'], scheme:'Merekod pentadbiran/cukai [1m], merekod urusan perdagangan [1m], dan menulis teks agama/undang-undang [1m].' },
+  { id:'s16', lvl:'Sederhana', title:'Nilai Kesenian & Kesusasteraan', stim:'Patung, lukisan dinding dan epik banyak ditemui di tapak tamadun awal.', qs:['(a) Apakah yang dapat kita pelajari daripada tinggalan kesenian tamadun awal? [3m]'], hints:['Langkah 1: Nilai estetika, cara hidup dan tahap budaya.'], scheme:'Menunjukkan kehalusan budaya [1m], kemahiran teknologi/ukiran [1m], dan pemikiran/kepercayaan masyarakat [1m].' },
+  // 4 Tinggi / KBAT (20%)
+  { id:'s17', lvl:'Tinggi', title:'KBAT: Kota Moden Tanpa Nilai Rohaniah', stim:'Sebuah bandar moden mempunyai bangunan pencakar langit yang canggih tetapi masalah rasuah dan jenayah semakin meningkat.', qs:['(a) Berdasarkan pandangan Islam, adakah bandar tersebut dianggap bertamadun sepenuhnya? Berikan alasan anda. [4m]'], hints:['Langkah 1: Ingat definisi Ibn Khaldun dan al-Attas.','Langkah 2: Nyatakan bahawa tamadun memerlukan keseimbangan lahiriah + rohaniah.'], scheme:'Tidak [1m]. Tamadun Islam menuntut keseimbangan pembangunan lahiriah dan rohaniah [1m]. Kemajuan fizikal tanpa akhlak, tatasusila dan keadilan tidak memenuhi konsep tamadun sebenar [2m].' },
+  { id:'s18', lvl:'Tinggi', title:'KBAT: Jika Tiada Sistem Tulisan', stim:'Bayangkan sebuah tamadun awal yang maju dalam pertanian tetapi tidak mempunyai sistem tulisan.', qs:['(a) Ramalkan dua kesan terhadap pentadbiran dan ekonomi tamadun tersebut. [4m]'], hints:['Langkah 1: Bagaimana kerajaan mengira cukai dan menyimpan undang-undang?','Langkah 2: Bagaimana ilmu diwariskan?'], scheme:'Sukar merekod cukai dan urusan perdagangan jarak jauh [2m]. Undang-undang sukar diselaraskan dan ilmu pengetahuan mudah hilang tanpa rekod bertulis [2m].' },
+  { id:'s19', lvl:'Tinggi', title:'KBAT: Inovasi Pengairan Masa Kini', stim:'Tamadun awal mencipta terusan dan kincir angin untuk mengatasi kekurangan air.', qs:['(a) Mengapakah sifat kreatif dan inovatif masyarakat awal wajar dicontohi oleh generasi muda hari ini? [4m]'], hints:['Langkah 1: Kaitkan dengan penyelesaian masalah harian & kelestarian alam.'], scheme:'Membantu menyelesaikan masalah kehidupan seperti banjir/kemarau [2m] serta memacu kemajuan sains, teknologi dan ekonomi negara secara mampan [2m].' },
+  { id:'s20', lvl:'Tinggi', title:'KBAT: Kepentingan Kepimpinan Adil', stim:'Dalam tamadun awal, raja dibantu oleh bangsawan dan pendeta untuk mentadbir kota.', qs:['(a) Nilaikan kepentingan kepimpinan yang adil dalam mengekalkan sesebuah tamadun. [4m]'], hints:['Langkah 1: Fikirkan kestabilan, undang-undang dan kesejahteraan rakyat.'], scheme:'Kepimpinan adil menjamin keamanan dan kestabilan politik [2m], menguatkuasakan undang-undang secara saksama serta meningkatkan kemakmuran ekonomi rakyat [2m].' }
+];
+let activeSubjLvl = 'all';
+function renderSubjFilters() {
+  const wrap = document.getElementById('subj-filters');
+  wrap.innerHTML = '';
+  ['all','Rendah','Sederhana','Tinggi'].forEach(l => {
+    const p = document.createElement('button');
+    p.className = 'pill' + (activeSubjLvl === l ? ' active' : '');
+    p.textContent = l === 'all' ? 'Semua (20)' : l;
+    p.onclick = () => { activeSubjLvl = l; renderSubjFilters(); renderSubj(); };
+    wrap.appendChild(p);
+  });
+}
+function renderSubj() {
+  const box = document.getElementById('subj-container');
+  box.innerHTML = '';
+  const list = activeSubjLvl === 'all' ? SUBJ_BANK : SUBJ_BANK.filter(s => s.lvl === activeSubjLvl);
+  list.forEach((s, idx) => {
+    const lvlCls = s.lvl.toLowerCase();
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-meta">
+        <span class="tag ${lvlCls}">${s.lvl}</span>
+        <span>Soalan KBAT #${idx+1}</span>
+      </div>
+      <div style="font-weight:700;color:var(--primary);margin-bottom:6px;">${s.title}</div>
+      <div class="info-box" style="margin-bottom:8px;font-size:0.9rem;"><em>Rangsangan:</em> ${s.stim}</div>
+      ${s.qs.map(x => `<p style="margin:4px 0;font-weight:600;">${x}</p>`).join('')}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn sm accent" onclick="nextHint('${s.id}', ${s.hints.length})">💡 Tunjuk Pembayang Seterusnya (+1 Langkah) <span id="hcnt-${s.id}">(0/${s.hints.length})</span></button>
+        <button class="btn sm outline" onclick="toggleScheme('${s.id}')">📋 Skema Pemarkahan</button>
+      </div>
+      <div id="hlist-${s.id}"></div>
+      <div class="scheme-box" id="sch-${s.id}" style="display:none;"><strong>Skema Pemarkahan:</strong> ${s.scheme}</div>
+    `;
+    box.appendChild(div);
+  });
+}
+let hintIdxMap = {};
+function nextHint(id, maxLen) {
+  const s = SUBJ_BANK.find(x => x.id === id);
+  const cur = hintIdxMap[id] || 0;
+  if (cur < maxLen) {
+    hintIdxMap[id] = cur + 1;
+    const hlist = document.getElementById('hlist-' + id);
+    const d = document.createElement('div');
+    d.className = 'hint-box';
+    d.textContent = s.hints[cur];
+    hlist.appendChild(d);
+    document.getElementById('hcnt-' + id).textContent = `(${cur+1}/${maxLen})`;
+  }
+}
+function toggleScheme(id) {
+  const el = document.getElementById('sch-' + id);
+  const open = el.style.display === 'none';
+  el.style.display = open ? 'block' : 'none';
+  if (open) { state.subjOpened = (state.subjOpened || 0) + 1; saveState(); }
+}
+
+// ================= MISTAKES =================
+function renderMistakes() {
+  const box = document.getElementById('mistakes-list');
+  if (!state.mistakes.length) {
+    box.innerHTML = '<div class="info-box ok">🎉 Syabas! Tiada kesilapan direkodkan buat masa ini.</div>';
+    return;
+  }
+  box.innerHTML = state.mistakes.map(m => `
+    <div class="q-card" style="padding:12px;">
+      <div style="font-size:0.8rem;color:var(--muted);">${m.id.toUpperCase()} • ${m.time}</div>
+      <div style="font-weight:600;margin:4px 0;">${m.title}</div>
+      <div style="font-size:0.88rem;color:var(--ok);"><strong>Jawapan tepat:</strong> ${m.correctTxt}</div>
+    </div>`).join('');
+}
+function clearMistakes() {
+  state.mistakes = [];
+  saveState();
+  renderMistakes();
+}
+
+// ================= BADGES =================
+const BADGES = [
+  { id:'b1', name:'Arkitek Kota Tamadun', zh:'文明城市建筑师', desc:'Buka kesemua 9 Ciri Tamadun dalam Pembina Kota.', check: () => state.cityUnlocked.length >= 9 },
+  { id:'b2', name:'Cendekiawan Ibn Khaldun', zh:'文明思想家', desc:'Selesaikan sekurang-kurangnya 8 item Timbangan Konsep.', check: () => state.w1Solved >= 8 },
+  { id:'b3', name:'Pakar 9 Ciri Tamadun', zh:'九大特征大师', desc:'Capai skor 100 mata atau lebih.', check: () => state.score >= 100 },
+  { id:'b4', name:'Pejuang KBAT Sejarah', zh:'应用题挑战者', desc:'Semak sekurang-kurangnya 3 Skema Pemarkahan KBAT.', check: () => state.subjOpened >= 3 }
+];
+function renderBadges() {
+  const grid = document.getElementById('badges-grid');
+  grid.innerHTML = BADGES.map(b => {
+    const ok = b.check();
+    return `<div class="badge-card ${ok ? 'unlocked' : ''}">
+      <svg viewBox="0 0 64 64" width="54" height="54" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="28" fill="${ok ? '#f4c150' : '#d5d8dc'}" stroke="${ok ? '#b7791f' : '#99a3a4'}" stroke-width="3"/>
+        <text x="32" y="40" text-anchor="middle" font-size="24">${ok ? '🏆' : '🔒'}</text>
+      </svg>
+      <div style="font-weight:700;margin-top:6px;">${b.name}</div>
+      <div class="zh" style="font-size:0.85rem;">${b.zh}</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">${b.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+// ================= SETTINGS =================
+function toggleZh(show) {
+  state.showZh = show;
+  document.body.classList.toggle('hide-zh', !show);
+  saveState();
+}
+function setFontSize(val) {
+  state.bigText = (val === 'big');
+  document.body.classList.toggle('big-text', state.bigText);
+  saveState();
+}
+function resetAllProgress() {
+  localStorage.removeItem(STORE_KEY);
+  state = { score: 0, streak: 1, lastDay: new Date().toDateString(), autoErr: true, showZh: true, bigText: false, answeredQuiz: {}, mistakes: [], cityUnlocked: [], w1Solved: 0, subjOpened: 0 };
+  document.getElementById('reset-modal').classList.remove('show');
+  saveState();
+  initWidget1();
+  renderCity();
+  renderQuiz();
+  renderMistakes();
+  renderBadges();
+}
+
+// ================= INIT =================
+loadState();
+document.getElementById('opt-zh').checked = state.showZh;
+document.getElementById('opt-auto-err').checked = state.autoErr;
+document.getElementById('opt-font').value = state.bigText ? 'big' : 'normal';
+toggleZh(state.showZh);
+setFontSize(state.bigText ? 'big' : 'normal');
+initWidget1();
+renderCity();
+renderQuizFilters();
+renderQuiz();
+renderSubjFilters();
+renderSubj();
+renderMistakes();
+renderBadges();
+</script>
+</body>
+</html>

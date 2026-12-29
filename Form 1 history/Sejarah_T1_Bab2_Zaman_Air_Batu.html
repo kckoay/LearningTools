@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 2: Zaman Air Batu 冰河时代 • Sejarah Tingkatan 1 KSSM</title>
+<style>
+  :root {
+    --bg: #f0f6fb;
+    --surface: #ffffff;
+    --surface-alt: #e6f0f8;
+    --primary: #0b5c8a;
+    --primary-dark: #073f60;
+    --primary-light: #d6ecfa;
+    --accent: #0f9b8e;
+    --accent-light: #d5f5f1;
+    --warm: #d97706;
+    --warm-light: #fef3c7;
+    --danger: #c0392b;
+    --danger-light: #fde8e8;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --text: #162433;
+    --text-muted: #4b6178;
+    --border: #c9d9e8;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(11, 92, 138, 0.08);
+    --font-size-base: 15px;
+  }
+  body.text-large {
+    --font-size-base: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    padding-bottom: 48px;
+  }
+  .zh { transition: opacity 0.2s; }
+  body.hide-zh .zh { display: none !important; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #073f60 0%, #0b5c8a 55%, #0f9b8e 100%);
+    color: #fff;
+    padding: 18px 16px 0 16px;
+    box-shadow: 0 4px 18px rgba(7, 63, 96, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .title-block h1 {
+    font-size: 1.35em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .title-block p {
+    font-size: 0.85em;
+    opacity: 0.92;
+    margin-top: 2px;
+  }
+  .stats-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.86em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.92);
+    border: none;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 14px;
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.22); }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--primary-dark);
+  }
+
+  /* Main container */
+  main {
+    max-width: 1120px;
+    margin: 20px auto;
+    padding: 0 14px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .section-title {
+    font-size: 1.2em;
+    color: var(--primary-dark);
+    font-weight: 800;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78em;
+    font-weight: 700;
+  }
+  .badge-primary { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-accent { background: var(--accent-light); color: #0b6b62; }
+  .badge-warm { background: var(--warm-light); color: #92400e; }
+  .badge-danger { background: var(--danger-light); color: var(--danger); }
+  .badge-success { background: var(--success-light); color: var(--success); }
+
+  .memory-box {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-left: 5px solid var(--warm);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  .memory-box strong { color: #92400e; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .mini-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .mini-card h4 {
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+    font-size: 1em;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.92em;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f7fbff; }
+
+  /* SVG wrapper */
+  .svg-wrap {
+    background: #f8fcff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Buttons */
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 0.92em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-accent { background: var(--accent); }
+  .btn-accent:hover { background: #0c7d72; }
+  .btn-warm { background: var(--warm); }
+  .btn-warm:hover { background: #b45309; }
+  .btn-danger { background: var(--danger); }
+  .btn-danger:hover { background: #992d22; }
+  .btn-outline {
+    background: #fff;
+    color: var(--primary-dark);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-sm { padding: 6px 11px; font-size: 0.84em; }
+
+  /* Filter Pills */
+  .pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .pill {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.85em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .pill:hover { border-color: var(--primary); color: var(--primary); }
+  .pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Interactive Widgets */
+  .widget-box {
+    background: linear-gradient(180deg, #eff8ff 0%, #e4f3fa 100%);
+    border: 2px solid #8ec5e6;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .widget-header h3 { color: var(--primary-dark); font-size: 1.08em; }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+  input[type="range"] {
+    flex: 1;
+    min-width: 180px;
+    accent-color: var(--primary);
+    height: 8px;
+    cursor: pointer;
+  }
+
+  /* Quiz UI */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+    font-size: 0.95em;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0f8ff;
+  }
+  .option-btn.correct {
+    background: var(--success-light);
+    border-color: var(--success);
+    color: #0d4f26;
+    font-weight: 700;
+  }
+  .option-btn.wrong {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+  .feedback-box {
+    border-radius: 11px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 0.93em;
+  }
+  .feedback-ok { background: var(--success-light); border: 1px solid var(--success); color: #14532d; }
+  .feedback-no { background: var(--danger-light); border: 1px solid var(--danger); color: #7f1d1d; }
+
+  /* OPB Drag/Order/Match */
+  .seq-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .seq-item {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .seq-controls button {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  select.match-select {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    font-size: 0.92em;
+    background: #fff;
+  }
+
+  /* Word Problems */
+  .hint-box {
+    background: #fffbeb;
+    border-left: 4px solid var(--warm);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-top: 8px;
+    font-size: 0.92em;
+  }
+  .scheme-box {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.92em;
+  }
+
+  /* Badges */
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .sticker-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .sticker-card.unlocked {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, #ffffff 0%, #edfaf8 100%);
+  }
+  .sticker-card.locked {
+    opacity: 0.58;
+    filter: grayscale(0.7);
+  }
+
+  /* Toggle Switch */
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 14px;
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider-toggle {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #b8c9d9;
+    border-radius: 999px;
+    transition: .25s;
+  }
+  .slider-toggle:before {
+    content: "";
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: .25s;
+  }
+  input:checked + .slider-toggle { background: var(--accent); }
+  input:checked + .slider-toggle:before { transform: translateX(22px); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 30, 48, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+  }
+  .chain-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .chain-node {
+    background: #fff;
+    border: 1.5px solid var(--primary);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--primary-dark);
+    flex: 1 1 140px;
+    text-align: center;
+  }
+  .chain-arrow {
+    font-size: 1.2em;
+    font-weight: 900;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="title-block">
+        <h1>Bab 2: Zaman Air Batu <span class="zh">冰河时代</span></h1>
+        <p>Sejarah Tingkatan 1 KSSM • Aplikasi Ulang Kaji Interaktif &amp; Teknik Memori <span class="zh">互动复习与记忆法</span></p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">🔥 Streak <span class="zh">连续天数</span>: <span id="stat-streak">1</span></div>
+        <div class="stat-pill">⭐ Skor <span class="zh">分数</span>: <span id="stat-score">0</span></div>
+        <div class="stat-pill">📝 Kesilapan <span class="zh">错题</span>: <span id="stat-mistakes">0</span></div>
+      </div>
+    </div>
+    <nav class="tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="summary">1. Ringkasan &amp; Peta Minda <span class="zh">(总结与记忆法)</span></button>
+      <button class="tab-btn" data-tab="quiz">2. Mod Kuiz <span class="zh">(测验)</span></button>
+      <button class="tab-btn" data-tab="kbat">3. Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+      <button class="tab-btn" data-tab="mistakes">4. Buku Kesilapan <span class="zh">(错题本)</span></button>
+      <button class="tab-btn" data-tab="stickers">5. Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+      <button class="tab-btn" data-tab="settings">6. Tetapan <span class="zh">(设置)</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: RINGKASAN & PETA MINDA -->
+  <section id="tab-summary" class="tab-panel active">
+
+    <!-- 2.1 Dunia Kita -->
+    <div class="card">
+      <h2 class="section-title">2.1 Dunia Kita <span class="zh">我们的地球</span> <span class="badge badge-primary">Asas Pembentukan Bumi</span></h2>
+      <p>Ahli sains menjangkakan usia bumi melebihi <strong>4.6 bilion tahun</strong>. Bidang ilmu yang mengkaji pembentukan bumi ialah <strong>Geologi</strong> <span class="zh">(地质学)</span>, manakala kajian tentang organisma purba dan fosil ialah <strong>Paleontologi</strong> <span class="zh">(古生物学)</span>.</p>
+      <div class="memory-box">
+        <strong>📖 Cerita Penciptaan Bumi <span class="zh">(地球形成故事线)</span>:</strong><br>
+        650 juta tahun dahulu: Bumi berapi/panas &amp; tiada hidupan → 390 juta tahun: Air laut masih tawar, wujud ikan &amp; amfibia → 195 juta tahun: Zaman Jurasik (dinosaur) → 94 juta tahun: Dinosaur pupus, bentuk benua mula kelihatan → 18,000 tahun dahulu: Kuda, badak sumbu, anjing &amp; kucing wujud, paras laut meningkat → Hari ini: <strong>7 Benua</strong> <span class="zh">(七大洲)</span> &amp; <strong>5 Lautan</strong> <span class="zh">(五大洋)</span>!
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 320" width="760" aria-label="Peta Dunia 7 Benua dan 5 Lautan">
+          <rect x="0" y="0" width="760" height="320" rx="12" fill="#d6eefc"/>
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#073f60">Peta 7 Benua (七大洲) &amp; 5 Lautan (五大洋)</text>
+          <!-- Arctic Ocean -->
+          <text x="380" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b5c8a">Lautan Artik (北冰洋)</text>
+          <!-- North America -->
+          <path d="M90,70 L205,65 L235,105 L195,145 L165,165 L145,140 L105,125 Z" fill="#68b684" stroke="#2d6a4f" stroke-width="1.5"/>
+          <text x="155" y="108" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f291e">Amerika Utara</text>
+          <text x="155" y="122" text-anchor="middle" font-size="9.5" fill="#0f291e">(北美洲)</text>
+          <!-- South America -->
+          <path d="M185,172 L235,180 L255,220 L225,270 L200,262 L190,210 Z" fill="#52b788" stroke="#2d6a4f" stroke-width="1.5"/>
+          <text x="218" y="218" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f291e">Amerika</text>
+          <text x="218" y="230" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f291e">Selatan (南美洲)</text>
+          <!-- Europe -->
+          <path d="M345,70 L435,68 L445,110 L395,122 L355,115 Z" fill="#e9c46a" stroke="#9c6644" stroke-width="1.5"/>
+          <text x="395" y="96" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3d2b1f">Eropah (欧洲)</text>
+          <!-- Africa -->
+          <path d="M345,130 L425,132 L455,170 L430,235 L385,245 L355,195 Z" fill="#f4a261" stroke="#9c4514" stroke-width="1.5"/>
+          <text x="398" y="185" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3d1e0a">Afrika (非洲)</text>
+          <!-- Asia -->
+          <path d="M445,66 L615,72 L645,130 L595,168 L530,175 L465,148 L445,112 Z" fill="#e76f51" stroke="#7f2917" stroke-width="1.5"/>
+          <text x="545" y="120" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">Asia (亚洲)</text>
+          <!-- Oceania -->
+          <path d="M585,212 L655,205 L670,242 L615,255 L588,238 Z" fill="#a8dadc" stroke="#1d3557" stroke-width="1.5"/>
+          <text x="628" y="232" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1d3557">Oceania</text>
+          <text x="628" y="244" text-anchor="middle" font-size="9" fill="#1d3557">(大洋洲)</text>
+          <!-- Antarctica -->
+          <path d="M120,295 Q380,275 640,295 L640,312 L120,312 Z" fill="#ffffff" stroke="#90b4ce" stroke-width="1.5"/>
+          <text x="380" y="306" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#073f60">Antartika (南极洲)</text>
+          <!-- Oceans labels -->
+          <text x="62" y="190" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0b5c8a">Lautan Pasifik</text>
+          <text x="62" y="203" text-anchor="middle" font-size="9" fill="#0b5c8a">(太平洋)</text>
+          <text x="705" y="160" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0b5c8a">Lautan</text>
+          <text x="705" y="173" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0b5c8a">Pasifik</text>
+          <text x="292" y="165" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0b5c8a">Lautan Atlantik</text>
+          <text x="292" y="178" text-anchor="middle" font-size="9" fill="#0b5c8a">(大西洋)</text>
+          <text x="515" y="218" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0b5c8a">Lautan Hindi</text>
+          <text x="515" y="231" text-anchor="middle" font-size="9" fill="#0b5c8a">(印度洋)</text>
+          <text x="380" y="272" text-anchor="middle" font-size="10" font-weight="bold" fill="#0b5c8a">Lautan Selatan (南大洋)</text>
+        </svg>
+      </div>
+      <div class="mini-card">
+        <h4>🌱 Kepentingan Memelihara Bumi <span class="zh">(保护地球的重要性)</span></h4>
+        <p>Lautan meliputi <strong>71%</strong> permukaan bumi. Kita mesti bersyukur dengan keunikan bumi dan memelihara alam sekitar supaya pemanasan global tidak mencairkan ais kutub secara mendadak dan menaikkan paras air laut yang boleh mengancam generasi akan datang.</p>
+      </div>
+    </div>
+
+    <!-- 2.2 Zaman Air Batu -->
+    <div class="card">
+      <h2 class="section-title">2.2 Zaman Air Batu <span class="zh">冰河时代</span> <span class="badge badge-accent">Akronim M-P-P-H</span></h2>
+      <p><strong>Zaman Air Batu</strong> ialah garis masa geologi apabila suhu bumi menurun ke tahap membeku dalam tempoh yang lama. Kawasan kutub dan pergunungan dilitupi lapisan ais tebal. Apabila suhu meningkat, berlaku <strong>proses pengglasieran</strong> <span class="zh">(冰川融化作用)</span> iaitu kecairan air batu.</p>
+      <div class="memory-box">
+        <strong>🍌 Akronim Memori 4 Tahap: "M-P-P-H" ("Makan Pisang Pagi Hari") <span class="zh">四个地质时期口诀</span></strong>
+      </div>
+      <div class="grid-4">
+        <div class="mini-card">
+          <h4>1. M — Miosen <span class="zh">(中新世)</span></h4>
+          <p><small>23 juta – 5 juta tahun dahulu</small><br>Gunung-ganang terbentuk secara fizikal; mamalia &amp; hidupan laut berkembang; suhu <strong>panas dan kering</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. P — Pliosen <span class="zh">(上新世)</span></h4>
+          <p><small>5.3 juta – 2.6 juta tahun dahulu</small><br>Penyejukan global; <strong>Grand Canyon</strong> terbentuk; <strong>jambatan darat Panama</strong> menyambung Amerika Utara &amp; Selatan.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. P — Pleistosen <span class="zh">(更新世)</span></h4>
+          <p><small>2.5 juta – 10,000 tahun dahulu</small><br>Glasier utama berlaku <strong>11 kali</strong>; manusia pandai membuat <strong>api</strong>; haiwan berbulu tebal (mamot); manusia ke Australia melalui Pentas Sunda.</p>
+        </div>
+        <div class="mini-card">
+          <h4>4. H — Holosen <span class="zh">(全新世)</span></h4>
+          <p><small>10,000 tahun dahulu – kini</small><br>Suhu meningkat, ais mencair &amp; paras laut naik; pertanian, roda &amp; tulisan kuneiform; <strong>tamadun manusia</strong> berkembang.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box" id="widget-mpph">
+        <div class="widget-header">
+          <h3>🕰️ Widget 1: Mesin Masa Zaman Air Batu "M-P-P-H" <span class="zh">(冰河时期穿越模拟器)</span></h3>
+          <span class="badge badge-primary" id="w1-era-badge">Zaman Pleistosen</span>
+        </div>
+        <div class="slider-row">
+          <strong>Miosen</strong>
+          <input type="range" id="w1-slider" min="0" max="3" step="1" value="2">
+          <strong>Holosen</strong>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <div class="svg-wrap" style="margin:0;">
+            <svg viewBox="0 0 260 220" width="260" id="w1-globe-svg">
+              <defs>
+                <clipPath id="globeClip"><circle cx="130" cy="105" r="78"/></clipPath>
+              </defs>
+              <circle cx="130" cy="105" r="78" fill="#1d7cb8" stroke="#073f60" stroke-width="3"/>
+              <!-- Continents -->
+              <g clip-path="url(#globeClip)">
+                <path d="M75,70 Q110,58 140,80 Q155,105 125,135 Q95,120 75,90 Z" fill="#5aa86e"/>
+                <path d="M150,75 Q185,72 198,110 Q180,145 155,130 Z" fill="#70b376"/>
+                <!-- Polar Ice Caps -->
+                <rect id="w1-ice-north" x="40" y="20" width="180" height="52" fill="#eef9ff" opacity="0.92"/>
+                <rect id="w1-ice-south" x="40" y="145" width="180" height="50" fill="#eef9ff" opacity="0.92"/>
+              </g>
+              <text x="130" y="204" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#073f60" id="w1-temp-label">Suhu: Sangat Sejuk (-8°C)</text>
+              <!-- Sea Level Bar -->
+              <rect x="224" y="32" width="18" height="145" rx="6" fill="#d6ecfa" stroke="#073f60" stroke-width="1.5"/>
+              <rect id="w1-sea-bar" x="225" y="120" width="16" height="56" rx="5" fill="#0b5c8a"/>
+              <text x="233" y="26" text-anchor="middle" font-size="9" font-weight="bold" fill="#073f60">Aras</text>
+              <text x="233" y="190" text-anchor="middle" font-size="9" font-weight="bold" fill="#073f60">Laut</text>
+            </svg>
+          </div>
+          <div>
+            <div class="mini-card" id="w1-info-box" style="background:#fff;"></div>
+            <div style="margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px;">
+              <strong>🎯 Cabaran Padanan Pantas <span class="zh">(快速配对挑战)</span>:</strong>
+              <p id="w1-quiz-q" style="font-size:0.9em; margin:6px 0;"></p>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;" id="w1-quiz-btns">
+                <button class="btn btn-sm btn-outline" onclick="checkW1(0)">Miosen</button>
+                <button class="btn btn-sm btn-outline" onclick="checkW1(1)">Pliosen</button>
+                <button class="btn btn-sm btn-outline" onclick="checkW1(2)">Pleistosen</button>
+                <button class="btn btn-sm btn-outline" onclick="checkW1(3)">Holosen</button>
+              </div>
+              <div id="w1-quiz-fb" style="margin-top:6px; font-size:0.86em; font-weight:700;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.3 Garis Masa Zaman Air Batu -->
+    <div class="card">
+      <h2 class="section-title">2.3 Garis Masa Zaman Air Batu <span class="zh">冰河时代时间轴</span></h2>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 190" width="760" aria-label="Garis Masa Zaman Air Batu">
+          <text x="380" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#073f60">Skala Masa 4 Tahap Zaman Air Batu (M-P-P-H)</text>
+          <!-- Timeline bar -->
+          <rect x="30" y="55" width="320" height="44" rx="8" fill="#f59e0b"/>
+          <text x="190" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Miosen (中新世)</text>
+          <text x="190" y="91" text-anchor="middle" font-size="10.5" fill="#fff">23 juta – 5 juta thn</text>
+
+          <rect x="356" y="55" width="150" height="44" rx="8" fill="#0ea5e9"/>
+          <text x="431" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Pliosen (上新世)</text>
+          <text x="431" y="91" text-anchor="middle" font-size="10.5" fill="#fff">5.3 juta – 2.6 juta thn</text>
+
+          <rect x="512" y="55" width="135" height="44" rx="8" fill="#0b5c8a"/>
+          <text x="579" y="75" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">Pleistosen (更新世)</text>
+          <text x="579" y="91" text-anchor="middle" font-size="10" fill="#fff">2.5 juta – 10,000 thn</text>
+
+          <rect x="653" y="55" width="80" height="44" rx="8" fill="#0f9b8e"/>
+          <text x="693" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Holosen</text>
+          <text x="693" y="91" text-anchor="middle" font-size="9.5" fill="#fff">10,000 – kini</text>
+
+          <!-- Extinct vs Adapted -->
+          <rect x="30" y="118" width="340" height="58" rx="10" fill="#fde8e8" stroke="#c0392b" stroke-width="1.2"/>
+          <text x="200" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">Haiwan Pupus <span class="zh">(已灭绝)</span></text>
+          <text x="200" y="158" text-anchor="middle" font-size="11" fill="#7f1d1d">Mamot (猛犸象) • Sloth (树懒) • Harimau bertaring lengkung</text>
+
+          <rect x="390" y="118" width="343" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+          <text x="561" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Haiwan Beradaptasi &amp; Kekal <span class="zh">(适应并存活至今)</span></text>
+          <text x="561" y="158" text-anchor="middle" font-size="11" fill="#14532d">Kuda (马) • Badak sumbu (犀牛) • Anjing • Kucing • Gajah</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 2.4 Ciri-ciri Zaman Air Batu Akhir -->
+    <div class="card">
+      <h2 class="section-title">2.4 Ciri-ciri Zaman Air Batu Akhir <span class="zh">晚冰期特征</span> <span class="badge badge-warm">Akronim A-T-B-H-S</span></h2>
+      <div class="memory-box">
+        <strong>🔑 Akronim 5 Ciri Utama: "A-T-B-H-S" <span class="zh">(五大特征记忆法)</span></strong> — <strong>A</strong>ras air laut, <strong>T</strong>umbuhan, <strong>B</strong>inatang, <strong>H</strong>idup manusia, <strong>S</strong>uhu.
+      </div>
+      <table>
+        <thead><tr><th>Huruf</th><th>Ciri Utama <span class="zh">(特征)</span></th><th>Penerangan Ringkas <span class="zh">(要点)</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Aras Air Laut <span class="zh">(海平面)</span></td><td>Permukaan air laut membeku menyebabkan paras air laut <strong>rendah</strong>; pulau bersambung dengan tanah besar.</td></tr>
+          <tr><td><strong>T</strong></td><td>Tumbuhan <span class="zh">(植物)</span></td><td>Rumput dan tumbuhan renek yang menjalar tumbuh di kawasan sejuk.</td></tr>
+          <tr><td><strong>B</strong></td><td>Binatang <span class="zh">(动物)</span></td><td>Haiwan berbulu tebal seperti <strong>mamot</strong>, <strong>harimau bertaring lengkung</strong> dan <strong>badak sumbu berbulu</strong> hidup di kawasan sejuk.</td></tr>
+          <tr><td><strong>H</strong></td><td>Hidup Manusia / Fizikal <span class="zh">(人类生活与地形)</span></td><td>Manusia bergerak bebas mencari makanan (memburu binatang); permukaan bumi dilitupi salji &amp; ais di kutub/pergunungan.</td></tr>
+          <tr><td><strong>S</strong></td><td>Suhu <span class="zh">(气温)</span></td><td>Suhu dunia terlalu sejuk, terutamanya di kutub, Eropah dan Amerika Utara.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2.5 Perubahan Zaman Air Batu Akhir -->
+    <div class="card">
+      <h2 class="section-title">2.5 Perubahan Zaman Air Batu Akhir <span class="zh">晚冰期气候变化</span></h2>
+      <p>Punca utama peningkatan suhu bumi ialah <strong>radiasi bumi</strong> <span class="zh">(地球辐射)</span> daripada sinaran matahari.</p>
+      <div class="chain-row">
+        <div class="chain-node">1. Suhu Bumi Meningkat<br><small class="zh">地球升温</small></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node">2. Ais / Glasier Mencair<br><small class="zh">冰川融化</small></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node">3. Paras Air Laut Naik (~100m)<br><small class="zh">海平面上升</small></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node">4. Tasik &amp; Sungai Terbentuk<br><small class="zh">湖泊与河流形成</small></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node">5. Kepupusan Mamot &amp; Migrasi Manusia<br><small class="zh">动物灭绝与人类迁徙</small></div>
+      </div>
+      <p style="font-size:0.93em;">Contoh tasik air tawar akibat kecairan ais: <strong>Great Lakes</strong> (Kanada) dan <strong>Tasik Dayang Bunting</strong> (Malaysia). Manusia mula bergerak keluar dari Afrika ke Eropah dan Asia kerana cuaca tidak lagi terlalu sejuk.</p>
+    </div>
+
+    <!-- 2.6 Kesan di Asia Tenggara -->
+    <div class="card">
+      <h2 class="section-title">2.6 Kesan Perubahan Zaman Air Batu di Asia Tenggara <span class="zh">冰河时代变化对东南亚的影响</span></h2>
+      <p><strong>Kisah Pentas Sunda <span class="zh">(巽他古陆)</span>:</strong> Sebelum ais mencair, Semenanjung Tanah Melayu, Sumatera, Jawa, Borneo, Thailand, Vietnam dan Singapura bersambung sebagai satu daratan besar seluas lebih <strong>3.2 juta km²</strong>! Apabila aras air laut naik <strong>100 hingga 120 meter</strong> (17,000 – 20,000 tahun dahulu), kawasan tanah rendah ditenggelami air membentuk <strong>Selat Melaka</strong>, <strong>Teluk Siam</strong>, <strong>Laut China Selatan</strong> dan <strong>Laut Jawa</strong>.</p>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box" id="widget-sunda">
+        <div class="widget-header">
+          <h3>🗺️ Widget 2: Peta Interaktif Pentas Sunda <span class="zh">(巽他古陆海平面升降模拟器)</span></h3>
+          <span class="badge badge-accent" id="w2-level-badge">Aras Laut: -120 meter (Pleistosen)</span>
+        </div>
+        <div class="slider-row">
+          <strong>-120m (Ais Beku / Pleistosen)</strong>
+          <input type="range" id="w2-slider" min="-120" max="0" step="10" value="-120">
+          <strong>0m (Kini / Holosen)</strong>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <div class="svg-wrap" style="margin:0;">
+            <svg viewBox="0 0 360 240" width="360" id="w2-sunda-svg">
+              <rect x="0" y="0" width="360" height="240" rx="10" fill="#1e81b0"/>
+              <!-- Lowland Pentas Sunda (submerges as sea level rises) -->
+              <path id="w2-shelf" d="M60,30 L170,30 L215,90 L265,120 L255,195 L110,205 L65,140 Z" fill="#c7e2a8" stroke="#6c9a4e" stroke-width="1.5" opacity="0.95"/>
+              <!-- Permanent Highlands -->
+              <path d="M68,42 L135,38 L138,78 L112,115 L98,108 L92,75 Z" fill="#4f8f47"/> <!-- Mainland SEA & Semenanjung -->
+              <path d="M98,118 L122,135 L112,165 L92,155 Z" fill="#4f8f47"/> <!-- Semenanjung -->
+              <path d="M62,120 L92,152 L100,185 L75,178 Z" fill="#4f8f47"/> <!-- Sumatera -->
+              <path d="M115,192 L205,196 L202,208 L118,205 Z" fill="#4f8f47"/> <!-- Jawa -->
+              <path d="M198,108 L268,96 L278,150 L225,165 L202,140 Z" fill="#4f8f47"/> <!-- Borneo -->
+              <!-- Labels -->
+              <text x="108" y="68" font-size="9.5" font-weight="bold" fill="#fff">Tanah Besar</text>
+              <text x="108" y="142" font-size="8.5" font-weight="bold" fill="#fff">Malaysia</text>
+              <text x="77" y="160" font-size="8" font-weight="bold" fill="#fff">Sumatera</text>
+              <text x="158" y="204" font-size="8.5" font-weight="bold" fill="#fff">Jawa</text>
+              <text x="236" y="132" font-size="9" font-weight="bold" fill="#fff">Borneo</text>
+              <!-- Water Labels (appear when submerged) -->
+              <text id="w2-lbl-melaka" x="88" y="130" font-size="8" font-weight="bold" fill="#fff" opacity="0.2">Selat Melaka</text>
+              <text id="w2-lbl-lcs" x="165" y="110" font-size="8.5" font-weight="bold" fill="#fff" opacity="0.2">Laut China Selatan</text>
+              <text id="w2-lbl-jawa" x="162" y="182" font-size="8.5" font-weight="bold" fill="#fff" opacity="0.2">Laut Jawa</text>
+            </svg>
+          </div>
+          <div>
+            <div class="mini-card" id="w2-status-box" style="background:#fff;"></div>
+            <div style="margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px;">
+              <strong>✅ Semak Kefahaman Sebab-Akibat <span class="zh">(因果判断)</span>:</strong>
+              <p style="font-size:0.88em; margin:5px 0;">Mengapakah Selat Melaka dan Laut Jawa terbentuk selepas Zaman Pleistosen?</p>
+              <button class="btn btn-sm btn-outline" onclick="checkW2(true)">Ais mencair &amp; paras air laut naik</button>
+              <button class="btn btn-sm btn-outline" onclick="checkW2(false)">Suhu bumi jatuh mendadak</button>
+              <div id="w2-cp-fb" style="margin-top:6px; font-size:0.86em; font-weight:700;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div class="pill-bar" id="quiz-filters"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-warm" onclick="startRandom5()">🎲 Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+        <button class="btn btn-outline" onclick="setQuizFilter('ALL')">📋 Papar Semua (40)</button>
+      </div>
+      <div class="quiz-progress">
+        <span id="quiz-counter">Soalan 1 daripada 40</span>
+        <span id="quiz-type-badge" class="badge badge-primary">OAP</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+      <div id="quiz-body"></div>
+      <div style="display:flex; justify-content:space-between; margin-top:16px; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" id="btn-quiz-prev" onclick="navQuiz(-1)">⬅ Sebelum</button>
+        <button class="btn" id="btn-quiz-next" onclick="navQuiz(1)">Seterusnya ➡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-kbat" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 class="section-title" style="margin:0;">Soalan Subjektif &amp; KBAT (20 Soalan) <span class="zh">应用题与高阶思维</span></h2>
+        <div class="pill-bar" style="margin:0;" id="kbat-filters">
+          <button class="pill active" onclick="filterKbat('ALL', this)">Semua (20)</button>
+          <button class="pill" onclick="filterKbat('Rendah', this)">Rendah (10)</button>
+          <button class="pill" onclick="filterKbat('Sederhana', this)">Sederhana (6)</button>
+          <button class="pill" onclick="filterKbat('Tinggi', this)">KBAT Tinggi (4)</button>
+        </div>
+      </div>
+      <div id="kbat-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 class="section-title" style="margin:0;">Buku Kesilapan <span class="zh">错题本</span></h2>
+        <button class="btn btn-danger btn-sm" onclick="clearMistakes()">🗑️ Padam Semua <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">Pelekat &amp; Pencapaian <span class="zh">贴纸与成就</span></h2>
+      <p style="margin-bottom:14px; color:var(--text-muted);">Jawab soalan kuiz, lengkapkan cabaran widget, dan kekalkan streak harian untuk membuka semua lencana Zaman Air Batu!</p>
+      <div class="badge-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">Tetapan Aplikasi <span class="zh">设置</span></h2>
+      <div class="setting-row">
+        <div>
+          <strong>Papar Terjemahan 华语 [中文]</strong><br>
+          <small style="color:var(--text-muted);">Tunjukkan atau sembunyikan istilah bantuan dalam bahasa Cina.</small>
+        </div>
+        <label class="switch"><input type="checkbox" id="set-zh" checked onchange="saveSettings()"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong><br>
+          <small style="color:var(--text-muted);">Rekod soalan yang salah secara automatik untuk ulang kaji.</small>
+        </div>
+        <label class="switch"><input type="checkbox" id="set-autosave" checked onchange="saveSettings()"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Saiz Teks Besar <span class="zh">(大号字体)</span></strong><br>
+          <small style="color:var(--text-muted);">Besarkan tulisan supaya lebih selesa dibaca di telefon atau iPad.</small>
+        </div>
+        <label class="switch"><input type="checkbox" id="set-large" onchange="saveSettings()"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></strong><br>
+          <small style="color:var(--text-muted);">Padam skor, streak, buku kesilapan, dan status lencana.</small>
+        </div>
+        <button class="btn btn-danger" onclick="openResetModal()">Set Semula <span class="zh">重置</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Reset Confirmation Modal -->
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-box">
+    <h3 style="color:var(--danger); margin-bottom:8px;">⚠️ Sahkan Set Semula <span class="zh">(确认重置)</span></h3>
+    <p style="font-size:0.93em; margin-bottom:18px;">Adakah anda pasti mahu memadam semua skor, buku kesilapan, dan pencapaian? Tindakan ini tidak boleh dikembalikan.</p>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-outline" onclick="closeResetModal()">Batal</button>
+      <button class="btn btn-danger" onclick="confirmReset()">Ya, Set Semula</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== STATE & STORAGE =====================
+const STORAGE_KEY = 'sejarah_t1_bab2_state_v1';
+let state = {
+  score: 0,
+  streak: 1,
+  answeredCorrect: 0,
+  w1Solved: 0,
+  w2Solved: false,
+  mistakes: [],
+  settings: { showZh: true, autoSaveMistakes: true, largeText: false }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+  applySettings();
+  updateHeaderStats();
+}
+function persistState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeaderStats();
+}
+function updateHeaderStats() {
+  document.getElementById('stat-score').textContent = state.score;
+  document.getElementById('stat-streak').textContent = state.streak;
+  document.getElementById('stat-mistakes').textContent = state.mistakes.length;
+}
+function applySettings() {
+  document.body.classList.toggle('hide-zh', !state.settings.showZh);
+  document.body.classList.toggle('text-large', !!state.settings.largeText);
+  document.getElementById('set-zh').checked = state.settings.showZh;
+  document.getElementById('set-autosave').checked = state.settings.autoSaveMistakes;
+  document.getElementById('set-large').checked = state.settings.largeText;
+}
+function saveSettings() {
+  state.settings.showZh = document.getElementById('set-zh').checked;
+  state.settings.autoSaveMistakes = document.getElementById('set-autosave').checked;
+  state.settings.largeText = document.getElementById('set-large').checked;
+  applySettings();
+  persistState();
+}
+function openResetModal() { document.getElementById('reset-modal').classList.add('open'); }
+function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+function confirmReset() {
+  state = { score: 0, streak: 1, answeredCorrect: 0, w1Solved: 0, w2Solved: false, mistakes: [], settings: { showZh: true, autoSaveMistakes: true, largeText: false } };
+  persistState();
+  applySettings();
+  closeResetModal();
+  renderMistakes();
+  renderStickers();
+}
+
+// ===================== TABS =====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.tab;
+    document.getElementById('tab-' + target).classList.add('active');
+    if (target === 'mistakes') renderMistakes();
+    if (target === 'stickers') renderStickers();
+  });
+});
+
+// ===================== WIDGET 1: MESIN MASA M-P-P-H =====================
+const erasData = [
+  { name: "Zaman Miosen (中新世)", years: "23 juta – 5 juta tahun dahulu", temp: "Suhu: Panas & Kering (+5°C)", iceH: 14, seaH: 118, desc: "Gunung-ganang terbentuk secara fizikal. Mamalia dan hidupan laut berkembang pesat." },
+  { name: "Zaman Pliosen (上新世)", years: "5.3 juta – 2.6 juta tahun dahulu", temp: "Suhu: Penyejukan Global (0°C)", iceH: 34, seaH: 92, desc: "Grand Canyon terbentuk di Colorado. Jambatan darat Panama menyambungkan Amerika Utara dan Selatan." },
+  { name: "Zaman Pleistosen (更新世)", years: "2.5 juta – 10,000 tahun dahulu", temp: "Suhu: Sangat Sejuk (-8°C)", iceH: 56, seaH: 54, desc: "Glasier utama berlaku 11 kali. Manusia membuat api & tiba di Australia melalui Pentas Sunda. Mamot hidup subur." },
+  { name: "Zaman Holosen (全新世)", years: "10,000 tahun dahulu – kini", temp: "Suhu: Meningkat & Sederhana (+2°C)", iceH: 20, seaH: 112, desc: "Ais mencair & paras air laut naik. Manusia mula bertani, mencipta roda, tulisan kuneiform dan membina tamadun." }
+];
+const w1Qs = [
+  { q: "Peristiwa manakah berlaku: Kemunculan Grand Canyon & Jambatan Darat Panama?", ans: 1 },
+  { q: "Bilakah manusia mengetahui cara membuat api dan haiwan mamot hidup?", ans: 2 },
+  { q: "Zaman manakah tamadun manusia, pertanian, roda & tulisan kuneiform bermula?", ans: 3 },
+  { q: "Zaman manakah gunung-ganang terbentuk & suhu dunia panas kering?", ans: 0 }
+];
+let w1Idx = 0;
+
+function updateW1(val) {
+  const e = erasData[val];
+  document.getElementById('w1-era-badge').textContent = e.name;
+  document.getElementById('w1-temp-label').textContent = e.temp;
+  document.getElementById('w1-ice-north').setAttribute('height', e.iceH);
+  document.getElementById('w1-ice-south').setAttribute('y', 190 - e.iceH);
+  document.getElementById('w1-ice-south').setAttribute('height', e.iceH);
+  document.getElementById('w1-sea-bar').setAttribute('y', 176 - e.seaH);
+  document.getElementById('w1-sea-bar').setAttribute('height', e.seaH);
+  document.getElementById('w1-info-box').innerHTML = `<strong>${e.name}</strong><br><small style="color:var(--primary)">${e.years}</small><p style="margin-top:4px;font-size:0.9em;">${e.desc}</p>`;
+}
+document.getElementById('w1-slider').addEventListener('input', ev => updateW1(parseInt(ev.target.value, 10)));
+function renderW1Q() {
+  document.getElementById('w1-quiz-q').textContent = w1Qs[w1Idx].q;
+}
+function checkW1(choice) {
+  const fb = document.getElementById('w1-quiz-fb');
+  if (choice === w1Qs[w1Idx].ans) {
+    fb.style.color = 'var(--success)';
+    fb.textContent = '✓ Betul! +5 mata. 回答正确！';
+    state.score += 5;
+    state.w1Solved++;
+    persistState();
+    w1Idx = (w1Idx + 1) % w1Qs.length;
+    setTimeout(renderW1Q, 700);
+  } else {
+    fb.style.color = 'var(--danger)';
+    fb.textContent = '✗ Cuba lagi! Gunakan peluncur di atas untuk menyemak fakta.';
+  }
+}
+
+// ===================== WIDGET 2: PENTAS SUNDA =====================
+function updateW2(level) {
+  const t = (level + 120) / 120; // 0 = -120m (full land), 1 = 0m (submerged)
+  const shelfOp = (1 - t * 0.92).toFixed(2);
+  document.getElementById('w2-shelf').setAttribute('opacity', shelfOp);
+  const waterOp = (0.2 + t * 0.8).toFixed(2);
+  document.getElementById('w2-lbl-melaka').setAttribute('opacity', waterOp);
+  document.getElementById('w2-lbl-lcs').setAttribute('opacity', waterOp);
+  document.getElementById('w2-lbl-jawa').setAttribute('opacity', waterOp);
+  const era = level <= -60 ? 'Zaman Pleistosen (更新世)' : 'Zaman Holosen (全新世)';
+  document.getElementById('w2-level-badge').textContent = `Aras Laut: ${level} meter (${era})`;
+  const txt = level <= -80
+    ? '<strong>Pentas Sunda Terdedah (陆地相连):</strong> Semenanjung Malaysia, Sumatera, Jawa & Borneo bersatu menjadi daratan luas (>3.2 juta km²). Manusia & haiwan boleh bergerak berjalan kaki!'
+    : level <= -30
+      ? '<strong>Pencairan Ais Bermula (海平面上升中):</strong> Kawasan tanah rendah mula ditenggelami air sungai & laut. Haiwan mula berpindah ke kawasan tanah tinggi.'
+      : '<strong>Pentas Sunda Tenggelam (现代东南亚海域):</strong> Paras laut naik 100–120 meter membentuk Selat Melaka, Teluk Siam, Laut China Selatan dan Laut Jawa.';
+  document.getElementById('w2-status-box').innerHTML = txt;
+}
+document.getElementById('w2-slider').addEventListener('input', ev => updateW2(parseInt(ev.target.value, 10)));
+function checkW2(isCorrect) {
+  const fb = document.getElementById('w2-cp-fb');
+  if (isCorrect) {
+    fb.style.color = 'var(--success)';
+    fb.textContent = '✓ Tepat sekali! Kecairan ais menaikkan paras laut dan menenggelamkan Pentas Sunda. (+10 mata)';
+    if (!state.w2Solved) { state.score += 10; state.w2Solved = true; persistState(); }
+  } else {
+    fb.style.color = 'var(--danger)';
+    fb.textContent = '✗ Kurang tepat. Apabila suhu jatuh, air laut membeku menjadi ais, bukan naik.';
+  }
+}
+
+// ===================== QUIZ DATA: 40 SOALAN (25 OAP + 15 OPB) =====================
+const quizQuestions = [
+  // 2.1 Dunia Kita (OAP 1-5)
+  { id:1, cat:'2.1', type:'OAP', q:'Berapakah jangkaan usia bumi menurut ahli sains? (科学家估计地球的年龄是多少？)', opts:['4.6 juta tahun','460 juta tahun','4.6 bilion tahun','46 bilion tahun'], ans:2, exp:'Ahli sains menjangkakan usia bumi melebihi 4.6 bilion tahun.' },
+  { id:2, cat:'2.1', type:'OAP', q:'Apakah bidang ilmu yang mengkaji pembentukan bumi? (研究地球形成的学科是？)', opts:['Paleontologi','Geologi','Arkeologi','Antropologi'], ans:1, exp:'Geologi berasal daripada perkataan Greek geo (bumi) dan logia (sains).' },
+  { id:3, cat:'2.1', type:'OAP', q:'Lautan meliputi kira-kira berapa peratus daripada bentuk muka bumi? (海洋约占地球表面的百分之多少？)', opts:['29%','50%','71%','85%'], ans:2, exp:'Lautan merupakan kawasan air masin yang meliputi 71% muka bumi.' },
+  { id:4, cat:'2.1', type:'OAP', q:'Yang manakah antara berikut BUKAN sebahagian daripada 5 lautan utama dunia?', opts:['Lautan Pasifik','Lautan Atlantik','Laut China Selatan','Lautan Artik'], ans:2, exp:'5 lautan dunia ialah Pasifik, Atlantik, Hindi, Selatan dan Artik.' },
+  { id:5, cat:'2.1', type:'OAP', q:'Apakah kepentingan utama memelihara alam sekitar seperti yang ditekankan dalam Bab 2?', opts:['Menambah keluasan gurun','Mengelakkan pencairan ais kutub & kenaikan paras laut','Mengurangkan jumlah benua','Membentuk lebih banyak gunung berapi'], ans:1, exp:'Pemanasan global mencairkan ais kutub dan menaikkan paras air laut.' },
+  // 2.2 & 2.3 Tahap & Garis Masa (OAP 6-12)
+  { id:6, cat:'2.2', type:'OAP', q:'Proses kecairan air batu akibat peningkatan suhu bumi dikenali sebagai... (冰川融化过程称为？)', opts:['Pemendapan','Pengglasieran','Penyejatan','Pemeluwapan'], ans:1, exp:'Pengglasieran merujuk proses kecairan air batu pada akhir Zaman Air Batu.' },
+  { id:7, cat:'2.2', type:'OAP', q:'Susunan 4 tahap Zaman Air Batu yang betul (M-P-P-H) ialah:', opts:['Pliosen → Miosen → Holosen → Pleistosen','Miosen → Pliosen → Pleistosen → Holosen','Holosen → Pleistosen → Pliosen → Miosen','Miosen → Pleistosen → Pliosen → Holosen'], ans:1, exp:'Urutan kronologi yang betul ialah Miosen, Pliosen, Pleistosen dan Holosen.' },
+  { id:8, cat:'2.2', type:'OAP', q:'Dataran tinggi Grand Canyon di Amerika Syarikat dan jambatan darat Panama terbentuk pada zaman... (大峡谷与巴拿马地峡形成于？)', opts:['Miosen','Pliosen','Pleistosen','Holosen'], ans:1, exp:'Pada Zaman Pliosen (5.3–2.6 juta tahun), penyejukan global membentuk Grand Canyon dan jambatan darat Panama.' },
+  { id:9, cat:'2.2', type:'OAP', q:'Berapa kalikah glasier utama berlaku pada Zaman Pleistosen?', opts:['3 kali','5 kali','11 kali','20 kali'], ans:2, exp:'Semasa Zaman Pleistosen, glasier utama berlaku sebanyak 11 kali.' },
+  { id:10, cat:'2.2', type:'OAP', q:'Pada zaman manakah manusia mula mengetahui cara membuat api dan sampai ke Australia melalui Pentas Sunda?', opts:['Miosen','Pliosen','Pleistosen','Jurasik'], ans:2, exp:'Manusia membuat api dan berhijrah ke Australia sekitar 50,000 tahun dahulu pada Zaman Pleistosen.' },
+  { id:11, cat:'2.2', type:'OAP', q:'Roda dan tulisan kuneiform dicipta kira-kira 5,500 tahun dahulu pada zaman... (轮子与楔形文字发明于？)', opts:['Miosen','Pliosen','Pleistosen','Holosen'], ans:3, exp:'Zaman Holosen menyaksikan kemajuan pertanian, penciptaan roda, tulisan kuneiform dan tamadun manusia.' },
+  { id:12, cat:'2.2', type:'OAP', q:'Siapakah sarjana Serbia yang mengemukakan teori pusingan bumi mengelilingi matahari mempengaruhi Zaman Air Batu?', opts:['Herodotus','Milutin Milankovitch','E.H. Carr','Ibn Khaldun'], ans:1, exp:'Teori Milankovitch menyatakan pusingan orbit bumi mengelilingi matahari menyebabkan perubahan suhu Zaman Air Batu.' },
+  // 2.4 Ciri Zaman Air Batu Akhir (OAP 13-16)
+  { id:13, cat:'2.4', type:'OAP', q:'Mengapakah paras air laut dunia menjadi rendah semasa Zaman Air Batu?', opts:['Air laut tersejat ke angkasa','Air laut membeku menjadi lapisan ais tebal','Tiada sungai mengalir ke laut','Hujan tidak turun berjuta tahun'], ans:1, exp:'Suhu bumi yang membeku menyebabkan air laut menjadi glasier dan ais tebal, lalu paras air laut menjadi rendah.' },
+  { id:14, cat:'2.4', type:'OAP', q:'Antara haiwan berikut, yang manakah mempunyai bulu tebal untuk menyesuaikan diri dengan Zaman Air Batu?', opts:['Buaya & ular sawa','Mamot & harimau bertaring lengkung','Unta & kanggaru','Ikan lumba-lumba & penyu'], ans:1, exp:'Mamot, harimau bertaring lengkung dan badak sumbu berbulu hidup pada cuaca sejuk Zaman Pleistosen.' },
+  { id:15, cat:'2.4', type:'OAP', q:'Apakah jenis tumbuh-tumbuhan utama yang hidup di kawasan sejuk pada Zaman Air Batu Akhir?', opts:['Pokok kelapa & bakau','Rumput & tumbuhan renek menjalar','Hutan hujan tropika tebal','Kaktus padang pasir'], ans:1, exp:'Kawasan sejuk hanya menyokong pertumbuhan rumput dan tumbuhan renek yang menjalar.' },
+  { id:16, cat:'2.4', type:'OAP', q:'Bagaimanakah cara hidup manusia pada Zaman Air Batu Akhir (sebelum Holosen)?', opts:['Menetap di bandar moden','Bergerak bebas memburu binatang mencari makanan','Membina kilang perindustrian','Menjalankan perdagangan antarabangsa'], ans:1, exp:'Manusia bergerak bebas memburu binatang untuk mendapatkan makanan.' },
+  // 2.5 Perubahan Suhu & Kesan (OAP 17-20)
+  { id:17, cat:'2.5', type:'OAP', q:'Apakah penyebab utama peningkatan suhu bumi pada akhir Zaman Air Batu?', opts:['Radiasi bumi daripada sinaran matahari','Pembinaan empangan','Aktiviti pelancongan','Kepupusan dinosaur'], ans:0, exp:'Radiasi bumi daripada pancaran matahari menyebabkan suhu meningkat dari terlalu sejuk kepada sederhana.' },
+  { id:18, cat:'2.5', type:'OAP', q:'Apakah kesan kecairan air batu terhadap bentuk muka bumi di Kanada dan Malaysia?', opts:['Terbentuk padang pasir Sahara','Terbentuk tasik air tawar seperti Great Lakes & Tasik Dayang Bunting','Gunung berapi meletus serentak','Semua pulau bersambung semula'], ans:1, exp:'Kecairan air batu membentuk tasik air tawar seperti Great Lakes di Kanada dan Tasik Dayang Bunting di Malaysia.' },
+  { id:19, cat:'2.5', type:'OAP', q:'Apakah yang berlaku kepada haiwan zaman Pleistosen seperti mamot dan sloth apabila suhu bumi meningkat?', opts:['Berubah menjadi ikan','Mengalami kepupusan','Berhijrah ke Kutub Selatan','Membina sarang di pokok'], ans:1, exp:'Perubahan iklim panas menyebabkan kepupusan haiwan berbulu tebal seperti mamot, sloth dan harimau bertaring.' },
+  { id:20, cat:'2.5', type:'OAP', q:'Mengapakah manusia berhijrah keluar dari benua Afrika ke Eropah dan Asia pada Zaman Holosen?', opts:['Mencari emas di lautan','Suhu di Eropah & Asia tidak lagi terlalu sejuk','Benua Afrika tenggelam','Ingin membina terusan'], ans:1, exp:'Suhu yang lebih sederhana di Eropah dan Asia membolehkan manusia hidup dan menetap di sana.' },
+  // 2.6 Pentas Sunda (OAP 21-25)
+  { id:21, cat:'2.6', type:'OAP', q:'Berapakah anggaran keluasan daratan Pentas Sunda pada Zaman Pleistosen? (巽他古陆面积约？)', opts:['320,000 km²','1.2 juta km²','Melebihi 3.2 juta km²','10 juta km²'], ans:2, exp:'Pentas Sunda mempunyai keluasan melebihi 3.2 juta kilometer persegi.' },
+  { id:22, cat:'2.6', type:'OAP', q:'Berapa meterkah kenaikan paras air laut yang berlaku di Pentas Sunda sejak 17,000 – 20,000 tahun dahulu?', opts:['10 hingga 20 meter','30 hingga 50 meter','100 hingga 120 meter','500 hingga 600 meter'], ans:2, exp:'Paras air laut naik antara 100 hingga 120 meter akibat kecairan ais.' },
+  { id:23, cat:'2.6', type:'OAP', q:'Manakah antara berikut kawasan perairan yang terbentuk akibat tenggelamnya tanah rendah Pentas Sunda?', opts:['Laut Merah & Laut Hitam','Selat Melaka, Teluk Siam & Laut Jawa','Lautan Artik & Atlantik','Tasik Victoria'], ans:1, exp:'Aliran Sungai Sunda Utara dan kenaikan air laut membentuk Selat Melaka, Teluk Siam dan Laut Jawa.' },
+  { id:24, cat:'2.6', type:'OAP', q:'Kepulauan manakah yang asalnya berada di atas daratan Pentas Sunda?', opts:['Sumatera, Jawa dan Borneo','Jepun dan Taiwan','New Zealand dan Fiji','Madagascar dan Sri Lanka'], ans:0, exp:'Kepulauan Sumatera, Jawa dan Borneo asalnya bersambung di atas Pentas Sunda.' },
+  { id:25, cat:'2.6', type:'OAP', q:'Apakah kesan kenaikan paras air laut Pentas Sunda terhadap pergerakan manusia dan haiwan?', opts:['Semua haiwan berpindah ke dasar laut','Manusia & haiwan bergerak ke kawasan tanah tinggi yang lebih selamat','Tiada manusia tinggal di Asia Tenggara','Pulau Borneo berpindah ke Eropah'], ans:1, exp:'Tanah rendah tenggelam, lalu manusia dan haiwan bergerak ke tanah tinggi dan tersebar di Asia Tenggara.' },
+
+  // 15 OPB (Questions 26-40)
+  { id:26, cat:'2.2', type:'OPB', format:'SEQ', q:'Susun 4 tahap Zaman Air Batu mengikut urutan kronologi yang betul (paling awal → paling terkini).', items:['Zaman Pleistosen','Zaman Holosen','Zaman Miosen','Zaman Pliosen'], correctOrder:[2,3,0,1], exp:'Urutan yang betul: Miosen → Pliosen → Pleistosen → Holosen (M-P-P-H).' },
+  { id:27, cat:'2.1', type:'OPB', format:'TF', q:'Betul atau Salah: Paleontologi ialah bidang ilmu yang mengkaji organisma purba dan fosil.', ans:true, exp:'Betul! Paleontologi mengkaji sisa atau fosil hidupan purbakala.' },
+  { id:28, cat:'2.1', type:'OPB', format:'TF', q:'Betul atau Salah: Benua meliputi 71% daripada permukaan bumi manakala lautan meliputi 29%.', ans:false, exp:'Salah! Lautan meliputi 71% permukaan bumi, bukannya benua.' },
+  { id:29, cat:'2.4', type:'OPB', format:'MATCH', q:'Padankan ciri Zaman Air Batu Akhir (A-T-B-H-S) dengan huraian yang tepat:', pairs:[['Aras Air Laut','Rendah kerana air membeku'],['Tumbuhan','Rumput dan tumbuhan renek'],['Binatang','Mamot dan harimau bertaring lengkung'],['Suhu','Terlalu sejuk di kutub & pergunungan']], exp:'Semua ciri ini mencirikan suasana dingin Zaman Air Batu Akhir.' },
+  { id:30, cat:'2.3', type:'OPB', format:'MATCH', q:'Padankan haiwan berikut dengan statusnya (Pupus vs. Kekal hingga kini):', pairs:[['Mamot (Woolly Mammoth)','Pupus'],['Harimau bertaring lengkung','Pupus'],['Kuda','Kekal hingga kini'],['Badak sumbu moden','Kekal hingga kini']], exp:'Mamot dan harimau bertaring pupus, manakala kuda dan badak sumbu terus hidup.' },
+  { id:31, cat:'2.5', type:'OPB', format:'SEQ', q:'Susun rantaian sebab-akibat perubahan Zaman Air Batu Akhir dengan betul:', items:['Paras air laut meningkat','Suhu bumi meningkat (radiasi bumi)','Kepupusan haiwan zaman Pleistosen','Pencairan ais / glasier'], correctOrder:[1,3,0,2], exp:'Suhu meningkat → ais mencair → paras air laut naik → kepupusan haiwan Pleistosen.' },
+  { id:32, cat:'2.2', type:'OPB', format:'TF', q:'Betul atau Salah: Semasa Zaman Miosen, suhu dunia adalah sangat sejuk dan dilitupi ais sepenuhnya.', ans:false, exp:'Salah! Suhu dunia pada Zaman Miosen adalah panas dan kering.' },
+  { id:33, cat:'2.6', type:'OPB', format:'TF', q:'Betul atau Salah: Sebelum ais mencair, manusia boleh berjalan kaki dari Semenanjung Tanah Melayu ke Pulau Borneo melalui Pentas Sunda.', ans:true, exp:'Betul! Paras air laut yang rendah menyatukan tanah pamah tersebut.' },
+  { id:34, cat:'2.6', type:'OPB', format:'MATCH', q:'Padankan istilah berkaitan Asia Tenggara dengan keterangannya:', pairs:[['Pentas Sunda','Daratan luas >3.2 juta km²'],['Sungai Sunda Utara','Sungai terbesar yang menenggelamkan pantai'],['100 – 120 meter','Kadar kenaikan paras air laut'],['Selat Melaka','Perairan terbentuk selepas ais mencair']], exp:'Inilah kesan fizikal utama di Asia Tenggara selepas Zaman Holosen bermula.' },
+  { id:35, cat:'2.5', type:'OPB', format:'TF', q:'Betul atau Salah: Tasik Dayang Bunting di Malaysia terbentuk akibat kecairan air batu pada akhir Zaman Air Batu.', ans:true, exp:'Betul! Tasik Dayang Bunting dan Great Lakes di Kanada terbentuk akibat kecairan glasier.' },
+  { id:36, cat:'2.4', type:'OPB', format:'TF', q:'Betul atau Salah: Aktiviti pembakaran terbuka dan penebangan pokok membantu menurunkan suhu dunia.', ans:false, exp:'Salah! Aktiviti tersebut meningkatkan suhu dunia (pemanasan global).' },
+  { id:37, cat:'2.2', type:'OPB', format:'MATCH', q:'Padankan setiap zaman dengan peristiwa penting utamanya:', pairs:[['Miosen','Gunung-ganang terbentuk secara fizikal'],['Pliosen','Jambatan darat Panama terbentuk'],['Pleistosen','Glasier utama berlaku 11 kali'],['Holosen','Pertanian & tamadun manusia bermula']], exp:'Ingat akronim M-P-P-H untuk mengingati peristiwa utama setiap zaman.' },
+  { id:38, cat:'2.1', type:'OPB', format:'TF', q:'Betul atau Salah: Zaman Jurasik merupakan zaman hidupan utama ialah dinosaur.', ans:true, exp:'Betul! Berlaku sekitar 195 juta tahun dahulu.' },
+  { id:39, cat:'2.3', type:'OPB', format:'TF', q:'Betul atau Salah: Sloth (树懒 purba) yang bersaiz besar masih hidup sama seperti pada Zaman Pleistosen.', ans:false, exp:'Salah! Sloth gergasi Zaman Air Batu telah mengalami kepupusan.' },
+  { id:40, cat:'2.6', type:'OPB', format:'TF', q:'Betul atau Salah: Kenaikan paras air laut menenggelamkan kawasan tanah tinggi di Asia Tenggara.', ans:false, exp:'Salah! Kenaikan paras air laut menenggelamkan kawasan tanah rendah.' }
+];
+
+let activeQuizList = [...quizQuestions];
+let quizPos = 0;
+
+function renderQuizFilters() {
+  const cats = [
+    ['ALL', 'Semua (40)'],
+    ['2.1', '2.1 Dunia Kita'],
+    ['2.2', '2.2 & 2.3 Tahap & Garis Masa M-P-P-H'],
+    ['2.4', '2.4 Ciri Zaman Air Batu Akhir'],
+    ['2.5', '2.5 Perubahan Suhu & Kesan'],
+    ['2.6', '2.6 Pentas Sunda & Asia Tenggara']
+  ];
+  document.getElementById('quiz-filters').innerHTML = cats.map(([k, lbl]) =>
+    `<button class="pill ${k==='ALL'?'active':''}" data-cat="${k}" onclick="setQuizFilter('${k}')">${lbl}</button>`
+  ).join('');
+}
+function setQuizFilter(cat) {
+  document.querySelectorAll('#quiz-filters .pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+  activeQuizList = cat === 'ALL' ? [...quizQuestions] : quizQuestions.filter(q => q.cat === cat || (cat === '2.2' && q.cat === '2.3'));
+  quizPos = 0;
+  renderCurrentQuiz();
+}
+function startRandom5() {
+  const copy = [...quizQuestions].sort(() => Math.random() - 0.5).slice(0, 5);
+  activeQuizList = copy;
+  quizPos = 0;
+  renderCurrentQuiz();
+}
+function navQuiz(dir) {
+  const next = quizPos + dir;
+  if (next >= 0 && next < activeQuizList.length) { quizPos = next; renderCurrentQuiz(); }
+}
+
+function recordResult(q, isCorrect, userAnsText) {
+  if (isCorrect) {
+    state.score += 10;
+    state.answeredCorrect++;
+  } else if (state.settings.autoSaveMistakes) {
+    if (!state.mistakes.find(m => m.id === q.id)) {
+      state.mistakes.push({ id: q.id, q: q.q, exp: q.exp, userAns: userAnsText || 'Jawapan kurang tepat' });
+    }
+  }
+  persistState();
+}
+
+function renderCurrentQuiz() {
+  const q = activeQuizList[quizPos];
+  document.getElementById('quiz-counter').textContent = `Soalan ${quizPos + 1} daripada ${activeQuizList.length}`;
+  document.getElementById('quiz-type-badge').textContent = q.type === 'OAP' ? 'OAP (Aneka Pilihan)' : `OPB (${q.format})`;
+  document.getElementById('quiz-progress-fill').style.width = `${((quizPos + 1) / activeQuizList.length) * 100}%`;
+  document.getElementById('btn-quiz-prev').disabled = quizPos === 0;
+  document.getElementById('btn-quiz-next').disabled = quizPos === activeQuizList.length - 1;
+
+  const body = document.getElementById('quiz-body');
+  if (q.type === 'OAP') {
+    const letters = ['A','B','C','D'];
+    body.innerHTML = `<p style="font-weight:700; font-size:1.05em; margin-bottom:12px;">${q.id}. ${q.q}</p>` +
+      q.opts.map((o, i) => `<button class="option-btn" onclick="gradeOAP(${i}, this)"><strong>${letters[i]}.</strong> ${o}</button>`).join('') +
+      `<div id="q-fb"></div>`;
+  } else if (q.format === 'TF') {
+    body.innerHTML = `<p style="font-weight:700; font-size:1.05em; margin-bottom:12px;">${q.id}. ${q.q}</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="gradeTF(true)">✓ Betul (正确)</button>
+        <button class="btn btn-outline" onclick="gradeTF(false)">✗ Salah (错误)</button>
+      </div><div id="q-fb"></div>`;
+  } else if (q.format === 'SEQ') {
+    window._seqOrder = q.items.map((_, i) => i);
+    renderSeqUI(q);
+  } else if (q.format === 'MATCH') {
+    const rights = q.pairs.map(p => p[1]).sort(() => Math.random() - 0.5);
+    body.innerHTML = `<p style="font-weight:700; font-size:1.05em; margin-bottom:12px;">${q.id}. ${q.q}</p>` +
+      q.pairs.map((p, i) => `<div class="seq-item"><span style="flex:1;font-weight:600;">${p[0]}</span>
+        <select class="match-select" style="flex:1.2;" id="match-${i}">
+          <option value="">-- Pilih jawapan --</option>
+          ${rights.map(r => `<option value="${r}">${r}</option>`).join('')}
+        </select></div>`).join('') +
+      `<button class="btn btn-accent" style="margin-top:10px;" onclick="gradeMatch()">Semak Padanan ✓</button><div id="q-fb"></div>`;
+  }
+}
+
+function gradeOAP(idx, btn) {
+  const q = activeQuizList[quizPos];
+  const all = document.querySelectorAll('#quiz-body .option-btn');
+  all.forEach(b => b.disabled = true);
+  const ok = idx === q.ans;
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) all[q.ans].classList.add('correct');
+  recordResult(q, ok, q.opts[idx]);
+  document.getElementById('q-fb').innerHTML = `<div class="feedback-box ${ok?'feedback-ok':'feedback-no'}"><strong>${ok?'✓ Betul! (+10 mata)':'✗ Kurang tepat.'}</strong> ${q.exp}</div>`;
+}
+function gradeTF(val) {
+  const q = activeQuizList[quizPos];
+  const ok = val === q.ans;
+  recordResult(q, ok, val ? 'Betul' : 'Salah');
+  document.getElementById('q-fb').innerHTML = `<div class="feedback-box ${ok?'feedback-ok':'feedback-no'}"><strong>${ok?'✓ Betul! (+10 mata)':'✗ Salah.'}</strong> ${q.exp}</div>`;
+}
+function renderSeqUI(q) {
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = `<p style="font-weight:700; font-size:1.05em; margin-bottom:10px;">${q.id}. ${q.q}</p>
+    <div class="seq-list">${window._seqOrder.map((origIdx, pos) =>
+      `<div class="seq-item"><span><strong>${pos+1}.</strong> ${q.items[origIdx]}</span>
+      <span class="seq-controls">
+        <button onclick="moveSeq(${pos},-1)">↑</button>
+        <button onclick="moveSeq(${pos},1)">↓</button>
+      </span></div>`).join('')}</div>
+    <button class="btn btn-accent" onclick="gradeSeq()">Semak Urutan ✓</button><div id="q-fb"></div>`;
+}
+function moveSeq(pos, dir) {
+  const target = pos + dir;
+  if (target < 0 || target >= window._seqOrder.length) return;
+  const tmp = window._seqOrder[pos];
+  window._seqOrder[pos] = window._seqOrder[target];
+  window._seqOrder[target] = tmp;
+  renderSeqUI(activeQuizList[quizPos]);
+}
+function gradeSeq() {
+  const q = activeQuizList[quizPos];
+  const ok = JSON.stringify(window._seqOrder) === JSON.stringify(q.correctOrder);
+  recordResult(q, ok, 'Urutan kurang tepat');
+  document.getElementById('q-fb').innerHTML = `<div class="feedback-box ${ok?'feedback-ok':'feedback-no'}"><strong>${ok?'✓ Urutan Tepat! (+10 mata)':'✗ Urutan kurang tepat.'}</strong> ${q.exp}</div>`;
+}
+function gradeMatch() {
+  const q = activeQuizList[quizPos];
+  let allOk = true;
+  q.pairs.forEach((p, i) => {
+    const val = document.getElementById('match-' + i).value;
+    if (val !== p[1]) allOk = false;
+  });
+  recordResult(q, allOk, 'Padanan kurang tepat');
+  document.getElementById('q-fb').innerHTML = `<div class="feedback-box ${allOk?'feedback-ok':'feedback-no'}"><strong>${allOk?'✓ Semua Padanan Betul! (+10 mata)':'✗ Ada padanan yang salah.'}</strong> ${q.exp}</div>`;
+}
+
+// ===================== 20 SOALAN SUBJEKTIF / KBAT (5:3:2 RATIO) =====================
+const kbatQuestions = [
+  // 10 Rendah
+  { id:1, lvl:'Rendah', title:'Pembentukan Fizikal Bumi', stim:'Ahli sains menganggarkan usia bumi melebihi 4.6 bilion tahun.', qs:['(a) Namakan dua bidang ilmu yang mengkaji bumi & fosil. [2m]','(b) Nyatakan 3 daripada 5 lautan utama di dunia. [3m]'], hints:['Ingat istilah bermula dengan G dan P.','Fikirkan lautan yang mengelilingi Asia, Amerika dan Kutub Utara.'], scheme:'(a) Geologi & Paleontologi [2m]. (b) Lautan Pasifik, Atlantik, Hindi, Selatan, Artik (mana-mana 3) [3m].' },
+  { id:2, lvl:'Rendah', title:'Maksud Zaman Air Batu', stim:'Zaman Air Batu ialah garis masa geologi yang sangat sejuk.', qs:['(a) Apakah maksud pengglasieran? [2m]','(b) Nyatakan dua kawasan utama yang dilitupi lapisan ais tebal. [2m]'], hints:['Merujuk kepada perubahan ais apabila suhu meningkat.','Kawasan utara/selatan dunia dan tempat tinggi.'], scheme:'(a) Proses kecairan air batu [2m]. (b) Kutub Utara, Kutub Selatan / kawasan pergunungan [2m].' },
+  { id:3, lvl:'Rendah', title:'4 Tahap Zaman Air Batu', stim:'Gunakan akronim M-P-P-H.', qs:['(a) Senaraikan 4 tahap Zaman Air Batu mengikut urutan masa. [4m]'], hints:['Makan Pisang Pagi Hari...','Miosen, Pliosen, Pleistosen, Holosen.'], scheme:'Miosen → Pliosen → Pleistosen → Holosen [4m].' },
+  { id:4, lvl:'Rendah', title:'Zaman Pliosen', stim:'Pada 5.3 juta hingga 2.6 juta tahun dahulu berlaku penyejukan global.', qs:['(a) Nyatakan dua pembentukan fizikal terkenal pada Zaman Pliosen. [2m]'], hints:['Satu di Amerika Syarikat (jurang tinggi), satu menyambung dua benua.'], scheme:'Grand Canyon & jambatan darat Panama [2m].' },
+  { id:5, lvl:'Rendah', title:'Zaman Pleistosen', stim:'Glasier utama berlaku sebanyak 11 kali.', qs:['(a) Nyatakan dua pencapaian/pergerakan manusia pada Zaman Pleistosen. [2m]'], hints:['Berkaitan haba dan perjalanan ke selatan.'], scheme:'Mengetahui cara membuat api; sampai ke Australia melalui Pentas Sunda [2m].' },
+  { id:6, lvl:'Rendah', title:'Zaman Holosen', stim:'Bermula sejak 10,000 tahun dahulu hingga kini.', qs:['(a) Nyatakan 3 kemajuan kehidupan manusia pada Zaman Holosen. [3m]'], hints:['Berkaitan makanan, pengangkutan dan penulisan.'], scheme:'Aktiviti pertanian, penciptaan roda, tulisan kuneiform / pentadbiran & undang-undang [3m].' },
+  { id:7, lvl:'Rendah', title:'Haiwan Zaman Air Batu', stim:'Haiwan menyesuaikan diri dengan suhu terlalu sejuk.', qs:['(a) Namakan 3 haiwan berbulu tebal pada Zaman Pleistosen. [3m]'], hints:['Gajah berbulu, kucing bertaring panjang, badak.'], scheme:'Mamot, harimau bertaring lengkung, badak sumbu berbulu [3m].' },
+  { id:8, lvl:'Rendah', title:'Tasik Air Tawar', stim:'Kecairan air batu membentuk bentuk muka bumi baharu.', qs:['(a) Namakan satu tasik di Kanada dan satu di Malaysia akibat kecairan ais. [2m]'], hints:['Great ___ di Kanada; Tasik ___ di Langkawi.'], scheme:'Great Lakes (Kanada) & Tasik Dayang Bunting (Malaysia) [2m].' },
+  { id:9, lvl:'Rendah', title:'Pentas Sunda', stim:'Keluasan Pentas Sunda melebihi 3.2 juta km².', qs:['(a) Namakan 3 kepulauan/negara yang asalnya bersambung di atas Pentas Sunda. [3m]'], hints:['Malaysia, Indonesia (Sumatera/Jawa/Borneo), Thailand, dll.'], scheme:'Semenanjung Tanah Melayu, Sumatera, Jawa, Borneo, Singapura, Thailand, Vietnam (mana-mana 3) [3m].' },
+  { id:10, lvl:'Rendah', title:'Perairan Asia Tenggara', stim:'Aras air laut naik antara 100 hingga 120 meter.', qs:['(a) Namakan 3 perairan yang terbentuk akibat tenggelamnya Pentas Sunda. [3m]'], hints:['Selat di sebelah barat Malaysia, laut di antara Borneo & Semenanjung.'], scheme:'Selat Melaka, Teluk Siam, Laut Jawa / Laut China Selatan [3m].' },
+  // 6 Sederhana
+  { id:11, lvl:'Sederhana', title:'Perbandingan Aras Laut & Suhu', stim:'Rajah menunjukkan perbezaan Kutub Utara 18,000 tahun dahulu dan hari ini.', qs:['(a) Jelaskan hubungan antara suhu bumi dengan keluasan lapisan ais. [3m]','(b) Apakah kesan kenaikan suhu terhadap paras air laut? [2m]'], hints:['Apabila suhu rendah, ais bertambah...','Ais cair masuk ke lautan...'], scheme:'(a) Suhu rendah menyebabkan air membeku dan lapisan ais meluas; suhu tinggi mencairkan ais [3m]. (b) Paras air laut meningkat [2m].' },
+  { id:12, lvl:'Sederhana', title:'Kepupusan Haiwan Pleistosen', stim:'Mamot, sloth dan harimau bertaring lengkung pupus pada akhir Zaman Air Batu.', qs:['(a) Terangkan dua sebab haiwan tersebut mengalami kepupusan. [4m]'], hints:['Fikirkan suhu panas dan sumber makanan/habitat.'], scheme:'Perubahan iklim kepada panas tidak sesuai dengan haiwan berbulu tebal [2m]; habitat dan sumber makanan terjejas [2m].' },
+  { id:13, lvl:'Sederhana', title:'Faktor Penghijrahan Manusia', stim:'Manusia bergerak keluar dari Afrika ke Eropah dan Asia pada Zaman Holosen.', qs:['(a) Jelaskan mengapa manusia dapat berhijrah ke Eropah dan Asia. [3m]','(b) Berikan satu aktiviti ekonomi baharu yang dimulakan manusia. [1m]'], hints:['Keadaan cuaca di Eropah & Asia berubah.','Menanam makanan sendiri.'], scheme:'(a) Suhu di Eropah dan Asia tidak lagi terlalu sejuk, sesuai untuk petempatan [3m]. (b) Pertanian [1m].' },
+  { id:14, lvl:'Sederhana', title:'Teori Milankovitch', stim:'Milutin Milankovitch ialah sarjana sains berbangsa Serbia.', qs:['(a) Jelaskan bagaimana pusingan bumi mengelilingi matahari mempengaruhi Zaman Air Batu. [4m]'], hints:['Bila bumi dekat dengan matahari, suhu...'], scheme:'Pusingan orbit bumi menyebabkan jarak berubah; setiap kali menghampiri matahari, suhu panas dan berlaku kecairan air batu [4m].' },
+  { id:15, lvl:'Sederhana', title:'Radiasi Bumi', stim:'Komponen radiasi bumi merangkumi sinaran matahari dan pantulan.', qs:['(a) Bagaimanakah radiasi bumi menyebabkan berakhirnya Zaman Air Batu Akhir? [4m]'], hints:['Pancaran matahari memanaskan permukaan bumi.'], scheme:'Radiasi bumi meningkatkan suhu daripada terlalu sejuk kepada sederhana [2m], lalu mencairkan glasier [2m].' },
+  { id:16, lvl:'Sederhana', title:'Pergerakan di Pentas Sunda', stim:'Kenaikan aras laut aktif berlaku 17,000 – 20,000 tahun dahulu.', qs:['(a) Jelaskan bagaimana kenaikan aras laut menjejaskan pergerakan manusia & haiwan di Asia Tenggara. [4m]'], hints:['Dari tanah rendah ke tempat lebih tinggi.'], scheme:'Tanah rendah tenggelam [2m], memaksa manusia dan haiwan berpindah ke kawasan tanah tinggi dan pulau [2m].' },
+  // 4 KBAT Tinggi
+  { id:17, lvl:'Tinggi', title:'KBAT: Pemanasan Global Masa Kini', stim:'Ahli sains menjangkakan suhu dunia meningkat sekurang-kurangnya 9°C setiap 50 tahun jika tidak dikawal.', qs:['(a) Pada pendapat anda, mengapakah pemanasan global berlaku lebih pantas hari ini? [3m]','(b) Cadangkan dua langkah tenaga alternatif untuk melindungi bumi. [3m]'], hints:['Aktiviti manusia seperti pembakaran bahan api...','Tenaga solar, angin, hidro...'], scheme:'(a) Perindustrian, pembakaran terbuka, penebangan pokok & asap kenderaan [3m]. (b) Guna tenaga solar/angin/hidroelektrik, kurangkan karbon [3m].' },
+  { id:18, lvl:'Tinggi', title:'KBAT: Kehidupan 18,000 Tahun Dahulu vs Kini', stim:'Suhu bumi 18,000 tahun dahulu sangat sejuk dan dilitupi ais.', qs:['(a) Mengapakah kehidupan manusia 18,000 tahun dahulu lebih mencabar berbanding hari ini? [4m]'], hints:['Bandingkan teknologi, pakaian, tempat tinggal dan cara mencari makanan.'], scheme:'Suhu terlalu sejuk, tiada teknologi moden/elektrik, sukar mencari makanan (perlu memburu), ancaman haiwan buas & bencana alam [4m].' },
+  { id:19, lvl:'Tinggi', title:'KBAT: Kesan Jika Ais Kutub Cair Sepenuhnya', stim:'Pemanasan global terus mencairkan ais di Kutub Utara dan Selatan.', qs:['(a) Ramalkan dua kesan buruk kepada bandar-bandar pesisir pantai di Asia Tenggara. [4m]'], hints:['Ingat kisah Pentas Sunda!'], scheme:'Paras air laut meningkat menenggelamkan kawasan pantai rendah [2m]; penduduk kehilangan tempat tinggal/aktiviti ekonomi terjejas [2m].' },
+  { id:20, lvl:'Tinggi', title:'KBAT: Menghargai Warisan Alam', stim:'Pengetahuan tentang Zaman Air Batu memupuk sikap sayang akan alam sekitar.', qs:['(a) Huraikan 3 tindakan mudah seorang murid Tingkatan 1 untuk memelihara kelestarian alam sekitar. [6m]'], hints:['Di rumah, di sekolah, dan dalam komuniti.'], scheme:'Menjimatkan elektrik & air [2m], tidak membuang sampah merata-rata / menjaga kebersihan sungai [2m], mengamalkan kitar semula / menanam pokok [2m].' }
+];
+
+function filterKbat(lvl, btn) {
+  document.querySelectorAll('#kbat-filters .pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const list = lvl === 'ALL' ? kbatQuestions : kbatQuestions.filter(k => k.lvl === lvl);
+  document.getElementById('kbat-list').innerHTML = list.map(k => {
+    const bc = k.lvl==='Rendah'?'badge-success':k.lvl==='Sederhana'?'badge-warm':'badge-danger';
+    return `<div class="mini-card" style="background:#fff; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+        <h4 style="margin:0;">Soalan ${k.id}: ${k.title}</h4>
+        <span class="badge ${bc}">Tahap: ${k.lvl}</span>
+      </div>
+      <p style="background:var(--surface-alt); padding:8px 10px; border-radius:8px; font-size:0.9em; margin-bottom:8px;"><strong>Rangsangan:</strong> ${k.stim}</p>
+      ${k.qs.map(q => `<p style="font-size:0.93em; margin-bottom:4px;">${q}</p>`).join('')}
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <button class="btn btn-sm btn-warm" onclick="showKbatHint(${k.id})">💡 Tunjuk Pembayang Seterusnya (+1 Langkah)</button>
+        <button class="btn btn-sm btn-accent" onclick="toggleScheme(${k.id})">📋 Skema Pemarkahan (评分标准)</button>
+      </div>
+      <div id="khint-${k.id}"></div>
+      <div id="kscheme-${k.id}" class="scheme-box" style="display:none;"><strong>Skema Pemarkahan:</strong> ${k.scheme}</div>
+    </div>`;
+  }).join('');
+}
+const hintStepMap = {};
+function showKbatHint(id) {
+  const k = kbatQuestions.find(x => x.id === id);
+  const step = hintStepMap[id] || 0;
+  if (step < k.hints.length) {
+    const el = document.getElementById('khint-' + id);
+    el.innerHTML += `<div class="hint-box"><strong>Pembayang ${step+1}:</strong> ${k.hints[step]}</div>`;
+    hintStepMap[id] = step + 1;
+  }
+}
+function toggleScheme(id) {
+  const el = document.getElementById('kscheme-' + id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ===================== MISTAKES =====================
+function renderMistakes() {
+  const box = document.getElementById('mistakes-list');
+  if (!state.mistakes.length) {
+    box.innerHTML = `<div class="mini-card" style="text-align:center; padding:26px;">🎉 Tiada kesilapan direkodkan! Teruskan usaha cemerlang anda. <span class="zh">(目前没有错题记录！)</span></div>`;
+    return;
+  }
+  box.innerHTML = state.mistakes.map(m => `<div class="mini-card" style="background:#fff; border-left:4px solid var(--danger); margin-bottom:10px;">
+    <strong>Soalan ${m.id}:</strong> ${m.q}<br>
+    <small style="color:var(--danger);">Jawapan anda: ${m.userAns}</small><br>
+    <small style="color:var(--success);"><strong>Penjelasan:</strong> ${m.exp}</small>
+  </div>`).join('');
+}
+function clearMistakes() {
+  state.mistakes = [];
+  persistState();
+  renderMistakes();
+}
+
+// ===================== STICKERS =====================
+function renderStickers() {
+  const badges = [
+    { icon:'🕰️', title:'Pakar Garis Masa M-P-P-H', zh:'冰河时间轴大师', desc:'Selesaikan sekurang-kurangnya 2 cabaran di Widget 1.', unlocked: state.w1Solved >= 2 },
+    { icon:'🗺️', title:'Penjelajah Pentas Sunda', zh:'巽他古陆探险家', desc:'Jawab betul soalan sebab-akibat di Widget 2.', unlocked: state.w2Solved },
+    { icon:'❄️', title:'Pencinta Sejarah', zh:'历史探索者', desc:'Capai skor 50 mata atau lebih.', unlocked: state.score >= 50 },
+    { icon:'🌍', title:'Penjaga Bumi', zh:'地球守护者', desc:'Jawab betul sekurang-kurangnya 10 soalan kuiz.', unlocked: state.answeredCorrect >= 10 },
+    { icon:'🏆', title:'Cendekiawan Zaman Air Batu', zh:'冰河时代小博士', desc:'Capai skor 150 mata atau lebih.', unlocked: state.score >= 150 }
+  ];
+  document.getElementById('stickers-grid').innerHTML = badges.map(b => `<div class="sticker-card ${b.unlocked?'unlocked':'locked'}">
+    <div style="font-size:2.4em; margin-bottom:6px;">${b.icon}</div>
+    <h4 style="color:var(--primary-dark);">${b.title}</h4>
+    <div class="zh" style="font-size:0.86em; color:var(--accent); font-weight:700;">${b.zh}</div>
+    <p style="font-size:0.84em; color:var(--text-muted); margin-top:6px;">${b.desc}</p>
+    <div style="margin-top:8px;"><span class="badge ${b.unlocked?'badge-success':'badge-primary'}">${b.unlocked?'✓ Dibuka (已解锁)':'🔒 Belum dibuka'}</span></div>
+  </div>`).join('');
+}
+
+// ===================== INIT =====================
+loadState();
+updateW1(2);
+renderW1Q();
+updateW2(-120);
+renderQuizFilters();
+renderCurrentQuiz();
+filterKbat('ALL');
+renderMistakes();
+renderStickers();
+</script>
+</body>
+</html>

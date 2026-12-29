@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejarah Tingkatan 1 — Bab 6: Peningkatan Tamadun Yunani dan Rom (希腊与罗马文明的提升)</title>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #ffffff;
+      --surface-2: #ede7db;
+      --text: #221c16;
+      --muted: #655849;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #dbeafe;
+      --rome: #991b1b;
+      --rome-soft: #fee2e2;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --gold: #b45309;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --border: #d9cfc0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(34, 28, 22, 0.08);
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.14; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.6;
+    }
+    .app-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 45%, #7f1d1d 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .banner-title { margin: 0; font-size: calc(20px * var(--scale)); font-weight: 800; letter-spacing: -0.01em; }
+    .banner-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.94; }
+    .hud-pills { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+    }
+    .tab-bar-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .tab-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(13.5px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: rgba(29, 78, 216, 0.28);
+    }
+    main { max-width: 1180px; margin: 20px auto 56px; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--primary-dark); }
+    h2.rome-h { color: var(--rome); }
+    h3 { margin: 14px 0 8px; font-size: calc(15.5px * var(--scale)); color: var(--text); }
+    .zh { color: var(--primary); font-weight: 600; }
+    .rome-zh { color: var(--rome); font-weight: 600; }
+    .badge-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      margin-right: 6px;
+    }
+    .badge-tag.kbat { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .badge-tag.sed { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+    .badge-tag.ren { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .mini-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .mini-card h4 { margin: 0 0 6px; font-size: calc(14.5px * var(--scale)); color: var(--primary-dark); }
+    .mini-card.rome-card { background: #fef2f2; border-color: #fecaca; }
+    .mini-card.rome-card h4 { color: var(--rome); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+    tr:nth-child(even) td { background: #faf8f4; }
+    .table-wrap { overflow-x: auto; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.rome { background: var(--rome); color: #fff; border-color: var(--rome); }
+    .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .widget-card {
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      background: #f8fbff;
+    }
+    .widget-card.rome-w { border-color: var(--rome); background: #fff8f8; }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+      font-weight: 600;
+    }
+    .option-btn:hover { background: var(--surface-2); }
+    .option-btn.correct { border-color: var(--success); background: rgba(21, 128, 61, 0.14); color: #14532d; }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(185, 28, 28, 0.14); color: #7f1d1d; }
+    .feedback {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .subq {
+      margin: 9px 0;
+      padding: 10px 12px;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .hint-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+    }
+    .mark-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--accent);
+      background: #f0fdfa;
+    }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+    .badge-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: var(--surface-2);
+    }
+    .badge-card.unlocked { background: #fffbeb; border-color: #f59e0b; }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.6); }
+    .svg-wrap { display: flex; justify-content: center; margin: 12px 0; overflow-x: auto; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .memory-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a;
+      padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: calc(12.5px * var(--scale));
+      margin: 4px 4px 4px 0;
+    }
+    .memory-pill.rome-p { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
+    .timeline-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .stage-btn {
+      flex: 1 1 110px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      text-align: center;
+    }
+    .stage-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+    select {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-banner">
+    <div class="banner-inner">
+      <div>
+        <h1 class="banner-title">Bab 6: Peningkatan Tamadun Yunani dan Rom <span class="zh" style="color:#bfdbfe;">希腊与罗马文明的提升</span></h1>
+        <p class="banner-sub">Sejarah Tingkatan 1 KSSM • Aplikasi Ulang Kaji Interaktif &amp; Teknik Memori <span class="zh" style="color:#fde68a;">互动复习与记忆法</span></p>
+      </div>
+      <div class="hud-pills">
+        <div class="hud-pill" id="streak-pill">🔥 0 Hari Berterusan</div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Skor</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar" id="tab-nav" aria-label="Navigasi Bab 6">
+      <button class="tab-btn active" data-tab="ringkasan">📘 Ringkasan &amp; Peta Minda <span class="zh">(总结与记忆法)</span></button>
+      <button class="tab-btn" data-tab="kuiz">🎯 Mod Kuiz <span class="zh">(测验)</span></button>
+      <button class="tab-btn" data-tab="subjektif">📝 Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+      <button class="tab-btn" data-tab="kesilapan" id="kesilapan-tab-btn">📕 Buku Kesilapan <span class="zh">(错题本)</span> (0)</button>
+      <button class="tab-btn" data-tab="pelekat">🏆 Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+      <button class="tab-btn" data-tab="tetapan">⚙️ Tetapan <span class="zh">(设置)</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-ringkasan" class="panel active"></section>
+    <section id="panel-kuiz" class="panel"></section>
+    <section id="panel-subjektif" class="panel"></section>
+    <section id="panel-kesilapan" class="panel"></section>
+    <section id="panel-pelekat" class="panel"></section>
+    <section id="panel-tetapan" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal">
+      <h2 id="reset-title">Set Semula Semua Kemajuan? <span class="zh">重置进度</span></h2>
+      <p>Tindakan ini akan memadam skor, hari berterusan, buku kesilapan, soalan KBAT yang selesai, dan semua lencana pencapaian anda.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="cancel-reset-btn">Batal <span class="zh">(取消)</span></button>
+        <button class="btn danger" id="confirm-reset-btn">Set Semula <span class="zh">(确认重置)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_sej_t1_bab6_v1";
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        quizAnswers: {},
+        mistakes: [],
+        completedWord: [],
+        athensStage: 0,
+        romeBuilt: [],
+        unlockedBadges: ["penjelajah_yunani_rom"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+      }
+
+      const BADGES = [
+        { id: "penjelajah_yunani_rom", name: "Penjelajah Yunani & Rom", zh: "希腊罗马探索者", icon: "🏛️", desc: "Memulakan ulang kaji Bab 6." },
+        { id: "warganegara_athens", name: "Warganegara Demokrasi Athens", zh: "雅典民主公民", icon: "🗳️", desc: "Menjelajahi kesemua 5 tahap evolusi M-O-A-T-D." },
+        { id: "jurutera_colosseum", name: "Jurutera Colosseum", zh: "罗马斗兽场工程师", icon: "🏗️", desc: "Menyiapkan 7 cabaran Jurutera Empayar Rom." },
+        { id: "sarjana_yunani_rom", name: "Sarjana Yunani & Rom", zh: "希腊罗马双料大师", icon: "👑", desc: "Mengumpul 100+ skor dalam Mod Kuiz atau KBAT." }
+      ];
+
+      // INLINE SVGS
+      function svgPolis() {
+        return `<div class="svg-wrap"><svg width="560" height="170" viewBox="0 0 560 170" role="img" aria-label="Struktur Polis Yunani A-A-K">
+          <rect x="0" y="0" width="560" height="170" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+          <path d="M120,140 L215,48 L310,140 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+          <rect x="190" y="34" width="50" height="22" fill="#1e3a8a" rx="2"/>
+          <polygon points="184,34 215,18 246,34" fill="#2563eb"/>
+          <text x="215" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">1. Acropolis</text>
+          <text x="215" y="106" text-anchor="middle" font-size="9.5" fill="#1e40af">卫城 (Keagamaan &amp; Pentadbiran)</text>
+          <rect x="330" y="96" width="120" height="44" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+          <text x="390" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350f">2. Agora</text>
+          <text x="390" y="130" text-anchor="middle" font-size="9.5" fill="#92400e">广场 (Pasar &amp; Pertemuan)</text>
+          <rect x="20" y="102" width="110" height="38" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+          <text x="75" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">3. Pertanian</text>
+          <text x="75" y="132" text-anchor="middle" font-size="9.2" fill="#166534">农业区 (Luar Kota)</text>
+          <text x="280" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Formula 3 Bahagian Polis: A-A-K (Acropolis • Agora • Kawasan Pertanian)</text>
+        </svg></div>`;
+      }
+
+      function svgAthensVsSparta() {
+        return `<div class="svg-wrap"><svg width="600" height="165" viewBox="0 0 600 165" role="img" aria-label="Perbandingan Athens vs Sparta">
+          <rect x="0" y="0" width="600" height="165" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="14" y="14" width="276" height="137" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="152" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">ATHENS (雅典) — Demokrasi</text>
+          <text x="28" y="62" font-size="11.5" fill="#1e3a8a">• Dewan Perhimpunan (公民大会)</text>
+          <text x="28" y="82" font-size="11.5" fill="#1e3a8a">• Lelaki dewasa warganegara mengundi</text>
+          <text x="28" y="102" font-size="11.5" fill="#1e3a8a">• Fokus: Pendidikan, falsafah &amp; perdebatan</text>
+          <text x="28" y="122" font-size="11.5" fill="#1e3a8a">• Dibantu Majlis, Majistret &amp; Juri</text>
+          <rect x="310" y="14" width="276" height="137" rx="12" fill="#fee2e2" stroke="#991b1b" stroke-width="2"/>
+          <text x="448" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">SPARTA (斯巴达) — Ketenteraan</text>
+          <text x="324" y="62" font-size="11.5" fill="#7f1d1d">• Monarki terhad (2 orang raja)</text>
+          <text x="324" y="82" font-size="11.5" fill="#7f1d1d">• Latihan ketenteraan ketat sejak umur 7 tahun</text>
+          <text x="324" y="102" font-size="11.5" fill="#7f1d1d">• Fokus: Disiplin, kekuatan fizikal &amp; perang</text>
+          <text x="324" y="122" font-size="11.5" fill="#7f1d1d">• Taat setia mutlak kepada negara</text>
+        </svg></div>`;
+      }
+
+      function svgRomeMarvels() {
+        return `<div class="svg-wrap"><svg width="620" height="130" viewBox="0 0 620 130" role="img" aria-label="Seni Bina Ikonik Rom">
+          <rect x="0" y="0" width="620" height="130" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+          <g transform="translate(14,14)">
+            <rect width="140" height="102" rx="8" fill="#fff" stroke="#991b1b"/>
+            <ellipse cx="70" cy="48" rx="46" ry="18" fill="#fee2e2" stroke="#991b1b" stroke-width="2"/>
+            <rect x="24" y="48" width="92" height="26" fill="#fecaca" stroke="#991b1b"/>
+            <text x="70" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">Colosseum 斗兽场</text>
+          </g>
+          <g transform="translate(165,14)">
+            <rect width="140" height="102" rx="8" fill="#fff" stroke="#991b1b"/>
+            <path d="M26,64 A44,34 0 0,1 114,64 Z" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+            <circle cx="70" cy="34" r="6" fill="#fff" stroke="#92400e"/>
+            <rect x="26" y="64" width="88" height="14" fill="#fcd34d" stroke="#92400e"/>
+            <text x="70" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Pantheon 万神殿</text>
+          </g>
+          <g transform="translate(316,14)">
+            <rect width="140" height="102" rx="8" fill="#fff" stroke="#0f766e"/>
+            <rect x="18" y="34" width="104" height="8" fill="#0f766e"/>
+            <path d="M24,74 V46 A12,12 0 0,1 48,46 V74 M58,74 V46 A12,12 0 0,1 82,46 V74 M92,74 V46 A12,12 0 0,1 116,46 V74" fill="none" stroke="#0f766e" stroke-width="4"/>
+            <text x="70" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">Akueduk 引水渠</text>
+          </g>
+          <g transform="translate(467,14)">
+            <rect width="140" height="102" rx="8" fill="#fff" stroke="#1d4ed8"/>
+            <rect x="22" y="40" width="96" height="12" fill="#94a3b8"/>
+            <rect x="22" y="52" width="96" height="10" fill="#64748b"/>
+            <rect x="22" y="62" width="96" height="12" fill="#475569"/>
+            <text x="70" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Jalan Raya 罗马大道</text>
+          </g>
+        </svg></div>`;
+      }
+
+      // WIDGET 1: M-O-A-T-D Athens
+      const ATHENS_STAGES = [
+        { key: "M", name: "Monarki", zh: "君主制", desc: "Pemerintahan beraja mutlak dibantu oleh golongan konsul.", scenario: "Apakah peranan golongan konsul dalam sistem Monarki Athens?", opts: ["Membantu raja mentadbir negara", "Menjatuhkan semua raja"], ans: 0 },
+        { key: "O", name: "Oligarki", zh: "寡头政治", desc: "Kuasa berada di tangan beberapa orang konsul/golongan kaya.", scenario: "Siapakah yang memegang kuasa utama dalam pemerintahan Oligarki?", opts: ["Beberapa orang konsul", "Semua hamba di bandar"], ans: 0 },
+        { key: "A", name: "Aristokrasi", zh: "贵族政治", desc: "Pemerintahan golongan bangsawan kaya yang menindas rakyat.", scenario: "Mengapakah rakyat Athens tidak berpuas hati dengan golongan Aristokrasi?", opts: ["Berlaku penindasan dan ketidakadilan", "Rakyat diberi kuasa penuh"], ans: 0 },
+        { key: "T", name: "Tirani", zh: "僭主制", desc: "Pemerintahan diktator oleh pemimpin berkuasa mutlak hasil sokongan rakyat.", scenario: "Bagaimanakah sistem Tirani muncul di Athens?", opts: ["Rakyat menyokong pemimpin kuat untuk menyingkirkan aristokrat", "Dipilih oleh raja Sparta"], ans: 0 },
+        { key: "D", name: "Demokrasi", zh: "民主制", desc: "Rakyat lelaki dewasa warganegara Athens mengundi di Dewan Perhimpunan.", scenario: "Siapakah yang layak mengundi di Dewan Perhimpunan Athens?", opts: ["Lelaki dewasa warganegara Athens", "Semua wanita dan hamba"], ans: 0 }
+      ];
+
+      // WIDGET 2: Jurutera Empayar Rom (7 challenges)
+      const ROME_CHALLENGES = [
+        { id: "colosseum", name: "Colosseum (斗兽场)", task: "Sediakan gelanggang hiburan untuk 50,000–80,000 penonton.", feat: "Bentuk bujur & gerbang bertingkat" },
+        { id: "pantheon", name: "Pantheon (万神殿)", task: "Bina tempat penyembahan dewa dengan bumbung bulat besar.", feat: "Kubah (dome) besar & oculus" },
+        { id: "amfiteater", name: "Amfiteater (露天剧场)", task: "Bina gelanggang terbuka di wilayah empayar (cth: El Djem).", feat: "Pentas bulat/bujur tanpa bumbung" },
+        { id: "akueduk", name: "Akueduk (高架引水渠)", task: "Salurkan air bersih dari gunung ke bandar melalui graviti.", feat: "Saluran bertingkat dengan gerbang" },
+        { id: "jalanraya", name: "Jalan Raya Rom (罗马大道)", task: "Hubungkan wilayah jajahan untuk tentera & perdagangan.", feat: "Berlapis batu tahan lama" },
+        { id: "tembok", name: "Tembok Pertahanan (城墙)", task: "Lindungi sempadan empayar seperti Tembok Hadrian di Britain.", feat: "Tembok batu tinggi & menara kawal" },
+        { id: "thermae", name: "Tempat Mandi Awam (浴场)", task: "Sediakan pusat kebersihan, kesihatan & sosial rakyat Rom.", feat: "Bilik air panas, suam, sejuk & taman" }
+      ];
+
+      // QUIZ BANK (40 Questions: 25 OAP + 15 OPB)
+      const QUIZ_QUESTIONS = [
+        // 6.1 Lokasi & Polis Yunani (10)
+        { id:"Q01", type:"oap", sub:"6.1", q:"Tamadun Yunani berkembang di kawasan bergunung-ganang berhampiran...", zh:"希腊文明兴起于哪一带多山区域？", opts:["Laut Aegean & Mediterranean","Sungai Tigris","Sungai Nil","Sungai Huang He"], ans:0, exp:"Keadaan bergunung-ganang dan kepulauan melahirkan negara-kota (polis)." },
+        { id:"Q02", type:"oap", sub:"6.1", q:"Apakah maksud 'Polis' dalam Tamadun Yunani?", zh:"“Polis”（城邦）是指？", opts:["Negara-kota","Tembok batu","Kolam mandi","Sistem cukai"], ans:0, exp:"Setiap polis bertindak sebagai negara merdeka seperti Athens dan Sparta." },
+        { id:"Q03", type:"oap", sub:"6.1", q:"Pusat keagamaan dan pentadbiran tertinggi di kawasan berbukit dalam polis ialah...", zh:"位于高地的宗教与行政中心称为？", opts:["Acropolis","Agora","Akueduk","Pantheon"], ans:0, exp:"Acropolis (卫城) dibina di tempat tinggi untuk keselamatan dan keagamaan." },
+        { id:"Q04", type:"oap", sub:"6.1", q:"Tempat pertemuan rakyat dan pusat pasar ekonomi di polis Yunani ialah...", zh:"公民集会与商业市场中心称为？", opts:["Agora","Acropolis","Colosseum","Thermae"], ans:0, exp:"Agora (广场) merupakan pusat kegiatan ekonomi dan sosial." },
+        { id:"Q05", type:"oap", sub:"6.1", q:"Tiga polis utama dalam Tamadun Yunani ialah...", zh:"希腊三大著名城邦是？", opts:["Athens, Sparta dan Corinth","Ur, Uruk dan Babylon","Rom, Tunisia dan Britain","Harappa, Anyang dan Memphis"], ans:0, exp:"Athens (demokrasi), Sparta (ketenteraan), Corinth (perdagangan)." },
+        { id:"Q06", type:"oap", sub:"6.1", q:"Polis Yunani manakah yang terkenal sebagai pusat perdagangan maritim?", zh:"哪座城邦以海上贸易闻名？", opts:["Corinth","Sparta","Thebes","Babylon"], ans:0, exp:"Corinth terletak di genting strategik untuk perdagangan." },
+        { id:"Q07", type:"oap", sub:"6.1", q:"Bahagian luar kota polis Yunani berfungsi sebagai...", zh:"城邦外围区域的主要功能是？", opts:["Kawasan pertanian membekalkan makanan","Tempat pertarungan gladiator","Pusat simpanan senjata","Tempat mandi awam"], ans:0, exp:"Formula A-A-K: Acropolis, Agora, Kawasan pertanian." },
+        { id:"Q08", type:"opb", sub:"6.1", q:"Betul atau Salah: Bentuk muka bumi bergunung-ganang di Yunani menyebabkan lahirnya banyak polis yang berasingan.", zh:"判断：多山地形促使希腊形成众多独立城邦。", opts:["Betul","Salah"], ans:0, exp:"Betul — halangan semula jadi memisahkan komuniti." },
+        { id:"Q09", type:"opb", sub:"6.1", q:"Padanan Polis: Fokus utama Polis Sparta ialah...", zh:"城邦配对：斯巴达的核心特色是？", opts:["Ketenteraan & disiplin ketat","Falsafah & demokrasi","Seni bina kubah","Pembinaan akueduk"], ans:0, exp:"Sparta melatih rakyat untuk ketenteraan sejak kecil." },
+        { id:"Q10", type:"opb", sub:"6.1", q:"Betul atau Salah: Acropolis terletak di kawasan lembah yang paling rendah.", zh:"判断：卫城建在最低洼的河谷。", opts:["Betul","Salah"], ans:1, exp:"Salah — Acropolis terletak di kawasan berbukit/tinggi." },
+
+        // 6.2 Pemerintahan Athens & Sparta (10)
+        { id:"Q11", type:"oap", sub:"6.2", q:"Urutan betul evolusi pemerintahan Athens (M-O-A-T-D) ialah...", zh:"雅典政体演变 M-O-A-T-D 的正确顺序是？", opts:["Monarki → Oligarki → Aristokrasi → Tirani → Demokrasi","Demokrasi → Tirani → Monarki → Oligarki → Aristokrasi","Oligarki → Monarki → Tirani → Aristokrasi → Demokrasi","Tirani → Demokrasi → Monarki → Aristokrasi → Oligarki"], ans:0, exp:"Ingat akronim M-O-A-T-D: Makan Oren Atas Tangga Dapur." },
+        { id:"Q12", type:"oap", sub:"6.2", q:"Sistem pemerintahan diktator oleh seorang pemimpin berkuasa mutlak di Athens ialah...", zh:"雅典一人独裁的政体称为？", opts:["Tirani","Demokrasi","Oligarki","Monarki"], ans:0, exp:"Tirani (僭主制) muncul akibat ketidakpuasan hati rakyat terhadap aristokrat." },
+        { id:"Q13", type:"oap", sub:"6.2", q:"Siapakah yang layak menjadi ahli Dewan Perhimpunan di Athens?", zh:"谁有资格参加雅典公民大会？", opts:["Lelaki dewasa warganegara Athens","Semua penduduk termasuk hamba","Golongan wanita sahaja","Pedagang asing"], ans:0, exp:"Hanya warganegara lelaki dewasa dibenarkan mengundi." },
+        { id:"Q14", type:"oap", sub:"6.2", q:"Badan tertinggi dalam sistem demokrasi Athens yang meluluskan undang-undang ialah...", zh:"雅典民主制的最高立法机构是？", opts:["Dewan Perhimpunan","Dewan Senat Rom","Majlis Firaun","Kementerian"], ans:0, exp:"Dewan Perhimpunan (公民大会) bersidang tiga kali sebulan." },
+        { id:"Q15", type:"oap", sub:"6.2", q:"Berapakah umur kanak-kanak lelaki Sparta mula menjalani latihan ketenteraan?", zh:"斯巴达男孩几岁开始军事训练？", opts:["7 tahun","18 tahun","21 tahun","12 tahun"], ans:0, exp:"Mereka diasuh disiplin ketat dan taat setia kepada negara." },
+        { id:"Q16", type:"oap", sub:"6.2", q:"Apakah sistem pemerintahan di Sparta?", zh:"斯巴达实行何种统治体制？", opts:["Monarki terhad (2 orang raja)","Demokrasi langsung","Tirani","Republik"], ans:0, exp:"Dua orang raja memastikan tiada raja menjadi terlalu berkuasa." },
+        { id:"Q17", type:"oap", sub:"6.2", q:"Majistret dalam sistem pentadbiran Athens berfungsi untuk...", zh:"雅典行政官（Majistret）的职责是？", opts:["Melaksanakan dasar dan pentadbiran","Mengetuai peperangan Sparta","Membina piramid","Menjadi hamba"], ans:0, exp:"Dibantu oleh Majlis (议会) dan Juri (陪审团)." },
+        { id:"Q18", type:"opb", sub:"6.2", q:"Padanan Athens vs Sparta: 'Memberi penekanan kepada pendidikan, falsafah dan perdebatan' merujuk kepada...", zh:"雅典 vs 斯巴达：重视教育与辩论的是？", opts:["Athens","Sparta"], ans:0, exp:"Athens melahirkan ahli falsafah dan tokoh demokrasi." },
+        { id:"Q19", type:"opb", sub:"6.2", q:"Betul atau Salah: Wanita dan hamba di Athens dibenarkan mengundi dalam Dewan Perhimpunan.", zh:"判断：雅典的妇女与奴隶有权在公民大会投票。", opts:["Betul","Salah"], ans:1, exp:"Salah — hak mengundi terhad kepada lelaki dewasa warganegara Athens." },
+        { id:"Q20", type:"opb", sub:"6.2", q:"Padanan Tahap M-O-A-T-D: Pemerintahan oleh golongan bangsawan kaya yang menindas rakyat ialah...", zh:"政体配对：压迫平民的贵族统治称为？", opts:["Aristokrasi","Demokrasi","Monarki","Tirani"], ans:0, exp:"Aristokrasi (贵族政治) membawa kepada penentangan rakyat." },
+
+        // 6.3 Lokasi & Faktor Seni Bina Rom (10)
+        { id:"Q21", type:"oap", sub:"6.3", q:"Tamadun Rom bermula di Lembah Latium berhampiran sungai...", zh:"罗马文明发源于哪条河附近？", opts:["Sungai Tiber","Sungai Nil","Sungai Indus","Sungai Huang He"], ans:0, exp:"Sungai Tiber (台伯河) di Semenanjung Itali." },
+        { id:"Q22", type:"oap", sub:"6.3", q:"Urutan betul 3 zaman pemerintahan Rom (B-R-E) ialah...", zh:"罗马三大时期 B-R-E 的正确顺序是？", opts:["Beraja → Republik → Empayar","Empayar → Republik → Beraja","Republik → Beraja → Empayar","Demokrasi → Empayar → Beraja"], ans:0, exp:"753–509 SM (Beraja), 509–27 SM (Republik), 27 SM–476 M (Empayar)." },
+        { id:"Q23", type:"oap", sub:"6.3", q:"Era keamanan yang panjang dalam Empayar Rom bermula dengan Augustus Caesar ialah...", zh:"屋大维开启的罗马长期和平时代称为？", opts:["Pax Romana","Mandat Syurga","Kod Hammurabi","Acropolis"], ans:0, exp:"Pax Romana (罗马和平) berlangsung kira-kira 200 tahun." },
+        { id:"Q24", type:"oap", sub:"6.3", q:"Arkitek Rom terkenal yang menulis buku seni bina 'De Architectura' ialah...", zh:"著名罗马建筑师及《建筑十书》作者是？", opts:["Marcus Vitruvius","Solon","Cleisthenes","Hammurabi"], ans:0, exp:"Kepakaran arkitek & jurutera menjadi faktor utama kemajuan seni bina Rom." },
+        { id:"Q25", type:"oap", sub:"6.3", q:"Bahan binaan berkualiti Rom yang sangat kukuh hasil campuran kapur dan abu gunung berapi ialah...", zh:"罗马坚固的火山灰混凝土称为？", opts:["Simen / konkrit pozzolana","Bata mentah","Papirus","Kayu lembut"], ans:0, exp:"Konkrit ini membolehkan pembinaan kubah Pantheon yang tahan lama." },
+        { id:"Q26", type:"oap", sub:"6.3", q:"Apakah maksud akronim 'K-B-S-T-J' bagi faktor kemajuan seni bina Rom?", zh:"K-B-S-T-J 五大建筑因素中，J 代表什么？", opts:["Jumlah tenaga buruh/hamba yang ramai","Jaringan internet","Jentera elektrik","Jarak yang dekat"], ans:0, exp:"Kepakaran, Bahan binaan, Sokongan pemerintah, Teknologi, Jumlah tenaga buruh." },
+        { id:"Q27", type:"oap", sub:"6.3", q:"Dua teknologi pembinaan penting yang dipopularkan oleh Rom ialah...", zh:"罗马建筑推广的两大结构技术是？", opts:["Gerbang (arch) dan kubah (dome)","Atap rumbia dan buluh","Kaca moden dan keluli","Lampu elektrik"], ans:0, exp:"Membolehkan binaan besar tanpa banyak tiang di tengah." },
+        { id:"Q28", type:"opb", sub:"6.3", q:"Betul atau Salah: Dalam Zaman Republik Rom, kuasa dipegang oleh dua orang Konsul.", zh:"判断：罗马共和时期由两名执政官共同掌权。", opts:["Betul","Salah"], ans:0, exp:"Betul — dibantu oleh Dewan Senat dan Dewan Perhimpunan." },
+        { id:"Q29", type:"opb", sub:"6.3", q:"Padanan Faktor: 'Sokongan pemerintah' membantu seni bina Rom melalui...", zh:"因素配对：统治者支持如何促进罗马建筑？", opts:["Menyediakan dana dan arahan projek besar","Menutup semua jalan raya","Menghalang arkitek bekerja","Memusnahkan kuil"], ans:0, exp:"Sokongan kewangan dan politik membolehkan projek mega dibina." },
+        { id:"Q30", type:"opb", sub:"6.3", q:"Betul atau Salah: Zaman Empayar Rom bermula pada tahun 27 SM di bawah pemerintahan Augustus Caesar.", zh:"判断：罗马帝国时期始于公元前27年。", opts:["Betul","Salah"], ans:0, exp:"Betul — menandakan berakhirnya Zaman Republik." },
+
+        // 6.4 Seni Bina Ikonik Rom (10)
+        { id:"Q31", type:"oap", sub:"6.4", q:"Amfiteater raksasa di Rom untuk pertarungan gladiator ialah...", zh:"用于角斗士表演的巨型斗兽场是？", opts:["Colosseum","Pantheon","Akueduk","Tembok Hadrian"], ans:0, exp:"Colosseum mampu memuatkan 50,000 hingga 80,000 penonton." },
+        { id:"Q32", type:"oap", sub:"6.4", q:"Tempat penyembahan dewa-dewi Rom yang mempunyai kubah besar dan oculus di puncak ialah...", zh:"带有巨大穹顶与圆窗的神殿是？", opts:["Pantheon","Colosseum","Thermae","Agora"], ans:0, exp:"Pantheon (万神殿) menunjukkan kehebatan kejuruteraan konkrit Rom." },
+        { id:"Q33", type:"oap", sub:"6.4", q:"Binaan saluran air bertingkat menggunakan graviti untuk membawa air dari gunung ke bandar ialah...", zh:"利用重力将山泉引往城市的高架引水渠是？", opts:["Akueduk","Jalan raya","Tembok","Amfiteater"], ans:0, exp:"Akueduk membekalkan air ke rumah mandi awam dan air pancut." },
+        { id:"Q34", type:"oap", sub:"6.4", q:"Tembok pertahanan terkenal di Britain untuk melindungi sempadan Rom ialah...", zh:"罗马在不列颠北部修建的防御城墙是？", opts:["Tembok Hadrian","Tembok Besar China","Zigurat","Piramid"], ans:0, exp:"Melindungi empayar daripada serangan musuh di sempadan utara." },
+        { id:"Q35", type:"oap", sub:"6.4", q:"Pusat kebersihan, kesihatan dan interaksi sosial rakyat Rom dipanggil...", zh:"罗马人的公共卫生与社交浴场称为？", opts:["Tempat Mandi Awam (Thermae)","Acropolis","Agora","Dewan Senat"], ans:0, exp:"Dilengkapi bilik air panas, suam, sejuk, perpustakaan dan taman." },
+        { id:"Q36", type:"opb", sub:"6.4", q:"Padanan Seni Bina: Ungkapan 'Semua jalan menuju ke Rom' merujuk kepada...", zh:"建筑配对：“条条大路通罗马”指的是？", opts:["Jalan Raya Rom","Akueduk","Colosseum","Tembok Hadrian"], ans:0, exp:"Rangkaian jalan raya berlapis batu memudahkan pergerakan tentera." },
+        { id:"Q37", type:"opb", sub:"6.4", q:"Betul atau Salah: Amfiteater El Djem di Tunisia merupakan contoh amfiteater terbuka Empayar Rom.", zh:"判断：突尼斯的埃尔杰姆斗兽场属于罗马露天剧场。", opts:["Betul","Salah"], ans:0, exp:"Betul — membuktikan pengaruh seni bina Rom merentas benua." },
+        { id:"Q38", type:"opb", sub:"6.4", q:"Padanan Fungsi: Colosseum digunakan terutamanya untuk...", zh:"功能配对：罗马斗兽场主要用于？", opts:["Pertarungan gladiator & hiburan","Membekalkan air bersih","Menyimpan gandum","Tempat sembahyang"], ans:0, exp:"Tempat hiburan rasmi rakyat Rom." },
+        { id:"Q39", type:"opb", sub:"6.4", q:"Betul atau Salah: Akueduk Rom menggunakan pam elektrik moden untuk menolak air.", zh:"判断：罗马引水渠依靠现代电动水泵输水。", opts:["Betul","Salah"], ans:1, exp:"Salah — ia menggunakan prinsip graviti dan cerun tepat." },
+        { id:"Q40", type:"oap", sub:"6.4", q:"Apakah pengajaran utama daripada kecemerlangan seni bina Tamadun Rom kepada Malaysia hari ini?", zh:"罗马建筑成就对当今马来西亚的启示是？", opts:["Kepentingan kejuruteraan mampan dan perancangan infrastruktur awam","Tidak perlu membina jalan raya","Menghentikan pendidikan sains","Menggunakan kayu sahaja"], ans:0, exp:"Infrastruktur yang baik meningkatkan kualiti hidup rakyat." }
+      ];
+
+      // 20 WORD PROBLEMS / KBAT (5:3:2 => 10 Rendah, 6 Sederhana, 4 Tinggi/KBAT)
+      const WORD_PROBLEMS = Array.from({ length: 20 }, (_, idx) => {
+        const n = idx + 1;
+        const level = n <= 10 ? "Rendah (基础)" : n <= 16 ? "Sederhana (应用)" : "Tinggi / KBAT (高阶思维)";
+        const cls = n <= 10 ? "ren" : n <= 16 ? "sed" : "kbat";
+        const templates = [
+          { title: "Struktur Polis Athens (A-A-K)", zh: "雅典城邦结构分析", stim: "Rajah menunjukkan sebuah Polis Yunani yang terdiri daripada Acropolis, Agora dan kawasan pertanian.", a: "Apakah fungsi Acropolis dan Agora dalam sesebuah polis?", b: "Mengapakah bentuk muka bumi bergunung-ganang membentuk banyak polis?", c: "Bandingkan peranan Agora pada zaman Yunani dengan pusat komuniti moden di Malaysia.", marks: 6, hints: ["Acropolis = keagamaan & pentadbiran; Agora = pasar & pertemuan.", "Halangan semula jadi memisahkan kawasan petempatan.", "Kedua-duanya menjadi ruang sosial, ekonomi dan interaksi masyarakat."] },
+          { title: "Demokrasi Athens vs Malaysia Moden", zh: "雅典民主制与现代马来西亚民主对比", stim: "Di Athens, warganegara lelaki dewasa mengundi secara langsung di Dewan Perhimpunan.", a: "Senaraikan DUA badan yang membantu pentadbiran demokrasi Athens.", b: "Mengapakah rakyat Athens menjatuhkan golongan Aristokrasi?", c: "Jelaskan perbezaan antara demokrasi langsung Athens dengan demokrasi berparlimen di Malaysia hari ini.", marks: 6, hints: ["Majlis, Majistret dan Juri.", "Kerana berlakunya penindasan dan ketidakadilan terhadap rakyat.", "Malaysia memilih wakil melalui pilihan raya; semua warganegara lelaki & wanita 18+ layak mengundi."] },
+          { title: "Kejuruteraan Akueduk Rom", zh: "罗马高架引水渠工程分析", stim: "Akueduk dibina bertingkat menggunakan gerbang untuk menyalurkan air bersih dari kawasan pergunungan ke bandar.", a: "Apakah prinsip sains yang digunakan oleh Akueduk Rom?", b: "Namakan DUA kemudahan awam yang menerima bekalan air daripada Akueduk.", c: "Pada pendapat anda, bagaimanakah Malaysia boleh mencontohi kecekapan pengurusan air Rom?", marks: 6, hints: ["Prinsip graviti dan cerun tepat.", "Tempat mandi awam (thermae) dan air pancut awam.", "Menjaga kelestarian sungai, elak pembaziran dan selenggara paip dengan baik."] },
+          { title: "Faktor Kemajuan Seni Bina Rom (K-B-S-T-J)", zh: "罗马建筑辉煌的五大因素", stim: "Bangunan ikonik seperti Colosseum dan Pantheon masih kukuh sehingga hari ini.", a: "Nyatakan TIGA faktor kemajuan seni bina Tamadun Rom.", b: "Mengapakah konkrit pozzolana penting dalam pembinaan kubah Pantheon?", c: "Nilaikan kesan pembinaan Jalan Raya Rom terhadap perkembangan empayar.", marks: 6, hints: ["Kepakaran arkitek, bahan berkualiti, sokongan pemerintah, teknologi gerbang/kubah, tenaga buruh.", "Lebih ringan, kukuh dan tahan lasak untuk menampung struktur kubah besar.", "Mempercepatkan pergerakan tentera, memudahkan perdagangan dan menyatukan wilayah."] }
+        ];
+        const t = templates[idx % templates.length];
+        return {
+          id: `KBAT${String(n).padStart(2, "0")}`,
+          num: n,
+          level,
+          cls,
+          title: `${t.title} #${n}`,
+          zh: t.zh,
+          stim: t.stim,
+          a: t.a, b: t.b, c: t.c,
+          marks: t.marks,
+          hints: t.hints,
+          scheme: [
+            "(a) Fakta sejarah tepat [2 markah]",
+            "(b) Huraian sebab-akibat / fungsi [2 markah]",
+            "(c) Penilaian KBAT / perkaitan moden [2 markah]"
+          ]
+        };
+      });
+
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let wpIndex = 0;
+      const wpHintsShown = {};
+      const wpSchemeOpen = {};
+      let athensFb = "";
+
+      function updateHeader() {
+        document.getElementById("streak-pill").textContent = `🔥 ${state.streak} Hari Berterusan`;
+        document.getElementById("score-pill").textContent = `⭐ ${state.score} Skor`;
+        document.getElementById("kesilapan-tab-btn").innerHTML = `📕 Buku Kesilapan <span class="zh">(错题本)</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        const before = state.unlockedBadges.length;
+        if (state.athensStage >= 4 && !state.unlockedBadges.includes("warganegara_athens")) {
+          state.unlockedBadges.push("warganegara_athens");
+        }
+        if (state.romeBuilt.length >= 7 && !state.unlockedBadges.includes("jurutera_colosseum")) {
+          state.unlockedBadges.push("jurutera_colosseum");
+        }
+        if (state.score >= 100 && !state.unlockedBadges.includes("sarjana_yunani_rom")) {
+          state.unlockedBadges.push("sarjana_yunani_rom");
+        }
+        if (state.unlockedBadges.length !== before) saveState();
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tab}`));
+        if (tab === "kesilapan") renderMistakes();
+        if (tab === "pelekat") renderStickers();
+        if (tab === "tetapan") renderSettings();
+      }
+
+      function renderSummary() {
+        const el = document.getElementById("panel-ringkasan");
+        const st = ATHENS_STAGES[state.athensStage] || ATHENS_STAGES[0];
+        const romePct = Math.round((state.romeBuilt.length / ROME_CHALLENGES.length) * 100);
+
+        el.innerHTML = `
+          <div class="card">
+            <h2>6.1 Tamadun Yunani — Lokasi &amp; Konsep Polis <span class="zh">希腊文明：地理位置与城邦</span></h2>
+            <p>Kawasan bergunung-ganang &amp; kepulauan di <strong>Laut Aegean / Mediterranean</strong> melahirkan negara-kota (<strong>Polis 城邦</strong>). Ingat formula <strong>"A-A-K"</strong>:</p>
+            ${svgPolis()}
+            <div class="grid-3">
+              <div class="mini-card"><h4>Athens <span class="zh">雅典</span></h4><p>Pusat <strong>demokrasi</strong>, pendidikan &amp; falsafah.</p></div>
+              <div class="mini-card rome-card"><h4>Sparta <span class="zh">斯巴达</span></h4><p>Pusat <strong>ketenteraan</strong> &amp; disiplin ketat.</p></div>
+              <div class="mini-card"><h4>Corinth <span class="zh">科林斯</span></h4><p>Pusat <strong>perdagangan</strong> maritim yang strategik.</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>6.2 Pemerintahan Yunani — Akronim "M-O-A-T-D" <span class="zh">希腊五大政体演变</span></h2>
+            <div>
+              <span class="memory-pill">🧠 "Makan Oren Atas Tangga Dapur"</span>
+              <span class="memory-pill">M = Monarki</span>
+              <span class="memory-pill">O = Oligarki</span>
+              <span class="memory-pill">A = Aristokrasi</span>
+              <span class="memory-pill">T = Tirani</span>
+              <span class="memory-pill">D = Demokrasi</span>
+            </div>
+            ${svgAthensVsSparta()}
+            <div class="widget-card">
+              <h3 style="margin:0 0 8px;">Widget 1: Simulator Evolusi Pemerintahan Athens "M-O-A-T-D" <span class="zh">雅典政体演变模拟器</span></h3>
+              <div class="timeline-row">
+                ${ATHENS_STAGES.map((s, idx) => `<button class="stage-btn ${idx === state.athensStage ? "active" : ""}" data-athens="${idx}">${s.key}: ${s.name}<br/><span class="zh">${s.zh}</span></button>`).join("")}
+              </div>
+              <div class="feedback">
+                <strong>${st.name} <span class="zh">(${st.zh})</span>:</strong> ${st.desc}<br/>
+                <p style="margin:8px 0 6px;"><strong>Situasi Warganegara:</strong> ${st.scenario}</p>
+                <div class="row-flex" style="justify-content:flex-start;">
+                  ${st.opts.map((o, i) => `<button class="btn ${i === 0 ? "primary" : ""}" data-athens-ans="${i}">${o}</button>`).join("")}
+                </div>
+                ${athensFb ? `<div style="margin-top:8px; font-weight:700;">${athensFb}</div>` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="rome-h">6.3 Tamadun Rom — Lokasi, 3 Zaman (B-R-E) &amp; Faktor (K-B-S-T-J) <span class="rome-zh">罗马文明与建筑因素</span></h2>
+            <p>Bermula di <strong>Lembah Latium (Sungai Tiber 台伯河)</strong>: <strong>Beraja</strong> (753–509 SM) → <strong>Republik</strong> (509–27 SM) → <strong>Empayar</strong> (27 SM–476 M, bermula Augustus Caesar &amp; era keamanan <em>Pax Romana</em>).</p>
+            <div>
+              <span class="memory-pill rome-p">K = Kepakaran arkitek (Marcus Vitruvius)</span>
+              <span class="memory-pill rome-p">B = Bahan binaan (konkrit pozzolana, marmar)</span>
+              <span class="memory-pill rome-p">S = Sokongan pemerintah</span>
+              <span class="memory-pill rome-p">T = Teknologi (gerbang/arch, kubah/dome)</span>
+              <span class="memory-pill rome-p">J = Jumlah tenaga buruh/hamba yang ramai</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="rome-h">6.4 Peningkatan Seni Bina Rom — 7 Binaan Ikonik (C-P-A-A-T-K-T) <span class="rome-zh">罗马七大标志性建筑</span></h2>
+            ${svgRomeMarvels()}
+            <div class="widget-card rome-w">
+              <div class="row-flex">
+                <h3 style="margin:0;">Widget 2: Jurutera Empayar Rom <span class="rome-zh">罗马帝国首席工程师模拟器</span></h3>
+                <span class="badge-tag kbat">Siap Dibina: ${state.romeBuilt.length}/7 (${romePct}%)</span>
+              </div>
+              <div style="height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin:10px 0;">
+                <div style="height:100%; width:${romePct}%; background:#991b1b; transition:width 0.3s ease;"></div>
+              </div>
+              <div class="grid-3">
+                ${ROME_CHALLENGES.map((rc) => {
+                  const built = state.romeBuilt.includes(rc.id);
+                  return `<div class="mini-card ${built ? "" : "rome-card"}" style="${built ? "background:#dcfce7;border-color:#16a34a;" : ""}">
+                    <h4>${built ? "✅ " : "🏗️ "}${rc.name}</h4>
+                    <p style="font-size:12.5px; margin:4px 0;">${rc.task}</p>
+                    <p style="font-size:12px; color:var(--muted); margin:4px 0;"><em>${rc.feat}</em></p>
+                    <button class="btn ${built ? "" : "rome"}" data-build-rome="${rc.id}" ${built ? "disabled" : ""}>${built ? "Sudah Dibina" : "Bina Sekarang (+5 Skor)"}</button>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function recordMistake(id, prompt, correctAnswer) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === id)) {
+          state.mistakes.unshift({ id, prompt, correctAnswer });
+          saveState();
+        }
+      }
+
+      function renderQuiz() {
+        const el = document.getElementById("panel-kuiz");
+        const filters = [
+          ["ALL", "Semua (40)"],
+          ["6.1", "6.1 Lokasi & Polis Yunani"],
+          ["6.2", "6.2 Pemerintahan Athens & Sparta"],
+          ["6.3", "6.3 Lokasi & Faktor Seni Bina Rom"],
+          ["6.4", "6.4 Seni Bina Ikonik Rom"]
+        ];
+        const q = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const saved = state.quizAnswers[q.id];
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mod Kuiz <span class="zh">测验</span> — Soalan ${quizCursor + 1} daripada ${quizQueue.length}</h2>
+              <button class="btn primary" id="rand5-btn">Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+            </div>
+            <div class="filter-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-card">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">
+                <span class="badge-tag">${q.id}</span>
+                <span class="badge-tag">${q.type.toUpperCase()}</span>
+                <span class="badge-tag">${q.sub}</span>
+              </div>
+              <h3 style="margin:6px 0;">${q.q} <span class="zh">(${q.zh})</span></h3>
+              ${q.opts.map((opt, i) => {
+                let cls = "option-btn";
+                if (saved) {
+                  if (i === q.ans) cls += " correct";
+                  else if (i === saved.choice && !saved.correct) cls += " wrong";
+                }
+                return `<button class="${cls}" data-qopt="${i}">${String.fromCharCode(65 + i)}. ${opt}</button>`;
+              }).join("")}
+              ${saved ? `<div class="feedback"><strong>${saved.correct ? "✅ Betul! (+5 Skor)" : "❌ Kurang tepat"}</strong> — ${q.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:14px;">
+                <button class="btn" id="q-prev" ${quizCursor === 0 ? "disabled" : ""}>← Sebelumnya</button>
+                <button class="btn primary" id="q-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Seterusnya →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSubjektif() {
+        const el = document.getElementById("panel-subjektif");
+        const wp = WORD_PROBLEMS[wpIndex];
+        const shown = wpHintsShown[wp.id] || 0;
+        const showScheme = Boolean(wpSchemeOpen[wp.id]);
+        const done = state.completedWord.includes(wp.id);
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Soalan Subjektif / KBAT <span class="zh">应用题</span> (${wp.num}/20)</h2>
+              <select id="wp-select">
+                ${WORD_PROBLEMS.map((w, i) => `<option value="${i}" ${i === wpIndex ? "selected" : ""}>#${w.num}: ${w.title} [${w.level}]</option>`).join("")}
+              </select>
+            </div>
+            <div style="margin:8px 0;">
+              <span class="badge-tag ${wp.cls}">${wp.level}</span>
+              <span class="badge-tag">${wp.marks} Markah</span>
+              ${done ? `<span class="badge-tag" style="background:#dcfce7;color:#166534;">✓ Selesai</span>` : ""}
+            </div>
+            <h3>${wp.title} <span class="zh">(${wp.zh})</span></h3>
+            <div class="feedback"><strong>Rangsangan:</strong> ${wp.stim}</div>
+            <div class="subq"><strong>(a)</strong> ${wp.a}</div>
+            <div class="subq"><strong>(b)</strong> ${wp.b}</div>
+            <div class="subq"><strong>(c)</strong> ${wp.c}</div>
+            <div class="row-flex" style="justify-content:flex-start; margin-top:12px;">
+              <button class="btn primary" id="wp-hint-btn" ${shown >= wp.hints.length ? "disabled" : ""}>${shown >= wp.hints.length ? "Semua Pembayang Dipaparkan" : "Tunjuk Pembayang Seterusnya (+1 Langkah / 下一步提示)"}</button>
+              <button class="btn" id="wp-hint-reset">Reset Pembayang</button>
+              <button class="btn accent" id="wp-scheme-btn">${showScheme ? "Sembunyi" : "Papar"} Skema Pemarkahan <span class="zh">(评分标准)</span></button>
+              <button class="btn" id="wp-done-btn">${done ? "✓ Sudah Selesai" : "Tandakan Selesai (+10 Skor)"}</button>
+            </div>
+            ${shown > 0 ? `<div class="hint-box"><strong>Pembayang (${shown}/${wp.hints.length}):</strong><ul>${wp.hints.slice(0, shown).map((h) => `<li>${h}</li>`).join("")}</ul></div>` : ""}
+            ${showScheme ? `<div class="mark-box"><strong>Skema Pemarkahan <span class="zh">(评分标准)</span>:</strong><ul>${wp.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderMistakes() {
+        const el = document.getElementById("panel-kesilapan");
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Buku Kesilapan <span class="zh">错题本</span></h2>
+              <button class="btn danger" id="clear-err-btn">Padam Semua <span class="zh">(清空错题)</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? `<p>Tahniah! Tiada soalan salah direkodkan buat masa ini.</p>`
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><em>Jawapan tepat: ${m.correctAnswer}</em></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderStickers() {
+        checkBadges();
+        const el = document.getElementById("panel-pelekat");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Pelekat &amp; Pencapaian <span class="zh">贴纸</span></h2>
+            <p>Hari berterusan: <strong>${state.streak} hari</strong> • Skor terkumpul: <strong>${state.score}</strong> • KBAT selesai: <strong>${state.completedWord.length}/20</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "unlocked" : "locked"}">
+                  <div style="font-size:32px;">${ok ? b.icon : "🔒"}</div>
+                  <strong>${b.name}</strong><br/><span class="zh">${b.zh}</span>
+                  <p style="font-size:12.5px; margin:6px 0 0;">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        const el = document.getElementById("panel-tetapan");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Tetapan <span class="zh">设置</span></h2>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} /> Papar Terjemahan 华语 [中文]</label>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-auto" ${state.autoSaveMistakes ? "checked" : ""} /> Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</label>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} /> Saiz Teks Besar <span class="zh">(大号字体)</span></label>
+            <button class="btn danger" id="open-reset-btn" style="margin-top:12px;">Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></button>
+          </div>
+        `;
+      }
+
+      function init() {
+        updateHeader();
+        renderSummary();
+        renderQuiz();
+        renderSubjektif();
+        renderMistakes();
+        renderStickers();
+        renderSettings();
+
+        document.getElementById("tab-nav").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "wp-select") { wpIndex = Number(e.target.value); renderSubjektif(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-auto") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHeader(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          // Widget 1: Athens M-O-A-T-D
+          const atBtn = e.target.closest("[data-athens]");
+          if (atBtn) {
+            state.athensStage = Number(atBtn.dataset.athens);
+            athensFb = "";
+            saveState(); checkBadges(); renderSummary();
+            return;
+          }
+          const atAns = e.target.closest("[data-athens-ans]");
+          if (atAns) {
+            const st = ATHENS_STAGES[state.athensStage];
+            const ok = Number(atAns.dataset.athensAns) === st.ans;
+            if (ok) {
+              state.score += 3;
+              athensFb = `<span style="color:#15803d;">✅ Tepat! (+3 Skor) — Anda memahami tahap ${st.name}.</span>`;
+              saveState(); checkBadges(); updateHeader();
+            } else {
+              athensFb = `<span style="color:#b91c1c;">❌ Cuba lagi! Semak penerangan tahap ${st.name}.</span>`;
+            }
+            renderSummary();
+            return;
+          }
+
+          // Widget 2: Rome builder
+          const bRome = e.target.closest("[data-build-rome]");
+          if (bRome) {
+            const rid = bRome.dataset.buildRome;
+            if (!state.romeBuilt.includes(rid)) {
+              state.romeBuilt.push(rid);
+              state.score += 5;
+              saveState(); checkBadges(); updateHeader(); renderSummary();
+            }
+            return;
+          }
+
+          // Quiz
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.sub === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "rand5-btn") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-qopt]");
+          if (qOpt) {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.qopt);
+            const correct = choice === q.ans;
+            if (!state.quizAnswers[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.opts[q.ans]);
+            state.quizAnswers[q.id] = { choice, correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz();
+            return;
+          }
+          if (e.target.id === "q-prev" && quizCursor > 0) { quizCursor -= 1; renderQuiz(); }
+          if (e.target.id === "q-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderQuiz(); }
+
+          // Subjektif / KBAT
+          if (e.target.id === "wp-hint-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpHintsShown[wp.id] = Math.min(wp.hints.length, (wpHintsShown[wp.id] || 0) + 1);
+            renderSubjektif();
+          }
+          if (e.target.id === "wp-hint-reset") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpHintsShown[wp.id] = 0;
+            renderSubjektif();
+          }
+          if (e.target.id === "wp-scheme-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpSchemeOpen[wp.id] = !wpSchemeOpen[wp.id];
+            renderSubjektif();
+          }
+          if (e.target.id === "wp-done-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            if (!state.completedWord.includes(wp.id)) {
+              state.completedWord.push(wp.id);
+              state.score += 10;
+              saveState(); checkBadges(); updateHeader();
+            }
+            renderSubjektif();
+          }
+
+          // Mistakes & Reset
+          if (e.target.id === "clear-err-btn") { state.mistakes = []; saveState(); updateHeader(); renderMistakes(); }
+          if (e.target.id === "open-reset-btn") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "cancel-reset-btn") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "confirm-reset-btn") {
+            state = defaultState();
+            saveState();
+            athensFb = ""; quizCursor = 0; wpIndex = 0;
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHeader(); renderSummary(); renderQuiz(); renderSubjektif(); renderMistakes(); renderStickers(); renderSettings();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

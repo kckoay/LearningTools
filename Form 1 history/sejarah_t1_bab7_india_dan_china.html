@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejarah Tingkatan 1 — Bab 7: Peningkatan Tamadun India dan China (印度与中华文明的提升)</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-2: #ede7dc;
+      --text: #241c15;
+      --muted: #665849;
+      --india: #c2410c;
+      --india-dark: #9a3412;
+      --india-soft: #ffedd5;
+      --china: #b91c1c;
+      --china-dark: #7f1d1d;
+      --china-soft: #fee2e2;
+      --accent: #0f766e;
+      --gold: #b45309;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --border: #d9cfc0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(36, 28, 21, 0.08);
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.14; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.6;
+    }
+    .app-banner {
+      background: linear-gradient(135deg, #9a3412 0%, #c2410c 42%, #7f1d1d 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .banner-title { margin: 0; font-size: calc(20px * var(--scale)); font-weight: 800; }
+    .banner-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.95; }
+    .hud-pills { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+    }
+    .tab-bar-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .tab-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(13.5px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--india-soft);
+      color: var(--india-dark);
+      border-color: rgba(194, 65, 12, 0.3);
+    }
+    main { max-width: 1180px; margin: 20px auto 56px; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--india-dark); }
+    h2.china-h { color: var(--china-dark); }
+    h3 { margin: 14px 0 8px; font-size: calc(15.5px * var(--scale)); color: var(--text); }
+    .zh { color: var(--india); font-weight: 600; }
+    .china-zh { color: var(--china); font-weight: 600; }
+    .badge-tag {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: calc(11.5px * var(--scale)); font-weight: 700;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      margin-right: 6px;
+    }
+    .badge-tag.kbat { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .badge-tag.sed { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+    .badge-tag.ren { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .mini-card {
+      background: var(--india-soft);
+      border: 1px solid #fdba74;
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .mini-card h4 { margin: 0 0 6px; font-size: calc(14.5px * var(--scale)); color: var(--india-dark); }
+    .mini-card.china-card { background: var(--china-soft); border-color: #fca5a5; }
+    .mini-card.china-card h4 { color: var(--china-dark); }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 8px 14px; font-weight: 700;
+      font-size: calc(13px * var(--scale)); cursor: pointer;
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn.primary { background: var(--india); color: #fff; border-color: var(--india); }
+    .btn.china { background: var(--china); color: #fff; border-color: var(--china); }
+    .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 999px; padding: 6px 13px; font-size: calc(12.5px * var(--scale));
+      font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--india); color: #fff; border-color: var(--india); }
+    .widget-card {
+      border: 2px solid var(--india);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      background: #fffaf5;
+    }
+    .widget-card.china-w { border-color: var(--china); background: #fff5f5; }
+    .option-btn {
+      display: block; width: 100%; text-align: left; margin: 7px 0;
+      padding: 11px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer;
+      font-size: calc(14px * var(--scale)); font-weight: 600;
+    }
+    .option-btn:hover { background: var(--surface-2); }
+    .option-btn.correct { border-color: var(--success); background: rgba(21,128,61,0.14); color: #14532d; }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(185,28,28,0.14); color: #7f1d1d; }
+    .feedback {
+      margin-top: 10px; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .subq {
+      margin: 9px 0; padding: 10px 12px;
+      border-left: 4px solid var(--india); background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .hint-box {
+      margin-top: 10px; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid #f59e0b; background: #fffbeb;
+    }
+    .mark-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+      border: 1px dashed var(--accent); background: #f0fdfa;
+    }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+    .badge-card {
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; text-align: center; background: var(--surface-2);
+    }
+    .badge-card.unlocked { background: #fffbeb; border-color: #f59e0b; }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.6); }
+    .svg-wrap { display: flex; justify-content: center; margin: 12px 0; overflow-x: auto; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .memory-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ffedd5; border: 1px solid #fdba74; color: #9a3412;
+      padding: 5px 12px; border-radius: 999px; font-weight: 700;
+      font-size: calc(12.5px * var(--scale)); margin: 4px 4px 4px 0;
+    }
+    .memory-pill.china-p { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
+    .stage-btn {
+      flex: 1 1 140px; padding: 10px; border-radius: 12px;
+      border: 2px solid var(--border); background: #fff;
+      cursor: pointer; font-weight: 700; text-align: center;
+    }
+    .stage-btn.active { border-color: var(--india); background: var(--india-soft); color: var(--india-dark); }
+    .stage-btn.china-active { border-color: var(--china); background: var(--china-soft); color: var(--china-dark); }
+    .timeline-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    select {
+      padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: calc(13.5px * var(--scale));
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-banner">
+    <div class="banner-inner">
+      <div>
+        <h1 class="banner-title">Bab 7: Peningkatan Tamadun India dan China <span class="zh" style="color:#fde68a;">印度与中华文明的提升</span></h1>
+        <p class="banner-sub">Sejarah Tingkatan 1 KSSM • Aplikasi Ulang Kaji Interaktif &amp; Teknik Memori <span class="zh" style="color:#fed7aa;">互动复习与记忆法</span></p>
+      </div>
+      <div class="hud-pills">
+        <div class="hud-pill" id="streak-pill">🔥 0 Hari Berterusan</div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Skor</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar" id="tab-nav" aria-label="Navigasi Bab 7">
+      <button class="tab-btn active" data-tab="ringkasan">📘 Ringkasan &amp; Peta Minda <span class="zh">(总结与记忆法)</span></button>
+      <button class="tab-btn" data-tab="kuiz">🎯 Mod Kuiz <span class="zh">(测验)</span></button>
+      <button class="tab-btn" data-tab="subjektif">📝 Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+      <button class="tab-btn" data-tab="kesilapan" id="kesilapan-tab-btn">📕 Buku Kesilapan <span class="zh">(错题本)</span> (0)</button>
+      <button class="tab-btn" data-tab="pelekat">🏆 Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+      <button class="tab-btn" data-tab="tetapan">⚙️ Tetapan <span class="zh">(设置)</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-ringkasan" class="panel active"></section>
+    <section id="panel-kuiz" class="panel"></section>
+    <section id="panel-subjektif" class="panel"></section>
+    <section id="panel-kesilapan" class="panel"></section>
+    <section id="panel-pelekat" class="panel"></section>
+    <section id="panel-tetapan" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal">
+      <h2 id="reset-title">Set Semula Semua Kemajuan? <span class="zh">重置进度</span></h2>
+      <p>Tindakan ini akan memadam skor, hari berterusan, buku kesilapan, soalan KBAT yang selesai, dan semua lencana pencapaian anda.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="cancel-reset-btn">Batal <span class="zh">(取消)</span></button>
+        <button class="btn danger" id="confirm-reset-btn">Set Semula <span class="zh">(确认重置)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_sej_t1_bab7_v1";
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        quizAnswers: {},
+        mistakes: [],
+        completedWord: [],
+        asokaIdx: 0,
+        examLevel: 0,
+        unlockedBadges: ["penjelajah_india_china"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+      }
+
+      const BADGES = [
+        { id: "penjelajah_india_china", name: "Penjelajah India & China", zh: "印中探索者", icon: "🧭", desc: "Memulakan ulang kaji Bab 7." },
+        { id: "utusan_asoka", name: "Utusan Keamanan Asoka", zh: "阿育王和平使者", icon: "🕊️", desc: "Meneroka semua strategi perluasan kuasa & Tiang Asoka." },
+        { id: "sarjana_jinshi", name: "Sarjana Jinshi Istana", zh: "殿试进士状元", icon: "📜", desc: "Tamat kesemua 4 tahap Peperiksaan Perkhidmatan Awam Dinasti Han." },
+        { id: "pakar_india_china", name: "Pakar Tamadun India & China", zh: "印中双文明大师", icon: "👑", desc: "Mengumpul 100+ skor dalam Mod Kuiz atau KBAT." }
+      ];
+
+      // INLINE SVGs
+      function svgIndiaFK() {
+        return `<div class="svg-wrap"><svg width="600" height="165" viewBox="0 0 600 165" role="img" aria-label="Perluasan Fizikal vs Keagamaan India">
+          <rect x="0" y="0" width="600" height="165" rx="14" fill="#fffaf5" stroke="#fdba74"/>
+          <rect x="14" y="14" width="276" height="137" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+          <text x="152" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#7f1d1d">1. Perluasan Fizikal (武力扩张)</text>
+          <text x="26" y="62" font-size="11.5" fill="#7f1d1d">• Kekuatan tentera bergajah, berkuda &amp; jalan kaki</text>
+          <text x="26" y="82" font-size="11.5" fill="#7f1d1d">• Tokoh: Chandragupta Maurya &amp; Bindusara</text>
+          <text x="26" y="102" font-size="11.5" fill="#7f1d1d">• Asoka menakluk Kalinga (~261 SM)</text>
+          <text x="26" y="122" font-size="11.5" fill="#7f1d1d">• Korban &gt; 100,000 nyawa!</text>
+          <rect x="310" y="14" width="276" height="137" rx="12" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+          <text x="448" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9a3412">2. Perluasan Keagamaan (宗教感化)</text>
+          <text x="322" y="62" font-size="11.5" fill="#9a3412">• Selepas Perang Kalinga, Asoka insaf &amp; damai</text>
+          <text x="322" y="82" font-size="11.5" fill="#9a3412">• Memeluk Buddha &amp; hantar mubaligh (Sri Lanka,</text>
+          <text x="322" y="98" font-size="11.5" fill="#9a3412">  Asia Tengah &amp; Asia Tenggara)</text>
+          <text x="322" y="120" font-size="11.5" fill="#9a3412">• Undang-undang diukir pada Tiang Asoka (石柱)</text>
+        </svg></div>`;
+      }
+
+      function svgExamPyramid() {
+        return `<div class="svg-wrap"><svg width="560" height="175" viewBox="0 0 560 175" role="img" aria-label="Piramid Peperiksaan Awam China X-J-J">
+          <rect x="0" y="0" width="560" height="175" rx="14" fill="#fff5f5" stroke="#fca5a5"/>
+          <polygon points="280,18 205,68 355,68" fill="#b91c1c"/>
+          <text x="280" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">3. Jinshi (进士)</text>
+          <polygon points="200,72 360,72 415,116 145,116" fill="#dc2626"/>
+          <text x="280" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">2. Juren (举人) — Peringkat Wilayah</text>
+          <polygon points="140,120 420,120 475,160 85,160" fill="#f87171"/>
+          <text x="280" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1. Xiucai (秀才) — Peringkat Daerah (Butang Emas)</text>
+        </svg></div>`;
+      }
+
+      // WIDGET 1: Asoka Turning Point
+      const ASOKA_STEPS = [
+        { name: "Chandragupta Maurya", zh: "月护王", mode: "Fizikal (武力)", desc: "Menyatukan utara India melalui pasukan tentera bergajah, berkuda & berjalan kaki; dibantu penasihat Kautilya (Arthasastra).", q: "Apakah kaedah perluasan kuasa utama Chandragupta Maurya?", opts: ["Kekuatan ketenteraan (Fizikal)", "Menghantar mubaligh Buddha"], ans: 0 },
+        { name: "Asoka (Sebelum Kalinga)", zh: "阿育王（战前）", mode: "Fizikal (武力)", desc: "Melancarkan Perang Kalinga (~261 SM) yang mengorbankan lebih 100,000 nyawa dan kemusnahan besar.", q: "Mengapakah Perang Kalinga menjadi titik perubahan Asoka?", opts: ["Beliau insaf melihat kematian & kemusnahan besar", "Beliau kalah dalam peperangan itu"], ans: 0 },
+        { name: "Asoka (Selepas Kalinga)", zh: "阿育王（战后）", mode: "Keagamaan (感化)", desc: "Menghentikan peperangan fizikal, memeluk agama Buddha, mengukir undang-undang bertoleransi pada Tiang Asoka (阿育王石柱).", q: "Di manakah undang-undang & dasar toleransi Asoka diukir?", opts: ["Tiang Asoka (石柱)", "Tembok Besar China"], ans: 0 },
+        { name: "Samudragupta (Gupta)", zh: "海护王（笈多）", mode: "Zaman Keemasan", desc: "Dikenali sebagai Kaviraja (Raja Penyair). Zaman Gupta menonjolkan kesusasteraan, sains, matematik (angka sifar) & agama Hindu.", q: "Apakah gelaran Raja Samudragupta yang meminati puisi?", opts: ["Kaviraja (Raja Penyair)", "Maharaja Pertama Qin"], ans: 0 }
+      ];
+
+      // WIDGET 2: Han Civil Service Exam Simulator
+      const EXAM_STAGES = [
+        { name: "Pendidikan Rendah", zh: "小学", task: "Menghafal tulisan ideogram dan 9 buah buku suci.", q: "Apakah fokus utama Pendidikan Rendah Tamadun China?", opts: ["Mengenal & menghafal tulisan serta 9 buku suci", "Mentadbir empayar di istana"], ans: 0 },
+        { name: "Tahap 1: Xiucai", zh: "秀才 (县试)", task: "Dijalankan di peringkat daerah. Lulusan memakai butang keemasan pada topi.", q: "Di manakah peperiksaan tahap pertama (Xiucai) dijalankan?", opts: ["Peringkat daerah", "Istana di hadapan Maharaja"], ans: 0 },
+        { name: "Tahap 2: Juren", zh: "举人 (乡试)", task: "Dijalankan di ibu kota wilayah. Calon dikurung 3 hari dalam bilik kecil.", q: "Apakah tindakan jika calon didapati meniru dalam peperiksaan?", opts: ["Dikenakan hukuman mati", "Diberi hadiah emas"], ans: 0 },
+        { name: "Tahap 3: Jinshi", zh: "进士 (殿试)", task: "Dijalankan di ibu kota empayar / istana di hadapan Maharaja (13 hari).", q: "Apakah ganjaran utama bagi lulusan tahap tertinggi (Jinshi)?", opts: ["Dilantik sebagai pegawai tinggi & menteri kerajaan", "Menjadi petani biasa"], ans: 0 }
+      ];
+
+      // QUIZ BANK (40 Questions: 25 OAP + 15 OPB)
+      const QUIZ_QUESTIONS = [
+        // 7.1a Dinasti Maurya & Asoka (10)
+        { id:"Q01", type:"oap", sub:"7.1a", q:"Pusat tamadun India berpindah dari Lembah Sungai Indus ke lembah sungai yang subur, iaitu...", zh:"印度文明后来迁移至哪个肥沃流域？", opts:["Lembah Sungai Ganges","Lembah Sungai Nil","Lembah Sungai Tiber","Lembah Sungai Huang He"], ans:0, exp:"Lembah Sungai Ganges (恒河流域) melahirkan Janapada dan Mahajanapada." },
+        { id:"Q02", type:"oap", sub:"7.1a", q:"Kerajaan kecil di Lembah Ganges yang bergabung menjadi kerajaan besar (Mahajanapada) ialah...", zh:"由小国（Janapada）合并而成的大国称为？", opts:["Magadha, Kosala dan Avanti","Athens, Sparta dan Corinth","Ur, Uruk dan Babylon","Qin dan Han"], ans:0, exp:"Magadha menjadi pusat kepada Dinasti Nanda, Maurya dan Gupta." },
+        { id:"Q03", type:"oap", sub:"7.1a", q:"Ibu kota pemerintahan Dinasti Nanda, Maurya dan Gupta ialah...", zh:"难陀、孔雀与笈多王朝的共同都城是？", opts:["Pataliputra","Chang'an","Athens","Rom"], ans:0, exp:"Pataliputra terletak strategik di Lembah Sungai Ganges." },
+        { id:"Q04", type:"oap", sub:"7.1a", q:"Peristiwa manakah yang mengubah dasar pemerintahan Maharaja Asoka daripada ketenteraan kepada keamanan?", zh:"哪场战役促使阿育王弃武从善、推行和平政策？", opts:["Perang Kalinga (~261 SM)","Perang Troy","Perang Peloponnesia","Perang Punic"], ans:0, exp:"Perang Kalinga mengorbankan lebih 100,000 nyawa dan membuat Asoka insaf." },
+        { id:"Q05", type:"oap", sub:"7.1a", q:"Undang-undang dan dasar pemerintahan bertoleransi Asoka diukir pada...", zh:"阿育王将宽容法令铭刻在什么上面？", opts:["Tiang Asoka","Tembok Hadrian","Piramid","Zigurat"], ans:0, exp:"Tiang Asoka (阿育王石柱) diletakkan di tempat tumpuan ramai." },
+        { id:"Q06", type:"oap", sub:"7.1a", q:"Misi penyebaran agama Buddha di bawah Asoka ke Sri Lanka diketuai oleh...", zh:"阿育王派往斯里兰卡弘法的使者是？", opts:["Mahendra","Sona dan Uttara","Kautilya","Samudragupta"], ans:0, exp:"Mahendra ke Sri Lanka; Sona dan Uttara ke Asia Tenggara." },
+        { id:"Q07", type:"oap", sub:"7.1a", q:"Kitab pemerintahan dan ketenteraan zaman Maurya, 'Arthasastra', ditulis oleh...", zh:"孔雀王朝治国著作《政事论》的作者是？", opts:["Kautilya","Confucius","Cai Lun","Sima Qian"], ans:0, exp:"Kautilya merupakan penasihat utama Chandragupta Maurya." },
+        { id:"Q08", type:"opb", sub:"7.1a", q:"Betul atau Salah: Chandragupta Maurya menyatukan utara India menggunakan kekuatan ketenteraan.", zh:"判断：月护王通过军事力量统一印度北部。", opts:["Betul","Salah"], ans:0, exp:"Betul — termasuk tentera bergajah, berkuda dan berjalan kaki." },
+        { id:"Q09", type:"opb", sub:"7.1a", q:"Padanan Misi: Sona dan Uttara dihantar oleh Asoka untuk menyebarkan agama Buddha ke...", zh:"配对：Sona 与 Uttara 被派往哪里弘扬佛教？", opts:["Asia Tenggara","Eropah Barat","Amerika Utara","Afrika Selatan"], ans:0, exp:"Misi ke Sri Lanka (Mahendra) dan Asia Tenggara (Sona & Uttara)." },
+        { id:"Q10", type:"opb", sub:"7.1a", q:"Betul atau Salah: Selepas Perang Kalinga, Asoka terus melancarkan peperangan ke Asia Tenggara.", zh:"判断：羯陵伽战役后，阿育王继续武力攻打东南亚。", opts:["Betul","Salah"], ans:1, exp:"Salah — Asoka menghentikan perluasan fizikal dan memilih jalan keamanan." },
+
+        // 7.1b Dinasti Gupta & Bentuk Perluasan (10)
+        { id:"Q11", type:"oap", sub:"7.1b", q:"Zaman Gupta dikenali sebagai zaman keemasan bagi perkembangan agama...", zh:"笈多王朝被誉为哪一宗教发展的黄金时代？", opts:["Hindu","Buddha","Kristian","Islam"], ans:0, exp:"Pemerintah Gupta menekankan kesusasteraan, seni bina dan agama Hindu." },
+        { id:"Q12", type:"oap", sub:"7.1b", q:"Raja Samudragupta digelar 'Kaviraja' (Raja Penyair) kerana...", zh:"海护王被称为“诗人国王（Kaviraja）”的原因是？", opts:["Meminati puisi berbentuk keagamaan","Membina Tembok Besar","Menulis Analects","Mencipta kertas"], ans:0, exp:"Samudragupta memerintah antara 335 M – 376 M." },
+        { id:"Q13", type:"oap", sub:"7.1b", q:"Sumbangan penting Zaman Gupta dalam bidang matematik ialah pengenalan konsep...", zh:"笈多王朝在数学领域的重要贡献是？", opts:["Angka sifar (0)","Komputer","Kalkulator elektronik","Algebra moden"], ans:0, exp:"Sains, matematik dan kesusasteraan berkembang pesat semasa Gupta." },
+        { id:"Q14", type:"oap", sub:"7.1b", q:"Perbezaan utama antara perluasan fizikal dengan perluasan keagamaan ialah...", zh:"武力扩张与宗教感化最大的区别在于？", opts:["Fizikal bergantung pada sempadan wilayah; keagamaan merentas sempadan","Keagamaan menggunakan tentera bergajah","Fizikal tidak melibatkan raja","Tiada perbezaan"], ans:0, exp:"Pendekatan kemanusiaan & keagamaan meninggalkan kesan jangka panjang." },
+        { id:"Q15", type:"oap", sub:"7.1b", q:"Siapakah pengasas yang mengukuhkan Dinasti Gupta menggunakan ketenteraan dari Punjab hingga Bengal?", zh:"通过军事力量建立笈多王朝统治基础的国王是？", opts:["Chandragupta I","Asoka","Bindusara","Qin Shi Huang"], ans:0, exp:"Chandragupta I diikuti oleh Samudragupta." },
+        { id:"Q16", type:"oap", sub:"7.1b", q:"Apakah iktibar utama daripada perubahan dasar pemerintahan Maharaja Asoka?", zh:"阿育王转变政策带给我们的最大启示是？", opts:["Keamanan penting untuk menjamin kesejahteraan negara","Peperangan sentiasa membawa keuntungan","Agama perlu dilarang","Pendidikan tidak penting"], ans:0, exp:"Peperangan membawa kemusnahan dan kehilangan nyawa yang besar." },
+        { id:"Q17", type:"opb", sub:"7.1b", q:"Pengelasan Bentuk Perluasan: 'Menghantar mubaligh Buddha ke Tibet, Nepal dan Sri Lanka' ialah...", zh:"分类：派遣佛教使者前往西藏、尼泊尔与斯里兰卡属于？", opts:["Perluasan Keagamaan","Perluasan Fizikal"], ans:0, exp:"Menggunakan dakwah dan nilai kemanusiaan." },
+        { id:"Q18", type:"opb", sub:"7.1b", q:"Pengelasan Bentuk Perluasan: 'Penaklukan Kalinga menggunakan tentera bergajah' ialah...", zh:"分类：使用战象部队征服羯陵伽属于？", opts:["Perluasan Fizikal","Perluasan Keagamaan"], ans:0, exp:"Melibatkan kekuatan ketenteraan." },
+        { id:"Q19", type:"opb", sub:"7.1b", q:"Betul atau Salah: Dinasti Gupta berlaku sebelum Dinasti Maurya.", zh:"判断：笈多王朝出现在孔雀王朝之前。", opts:["Betul","Salah"], ans:1, exp:"Salah — urutan ialah Nanda → Maurya → Gupta." },
+        { id:"Q20", type:"opb", sub:"7.1b", q:"Padanan Tokoh: 'Bindusara' merupakan pemerintah daripada Dinasti...", zh:"人物配对：宾头沙罗（Bindusara）属于哪个王朝？", opts:["Maurya","Gupta","Qin","Han"], ans:0, exp:"Bindusara ialah ayah kepada Maharaja Asoka." },
+
+        // 7.2a Dinasti Qin & Han (10)
+        { id:"Q21", type:"oap", sub:"7.2a", q:"Maharaja pertama yang menyatukan seluruh negara China pada tahun 221 SM ialah...", zh:"公元前221年首次统一中国的第一位皇帝是？", opts:["Maharaja Qin Shi Huang (秦始皇)","Han Wu Di","Liu Bang","Sima Qian"], ans:0, exp:"Baginda mengasaskan Dinasti Qin (221–206 SM)." },
+        { id:"Q22", type:"oap", sub:"7.2a", q:"Antara penyeragaman penting yang dilakukan oleh Qin Shi Huang ialah...", zh:"秦始皇统一中国后实施的标准化措施包括？", opts:["Sistem tulisan, mata wang, timbangan dan sukatan","Bahasa Inggeris","Sistem demokrasi","Agama Buddha sahaja"], ans:0, exp:"Penyeragaman memudahkan pentadbiran dan perdagangan." },
+        { id:"Q23", type:"oap", sub:"7.2a", q:"Tembok Besar China dibina pada zaman Dinasti Qin untuk...", zh:"秦朝修筑万里长城的主要目的是？", opts:["Menangkis serangan orang gasar dari utara","Menjadi kolam renang","Menyimpan gandum","Mengukur masa"], ans:0, exp:"Melindungi sempadan empayar China." },
+        { id:"Q24", type:"oap", sub:"7.2a", q:"Pengasas Dinasti Han (206 SM–220 M) ialah...", zh:"汉朝的开国皇帝是？", opts:["Liu Bang (Maharaja Han Gaozu)","Qin Shi Huang","Konfusius","Cai Lun"], ans:0, exp:"Dinasti Han mencapai kegemilangan di bawah Han Wu Di." },
+        { id:"Q25", type:"oap", sub:"7.2a", q:"Maharaja Han yang membuka Laluan Sutera (丝绸之路) dan memulakan peperiksaan awam ialah...", zh:"开辟丝绸之路并开启科举选官的汉朝皇帝是？", opts:["Maharaja Han Wu Di (汉武帝)","Qin Shi Huang","Asoka","Samudragupta"], ans:0, exp:"Baginda menjadikan Konfusianisme teras pendidikan." },
+        { id:"Q26", type:"oap", sub:"7.2a", q:"Siapakah tokoh China yang mencipta kertas daripada kulit pokok, serpihan rami kain dan jaring?", zh:"发明造纸术的东汉人物是？", opts:["Cai Lun (蔡伦)","Sima Qian","Dong Zhongshu","Konfusius"], ans:0, exp:"Penciptaan kertas mendorong perkembangan pesat pendidikan." },
+        { id:"Q27", type:"oap", sub:"7.2a", q:"Sejarawan pertama China yang menulis karya sejarah 'Shiji' (史记) ialah...", zh:"写出中国第一部纪传体通史《史记》的史学家是？", opts:["Sima Qian (司马迁)","Cai Lun","Han Wu Di","Kautilya"], ans:0, exp:"Karya Shiji mengisahkan sejarah China hingga 90 SM." },
+        { id:"Q28", type:"opb", sub:"7.2a", q:"Betul atau Salah: Laluan Sutera menghubungkan China dengan India, Parsi, Arab dan Empayar Rom.", zh:"判断：丝绸之路连接中国与印度、波斯、阿拉伯及罗马帝国。", opts:["Betul","Salah"], ans:0, exp:"Betul — menjadi laluan perdagangan dan budaya utama." },
+        { id:"Q29", type:"opb", sub:"7.2a", q:"Padanan Karya: 'Lun Yu / Analects' merupakan karya terkenal yang berkaitan dengan...", zh:"著作配对：《论语（Analects）》记录了谁的思想？", opts:["Konfusius (孔子)","Qin Shi Huang","Cai Lun","Asoka"], ans:0, exp:"Menekankan moral, etika dan tanggungjawab sosial." },
+        { id:"Q30", type:"opb", sub:"7.2a", q:"Betul atau Salah: Dinasti Qin memerintah lebih lama daripada Dinasti Han.", zh:"判断：秦朝的统治时间比汉朝更长。", opts:["Betul","Salah"], ans:1, exp:"Salah — Qin (221–206 SM, 15 tahun); Han (206 SM–220 M, >400 tahun)." },
+
+        // 7.2b Sistem Pendidikan & Peperiksaan Awam (10)
+        { id:"Q31", type:"oap", sub:"7.2b", q:"Urutan betul 3 peringkat pendidikan Tamadun China (R-M-T) ialah...", zh:"中国古代教育三级阶梯的正确顺序是？", opts:["Rendah → Menengah → Tinggi","Tinggi → Menengah → Rendah","Menengah → Rendah → Tinggi","Jinshi → Juren → Xiucai"], ans:0, exp:"Rendah (menghafal), Menengah (karangan/sajak), Tinggi (menterjemah buku suci)." },
+        { id:"Q32", type:"oap", sub:"7.2b", q:"Urutan betul 3 tahap peperiksaan perkhidmatan awam China (X-J-J) ialah...", zh:"科举三级功名 X-J-J 的正确顺序是？", opts:["Xiucai → Juren → Jinshi","Jinshi → Juren → Xiucai","Juren → Xiucai → Jinshi","Xiucai → Jinshi → Juren"], ans:0, exp:"秀才 (Daerah) → 举人 (Wilayah) → 进士 (Istana)." },
+        { id:"Q33", type:"oap", sub:"7.2b", q:"Apakah hukuman bagi calon yang didapati meniru dalam peperiksaan perkhidmatan awam China?", zh:"古代科举中若考生作弊，将面临什么惩罚？", opts:["Hukuman mati","Denda kecil sahaja","Dinaikkan pangkat","Dihantar bercuti"], ans:0, exp:"Kawalan ketat bertujuan menjamin ketelusan dan kualiti pegawai." },
+        { id:"Q34", type:"oap", sub:"7.2b", q:"Lulusan tahap pertama (Xiucai) akan menerima keistimewaan...", zh:"考中第一级“秀才”的考生可获得？", opts:["Butang keemasan pada topi & jawatan pegawai rendah","Menjadi Maharaja","Menguasai seluruh wilayah","Tiada keistimewaan"], ans:0, exp:"Meningkatkan taraf sosial diri, keluarga dan kampung." },
+        { id:"Q35", type:"oap", sub:"7.2b", q:"Bilakah sistem peperiksaan perkhidmatan awam China dimansuhkan?", zh:"中国科举制度于哪一年被废除？", opts:["1905 (Maharani Dowager Cixi)","221 SM","29 SM","1957"], ans:0, exp:"Dimulakan pada 29 SM (Dinasti Han) dan dimansuhkan pada 1905." },
+        { id:"Q36", type:"oap", sub:"7.2b", q:"Bagaimanakah masyarakat China boleh meningkatkan taraf sosial keluarga mereka?", zh:"古代中国平民如何合法提升社会地位？", opts:["Lulus peperiksaan perkhidmatan awam","Menyertai lanun","Menolak pendidikan","Melanggar undang-undang"], ans:0, exp:"Lelaki daripada pelbagai latar belakang dibenarkan menduduki peperiksaan." },
+        { id:"Q37", type:"opb", sub:"7.2b", q:"Padanan Tahap: Menulis karangan dan sajak merupakan fokus utama...", zh:"配对：学习撰写文章与诗词属于哪一教育阶段？", opts:["Pendidikan Menengah","Pendidikan Rendah","Pendidikan Tinggi"], ans:0, exp:"Pendidikan Rendah menghafal; Tinggi menterjemah buku suci." },
+        { id:"Q38", type:"opb", sub:"7.2b", q:"Betul atau Salah: Hanya lelaki dibenarkan menduduki peperiksaan perkhidmatan awam China tanpa mengira status sosial.", zh:"判断：不论出身如何，古代科举仅限男性参加。", opts:["Betul","Salah"], ans:0, exp:"Betul — sangat kompetitif dan berasaskan ajaran Konfusianisme." },
+        { id:"Q39", type:"opb", sub:"7.2b", q:"Padanan Tahap: Dijalankan di ibu kota empayar / istana di hadapan Maharaja merujuk kepada...", zh:"配对：在皇宫殿前由皇帝主持的最高级考试是？", opts:["Jinshi (进士)","Xiucai (秀才)","Juren (举人)"], ans:0, exp:"Tempoh peperiksaan selama 13 hari." },
+        { id:"Q40", type:"oap", sub:"7.2b", q:"Antara berikut, yang manakah matlamat utama sistem pendidikan Tamadun China (L-M-M-M)?", zh:"以下哪项是中国古代教育的核心目标？", opts:["Memupuk nilai moral & memilih pegawai kerajaan berwibawa","Melatih askar Sparta","Membina Colosseum","Menakluk Kalinga"], ans:0, exp:"Lulus peperiksaan, Moral, Mengekalkan Konfusianisme, Memilih pegawai." }
+      ];
+
+      // 20 WORD PROBLEMS / KBAT (5:3:2 => 10 Rendah, 6 Sederhana, 4 Tinggi/KBAT)
+      const WORD_PROBLEMS = Array.from({ length: 20 }, (_, idx) => {
+        const n = idx + 1;
+        const level = n <= 10 ? "Rendah (基础)" : n <= 16 ? "Sederhana (应用)" : "Tinggi / KBAT (高阶思维)";
+        const cls = n <= 10 ? "ren" : n <= 16 ? "sed" : "kbat";
+        const templates = [
+          { title: "Perang Kalinga & Tiang Asoka", zh: "羯陵伽战役与阿育王石柱", stim: "Selepas Perang Kalinga mengorbankan lebih 100,000 nyawa, Asoka menghentikan perluasan fizikal.", a: "Apakah dua bentuk perluasan kuasa dalam Tamadun India?", b: "Mengapakah Tiang Asoka diletakkan di kawasan tumpuan ramai?", c: "Nilaikan kesan pendekatan keamanan Asoka terhadap kestabilan empayar Maurya.", marks: 6, hints: ["Perluasan fizikal dan perluasan keagamaan.", "Supaya rakyat dapat membaca dan mematuhi undang-undang bertoleransi.", "Mewujudkan keamanan, keharmonian dan mengurangkan pertumpahan darah."] },
+          { title: "Penyeragaman Dinasti Qin", zh: "秦始皇统一与标准化", stim: "Maharaja Qin Shi Huang menyatukan China (221 SM) serta menyeragamkan tulisan, mata wang dan timbangan.", a: "Senaraikan DUA sumbangan utama Qin Shi Huang.", b: "Mengapakah Tembok Besar China dibina?", c: "Bagaimanakah penyeragaman sistem tulisan membantu perpaduan rakyat China sehingga kini?", marks: 6, hints: ["Menyatukan China, menyeragamkan tulisan/mata wang/timbangan, bina Tembok Besar.", "Untuk menangkis serangan orang gasar dari utara.", "Memudahkan komunikasi, pentadbiran, perdagangan dan mengekalkan identiti budaya."] },
+          { title: "Ketelusan Peperiksaan Awam China", zh: "中国科举制的公平与严格", stim: "Calon peperiksaan awam China dikurung selama 3 hari dan dikenakan hukuman mati jika meniru.", a: "Nyatakan TIGA tahap peperiksaan perkhidmatan awam China.", b: "Mengapakah kawalan keselamatan dilaksanakan dengan sangat ketat?", c: "Bandingkan sistem peperiksaan awam China dengan sistem peperiksaan di Malaysia hari ini.", marks: 6, hints: ["Xiucai (秀才), Juren (举人), Jinshi (进士).", "Untuk mengelakkan penipuan dan memastikan hanya pegawai berkebolehan dipilih.", "Kedua-duanya menilai kelayakan melalui ujian; Malaysia terbuka kepada lelaki & wanita dan tiada hukuman mati."] },
+          { title: "Pendidikan & Taraf Sosial", zh: "教育与社会流动", stim: "Dalam Tamadun China, lelaki yang lulus peperiksaan dapat meningkatkan taraf sosial keluarga dan kampung.", a: "Senaraikan TIGA peringkat sistem pendidikan Tamadun China.", b: "Apakah peranan penciptaan kertas oleh Cai Lun terhadap pendidikan?", c: "Mengapakah pendidikan dianggap sebagai agen perubahan utama kepada kemajuan sesebuah negara?", marks: 6, hints: ["Rendah, Menengah, Tinggi.", "Memudahkan penulisan, penyimpanan ilmu dan penyebaran buku suci.", "Melahirkan tenaga kerja berilmu, bermoral dan berdaya saing untuk membangunkan negara."] }
+        ];
+        const t = templates[idx % templates.length];
+        return {
+          id: `KBAT${String(n).padStart(2, "0")}`,
+          num: n, level, cls,
+          title: `${t.title} #${n}`, zh: t.zh, stim: t.stim,
+          a: t.a, b: t.b, c: t.c, marks: t.marks, hints: t.hints,
+          scheme: [
+            "(a) Fakta sejarah tepat [2 markah]",
+            "(b) Huraian sebab-akibat / fungsi [2 markah]",
+            "(c) Penilaian KBAT / perkaitan moden [2 markah]"
+          ]
+        };
+      });
+
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let wpIndex = 0;
+      const wpHintsShown = {};
+      const wpSchemeOpen = {};
+      let asokaFb = "";
+      let examFb = "";
+
+      function updateHeader() {
+        document.getElementById("streak-pill").textContent = `🔥 ${state.streak} Hari Berterusan`;
+        document.getElementById("score-pill").textContent = `⭐ ${state.score} Skor`;
+        document.getElementById("kesilapan-tab-btn").innerHTML = `📕 Buku Kesilapan <span class="zh">(错题本)</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        const before = state.unlockedBadges.length;
+        if (state.asokaIdx >= 3 && !state.unlockedBadges.includes("utusan_asoka")) state.unlockedBadges.push("utusan_asoka");
+        if (state.examLevel >= 3 && !state.unlockedBadges.includes("sarjana_jinshi")) state.unlockedBadges.push("sarjana_jinshi");
+        if (state.score >= 100 && !state.unlockedBadges.includes("pakar_india_china")) state.unlockedBadges.push("pakar_india_china");
+        if (state.unlockedBadges.length !== before) saveState();
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tab}`));
+        if (tab === "kesilapan") renderMistakes();
+        if (tab === "pelekat") renderStickers();
+        if (tab === "tetapan") renderSettings();
+      }
+
+      function renderSummary() {
+        const el = document.getElementById("panel-ringkasan");
+        const ast = ASOKA_STEPS[state.asokaIdx] || ASOKA_STEPS[0];
+        const est = EXAM_STAGES[state.examLevel] || EXAM_STAGES[0];
+
+        el.innerHTML = `
+          <div class="card">
+            <h2>7.1 Tamadun India — Perluasan Kuasa ("F-K") <span class="zh">印度文明：武力与宗教扩张</span></h2>
+            <p>Tamadun India beralih dari Lembah Sungai Indus ke <strong>Lembah Sungai Ganges (恒河流域)</strong> yang subur. Kerajaan kecil (<em>Janapada</em>) bergabung menjadi kerajaan besar (<em>Mahajanapada</em>) seperti Magadha, Kosala dan Avanti.</p>
+            ${svgIndiaFK()}
+            <div class="widget-card">
+              <h3 style="margin:0 0 8px;">Widget 1: Titik Perubahan Maharaja Asoka &amp; Tiang Asoka <span class="zh">阿育王转变模拟器</span></h3>
+              <div class="timeline-row">
+                ${ASOKA_STEPS.map((s, idx) => `<button class="stage-btn ${idx === state.asokaIdx ? "active" : ""}" data-asoka="${idx}">${s.name}<br/><span class="zh">${s.zh}</span></button>`).join("")}
+              </div>
+              <div class="feedback">
+                <strong>${ast.name} <span class="zh">(${ast.zh})</span> — ${ast.mode}:</strong> ${ast.desc}
+                <p style="margin:8px 0 6px;"><strong>Cabaran:</strong> ${ast.q}</p>
+                <div class="row-flex" style="justify-content:flex-start;">
+                  ${ast.opts.map((o, i) => `<button class="btn ${i === 0 ? "primary" : ""}" data-asoka-ans="${i}">${o}</button>`).join("")}
+                </div>
+                ${asokaFb ? `<div style="margin-top:8px; font-weight:700;">${asokaFb}</div>` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="china-h">7.2 Tamadun China — Dinasti Qin &amp; Han ("Q-H") <span class="china-zh">中华文明：秦汉与科举制度</span></h2>
+            <div class="grid-2">
+              <div class="mini-card china-card">
+                <h4>Dinasti Qin (221–206 SM) <span class="china-zh">秦朝</span></h4>
+                <p>Diasaskan oleh <strong>Maharaja Qin Shi Huang (秦始皇)</strong>: menyatukan China, menyeragamkan tulisan, mata wang, timbangan &amp; sukatan, serta membina <strong>Tembok Besar China (万里长城)</strong>.</p>
+              </div>
+              <div class="mini-card china-card">
+                <h4>Dinasti Han (206 SM–220 M) <span class="china-zh">汉朝</span></h4>
+                <p>Diasaskan oleh Liu Bang (Han Gaozu). Gemilang di bawah <strong>Han Wu Di (汉武帝)</strong>: membuka <strong>Laluan Sutera (丝绸之路)</strong> &amp; memulakan peperiksaan awam berteraskan Konfusianisme.</p>
+              </div>
+            </div>
+            <div style="margin:10px 0;">
+              <span class="memory-pill china-p">Matlamat Pendidikan "L-M-M-M": Lulus peperiksaan • Moral &amp; etika • Mengekalkan Konfusianisme • Memilih pegawai</span>
+            </div>
+            ${svgExamPyramid()}
+            <div class="widget-card china-w">
+              <h3 style="margin:0 0 8px;">Widget 2: Simulasi Peperiksaan Perkhidmatan Awam Dinasti Han <span class="china-zh">汉朝科举殿试通关模拟器</span></h3>
+              <div class="timeline-row">
+                ${EXAM_STAGES.map((s, idx) => `<button class="stage-btn ${idx === state.examLevel ? "china-active" : ""}" data-exam="${idx}">${s.name}<br/><span class="china-zh">${s.zh}</span></button>`).join("")}
+              </div>
+              <div class="feedback">
+                <strong>${est.name} <span class="china-zh">(${est.zh})</span>:</strong> ${est.task}
+                <p style="margin:8px 0 6px;"><strong>Soalan Ujian:</strong> ${est.q}</p>
+                <div class="row-flex" style="justify-content:flex-start;">
+                  ${est.opts.map((o, i) => `<button class="btn ${i === 0 ? "china" : ""}" data-exam-ans="${i}">${o}</button>`).join("")}
+                </div>
+                ${examFb ? `<div style="margin-top:8px; font-weight:700;">${examFb}</div>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function recordMistake(id, prompt, correctAnswer) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === id)) {
+          state.mistakes.unshift({ id, prompt, correctAnswer });
+          saveState();
+        }
+      }
+
+      function renderQuiz() {
+        const el = document.getElementById("panel-kuiz");
+        const filters = [
+          ["ALL", "Semua (40)"],
+          ["7.1a", "7.1a Dinasti Maurya & Asoka"],
+          ["7.1b", "7.1b Dinasti Gupta & Bentuk Perluasan"],
+          ["7.2a", "7.2a Dinasti Qin & Han"],
+          ["7.2b", "7.2b Sistem Pendidikan & Peperiksaan Awam"]
+        ];
+        const q = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const saved = state.quizAnswers[q.id];
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mod Kuiz <span class="zh">测验</span> — Soalan ${quizCursor + 1} daripada ${quizQueue.length}</h2>
+              <button class="btn primary" id="rand5-btn">Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+            </div>
+            <div class="filter-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-card">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">
+                <span class="badge-tag">${q.id}</span>
+                <span class="badge-tag">${q.type.toUpperCase()}</span>
+                <span class="badge-tag">${q.sub}</span>
+              </div>
+              <h3 style="margin:6px 0;">${q.q} <span class="zh">(${q.zh})</span></h3>
+              ${q.opts.map((opt, i) => {
+                let cls = "option-btn";
+                if (saved) {
+                  if (i === q.ans) cls += " correct";
+                  else if (i === saved.choice && !saved.correct) cls += " wrong";
+                }
+                return `<button class="${cls}" data-qopt="${i}">${String.fromCharCode(65 + i)}. ${opt}</button>`;
+              }).join("")}
+              ${saved ? `<div class="feedback"><strong>${saved.correct ? "✅ Betul! (+5 Skor)" : "❌ Kurang tepat"}</strong> — ${q.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:14px;">
+                <button class="btn" id="q-prev" ${quizCursor === 0 ? "disabled" : ""}>← Sebelumnya</button>
+                <button class="btn primary" id="q-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Seterusnya →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSubjektif() {
+        const el = document.getElementById("panel-subjektif");
+        const wp = WORD_PROBLEMS[wpIndex];
+        const shown = wpHintsShown[wp.id] || 0;
+        const showScheme = Boolean(wpSchemeOpen[wp.id]);
+        const done = state.completedWord.includes(wp.id);
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Soalan Subjektif / KBAT <span class="zh">应用题</span> (${wp.num}/20)</h2>
+              <select id="wp-select">
+                ${WORD_PROBLEMS.map((w, i) => `<option value="${i}" ${i === wpIndex ? "selected" : ""}>#${w.num}: ${w.title} [${w.level}]</option>`).join("")}
+              </select>
+            </div>
+            <div style="margin:8px 0;">
+              <span class="badge-tag ${wp.cls}">${wp.level}</span>
+              <span class="badge-tag">${wp.marks} Markah</span>
+              ${done ? `<span class="badge-tag" style="background:#dcfce7;color:#166534;">✓ Selesai</span>` : ""}
+            </div>
+            <h3>${wp.title} <span class="zh">(${wp.zh})</span></h3>
+            <div class="feedback"><strong>Rangsangan:</strong> ${wp.stim}</div>
+            <div class="subq"><strong>(a)</strong> ${wp.a}</div>
+            <div class="subq"><strong>(b)</strong> ${wp.b}</div>
+            <div class="subq"><strong>(c)</strong> ${wp.c}</div>
+            <div class="row-flex" style="justify-content:flex-start; margin-top:12px;">
+              <button class="btn primary" id="wp-hint-btn" ${shown >= wp.hints.length ? "disabled" : ""}>${shown >= wp.hints.length ? "Semua Pembayang Dipaparkan" : "Tunjuk Pembayang Seterusnya (+1 Langkah / 下一步提示)"}</button>
+              <button class="btn" id="wp-hint-reset">Reset Pembayang</button>
+              <button class="btn accent" id="wp-scheme-btn">${showScheme ? "Sembunyi" : "Papar"} Skema Pemarkahan <span class="zh">(评分标准)</span></button>
+              <button class="btn" id="wp-done-btn">${done ? "✓ Sudah Selesai" : "Tandakan Selesai (+10 Skor)"}</button>
+            </div>
+            ${shown > 0 ? `<div class="hint-box"><strong>Pembayang (${shown}/${wp.hints.length}):</strong><ul>${wp.hints.slice(0, shown).map((h) => `<li>${h}</li>`).join("")}</ul></div>` : ""}
+            ${showScheme ? `<div class="mark-box"><strong>Skema Pemarkahan <span class="zh">(评分标准)</span>:</strong><ul>${wp.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderMistakes() {
+        const el = document.getElementById("panel-kesilapan");
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Buku Kesilapan <span class="zh">错题本</span></h2>
+              <button class="btn danger" id="clear-err-btn">Padam Semua <span class="zh">(清空错题)</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? `<p>Tahniah! Tiada soalan salah direkodkan buat masa ini.</p>`
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><em>Jawapan tepat: ${m.correctAnswer}</em></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderStickers() {
+        checkBadges();
+        const el = document.getElementById("panel-pelekat");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Pelekat &amp; Pencapaian <span class="zh">贴纸</span></h2>
+            <p>Hari berterusan: <strong>${state.streak} hari</strong> • Skor terkumpul: <strong>${state.score}</strong> • KBAT selesai: <strong>${state.completedWord.length}/20</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "unlocked" : "locked"}">
+                  <div style="font-size:32px;">${ok ? b.icon : "🔒"}</div>
+                  <strong>${b.name}</strong><br/><span class="zh">${b.zh}</span>
+                  <p style="font-size:12.5px; margin:6px 0 0;">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        const el = document.getElementById("panel-tetapan");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Tetapan <span class="zh">设置</span></h2>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} /> Papar Terjemahan 华语 [中文]</label>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-auto" ${state.autoSaveMistakes ? "checked" : ""} /> Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</label>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} /> Saiz Teks Besar <span class="zh">(大号字体)</span></label>
+            <button class="btn danger" id="open-reset-btn" style="margin-top:12px;">Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></button>
+          </div>
+        `;
+      }
+
+      function init() {
+        updateHeader();
+        renderSummary();
+        renderQuiz();
+        renderSubjektif();
+        renderMistakes();
+        renderStickers();
+        renderSettings();
+
+        document.getElementById("tab-nav").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "wp-select") { wpIndex = Number(e.target.value); renderSubjektif(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-auto") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHeader(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          // Widget 1: Asoka
+          const ab = e.target.closest("[data-asoka]");
+          if (ab) { state.asokaIdx = Number(ab.dataset.asoka); asokaFb = ""; saveState(); checkBadges(); renderSummary(); return; }
+          const aa = e.target.closest("[data-asoka-ans]");
+          if (aa) {
+            const st = ASOKA_STEPS[state.asokaIdx];
+            if (Number(aa.dataset.asokaAns) === st.ans) {
+              state.score += 3;
+              asokaFb = `<span style="color:#15803d;">✅ Tepat! (+3 Skor) — Anda memahami strategi ${st.name}.</span>`;
+              saveState(); checkBadges(); updateHeader();
+            } else {
+              asokaFb = `<span style="color:#b91c1c;">❌ Cuba lagi! Semak penerangan ${st.name}.</span>`;
+            }
+            renderSummary(); return;
+          }
+
+          // Widget 2: Han Exam
+          const eb = e.target.closest("[data-exam]");
+          if (eb) { state.examLevel = Number(eb.dataset.exam); examFb = ""; saveState(); checkBadges(); renderSummary(); return; }
+          const ea = e.target.closest("[data-exam-ans]");
+          if (ea) {
+            const st = EXAM_STAGES[state.examLevel];
+            if (Number(ea.dataset.examAns) === st.ans) {
+              state.score += 5;
+              examFb = `<span style="color:#15803d;">✅ Lulus! (+5 Skor) — Anda layak ke tahap seterusnya!</span>`;
+              saveState(); checkBadges(); updateHeader();
+            } else {
+              examFb = `<span style="color:#b91c1c;">❌ Kurang tepat! Cuba lagi.</span>`;
+            }
+            renderSummary(); return;
+          }
+
+          // Quiz
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.sub === quizFilter).map((x) => x.i);
+            quizCursor = 0; renderQuiz(); return;
+          }
+          if (e.target.id === "rand5-btn") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5); quizCursor = 0; renderQuiz(); return;
+          }
+          const qOpt = e.target.closest("[data-qopt]");
+          if (qOpt) {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.qopt);
+            const correct = choice === q.ans;
+            if (!state.quizAnswers[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.opts[q.ans]);
+            state.quizAnswers[q.id] = { choice, correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz(); return;
+          }
+          if (e.target.id === "q-prev" && quizCursor > 0) { quizCursor -= 1; renderQuiz(); }
+          if (e.target.id === "q-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderQuiz(); }
+
+          // Subjektif / KBAT
+          if (e.target.id === "wp-hint-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpHintsShown[wp.id] = Math.min(wp.hints.length, (wpHintsShown[wp.id] || 0) + 1);
+            renderSubjektif();
+          }
+          if (e.target.id === "wp-hint-reset") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpHintsShown[wp.id] = 0; renderSubjektif();
+          }
+          if (e.target.id === "wp-scheme-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpSchemeOpen[wp.id] = !wpSchemeOpen[wp.id]; renderSubjektif();
+          }
+          if (e.target.id === "wp-done-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            if (!state.completedWord.includes(wp.id)) {
+              state.completedWord.push(wp.id); state.score += 10;
+              saveState(); checkBadges(); updateHeader();
+            }
+            renderSubjektif();
+          }
+
+          // Mistakes & Reset
+          if (e.target.id === "clear-err-btn") { state.mistakes = []; saveState(); updateHeader(); renderMistakes(); }
+          if (e.target.id === "open-reset-btn") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "cancel-reset-btn") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "confirm-reset-btn") {
+            state = defaultState(); saveState();
+            asokaFb = ""; examFb = ""; quizCursor = 0; wpIndex = 0;
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHeader(); renderSummary(); renderQuiz(); renderSubjektif(); renderMistakes(); renderStickers(); renderSettings();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

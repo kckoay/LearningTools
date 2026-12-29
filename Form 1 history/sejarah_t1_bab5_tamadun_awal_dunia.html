@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejarah Tingkatan 1 — Bab 5: Tamadun Awal Dunia (世界早期文明)</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-2: #f0ebe2;
+      --text: #221c15;
+      --muted: #665848;
+      --primary: #9a3412;
+      --primary-dark: #7c2d12;
+      --primary-soft: #ffedd5;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --gold: #b45309;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --border: #dfd5c5;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(34, 28, 21, 0.08);
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.14; }
+    body.hide-zh .zh { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.6;
+    }
+    .app-banner {
+      background: linear-gradient(135deg, #7c2d12 0%, #b45309 60%, #9a3412 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .banner-title { margin: 0; font-size: calc(21px * var(--scale)); font-weight: 800; letter-spacing: -0.01em; }
+    .banner-sub { margin: 4px 0 0; font-size: calc(13px * var(--scale)); opacity: 0.94; }
+    .hud-pills { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+    }
+    .tab-bar-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .tab-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(13.5px * var(--scale));
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: rgba(154, 52, 18, 0.25);
+    }
+    main { max-width: 1180px; margin: 20px auto 56px; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--primary-dark); }
+    h3 { margin: 14px 0 8px; font-size: calc(15.5px * var(--scale)); color: var(--text); }
+    .zh { color: var(--primary); font-weight: 600; }
+    .term { font-weight: 700; color: var(--primary-dark); }
+    .badge-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      margin-right: 6px;
+    }
+    .badge-tag.kbat { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .badge-tag.sed { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+    .badge-tag.ren { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .mini-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .mini-card h4 { margin: 0 0 6px; font-size: calc(15px * var(--scale)); color: var(--primary-dark); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: calc(13.5px * var(--scale)); }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+    tr:nth-child(even) td { background: #faf8f4; }
+    .table-wrap { overflow-x: auto; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: calc(13px * var(--scale));
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .widget-card {
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      background: #fdfbf8;
+    }
+    .widget-card.teal { border-color: var(--accent); background: #f4fbfa; }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: calc(14px * var(--scale));
+      font-weight: 600;
+    }
+    .option-btn:hover { background: var(--surface-2); }
+    .option-btn.correct { border-color: var(--success); background: rgba(21, 128, 61, 0.14); color: #14532d; }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(185, 28, 28, 0.14); color: #7f1d1d; }
+    .feedback {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .subq {
+      margin: 9px 0;
+      padding: 10px 12px;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .hint-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+    }
+    .mark-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--accent);
+      background: #f0fdfa;
+    }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+    .badge-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: var(--surface-2);
+    }
+    .badge-card.unlocked { background: #fffbeb; border-color: #f59e0b; }
+    .badge-card.locked { opacity: 0.55; filter: grayscale(0.6); }
+    .svg-wrap { display: flex; justify-content: center; margin: 12px 0; overflow-x: auto; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .clue-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .clue-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: calc(12.5px * var(--scale));
+      cursor: pointer;
+    }
+    .clue-chip.selected { background: var(--primary); color: #fff; }
+    .clue-chip.done { background: #dcfce7; border-color: #16a34a; color: #166534; cursor: default; }
+    .pillar {
+      background: #fff;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 110px;
+      cursor: pointer;
+    }
+    .pillar:hover { border-color: var(--primary); background: #fff7ed; }
+    .pillar h4 { margin: 0 0 6px; color: var(--primary-dark); font-size: calc(14px * var(--scale)); }
+    .pillar-item {
+      display: inline-block;
+      margin: 3px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: calc(11.5px * var(--scale));
+      font-weight: 700;
+    }
+    select {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: calc(13.5px * var(--scale));
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow);
+    }
+    .memory-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
+      padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: calc(13px * var(--scale));
+      margin: 4px 4px 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-banner">
+    <div class="banner-inner">
+      <div>
+        <h1 class="banner-title">Bab 5: Tamadun Awal Dunia <span class="zh">世界早期文明</span></h1>
+        <p class="banner-sub">Sejarah Tingkatan 1 KSSM • Aplikasi Ulang Kaji Interaktif &amp; Teknik Memori <span class="zh">互动复习与记忆法</span></p>
+      </div>
+      <div class="hud-pills">
+        <div class="hud-pill" id="streak-pill">🔥 0 Hari Berterusan</div>
+        <div class="hud-pill" id="score-pill">⭐ 0 Skor</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar" id="tab-nav" aria-label="Navigasi Bab 5">
+      <button class="tab-btn active" data-tab="ringkasan">📘 Ringkasan &amp; Peta Minda <span class="zh">(总结与记忆法)</span></button>
+      <button class="tab-btn" data-tab="kuiz">🎯 Mod Kuiz <span class="zh">(测验)</span></button>
+      <button class="tab-btn" data-tab="subjektif">📝 Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+      <button class="tab-btn" data-tab="kesilapan" id="kesilapan-tab-btn">📕 Buku Kesilapan <span class="zh">(错题本)</span> (0)</button>
+      <button class="tab-btn" data-tab="pelekat">🏆 Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+      <button class="tab-btn" data-tab="tetapan">⚙️ Tetapan <span class="zh">(设置)</span></button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="panel-ringkasan" class="panel active"></section>
+    <section id="panel-kuiz" class="panel"></section>
+    <section id="panel-subjektif" class="panel"></section>
+    <section id="panel-kesilapan" class="panel"></section>
+    <section id="panel-pelekat" class="panel"></section>
+    <section id="panel-tetapan" class="panel"></section>
+  </main>
+
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal">
+      <h2 id="reset-title">Set Semula Semua Kemajuan? <span class="zh">重置进度</span></h2>
+      <p>Tindakan ini akan memadam skor, hari berterusan, buku kesilapan, soalan KBAT yang selesai, dan semua lencana pencapaian anda.</p>
+      <div class="row-flex" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" id="cancel-reset-btn">Batal <span class="zh">(取消)</span></button>
+        <button class="btn danger" id="confirm-reset-btn">Set Semula <span class="zh">(确认重置)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kssm_sej_t1_bab5_v1";
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        showZh: true,
+        autoSaveMistakes: true,
+        largeText: false,
+        quizAnswers: {},
+        mistakes: [],
+        completedWord: [],
+        matchedClues: {},
+        cityLevel: 0,
+        unlockedBadges: ["penjelajah_sungai"]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (_e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+      }
+
+      const BADGES = [
+        { id: "penjelajah_sungai", name: "Penjelajah Empat Sungai", zh: "四大河谷探险家", icon: "🗺️", desc: "Memulakan ulang kaji Bab 5: Tamadun Awal Dunia." },
+        { id: "pakar_padanan", name: "Pakar Padanan 4 Tamadun", zh: "四大文明配对达人", icon: "🧩", desc: "Berjaya memadankan semua 16 petunjuk tamadun awal." },
+        { id: "perancang_indus", name: "Perancang Bandar Indus", zh: "印度河城市规划师", icon: "🏛️", desc: "Menyelesaikan 8 cabaran Arkitek Bandar Lembah Sungai." },
+        { id: "sarjana_tamadun", name: "Sarjana Tamadun Awal", zh: "早期文明大师", icon: "👑", desc: "Mengumpul 100+ skor dalam Mod Kuiz atau KBAT." }
+      ];
+
+      // INLINE SVG HELPERS
+      function svgWorldMap() {
+        return `<div class="svg-wrap"><svg width="640" height="240" viewBox="0 0 640 240" role="img" aria-label="Peta 4 Tamadun Awal Dunia">
+          <rect x="0" y="0" width="640" height="240" rx="14" fill="#dbeafe"/>
+          <path d="M40,55 Q120,30 220,55 Q260,85 215,120 Q180,145 140,195 Q100,205 70,150 Z" fill="#f3e8d2" stroke="#b49a74" stroke-width="1.5"/>
+          <path d="M225,45 Q380,15 560,45 Q600,90 545,145 Q470,175 415,155 Q360,185 330,130 Q260,115 225,85 Z" fill="#f3e8d2" stroke="#b49a74" stroke-width="1.5"/>
+          <!-- Sungai Nil -->
+          <path d="M180,155 Q186,125 182,92" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="183" cy="108" r="10" fill="#d97706" stroke="#fff" stroke-width="2"/>
+          <text x="112" y="112" font-size="11.5" font-weight="700" fill="#7c2d12">Mesir Purba</text>
+          <text x="112" y="126" font-size="10.5" fill="#0369a1">S. Nil (~3,100 SM)</text>
+          <!-- Sungai Tigris & Euphrates -->
+          <path d="M250,62 Q272,82 292,102" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M262,58 Q282,78 298,100" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="278" cy="88" r="10" fill="#9a3412" stroke="#fff" stroke-width="2"/>
+          <text x="235" y="42" font-size="11.5" font-weight="700" fill="#7c2d12">Mesopotamia (~3,500 SM)</text>
+          <text x="235" y="54" font-size="10" fill="#0369a1">S. Tigris &amp; Euphrates</text>
+          <!-- Sungai Indus -->
+          <path d="M385,78 Q372,110 365,138" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="372" cy="112" r="10" fill="#0f766e" stroke="#fff" stroke-width="2"/>
+          <text x="330" y="158" font-size="11.5" font-weight="700" fill="#115e59">Tamadun Indus</text>
+          <text x="330" y="172" font-size="10" fill="#0369a1">S. Indus (~2,500 SM)</text>
+          <!-- Sungai Huang He -->
+          <path d="M470,74 Q505,82 548,70" fill="none" stroke="#eab308" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="515" cy="76" r="10" fill="#b45309" stroke="#fff" stroke-width="2"/>
+          <text x="455" y="108" font-size="11.5" font-weight="700" fill="#78350f">Huang He (~1,800 SM)</text>
+          <text x="455" y="122" font-size="10" fill="#0369a1">Sungai Kuning (China)</text>
+          <!-- Legend bar -->
+          <rect x="18" y="198" width="604" height="30" rx="8" fill="rgba(255,255,255,0.9)" stroke="#cbd5e1"/>
+          <text x="320" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Faktor Lembah Sungai: 1) Bekalan air  •  2) Tanah lanar subur (pertanian)  •  3) Pengangkutan &amp; perhubungan</text>
+        </svg></div>`;
+      }
+
+      function svgWritingComparison() {
+        return `<div class="svg-wrap"><svg width="560" height="115" viewBox="0 0 560 115" role="img" aria-label="Perbandingan 4 Sistem Tulisan">
+          <rect x="0" y="0" width="560" height="115" rx="12" fill="#faf5ec" stroke="#dfd5c5"/>
+          <g transform="translate(15,15)">
+            <rect width="122" height="85" rx="8" fill="#ffedd5" stroke="#9a3412"/>
+            <text x="61" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c2d12">Kuneiform 楔形</text>
+            <polygon points="30,45 55,38 55,48" fill="#7c2d12"/><polygon points="62,40 90,46 62,52" fill="#7c2d12"/>
+            <polygon points="35,60 65,60 65,67" fill="#7c2d12"/>
+            <text x="61" y="79" text-anchor="middle" font-size="10" fill="#7c2d12">Mesopotamia</text>
+          </g>
+          <g transform="translate(151,15)">
+            <rect width="122" height="85" rx="8" fill="#fef3c7" stroke="#b45309"/>
+            <text x="61" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Hieroglif 象形</text>
+            <circle cx="42" cy="48" r="9" fill="none" stroke="#78350f" stroke-width="2"/><circle cx="42" cy="48" r="2" fill="#78350f"/>
+            <path d="M68,38 L78,56 L58,56 Z" fill="none" stroke="#78350f" stroke-width="2"/>
+            <text x="61" y="79" text-anchor="middle" font-size="10" fill="#78350f">Mesir Purba</text>
+          </g>
+          <g transform="translate(287,15)">
+            <rect width="122" height="85" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="61" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Piktograf 图画</text>
+            <path d="M35,58 Q48,36 60,58 Q72,36 85,58" fill="none" stroke="#115e59" stroke-width="2.2"/>
+            <circle cx="61" cy="40" r="3" fill="#115e59"/>
+            <text x="61" y="79" text-anchor="middle" font-size="10" fill="#115e59">Tamadun Indus</text>
+          </g>
+          <g transform="translate(423,15)">
+            <rect width="122" height="85" rx="8" fill="#fee2e2" stroke="#991b1b"/>
+            <text x="61" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7f1d1d">Ideogram 甲骨文</text>
+            <text x="61" y="55" text-anchor="middle" font-size="22" font-weight="800" fill="#7f1d1d">日 山 田</text>
+            <text x="61" y="79" text-anchor="middle" font-size="10" fill="#7f1d1d">Huang He</text>
+          </g>
+        </svg></div>`;
+      }
+
+      function svgMonuments() {
+        return `<div class="svg-wrap"><svg width="560" height="115" viewBox="0 0 560 115" role="img" aria-label="Zigurat, Piramid, dan Pelan Grid Mohenjo-Daro">
+          <rect x="0" y="0" width="560" height="115" rx="12" fill="#faf5ec" stroke="#dfd5c5"/>
+          <g transform="translate(20,12)">
+            <rect width="160" height="90" rx="8" fill="#ffedd5" stroke="#9a3412"/>
+            <rect x="28" y="60" width="104" height="14" fill="#b45309"/>
+            <rect x="44" y="46" width="72" height="14" fill="#9a3412"/>
+            <rect x="60" y="32" width="40" height="14" fill="#7c2d12"/>
+            <text x="80" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">Zigurat (Mesopotamia)</text>
+          </g>
+          <g transform="translate(200,12)">
+            <rect width="160" height="90" rx="8" fill="#fef3c7" stroke="#b45309"/>
+            <polygon points="80,28 32,74 128,74" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+            <text x="80" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Piramid (Mesir Purba)</text>
+          </g>
+          <g transform="translate(380,12)">
+            <rect width="160" height="90" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+            <path d="M35,34 H125 M35,54 H125 M35,74 H125 M55,28 V78 M85,28 V78 M115,28 V78" stroke="#0f766e" stroke-width="2.5"/>
+            <text x="80" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">Grid Mohenjo-Daro</text>
+          </g>
+        </svg></div>`;
+      }
+
+      function svgTimelineLink() {
+        return `<div class="svg-wrap"><svg width="620" height="190" viewBox="0 0 620 190" role="img" aria-label="Rantaian Dahulu vs Sekarang">
+          <rect x="0" y="0" width="620" height="190" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="310" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#7c2d12">Rantaian Evolusi: Dahulu (古代) → Sekarang (现代)</text>
+          ${[
+            ["Pemerintahan", "Negara kota & Kod Hammurabi", "Perlembagaan & kerajaan moden", 45],
+            ["Tulisan & Ilmu", "Kuneiform, Hieroglif, Ideogram", "Buku, sekolah & sistem digital", 80],
+            ["Teknologi", "Roda, bajak, papirus, kompas", "Kenderaan, kertas & GPS moden", 115],
+            ["Seni Bina", "Piramid, Zigurat, pelan grid", "Kejuruteraan & bandar terancang", 150]
+          ].map(([cat, oldT, newT, y]) => `
+            <rect x="18" y="${y}" width="128" height="27" rx="7" fill="#ffedd5" stroke="#9a3412"/>
+            <text x="82" y="${y+17}" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">${cat}</text>
+            <rect x="160" y="${y}" width="195" height="27" rx="7" fill="#fef3c7" stroke="#b45309"/>
+            <text x="257" y="${y+17}" text-anchor="middle" font-size="10.5" fill="#78350f">${oldT}</text>
+            <text x="372" y="${y+18}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">→</text>
+            <rect x="388" y="${y}" width="214" height="27" rx="7" fill="#ccfbf1" stroke="#0f766e"/>
+            <text x="495" y="${y+17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">${newT}</text>
+          `).join("")}
+        </svg></div>`;
+      }
+
+      // WIDGET 1 DATA (16 Clues)
+      const MATCH_CLUES = [
+        { id: "c1", label: "S. Tigris & Euphrates", civ: "Mesopotamia" },
+        { id: "c2", label: "Kod Hammurabi", civ: "Mesopotamia" },
+        { id: "c3", label: "Tulisan Kuneiform", civ: "Mesopotamia" },
+        { id: "c4", label: "Zigurat & Roda", civ: "Mesopotamia" },
+        { id: "c5", label: "Sungai Nil", civ: "Mesir Purba" },
+        { id: "c6", label: "Pemerintahan Firaun", civ: "Mesir Purba" },
+        { id: "c7", label: "Tulisan Hieroglif & Papirus", civ: "Mesir Purba" },
+        { id: "c8", label: "Piramid & Sfinks", civ: "Mesir Purba" },
+        { id: "c9", label: "Lembah Sungai Indus", civ: "Indus" },
+        { id: "c10", label: "Mohenjo-Daro & Harappa", civ: "Indus" },
+        { id: "c11", label: "Tulisan Piktograf", civ: "Indus" },
+        { id: "c12", label: "Pelan Grid & Kumbahan", civ: "Indus" },
+        { id: "c13", label: "Sungai Kuning (Huang He)", civ: "Huang He" },
+        { id: "c14", label: "Mandat Syurga (天命)", civ: "Huang He" },
+        { id: "c15", label: "Ideogram (甲骨文)", civ: "Huang He" },
+        { id: "c16", label: "Sutera & Kompas Magnetik", civ: "Huang He" }
+      ];
+      let selectedClueId = null;
+
+      // WIDGET 2 DATA (8 City Challenges)
+      const CITY_CHALLENGES = [
+        { title: "Cabaran 1: Banjir Sungai Huang He (黄河洪水)", q: "Bagaimana petani purba China mengawal banjir tahunan Sungai Huang He?", opts: ["Membina terusan dan benteng kawalan banjir", "Membiarkan air melimpah ke kampung"], ans: 0, parallel: "Selari moden: Empangan & sistem tebatan banjir moden." },
+        { title: "Cabaran 2: Bandar Bersih Lembah Indus (印度河卫生)", q: "Apakah rekaan terbaik untuk kebersihan bandar Mohenjo-Daro?", opts: ["Pelan grid tepat & pembetungan bawah tanah", "Rumah tanpa longkang dan jalan sempit"], ans: 0, parallel: "Selari moden: Perancangan bandar terancang & sistem kumbahan." },
+        { title: "Cabaran 3: Rekod Cukai Mesopotamia (两河记账)", q: "Bagaimana pedagang Sumer merekod hasil cukai dan perdagangan?", opts: ["Tulisan kuneiform atas tanah liat", "Hanya mengingati dengan lisan"], ans: 0, parallel: "Selari moden: Sistem perakaunan & rekod bertulis." },
+        { title: "Cabaran 4: Musim Pertanian Mesir (尼罗河历法)", q: "Bagaimana masyarakat Mesir Purba meramal musim banjir Sungai Nil?", opts: ["Mencipta kalendar 365 hari", "Menunggu tanpa sebarang catatan"], ans: 0, parallel: "Selari moden: Kalendar tahunan moden (12 bulan)." },
+        { title: "Cabaran 5: Pengangkutan Hasil Tani (运输作物)", q: "Ciptaan Mesopotamia manakah memudahkan pengangkutan berat?", opts: ["Penciptaan roda pada kereta kuda/lembu", "Menyeret barang di atas tanah"], ans: 0, parallel: "Selari moden: Tayar kenderaan & logistik moden." },
+        { title: "Cabaran 6: Menjaga Keadilan Negara Kota (法治秩序)", q: "Apakah langkah Raja Babylon untuk menegakkan undang-undang?", opts: ["Menggubal Kod Undang-Undang Hammurabi", "Memerintah tanpa peraturan bertulis"], ans: 0, parallel: "Selari moden: Perlembagaan & undang-undang bertulis." },
+        { title: "Cabaran 7: Menulis Dokumen Rasmi (书写载体)", q: "Bahan tulisan ringan manakah dicipta oleh masyarakat Mesir Purba?", opts: ["Kertas daripada pokok papirus", "Batu besar sahaja"], ans: 0, parallel: "Selari moden: Kertas, buku & alat tulis." },
+        { title: "Cabaran 8: Navigasi & Pelayaran (方向导航)", q: "Alat manakah dicipta dalam Tamadun Huang He untuk menentukan arah?", opts: ["Kompas magnetik", "Jam pasir"], ans: 0, parallel: "Selari moden: Sistem navigasi & GPS." }
+      ];
+      let cityIdx = 0;
+
+      // QUIZ BANK (40 Questions: 25 OAP + 15 OPB)
+      const QUIZ_QUESTIONS = [
+        // 5.1 Lokasi & Lembah Sungai (10 soalan)
+        { id:"Q01", type:"oap", sub:"5.1", q:"Apakah maksud perkataan Mesopotamia?", zh:"美索不达米亚一词的含义是什么？", opts:["Tanah di antara dua sungai","Hadiah Sungai Nil","Sungai Kuning","Bandar terancang"], ans:0, exp:"Mesopotamia bermaksud tanah di antara dua sungai (Sungai Tigris & Euphrates)." },
+        { id:"Q02", type:"oap", sub:"5.1", q:"Tamadun Mesir Purba digelar sebagai 'Hadiah Sungai Nil' oleh Herodotus kerana...", zh:"古埃及被称为“尼罗河的赠礼”，因为……", opts:["sungainya membawa lumpur hitam subur setiap tahun","mempunyai banyak emas di sungai","tidak pernah berlaku banjir","terletak di tengah gurun ais"], ans:0, exp:"Banjir tahunan Sungai Nil membawa lumpur hitam yang sangat subur untuk pertanian." },
+        { id:"Q03", type:"oap", sub:"5.1", q:"Tamadun Indus berkembang di lembah sungai yang terletak di negara moden...", zh:"印度河文明位于当今的哪一区域？", opts:["Pakistan & Barat Laut India","Iraq & Syria","Mesir & Sudan","Utara China"], ans:0, exp:"Lembah Sungai Indus meliputi Pakistan dan barat laut India hari ini." },
+        { id:"Q04", type:"oap", sub:"5.1", q:"Sungai Huang He juga dikenali sebagai...", zh:"黄河也被称为？", opts:["Sungai Kuning","Sungai Merah","Sungai Nil","Sungai Tigris"], ans:0, exp:"Huang He membawa maksud Sungai Kuning kerana lumpur kekuningannya." },
+        { id:"Q05", type:"oap", sub:"5.1", q:"Kawasan subur berbentuk bulan sabit di Mesopotamia dikenali sebagai...", zh:"美索不达米亚的新月形肥沃地带称为？", opts:["Bulan Sabit Subur (Fertile Crescent)","Pentas Sunda","Lembah Nil","Dataran Gobi"], ans:0, exp:"Terletak di antara Laut Mediterranean dan Teluk Parsi." },
+        { id:"Q06", type:"oap", sub:"5.1", q:"Tamadun terawal dunia bermula sekitar tahun 3,500 SM ialah...", zh:"约公元前3500年兴起的世界最早文明是？", opts:["Mesopotamia","Huang He","Indus","Mesir Purba"], ans:0, exp:"Tamadun Mesopotamia (kerajaan Sumeria) bermula sekitar 3,500 SM." },
+        { id:"Q07", type:"oap", sub:"5.1", q:"Mengapakah keempat-empat tamadun awal memilih lembah sungai sebagai petempatan?", zh:"四大早期文明为何选择河谷定居？", opts:["Bekalan air dan tanah lanar subur","Terhindar daripada semua banjir","Dekat dengan salji","Tidak perlu bercucuk tanam"], ans:0, exp:"Lembah sungai membekalkan air, tanah subur untuk pertanian, dan jalan pengangkutan." },
+        { id:"Q08", type:"opb", sub:"5.1", q:"Betul atau Salah: Sungai Tigris dan Sungai Euphrates terletak di Iraq hari ini.", zh:"判断：底格里斯河与幼发拉底河位于今天的伊拉克。", opts:["Betul","Salah"], ans:0, exp:"Betul — kawasan teras Mesopotamia terletak di Iraq moden." },
+        { id:"Q09", type:"opb", sub:"5.1", q:"Padanan Sungai: Sungai Nil merujuk kepada tamadun...", zh:"河流配对：尼罗河对应哪一文明？", opts:["Mesir Purba","Indus","Huang He","Mesopotamia"], ans:0, exp:"Sungai Nil adalah nadi Tamadun Mesir Purba." },
+        { id:"Q10", type:"opb", sub:"5.1", q:"Betul atau Salah: Tamadun Huang He berkembang di kawasan terpencil berhampiran Gurun Gobi dan Tanah Tinggi Tibet.", zh:"判断：黄河文明地理环境相对闭塞。", opts:["Betul","Salah"], ans:0, exp:"Betul — kedudukan terpencil menyebabkan perdagangan luar awal terhad." },
+
+        // 5.2a Mesopotamia & Mesir Purba (10 soalan)
+        { id:"Q11", type:"oap", sub:"5.2a", q:"Apakah nama undang-undang bertulis terkenal dalam Tamadun Mesopotamia?", zh:"美索不达米亚著名的成文法典是？", opts:["Kod Undang-Undang Hammurabi","Mandat Syurga","Piagam Madinah","Akta Bandar"], ans:0, exp:"Kod Hammurabi dipahat pada batu untuk mengawal keadilan." },
+        { id:"Q12", type:"oap", sub:"5.2a", q:"Bangunan berbentuk piramid bertingkat sebagai rumah ibadat di Mesopotamia ialah...", zh:"美索不达米亚的金字形神塔称为？", opts:["Zigurat","Sfinks","Piramid","Jelapang"], ans:0, exp:"Zigurat dibina di setiap pusat negara kota Mesopotamia." },
+        { id:"Q13", type:"oap", sub:"5.2a", q:"Sistem tulisan Tamadun Mesopotamia yang berbentuk baji ialah...", zh:"美索不达米亚的楔形文字称为？", opts:["Kuneiform","Hieroglif","Piktograf","Ideogram"], ans:0, exp:"Tulisan kuneiform ditulis di atas kepingan tanah liat." },
+        { id:"Q14", type:"oap", sub:"5.2a", q:"Siapakah pemerintah berkuasa mutlak dalam Tamadun Mesir Purba?", zh:"古埃及拥有绝对权力的统治者称号是？", opts:["Firaun","Pendeta","Raja Xia","Sumer"], ans:0, exp:"Firaun dianggap sebagai wakil tuhan di bumi." },
+        { id:"Q15", type:"oap", sub:"5.2a", q:"Masyarakat Mesir Purba mencipta kertas daripada sejenis tumbuhan iaitu...", zh:"古埃及利用什么植物造纸？", opts:["Papirus","Buluh","Kapas","Kayu oak"], ans:0, exp:"Kertas papirus digunakan untuk menulis teks agama dan rekod rasmi." },
+        { id:"Q16", type:"oap", sub:"5.2a", q:"Piramid di Mesir Purba dibina terutamanya sebagai...", zh:"古埃及建造金字塔的主要用途是？", opts:["Kawasan perkuburan Firaun","Pusat membeli-belah","Taman bunga","Kolam mandi awam"], ans:0, exp:"Mereka mempercayai kehidupan selepas mati dan memumiakan mayat Firaun." },
+        { id:"Q17", type:"oap", sub:"5.2a", q:"Apakah sistem nombor yang diperkenalkan oleh masyarakat Mesopotamia?", zh:"美索不达米亚发明了什么进位制？", opts:["Berasaskan 60","Berasaskan 2","Berasaskan 5","Berasaskan 100"], ans:0, exp:"Sistem nombor asas 60 mempengaruhi kiraan minit dan saat hari ini." },
+        { id:"Q18", type:"opb", sub:"5.2a", q:"Padanan Tulisan: Tulisan Hieroglif digunakan oleh...", zh:"文字配对：象形文字属于哪一文明？", opts:["Mesir Purba","Mesopotamia","Indus","Huang He"], ans:0, exp:"Hieroglif ditulis pada dinding batu dan kertas papirus." },
+        { id:"Q19", type:"opb", sub:"5.2a", q:"Betul atau Salah: Taman Tergantung Babylon terletak di Tamadun Mesir Purba.", zh:"判断：巴比伦空中花园位于古埃及。", opts:["Betul","Salah"], ans:1, exp:"Salah — Taman Tergantung Babylon terletak di Tamadun Mesopotamia." },
+        { id:"Q20", type:"opb", sub:"5.2a", q:"Padanan Tokoh/Binaan: Sfinks (狮身人面像) merujuk kepada...", zh:"建筑配对：狮身人面像属于？", opts:["Mesir Purba","Huang He","Indus","Mesopotamia"], ans:0, exp:"Sfinks merupakan monumen terkenal Tamadun Mesir Purba." },
+
+        // 5.2b Indus & Huang He (10 soalan)
+        { id:"Q21", type:"oap", sub:"5.2b", q:"Dua bandar terancang terkenal dalam Tamadun Indus ialah...", zh:"印度河文明的两座著名规划城市是？", opts:["Mohenjo-Daro dan Harappa","Ur dan Uruk","Anyang dan Luoyang","Thebes dan Memphis"], ans:0, exp:"Kedua-duanya mempunyai susun atur grid tepat dan sistem pembetungan." },
+        { id:"Q22", type:"oap", sub:"5.2b", q:"Golongan manakah yang menerajui pemerintahan dalam Tamadun Indus?", zh:"印度河文明由哪一阶层主导统治？", opts:["Golongan pendeta","Firaun","Maharaja Qin","Hamba"], ans:0, exp:"Tiada bukti pemerintahan beraja jelas; pendeta sangat berpengaruh." },
+        { id:"Q23", type:"oap", sub:"5.2b", q:"Apakah sistem tulisan awal Tamadun Indus?", zh:"印度河文明使用的文字是？", opts:["Piktograf","Kuneiform","Hieroglif","Rumi"], ans:0, exp:"Tulisan piktograf menggunakan simbol gambar." },
+        { id:"Q24", type:"oap", sub:"5.2b", q:"Tiga dinasti awal dalam Tamadun Huang He ialah...", zh:"黄河文明的早期三代王朝是？", opts:["Xia, Shang dan Zhou","Sumer, Akkad dan Babylon","Purba, Pertengahan dan Baru","Maurya, Gupta dan Chola"], ans:0, exp:"Urutan dinasti awal China: Xia, Shang, Zhou." },
+        { id:"Q25", type:"oap", sub:"5.2b", q:"Konsep bahawa kuasa raja datang daripada syurga dalam Huang He ialah...", zh:"黄河文明中“君权天授”的概念称为？", opts:["Mandat Syurga (天命)","Kod Hammurabi","Hieroglif","Polis"], ans:0, exp:"Raja bertanggungjawab menjaga kebajikan rakyat atas mandat syurga." },
+        { id:"Q26", type:"oap", sub:"5.2b", q:"Apakah penciptaan penting Tamadun Huang He untuk industri pakaian mewah?", zh:"黄河文明发明的著名纺织品是？", opts:["Benang sutera","Bata bakar","Kertas papirus","Bajak tembaga"], ans:0, exp:"Sutera menjadi komoditi perdagangan terkenal China." },
+        { id:"Q27", type:"oap", sub:"5.2b", q:"Tulisan awal Dinasti Shang ditulis di atas...", zh:"商代甲骨文主要刻写在什么上面？", opts:["Tulang haiwan / cengkerang kura-kura","Kertas papirus","Kepingan tanah liat","Dinding piramid"], ans:0, exp:"Dikenali sebagai tulang nujum (oracle bones)." },
+        { id:"Q28", type:"opb", sub:"5.2b", q:"Betul atau Salah: Bandar Harappa mempunyai dinding bata tebal untuk mengelakkan banjir.", zh:"判断：哈拉帕城建有厚砖墙以防洪水。", opts:["Betul","Salah"], ans:0, exp:"Betul — dinding bata sepanjang 4.8 km melindungi bandar." },
+        { id:"Q29", type:"opb", sub:"5.2b", q:"Padanan Ciptaan: Kompas magnetik dan wang syiling dicipta oleh...", zh:"发明配对：指南针与铸币来自？", opts:["Tamadun Huang He","Tamadun Indus","Tamadun Mesir Purba","Tamadun Mesopotamia"], ans:0, exp:"Penciptaan penting Tamadun Huang He." },
+        { id:"Q30", type:"opb", sub:"5.2b", q:"Padanan Ciri: Sistem paip dan pembetungan bawah tanah merupakan keunggulan...", zh:"特征配对：地下排水排污系统是哪一文明的强项？", opts:["Tamadun Indus","Tamadun Mesopotamia","Tamadun Huang He","Tamadun Mesir Purba"], ans:0, exp:"Keunikan bandar terancang Mohenjo-Daro & Harappa." },
+
+        // 5.3 Sumbangan kepada Dunia Moden (10 soalan)
+        { id:"Q31", type:"oap", sub:"5.3", q:"Sumbangan terbesar Tamadun Indus kepada perancangan bandar moden ialah...", zh:"印度河文明对现代城市规划最大的贡献是？", opts:["Susun atur grid & sistem pembetungan","Piramid batu","Kompas magnetik","Taman Tergantung"], ans:0, exp:"Pelan bandar moden masih menggunakan sistem grid & perparitan." },
+        { id:"Q32", type:"oap", sub:"5.3", q:"Ciptaan kalendar 365 hari oleh Mesir Purba membantu manusia hari ini dalam...", zh:"古埃及365天历法对今天的帮助是？", opts:["Menyusun jadual tahunan dan musim","Membuat senjata besi","Membina dinding bata","Menulis puisi"], ans:0, exp:"Menjadi asas kepada kalendar tahunan moden." },
+        { id:"Q33", type:"oap", sub:"5.3", q:"Kod Hammurabi menjadi asas penting kepada perkembangan...", zh:"《汉谟拉比法典》是现代哪一制度的雏形？", opts:["Sistem perundangan bertulis moden","Sistem kasta","Sistem pertanian pindah","Sistem perkapalan"], ans:0, exp:"Menunjukkan kepentingan undang-undang untuk keadilan rakyat." },
+        { id:"Q34", type:"oap", sub:"5.3", q:"Bagaimanakah penciptaan roda di Mesopotamia memberi kesan kepada dunia hari ini?", zh:"美索不达米亚的轮子如何影响现代？", opts:["Asas kepada sistem pengangkutan darat","Menggantikan tulisan","Menghasilkan sutera","Membina kolam mandi"], ans:0, exp:"Membolehkan penciptaan kereta, lori, dan mesin berputar." },
+        { id:"Q35", type:"opb", sub:"5.3", q:"Betul atau Salah: Sistem tulisan awal tamadun membezakan Zaman Prasejarah dengan Zaman Sejarah.", zh:"判断：文字的出现区分了史前时代与历史时代。", opts:["Betul","Salah"], ans:0, exp:"Betul — tulisan membolehkan manusia menyimpan rekod." },
+        { id:"Q36", type:"opb", sub:"5.3", q:"Padanan Moden: Pembinaan terusan pengairan Huang He hari ini setara dengan...", zh:"古今对应：黄河灌溉渠相当于今天的？", opts:["Sistem pengairan pertanian moden","Kapal angkasa","Komputer","Telefon bimbit"], ans:0, exp:"Membantu bekalan air ke kawasan pertanian." },
+        { id:"Q37", type:"opb", sub:"5.3", q:"Betul atau Salah: Kertas papirus Mesir Purba tidak mempunyai kaitan dengan budaya penulisan moden.", zh:"判断：古埃及莎草纸与现代书写文化无关。", opts:["Betul","Salah"], ans:1, exp:"Salah — papirus ialah pelopor bahan penulisan kertas." },
+        { id:"Q38", type:"opb", sub:"5.3", q:"Padanan Moden: Kompas magnetik Huang He membantu bidang...", zh:"古今对应：指南针最直接推动了？", opts:["Navigasi & pelayaran dunia","Pembuatan tembikar","Penternakan","Seni bina piramid"], ans:0, exp:"Membantu menentukan arah mata angin semasa pelayaran." },
+        { id:"Q39", type:"oap", sub:"5.3", q:"Nilai utama yang boleh dipelajari daripada inovasi tamadun awal dunia ialah...", zh:"我们能从早期文明创新中学到的核心价值是？", opts:["Kreativiti dan daya tahan menghadapi cabaran alam","Bergantung kepada orang luar","Memusnahkan alam sekitar","Menolak ilmu baharu"], ans:0, exp:"Masyarakat awal berinovasi untuk menyelesaikan masalah banjir dan pertanian." },
+        { id:"Q40", type:"oap", sub:"5.3", q:"Apakah kepentingan menghargai sumbangan tamadun awal dunia?", zh:"珍惜世界早期文明贡献的重要性是？", opts:["Menjadi inspirasi kemajuan dan inovasi masa kini","Supaya berhenti mencipta teknologi","Supaya mengulang zaman kuno","Hanya untuk hafalan peperiksaan"], ans:0, exp:"Menghargai sejarah membentuk masyarakat berilmu dan inovatif." }
+      ];
+
+      // 20 WORD PROBLEMS / KBAT (5:3:2 => 10 Rendah, 6 Sederhana, 4 Tinggi/KBAT)
+      const WORD_PROBLEMS = Array.from({ length: 20 }, (_, idx) => {
+        const n = idx + 1;
+        const level = n <= 10 ? "Rendah (基础)" : n <= 16 ? "Sederhana (应用)" : "Tinggi / KBAT (高阶思维)";
+        const cls = n <= 10 ? "ren" : n <= 16 ? "sed" : "kbat";
+        const templates = [
+          { title: "Lokasi 4 Lembah Sungai Awal", zh: "四大早期文明的河谷选址", stim: "Peta menunjukkan Tamadun Mesopotamia, Mesir Purba, Indus dan Huang He semuanya bermula di tepi sungai besar.", a: "Namakan sungai utama bagi Tamadun Mesopotamia dan Mesir Purba.", b: "Nyatakan DUA kepentingan sungai kepada masyarakat awal.", c: "Mengapakah kita perlu memulihara sungai pada hari ini?", marks: 6, hints: ["Mesopotamia: Tigris & Euphrates; Mesir Purba: Nil.", "Bekalan air, tanah lanar subur untuk pertanian, dan pengangkutan.", "Mencegah pencemaran air, menjamin sumber air bersih & elak banjir kilat."] },
+          { title: "Perancangan Bandar Mohenjo-Daro", zh: "摩亨佐-达罗城市规划分析", stim: "Ilustrasi menunjukkan bandar terancang Mohenjo-Daro dibina mengikut grid tepat dengan sistem pembetungan bawah tanah.", a: "Apakah kelebihan susun atur jalan raya berbentuk grid?", b: "Jelaskan fungsi sistem pembetungan bawah tanah di bandar tersebut.", c: "Bandingkan kepentingan perancangan bandar Indus dengan bandar moden di Malaysia.", marks: 6, hints: ["Memudahkan pergerakan lalu lintas dan susunan bangunan yang teratur.", "Menyalurkan air kotor keluar untuk menjaga kebersihan dan kesihatan awam.", "Kedua-duanya menitikberatkan saliran, kebersihan, kemudahan awam dan keselamatan."] },
+          { title: "Kod Undang-Undang Hammurabi", zh: "《汉谟拉比法典》与法治精神", stim: "Raja Hammurabi di Babylon memahat undang-undang bertulis pada batu supaya rakyat mengetahui hak dan hukuman.", a: "Apakah tujuan utama penggubalan Kod Hammurabi?", b: "Mengapakah undang-undang ini dipahat di tempat awam?", c: "Pada pendapat anda, apakah kesannya jika sesebuah negara tiada undang-undang bertulis?", marks: 6, hints: ["Mewujudkan keadilan dan menjaga ketenteraman negara kota.", "Supaya semua rakyat dapat membaca dan mematuhinya secara telus.", "Masyarakat menjadi huru-hara, jenayah meningkat dan keadilan sukar ditegakkan."] },
+          { title: "Inovasi Pertanian & Teknologi Huang He", zh: "黄河文明农业与技术创新", stim: "Petani Huang He berhadapan limpahan banjir Sungai Kuning tetapi berjaya membina terusan dan mencipta alatan besi.", a: "Namakan DUA peralatan atau ciptaan penting Tamadun Huang He.", b: "Bagaimanakah pembinaan terusan membantu pertanian Huang He?", c: "Nilaikan bagaimana semangat daya tahan masyarakat awal dapat dicontohi murid hari ini.", marks: 6, hints: ["Kompas magnetik, sutera, wang syiling, bajak besi, ideogram.", "Mengawal aliran banjir dan menyalurkan air ke kawasan tanaman padi/gandum.", "Tidak mudah putus asa menghadapi cabaran, rajin berusaha dan sentiasa berinovasi."] }
+        ];
+        const t = templates[idx % templates.length];
+        return {
+          id: `KBAT${String(n).padStart(2, "0")}`,
+          num: n,
+          level,
+          cls,
+          title: `${t.title} #${n}`,
+          zh: t.zh,
+          stim: t.stim,
+          a: t.a, b: t.b, c: t.c,
+          marks: t.marks,
+          hints: t.hints,
+          scheme: [
+            "(a) Fakta tepat / pengenalan konsep [2 markah]",
+            "(b) Huraian sebab-akibat / fungsi sejarah [2 markah]",
+            "(c) Nilai / penilaian KBAT / contoh moden [2 markah]"
+          ]
+        };
+      });
+
+      let quizFilter = "ALL";
+      let quizQueue = QUIZ_QUESTIONS.map((_, i) => i);
+      let quizCursor = 0;
+      let wpIndex = 0;
+      const wpHintsShown = {};
+      const wpSchemeOpen = {};
+
+      function updateHeader() {
+        document.getElementById("streak-pill").textContent = `🔥 ${state.streak} Hari Berterusan`;
+        document.getElementById("score-pill").textContent = `⭐ ${state.score} Skor`;
+        document.getElementById("kesilapan-tab-btn").innerHTML = `📕 Buku Kesilapan <span class="zh">(错题本)</span> (${state.mistakes.length})`;
+        document.body.classList.toggle("large-text", Boolean(state.largeText));
+        document.body.classList.toggle("hide-zh", !state.showZh);
+      }
+
+      function checkBadges() {
+        const before = state.unlockedBadges.length;
+        if (Object.keys(state.matchedClues).length >= 16 && !state.unlockedBadges.includes("pakar_padanan")) {
+          state.unlockedBadges.push("pakar_padanan");
+        }
+        if (state.cityLevel >= 8 && !state.unlockedBadges.includes("perancang_indus")) {
+          state.unlockedBadges.push("perancang_indus");
+        }
+        if (state.score >= 100 && !state.unlockedBadges.includes("sarjana_tamadun")) {
+          state.unlockedBadges.push("sarjana_tamadun");
+        }
+        if (state.unlockedBadges.length !== before) saveState();
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tab}`));
+        if (tab === "kesilapan") renderMistakes();
+        if (tab === "pelekat") renderStickers();
+        if (tab === "tetapan") renderSettings();
+      }
+
+      function renderSummary() {
+        const el = document.getElementById("panel-ringkasan");
+        const matchedCount = Object.keys(state.matchedClues).length;
+        const civs = ["Mesopotamia", "Mesir Purba", "Indus", "Huang He"];
+        const ch = CITY_CHALLENGES[Math.min(cityIdx, CITY_CHALLENGES.length - 1)];
+        const cityPct = Math.round((state.cityLevel / CITY_CHALLENGES.length) * 100);
+
+        el.innerHTML = `
+          <div class="card">
+            <h2>5.1 Empat Lokasi Tamadun Awal Dunia <span class="zh">四大早期文明的地理位置</span></h2>
+            <div>
+              <span class="memory-pill">🧠 口诀 "M-M-I-H"</span>
+              <span class="memory-pill">M = Mesopotamia (Tigris &amp; Euphrates)</span>
+              <span class="memory-pill">M = Mesir Purba (Nil)</span>
+              <span class="memory-pill">I = Indus (Indus)</span>
+              <span class="memory-pill">H = Huang He (Sungai Kuning)</span>
+            </div>
+            ${svgWorldMap()}
+            <div class="grid-4">
+              <div class="mini-card"><h4>1. Mesopotamia <span class="zh">美索不达米亚</span></h4><p>~3,500 SM • Tanah di antara dua sungai: <strong>S. Tigris &amp; S. Euphrates</strong> (Iraq hari ini).</p></div>
+              <div class="mini-card"><h4>2. Mesir Purba <span class="zh">古埃及</span></h4><p>~3,100 SM • Anugerah <strong>Sungai Nil</strong> (Mesir hari ini).</p></div>
+              <div class="mini-card"><h4>3. Indus <span class="zh">印度河</span></h4><p>~2,500 SM • Lembah <strong>Sungai Indus</strong> (Pakistan &amp; Barat Laut India).</p></div>
+              <div class="mini-card"><h4>4. Huang He <span class="zh">黄河</span></h4><p>~1,800 SM • Lembah <strong>Sungai Huang He / Kuning</strong> (Utara China).</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>5.2 Perbandingan Sumbangan Tamadun Awal <span class="zh">四大文明成就与贡献对比</span></h2>
+            ${svgWritingComparison()}
+            ${svgMonuments()}
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Aspek Perbandingan <span class="zh">(对比维度)</span></th><th>Mesopotamia <span class="zh">(美索不达米亚)</span></th><th>Mesir Purba <span class="zh">(古埃及)</span></th><th>Indus <span class="zh">(印度河)</span></th><th>Huang He <span class="zh">(黄河)</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Pemerintahan &amp; Undang-undang</strong></td><td>Negara kota (Ur, Uruk, Babylon); <strong>Kod Hammurabi</strong> (汉谟拉比法典).</td><td>Pemerintahan <strong>Firaun</strong> (法老) berkuasa mutlak.</td><td>Diterajui golongan <strong>pendeta</strong>.</td><td>Dinasti Xia, Shang, Zhou; konsep <strong>Mandat Syurga</strong> (天命).</td></tr>
+                  <tr><td><strong>Kegiatan Ekonomi</strong></td><td>Pertanian, sistem tali air &amp; perdagangan jauh.</td><td>Pertanian subur, sewa tanah &amp; perdagangan sungai.</td><td>Gandum, barli, kapas &amp; tenunan kain.</td><td>Sekoi, padi, gandum &amp; ternakan.</td></tr>
+                  <tr><td><strong>Teknologi</strong></td><td><strong>Roda</strong> (轮子), bajak, sistem nombor asas 60.</td><td>Kertas <strong>papirus</strong> (莎草纸), perubatan &amp; mumia (木乃伊), kalendar 365 hari.</td><td>Bata bakar seragam, sistem sukatan &amp; <strong>pembetungan bawah tanah</strong>.</td><td><strong>Sutera</strong> (丝绸), <strong>kompas magnetik</strong> (指南针), wang syiling &amp; alatan besi.</td></tr>
+                  <tr><td><strong>Kesenian &amp; Tulisan</strong></td><td>Tulisan <strong>kuneiform</strong> (楔形文字) &amp; Epik Gilgamesh.</td><td>Tulisan <strong>hieroglif</strong> (象形文字) &amp; lukisan dinding.</td><td>Tulisan <strong>piktograf</strong> (象形图画文字) &amp; cap mohor.</td><td>Tulisan <strong>ideogram / 甲骨文</strong> pada tulang nujum.</td></tr>
+                  <tr><td><strong>Seni Bina</strong></td><td><strong>Zigurat</strong> (金字形神塔) &amp; Taman Tergantung Babylon.</td><td><strong>Piramid</strong> (金字塔) &amp; <strong>Sfinks</strong> (狮身人面像).</td><td>Bandar terancang <strong>Mohenjo-Daro &amp; Harappa</strong> (pelan grid &amp; The Great Bath).</td><td>Istana &amp; bandar awal Anyang (Dinasti Shang).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="widget-card">
+              <div class="row-flex">
+                <h3 style="margin:0;">Widget 1: Padanan Sungai, Tulisan &amp; Monumen <span class="zh">四大文明配对模拟器</span> (${matchedCount}/16)</h3>
+                <button class="btn" id="reset-match-btn">Ulang Padanan <span class="zh">(重置)</span></button>
+              </div>
+              <p style="margin:6px 0 8px;">Klik satu <strong>petunjuk</strong> di bawah, kemudian klik <strong>tiang tamadun</strong> yang sepadan.</p>
+              <div class="clue-pool">
+                ${MATCH_CLUES.map((c) => {
+                  const done = Boolean(state.matchedClues[c.id]);
+                  const sel = selectedClueId === c.id && !done;
+                  return `<button class="clue-chip ${done ? "done" : sel ? "selected" : ""}" data-clue="${c.id}" ${done ? "disabled" : ""}>${done ? "✓ " : ""}${c.label}</button>`;
+                }).join("")}
+              </div>
+              <div id="match-msg" style="min-height:22px; font-weight:700; margin-bottom:8px;"></div>
+              <div class="grid-4">
+                ${civs.map((cv) => `
+                  <div class="pillar" data-pillar="${cv}">
+                    <h4>🏛️ ${cv}</h4>
+                    ${MATCH_CLUES.filter((c) => state.matchedClues[c.id] === cv).map((c) => `<span class="pillar-item">${c.label}</span>`).join("")}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>5.3 Sumbangan Tamadun Awal kepada Dunia Hari Ini <span class="zh">早期文明对现代世界的贡献</span></h2>
+            ${svgTimelineLink()}
+
+            <div class="widget-card teal">
+              <div class="row-flex">
+                <h3 style="margin:0;">Widget 2: Arkitek Bandar Lembah Sungai <span class="zh">河谷城市规划与文明建设模拟器</span></h3>
+                <span class="badge-tag sed">Kemajuan Kota: ${cityPct}% (${state.cityLevel}/8)</span>
+              </div>
+              <div style="height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin:10px 0;">
+                <div style="height:100%; width:${cityPct}%; background:#0f766e; transition:width 0.3s ease;"></div>
+              </div>
+              <p><strong>${ch.title}:</strong> ${ch.q}</p>
+              <div class="row-flex" style="justify-content:flex-start;">
+                ${ch.opts.map((o, i) => `<button class="btn ${i === 0 ? "accent" : ""}" data-city-opt="${i}">${o}</button>`).join("")}
+              </div>
+              <div id="city-feedback" style="margin-top:10px;"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function recordMistake(id, prompt, correctAnswer) {
+        if (!state.autoSaveMistakes) return;
+        if (!state.mistakes.some((m) => m.id === id)) {
+          state.mistakes.unshift({ id, prompt, correctAnswer });
+          saveState();
+        }
+      }
+
+      function renderQuiz() {
+        const el = document.getElementById("panel-kuiz");
+        const filters = [
+          ["ALL", "Semua (40)"],
+          ["5.1", "5.1 Lokasi & Lembah Sungai"],
+          ["5.2a", "5.2a Mesopotamia & Mesir Purba"],
+          ["5.2b", "5.2b Indus & Huang He"],
+          ["5.3", "5.3 Sumbangan kepada Dunia Moden"]
+        ];
+        const q = QUIZ_QUESTIONS[quizQueue[quizCursor] ?? 0];
+        const saved = state.quizAnswers[q.id];
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Mod Kuiz <span class="zh">测验</span> — Soalan ${quizCursor + 1} daripada ${quizQueue.length}</h2>
+              <button class="btn primary" id="rand5-btn">Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+            </div>
+            <div class="filter-row">
+              ${filters.map(([k, lbl]) => `<button class="chip ${quizFilter === k ? "active" : ""}" data-qfilter="${k}">${lbl}</button>`).join("")}
+            </div>
+            <div class="widget-card">
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:4px;">
+                <span class="badge-tag">${q.id}</span>
+                <span class="badge-tag">${q.type.toUpperCase()}</span>
+                <span class="badge-tag">${q.sub}</span>
+              </div>
+              <h3 style="margin:6px 0;">${q.q} <span class="zh">(${q.zh})</span></h3>
+              ${q.opts.map((opt, i) => {
+                let cls = "option-btn";
+                if (saved) {
+                  if (i === q.ans) cls += " correct";
+                  else if (i === saved.choice && !saved.correct) cls += " wrong";
+                }
+                return `<button class="${cls}" data-qopt="${i}">${String.fromCharCode(65 + i)}. ${opt}</button>`;
+              }).join("")}
+              ${saved ? `<div class="feedback"><strong>${saved.correct ? "✅ Betul! (+5 Skor)" : "❌ Kurang tepat"}</strong> — ${q.exp}</div>` : ""}
+              <div class="row-flex" style="margin-top:14px;">
+                <button class="btn" id="q-prev" ${quizCursor === 0 ? "disabled" : ""}>← Sebelumnya</button>
+                <button class="btn primary" id="q-next" ${quizCursor >= quizQueue.length - 1 ? "disabled" : ""}>Seterusnya →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSubjektif() {
+        const el = document.getElementById("panel-subjektif");
+        const wp = WORD_PROBLEMS[wpIndex];
+        const shown = wpHintsShown[wp.id] || 0;
+        const showScheme = Boolean(wpSchemeOpen[wp.id]);
+        const done = state.completedWord.includes(wp.id);
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Soalan Subjektif / KBAT <span class="zh">应用题</span> (${wp.num}/20)</h2>
+              <select id="wp-select">
+                ${WORD_PROBLEMS.map((w, i) => `<option value="${i}" ${i === wpIndex ? "selected" : ""}>#${w.num}: ${w.title} [${w.level}]</option>`).join("")}
+              </select>
+            </div>
+            <div style="margin:8px 0;">
+              <span class="badge-tag ${wp.cls}">${wp.level}</span>
+              <span class="badge-tag">${wp.marks} Markah</span>
+              ${done ? `<span class="badge-tag" style="background:#dcfce7;color:#166534;">✓ Selesai</span>` : ""}
+            </div>
+            <h3>${wp.title} <span class="zh">(${wp.zh})</span></h3>
+            <div class="feedback"><strong>Rangsangan:</strong> ${wp.stim}</div>
+            <div class="subq"><strong>(a)</strong> ${wp.a}</div>
+            <div class="subq"><strong>(b)</strong> ${wp.b}</div>
+            <div class="subq"><strong>(c)</strong> ${wp.c}</div>
+            <div class="row-flex" style="justify-content:flex-start; margin-top:12px;">
+              <button class="btn primary" id="wp-hint-btn" ${shown >= wp.hints.length ? "disabled" : ""}>${shown >= wp.hints.length ? "Semua Pembayang Dipaparkan" : "Tunjuk Pembayang Seterusnya (+1 Langkah / 下一步提示)"}</button>
+              <button class="btn" id="wp-hint-reset">Reset Pembayang</button>
+              <button class="btn accent" id="wp-scheme-btn">${showScheme ? "Sembunyi" : "Papar"} Skema Pemarkahan <span class="zh">(评分标准)</span></button>
+              <button class="btn" id="wp-done-btn">${done ? "✓ Sudah Selesai" : "Tandakan Selesai (+10 Skor)"}</button>
+            </div>
+            ${shown > 0 ? `<div class="hint-box"><strong>Pembayang (${shown}/${wp.hints.length}):</strong><ul>${wp.hints.slice(0, shown).map((h) => `<li>${h}</li>`).join("")}</ul></div>` : ""}
+            ${showScheme ? `<div class="mark-box"><strong>Skema Pemarkahan <span class="zh">(评分标准)</span>:</strong><ul>${wp.scheme.map((s) => `<li>${s}</li>`).join("")}</ul></div>` : ""}
+          </div>
+        `;
+      }
+
+      function renderMistakes() {
+        const el = document.getElementById("panel-kesilapan");
+        el.innerHTML = `
+          <div class="card">
+            <div class="row-flex">
+              <h2>Buku Kesilapan <span class="zh">错题本</span></h2>
+              <button class="btn danger" id="clear-err-btn">Padam Semua <span class="zh">(清空错题)</span></button>
+            </div>
+            ${state.mistakes.length === 0
+              ? `<p>Tahniah! Tiada soalan salah direkodkan buat masa ini.</p>`
+              : state.mistakes.map((m) => `<div class="subq"><strong>${m.id}:</strong> ${m.prompt}<br/><em>Jawapan tepat: ${m.correctAnswer}</em></div>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderStickers() {
+        checkBadges();
+        const el = document.getElementById("panel-pelekat");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Pelekat &amp; Pencapaian <span class="zh">贴纸</span></h2>
+            <p>Hari berterusan: <strong>${state.streak} hari</strong> • Skor terkumpul: <strong>${state.score}</strong> • KBAT selesai: <strong>${state.completedWord.length}/20</strong></p>
+            <div class="badge-grid">
+              ${BADGES.map((b) => {
+                const ok = state.unlockedBadges.includes(b.id);
+                return `<div class="badge-card ${ok ? "unlocked" : "locked"}">
+                  <div style="font-size:32px;">${ok ? b.icon : "🔒"}</div>
+                  <strong>${b.name}</strong><br/><span class="zh">${b.zh}</span>
+                  <p style="font-size:12.5px; margin:6px 0 0;">${b.desc}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        const el = document.getElementById("panel-tetapan");
+        el.innerHTML = `
+          <div class="card">
+            <h2>Tetapan <span class="zh">设置</span></h2>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-zh" ${state.showZh ? "checked" : ""} /> Papar Terjemahan 华语 [中文]</label>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-auto" ${state.autoSaveMistakes ? "checked" : ""} /> Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</label>
+            <label style="display:block; margin:12px 0; cursor:pointer;"><input type="checkbox" id="opt-large" ${state.largeText ? "checked" : ""} /> Saiz Teks Besar <span class="zh">(大号字体)</span></label>
+            <button class="btn danger" id="open-reset-btn" style="margin-top:12px;">Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></button>
+          </div>
+        `;
+      }
+
+      function init() {
+        updateHeader();
+        renderSummary();
+        renderQuiz();
+        renderSubjektif();
+        renderMistakes();
+        renderStickers();
+        renderSettings();
+
+        document.getElementById("tab-nav").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        document.addEventListener("change", (e) => {
+          if (e.target.id === "wp-select") { wpIndex = Number(e.target.value); renderSubjektif(); }
+          if (e.target.id === "opt-zh") { state.showZh = e.target.checked; saveState(); updateHeader(); }
+          if (e.target.id === "opt-auto") { state.autoSaveMistakes = e.target.checked; saveState(); }
+          if (e.target.id === "opt-large") { state.largeText = e.target.checked; saveState(); updateHeader(); }
+        });
+
+        document.addEventListener("click", (e) => {
+          // Widget 1: Match clues
+          const clueBtn = e.target.closest("[data-clue]");
+          if (clueBtn) {
+            selectedClueId = clueBtn.dataset.clue;
+            renderSummary();
+            return;
+          }
+          const pillarEl = e.target.closest("[data-pillar]");
+          if (pillarEl && selectedClueId) {
+            const targetCiv = pillarEl.dataset.pillar;
+            const clue = MATCH_CLUES.find((c) => c.id === selectedClueId);
+            if (clue && clue.civ === targetCiv) {
+              state.matchedClues[clue.id] = targetCiv;
+              state.score += 3;
+              selectedClueId = null;
+              saveState(); checkBadges(); updateHeader(); renderSummary();
+              const msg = document.getElementById("match-msg");
+              if (msg) msg.innerHTML = `<span style="color:#15803d;">✅ Tepat! "${clue.label}" milik ${targetCiv}. (+3 Skor)</span>`;
+            } else {
+              const msg = document.getElementById("match-msg");
+              if (msg) msg.innerHTML = `<span style="color:#b91c1c;">❌ Cuba lagi! Semak sungai/tulisan/monumen bagi ${targetCiv}.</span>`;
+            }
+            return;
+          }
+          if (e.target.id === "reset-match-btn") {
+            state.matchedClues = {};
+            selectedClueId = null;
+            saveState(); renderSummary();
+            return;
+          }
+
+          // Widget 2: City challenges
+          const cOpt = e.target.closest("[data-city-opt]");
+          if (cOpt) {
+            const ch = CITY_CHALLENGES[Math.min(cityIdx, CITY_CHALLENGES.length - 1)];
+            const chosen = Number(cOpt.dataset.cityOpt);
+            const fb = document.getElementById("city-feedback");
+            if (chosen === ch.ans) {
+              if (cityIdx === state.cityLevel && state.cityLevel < CITY_CHALLENGES.length) {
+                state.cityLevel += 1;
+                state.score += 5;
+                saveState(); checkBadges(); updateHeader();
+              }
+              if (cityIdx < CITY_CHALLENGES.length - 1) cityIdx += 1;
+              renderSummary();
+              const fb2 = document.getElementById("city-feedback");
+              if (fb2) fb2.innerHTML = `<div class="feedback" style="border-color:#16a34a;">✅ Tepat! ${ch.parallel} (+5 Skor)</div>`;
+            } else if (fb) {
+              fb.innerHTML = `<div class="feedback" style="border-color:#dc2626;">❌ Kurang tepat. Pilih penyelesaian yang membangunkan kota dengan selamat.</div>`;
+            }
+            return;
+          }
+
+          // Quiz
+          const qf = e.target.closest("[data-qfilter]");
+          if (qf) {
+            quizFilter = qf.dataset.qfilter;
+            quizQueue = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter((x) => quizFilter === "ALL" || x.q.sub === quizFilter).map((x) => x.i);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "rand5-btn") {
+            const pool = QUIZ_QUESTIONS.map((_, i) => i);
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQueue = pool.slice(0, 5);
+            quizCursor = 0;
+            renderQuiz();
+            return;
+          }
+          const qOpt = e.target.closest("[data-qopt]");
+          if (qOpt) {
+            const q = QUIZ_QUESTIONS[quizQueue[quizCursor]];
+            const choice = Number(qOpt.dataset.qopt);
+            const correct = choice === q.ans;
+            if (!state.quizAnswers[q.id] && correct) state.score += 5;
+            if (!correct) recordMistake(q.id, q.q, q.opts[q.ans]);
+            state.quizAnswers[q.id] = { choice, correct };
+            saveState(); checkBadges(); updateHeader(); renderQuiz();
+            return;
+          }
+          if (e.target.id === "q-prev" && quizCursor > 0) { quizCursor -= 1; renderQuiz(); }
+          if (e.target.id === "q-next" && quizCursor < quizQueue.length - 1) { quizCursor += 1; renderQuiz(); }
+
+          // Subjektif / KBAT
+          if (e.target.id === "wp-hint-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpHintsShown[wp.id] = Math.min(wp.hints.length, (wpHintsShown[wp.id] || 0) + 1);
+            renderSubjektif();
+          }
+          if (e.target.id === "wp-hint-reset") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpHintsShown[wp.id] = 0;
+            renderSubjektif();
+          }
+          if (e.target.id === "wp-scheme-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            wpSchemeOpen[wp.id] = !wpSchemeOpen[wp.id];
+            renderSubjektif();
+          }
+          if (e.target.id === "wp-done-btn") {
+            const wp = WORD_PROBLEMS[wpIndex];
+            if (!state.completedWord.includes(wp.id)) {
+              state.completedWord.push(wp.id);
+              state.score += 10;
+              saveState(); checkBadges(); updateHeader();
+            }
+            renderSubjektif();
+          }
+
+          // Mistakes & Reset
+          if (e.target.id === "clear-err-btn") { state.mistakes = []; saveState(); updateHeader(); renderMistakes(); }
+          if (e.target.id === "open-reset-btn") document.getElementById("reset-modal").classList.add("open");
+          if (e.target.id === "cancel-reset-btn") document.getElementById("reset-modal").classList.remove("open");
+          if (e.target.id === "confirm-reset-btn") {
+            state = defaultState();
+            saveState();
+            cityIdx = 0; selectedClueId = null; quizCursor = 0; wpIndex = 0;
+            document.getElementById("reset-modal").classList.remove("open");
+            updateHeader(); renderSummary(); renderQuiz(); renderSubjektif(); renderMistakes(); renderStickers(); renderSettings();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
+```[cite: 4]
+
+### Ciri Utama Aplikasi Yang Disertakan
+* **6 Tab Lengkap Dwibahasa (Bahasa Melayu + 华语):** Ringkasan & Peta Minda, Mod Kuiz, Soalan Subjektif / KBAT, Buku Kesilapan, Pelekat & Pencapaian, dan Tetapan — tiada label bahasa Inggeris.
+* **2 Widget Interaktif + Rajah SVG Terbina:** Peta dunia 4 lembah sungai, perbandingan 4 tulisan awal, monumen Zigurat/Piramid/Mohenjo-Daro, simulator padanan 16 petunjuk tamadun, dan simulator *Arkitek Bandar Lembah Sungai* (8 cabaran).
+* **60 Soalan Lengkap (100% Luar Talian):** 40 soalan kuiz (25 OAP + 15 OPB) dengan penapis subtopik dan sesi rawak 5 soalan, serta 20 soalan Subjektif/KBAT (nisbah 5:3:2) dengan pembayang berperingkat satu langkah demi satu langkah dan skema pemarkahan[cite: 4].

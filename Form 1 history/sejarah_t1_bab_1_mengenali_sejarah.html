@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 1: Mengenali Sejarah 认识历史 • Sejarah Tingkatan 1 KSSM</title>
+<style>
+  :root {
+    --navy: #162447;
+    --navy-deep: #0f1a36;
+    --indigo: #1f4068;
+    --gold: #d4a017;
+    --gold-light: #f3c64f;
+    --amber-bg: #fff8e6;
+    --parchment: #faf6ee;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #5a6577;
+    --border: #e5dcc8;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --blue-bg: #e0f2fe;
+    --blue: #0369a1;
+    --shadow: 0 4px 16px rgba(22, 36, 71, 0.08);
+    --radius: 14px;
+    --font-size-base: 15px;
+  }
+  body.text-large { --font-size-base: 18px; }
+  body.hide-zh .zh { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: var(--font-size-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .zh { color: #7c5806; font-weight: 500; font-size: 0.92em; }
+  .zh-block { display: block; color: #6b5320; font-size: 0.9em; margin-top: 2px; }
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: transform .12s ease, background .15s ease, box-shadow .15s ease;
+  }
+  button:active { transform: scale(0.98); }
+
+  /* HEADER */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--indigo) 100%);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(15, 26, 54, 0.25);
+    border-bottom: 3px solid var(--gold);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 16px 8px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #fff;
+    line-height: 1.25;
+  }
+  .brand h1 .zh { color: var(--gold-light); }
+  .brand p {
+    font-size: 0.78rem;
+    color: #dbe4f3;
+    margin-top: 2px;
+  }
+  .brand p .zh { color: #f6dd94; }
+  .stats-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(243,198,79,0.45);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+  }
+  .stat-pill span.num { color: var(--gold-light); font-size: 0.98rem; }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0 4px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 8px 13px;
+    border-radius: 10px 10px 0 0;
+    color: #dce4f5;
+    font-weight: 600;
+    font-size: 0.86rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .tab-btn .zh { color: #f4d88c; font-weight: 500; }
+  .tab-btn.active {
+    background: var(--parchment);
+    color: var(--navy);
+    border-color: var(--gold);
+    border-bottom-color: var(--parchment);
+  }
+  .tab-btn.active .zh { color: #8c6207; }
+  .tab-btn .badge-dot {
+    display: inline-block;
+    min-width: 18px;
+    height: 18px;
+    line-height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 0.72rem;
+    margin-left: 4px;
+    text-align: center;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 14px 48px;
+  }
+  .tab-panel { display: none; animation: fadeIn .22s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--amber-bg);
+  }
+  .sub-tag {
+    background: var(--navy);
+    color: var(--gold-light);
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .section-head h2 {
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  .mnemonic-box {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+  }
+  .mnemonic-box strong { color: #7c5200; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+
+  .info-tile {
+    background: #fcfaf5;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .info-tile h3 { font-size: 0.96rem; color: var(--navy); margin-bottom: 4px; }
+  .svg-wrap {
+    background: #fdfbf7;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+  /* TABLES */
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.92rem;
+  }
+  .cmp-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px;
+    text-align: left;
+  }
+  .cmp-table td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    vertical-align: top;
+    background: #fff;
+  }
+  .cmp-table tr:nth-child(even) td { background: #fcfaf5; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: var(--indigo); }
+  .btn-gold { background: var(--gold); color: #1d1502; }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+  .btn-outline:hover { background: #eef2ff; }
+  .btn-danger { background: #b91c1c; color: #fff; }
+  .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+
+  /* WIDGETS */
+  .widget-box {
+    background: linear-gradient(180deg, #fffdf8 0%, #f5efe0 100%);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .widget-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .widget-title h3 { color: var(--navy); font-size: 1.02rem; }
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--navy);
+    color: var(--gold-light);
+  }
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  input[type="number"], input[type="text"], select {
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1.5px solid #cbbda0;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-family: inherit;
+  }
+  .chrono-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .chrono-btns button {
+    padding: 4px 9px;
+    background: #eef2ff;
+    color: var(--navy);
+    border-radius: 6px;
+    font-weight: 700;
+    margin-left: 3px;
+  }
+
+  /* FEEDBACK */
+  .fb-ok { background: var(--green-bg); color: var(--green); border: 1px solid #86efac; padding: 10px 12px; border-radius: 10px; margin-top: 10px; font-weight: 600; }
+  .fb-err { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; padding: 10px 12px; border-radius: 10px; margin-top: 10px; font-weight: 600; }
+  .fb-info { background: var(--blue-bg); color: var(--blue); border: 1px solid #7dd3fc; padding: 10px 12px; border-radius: 10px; margin-top: 10px; }
+
+  /* FILTER PILLS */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .filter-pill {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    color: var(--navy);
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  .filter-pill.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .filter-pill.active .zh { color: var(--gold-light); }
+
+  /* QUIZ */
+  .progress-wrap {
+    background: #e9e0cc;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 14px;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--gold), var(--navy));
+    height: 100%;
+    transition: width .25s ease;
+  }
+  .opt-btn {
+    display: flex;
+    width: 100%;
+    text-align: left;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fcfaf5;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--navy); background: #f2f5fc; }
+  .opt-btn .opt-key {
+    min-width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 8px;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .opt-btn.correct { background: var(--green-bg); border-color: var(--green); color: #14532d; }
+  .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); color: #7f1d1d; }
+
+  /* MATCHING / CLASSIFY */
+  .match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 8px;
+    background: #fcfaf5;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 560px) {
+    .match-row { grid-template-columns: 1fr; }
+  }
+
+  /* KBAT */
+  .diff-badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .diff-R { background: #dcfce7; color: #166534; }
+  .diff-S { background: #fef3c7; color: #92400e; }
+  .diff-T { background: #fee2e2; color: #991b1b; }
+  .stimulus-box {
+    background: #fdf9f0;
+    border: 1.5px dashed #c8a24a;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0;
+  }
+  .hint-item {
+    background: #fff8e6;
+    border-left: 3px solid var(--gold);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 6px;
+    font-size: 0.9rem;
+  }
+  .scheme-box {
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+
+  /* BADGES */
+  .badge-card {
+    text-align: center;
+    padding: 16px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #fff;
+  }
+  .badge-card.unlocked {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, #fffdf5 0%, #fff4d1 100%);
+  }
+  .badge-card.locked { opacity: 0.6; filter: grayscale(0.8); }
+
+  /* SETTINGS */
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .toggle-slider:before {
+    content: "";
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: .2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,.2);
+  }
+  .toggle-switch input:checked + .toggle-slider { background: var(--navy); }
+  .toggle-switch input:checked + .toggle-slider:before { transform: translateX(22px); }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 26, 54, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.28);
+    border-top: 5px solid var(--gold);
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
+  .tag-mini { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; background: #e0e7ff; color: var(--navy); margin-right: 4px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <h1>Bab 1: Mengenali Sejarah <span class="zh">认识历史</span></h1>
+        <p>Sejarah Tingkatan 1 KSSM • Aplikasi Ulang Kaji Interaktif &amp; Teknik Memori <span class="zh">互动复习与记忆法</span></p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill" title="Hari Berturut-turut">🔥 <span class="num" id="hdrStreak">1</span> <span class="zh">连续天数</span></div>
+        <div class="stat-pill" title="Jumlah Skor">⭐ <span class="num" id="hdrScore">0</span> <span class="zh">分数</span></div>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Navigasi Utama">
+      <button class="tab-btn active" data-tab="notes">📖 Ringkasan &amp; Peta Minda <span class="zh">(总结与记忆法)</span></button>
+      <button class="tab-btn" data-tab="quiz">🧠 Mod Kuiz <span class="zh">(测验)</span></button>
+      <button class="tab-btn" data-tab="kbat">✍️ Soalan Subjektif / KBAT <span class="zh">(应用题)</span></button>
+      <button class="tab-btn" data-tab="mistakes">📕 Buku Kesilapan <span class="zh">(错题本)</span><span class="badge-dot" id="mistakeDot" style="display:none">0</span></button>
+      <button class="tab-btn" data-tab="badges">🏆 Pelekat &amp; Pencapaian <span class="zh">(贴纸)</span></button>
+      <button class="tab-btn" data-tab="settings">⚙️ Tetapan <span class="zh">(设置)</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: RINGKASAN & PETA MINDA -->
+  <section id="tab-notes" class="tab-panel active">
+
+    <!-- 1.1 -->
+    <div class="card">
+      <div class="section-head">
+        <span class="sub-tag">1.1</span>
+        <h2>Pengertian Sejarah <span class="zh">(历史的定义)</span></h2>
+      </div>
+      <p>Secara umum, sejarah ialah <strong>peristiwa yang berlaku pada masa lalu</strong> <span class="zh">(过去发生的事件)</span> dalam kehidupan masyarakat atau negara yang dikaji oleh sejarawan.</p>
+      <div class="grid-3" style="margin-top:12px;">
+        <div class="info-tile">
+          <h3>Bahasa Melayu <span class="zh">(马来文)</span></h3>
+          <p>Berasal daripada perkataan Arab <strong>“syajaratun”</strong> yang bererti <strong>pokok</strong> <span class="zh">(树)</span>. Dikaitkan dengan <em>salasilah</em> (家谱), <em>riwayat</em>, <em>keturunan</em>, dan <em>asal usul</em>.</p>
+        </div>
+        <div class="info-tile">
+          <h3>Kamus Dewan <span class="zh">(马语词典)</span></h3>
+          <p>• Asal usul (keturunan), salasilah.<br>• Peristiwa yang benar-benar berlaku pada waktu lampau, kisah, riwayat, tambo.<br>• Kajian / pengetahuan tentang peristiwa lalu.</p>
+        </div>
+        <div class="info-tile">
+          <h3>Bahasa Inggeris &amp; Yunani <span class="zh">(英/希腊文)</span></h3>
+          <p>Bahasa Inggeris: <strong>“history”</strong> = cerita tentang seseorang.<br>Bahasa Yunani: <strong>“historia”</strong> = <strong>penyelidikan</strong> <span class="zh">(探究/调查)</span>.</p>
+        </div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 230" width="620" height="220" role="img" aria-label="Rajah Pokok Sejarah">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7f2e4"/><stop offset="100%" stop-color="#ede4cf"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="640" height="230" rx="12" fill="url(#skyG)"/>
+          <!-- Ground -->
+          <rect x="0" y="168" width="640" height="62" fill="#d9c6a3"/>
+          <line x1="0" y1="168" x2="640" y2="168" stroke="#8d6e3f" stroke-width="2"/>
+          <!-- Roots -->
+          <path d="M310 168 Q270 188 220 205 M320 168 Q320 198 318 216 M330 168 Q370 188 420 205" stroke="#6b4423" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- Trunk -->
+          <path d="M298 170 L304 95 L336 95 L342 170 Z" fill="#7c4f28"/>
+          <!-- Canopy -->
+          <circle cx="275" cy="78" r="44" fill="#2e6f40"/>
+          <circle cx="365" cy="78" r="44" fill="#2e6f40"/>
+          <circle cx="320" cy="52" r="48" fill="#3a864f"/>
+          <!-- Labels -->
+          <rect x="24" y="178" width="180" height="42" rx="8" fill="#162447"/>
+          <text x="114" y="196" fill="#f3c64f" font-size="12" font-weight="bold" text-anchor="middle">AKAR = MASA LALU</text>
+          <text x="114" y="212" fill="#fff" font-size="11" text-anchor="middle">树根 = 过去与起源</text>
+
+          <rect x="430" y="114" width="190" height="44" rx="8" fill="#1f4068"/>
+          <text x="525" y="132" fill="#f3c64f" font-size="12" font-weight="bold" text-anchor="middle">BATANG = CATATAN SEJARAH</text>
+          <text x="525" y="148" fill="#fff" font-size="11" text-anchor="middle">树干 = 历史记录与传承</text>
+          <line x1="340" y1="135" x2="430" y2="135" stroke="#1f4068" stroke-width="2" stroke-dasharray="4 3"/>
+
+          <rect x="24" y="24" width="196" height="44" rx="8" fill="#2e6f40"/>
+          <text x="122" y="42" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">DAHAN &amp; DAUN = KINI &amp; DEPAN</text>
+          <text x="122" y="58" fill="#e8f5e9" font-size="11" text-anchor="middle">枝叶 = 现在与未来发展</text>
+          <line x1="220" y1="48" x2="275" y2="56" stroke="#2e6f40" stroke-width="2" stroke-dasharray="4 3"/>
+
+          <text x="320" y="60" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">syajaratun</text>
+          <text x="320" y="78" fill="#f3c64f" font-size="12" font-weight="bold" text-anchor="middle">(Pokok • 树)</text>
+        </svg>
+      </div>
+      <div class="mnemonic-box">
+        <strong>💡 Teknik Memori Etimologi <span class="zh">(词源口诀)</span>:</strong> “<strong>Pokok Syajaratun</strong> ada <strong>Akar</strong> (masa lalu), <strong>Batang</strong> (catatan sejarah), dan <strong>Daun</strong> (masa kini &amp; depan) — dikaji melalui <strong>Historia</strong> (penyelidikan).”
+      </div>
+    </div>
+
+    <!-- 1.2 -->
+    <div class="card">
+      <div class="section-head">
+        <span class="sub-tag">1.2</span>
+        <h2>Pandangan Sejarawan <span class="zh">(历史学家的历史观)</span></h2>
+      </div>
+      <div class="mnemonic-box">
+        <strong>🎯 Teknik Memori “5 Tokoh = 5 Kata Kunci” <span class="zh">(五位史学家关键词配对法)</span>:</strong><br>
+        1. <strong>Herodotus</strong> → Tindakan Manusia <span class="zh">(人类行为)</span> &nbsp;|&nbsp;
+        2. <strong>E.H. Carr</strong> → Dialog Kini &amp; Lampau <span class="zh">(现在与过去的对话)</span> &nbsp;|&nbsp;
+        3. <strong>Ibn Khaldun</strong> → Peradaban &amp; Perubahan <span class="zh">(文明与变迁)</span> &nbsp;|&nbsp;
+        4. <strong>Khoo Kay Kim</strong> → Pernah Berlaku <span class="zh">(曾经发生)</span> &nbsp;|&nbsp;
+        5. <strong>Muhd Yusof Ibrahim</strong> → Masa Lalu &amp; Rekod <span class="zh">(过去与记录)</span>
+      </div>
+      <div class="grid-5">
+        <div class="info-tile">
+          <div style="font-size:1.5rem;">📜</div>
+          <h3>Herodotus</h3>
+          <p><small><strong>Bapa Sejarah</strong> <span class="zh">(历史之父)</span></small><br>Penceritaan tindakan manusia yang penting &amp; sebab berlaku.<br><span class="tag-mini">Karya: Histories</span></p>
+        </div>
+        <div class="info-tile">
+          <div style="font-size:1.5rem;">💬</div>
+          <h3>E.H. Carr</h3>
+          <p><small><strong>Dialog Berterusan</strong> <span class="zh">(持续对话)</span></small><br>Interaksi antara ahli sejarah dengan fakta; dialog masa kini &amp; lampau.<br><span class="tag-mini">What is History?</span></p>
+        </div>
+        <div class="info-tile">
+          <div style="font-size:1.5rem;">🏛️</div>
+          <h3>Ibn Khaldun</h3>
+          <p><small><strong>Peradaban &amp; Perubahan</strong> <span class="zh">(文明变迁)</span></small><br>Masyarakat manusia, peradaban dunia &amp; perubahan sifat masyarakat.<br><span class="tag-mini">Muqaddimah</span></p>
+        </div>
+        <div class="info-tile">
+          <div style="font-size:1.5rem;">⏳</div>
+          <h3>Khoo Kay Kim</h3>
+          <p><small><strong>Pernah Berlaku</strong> <span class="zh">(曾经发生)</span></small><br>Sejarah ialah apa yang pernah/sudah berlaku; “ibu kepada semua bidang”.<br><span class="tag-mini">Sejarawan Tempatan</span></p>
+        </div>
+        <div class="info-tile">
+          <div style="font-size:1.5rem;">🗂️</div>
+          <h3>Muhd Yusof Ibrahim</h3>
+          <p><small><strong>Masa Lalu &amp; Rekod</strong> <span class="zh">(过去与记录)</span></small><br>Masa lalu itu sendiri serta catatan/rekod tentang peristiwa lalu.<br><span class="tag-mini">Persejarahan Melayu</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.3 + WIDGET 1 -->
+    <div class="card">
+      <div class="section-head">
+        <span class="sub-tag">1.3</span>
+        <h2>Masa Silam dan Ruang dalam Sejarah <span class="zh">(历史中的过去时间与空间)</span></h2>
+      </div>
+      <div class="grid-2">
+        <div class="info-tile">
+          <h3>Konsep Masa <span class="zh">(时间概念)</span></h3>
+          <p>• <strong>Kronologi</strong> <span class="zh">(年表顺序)</span>: rentetan peristiwa mengikut urutan masa dari awal hingga akhir.<br>
+          • <strong>Dekad</strong> = 10 tahun <span class="zh">(十年)</span> | <strong>Abad</strong> = 100 tahun <span class="zh">(世纪/百年)</span> | <strong>Alaf</strong> = 1000 tahun <span class="zh">(千年)</span>.<br>
+          • <strong>SM (Sebelum Masihi 公元前)</strong>: kiraan <em>menurun</em> <span class="zh">(倒数，如 500 SM → 100 SM)</span>.<br>
+          • <strong>M (Masihi 公元)</strong>: kiraan <em>menaik</em> <span class="zh">(顺数，如 1400 M → 1957 M)</span> bermula kelahiran Nabi Isa AS.</p>
+        </div>
+        <div class="info-tile">
+          <h3>Ruang dalam Sejarah <span class="zh">(历史空间)</span></h3>
+          <p>Kerana sejarah sangat luas, sejarawan membahagikannya supaya mudah dikaji:<br>
+          • <strong>Ruang luas</strong> <span class="zh">(大范围)</span>: sejarah dunia &amp; tamadun.<br>
+          • <strong>Ruang sempit/khusus</strong> <span class="zh">(特定/小范围)</span>: tema politik, ekonomi, sosial; atau peringkat negara, negeri, daerah, sekolah, keluarga.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-title">
+          <h3>🕰️ Widget 1: Mesin Masa &amp; Kalkulator Garis Masa SM/M <span class="zh">(时光机与公元前后时间轴模拟器)</span></h3>
+          <span class="pill">Interaktif • +15 Skor</span>
+        </div>
+
+        <p style="font-size:0.9rem;"><strong>A. Penukar Tahun ke Dekad / Abad / Alaf <span class="zh">(年份换算器)</span>:</strong></p>
+        <div class="input-row">
+          <input type="number" id="yearInput" value="1957" min="1" max="5000" style="width:120px;">
+          <select id="eraSelect">
+            <option value="M">M (Masihi 公元)</option>
+            <option value="SM">SM (Sebelum Masihi 公元前)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="calcTimeline()">Kira <span class="zh">计算</span></button>
+        </div>
+        <div id="timelineCalcOut" class="fb-info" style="margin-top:6px;">
+          Masukkan tahun dan tekan <strong>Kira</strong> untuk melihat kedudukan pada garis masa, abad dan alaf.
+        </div>
+
+        <div class="svg-wrap" style="margin-top:10px;">
+          <svg id="svgTimeline" viewBox="0 0 640 120" width="620" height="115">
+            <rect x="0" y="0" width="640" height="120" rx="10" fill="#fffdf8"/>
+            <line x1="30" y1="68" x2="610" y2="68" stroke="#162447" stroke-width="3"/>
+            <line x1="320" y1="22" x2="320" y2="92" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="160" y="28" fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle">← SM (Sebelum Masihi 公元前: Menurun)</text>
+            <text x="480" y="28" fill="#15803d" font-size="12" font-weight="bold" text-anchor="middle">M (Masihi 公元: Menaik) →</text>
+            <circle cx="320" cy="68" r="6" fill="#d4a017"/>
+            <text x="320" y="108" fill="#162447" font-size="11" font-weight="bold" text-anchor="middle">0 (Mula M)</text>
+            <text x="70" y="88" fill="#5a6577" font-size="10" text-anchor="middle">3000 SM</text>
+            <text x="195" y="88" fill="#5a6577" font-size="10" text-anchor="middle">1500 SM</text>
+            <text x="445" y="88" fill="#5a6577" font-size="10" text-anchor="middle">1000 M</text>
+            <text x="570" y="88" fill="#5a6577" font-size="10" text-anchor="middle">2000 M</text>
+            <g id="timelinePin"></g>
+          </svg>
+        </div>
+
+        <p style="font-size:0.9rem; margin-top:12px;"><strong>B. Susun Kronologi Sejarah Malaysia <span class="zh">(排列马来西亚历史事件时间顺序)</span>:</strong></p>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:8px;">Gunakan butang <strong>▲ / ▼</strong> untuk menyusun dari <strong>paling awal</strong> ke <strong>paling baharu</strong>.</p>
+        <div id="chronoList"></div>
+        <div class="input-row">
+          <button class="btn btn-gold btn-sm" onclick="checkChrono()">Semak Susunan <span class="zh">检查顺序</span></button>
+          <button class="btn btn-outline btn-sm" onclick="resetChrono()">Rawak Semula <span class="zh">重新打乱</span></button>
+        </div>
+        <div id="chronoFeedback"></div>
+      </div>
+    </div>
+
+    <!-- 1.4 -->
+    <div class="card">
+      <div class="section-head">
+        <span class="sub-tag">1.4</span>
+        <h2>Sumber Sejarah <span class="zh">(历史史料)</span></h2>
+      </div>
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Aspek <span class="zh">(项目)</span></th>
+            <th>Sumber Primer <span class="zh">(一手史料)</span></th>
+            <th>Sumber Sekunder <span class="zh">(二手史料)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Maksud</strong><br><span class="zh">(定义)</span></td>
+            <td>Bahan yang <strong>belum diolah atau diterbitkan</strong>, bersifat asli dan belum ditafsir. <span class="zh">(未经加工、原始、未诠释)</span></td>
+            <td>Bahan yang <strong>telah diolah dan dicetak</strong> serta tersebar kepada umum. <span class="zh">(经过加工、印刷与公开出版)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Contoh</strong><br><span class="zh">(例子)</span></td>
+            <td>Fosil, artifak (cth: loceng gangsa Muar), bukan artifak (cth: candi Lembah Bujang), batu bersurat, manuskrip, dokumen rasmi, fail rasmi jabatan, surat peribadi, diari, keterangan lisan.</td>
+            <td>Buku, akhbar, majalah, jurnal, ensiklopedia, risalah.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 1.5 + WIDGET 2 -->
+    <div class="card">
+      <div class="section-head">
+        <span class="sub-tag">1.5</span>
+        <h2>Penyelidikan dalam Sejarah <span class="zh">(历史研究方法)</span></h2>
+      </div>
+      <div class="mnemonic-box">
+        <strong>🔑 Akronim “B-L-A” <span class="zh">(三大研究法口诀)</span>:</strong> <strong>B</strong>ertulis <span class="zh">(书面法)</span> • <strong>L</strong>isan <span class="zh">(口述法)</span> • <strong>A</strong>rkeologi <span class="zh">(考古法)</span>
+      </div>
+      <div class="grid-3">
+        <div class="info-tile">
+          <h3>1. Kaedah Bertulis <span class="zh">(书面法)</span></h3>
+          <p>Mengkaji tulisan pada dinding gua, kayu, batu, daun lontar, kertas. Cth: <strong>Batu Bersurat Terengganu (1303M)</strong>.<br><small>Langkah: Kenal pasti → Sahkan → Kumpul &amp; simpan → Guna peralatan → Analisis.</small></p>
+        </div>
+        <div class="info-tile">
+          <h3>2. Kaedah Lisan <span class="zh">(口述法)</span></h3>
+          <p>Temu bual dengan <strong>orang sumber</strong> <span class="zh">(口述受访者)</span>.<br><small>3 tahap: <strong>(1) Persediaan</strong> → <strong>(2) Rakaman temu bual</strong> → <strong>(3) Memproses rakaman</strong>.</small></p>
+        </div>
+        <div class="info-tile">
+          <h3>3. Kaedah Arkeologi <span class="zh">(考古法)</span></h3>
+          <p>Kajian saintifik bahan tinggalan melalui <strong>ekskavasi</strong> (cari gali) di darat &amp; <strong>arkeologi bawah air</strong>.<br><small>Tapak: Grid → Tanda → Ekskavasi. Makmal: Punggah/isih → Bersih → Katalog.</small></p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-title">
+          <h3>🕵️ Widget 2: Detektif Sumber &amp; Makmal Arkeologi <span class="zh">(史料侦探与考古实验室)</span></h3>
+          <span class="pill" id="detectiveStats">Skor Detektif: 0 / 15</span>
+        </div>
+        <p style="font-size:0.88rem; margin-bottom:10px;">Klasifikasikan setiap bahan sejarah di bawah kepada <strong>Sumber Primer / Sekunder</strong> DAN <strong>Kaedah (Bertulis / Lisan / Arkeologi)</strong>.</p>
+        <div id="detectiveBox"></div>
+        <div class="input-row" style="margin-top:10px;">
+          <button class="btn btn-gold btn-sm" onclick="checkDetective()">Semak Jawapan <span class="zh">检查答案</span></button>
+          <button class="btn btn-outline btn-sm" onclick="resetDetective()">Reset Makmal <span class="zh">重置</span></button>
+        </div>
+        <div id="detectiveFeedback"></div>
+      </div>
+    </div>
+
+    <!-- 1.6 -->
+    <div class="card">
+      <div class="section-head">
+        <span class="sub-tag">1.6</span>
+        <h2>Tafsiran dalam Sejarah <span class="zh">(历史诠释)</span></h2>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 200" width="620" height="195" role="img" aria-label="Peta Minda 4 Faktor Perbezaan Tafsiran">
+          <rect x="0" y="0" width="640" height="200" rx="12" fill="#fcfaf5"/>
+          <line x1="320" y1="100" x2="135" y2="52" stroke="#d4a017" stroke-width="3"/>
+          <line x1="320" y1="100" x2="505" y2="52" stroke="#d4a017" stroke-width="3"/>
+          <line x1="320" y1="100" x2="135" y2="148" stroke="#d4a017" stroke-width="3"/>
+          <line x1="320" y1="100" x2="505" y2="148" stroke="#d4a017" stroke-width="3"/>
+          <rect x="225" y="72" width="190" height="56" rx="14" fill="#162447"/>
+          <text x="320" y="96" fill="#f3c64f" font-size="13" font-weight="bold" text-anchor="middle">MENGAPA TAFSIRAN</text>
+          <text x="320" y="114" fill="#fff" font-size="12" text-anchor="middle">BERBEZA? 为何诠释不同?</text>
+
+          <rect x="20" y="26" width="200" height="50" rx="10" fill="#fff" stroke="#1f4068" stroke-width="2"/>
+          <text x="120" y="48" fill="#162447" font-size="12" font-weight="bold" text-anchor="middle">1. Pemilihan Sumber Pelbagai</text>
+          <text x="120" y="65" fill="#7c5806" font-size="11" text-anchor="middle">史料来源选择不同</text>
+
+          <rect x="420" y="26" width="200" height="50" rx="10" fill="#fff" stroke="#1f4068" stroke-width="2"/>
+          <text x="520" y="48" fill="#162447" font-size="12" font-weight="bold" text-anchor="middle">2. Perbezaan Pandangan</text>
+          <text x="520" y="65" fill="#7c5806" font-size="11" text-anchor="middle">观点与立场不同</text>
+
+          <rect x="20" y="124" width="200" height="50" rx="10" fill="#fff" stroke="#1f4068" stroke-width="2"/>
+          <text x="120" y="146" fill="#162447" font-size="12" font-weight="bold" text-anchor="middle">3. Perbezaan Ideologi</text>
+          <text x="120" y="163" fill="#7c5806" font-size="11" text-anchor="middle">意识形态不同</text>
+
+          <rect x="420" y="124" width="200" height="50" rx="10" fill="#fff" stroke="#1f4068" stroke-width="2"/>
+          <text x="520" y="146" fill="#162447" font-size="12" font-weight="bold" text-anchor="middle">4. Tujuan Penulisan</text>
+          <text x="520" y="163" fill="#7c5806" font-size="11" text-anchor="middle">写作目的不同</text>
+        </svg>
+      </div>
+      <div class="grid-2">
+        <div class="info-tile" style="border-left:4px solid #15803d;">
+          <h3>Pengkaji Tempatan <span class="zh">(本土学者)</span></h3>
+          <p><strong>Tok Janggut</strong> (Haji Mat Hasan bin Munas) dianggap sebagai <strong>pejuang tanah air</strong> <span class="zh">(保卫家园的英雄)</span> yang menentang cukai tanah dan hasil hutan British yang membebankan rakyat.</p>
+        </div>
+        <div class="info-tile" style="border-left:4px solid #b91c1c;">
+          <h3>Pengkaji Barat <span class="zh">(西方学者)</span></h3>
+          <p>Kebangkitan Tok Janggut dianggap sebagai satu <strong>pemberontakan</strong> <span class="zh">(叛乱分子)</span> terhadap pentadbiran British di Kelantan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.7 -->
+    <div class="card">
+      <div class="section-head">
+        <span class="sub-tag">1.7</span>
+        <h2>Kepentingan Mempelajari Sejarah <span class="zh">(学习历史的重要性)</span></h2>
+      </div>
+      <div class="mnemonic-box">
+        <strong>🌟 Akronim Memori “I-M-P-A-K” <span class="zh">(五大核心价值口诀)</span>:</strong>
+      </div>
+      <div class="grid-5">
+        <div class="info-tile"><h3><strong>I</strong> – Iktibar</h3><p>Mengambil pengajaran daripada kesilapan lalu.<span class="zh-block">吸取教训</span></p></div>
+        <div class="info-tile"><h3><strong>M</strong> – Memupuk Patriotisme</h3><p>Menyemai rasa cinta akan negara.<span class="zh-block">培养爱国精神</span></p></div>
+        <div class="info-tile"><h3><strong>P</strong> – Perpaduan Kaum</h3><p>Mengukuhkan keharmonian masyarakat.<span class="zh-block">巩固国民团结</span></p></div>
+        <div class="info-tile"><h3><strong>A</strong> – Asal-usul</h3><p>Mengenali diri, keluarga &amp; negara.<span class="zh-block">了解自身与国家起源</span></p></div>
+        <div class="info-tile"><h3><strong>K</strong> – Kegemilangan Bangsa</h3><p>Meneruskan kecemerlangan &amp; membangunkan negara.<span class="zh-block">延续民族辉煌</span></p></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- TAB 2: MOD KUIZ -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="color:var(--navy);">Mod Kuiz Interaktif <span class="zh">(测验 • 40 Soalan)</span></h2>
+          <p style="font-size:0.86rem; color:var(--muted);">25 Soalan Objektif Aneka Pilihan (OAP) + 15 Soalan Objektif Pelbagai Bentuk (OPB)</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="startRandomQuiz5()">🎲 Mula Sesi Rawak 5 Soalan <span class="zh">(随机5题)</span></button>
+      </div>
+      <div class="filter-bar" id="quizFilters"></div>
+      <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; color:var(--navy);">
+        <span id="quizProgressText">Soalan 1 daripada 40</span>
+        <span id="quizSessionScore">Betul sesi ini: 0</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="quizProgressFill" style="width:2.5%;"></div></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SOALAN SUBJEKTIF / KBAT -->
+  <section id="tab-kbat" class="tab-panel">
+    <div class="card">
+      <h2 style="color:var(--navy); margin-bottom:4px;">Soalan Subjektif &amp; KBAT <span class="zh">(应用题 • 20 Soalan)</span></h2>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">Nisbah KSSM 5:3:2 — 10 Rendah (Mengingat) • 6 Sederhana (Mengaplikasi) • 4 Tinggi (KBAT Menganalisis &amp; Menilai)</p>
+      <div class="filter-bar" id="kbatFilters">
+        <button class="filter-pill active" onclick="filterKbat('ALL', this)">Semua (20)</button>
+        <button class="filter-pill" onclick="filterKbat('R', this)">Rendah (10) <span class="zh">基础</span></button>
+        <button class="filter-pill" onclick="filterKbat('S', this)">Sederhana (6) <span class="zh">中等</span></button>
+        <button class="filter-pill" onclick="filterKbat('T', this)">Tinggi / KBAT (4) <span class="zh">高阶</span></button>
+      </div>
+      <div id="kbatList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUKU KESILAPAN -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="color:var(--navy);">Buku Kesilapan <span class="zh">(错题本)</span></h2>
+          <p style="font-size:0.86rem; color:var(--muted);">Semua soalan kuiz atau KBAT yang disimpan akan muncul di sini untuk ulang kaji.</p>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="openConfirm('Padam semua rekod dalam Buku Kesilapan?', clearMistakes)">🗑️ Padam Semua <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PELEKAT & PENCAPAIAN -->
+  <section id="tab-badges" class="tab-panel">
+    <div class="card">
+      <h2 style="color:var(--navy); margin-bottom:6px;">Pelekat &amp; Pencapaian <span class="zh">(贴纸与成就)</span></h2>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">Lengkapkan latihan, widget dan kuiz untuk membuka lencana sejarah!</p>
+      <div class="grid-3" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TETAPAN -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2 style="color:var(--navy); margin-bottom:10px;">Tetapan Aplikasi <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div>
+          <strong>Papar Terjemahan 华语 [中文]</strong>
+          <div style="font-size:0.85rem; color:var(--muted);">Tunjukkan atau sembunyikan terjemahan Bahasa Cina di seluruh aplikasi.</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="optShowZh" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Simpan Jawapan Salah Secara Automatik ke Buku Kesilapan</strong>
+          <div style="font-size:0.85rem; color:var(--muted);">Rekod secara automatik setiap kali jawapan kuiz salah.</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="optAutoMistake" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Saiz Teks <span class="zh">(字体大小)</span></strong>
+          <div style="font-size:0.85rem; color:var(--muted);">Pilih saiz tulisan yang selesa untuk telefon atau iPad.</div>
+        </div>
+        <select id="optTextSize">
+          <option value="normal">Biasa (标准)</option>
+          <option value="large">Besar (大号)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong style="color:#b91c1c;">Set Semula Semua Kemajuan <span class="zh">(重置进度)</span></strong>
+          <div style="font-size:0.85rem; color:var(--muted);">Padam skor, buku kesilapan, dan lencana yang telah dibuka.</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="openConfirm('Adakah anda pasti mahu memadam SEMUA kemajuan, skor dan buku kesilapan?', resetAllProgress)">Set Semula</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CUSTOM CONFIRMATION MODAL -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box">
+    <h3 style="color:var(--navy); margin-bottom:8px;">Pengesahan <span class="zh">(确认)</span></h3>
+    <p id="confirmText" style="font-size:0.95rem;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeConfirm()">Batal <span class="zh">取消</span></button>
+      <button class="btn btn-danger btn-sm" id="confirmOkBtn">Ya, Teruskan <span class="zh">确认</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== STATE & PERSISTENCE ==========
+const STORE_KEY = 'sejarah_t1_bab1_state_v1';
+let state = {
+  score: 0,
+  streak: 1,
+  lastVisit: new Date().toISOString().slice(0,10),
+  quizAnswered: 0,
+  quizCorrect: 0,
+  detectiveDone: false,
+  chronoDone: false,
+  mistakes: [],
+  settings: { showZh: true, autoMistake: true, textSize: 'normal' }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      state = Object.assign(state, saved);
+      state.settings = Object.assign({ showZh: true, autoMistake: true, textSize: 'normal' }, saved.settings || {});
+    }
+    const today = new Date().toISOString().slice(0,10);
+    if (state.lastVisit !== today) {
+      const prev = new Date(state.lastVisit);
+      const diff = Math.round((new Date(today) - prev) / 86400000);
+      state.streak = (diff === 1) ? state.streak + 1 : 1;
+      state.lastVisit = today;
+      saveState();
+    }
+  } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeaderAndBadges();
+}
+function addScore(pts) {
+  state.score += pts;
+  saveState();
+}
+function updateHeaderAndBadges() {
+  document.getElementById('hdrStreak').textContent = state.streak;
+  document.getElementById('hdrScore').textContent = state.score;
+  const dot = document.getElementById('mistakeDot');
+  if (state.mistakes.length > 0) {
+    dot.style.display = 'inline-block';
+    dot.textContent = state.mistakes.length;
+  } else {
+    dot.style.display = 'none';
+  }
+  renderBadges();
+}
+
+// ========== MODAL ==========
+let confirmCallback = null;
+function openConfirm(msg, cb) {
+  document.getElementById('confirmText').textContent = msg;
+  confirmCallback = cb;
+  document.getElementById('confirmModal').classList.add('open');
+}
+function closeConfirm() {
+  document.getElementById('confirmModal').classList.remove('open');
+  confirmCallback = null;
+}
+document.getElementById('confirmOkBtn').addEventListener('click', () => {
+  if (confirmCallback) confirmCallback();
+  closeConfirm();
+});
+
+// ========== TABS ==========
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'mistakes') renderMistakes();
+    if (btn.dataset.tab === 'badges') renderBadges();
+  });
+});
+
+// ========== SETTINGS ==========
+function applySettings() {
+  document.body.classList.toggle('hide-zh', !state.settings.showZh);
+  document.body.classList.toggle('text-large', state.settings.textSize === 'large');
+  document.getElementById('optShowZh').checked = state.settings.showZh;
+  document.getElementById('optAutoMistake').checked = state.settings.autoMistake;
+  document.getElementById('optTextSize').value = state.settings.textSize;
+}
+document.getElementById('optShowZh').addEventListener('change', e => {
+  state.settings.showZh = e.target.checked; applySettings(); saveState();
+});
+document.getElementById('optAutoMistake').addEventListener('change', e => {
+  state.settings.autoMistake = e.target.checked; saveState();
+});
+document.getElementById('optTextSize').addEventListener('change', e => {
+  state.settings.textSize = e.target.value; applySettings(); saveState();
+});
+function resetAllProgress() {
+  state.score = 0; state.quizAnswered = 0; state.quizCorrect = 0;
+  state.detectiveDone = false; state.chronoDone = false; state.mistakes = [];
+  saveState(); renderMistakes(); renderQuiz();
+}
+
+// ========== WIDGET 1: TIMELINE & CHRONO ==========
+function calcTimeline() {
+  const y = Math.max(1, parseInt(document.getElementById('yearInput').value || '1957', 10));
+  const era = document.getElementById('eraSelect').value;
+  const abad = Math.ceil(y / 100);
+  const alaf = Math.ceil(y / 1000);
+  const dekad = Math.floor(y / 10);
+  const out = document.getElementById('timelineCalcOut');
+  out.innerHTML = `Tahun <strong>${y} ${era}</strong> berada dalam <strong>Abad ke-${abad} ${era}</strong> <span class="zh">(第${abad}世纪)</span>, <strong>Alaf ke-${alaf} ${era}</strong> <span class="zh">(第${alaf}千年)</span>, dan mewakili kira-kira <strong>${dekad} dekad</strong> dari titik 0.`;
+
+  // Place pin on SVG timeline (-3000 to +2000 mapped to x=70..570)
+  const val = era === 'SM' ? -Math.min(y, 3000) : Math.min(y, 2000);
+  const x = 320 + (val / (val < 0 ? 3000 : 2000)) * 250;
+  document.getElementById('timelinePin').innerHTML = `
+    <line x1="${x}" y1="42" x2="${x}" y2="68" stroke="#b91c1c" stroke-width="2.5"/>
+    <circle cx="${x}" cy="40" r="6" fill="#b91c1c"/>
+    <text x="${x}" y="30" fill="#b91c1c" font-size="11" font-weight="bold" text-anchor="middle">${y} ${era}</text>
+  `;
+}
+
+const chronoCorrectOrder = [
+  { id: 1, text: 'Bermulanya Kerajaan Melaka', yr: '~1400 M', zh: '马六甲王朝建立' },
+  { id: 2, text: 'Kedatangan Portugis ke Melaka', yr: '1511 M', zh: '葡萄牙人抵达马六甲' },
+  { id: 3, text: 'Pendudukan Jepun di Tanah Melayu', yr: '1941–1945 M', zh: '日军占领马来亚' },
+  { id: 4, text: 'Kemerdekaan Persekutuan Tanah Melayu', yr: '1957 M', zh: '马来亚联合邦独立' },
+  { id: 5, text: 'Pengisytiharan Malaysia', yr: '1963 M', zh: '马来西亚成立' }
+];
+let chronoItems = [];
+function resetChrono() {
+  chronoItems = [...chronoCorrectOrder].sort(() => Math.random() - 0.5);
+  renderChrono();
+  document.getElementById('chronoFeedback').innerHTML = '';
+}
+function moveChrono(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= chronoItems.length) return;
+  [chronoItems[idx], chronoItems[target]] = [chronoItems[target], chronoItems[idx]];
+  renderChrono();
+}
+function renderChrono() {
+  const box = document.getElementById('chronoList');
+  box.innerHTML = chronoItems.map((it, i) => `
+    <div class="chrono-item">
+      <div><strong>${i+1}.</strong> ${it.text} <span class="zh">(${it.zh})</span></div>
+      <div class="chrono-btns">
+        <button onclick="moveChrono(${i},-1)" title="Naik">▲</button>
+        <button onclick="moveChrono(${i},1)" title="Turun">▼</button>
+      </div>
+    </div>
+  `).join('');
+}
+function checkChrono() {
+  let ok = 0;
+  chronoItems.forEach((it, i) => { if (it.id === i + 1) ok++; });
+  const fb = document.getElementById('chronoFeedback');
+  if (ok === 5) {
+    fb.className = 'fb-ok';
+    fb.innerHTML = '🎉 Tahniah! Semua 5 peristiwa disusun mengikut kronologi tepat (1400M → 1511M → 1941M → 1957M → 1963M)! <span class="zh">太棒了！全部排列正确！</span>';
+    if (!state.chronoDone) { state.chronoDone = true; addScore(15); }
+  } else {
+    fb.className = 'fb-err';
+    fb.innerHTML = `💡 ${ok}/5 tepat. Cuba semak semula urutan masa dari paling awal hingga terkini. <span class="zh">再检查一下先后顺序哦！</span>`;
+  }
+}
+
+// ========== WIDGET 2: DETECTIVE LAB ==========
+const detectiveClues = [
+  { name: 'Batu Bersurat Terengganu (1303M)', zh: '登嘉楼石碑', src: 'Primer', method: 'Bertulis' },
+  { name: 'Buku teks Sejarah Tingkatan 1', zh: '中一历史课本', src: 'Sekunder', method: 'Bertulis' },
+  { name: 'Temu bual tokoh kemerdekaan', zh: '独立人物访谈', src: 'Primer', method: 'Lisan' },
+  { name: 'Serpihan tembikar purba', zh: '古代陶片', src: 'Primer', method: 'Arkeologi' },
+  { name: 'Surat khabar lama (arkib berita)', zh: '旧报纸', src: 'Sekunder', method: 'Bertulis' },
+  { name: 'Diari lama seorang tentera', zh: '旧日记', src: 'Primer', method: 'Bertulis' },
+  { name: 'Manuskrip Sejarah Melayu', zh: '《马来纪年》手稿', src: 'Primer', method: 'Bertulis' },
+  { name: 'Ensiklopedia sejarah dunia', zh: '世界历史百科全书', src: 'Sekunder', method: 'Bertulis' },
+  { name: 'Rangka manusia Gua Cha', zh: '瓜茶洞穴人骨', src: 'Primer', method: 'Arkeologi' },
+  { name: 'Fosil dinosaur', zh: '恐龙化石', src: 'Primer', method: 'Arkeologi' },
+  { name: 'Majalah sejarah bulanan', zh: '历史月刊杂志', src: 'Sekunder', method: 'Bertulis' },
+  { name: 'Loceng gangsa Muar', zh: '麻坡青铜钟', src: 'Primer', method: 'Arkeologi' },
+  { name: 'Rakaman sejarah lisan Arkib Negara', zh: '国家档案馆口述录音', src: 'Primer', method: 'Lisan' },
+  { name: 'Jurnal Malaysia dari Segi Sejarah', zh: '历史期刊', src: 'Sekunder', method: 'Bertulis' },
+  { name: 'Kapal karam di dasar laut', zh: '海底沉船遗迹', src: 'Primer', method: 'Arkeologi' }
+];
+function renderDetective() {
+  const box = document.getElementById('detectiveBox');
+  box.innerHTML = detectiveClues.map((c, i) => `
+    <div class="match-row" id="det-row-${i}">
+      <div><strong>${i+1}. ${c.name}</strong> <span class="zh">(${c.zh})</span></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <select id="det-src-${i}" style="flex:1; min-width:120px;">
+          <option value="">Sumber? (史料)</option>
+          <option value="Primer">Primer (一手)</option>
+          <option value="Sekunder">Sekunder (二手)</option>
+        </select>
+        <select id="det-mth-${i}" style="flex:1; min-width:120px;">
+          <option value="">Kaedah? (方法)</option>
+          <option value="Bertulis">Bertulis (书面)</option>
+          <option value="Lisan">Lisan (口述)</option>
+          <option value="Arkeologi">Arkeologi (考古)</option>
+        </select>
+      </div>
+    </div>
+  `).join('');
+}
+function checkDetective() {
+  let score = 0;
+  detectiveClues.forEach((c, i) => {
+    const s = document.getElementById(`det-src-${i}`).value;
+    const m = document.getElementById(`det-mth-${i}`).value;
+    const row = document.getElementById(`det-row-${i}`);
+    if (s === c.src && m === c.method) {
+      score++;
+      row.style.background = '#dcfce7';
+      row.style.borderColor = '#15803d';
+    } else {
+      row.style.background = '#fee2e2';
+      row.style.borderColor = '#b91c1c';
+    }
+  });
+  document.getElementById('detectiveStats').textContent = `Skor Detektif: ${score} / 15`;
+  const fb = document.getElementById('detectiveFeedback');
+  if (score === 15) {
+    fb.className = 'fb-ok';
+    fb.innerHTML = '🏆 Syabas Detektif! Semua 15 bahan sejarah diklasifikasi dengan tepat! +25 Skor! <span class="zh">太厉害了！全部15项分类完全正确！</span>';
+    if (!state.detectiveDone) { state.detectiveDone = true; addScore(25); }
+  } else {
+    fb.className = 'fb-err';
+    fb.innerHTML = `Anda mendapat <strong>${score}/15</strong> tepat. Baris merah perlu disemak semula (Primer = asli; Sekunder = buku/akhbar/majalah/jurnal/ensiklopedia).`;
+  }
+}
+function resetDetective() {
+  renderDetective();
+  document.getElementById('detectiveStats').textContent = 'Skor Detektif: 0 / 15';
+  document.getElementById('detectiveFeedback').innerHTML = '';
+}
+
+// ========== QUIZ DATA (40 QUESTIONS: 25 OAP + 15 OPB) ==========
+const quizQuestions = [
+  // 25 OAP
+  { id:'Q1', cat:'1.1 & 1.2', type:'OAP', q:'Istilah sejarah dalam bahasa Melayu berasal daripada perkataan Arab “syajaratun” yang bermaksud...', zh:'马来文“历史”源自阿拉伯语 syajaratun，意思是……', opts:['Sungai 河流','Pokok 树','Batu 石头','Buku 书'], ans:1, exp:'Syajaratun bermaksud pokok yang melambangkan salasilah, riwayat dan keturunan.' },
+  { id:'Q2', cat:'1.1 & 1.2', type:'OAP', q:'Perkataan Yunani “historia” yang menjadi asal istilah sejarah bermaksud...', zh:'希腊语 historia 的意思是……', opts:['Cerita rekaan 虚构故事','Penyelidikan 探究/调查','Perang 战争','Masa depan 未来'], ans:1, exp:'Historia bermaksud penyelidikan atau penyiasatan terhadap peristiwa silam.' },
+  { id:'Q3', cat:'1.1 & 1.2', type:'OAP', q:'Siapakah yang digelar “Bapa Sejarah” dan menulis karya Histories?', zh:'谁被称为“历史之父”并著有 Histories？', opts:['E.H. Carr','Ibn Khaldun','Herodotus','Khoo Kay Kim'], ans:2, exp:'Herodotus ialah sejarawan Yunani yang mula menggunakan perkataan historia.' },
+  { id:'Q4', cat:'1.1 & 1.2', type:'OAP', q:'Siapakah yang menyatakan sejarah ialah “dialog yang tidak berkesudahan antara masa kini dengan masa lampau”?', zh:'哪位史学家说历史是“现在与过去之间永无止境的对话”？', opts:['Herodotus','E.H. Carr','Ibn Khaldun','Muhd Yusof Ibrahim'], ans:1, exp:'E.H. Carr menulis What is History? dan menekankan interaksi berterusan antara ahli sejarah dengan fakta.' },
+  { id:'Q5', cat:'1.1 & 1.2', type:'OAP', q:'Karya terkenal Ibn Khaldun yang membicarakan peradaban manusia dan perubahan masyarakat ialah...', zh:'伊本·赫勒敦论述人类文明与社会变迁的名著是……', opts:['Muqaddimah','Histories','What is History?','Sejarah Melayu'], ans:0, exp:'Muqaddimah karya Ibn Khaldun mengupas kehidupan manusia hingga peradaban bandar.' },
+  { id:'Q6', cat:'1.1 & 1.2', type:'OAP', q:'Menurut Khoo Kay Kim, sejarah merujuk kepada apa-apa yang pernah berlaku dan merupakan...', zh:'邱家金认为历史是“曾经发生的事”，并被称为……', opts:['Bapa kesenian 艺术之父','Ibu kepada semua bidang 所有学科之母','Ilmu alam 自然之学','Sastera lama 古文学'], ans:1, exp:'Khoo Kay Kim menyifatkan sejarah sebagai ibu kepada semua bidang.' },
+  { id:'Q7', cat:'1.1 & 1.2', type:'OAP', q:'Muhd Yusof Ibrahim menyatakan bahawa sejarah ialah masa lalu itu sendiri serta...', zh:'莫哈末尤索夫·依不拉欣指出历史除了是过去本身，还是……', opts:['Mitos rakyat 民间神话','Catatan atau rekod peristiwa lalu 过去事件的记录','Ramalan masa depan 未来预测','Cerpen sejarah 历史短篇'], ans:1, exp:'Beliau menekankan aspek catatan/rekod terhadap sesuatu peristiwa lalu.' },
+  { id:'Q8', cat:'1.3', type:'OAP', q:'Urutan peristiwa yang berlaku secara teratur mengikut masa dari awal hingga akhir dipanggil...', zh:'按时间从早到晚顺序排列的事件序列称为……', opts:['Tafsiran 诠释','Kronologi 年表顺序','Ekskavasi 挖掘','Arkeologi 考古'], ans:1, exp:'Kronologi membantu kita memahami urutan masa silam dengan jelas.' },
+  { id:'Q9', cat:'1.3', type:'OAP', q:'Satu abad bersamaan dengan berapa tahun?', zh:'一个世纪(abad)等于多少年？', opts:['10 tahun','50 tahun','100 tahun','1000 tahun'], ans:2, exp:'Dekad = 10 tahun, Abad = 100 tahun, Alaf = 1000 tahun.' },
+  { id:'Q10', cat:'1.3', type:'OAP', q:'Satu alaf bersamaan dengan berapa tahun?', zh:'一个千年(alaf)等于多少年？', opts:['10 tahun','100 tahun','500 tahun','1000 tahun'], ans:3, exp:'1 alaf = 1000 tahun.' },
+  { id:'Q11', cat:'1.3', type:'OAP', q:'Bagaimanakah kiraan tahun pada Zaman Sebelum Masihi (SM)?', zh:'公元前(SM)的年份计算方式是……', opts:['Menaik 顺数','Menurun 倒数','Rawak 随机','Tetap 不变'], ans:1, exp:'Zaman SM dikira secara menurun menghampiri titik 0 (kelahiran Nabi Isa AS).' },
+  { id:'Q12', cat:'1.3', type:'OAP', q:'Zaman Masihi (M) bermula dengan peristiwa...', zh:'公元(M)是从哪一事件开始计算？', opts:['Pembukaan Melaka 马六甲开埠','Kelahiran Nabi Isa AS 耶稣诞生','Perang Parsi 波斯战争','Penulisan Batu Bersurat 石碑刻写'], ans:1, exp:'Tahun Masihi bermula dengan kelahiran Nabi Isa AS.' },
+  { id:'Q13', cat:'1.4', type:'OAP', q:'Antara berikut, yang manakah merupakan ciri Sumber Primer?', zh:'以下哪项属于一手史料(Sumber Primer)的特征？', opts:['Telah dicetak dan dijual 已印刷出售','Belum diolah atau diterbitkan 未经加工或出版','Ditulis oleh pelajar 由学生编写','Diambil dari internet 从网络下载'], ans:1, exp:'Sumber primer bersifat asli dan belum diolah/diterbitkan.' },
+  { id:'Q14', cat:'1.4', type:'OAP', q:'Manakah antara berikut ialah contoh Sumber Sekunder?', zh:'以下哪项是二手史料(Sumber Sekunder)的例子？', opts:['Fosil 化石','Artifak 文物','Ensiklopedia 百科全书','Diari lama 旧日记'], ans:2, exp:'Ensiklopedia ialah bahan yang telah diolah dan diterbitkan kepada umum.' },
+  { id:'Q15', cat:'1.4', type:'OAP', q:'Loceng gangsa yang ditemukan di Kampung Pencu, Muar merupakan contoh...', zh:'麻坡发现的青铜钟属于哪类一手史料？', opts:['Artifak 文物/器物','Bukan artifak 非器物','Sumber sekunder 二手史料','Jurnal 期刊'], ans:0, exp:'Artifak ialah peralatan ciptaan manusia daripada batu, kaca atau logam.' },
+  { id:'Q16', cat:'1.4', type:'OAP', q:'Candi Lembah Bujang di Kedah dikategorikan sebagai...', zh:'吉打布秧谷古寺庙遗迹属于……', opts:['Artifak 文物','Bukan artifak 非器物(建筑遗迹)','Risalah 传单','Majalah 杂志'], ans:1, exp:'Bukan artifak merangkumi struktur binaan seperti candi, dinding kota dan dinding gua.' },
+  { id:'Q17', cat:'1.5', type:'OAP', q:'Apakah 3 kaedah penyelidikan dalam sejarah?', zh:'历史研究的三种方法是……', opts:['Baca, Tulis, Kira','Bertulis, Lisan, Arkeologi 书面、口述、考古','Lukis, Rakam, Cetak','Cari, Simpan, Buang'], ans:1, exp:'Tiga kaedah utama ialah Kaedah Bertulis, Lisan dan Arkeologi (B-L-A).' },
+  { id:'Q18', cat:'1.5', type:'OAP', q:'Batu Bersurat Terengganu (1303M) dikaji melalui kaedah...', zh:'登嘉楼石碑主要通过哪种方法研究？', opts:['Kaedah lisan 口述法','Kaedah bertulis 书面法','Soal selidik 问卷法','Temu bual 访谈法'], ans:1, exp:'Kaedah bertulis mengkaji maklumat yang dipahat pada batu, dinding gua atau daun lontar.' },
+  { id:'Q19', cat:'1.5', type:'OAP', q:'Individu yang ditemu bual dalam kaedah lisan dikenali sebagai...', zh:'口述法中接受访谈的人称为……', opts:['Ahli epigrafi 碑铭学家','Orang sumber 受访者/口述者','Penulis skrip 编剧','Penerbit 出版商'], ans:1, exp:'Orang sumber memberikan maklumat berdasarkan pengalaman atau pemerhatian sendiri.' },
+  { id:'Q20', cat:'1.5', type:'OAP', q:'Proses gali cari bahan tinggalan sejarah secara saintifik dipanggil...', zh:'科学发掘历史遗物的过程称为……', opts:['Ekskavasi 考古发掘','Tafsiran 诠释','Kronologi 年表','Monograf 专著'], ans:0, exp:'Ekskavasi dijalankan oleh ahli arkeologi sama ada di darat atau bawah air.' },
+  { id:'Q21', cat:'1.5', type:'OAP', q:'Kajian saintifik terhadap peninggalan kapal karam di dasar laut dipanggil...', zh:'研究海底沉船遗迹的学科称为……', opts:['Arkeologi bawah air 水下考古','Kaedah lisan 口述法','Geologi 地质学','Biologi 生物学'], ans:0, exp:'Arkeologi bawah air mengkaji peninggalan manusia di dasar laut, sungai atau tasik.' },
+  { id:'Q22', cat:'1.6', type:'OAP', q:'Mengapakah wujud perbezaan tafsiran terhadap sesuatu peristiwa sejarah?', zh:'为什么同一历史事件会出现不同的诠释？', opts:['Kerana tiada tarikh 没有日期','Kerana perbezaan ideologi dan pandangan 意识形态与观点不同','Kerana cuaca hujan 天气下雨','Kerana buku hilang 书本遗失'], ans:1, exp:'4 faktor: pemilihan sumber, perbezaan pandangan, perbezaan ideologi, tujuan penulisan.' },
+  { id:'Q23', cat:'1.6', type:'OAP', q:'Bagaimanakah pengkaji Barat mentafsir kebangkitan Tok Janggut di Kelantan?', zh:'西方学者如何诠释吉兰丹督姜谷的抗争？', opts:['Pejuang kemerdekaan 独立英雄','Pemberontakan 叛乱','Ahli perdagangan 商人','Pelancong asing 外国游客'], ans:1, exp:'Pengkaji Barat melihatnya sebagai pemberontakan, manakala tempatan melihatnya sebagai pejuang tanah air.' },
+  { id:'Q24', cat:'1.7', type:'OAP', q:'Apakah maksud “iktibar” dalam kepentingan mempelajari sejarah?', zh:'学习历史重要性中的 iktibar 是什么意思？', opts:['Pengajaran daripada peristiwa lalu 吸取过去教训','Bermain permainan 玩游戏','Menulis novel 写小说','Melukis peta 画地图'], ans:0, exp:'Iktibar membantu kita tidak mengulangi kesilapan masa lalu.' },
+  { id:'Q25', cat:'1.7', type:'OAP', q:'Mempelajari sejarah negara mampu memupuk semangat...', zh:'学习国家历史能够培养什么精神？', opts:['Mementingkan diri 自私自利','Patriotisme (cinta akan negara) 爱国精神','Pergaduhan 争执','Kemalasan 懒惰'], ans:1, exp:'Sejarah menyemai semangat patriotik dan perpaduan rakyat pelbagai kaum.' },
+
+  // 15 OPB (Betul/Salah, Matching, Classify)
+  { id:'Q26', cat:'1.1 & 1.2', type:'OPB', format:'tf', q:'Betul atau Salah: Kamus Dewan mentakrifkan sejarah sebagai cerita dongeng yang tidak benar berlaku.', zh:'对或错：马来语词典将历史定义为不真实的童话故事。', ans:'Salah', exp:'Salah. Kamus Dewan menyatakan sejarah ialah peristiwa yang benar-benar berlaku pada waktu lampau.' },
+  { id:'Q27', cat:'1.1 & 1.2', type:'OPB', format:'tf', q:'Betul atau Salah: Herodotus merupakan sejarawan pertama yang menggunakan perkataan historia.', zh:'对或错：希罗多德是第一位使用 historia 一词的史学家。', ans:'Betul', exp:'Betul. Herodotus menghasilkan karya Histories atau Sejarah Perang Parsi.' },
+  { id:'Q28', cat:'1.1 & 1.2', type:'OPB', format:'tf', q:'Betul atau Salah: Ibn Khaldun membincangkan perubahan sifat masyarakat dalam karyanya Muqaddimah.', zh:'对或错：伊本·赫勒敦在《历史绪论》中讨论社会特性的变迁。', ans:'Betul', exp:'Betul. Muqaddimah mengandungi enam bab tentang peradaban manusia.' },
+  { id:'Q29', cat:'1.3', type:'OPB', format:'tf', q:'Betul atau Salah: Tahun 500 SM adalah lebih awal berbanding tahun 100 SM.', zh:'对或错：公元前500年比公元前100年更早。', ans:'Betul', exp:'Betul. Kiraan Zaman SM adalah secara menurun menuju tahun 0.' },
+  { id:'Q30', cat:'1.3', type:'OPB', format:'tf', q:'Betul atau Salah: Satu dekad bersamaan dengan 100 tahun.', zh:'对或错：一个 dekad 等于100年。', ans:'Salah', exp:'Salah. 1 dekad = 10 tahun; 100 tahun ialah 1 abad.' },
+  { id:'Q31', cat:'1.3', type:'OPB', format:'tf', q:'Betul atau Salah: Sejarawan membahagikan ruang sejarah kepada tema politik, ekonomi dan sosial supaya mudah dikaji.', zh:'对或错：史学家把历史空间分成政治、经济、社会等主题以便研究。', ans:'Betul', exp:'Betul. Pembahagian ruang memudahkan penyelidikan dan penulisan.' },
+  { id:'Q32', cat:'1.4', type:'OPB', format:'tf', q:'Betul atau Salah: Majalah dan akhbar merupakan contoh Sumber Primer.', zh:'对或错：杂志和报纸属于一手史料。', ans:'Salah', exp:'Salah. Majalah dan akhbar ialah Sumber Sekunder kerana telah diolah dan diterbitkan.' },
+  { id:'Q33', cat:'1.4', type:'OPB', format:'tf', q:'Betul atau Salah: Fosil dan manuskrip asli dikelaskan sebagai Sumber Primer.', zh:'对或错：化石和原始手稿属于一手史料。', ans:'Betul', exp:'Betul. Kedua-duanya bersifat asli dan belum diolah.' },
+  { id:'Q34', cat:'1.5', type:'OPB', format:'tf', q:'Betul atau Salah: Dalam kaedah lisan, tahap pertama ialah memproses rakaman.', zh:'对或错：在口述法中，第一阶段是处理录音。', ans:'Salah', exp:'Salah. Tahap 1 = Persediaan, Tahap 2 = Rakaman temu bual, Tahap 3 = Memproses rakaman.' },
+  { id:'Q35', cat:'1.5', type:'OPB', format:'tf', q:'Betul atau Salah: Pengkatalogan artifak dijalankan di makmal arkeologi selepas kerja pembersihan.', zh:'对或错：文物编目是在考古实验室清洗完成后进行的。', ans:'Betul', exp:'Betul. Urutan makmal: Punggah/isih → Bersih → Katalog.' },
+  { id:'Q36', cat:'1.5', type:'OPB', format:'tf', q:'Betul atau Salah: Daun lontar digunakan sebagai bahan tulisan tradisional di Asia Tenggara.', zh:'对或错：贝多罗树叶曾是东南亚传统的书写材料。', ans:'Betul', exp:'Betul. Unsur daun lontar turut dipaparkan pada logo Dewan Bahasa dan Pustaka.' },
+  { id:'Q37', cat:'1.6', type:'OPB', format:'tf', q:'Betul atau Salah: Perbezaan tafsiran sejarah menggalakkan kita berfikiran tertutup.', zh:'对或错：不同的历史诠释鼓励我们封闭思想。', ans:'Salah', exp:'Salah. Tafsiran menggalakkan kita berfikiran terbuka dan kritis.' },
+  { id:'Q38', cat:'1.6', type:'OPB', format:'tf', q:'Betul atau Salah: Tujuan penulisan merupakan salah satu punca wujudnya perbezaan tafsiran.', zh:'对或错：写作目的是造成历史诠释不同的原因之一。', ans:'Betul', exp:'Betul. Ini ialah salah satu daripada 4 faktor utama.' },
+  { id:'Q39', cat:'1.7', type:'OPB', format:'tf', q:'Betul atau Salah: Orang yang tidak mempelajari sejarah berkemungkinan mengulangi kesilapan masa lalu.', zh:'对或错：不学习历史的人可能会重复过去的错误。', ans:'Betul', exp:'Betul. Sejarah memberi iktibar dan pengajaran.' },
+  { id:'Q40', cat:'1.7', type:'OPB', format:'tf', q:'Betul atau Salah: Mengenal asal usul keluarga dan negara membantu memahami adat serta budaya bangsa.', zh:'对或错：了解家庭与国家起源有助于理解民族风俗文化。', ans:'Betul', exp:'Betul. Ia merupakan salah satu kepentingan utama dalam I-M-P-A-K.' }
+];
+
+const quizCats = ['Semua', '1.1 & 1.2', '1.3', '1.4', '1.5', '1.6 & 1.7'];
+let activeQuizPool = [...quizQuestions];
+let quizIdx = 0;
+let sessionCorrect = 0;
+
+function renderQuizFilters() {
+  const bar = document.getElementById('quizFilters');
+  bar.innerHTML = quizCats.map((c, i) => {
+    const cnt = c === 'Semua' ? quizQuestions.length : quizQuestions.filter(q => c === '1.6 & 1.7' ? (q.cat === '1.6' || q.cat === '1.7') : q.cat === c).length;
+    return `<button class="filter-pill ${i===0?'active':''}" onclick="setQuizFilter('${c}', this)">${c} (${cnt})</button>`;
+  }).join('');
+}
+function setQuizFilter(cat, el) {
+  document.querySelectorAll('#quizFilters .filter-pill').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  activeQuizPool = cat === 'Semua' ? [...quizQuestions]
+    : cat === '1.6 & 1.7' ? quizQuestions.filter(q => q.cat === '1.6' || q.cat === '1.7')
+    : quizQuestions.filter(q => q.cat === cat);
+  quizIdx = 0; sessionCorrect = 0;
+  renderQuiz();
+}
+function startRandomQuiz5() {
+  activeQuizPool = [...quizQuestions].sort(() => Math.random() - 0.5).slice(0, 5);
+  quizIdx = 0; sessionCorrect = 0;
+  document.querySelectorAll('#quizFilters .filter-pill').forEach(b => b.classList.remove('active'));
+  renderQuiz();
+}
+function renderQuiz() {
+  const body = document.getElementById('quizBody');
+  const total = activeQuizPool.length;
+  if (total === 0) { body.innerHTML = '<div class="empty-state">Tiada soalan dalam kategori ini.</div>'; return; }
+  if (quizIdx >= total) {
+    body.innerHTML = `<div class="fb-ok" style="text-align:center; padding:22px;">
+      <h3>🎉 Sesi Kuiz Selesai! <span class="zh">测验完成！</span></h3>
+      <p style="margin:8px 0;">Skor sesi ini: <strong>${sessionCorrect} / ${total}</strong></p>
+      <button class="btn btn-primary btn-sm" onclick="quizIdx=0;sessionCorrect=0;renderQuiz()">Ulang Semula <span class="zh">重新开始</span></button>
+    </div>`;
+    return;
+  }
+  const q = activeQuizPool[quizIdx];
+  document.getElementById('quizProgressText').textContent = `Soalan ${quizIdx + 1} daripada ${total}`;
+  document.getElementById('quizSessionScore').textContent = `Betul sesi ini: ${sessionCorrect}`;
+  document.getElementById('quizProgressFill').style.width = `${((quizIdx + 1) / total) * 100}%`;
+
+  let optsHtml = '';
+  if (q.type === 'OAP') {
+    const keys = ['A','B','C','D'];
+    optsHtml = q.opts.map((opt, idx) => `
+      <button class="opt-btn" onclick="answerQuiz(${idx}, this)">
+        <span class="opt-key">${keys[idx]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join('');
+  } else {
+    optsHtml = ['Betul', 'Salah'].map(val => `
+      <button class="opt-btn" onclick="answerQuizTF('${val}', this)">
+        <span class="opt-key">${val==='Betul'?'✓':'✗'}</span>
+        <span><strong>${val}</strong> <span class="zh">(${val==='Betul'?'对':'错'})</span></span>
+      </button>
+    `).join('');
+  }
+
+  body.innerHTML = `
+    <div style="margin-bottom:8px;">
+      <span class="tag-mini">${q.id}</span>
+      <span class="tag-mini">${q.cat}</span>
+      <span class="tag-mini">${q.type}</span>
+    </div>
+    <h3 style="color:var(--navy); margin-bottom:4px;">${q.q}</h3>
+    <p class="zh" style="margin-bottom:14px;">${q.zh}</p>
+    <div id="quizOpts">${optsHtml}</div>
+    <div id="quizFb"></div>
+    <div style="display:flex; justify-content:space-between; margin-top:14px;">
+      <button class="btn btn-outline btn-sm" ${quizIdx===0?'disabled':''} onclick="quizIdx--;renderQuiz()">← Sebelum <span class="zh">上一题</span></button>
+      <button class="btn btn-primary btn-sm" onclick="quizIdx++;renderQuiz()">Seterusnya → <span class="zh">下一题</span></button>
+    </div>
+  `;
+}
+function recordMistake(q, wrongLabel) {
+  if (!state.settings.autoMistake) return;
+  if (!state.mistakes.some(m => m.id === q.id)) {
+    state.mistakes.unshift({ id: q.id, q: q.q, zh: q.zh, exp: q.exp, wrong: wrongLabel, cat: q.cat });
+    saveState();
+  }
+}
+function answerQuiz(idx, btn) {
+  const q = activeQuizPool[quizIdx];
+  const btns = document.querySelectorAll('#quizOpts .opt-btn');
+  btns.forEach(b => b.disabled = true);
+  state.quizAnswered++;
+  const fb = document.getElementById('quizFb');
+  if (idx === q.ans) {
+    btn.classList.add('correct');
+    sessionCorrect++; state.quizCorrect++; addScore(5);
+    fb.className = 'fb-ok';
+    fb.innerHTML = `✓ Betul! +5 Skor. ${q.exp}`;
+  } else {
+    btn.classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.className = 'fb-err';
+    fb.innerHTML = `✗ Kurang tepat. ${q.exp}`;
+    recordMistake(q, q.opts[idx]);
+  }
+  saveState();
+}
+function answerQuizTF(val, btn) {
+  const q = activeQuizPool[quizIdx];
+  const btns = document.querySelectorAll('#quizOpts .opt-btn');
+  btns.forEach(b => b.disabled = true);
+  state.quizAnswered++;
+  const fb = document.getElementById('quizFb');
+  if (val === q.ans) {
+    btn.classList.add('correct');
+    sessionCorrect++; state.quizCorrect++; addScore(5);
+    fb.className = 'fb-ok';
+    fb.innerHTML = `✓ Betul! +5 Skor. ${q.exp}`;
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'fb-err';
+    fb.innerHTML = `✗ Salah. Jawapan sebenar: <strong>${q.ans}</strong>. ${q.exp}`;
+    recordMistake(q, val);
+  }
+  saveState();
+}
+
+// ========== KBAT DATA (20 QUESTIONS: 10 R, 6 S, 4 T) ==========
+const kbatQuestions = [
+  { id:'K1', diff:'R', cat:'1.1', stim:'Istilah sejarah dalam bahasa Melayu berasal daripada bahasa Arab “syajaratun”.', qs:['(a) Apakah maksud perkataan “syajaratun”? [1 markah]','(b) Nyatakan dua maksud sejarah menurut Kamus Dewan. [2 markah]'], hints:['Ingat gambar pokok sejarah (树).','Kamus Dewan menekankan asal usul/salasilah dan peristiwa benar-benar berlaku.'], scheme:'(a) Pokok [1m]. (b) Asal usul/salasilah [1m]; peristiwa yang benar-benar berlaku pada waktu lampau / kajian peristiwa lalu [1m].' },
+  { id:'K2', diff:'R', cat:'1.1', stim:'Bahasa Inggeris menggunakan istilah “history” daripada bahasa Yunani “historia”.', qs:['(a) Apakah maksud “historia”? [1 markah]','(b) Siapakah tokoh yang mula menggunakan istilah ini? [1 markah]'], hints:['Ia bermula dengan huruf P (penyelidikan).','Beliau digelar Bapa Sejarah.'], scheme:'(a) Penyelidikan [1m]. (b) Herodotus [1m].' },
+  { id:'K3', diff:'R', cat:'1.2', stim:'E.H. Carr menulis buku terkenal bertajuk What is History?.', qs:['(a) Nyatakan pengertian sejarah menurut E.H. Carr. [2 markah]'], hints:['Gunakan kata kunci: interaksi & dialog.'], scheme:'Interaksi berterusan antara ahli sejarah dengan fakta-fakta; dialog tidak berkesudahan antara masa kini dengan masa lampau [2m].' },
+  { id:'K4', diff:'R', cat:'1.2', stim:'Ibn Khaldun menghasilkan karya Muqaddimah yang terkenal.', qs:['(a) Apakah fokus kajian sejarah menurut Ibn Khaldun? [2 markah]'], hints:['Fokus pada peradaban dan perubahan.'], scheme:'Membicarakan masyarakat manusia, peradaban dunia dan perubahan pada sifat masyarakat [2m].' },
+  { id:'K5', diff:'R', cat:'1.3', stim:'Ruang masa dibahagikan kepada dekad, abad dan alaf.', qs:['(a) Berapa tahunkah 1 dekad, 1 abad dan 1 alaf? [3 markah]'], hints:['10 → 100 → 1000.'], scheme:'Dekad = 10 tahun [1m]; Abad = 100 tahun [1m]; Alaf = 1000 tahun [1m].' },
+  { id:'K6', diff:'R', cat:'1.3', stim:'Garis masa sejarah dibahagikan kepada Zaman SM dan Zaman M.', qs:['(a) Nyatakan perbezaan kiraan tahun SM dan M. [2 markah]'], hints:['Satu menurun, satu menaik.'], scheme:'SM dikira menurun menghampiri 0 [1m]; M dikira menaik selepas kelahiran Nabi Isa AS [1m].' },
+  { id:'K7', diff:'R', cat:'1.4', stim:'Sumber sejarah terbahagi kepada sumber primer dan sumber sekunder.', qs:['(a) Berikan dua contoh sumber primer. [2 markah]','(b) Berikan dua contoh sumber sekunder. [2 markah]'], hints:['Primer = fosil, artifak, batu bersurat, diari.','Sekunder = buku, majalah, akhbar, ensiklopedia.'], scheme:'(a) Fosil/artifak/batu bersurat/manuskrip/diari [mana-mana 2 = 2m]. (b) Buku/majalah/akhbar/jurnal/ensiklopedia [mana-mana 2 = 2m].' },
+  { id:'K8', diff:'R', cat:'1.5', stim:'Sejarawan menggunakan tiga kaedah utama untuk menyelidik sejarah.', qs:['(a) Senaraikan tiga kaedah tersebut. [3 markah]'], hints:['Ingat akronim B-L-A.'], scheme:'Kaedah bertulis [1m], Kaedah lisan [1m], Kaedah arkeologi [1m].' },
+  { id:'K9', diff:'R', cat:'1.5', stim:'Kaedah lisan dijalankan melalui temu bual dengan orang sumber.', qs:['(a) Nyatakan tiga tahap dalam kaedah lisan. [3 markah]'], hints:['Persediaan → Rakaman → Memproses.'], scheme:'(1) Persediaan [1m], (2) Rakaman temu bual [1m], (3) Memproses rakaman [1m].' },
+  { id:'K10', diff:'R', cat:'1.7', stim:'Akronim I-M-P-A-K merangkumi kepentingan mempelajari sejarah.', qs:['(a) Nyatakan tiga kepentingan mempelajari sejarah. [3 markah]'], hints:['Iktibar, Memupuk patriotisme, Perpaduan, Asal-usul, Kegemilangan.'], scheme:'Mengambil iktibar [1m], memupuk patriotisme [1m], mengukuhkan perpaduan / mengenal asal usul [1m].' },
+  { id:'K11', diff:'S', cat:'1.3', stim:'Aina ingin menyusun peristiwa: (X) Kemerdekaan 1957M, (Y) Melaka dibuka ~1400M, (Z) Portugis menawan Melaka 1511M.', qs:['(a) Susun mengikut kronologi yang betul. [2 markah]','(b) Peristiwa manakah berlaku pada abad ke-15? [1 markah]'], hints:['Bermula dari tahun paling kecil (1400M).','Abad ke-15 ialah 1401–1500M (kira-kira 1400M).'], scheme:'(a) Y → Z → X [2m]. (b) Pembukaan Kerajaan Melaka (~1400M) [1m].' },
+  { id:'K12', diff:'S', cat:'1.4', stim:'Di Lembah Bujang ditemukan candi purba manakala di Muar ditemukan loceng gangsa.', qs:['(a) Bezakan antara artifak dan bukan artifak berdasarkan contoh tersebut. [2 markah]','(b) Mengapakah penemuan ini penting? [2 markah]'], hints:['Loceng = alatan (artifak); Candi = binaan (bukan artifak).','Membuktikan hubungan perdagangan dan budaya.'], scheme:'(a) Loceng gangsa ialah artifak (peralatan manusia) [1m]; Candi ialah bukan artifak (struktur binaan) [1m]. (b) Membuktikan hubungan perdagangan awal dan pengaruh budaya [2m].' },
+  { id:'K13', diff:'S', cat:'1.5', stim:'Swee Lan ingin menyelidik kejayaan seorang atlet gimnastik negara yang masih hidup.', qs:['(a) Cadangkan kaedah penyelidikan paling sesuai. [1 markah]','(b) Nyatakan dua langkah persediaan sebelum menjalankan kajian tersebut. [2 markah]'], hints:['Beliau boleh menemu bual tokoh itu secara langsung.','Tentukan skop dan soalan terlebih dahulu.'], scheme:'(a) Kaedah lisan [1m]. (b) Menentukan tokoh/skop dan menyediakan soalan berunsur sejarah [2m].' },
+  { id:'K14', diff:'S', cat:'1.5', stim:'Seorang penyelidik menemukan rangka manusia di Gua Cha dan serpihan tembikar di bawah tanah.', qs:['(a) Namakan kaedah yang digunakan untuk mengeluarkan bahan tersebut. [1 markah]','(b) Susun tiga kerja utama di makmal arkeologi. [3 markah]'], hints:['Gali cari = ekskavasi.','Punggah → Bersih → Katalog.'], scheme:'(a) Ekskavasi / kaedah arkeologi [1m]. (b) Pemunggahan & pengisihan → Pembersihan → Pengkatalogan [3m].' },
+  { id:'K15', diff:'S', cat:'1.6', stim:'Laporan British menyifatkan Tok Janggut sebagai pemberontak, manakala penulis tempatan menyebutnya pejuang.', qs:['(a) Nyatakan dua faktor yang menyebabkan perbezaan tafsiran ini. [2 markah]'], hints:['Lihat peta minda 4 faktor (sumber, pandangan, ideologi, tujuan).'], scheme:'Perbezaan pandangan/ideologi/tujuan penulisan/pemilihan sumber [mana-mana 2 = 2m].' },
+  { id:'K16', diff:'S', cat:'1.7', stim:'Peristiwa darurat 1948–1960 membawa kemusnahan harta benda dan kesengsaraan rakyat.', qs:['(a) Nyatakan dua iktibar yang boleh dipelajari daripada peristiwa tersebut. [2 markah]'], hints:['Fikirkan kepentingan keamanan dan perpaduan.'], scheme:'Menghargai keamanan negara [1m]; bersatu padu mempertahankan kedaulatan tanah air [1m].' },
+  { id:'K17', diff:'T', cat:'1.4', stim:'Sebuah buku sejarah moden menggunakan data daripada diari lama dan batu bersurat.', qs:['(a) Pada pendapat anda, adakah sumber primer sahaja cukup untuk membongkar sejarah sesuatu tempat? Berikan hujah anda. [4 markah]'], hints:['Fikirkan tentang kekurangan/kerosakan sumber primer dan peranan sumber sekunder.'], scheme:'Tidak mencukupi [1m]. Sumber primer mungkin rosak/tidak lengkap [1m], sukar difahami bahasanya [1m], dan memerlukan sumber sekunder untuk perbandingan serta tafsiran tepat [1m].' },
+  { id:'K18', diff:'T', cat:'1.5', stim:'Banyak kapal dagang purba tenggelam di perairan Melaka dan menjadi sasaran pencuri artifak.', qs:['(a) Cadangkan langkah-langkah untuk memelihara warisan arkeologi bawah air negara kita. [4 markah]'], hints:['Undang-undang, pengawasan, pendidikan, kerjasama universiti.'], scheme:'Penguatkuasaan undang-undang Jabatan Warisan Negara [1m], rondaan perairan [1m], kajian bersama universiti/UNESCO [1m], dan kempen kesedaran awam [1m].' },
+  { id:'K19', diff:'T', cat:'1.6', stim:'Tafsiran sejarah yang berbeza sering menimbulkan perdebatan dalam kalangan masyarakat.', qs:['(a) Mengapakah sifat berfikiran terbuka dan kritis penting apabila membaca pelbagai tafsiran sejarah? [4 markah]'], hints:['Elak berat sebelah, menilai bukti dengan adil.'], scheme:'Membolehkan kita menilai sesuatu peristiwa dari pelbagai sudut [1m], menggunakan bukti sahih [1m], mengelakkan sikap berat sebelah [1m], dan melahirkan rakyat yang rasional [1m].' },
+  { id:'K20', diff:'T', cat:'1.7', stim:'Malaysia terdiri daripada rakyat berbilang kaum yang mempunyai sejarah dan budaya tersendiri.', qs:['(a) Bagaimanakah penguasaan ilmu sejarah mampu mengukuhkan perpaduan kaum dan membangunkan negara? [4 markah]'], hints:['Memahami asal usul, empati, kerjasama, semangat patriotik.'], scheme:'Memupuk rasa hormat terhadap budaya pelbagai kaum [1m], meningkatkan semangat patriotisme [1m], mengambil iktibar daripada peristiwa lalu [1m], dan bekerjasama mengekalkan kegemilangan negara [1m].' }
+];
+
+let kbatHintsShown = {};
+let kbatSchemeShown = {};
+let currentKbatFilter = 'ALL';
+
+function filterKbat(diff, el) {
+  currentKbatFilter = diff;
+  document.querySelectorAll('#kbatFilters .filter-pill').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderKbat();
+}
+function renderKbat() {
+  const list = document.getElementById('kbatList');
+  const pool = currentKbatFilter === 'ALL' ? kbatQuestions : kbatQuestions.filter(k => k.diff === currentKbatFilter);
+  list.innerHTML = pool.map(k => {
+    const hCount = kbatHintsShown[k.id] || 0;
+    const diffLabel = k.diff === 'R' ? 'Rendah 基础' : k.diff === 'S' ? 'Sederhana 中等' : 'Tinggi / KBAT 高阶';
+    return `
+      <div class="card" style="margin-bottom:14px; background:#fcfaf5;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <div><span class="tag-mini">${k.id}</span> <span class="tag-mini">${k.cat}</span></div>
+          <span class="diff-badge diff-${k.diff}">${diffLabel}</span>
+        </div>
+        <div class="stimulus-box"><strong>Rangsangan <span class="zh">(情境资料)</span>:</strong> ${k.stim}</div>
+        <div style="margin:8px 0;">${k.qs.map(q => `<p style="margin-bottom:4px;"><strong>${q}</strong></p>`).join('')}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+          <button class="btn btn-gold btn-sm" onclick="nextHint('${k.id}', ${k.hints.length})">💡 Tunjuk Pembayang (+1 Langkah / 下一步提示)</button>
+          <button class="btn btn-primary btn-sm" onclick="toggleScheme('${k.id}')">📋 Skema Pemarkahan <span class="zh">(评分标准)</span></button>
+          <button class="btn btn-outline btn-sm" onclick="saveKbatMistake('${k.id}')">📕 Simpan ke Buku Kesilapan</button>
+        </div>
+        ${hCount > 0 ? k.hints.slice(0, hCount).map((h, i) => `<div class="hint-item"><strong>Pembayang ${i+1}:</strong> ${h}</div>`).join('') : ''}
+        ${kbatSchemeShown[k.id] ? `<div class="scheme-box"><strong>Skema Pemarkahan:</strong><br>${k.scheme}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+function nextHint(id, max) {
+  kbatHintsShown[id] = Math.min(max, (kbatHintsShown[id] || 0) + 1);
+  renderKbat();
+}
+function toggleScheme(id) {
+  kbatSchemeShown[id] = !kbatSchemeShown[id];
+  renderKbat();
+}
+function saveKbatMistake(id) {
+  const k = kbatQuestions.find(x => x.id === id);
+  if (!k) return;
+  if (!state.mistakes.some(m => m.id === k.id)) {
+    state.mistakes.unshift({ id: k.id, q: k.qs.join(' '), zh: 'Soalan Subjektif / KBAT', exp: k.scheme, wrong: 'Ditanda untuk ulang kaji', cat: k.cat });
+    saveState();
+  }
+}
+
+// ========== BUKU KESILAPAN ==========
+function renderMistakes() {
+  const box = document.getElementById('mistakesList');
+  if (state.mistakes.length === 0) {
+    box.innerHTML = `<div class="empty-state">🎉 Tiada rekod kesilapan buat masa ini! Teruskan usaha anda. <span class="zh-block">目前没有错题记录，继续保持！</span></div>`;
+    return;
+  }
+  box.innerHTML = state.mistakes.map((m, i) => `
+    <div class="info-tile" style="margin-bottom:10px; border-left:4px solid #b91c1c;">
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <strong><span class="tag-mini">${m.id}</span> ${m.q}</strong>
+        <button class="btn btn-outline btn-sm" onclick="removeMistake(${i})">✓ Faham</button>
+      </div>
+      <div class="zh" style="margin:4px 0;">${m.zh || ''}</div>
+      <p style="font-size:0.86rem; color:#7f1d1d;">Nota: ${m.wrong}</p>
+      <p style="font-size:0.88rem; color:#14532d; margin-top:4px;"><strong>Penerangan:</strong> ${m.exp}</p>
+    </div>
+  `).join('');
+}
+function removeMistake(idx) {
+  state.mistakes.splice(idx, 1);
+  saveState(); renderMistakes();
+}
+function clearMistakes() {
+  state.mistakes = [];
+  saveState(); renderMistakes();
+}
+
+// ========== BADGES ==========
+const badgeDefs = [
+  { id:'b1', icon:'🕵️', title:'Detektif Sumber Primer', zh:'史料侦探', desc:'Selesaikan Widget 2 (15/15 tepat).', check: () => state.detectiveDone },
+  { id:'b2', icon:'🕰️', title:'Pengembara Masa SM/M', zh:'时空旅人', desc:'Susun kronologi Sejarah Malaysia dengan tepat.', check: () => state.chronoDone },
+  { id:'b3', icon:'🎓', title:'Cendekiawan Sejarah', zh:'历史小博士', desc:'Capai sekurang-kurangnya 50 skor keseluruhan.', check: () => state.score >= 50 },
+  { id:'b4', icon:'⛏️', title:'Ahli Arkeologi Muda', zh:'少年考古学家', desc:'Jawab sekurang-kurangnya 10 soalan kuiz.', check: () => state.quizAnswered >= 10 },
+  { id:'b5', icon:'🔥', title:'Pejuang Istiqamah', zh:'坚持达人', desc:'Kekalkan streak pembelajaran sekurang-kurangnya 1 hari.', check: () => state.streak >= 1 },
+  { id:'b6', icon:'👑', title:'Juara Bab 1', zh:'第一章冠军', desc:'Capai 150 skor keseluruhan.', check: () => state.score >= 150 }
+];
+function renderBadges() {
+  const grid = document.getElementById('badgeGrid');
+  grid.innerHTML = badgeDefs.map(b => {
+    const ok = b.check();
+    return `
+      <div class="badge-card ${ok ? 'unlocked' : 'locked'}">
+        <div style="font-size:2.4rem; margin-bottom:6px;">${b.icon}</div>
+        <h3 style="color:var(--navy); font-size:0.98rem;">${b.title}</h3>
+        <div class="zh">${b.zh}</div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:6px;">${b.desc}</p>
+        <div style="margin-top:8px;"><span class="pill" style="background:${ok?'#15803d':'#94a3b8'}; color:#fff;">${ok?'Dibuka 已解锁':'Terkunci 未解锁'}</span></div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ========== INIT ==========
+loadState();
+applySettings();
+resetChrono();
+renderDetective();
+renderQuizFilters();
+renderQuiz();
+renderKbat();
+renderMistakes();
+updateHeaderAndBadges();
+calcTimeline();
+</script>
+</body>
+</html>
