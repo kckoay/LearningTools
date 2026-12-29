@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Standard 5 Science • Chapter 4: Plants (五年级科学 • 第四单元：植物)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --text: #152236;
+    --muted: #52647c;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --ok: #15803d;
+    --ok-light: #dcfce7;
+    --border: #d7e2ee;
+    --shadow: 0 6px 20px rgba(15, 34, 54, 0.06);
+    --radius: 14px;
+    --font-size: 15px;
+  }
+
+  body.dark {
+    --bg: #0b1220;
+    --surface: #131d30;
+    --surface-2: #1b2840;
+    --text: #e8eef7;
+    --muted: #9fb0c8;
+    --primary: #2dd4bf;
+    --primary-light: #134e4a;
+    --accent: #60a5fa;
+    --accent-light: #1e3a8a;
+    --warn: #fbbf24;
+    --warn-light: #451a03;
+    --danger: #f87171;
+    --danger-light: #450a0a;
+    --ok: #4ade80;
+    --ok-light: #052e16;
+    --border: #253654;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  body.large-text { --font-size: 17.5px; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: var(--font-size);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.56;
+  }
+
+  .zh { color: var(--primary); font-weight: 500; }
+  body.hide-zh .zh { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 18px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-block h1 { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.55rem); font-weight: 800; }
+  .title-block p { margin: 3px 0 0; font-size: 0.88rem; opacity: 0.94; }
+  .counters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1180px;
+    margin: 12px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px 10px 0 0;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .tab-btn.active { background: var(--bg); color: var(--text); border-bottom-color: transparent; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.22rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { margin: 14px 0 6px; font-size: 1.03rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary); }
+
+  .widget-box {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .plant-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .plant-card.active { border-color: var(--primary); background: var(--primary-light); }
+
+  .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .badge-std { background: var(--ok-light); color: var(--ok); }
+  .badge-mv { background: var(--accent-light); color: var(--accent); }
+  .badge-kbat { background: var(--warn-light); color: var(--warn); }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chip {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.accent { background: var(--accent); }
+  .btn.danger { background: var(--danger); }
+  .btn.small { padding: 6px 11px; font-size: 0.82rem; }
+
+  select, input[type="text"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .option-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+  .option-btn.correct { border-color: var(--ok); background: var(--ok-light); color: var(--ok); }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+
+  .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
+  .feedback.ok { background: var(--ok-light); color: var(--ok); }
+  .feedback.err { background: var(--danger-light); color: var(--danger); }
+  .feedback.info { background: var(--accent-light); color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface-2); }
+
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0; }
+  .check-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .check-card.checked { border-color: var(--primary); background: var(--primary-light); }
+
+  .subq {
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .marking-box {
+    background: var(--warn-light);
+    color: var(--text);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .sticker-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .sticker-card.locked { opacity: 0.48; filter: grayscale(0.9); }
+  .sticker-card.unlocked { border-color: var(--warn); background: var(--surface); }
+
+  .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .progress-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>Standard 5 Science • Chapter 4: Plants <span class="zh" style="color:#fef08a;">(五年级科学 • 第四单元：植物)</span></h1>
+      <p>KSSR Semakan • UASA &amp; KBAT Bilingual Mastery App <span class="zh" style="color:#bae6fd;">(双语互动复习)</span></p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="streakVal">0</span>d <span class="zh" style="color:#fef08a;">连胜天数</span></div>
+      <div class="counter-pill">⭐ <span id="scoreVal">0</span> <span class="zh" style="color:#fef08a;">积分</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">1. Summary <span class="zh" style="color:inherit;">(总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">2. Quiz Mode <span class="zh" style="color:inherit;">(测验)</span></button>
+    <button class="tab-btn" data-tab="lab">3. Structured &amp; KBAT Lab <span class="zh" style="color:inherit;">(实验与高思维题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">4. Mistakes <span class="zh" style="color:inherit;">(错题本)</span></button>
+    <button class="tab-btn" data-tab="stickers">5. Streaks &amp; Stickers <span class="zh" style="color:inherit;">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">6. Settings <span class="zh" style="color:inherit;">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>4.1 Survival of Plant Species <span class="zh">(植物物种的生存)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Enemy Defence <span class="zh">(保护自己免受天敌伤害)</span>:</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>Thorns / Spines <span class="zh">(尖刺)</span>:</strong> Cactus, rose, mimosa, pineapple, durian.</li>
+            <li><strong>Latex / Sap <span class="zh">(胶乳)</span>:</strong> Jackfruit, papaya, rubber tree, yam.</li>
+            <li><strong>Fine Hairs <span class="zh">(细毛)</span>:</strong> Bamboo, pumpkin, okra, sugar cane.</li>
+            <li><strong>Poison / Toxins <span class="zh">(毒素)</span>:</strong> Pong-pong fruit, alamanda, oleander, toadstool.</li>
+            <li><strong>Bad Smell <span class="zh">(臭味)</span>:</strong> Rafflesia, marigold, tobacco leaf.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <strong>Climate &amp; Seasonal Adaptation <span class="zh">(适应气候与季节变化)</span>:</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>Strong Winds <span class="zh">(强风)</span>:</strong> Flexible stems (bamboo), pinnate leaves (coconut, oil palm), buttress roots.</li>
+            <li><strong>Hot &amp; Dry <span class="zh">(炎热干燥)</span>:</strong> Long roots, water-storing stems/leaves, needle/rolled/waxy leaves, shedding leaves.</li>
+            <li><strong>Extreme Cold <span class="zh">(严寒)</span>:</strong> Thick bark, needle-shaped leaves, shedding leaves in autumn/winter.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="widget-box" id="widget1">
+        <h3>Interactive Widget 1: Plant Defence &amp; Climate Adaptation Inspector <span class="zh">(植物自卫与抗恶劣气候特征模拟器)</span></h3>
+        <div class="filter-row" id="w1-cats"></div>
+        <div class="grid-3" id="w1-cards"></div>
+        <div id="w1-detail" class="feedback info"></div>
+        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+          <strong>Feature → Function Check <span class="zh">(特征与功能匹配)</span>:</strong>
+          <div class="grid-2" style="margin-top:6px;">
+            <select id="w1-match-sel"></select>
+            <button class="btn small" id="w1-match-btn">Check Function</button>
+          </div>
+          <div id="w1-match-res"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4.2 Dispersal of Seeds or Fruits <span class="zh">(种子或果实的传播)</span></h2>
+      <p>Plants disperse seeds/fruits to avoid overcrowding and competition for <strong>sunlight <span class="zh">(阳光)</span></strong>, <strong>water <span class="zh">(水)</span></strong>, <strong>space <span class="zh">(空间)</span></strong>, and <strong>nutrients <span class="zh">(养分)</span></strong>.</p>
+      <div class="grid-4">
+        <div class="info-box"><strong>Water <span class="zh">(水力)</span>:</strong> Waxy skin, fibrous husk/air spaces (coconut, pong-pong, lotus).</div>
+        <div class="info-box"><strong>Wind <span class="zh">(风力)</span>:</strong> Light, dry, wings or fine hairs (shorea, angsana, dandelion).</div>
+        <div class="info-box"><strong>Animals/Humans <span class="zh">(动物/人类)</span>:</strong> Sweet flesh/seeds or hooks/burrs (papaya, love grass).</div>
+        <div class="info-box"><strong>Explosive <span class="zh">(自动爆裂)</span>:</strong> Dry pods burst open (rubber, balsam, okra).</div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg width="520" height="115" viewBox="0 0 520 115">
+          <rect x="8" y="10" width="120" height="95" rx="8" fill="#eef3f9" stroke="#0f766e"/><text x="68" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Explosive (爆裂)</text><circle cx="68" cy="64" r="7" fill="#dc2626"/><circle cx="52" cy="70" r="3" fill="#0f766e"/><circle cx="84" cy="70" r="3" fill="#0f766e"/><text x="68" y="96" text-anchor="middle" font-size="9" fill="#475569">Near parent</text>
+          <rect x="136" y="10" width="120" height="95" rx="8" fill="#eef3f9" stroke="#2563eb"/><text x="196" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">Water (水力)</text><path d="M144 74 Q196 58 248 74" fill="none" stroke="#38bdf8" stroke-width="8"/><circle cx="176" cy="70" r="3" fill="#0f172a"/><circle cx="218" cy="70" r="3" fill="#0f172a"/><text x="196" y="96" text-anchor="middle" font-size="9" fill="#475569">Along river/coast</text>
+          <rect x="264" y="10" width="120" height="95" rx="8" fill="#eef3f9" stroke="#0f766e"/><text x="324" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Wind (风力)</text><line x1="276" y1="54" x2="368" y2="54" stroke="#64748b" stroke-width="2"/><circle cx="345" cy="66" r="3" fill="#0f766e"/><circle cx="362" cy="76" r="3" fill="#0f766e"/><text x="324" y="96" text-anchor="middle" font-size="9" fill="#475569">Downwind far</text>
+          <rect x="392" y="10" width="120" height="95" rx="8" fill="#eef3f9" stroke="#d97706"/><text x="452" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">Animals (动物)</text><circle cx="422" cy="54" r="3" fill="#d97706"/><circle cx="468" cy="78" r="3" fill="#d97706"/><circle cx="435" cy="82" r="3" fill="#d97706"/><text x="452" y="96" text-anchor="middle" font-size="9" fill="#475569">Scattered widely</text>
+        </svg>
+      </div>
+
+      <div class="widget-box" id="widget2">
+        <h3>Interactive Widget 2: Seed Dispersal Mystery &amp; Seedling Map Lab <span class="zh">(种子传播方式与幼苗分布模拟器)</span></h3>
+        <div class="filter-row">
+          <button class="chip active" id="w2-mode-mystery">Mystery Seeds P, Q, R, S</button>
+          <button class="chip" id="w2-mode-map">Seedling Distribution Map <span class="zh">(幼苗分布图)</span></button>
+        </div>
+        <div id="w2-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <h2>Quiz Mode — UASA Section A &amp; B Style <span class="zh">(测验 • 35题自动批改)</span></h2>
+      <div class="filter-row" id="quiz-filters"></div>
+      <div class="filter-row">
+        <button class="btn small accent" id="btn-rand5">Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+        <button class="btn small secondary" id="btn-all35">Show Full Pool <span class="zh">(全部题目)</span></button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="quiz-counter">Question 1 of 35</strong>
+        <span id="quiz-session-score">Session Score: 0</span>
+      </div>
+      <div id="quiz-container"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn secondary" id="quiz-prev">← Previous</button>
+        <button class="btn" id="quiz-submit">Check Answer <span class="zh">(提交作答)</span></button>
+        <button class="btn accent" id="quiz-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: STRUCTURED & KBAT LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <h2>Structured &amp; KBAT Lab — UASA Section C <span class="zh">(实验与高思维题 • 25题)</span></h2>
+      <p>Ratio: 5 Standard (50%) : 3 Dispersal Map &amp; Feature Analysis (30%) : 2 KBAT (20%). <span class="zh">(按 5:3:2 比例编排，附逐级提示与评分标准。)</span></p>
+      <div class="filter-row">
+        <button class="chip active" data-labfilter="all">All (25)</button>
+        <button class="chip" data-labfilter="std">Standard (13)</button>
+        <button class="chip" data-labfilter="mv">Map &amp; Feature (7)</button>
+        <button class="chip" data-labfilter="kbat">KBAT (5)</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="lab-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="lab-counter">Case 1 of 25</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn small secondary" id="lab-prev">← Prev</button>
+          <button class="btn small secondary" id="lab-next">Next →</button>
+        </div>
+      </div>
+      <div id="lab-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2>Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn small danger" id="btn-clear-mistakes">Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks &amp; Stickers <span class="zh">(连胜与贴纸成就)</span></h2>
+      <p id="sticker-summary"></p>
+      <div class="grid-2" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row"><div><strong>Show Chinese [中文]</strong> <span class="zh">(双语术语与提示)</span></div><input type="checkbox" id="opt-zh" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Dark Mode</strong> <span class="zh">(深色模式)</span></div><input type="checkbox" id="opt-dark" style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Auto-save Wrong Answers</strong> <span class="zh">(自动收录错题本)</span></div><input type="checkbox" id="opt-autosave" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Large Text Size</strong> <span class="zh">(大字号模式)</span></div><input type="checkbox" id="opt-large" style="width:20px;height:20px;" /></div>
+      <div class="setting-row" style="border-bottom:none;"><div><strong>Reset All Progress</strong> <span class="zh">(重置所有积分、连胜与错题)</span></div><button class="btn danger small" id="btn-open-reset">Reset All Progress</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-card">
+    <h3>Confirm Reset? <span class="zh">(确认重置进度？)</span></h3>
+    <p>This will clear your score, streak, stickers, and mistakes notebook.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="btn secondary small" id="btn-cancel-reset">Cancel</button>
+      <button class="btn danger small" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "sjkc_y5_sci_ch4_v1";
+  const TODAY = new Date().toISOString().slice(0, 10);
+
+  const defaultState = {
+    score: 0,
+    streak: 1,
+    lastActive: TODAY,
+    answeredQuiz: {},
+    completedLabs: [],
+    mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, large: false }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      const merged = { ...structuredClone(defaultState), ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+      if (merged.lastActive !== TODAY) {
+        const diff = Math.round((new Date(TODAY + "T00:00:00") - new Date(merged.lastActive + "T00:00:00")) / 86400000);
+        if (diff === 1) merged.streak += 1;
+        else if (diff > 1) merged.streak = 1;
+        merged.lastActive = TODAY;
+      }
+      return merged;
+    } catch { return structuredClone(defaultState); }
+  }
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHeaderAndSettings(); }
+  function addScore(pts) { state.score += pts; saveState(); }
+  function recordMistake(entry) { state.mistakes = [entry, ...state.mistakes.filter(m => m.id !== entry.id)].slice(0, 60); }
+
+  // WIDGET 1: PLANT DEFENCE & CLIMATE INSPECTOR
+  const W1_PLANTS = {
+    defence: [
+      { name: "Cactus (仙人掌)", fn: "Sharp spines deter herbivores & reduce water loss", svg: `<circle cx="18" cy="14" r="9" fill="#16a34a"/>` },
+      { name: "Papaya (木瓜)", fn: "Latex sap irritates skin/mouth of animals", svg: `<ellipse cx="18" cy="14" rx="8" ry="11" fill="#22c55e"/>` },
+      { name: "Rafflesia (大王花)", fn: "Bad smell repels animals from eating it", svg: `<circle cx="18" cy="14" r="10" fill="#dc2626"/>` }
+    ],
+    wind: [
+      { name: "Bamboo (竹)", fn: "Flexible stem bends without snapping in strong wind", svg: `<rect x="15" y="4" width="6" height="20" fill="#15803d"/>` },
+      { name: "Coconut Tree (椰树)", fn: "Pinnate leaves let wind pass through easily", svg: `<path d="M4 18 Q18 4 32 18" fill="none" stroke="#0f766e" stroke-width="3"/>` },
+      { name: "Rain Tree (雨树)", fn: "Buttress roots anchor tall trunk firmly", svg: `<polygon points="8,24 18,8 28,24" fill="#64748b"/>` }
+    ],
+    heat: [
+      { name: "Acacia (相思树)", fn: "Long roots reach deep underground water", svg: `<line x1="18" y1="4" x2="18" y2="24" stroke="#b45309" stroke-width="3"/>` },
+      { name: "Aloe Vera (芦荟)", fn: "Water-storing leaves hold moisture in drought", svg: `<polygon points="18,3 10,22 26,22" fill="#22c55e"/>` },
+      { name: "Rubber Tree (橡胶树)", fn: "Sheds leaves in dry season to cut evaporation", svg: `<circle cx="18" cy="14" r="8" fill="#84cc16"/>` }
+    ],
+    cold: [
+      { name: "Pine Tree (松树)", fn: "Needle leaves shed snow & thick bark insulates", svg: `<polygon points="18,2 8,22 28,22" fill="#0f766e"/>` },
+      { name: "Maple Tree (枫树)", fn: "Sheds leaves in autumn/winter to conserve energy", svg: `<circle cx="18" cy="14" r="9" fill="#ea580c"/>` },
+      { name: "Spruce (云杉)", fn: "Conical shape & waxy needles resist freezing", svg: `<polygon points="18,3 9,23 27,23" fill="#0369a1"/>` }
+    ]
+  };
+  let w1Cat = "defence", w1Idx = 0;
+
+  function renderWidget1() {
+    const cats = [["defence", "Enemy Defence 自卫"], ["wind", "Strong Winds 抗强风"], ["heat", "Hot & Dry 耐炎热干旱"], ["cold", "Extreme Cold 抗严寒"]];
+    const row = document.getElementById("w1-cats");
+    row.innerHTML = cats.map(([k, l]) => `<button class="chip ${k === w1Cat ? "active" : ""}" data-w1c="${k}">${l}</button>`).join("");
+    row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { w1Cat = b.dataset.w1c; w1Idx = 0; renderWidget1(); }));
+
+    const list = W1_PLANTS[w1Cat];
+    const cards = document.getElementById("w1-cards");
+    cards.innerHTML = list.map((p, i) => `<div class="plant-card ${i === w1Idx ? "active" : ""}" data-w1i="${i}"><svg width="36" height="26" viewBox="0 0 36 26">${p.svg}</svg><div><strong>${p.name}</strong></div></div>`).join("");
+    cards.querySelectorAll(".plant-card").forEach(c => c.addEventListener("click", () => { w1Idx = Number(c.dataset.w1i); renderWidget1(); }));
+
+    const cur = list[w1Idx];
+    document.getElementById("w1-detail").innerHTML = `<strong>${cur.name}:</strong> ${cur.fn}`;
+
+    const allFns = Object.values(W1_PLANTS).flat().map(p => p.fn);
+    const sel = document.getElementById("w1-match-sel");
+    sel.innerHTML = allFns.map(f => `<option value="${f}">${f}</option>`).join("");
+  }
+  document.getElementById("w1-match-btn").addEventListener("click", () => {
+    const cur = W1_PLANTS[w1Cat][w1Idx];
+    const picked = document.getElementById("w1-match-sel").value;
+    const res = document.getElementById("w1-match-res");
+    if (picked === cur.fn) { addScore(4); res.innerHTML = `<div class="feedback ok">Exact match! +4 pts</div>`; }
+    else { res.innerHTML = `<div class="feedback err">Expected: ${cur.fn}</div>`; }
+  });
+
+  // WIDGET 2: SEED DISPERSAL MYSTERY & SEEDLING MAP
+  let w2Mode = "mystery";
+  const MYSTERY = [
+    ["P", "Waxy skin & fibrous husk, floats on water", "Water (水力)"],
+    ["Q", "Light, dry, wing-like structure", "Wind (风力)"],
+    ["R", "Sweet, bright flesh with hard seeds", "Animals / Humans (动物/人类)"],
+    ["S", "Dry pod splits open forcefully", "Explosive mechanism (自动爆裂)"]
+  ];
+
+  function renderWidget2() {
+    document.getElementById("w2-mode-mystery").classList.toggle("active", w2Mode === "mystery");
+    document.getElementById("w2-mode-map").classList.toggle("active", w2Mode === "map");
+    const box = document.getElementById("w2-content");
+    if (w2Mode === "mystery") {
+      box.innerHTML = MYSTERY.map(([code, clue, ans]) => `
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+          <span style="flex:1;min-width:220px;"><strong>Seed ${code}:</strong> ${clue}</span>
+          <select data-m="${ans}" style="max-width:240px;">
+            <option value="">-- Select Agent --</option>
+            <option>Water (水力)</option><option>Wind (风力)</option><option>Animals / Humans (动物/人类)</option><option>Explosive mechanism (自动爆裂)</option>
+          </select>
+        </div>`).join("") + `<button class="btn small" id="w2-check-m">Verify Seeds</button><div id="w2-m-res"></div>`;
+      document.getElementById("w2-check-m").addEventListener("click", () => {
+        const sels = [...box.querySelectorAll("select")];
+        const ok = sels.every(s => s.value === s.dataset.m);
+        if (ok) addScore(5);
+        document.getElementById("w2-m-res").innerHTML = `<div class="feedback ${ok ? "ok" : "err"}">${ok ? "All 4 seeds classified! +5 pts" : "Check clues: buoyancy = water, wings = wind, sweet flesh = animals, dry pod = explosive."}</div>`;
+      });
+    } else {
+      box.innerHTML = `<p><strong>Map Clue:</strong> Seedlings lie in a narrow band along a river bank flowing east. Which dispersal method? <span class="zh">(幼苗沿向东流动的河岸分布，属于哪种传播？)</span></p>
+        <div class="filter-row">
+          <button class="chip" data-mapans="Water">Water (水力)</button>
+          <button class="chip" data-mapans="Wind">Wind (风力)</button>
+          <button class="chip" data-mapans="Explosive">Explosive (爆裂)</button>
+        </div><div id="w2-map-res"></div>`;
+      box.querySelectorAll("[data-mapans]").forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.mapans === "Water";
+        if (ok) addScore(4);
+        document.getElementById("w2-map-res").innerHTML = `<div class="feedback ${ok ? "ok" : "err"}">${ok ? "Correct! Riverbanks indicate water dispersal. +4 pts" : "Not quite — river currents carry floating seeds along banks."}</div>`;
+      }));
+    }
+  }
+  document.getElementById("w2-mode-mystery").addEventListener("click", () => { w2Mode = "mystery"; renderWidget2(); });
+  document.getElementById("w2-mode-map").addEventListener("click", () => { w2Mode = "map"; renderWidget2(); });
+
+  // 35 QUIZ QUESTIONS
+  const QUIZ_CATS = [
+    "All (35)",
+    "4.1a Enemy Defence",
+    "4.1b Wind, Heat & Cold",
+    "4.2a Dispersal Methods & Features",
+    "4.2b Seedling Distribution Maps"
+  ];
+
+  const QUIZ_QUESTIONS = [
+    { id: 1, type: "mcq", cat: "4.1a Enemy Defence", q: "Which plant protects itself using thorns/spines? (靠尖刺自卫的植物是？)", opts: ["Cactus (仙人掌)", "Lotus", "Fern", "Moss"], ans: 0 },
+    { id: 2, type: "mcq", cat: "4.1a Enemy Defence", q: "Papaya and jackfruit produce ____ to irritate animals. (分泌……刺激动物)", opts: ["Latex / sap (胶乳)", "Honey", "Sand", "Snow"], ans: 0 },
+    { id: 3, type: "mcq", cat: "4.1a Enemy Defence", q: "Rafflesia deters animals using: (大王花靠什么驱赶动物？)", opts: ["Bad smell (臭味)", "Wings", "Shells", "Milk"], ans: 0 },
+    { id: 4, type: "mcq", cat: "4.1a Enemy Defence", q: "Pong-pong fruit is dangerous if eaten because it contains: (海檬果含有？)", opts: ["Poison / toxins (毒素)", "Sugar", "Water", "Salt"], ans: 0 },
+    { id: 5, type: "mcq", cat: "4.1a Enemy Defence", q: "Bamboo and okra have ____ that cause itchiness. (细毛会引起发痒)", opts: ["Fine hairs (细毛)", "Shells", "Claws", "Feathers"], ans: 0 },
+    { id: 6, type: "mcq", cat: "4.1b Wind, Heat & Cold", q: "Coconut palms survive strong winds because their leaves are: (椰叶能抗风是因为？)", opts: ["Pinnate / split (羽状叶)", "Heavy rocks", "Glass", "Square"], ans: 0 },
+    { id: 7, type: "mcq", cat: "4.1b Wind, Heat & Cold", q: "Why do desert plants have long roots? (沙漠植物长根是为了？)", opts: ["Reach deep underground water", "Block sunlight", "Catch insects", "Float"], ans: 0 },
+    { id: 8, type: "mcq", cat: "4.1b Wind, Heat & Cold", q: "Needle-shaped leaves reduce: (针状叶减少？)", opts: ["Water loss by transpiration", "Gravity", "Soil colour", "Oxygen"], ans: 0 },
+    { id: 9, type: "mcq", cat: "4.1b Wind, Heat & Cold", q: "Pine trees survive freezing winters with: (松树靠什么抗寒？)", opts: ["Thick bark & needle leaves", "Thin paper", "No roots", "Dry sand"], ans: 0 },
+    { id: 10, type: "mcq", cat: "4.1b Wind, Heat & Cold", q: "Shedding leaves in dry/cold seasons helps plants: (落叶有助于？)", opts: ["Reduce water loss", "Grow taller instantly", "Make noise", "Sink"], ans: 0 },
+    { id: 11, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Why must seeds be dispersed away from the parent plant? (传播种子的原因是？)", opts: ["Avoid competition for light, water & space", "Make soil darker", "Stop rain", "Freeze seeds"], ans: 0 },
+    { id: 12, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Coconut fruits float on water due to: (椰子能浮起是因为？)", opts: ["Waxy skin & fibrous husk/air spaces", "Heavy iron", "Tiny wings", "Hooks"], ans: 0 },
+    { id: 13, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Dandelion seeds travel by wind because they are: (蒲公英靠风力是因为？)", opts: ["Light with fine hairs/parachutes", "Hard & heavy", "Underwater", "Sticky mud"], ans: 0 },
+    { id: 14, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Love grass (相思草) clings to fur and clothes using: (钩刺)", opts: ["Hooks / burrs (钩刺)", "Glue", "Magnets", "Wings"], ans: 0 },
+    { id: 15, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Rubber fruits disperse seeds by: (橡胶果靠什么传播？)", opts: ["Explosive mechanism (自动爆裂)", "Swimming", "Digging", "Flying birds"], ans: 0 },
+    { id: 16, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Sweet, brightly coloured fruits attract animals for: (鲜艳甜果吸引动物？)", opts: ["Seed dispersal", "Rusting", "Evaporation", "Freezing"], ans: 0 },
+    { id: 17, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Which seed is dispersed by water? (靠水力传播的是？)", opts: ["Pong-pong fruit (海檬果)", "Dandelion", "Balsam", "Mimosa pod"], ans: 0 },
+    { id: 18, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Which plant uses explosive pods? (靠爆裂传播的是？)", opts: ["Balsam (凤仙花)", "Lotus", "Coconut", "Mango"], ans: 0 },
+    { id: 19, type: "mcq", cat: "4.2b Seedling Distribution Maps", q: "Seedlings clustered closely around the parent suggest: (集中在母树周围表示？)", opts: ["Explosive mechanism (爆裂)", "Ocean drift", "Strong gale", "Bird migration"], ans: 0 },
+    { id: 20, type: "mcq", cat: "4.2b Seedling Distribution Maps", q: "Seedlings lined along a river bank indicate: (沿河岸分布表示？)", opts: ["Water dispersal (水力)", "Dry pod", "No dispersal", "Winter sleep"], ans: 0 },
+    { id: 21, type: "mcq", cat: "4.2b Seedling Distribution Maps", q: "Seedlings scattered far downwind show: (顺风向远处分布表示？)", opts: ["Wind dispersal (风力)", "Sinking", "Burial", "Boiling"], ans: 0 },
+    { id: 22, type: "mcq", cat: "4.1b Wind, Heat & Cold", q: "Buttress roots help tall trees by: (板根的作用是？)", opts: ["Anchoring firmly against wind", "Making flowers", "Attracting bees", "Cooling air"], ans: 0 },
+    { id: 23, type: "mcq", cat: "4.1b Wind, Heat & Cold", q: "Aloe vera survives drought using: (芦荟靠什么耐旱？)", opts: ["Water-storing leaves", "Glass stems", "Metal roots", "Ice"], ans: 0 },
+    { id: 24, type: "mcq", cat: "4.2a Dispersal Methods & Features", q: "Papaya seeds survive digestion to be dispersed in: (木瓜种子随粪便排出)", opts: ["Animal droppings", "Rainwater", "Wind gusts", "Rocks"], ans: 0 },
+    { id: 25, type: "mcq", cat: "4.2b Seedling Distribution Maps", q: "Randomly scattered seedlings across a forest floor often show: (随机散落多为？)", opts: ["Animal/human dispersal", "Fixed ruler", "No growth", "Ice age"], ans: 0 },
+
+    // 10 Section B
+    { id: 26, type: "match", cat: "4.1a Enemy Defence", q: "Match plant to defence: (匹配植物与自卫)", pairs: [
+      { left: "Cactus (仙人掌)", opts: ["Thorns/spines", "Bad smell"], ans: "Thorns/spines" },
+      { left: "Rafflesia (大王花)", opts: ["Thorns/spines", "Bad smell"], ans: "Bad smell" }
+    ]},
+    { id: 27, type: "match", cat: "4.2a Dispersal Methods & Features", q: "Match fruit/seed to dispersal: (匹配传播方式)", pairs: [
+      { left: "Coconut (椰子)", opts: ["Water", "Wind", "Explosive"], ans: "Water" },
+      { left: "Shore/Angsana", opts: ["Water", "Wind", "Explosive"], ans: "Wind" }
+    ]},
+    { id: 28, type: "check", cat: "4.2a Dispersal Methods & Features", q: "Tick reasons for seed dispersal: (勾选传播原因)", options: ["Avoid overcrowding", "Reduce competition for sunlight", "Share same water pool", "Ensure species survival"], ans: [0, 1, 3] },
+    { id: 29, type: "check", cat: "4.1b Wind, Heat & Cold", q: "Tick features that reduce water loss: (勾选减少水分流失特征)", options: ["Needle leaves", "Waxy cuticle", "Rolled leaves", "Giant wet sponges"], ans: [0, 1, 2] },
+    { id: 30, type: "group", cat: "4.2a Dispersal Methods & Features", q: "Group each seed into its dispersal bucket: (分类传播方式)", items: [
+      { name: "Coconut", bucket: "Water" },
+      { name: "Dandelion", bucket: "Wind" },
+      { name: "Rubber fruit", bucket: "Explosive" }
+    ], buckets: ["Water", "Wind", "Explosive"] },
+    { id: 31, type: "group", cat: "4.1a Enemy Defence", q: "Group each plant into its defence bucket: (分类自卫特征)", items: [
+      { name: "Rose", bucket: "Thorns" },
+      { name: "Papaya", bucket: "Latex" },
+      { name: "Pong-pong", bucket: "Poison" }
+    ], buckets: ["Thorns", "Latex", "Poison"] },
+    { id: 32, type: "match", cat: "4.2b Seedling Distribution Maps", q: "Match map pattern to method: (匹配分布图)", pairs: [
+      { left: "Along river bank", opts: ["Water", "Explosive"], ans: "Water" },
+      { left: "Clustered near parent", opts: ["Water", "Explosive"], ans: "Explosive" }
+    ]},
+    { id: 33, type: "check", cat: "4.2a Dispersal Methods & Features", q: "Tick water-dispersed fruit traits: (勾选水力传播特征)", options: ["Waxy waterproof skin", "Fibrous husk", "Air spaces", "Heavy metal core"], ans: [0, 1, 2] },
+    { id: 34, type: "group", cat: "4.1b Wind, Heat & Cold", q: "Group adaptation to climate: (分类气候适应)", items: [
+      { name: "Buttress roots", bucket: "Strong Wind" },
+      { name: "Long roots", bucket: "Hot & Dry" },
+      { name: "Thick bark", bucket: "Cold" }
+    ], buckets: ["Strong Wind", "Hot & Dry", "Cold"] },
+    { id: 35, type: "check", cat: "4.2a Dispersal Methods & Features", q: "Tick explosive-dispersal plants: (勾选爆裂传播植物)", options: ["Rubber", "Balsam", "Okra", "Lotus"], ans: [0, 1, 2] }
+  ];
+
+  let quizFilter = "All (35)", quizPool = QUIZ_QUESTIONS.map(q => q.id), quizIdx = 0, sessionScore = 0, tempSelection = {};
+
+  function renderQuizFilters() {
+    const wrap = document.getElementById("quiz-filters");
+    wrap.innerHTML = QUIZ_CATS.map(c => `<button class="chip ${c === quizFilter ? "active" : ""}" data-qcat="${c}">${c}</button>`).join("");
+    wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      quizFilter = b.dataset.qcat;
+      quizPool = quizFilter === "All (35)" ? QUIZ_QUESTIONS.map(q => q.id) : QUIZ_QUESTIONS.filter(q => q.cat === quizFilter).map(q => q.id);
+      quizIdx = 0; tempSelection = {}; renderQuizFilters(); renderQuizQuestion();
+    }));
+  }
+  function currentQuizQ() { return QUIZ_QUESTIONS.find(q => q.id === (quizPool[quizIdx] || 1)); }
+
+  function renderQuizQuestion() {
+    const q = currentQuizQ();
+    const total = quizPool.length;
+    document.getElementById("quiz-counter").textContent = `Question ${quizIdx + 1} of ${total} (Q#${q.id})`;
+    document.getElementById("quiz-progress-bar").style.width = `${((quizIdx + 1) / total) * 100}%`;
+    document.getElementById("quiz-session-score").textContent = `Session Score: ${sessionScore}`;
+    const prevRec = state.answeredQuiz[q.id];
+    let html = `<div class="badge badge-mv" style="margin-bottom:8px;">${q.cat}</div><p><strong>${q.q}</strong></p>`;
+    if (q.type === "mcq") {
+      html += q.opts.map((opt, idx) => {
+        let cls = "option-btn";
+        if (tempSelection[q.id] === idx) cls += " selected";
+        if (prevRec) { if (idx === q.ans) cls += " correct"; else if (idx === prevRec.picked && !prevRec.correct) cls += " wrong"; }
+        return `<button class="${cls}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      }).join("");
+    } else if (q.type === "match") {
+      html += q.pairs.map((p, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:180px;">${p.left}</span><select data-match="${i}" style="max-width:240px;"><option value="">-- Choose --</option>${p.opts.map(o => `<option value="${o}" ${tempSelection[q.id]?.[i] === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+    } else if (q.type === "check") {
+      const picked = tempSelection[q.id] || [];
+      html += `<div class="check-grid">${q.options.map((op, i) => `<div class="check-card ${picked.includes(i) ? "checked" : ""}" data-chk="${i}"><span>${picked.includes(i) ? "☑" : "☐"}</span><span>${op}</span></div>`).join("")}</div>`;
+    } else if (q.type === "group") {
+      html += q.items.map((it, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:160px;">${it.name}</span><select data-grp="${i}" style="max-width:220px;"><option value="">-- Bucket --</option>${q.buckets.map(b => `<option value="${b}" ${tempSelection[q.id]?.[i] === b ? "selected" : ""}>${b}</option>`).join("")}</select></div>`).join("");
+    }
+    if (prevRec) html += `<div class="feedback ${prevRec.correct ? "ok" : "err"}">${prevRec.correct ? "Correct! ✓" : "Recorded in Mistakes Notebook. ✗"}</div>`;
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = html;
+    container.querySelectorAll("[data-opt]").forEach(btn => btn.addEventListener("click", () => { tempSelection[q.id] = Number(btn.dataset.opt); renderQuizQuestion(); }));
+    container.querySelectorAll("[data-match]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.match)] = sel.value; }));
+    container.querySelectorAll("[data-chk]").forEach(card => card.addEventListener("click", () => { const idx = Number(card.dataset.chk); const set = new Set(tempSelection[q.id] || []); if (set.has(idx)) set.delete(idx); else set.add(idx); tempSelection[q.id] = [...set]; renderQuizQuestion(); }));
+    container.querySelectorAll("[data-grp]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.grp)] = sel.value; }));
+  }
+
+  document.getElementById("quiz-submit").addEventListener("click", () => {
+    const q = currentQuizQ();
+    let isCorrect = false, userSummary = "", ansSummary = "";
+    if (q.type === "mcq") { const p = tempSelection[q.id]; if (p === undefined) return; isCorrect = p === q.ans; userSummary = q.opts[p]; ansSummary = q.opts[q.ans]; }
+    else if (q.type === "match") { const p = tempSelection[q.id] || []; isCorrect = q.pairs.every((pair, i) => p[i] === pair.ans); userSummary = p.join(", "); ansSummary = q.pairs.map(pair => pair.ans).join(", "); }
+    else if (q.type === "check") { const p = [...(tempSelection[q.id] || [])].sort(); const t = [...q.ans].sort(); isCorrect = JSON.stringify(p) === JSON.stringify(t); userSummary = p.map(i => q.options[i]).join(", "); ansSummary = t.map(i => q.options[i]).join(", "); }
+    else if (q.type === "group") { const p = tempSelection[q.id] || []; isCorrect = q.items.every((it, i) => p[i] === it.bucket); userSummary = p.join(", "); ansSummary = q.items.map(it => it.bucket).join(", "); }
+    state.answeredQuiz[q.id] = { correct: isCorrect, picked: tempSelection[q.id] };
+    if (isCorrect) { sessionScore += 2; addScore(2); }
+    else if (state.settings.autosave) { recordMistake({ id: "Q" + q.id, source: "Quiz", prompt: q.q, userAnswer: userSummary || "(blank)", modelAnswer: ansSummary }); }
+    saveState(); renderQuizQuestion();
+  });
+
+  document.getElementById("quiz-prev").addEventListener("click", () => { if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); } });
+  document.getElementById("quiz-next").addEventListener("click", () => { if (quizIdx < quizPool.length - 1) { quizIdx++; renderQuizQuestion(); } });
+  document.getElementById("btn-rand5").addEventListener("click", () => { quizPool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 5).map(q => q.id); quizIdx = 0; sessionScore = 0; renderQuizQuestion(); });
+  document.getElementById("btn-all35").addEventListener("click", () => { quizFilter = "All (35)"; quizPool = QUIZ_QUESTIONS.map(q => q.id); quizIdx = 0; renderQuizFilters(); renderQuizQuestion(); });
+
+  // 25 STRUCTURED & KBAT CASES (5:3:2 -> 13 std, 7 mv, 5 kbat)
+  const LAB_CASES = [
+    ["Seedlings J, K, L, M Map (幼苗分布图)", "std", ["Plant J (near river)", "Plant K (downwind)"], ["Water", "Wind"]],
+    ["7-Day Water Loss Test (7天失水对比)", "std", ["Cactus", "Leafy balsam"], ["Minimal loss", "High loss"]],
+    ["Coastal Coconut Wind Test (海岸椰树抗风)", "std", ["Pinnate leaves", "Flexible trunk"], ["Low drag", "No snapping"]],
+    ["Pot A vs Pot B Crowding (幼苗拥挤对比)", "std", ["Pot A (crowded)", "Pot B (spaced)"], ["Stunted", "Healthy growth"]],
+    ["Ripe vs Unripe Fruit (成熟与未熟果)", "std", ["Unripe", "Ripe sweet"], ["Avoided", "Eaten & dispersed"]],
+    ["Cactus Spine Defence (仙人掌尖刺)", "std", ["Herbivore approaches", "Spines"], ["Deterred", "Survives"]],
+    ["Papaya Latex Study (木瓜胶乳)", "std", ["Cut skin", "Latex"], ["Irritation", "Protected"]],
+    ["Rubber Pod Explosion (橡胶果爆裂)", "std", ["Dry pod", "Burst"], ["Flung outward", "Spaced"]],
+    ["Lotus Buoyancy (莲子浮力)", "std", ["Air spaces", "Water flow"], ["Floats", "Drifts far"]],
+    ["Dandelion Parachute (蒲公英绒毛)", "std", ["Breeze", "Fine hairs"], ["Glides far", "Dispersed"]],
+    ["Love Grass Hooks (相思草钩刺)", "std", ["Animal brushes", "Clings"], ["Carried", "New habitat"]],
+    ["Pine Bark Insulation (松树厚树皮)", "std", ["Sub-zero winter", "Thick bark"], ["Protected", "Survives"]],
+    ["Rafflesia Odour (大王花臭味)", "std", ["Near insects", "Odour"], ["Repelled", "Undamaged"]],
+    ["Riverbank vs Forest Edge (河岸与林缘)", "mv", ["J & M", "K & L"], ["Water/animal", "Wind/explosive"]],
+    ["Multi-Trait Desert Plant (多特征耐旱)", "mv", ["Long roots", "Waxy stem"], ["Deep water", "Low evaporation"]],
+    ["Wind Tunnel Leaf Model (风洞叶片模型)", "mv", ["Solid sheet", "Slitted sheet"], ["High drag", "Low drag"]],
+    ["Seed Mass vs Distance (种子质量与距离)", "mv", ["Light winged", "Heavy nut"], ["Far", "Near"]],
+    ["Seasonal Leaf Shedding (季节性落叶)", "mv", ["Dry spell", "Shed leaves"], ["Less surface", "Survives"]],
+    ["Fruit Colour & Birds (果色与鸟类)", "mv", ["Bright red", "Dull brown"], ["Seen easily", "Less eaten"]],
+    ["Soil Mineral Competition (土壤养分竞争)", "mv", ["Dense cluster", "Dispersed"], ["Compete", "Thrives"]],
+    ["KBAT: Windy Island Plant (KBAT 海岛抗风)", "kbat", ["Tall stiff tree", "Low flexible shrub"], ["Uprooted", "Survives"]],
+    ["KBAT: Seed Model Design (KBAT 种子模型)", "kbat", ["Wide fins", "Balanced weight"], ["Slow fall", "Far drift"]],
+    ["KBAT: Parent Tree Removed (KBAT 母树砍伐)", "kbat", ["No dispersal", "Dispersed"], ["Blocked", "Recovers"]],
+    ["KBAT: Unfamiliar Desert Crop (KBAT 陌生作物)", "kbat", ["Broad thin leaves", "Succulent/deep root"], ["Wilts", "Adapts"]],
+    ["KBAT: Invasive Seed Control (KBAT 外来种子)", "kbat", ["Hooked burrs", "Monitoring"], ["Spread fast", "Contained"]]
+  ].map(([title, tier, a, b], i) => ({
+    id: i + 1,
+    title,
+    tier,
+    rows: a.map((x, idx) => [x, b[idx]]),
+    hints: [
+      `Step 1: Spot physical clues (spines, latex, waxy husk, wings, hooks) or map pattern in ${title}.`,
+      `Step 2: Link to survival/dispersal frame: avoids competition for sunlight, water, space, nutrients.`,
+      `Step 3: Write exact UASA keywords (compete, overcrowding, disperse, waterproof, survive).`
+    ],
+    marking: `<strong>(a)</strong> Characteristic/method (1m). <strong>(b)</strong> Explanation/two traits (1m–2m). <strong>(c)</strong> Overcrowding/competition effect (1m). <strong>(d)</strong> KBAT justification/design (1m).`
+  }));
+
+  let labFilter = "all", labPool = LAB_CASES.map(x => x.id), labIdx = 0, labHintStep = {}, labShowScheme = {};
+
+  function renderLab() {
+    const item = LAB_CASES.find(x => x.id === (labPool[labIdx] || 1));
+    document.getElementById("lab-counter").textContent = `Case ${labIdx + 1} of ${labPool.length} (C#${item.id})`;
+    document.getElementById("lab-progress-bar").style.width = `${((labIdx + 1) / labPool.length) * 100}%`;
+    const badge = item.tier === "kbat" ? `<span class="badge badge-kbat">KBAT (高层次思维)</span>` : item.tier === "mv" ? `<span class="badge badge-mv">Map &amp; Feature (分布与特征)</span>` : `<span class="badge badge-std">Standard (基础应用)</span>`;
+    const step = labHintStep[item.id] || 0;
+    const hintsHtml = item.hints.slice(0, step).map((h, idx) => `<div class="feedback info">Hint ${idx + 1}: ${h}</div>`).join("");
+    const schemeHtml = labShowScheme[item.id] ? `<div class="marking-box"><strong>UASA Science Marking Scheme <span class="zh">(评分标准)</span>:</strong><br>${item.marking}</div>` : "";
+    document.getElementById("lab-container").innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><h3 style="margin:0;">${item.title}</h3>${badge}</div>
+      <table><thead><tr><th>Observation / 观察</th><th>Result / 结果</th></tr></thead><tbody>${item.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table>
+      <div class="subq"><strong>(a)</strong> State specific characteristic or dispersal method. <span class="zh">(写出特征或传播方式)</span><input type="text" placeholder="Type (a) answer..." /></div>
+      <div class="subq"><strong>(b)</strong> Explain survival function or state two matching traits. <span class="zh">(解释功能或特征)</span><input type="text" placeholder="Type (b) answer..." /></div>
+      <div class="subq"><strong>(c)</strong> Predict what happens if seeds fall under parent tree. <span class="zh">(预测落于母树下后果)</span><input type="text" placeholder="Type (c) answer..." /></div>
+      <div class="subq"><strong>(d)</strong> Justify unfamiliar habitat adaptation or design model (KBAT). <span class="zh">(解释或设计模型)</span><input type="text" placeholder="Type (d) answer..." /></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn small accent" id="btn-next-hint">Show Next Hint (+1 Step) (${step}/3)</button>
+        <button class="btn small secondary" id="btn-toggle-scheme">Toggle Marking Scheme <span class="zh">(评分标准)</span></button>
+        <button class="btn small" id="btn-mark-done">Mark Completed (+10 pts)</button>
+      </div>
+      ${hintsHtml}${schemeHtml}
+    `;
+    document.getElementById("btn-next-hint").addEventListener("click", () => { if (step < 3) { labHintStep[item.id] = step + 1; addScore(1); renderLab(); } });
+    document.getElementById("btn-toggle-scheme").addEventListener("click", () => { labShowScheme[item.id] = !labShowScheme[item.id]; renderLab(); });
+    document.getElementById("btn-mark-done").addEventListener("click", () => { if (!state.completedLabs.includes(item.id)) { state.completedLabs.push(item.id); addScore(10); saveState(); } renderLab(); });
+  }
+
+  document.querySelectorAll("[data-labfilter]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-labfilter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); labFilter = btn.dataset.labfilter;
+    labPool = labFilter === "all" ? LAB_CASES.map(x => x.id) : LAB_CASES.filter(x => x.tier === labFilter).map(x => x.id);
+    labIdx = 0; renderLab();
+  }));
+  document.getElementById("lab-prev").addEventListener("click", () => { if (labIdx > 0) { labIdx--; renderLab(); } });
+  document.getElementById("lab-next").addEventListener("click", () => { if (labIdx < labPool.length - 1) { labIdx++; renderLab(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-list");
+    if (!state.mistakes.length) { el.innerHTML = `<p style="color:var(--muted);">No mistakes recorded yet. <span class="zh">目前没有错题。</span></p>`; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="subq"><strong>[${m.id}] ${m.prompt}</strong><div style="font-size:0.88rem;margin-top:4px;">Your answer: <span style="color:var(--danger);">${m.userAnswer}</span> | Model: <span style="color:var(--ok);">${m.modelAnswer}</span></div><button class="btn small secondary" style="margin-top:8px;" data-retry="${m.id}">Retry Question <span class="zh">(重做此题)</span></button></div>`).join("");
+    el.querySelectorAll("[data-retry]").forEach(btn => btn.addEventListener("click", () => { const id = btn.dataset.retry; if (id.startsWith("Q")) { quizPool = [Number(id.slice(1))]; quizIdx = 0; switchTab("quiz"); renderQuizQuestion(); } }));
+  }
+
+  const STICKERS = [
+    { id: "cac", name: "Cactus Guardian", zh: "沙漠卫士", need: () => state.score >= 5, color: "#15803d" },
+    { id: "ww", name: "Wind & Water Explorer", zh: "风水传播专家", need: () => state.score >= 15, color: "#2563eb" },
+    { id: "bot", name: "Botany Detective", zh: "植物侦探", need: () => Object.keys(state.answeredQuiz).length >= 5, color: "#0f766e" },
+    { id: "kbat", name: "KBAT Botanist", zh: "高思维植物学家", need: () => state.completedLabs.length >= 1, color: "#d97706" },
+    { id: "str", name: "Streak Keeper", zh: "连胜小能手", need: () => state.streak >= 2, color: "#dc2626" },
+    { id: "q20", name: "Quiz Explorer", zh: "测验先锋", need: () => Object.keys(state.answeredQuiz).length >= 20, color: "#0891b2" },
+    { id: "l5", name: "Seed Mapper", zh: "分布图分析师", need: () => state.completedLabs.length >= 5, color: "#7c3aed" },
+    { id: "ch4", name: "Ch 4 Champion", zh: "第四单元冠军", need: () => state.score >= 60, color: "#b45309" }
+  ];
+
+  function renderStickers() {
+    const unlocked = STICKERS.filter(s => s.need()).length;
+    document.getElementById("sticker-summary").textContent = `Unlocked ${unlocked} / ${STICKERS.length} stickers.`;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(s => {
+      const ok = s.need();
+      return `<div class="sticker-card ${ok ? "unlocked" : "locked"}"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="${s.color}"/><polygon points="28,11 33,22 45,23 36,31 39,43 28,37 17,43 20,31 11,23 23,22" fill="#fef08a"/></svg><div><strong>${s.name}</strong> <span class="zh">(${s.zh})</span></div><div style="font-size:0.8rem;color:var(--muted);">${ok ? "Unlocked ✓" : "Locked"}</div></div>`;
+    }).join("");
+  }
+
+  function renderHeaderAndSettings() {
+    document.getElementById("streakVal").textContent = state.streak;
+    document.getElementById("scoreVal").textContent = state.score;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("dark", state.settings.dark);
+    document.body.classList.toggle("large-text", state.settings.large);
+    document.getElementById("opt-zh").checked = state.settings.zh;
+    document.getElementById("opt-dark").checked = state.settings.dark;
+    document.getElementById("opt-autosave").checked = state.settings.autosave;
+    document.getElementById("opt-large").checked = state.settings.large;
+    renderMistakes(); renderStickers();
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  document.getElementById("opt-zh").addEventListener("change", e => { state.settings.zh = e.target.checked; saveState(); });
+  document.getElementById("opt-dark").addEventListener("change", e => { state.settings.dark = e.target.checked; saveState(); });
+  document.getElementById("opt-autosave").addEventListener("change", e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById("opt-large").addEventListener("change", e => { state.settings.large = e.target.checked; saveState(); });
+
+  document.getElementById("btn-clear-mistakes").addEventListener("click", () => { state.mistakes = []; saveState(); });
+  document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => { state = structuredClone(defaultState); saveState(); renderQuizQuestion(); renderLab(); document.getElementById("reset-modal").classList.remove("open"); });
+
+  renderHeaderAndSettings(); renderWidget1(); renderWidget2(); renderQuizFilters(); renderQuizQuestion(); renderLab();
+})();
+</script>
+</body>
+</html>

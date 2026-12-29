@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第十二单元：国花 / 大红花 (Bunga Raya)</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-2: #fef9e7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #ca8a04;
+      --gold-soft: #fef08a;
+      --crimson: #991b1b;
+      --navy: #1e3a8a;
+      --teal: #0f766e;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #e2d5a8;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0c1220;
+      --surface: #151f35;
+      --surface-2: #202d49;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --crimson: #f87171;
+      --navy: #60a5fa;
+      --teal: #2dd4bf;
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #334155;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term { color: var(--teal); font-weight: 600; font-style: italic; }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #0f172a 0%, #991b1b 52%, #a16207 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.12rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; gap: 10px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: #713f12; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--crimson);
+      font-size: calc(1.18rem * var(--font-scale));
+      font-weight: 800;
+    }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    body.dark .hook-box { color: #fef08a; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .panel-box {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .petal-svg { max-width: 310px; width: 100%; height: auto; display: block; margin: 0 auto; cursor: pointer; }
+    .petal-part { transition: transform 0.2s, opacity 0.2s; transform-origin: 150px 150px; }
+    .petal-part:hover { opacity: 0.85; transform: scale(1.04); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .game-item {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-right: 6px; }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #854d0e; }
+    body.dark .badge-diff { color: #fde047; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 12: The National Flower / Bunga Raya (五年级历史 • 第十二单元：国花 / 大红花)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Story &amp; Revision App (国花故事记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">12.1 时空连环画：国花选拔大赛 (1958–1960 Comic Strip)</h2>
+        <div class="grid-4">
+          <div class="panel-box">
+            <svg viewBox="0 0 200 66" width="100%" aria-label="1958 七种候选花">
+              <rect width="200" height="66" rx="8" fill="#fef3c7"/>
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">1958 七大候选花</text>
+              <text x="100" y="48" text-anchor="middle" font-size="10" fill="#0f172a">农业部征询各州</text>
+            </svg>
+            <strong>1. 1958 七花评选</strong>
+            <p style="font-size:0.84rem;margin:4px 0 0;">农业部（<span class="bm-term">Kementerian Pertanian</span>）列出7种候选花。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 200 66" width="100%" aria-label="大红花脱颖而出">
+              <rect width="200" height="66" rx="8" fill="#fee2e2"/>
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">为何脱颖而出？</text>
+              <text x="100" y="48" text-anchor="middle" font-size="10" fill="#0f172a">常年开花 • 遍布全国</text>
+            </svg>
+            <strong>2. 独特优势</strong>
+            <p style="font-size:0.84rem;margin:4px 0 0;">家喻户晓、常年开花（<span class="bm-term">berbunga sepanjang tahun</span>）、未成他国国花。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 200 66" width="100%" aria-label="1960年7月28日宣布">
+              <rect width="200" height="66" rx="8" fill="#dcfce7"/>
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">28 Julai 1960</text>
+              <text x="100" y="48" text-anchor="middle" font-size="10" fill="#0f172a">东姑宣布定国花</text>
+            </svg>
+            <strong>3. 正式宣布</strong>
+            <p style="font-size:0.84rem;margin:4px 0 0;">1960年7月28日，东姑阿都拉曼宣布大红花为国花。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 200 66" width="100%" aria-label="1965年列入国徽">
+              <rect width="200" height="66" rx="8" fill="#dbeafe"/>
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">1965 列入国徽</text>
+              <text x="100" y="48" text-anchor="middle" font-size="10" fill="#0f172a">Jata Negara 底部</text>
+            </svg>
+            <strong>4. 国徽象征</strong>
+            <p style="font-size:0.84rem;margin:4px 0 0;">1965年国徽修改后，大红花取代原标志成为象征。</p>
+          </div>
+        </div>
+        <div class="hook-box">
+          诞生口诀：“七种花儿来比赛，大红花儿人人爱；全年盛开遍全国，1960 年 7 月 28 日东姑宣布定国花！”
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">12.2 五片花瓣与国家原则解码器 (Interactive Bunga Raya SVG)</h2>
+        <div class="grid-2">
+          <div>
+            <svg id="bungaSvg" class="petal-svg" viewBox="0 0 300 300" aria-label="可点击大红花解码器">
+              <circle cx="150" cy="150" r="136" fill="#fef9e7" stroke="#e2d5a8" stroke-width="3"/>
+              <ellipse class="petal-part" data-part="p1" cx="150" cy="78" rx="34" ry="56" fill="#dc2626"/>
+              <ellipse class="petal-part" data-part="p2" cx="218" cy="128" rx="34" ry="56" transform="rotate(72 218 128)" fill="#dc2626"/>
+              <ellipse class="petal-part" data-part="p3" cx="192" cy="212" rx="34" ry="56" transform="rotate(144 192 212)" fill="#dc2626"/>
+              <ellipse class="petal-part" data-part="p4" cx="108" cy="212" rx="34" ry="56" transform="rotate(216 108 212)" fill="#dc2626"/>
+              <ellipse class="petal-part" data-part="p5" cx="82" cy="128" rx="34" ry="56" transform="rotate(288 82 128)" fill="#dc2626"/>
+              <circle class="petal-part" data-part="center" cx="150" cy="150" r="20" fill="#facc15" stroke="#991b1b" stroke-width="3"/>
+              <text x="150" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">1</text>
+              <text x="236" y="132" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">2</text>
+              <text x="205" y="232" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">3</text>
+              <text x="95" y="232" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">4</text>
+              <text x="64" y="132" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">5</text>
+            </svg>
+            <div id="petalInfo" class="feedback ok">点击花瓣 1–5 或中央花蕊，查看国家原则与红色象征。</div>
+          </div>
+
+          <div class="game-item">
+            <div style="font-weight:800;color:var(--crimson);margin-bottom:6px;">互动小游戏 1：五瓣花与国家原则拼装器</div>
+            <p style="font-size:0.86rem;margin:0 0 8px;">按顺序点击下方 5 条国家原则（<span class="bm-term">Rukun Negara</span>）完成拼装：</p>
+            <div id="rukunPool" class="pill-row"></div>
+            <div id="rukunSlot" class="panel-box" style="min-height:64px;">已拼装：尚无</div>
+            <button class="btn btn-ghost" id="btnResetRukun" style="margin-top:8px;">重拼</button>
+            <div id="rukunFeedback" class="feedback" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">12.3 国花无处不在与七大候选花真假挑战</h2>
+        <div class="grid-4">
+          <div class="panel-box"><strong>1. 国徽（Jata Negara）</strong><p style="font-size:0.84rem;margin:4px 0 0;">1965年列入国徽，象征主权与团结。</p></div>
+          <div class="panel-box"><strong>2. 钞票与钱币</strong><p style="font-size:0.84rem;margin:4px 0 0;">印制于马来西亚令吉纸币与硬币。</p></div>
+          <div class="panel-box"><strong>3. 官方徽章与体坛</strong><p style="font-size:0.84rem;margin:4px 0 0;">用于皇家礼服、邮票、路名与体坛标志。</p></div>
+          <div class="panel-box"><strong>4. 峇迪与工艺</strong><p style="font-size:0.84rem;margin:4px 0 0;">常见于传统峇迪布料与手工艺品。</p></div>
+        </div>
+
+        <h3 style="color:var(--teal);margin:18px 0 8px;">互动小游戏 2：七大候选花与国花真假大挑战 (6 题)</h3>
+        <div id="detectiveContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题象征/选拔分析（30%）与 5 题高层次思维 KBAT（20%）。请按「+1 提示」逐层揭示。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与国花徽章贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>自动保存错题 (Auto-save Wrong Answers)</strong></div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空积分、错题本、五瓣花拼装与贴纸记录。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit12_state_v1";
+
+      const PETAL_INFO = {
+        p1: "第 1 片花瓣：Kepercayaan kepada Tuhan（信奉上苍）— 塑造虔诚与尊重信仰的国民。",
+        p2: "第 2 片花瓣：Kesetiaan kepada Raja dan Negara（忠于君国）— 效忠国家元首与祖国。",
+        p3: "第 3 片花瓣：Keluhuran Perlembagaan（维护宪法）— 尊崇联邦宪法最高地位。",
+        p4: "第 4 片花瓣：Kedaulatan Undang-Undang（尊崇法治）— 守法护序，保障社会安宁。",
+        p5: "第 5 片花瓣：Kesopanan dan Kesusilaan（培养德行）— 讲礼貌、重品德。",
+        center: "中央花蕊与红色象征：坚毅、勇敢与辉煌成就（keberanian & perpaduan）。"
+      };
+
+      const RUKUN_TARGET = [
+        "Kepercayaan kepada Tuhan",
+        "Kesetiaan kepada Raja dan Negara",
+        "Keluhuran Perlembagaan",
+        "Kedaulatan Undang-Undang",
+        "Kesopanan dan Kesusilaan"
+      ];
+
+      const DETECTIVE_CASES = [
+        { id: "dt1", text: "1958年候选花名单包含 Bunga Kenanga（依兰花）与 Bunga Melur（茉莉花）。", expected: "Benar", why: "属于七大候选花之一。" },
+        { id: "dt2", text: "1958年候选花名单包含向日葵（Bunga Matahari）。", expected: "Palsu", why: "向日葵不在七大候选花之列。" },
+        { id: "dt3", text: "大红花的学名是 Hibiscus rosa-sinensis。", expected: "Benar", why: "属木槿类植物。" },
+        { id: "dt4", text: "大红花只在每年十二月开花一次。", expected: "Palsu", why: "大红花常年开花。" },
+        { id: "dt5", text: "1960年7月28日，东姑阿都拉曼宣布大红花为国花。", expected: "Benar", why: "官方宣布日期。" },
+        { id: "dt6", text: "大红花的五片花瓣象征五大国家原则。", expected: "Benar", why: "巩固国民团结。" }
+      ];
+
+      const STICKERS = [
+        { id: "st1", icon: "🌺", name: "国花选拔官 (1960 Flower Selector)", desc: "点击花瓣解码器探索含义" },
+        { id: "st2", icon: "🏵️", name: "五瓣原则通 (5-Petal Rukun Pro)", desc: "完成五瓣花与国家原则拼装" },
+        { id: "st3", icon: "🔍", name: "国花寻宝王 (Ringgit & Jata Spotter)", desc: "完成至少 3 题真假挑战" },
+        { id: "st4", icon: "📝", name: "UASA 测验先锋", desc: "作答至少 5 道测验题" },
+        { id: "st5", icon: "💡", name: "探究思维星", desc: "展开历史探究提示" },
+        { id: "st6", icon: "🪙", name: "令吉印记达人", desc: "累计积分达 80 分" },
+        { id: "st7", icon: "🏅", name: "团结守护者", desc: "累计积分达 160 分" },
+        { id: "st8", icon: "🇲🇾", name: "大红花小大使 (Bunga Raya Ambassador)", desc: "累计积分达 260 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "12.1", label: "12.1 History & Selection of Bunga Raya" },
+        { id: "12.2", label: "12.2 Meanings of Red & 5 Petals" },
+        { id: "12.3", label: "12.3 Bunga Raya in Daily Symbols" },
+        { id: "12.4", label: "12.4 Patriotism & Unity" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "12.1", prompt: "大红花于哪一天被正式宣布为我国国花？", options: ["1960年7月28日", "1957年8月31日", "1963年9月16日", "1965年8月9日"], ans: 0, explain: "由东姑阿都拉曼宣布。" },
+        { id: "Q02", type: "mcq", sub: "12.1", prompt: "1958年，哪个部门要求各州提呈适合作为国花的花种名单？", options: ["农业部（Kementerian Pertanian）", "卫生部", "教育部", "外交部"], ans: 0, explain: "列出七种候选花。" },
+        { id: "Q03", type: "mcq", sub: "12.1", prompt: "大红花的学名是什么？", options: ["Hibiscus rosa-sinensis", "Rosa damascena", "Nelumbo nucifera", "Jasminum sambac"], ans: 0, explain: "木槿类植物。" },
+        { id: "Q04", type: "mcq", sub: "12.1", prompt: "下列哪项不是大红花获选为国花的原因？", options: ["只在冬季开花", "常年开花", "在国内四处可见", "当时未成他国国花"], ans: 0, explain: "常年开花且家喻户晓。" },
+        { id: "Q05", type: "mcq", sub: "12.2", prompt: "大红花的红色象征哪项精神？", options: ["坚毅、勇敢与辉煌成就", "冷漠与退缩", "奢侈与浪费", "孤立与分裂"], ans: 0, explain: "教科书明定。" },
+        { id: "Q06", type: "mcq", sub: "12.2", prompt: "大红花的五片花瓣象征什么？", options: ["五大国家原则（Rukun Negara）", "五大河流", "五个州属", "五个季节"], ans: 0, explain: "促进多元族群团结。" },
+        { id: "Q07", type: "mcq", sub: "12.2", prompt: "国家原则第一条是？", options: ["Kepercayaan kepada Tuhan", "Kesopanan dan Kesusilaan", "Kedaulatan Undang-Undang", "Keluhuran Perlembagaan"], ans: 0, explain: "信奉上苍。" },
+        { id: "Q08", type: "mcq", sub: "12.2", prompt: "国家原则最后一条是？", options: ["Kesopanan dan Kesusilaan", "Kesetiaan kepada Raja dan Negara", "Keluhuran Perlembagaan", "Kedaulatan Undang-Undang"], ans: 0, explain: "培养德行。" },
+        { id: "Q09", type: "mcq", sub: "12.3", prompt: "1965年国徽修改后，国花大红花被置于？", options: ["国徽标志体系中", "国旗左上角", "仅限邮票", "仅限护照"], ans: 0, explain: "象征国家主权。" },
+        { id: "Q10", type: "mcq", sub: "12.3", prompt: "在日常生活中，我们可在哪里看到大红花图案？", options: ["钞票、钱币与峇迪布料", "仅限雷达图", "仅限电路板", "仅限温度计"], ans: 0, explain: "官方与非官方事务。" },
+        { id: "Q11", type: "mcq", sub: "12.1", prompt: "1963年马来西亚成立后，我国国花是否更改？", options: ["没有，仍是大红花", "改为玫瑰", "改为莲花", "改为兰花"], ans: 0, explain: "延续国花地位。" },
+        { id: "Q12", type: "mcq", sub: "12.4", prompt: "珍视国花有助于培养国民的？", options: ["爱国精神与团结意识", "自私心态", "偏见", "冷漠"], ans: 0, explain: "公民核心价值。" },
+        { id: "Q13", type: "mcq", sub: "12.1", prompt: "下列哪一种花属于1958年七大候选花？", options: ["丹绒花（Bunga Tanjung）", "郁金香", "向日葵", "薰衣草"], ans: 0, explain: "香榄花/丹绒花。" },
+        { id: "Q14", type: "mcq", sub: "12.4", prompt: "学校种植与爱护大红花体现了？", options: ["负责任与爱护国家象征", "破坏公物", "浪费资源", "忽视环保"], ans: 0, explain: "实际行动。" },
+        { id: "Q15", type: "mcq", sub: "12.2", prompt: "“Keluhuran Perlembagaan”意为？", options: ["维护宪法", "尊崇法治", "忠于君国", "培养德行"], ans: 0, explain: "国家原则第三条。" },
+        { id: "Q16", type: "mcq", sub: "12.2", prompt: "“Kedaulatan Undang-Undang”意为？", options: ["尊崇法治", "维护宪法", "信奉上苍", "培养德行"], ans: 0, explain: "国家原则第四条。" },
+        { id: "Q17", type: "mcq", sub: "12.3", prompt: "国家元首的皇家礼服或官方庆典常可见？", options: ["大红花图案", "雪花图案", "仙人掌图案", "枫叶图案"], ans: 0, explain: "象征荣耀。" },
+        { id: "Q18", type: "mcq", sub: "12.4", prompt: "多元族群共同奉行国家原则能带来？", options: ["社会和谐与国家繁荣", "冲突不断", "经济停滞", "文化消失"], ans: 0, explain: "团结基石。" },
+        { id: "Q19", type: "mcq", sub: "12.1", prompt: "谁决定并宣布大红花为我国国花？", options: ["东姑阿都拉曼", "拿督翁嘉化", "敦陈祯禄", "莫哈末韩查"], ans: 0, explain: "国父。" },
+        { id: "Q20", type: "mcq", sub: "12.3", prompt: "国花大红花也常被称为？", options: ["朱槿花", "牡丹花", "樱花", "水仙花"], ans: 0, explain: "教科书载明。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "12.1", prompt: "配对：正式宣布国花日期 →", options: ["28 Julai 1960", "31 Ogos 1957", "16 September 1963", "26 Mei 1950"], ans: 0, explain: "1960年7月28日。" },
+        { id: "Q22", type: "match", sub: "12.1", prompt: "配对：候选花征询年份 →", options: ["1958", "1965", "1970", "1997"], ans: 0, explain: "农业部征询各州。" },
+        { id: "Q23", type: "match", sub: "12.2", prompt: "配对：花瓣数量 →", options: ["5 kelopak", "3 kelopak", "8 kelopak", "12 kelopak"], ans: 0, explain: "象征五大国家原则。" },
+        { id: "Q24", type: "match", sub: "12.2", prompt: "配对：红色象征 →", options: ["Keberanian & perpaduan", "Kesedihan", "Kekalahan", "Kedinginan"], ans: 0, explain: "坚毅与勇敢。" },
+        { id: "Q25", type: "match", sub: "12.3", prompt: "配对：传统服饰图案 →", options: ["Seni Batik", "Morse Code", "Binary", "Blueprint"], ans: 0, explain: "峇迪艺术。" },
+
+        { id: "Q26", type: "dropdown", sub: "12.1", prompt: "归类：Bunga Melur 属于？", options: ["7 Candidate Flowers（1958候选花）", "Other Flowers"], ans: 0, explain: "七大候选花之一。" },
+        { id: "Q27", type: "dropdown", sub: "12.1", prompt: "归类：Bunga Matahari 属于？", options: ["Other Flowers", "7 Candidate Flowers（1958候选花）"], ans: 0, explain: "不在七大候选花内。" },
+        { id: "Q28", type: "dropdown", sub: "12.3", prompt: "归类：Wang Kertas RM 属于？", options: ["日常生活国花应用", "无关物品"], ans: 0, explain: "钱币与钞票。" },
+        { id: "Q29", type: "dropdown", sub: "12.3", prompt: "归类：Jata Negara 属于？", options: ["国家象征与国花应用", "私人装饰"], ans: 0, explain: "1965年修改。" },
+
+        { id: "Q30", type: "order", sub: "12.2", prompt: "排序题：按五大国家原则顺序点击。", chips: ["Kepercayaan kepada Tuhan", "Kesetiaan kepada Raja dan Negara", "Keluhuran Perlembagaan", "Kedaulatan Undang-Undang", "Kesopanan dan Kesusilaan"], expectedOrder: ["Kepercayaan kepada Tuhan", "Kesetiaan kepada Raja dan Negara", "Keluhuran Perlembagaan", "Kedaulatan Undang-Undang", "Kesopanan dan Kesusilaan"], explain: "国家原则五条顺序。" },
+        { id: "Q31", type: "order", sub: "12.1", prompt: "排序题：国花选拔流程（1958征询 → 列7花 → 1960宣布 → 1965入徽）。", chips: ["1958征询", "列7花", "1960宣布", "1965入徽"], expectedOrder: ["1958征询", "列7花", "1960宣布", "1965入徽"], explain: "历史脉络。" },
+
+        { id: "Q32", type: "tf", sub: "12.1", prompt: "判断（Betul / Salah）：大红花常年开花且在国内四处可见。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q33", type: "tf", sub: "12.1", prompt: "判断（Betul / Salah）：获选前，大红花已是其他国家的国花。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "当时未成他国国花。" },
+        { id: "Q34", type: "tf", sub: "12.3", prompt: "判断（Betul / Salah）：马来西亚令吉纸币上可见国花元素。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q35", type: "tf", sub: "12.4", prompt: "判断（Betul / Salah）：爱护国花象征展现爱国情操。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 -> 13 Recall, 7 Analysis, 5 KBAT)
+      const STIMULI = [
+        "【国花选拔】1958年农业部列出7种候选花，1960年7月28日东姑宣布大红花为国花。",
+        "【五瓣原则】大红花五片花瓣象征国家原则（Rukun Negara），凝聚多元族群。",
+        "【红色精神】大红花的红色象征坚毅、勇敢与辉煌成就。",
+        "【日常应用】国花图案广泛见于钱币、钞票、徽章、邮票与峇迪工艺。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20;
+        const isAnalysis = !isKbat && idx > 13;
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "象征/选拔分析 (30%)" : "基础回忆与理解 (50%)";
+        const topics = ["1960年宣布国花", "七大候选花比较", "红色象征意义", "五瓣与国家原则", "日常应用与爱护"];
+        const topic = topics[i % topics.length];
+        return {
+          id: `U12C${String(idx).padStart(2, "0")}`,
+          topic,
+          isKbat,
+          diffLabel,
+          stimulus: STIMULI[i % STIMULI.length],
+          qa: `写出与「${topic}」相关的日期、学名或国家原则名称。`,
+          qb: `说明「${topic}」如何体现国民团结或国家象征意义。`,
+          qc: isKbat
+            ? `五年级华小生如何在校园花园照料大红花，并在日常生活中实践「${topic}」？`
+            : `为什么大红花能成为代表马来西亚各族的国花？`,
+          hints: [
+            "Step 1（回忆国花选拔故事/五瓣花口诀）：28 Julai 1960；Hibiscus rosa-sinensis；5 kelopak。",
+            "Step 2（联系国家原则与日常生活行动）：讲礼貌、守法与尊重各族文化。",
+            "Step 3（标准答案与得分点）：(a) 史实 2分；(b) 含义 2分；(c) 行动+理由 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：忘答 28 Julai 1960，或仅列 1 项获选原因。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        petalClicks: {},
+        rukunDone: false,
+        detectiveDone: {},
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      let rukunSelected = [];
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateHeaderCounters(); }
+      function addScore(pts) { state.score += pts; saveState(); }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        if (!state.mistakes.some((m) => m.id === item.id)) { state.mistakes.unshift(item); saveState(); }
+      }
+      function computeUnlockedStickers() {
+        const u = [];
+        if (Object.keys(state.petalClicks).length >= 2) u.push("st1");
+        if (state.rukunDone) u.push("st2");
+        if (Object.keys(state.detectiveDone).length >= 3) u.push("st3");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st4");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st5");
+        if (state.score >= 80) u.push("st6");
+        if (state.score >= 160) u.push("st7");
+        if (state.score >= 260) u.push("st8");
+        return u;
+      }
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakes();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function initPetalDecoder() {
+        const info = document.getElementById("petalInfo");
+        document.querySelectorAll("#bungaSvg .petal-part").forEach((el) => {
+          el.addEventListener("click", () => {
+            const part = el.dataset.part;
+            state.petalClicks[part] = true;
+            info.textContent = PETAL_INFO[part] || "";
+            addScore(2);
+            saveState();
+          });
+        });
+      }
+
+      function renderRukunBuilder() {
+        const pool = document.getElementById("rukunPool"), slot = document.getElementById("rukunSlot");
+        pool.innerHTML = "";
+        RUKUN_TARGET.forEach((item) => {
+          if (!rukunSelected.includes(item)) {
+            const b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = item;
+            b.addEventListener("click", () => {
+              rukunSelected.push(item); renderRukunBuilder();
+              if (rukunSelected.length === RUKUN_TARGET.length) {
+                const fb = document.getElementById("rukunFeedback"); fb.style.display = "block";
+                if (JSON.stringify(rukunSelected) === JSON.stringify(RUKUN_TARGET)) {
+                  state.rukunDone = true; addScore(25); saveState();
+                  fb.className = "feedback ok"; fb.textContent = "🌺 五瓣花拼装成功！+25 积分。";
+                } else {
+                  fb.className = "feedback err"; fb.textContent = "✗ 顺序有误，请按「重拼」再试。";
+                  recordMistake({ id: "RUKUN_ORD", source: "5-Petal Builder", prompt: "Order 5 Rukun Negara principles", wrongAnswer: rukunSelected.join(" → "), correctAnswer: RUKUN_TARGET.join(" → ") });
+                }
+              }
+            });
+            pool.appendChild(b);
+          }
+        });
+        slot.textContent = rukunSelected.length ? "已拼装：" + rukunSelected.map((x, i) => `${i + 1}. ${x}`).join(" | ") : "已拼装：尚无";
+      }
+
+      function renderDetective() {
+        const wrap = document.getElementById("detectiveContainer"); wrap.innerHTML = "";
+        DETECTIVE_CASES.forEach((c) => {
+          const box = document.createElement("div"); box.className = "game-item";
+          const prev = state.detectiveDone[c.id];
+          const fb = document.createElement("div"); fb.className = "feedback"; fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.ok ? "ok" : "err"); fb.textContent = (prev.ok ? "✓ " : "✗ ") + c.why; }
+          const bTrue = document.createElement("button"); bTrue.className = "btn btn-teal"; bTrue.textContent = "Benar（真）";
+          const bFalse = document.createElement("button"); bFalse.className = "btn btn-danger"; bFalse.textContent = "Palsu（假）";
+          const check = (pick) => {
+            const ok = pick === c.expected; state.detectiveDone[c.id] = { ok }; fb.style.display = "block";
+            if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 判断正确！+10 分。" + c.why; addScore(10); }
+            else { fb.className = "feedback err"; fb.textContent = `✗ 应为 ${c.expected}。` + c.why; recordMistake({ id: "DT_" + c.id, source: "Flower Detective", prompt: c.text, wrongAnswer: pick, correctAnswer: c.expected }); }
+            saveState();
+          };
+          bTrue.addEventListener("click", () => check("Benar")); bFalse.addEventListener("click", () => check("Palsu"));
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:8px;">${c.text}</div>`;
+          const row = document.createElement("div"); row.style.display = "flex"; row.style.gap = "8px";
+          row.append(bTrue, bFalse); box.append(row, fb); wrap.appendChild(box);
+        });
+      }
+
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters"); row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const p = document.createElement("button"); p.className = "pill" + (activeQuizSub === sub.id ? " active" : ""); p.textContent = sub.label;
+          p.addEventListener("click", () => { activeQuizSub = sub.id; random5Ids = null; renderQuizFilters(); renderQuiz(); });
+          row.appendChild(p);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer"); container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        else if (activeQuizSub !== "all") list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${idx + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div"); fb.className = "feedback"; fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.correct ? "ok" : "err"); fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain; }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div"); pool.style.display = "flex"; pool.style.flexWrap = "wrap"; pool.style.gap = "8px"; pool.style.margin = "8px 0";
+            const slot = document.createElement("div"); slot.style.display = "flex"; slot.style.flexWrap = "wrap"; slot.style.gap = "8px"; slot.style.minHeight = "38px"; slot.style.padding = "6px"; slot.style.border = "1px dashed var(--border)"; slot.style.borderRadius = "10px";
+            const paint = () => {
+              pool.innerHTML = ""; slot.innerHTML = "";
+              q.chips.forEach((ch) => { if (!sel.includes(ch)) { const b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = ch; b.addEventListener("click", () => { sel.push(ch); orderSelections[q.id] = sel; paint(); }); pool.appendChild(b); } });
+              sel.forEach((ch, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "pill active"; b.textContent = `${k + 1}. ${ch}`; b.addEventListener("click", () => { sel.splice(k, 1); paint(); }); slot.appendChild(b); });
+            };
+            paint();
+            const btn = document.createElement("button"); btn.className = "btn btn-primary"; btn.style.marginTop = "8px"; btn.textContent = "核对顺序";
+            btn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder); state.quizAnswered[q.id] = { correct: ok }; fb.style.display = "block";
+              if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 顺序正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+              else { fb.className = "feedback err"; fb.textContent = "✗ 顺序有误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") }); }
+              saveState(); document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, btn);
+          } else {
+            q.options.forEach((opt, oi) => {
+              const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = oi === q.ans; state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong"); fb.style.display = "block";
+                if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 回答正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+                else { fb.className = "feedback err"; fb.textContent = "✗ 回答错误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] }); }
+                saveState(); document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb); container.appendChild(card);
+        });
+      }
+
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer"); container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.topic}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area"), schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => { hintsArea.innerHTML = ""; for (let k = 0; k < s; k++) { const h = document.createElement("div"); h.className = "feedback ok"; h.textContent = item.hints[k]; hintsArea.appendChild(h); } };
+          paintHints(step);
+          card.querySelector(".btn-hint").addEventListener("click", () => { const cur = state.inquiryHints[item.id] || 0; if (cur < 3) { state.inquiryHints[item.id] = cur + 1; addScore(5); saveState(); paintHints(cur + 1); } });
+          card.querySelector(".btn-scheme").addEventListener("click", () => { schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none"; });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer"); container.innerHTML = "";
+        if (!state.mistakes.length) { container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>'; return; }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div><div style="font-weight:700;margin:6px 0;">${m.prompt}</div><div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div><div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div><button class="btn btn-primary" style="margin-top:10px;">重做此题 (Retry)</button>`;
+          card.querySelector("button").addEventListener("click", () => { state.mistakes.splice(idx, 1); saveState(); renderMistakes(); document.querySelector('[data-tab="quiz"]').click(); });
+          container.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid"); const unlocked = computeUnlockedStickers(); grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id); const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `<div style="font-size:2.2rem;">${st.icon}</div><div style="font-weight:800;margin-top:6px;">${st.name}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div><div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm"), tDark = document.getElementById("toggleDark"), tAuto = document.getElementById("toggleAutoSave"), sFont = document.getElementById("selectFontSize"), modal = document.getElementById("resetModal");
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm); document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm; tDark.checked = !!state.settings.dark; tAuto.checked = !!state.settings.autoSave; sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState(); quizSessionScore = 0; random5Ids = null; rukunSelected = []; saveState(); apply();
+          renderRukunBuilder(); renderDetective(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers();
+          document.getElementById("rukunFeedback").style.display = "none"; modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs(); initPetalDecoder(); renderRukunBuilder(); renderDetective(); renderQuizFilters(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers(); initSettings(); updateHeaderCounters();
+        document.getElementById("btnResetRukun").addEventListener("click", () => { rukunSelected = []; renderRukunBuilder(); document.getElementById("rukunFeedback").style.display = "none"; });
+        document.getElementById("btnRandom5").addEventListener("click", () => { const pool = QUIZ_QUESTIONS.map((q) => q.id); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } random5Ids = pool.slice(0, 5); quizSessionScore = 0; renderQuiz(); });
+        document.getElementById("btnClearMistakes").addEventListener("click", () => { state.mistakes = []; saveState(); renderMistakes(); });
+      });
+    })();
+  </script>
+</body>
+</html>

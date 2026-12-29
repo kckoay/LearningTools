@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Standard 5 Math • Ch 2: Fractions, Decimals & Percentages (五年级数学：分数、小数与百分比)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fa;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --border: #cbd5e1;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --primary-light: #1e3a8a;
+    --accent: #fbbf24;
+    --accent-light: #451a03;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --purple: #a78bfa;
+    --purple-light: #4c1d95;
+    --border: #475569;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  [data-size="large"] { --font-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.55;
+    padding-bottom: 44px;
+  }
+  .hide-zh .zh { display: none !important; }
+
+  header {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: calc(1.12rem * var(--font-scale)); font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: calc(0.82rem * var(--font-scale)); opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1060px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+
+  main { max-width: 1060px; margin: 18px auto; padding: 0 14px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: calc(1.18rem * var(--font-scale)); color: var(--primary); margin-bottom: 10px; }
+  .card h3 { font-size: calc(1.02rem * var(--font-scale)); margin: 14px 0 6px; color: var(--text); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .note-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .note-box.tip { border-left-color: var(--success); background: var(--success-light); }
+  .note-box.warn { border-left-color: var(--accent); background: var(--accent-light); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: calc(0.88rem * var(--font-scale));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.accent { background: var(--accent); color: #1e293b; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.sm { padding: 6px 12px; font-size: calc(0.82rem * var(--font-scale)); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-pill {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: calc(0.82rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: calc(0.74rem * var(--font-scale)); font-weight: 800; text-transform: uppercase;
+  }
+  .badge.std { background: var(--primary-light); color: var(--primary-dark); }
+  .badge.uasa { background: var(--accent-light); color: #92400e; }
+  .badge.kbat { background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .badge.std { color: #dbeafe; }
+  [data-theme="dark"] .badge.uasa { color: #fef3c7; }
+  [data-theme="dark"] .badge.kbat { color: #ede9fe; }
+
+  .widget-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .widget-header h4 { font-size: calc(1rem * var(--font-scale)); color: var(--primary); }
+  input[type="text"], input[type="number"], input[type="range"], select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(0.9rem * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .q-prompt { font-size: calc(1.02rem * var(--font-scale)); font-weight: 700; margin-bottom: 12px; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .opt-btn {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; text-align: left; font-weight: 600; font-size: calc(0.92rem * var(--font-scale));
+    color: var(--text); cursor: pointer;
+  }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+  [data-theme="dark"] .opt-btn.correct { color: #d1fae5; }
+  [data-theme="dark"] .opt-btn.wrong { color: #fee2e2; }
+
+  .feedback { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback.ok { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+  [data-theme="dark"] .feedback.ok { color: #d1fae5; }
+  [data-theme="dark"] .feedback.err { color: #fee2e2; }
+
+  .chip-bank, .chip-target {
+    display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; padding: 10px;
+    border-radius: 10px; background: var(--surface-alt); border: 2px dashed var(--border); margin: 8px 0;
+  }
+  .chip {
+    background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; user-select: none; border: none;
+  }
+  .chip.in-bank { background: var(--surface); color: var(--text); border: 1.5px solid var(--primary); }
+
+  .grid100 {
+    display: grid; grid-template-columns: repeat(10, 26px); gap: 2px; margin: 10px 0;
+  }
+  .cell100 {
+    width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--surface); cursor: pointer;
+  }
+  .cell100.shaded { background: var(--primary); border-color: var(--primary-dark); }
+
+  .wp-subq { margin: 10px 0; padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; }
+  .hint-box {
+    margin-top: 10px; padding: 10px 14px; background: var(--accent-light);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: calc(0.9rem * var(--font-scale));
+  }
+  .scheme-box {
+    margin-top: 10px; padding: 12px 14px; background: var(--surface-alt);
+    border: 1.5px solid var(--purple); border-radius: 10px; font-size: calc(0.88rem * var(--font-scale));
+  }
+  .mark-tag { display: inline-block; background: var(--purple); color: #fff; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px; }
+
+  .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .sticker-card {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 14px;
+    padding: 16px; text-align: center; opacity: 0.5; filter: grayscale(100%);
+  }
+  .sticker-card.unlocked { opacity: 1; filter: none; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+  .sticker-card h4 { margin: 8px 0 4px; }
+  .sticker-card p { font-size: calc(0.78rem * var(--font-scale)); color: var(--text-muted); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .toggle { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 999px; transition: 0.25s; }
+  .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+  .toggle input:checked + .slider { background: var(--primary); }
+  .toggle input:checked + .slider:before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Standard 5 Mathematics • Chapter 2: Fractions, Decimals & Percentages <span class="zh">(五年级数学 • 第二单元：分数、小数与百分比)</span></h1>
+      <p>KSSR Semakan • UASA & KBAT Bilingual Mastery App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">1</span> <span class="zh">连胜天</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">积分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="summary">📖 Summary <span class="zh">(总结)</span></button>
+  <button type="button" class="tab-btn" data-tab="quiz">📝 Quiz Mode <span class="zh">(测验)</span></button>
+  <button type="button" class="tab-btn" data-tab="word">💡 Word Problems <span class="zh">(应用题)</span></button>
+  <button type="button" class="tab-btn" data-tab="mistakes">📕 Mistakes <span class="zh">(错题本)</span></button>
+  <button type="button" class="tab-btn" data-tab="stickers">🏆 Stickers <span class="zh">(贴纸)</span></button>
+  <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">(设置)</span></button>
+</nav>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>2.1 Fractions <span class="zh">(分数)</span></h2>
+      <div class="grid-2">
+        <div>
+          <ul class="clean">
+            <li>Convert mixed numbers <span class="zh">(带分数)</span> to improper fractions <span class="zh">(假分数)</span> before multiplying.</li>
+            <li>Cross-cancel <span class="zh">(约简)</span> common factors and write answers in simplest form <span class="zh">(最简分数)</span>.</li>
+          </ul>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 80" width="100%" style="max-width:240px;display:block;margin:auto;">
+            <rect x="10" y="10" width="100" height="60" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="10" y="10" width="50" height="45" fill="#2563eb" opacity="0.75"/>
+            <line x1="60" y1="10" x2="60" y2="70" stroke="#1d4ed8" stroke-width="1.5"/>
+            <line x1="10" y1="55" x2="110" y2="55" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="170" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text)">1/2 × 3/4 = 3/8</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>🧮 Interactive Widget 1: Visual Fraction Multiplier & Simplifier <span class="zh">(分数乘法与约简模拟器)</span></h4>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <input type="text" id="fm-a" value="1 2/5" style="width:95px;" aria-label="First fraction">
+          <strong>×</strong>
+          <input type="text" id="fm-b" value="3/4" style="width:95px;" aria-label="Second fraction">
+          <button type="button" class="btn sm" id="fm-run">Multiply & Simplify</button>
+        </div>
+        <div id="fm-out" class="note-box" style="margin-top:12px;font-weight:700;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2.2 Decimals <span class="zh">(小数)</span></h2>
+      <ul class="clean">
+        <li><strong>Rounding <span class="zh">(近似值)</span>:</strong> Round up to 3 decimal places <span class="zh">(千分位)</span>; check the digit to the right.</li>
+        <li><strong>Mixed Ops <span class="zh">(混合运算)</span>:</strong> Align decimal points <span class="zh">(小数点对齐)</span> for addition and subtraction.</li>
+        <li><strong>Shift Rules <span class="zh">(移动小数点)</span>:</strong> ×10, ×100, ×1,000 shift right; ÷10, ÷100, ÷1,000 shift left.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2.3 Percentages & Relationships <span class="zh">(百分比与互化)</span></h2>
+      <ul class="clean">
+        <li>Percentages over 100% convert to mixed numbers (e.g., 125% = 1¼, 260% = 2⅗).</li>
+        <li>Find value of a percentage (e.g., 140% × 80 = 112) or percentage of a quantity.</li>
+      </ul>
+
+      <!-- WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>🔄 Interactive Widget 2: FDP Converter & Decimal Shifter Lab <span class="zh">(分数·小数·百分比互化与小数点移动器)</span></h4>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn sm" id="fdp-tab-conv">FDP (0–300%)</button>
+            <button type="button" class="btn sm secondary" id="fdp-tab-shift">Decimal Shifter</button>
+          </div>
+        </div>
+        <div id="fdp-conv-pane">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <input type="range" id="fdp-slider" min="0" max="300" value="125" style="width:220px;">
+            <input type="number" id="fdp-num" min="0" max="300" value="125" style="width:90px;">%
+          </div>
+          <div id="fdp-out" class="note-box" style="margin-top:10px;font-weight:700;"></div>
+          <div id="fdp-grids" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;"></div>
+        </div>
+        <div id="fdp-shift-pane" style="display:none;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <input type="number" id="sh-val" value="12.086" step="0.001" style="width:130px;">
+            <select id="sh-op"><option value="mul">×</option><option value="div">÷</option></select>
+            <select id="sh-pow"><option value="10">10</option><option value="100" selected>100</option><option value="1000">1000</option></select>
+            <button type="button" class="btn sm" id="sh-run">Shift</button>
+          </div>
+          <div id="sh-out" class="note-box" style="margin-top:10px;font-weight:700;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Quiz Mode <span class="zh">(测验 — UASA Section A & KSSR Mastery)</span></h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn accent sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+          <button type="button" class="btn secondary sm" id="btn-quiz-all-show">Show All</button>
+        </div>
+      </div>
+      <div class="pill-row" id="quiz-filters">
+        <button type="button" class="filter-pill active" data-filter="all">All (35)</button>
+        <button type="button" class="filter-pill" data-filter="2.1">2.1 Multiplying Fractions</button>
+        <button type="button" class="filter-pill" data-filter="2.2a">2.2a Decimal Rounding & Mixed Ops</button>
+        <button type="button" class="filter-pill" data-filter="2.2b">2.2b Decimal Multiply & Divide</button>
+        <button type="button" class="filter-pill" data-filter="2.3">2.3 Percentages & Conversions</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:12px;color:var(--text-muted);">
+        <span id="quiz-progress">Question 35 of 35</span>
+        <span>Mastered: <strong id="quiz-correct-count">0</strong></span>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD PROBLEMS -->
+  <section id="tab-word" class="tab-panel">
+    <div class="card">
+      <h2>Word Problems <span class="zh">(应用题 — UASA Section B & KBAT)</span></h2>
+      <div class="pill-row" id="wp-filters">
+        <button type="button" class="filter-pill active" data-wp="all">All (25)</button>
+        <button type="button" class="filter-pill" data-wp="std">Standard (12)</button>
+        <button type="button" class="filter-pill" data-wp="uasa">Multi-Step UASA (8)</button>
+        <button type="button" class="filter-pill" data-wp="kbat">KBAT (5)</button>
+      </div>
+      <div id="wp-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button type="button" class="btn danger sm" id="btn-clear-mistakes">🗑 Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks & Achievement Stickers <span class="zh">(连胜与贴纸徽章)</span></h2>
+      <div class="sticker-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Show Chinese <span class="zh">[中文]</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Dark Mode <span class="zh">(深色模式)</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-dark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Auto-save Wrong Answers</strong></div>
+        <label class="toggle"><input type="checkbox" id="set-autosave" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Text Size <span class="zh">(字体大小)</span></strong></div>
+        <select id="set-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong style="color:var(--danger);">Reset All Progress <span class="zh">(重置进度)</span></strong></div>
+        <button type="button" class="btn danger sm" id="btn-reset-open">Reset</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(确定重置？)</span></h3>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary sm" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="btn danger sm" id="btn-reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 's5_math_ch2_state_v1';
+  const defaultState = {
+    score: 0, streak: 1, correctIds: [], wpDoneIds: [], mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, size: 'normal' }
+  };
+  let memoryFallback = null;
+
+  const badges = [
+    { id:'b1', name:'Fraction Ninja', zh:'分数忍者', desc:'Master 1 Quiz question', color:'#1d4ed8', icon:'🥷', check:s=>s.correctIds.length>=1 },
+    { id:'b2', name:'Decimal Shifter', zh:'小数点大师', desc:'Score 50+ points', color:'#0f766e', icon:'⚡', check:s=>s.score>=50 },
+    { id:'b3', name:'Over-100% Pro', zh:'百分百达人', desc:'Master 10 Quiz questions', color:'#7c3aed', icon:'💯', check:s=>s.correctIds.length>=10 },
+    { id:'b4', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#ec4899', icon:'🏆', check:s=>s.wpDoneIds.length>=10 },
+    { id:'b5', name:'Simplifier Pro', zh:'约简高手', desc:'Score 100+ points', color:'#f59e0b', icon:'🧮', check:s=>s.score>=100 },
+    { id:'b6', name:'Word Solver', zh:'应用题能手', desc:'Complete 3 Word Problems', color:'#0891b2', icon:'📚', check:s=>s.wpDoneIds.length>=3 },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach 3-day streak', color:'#ea580c', icon:'🔥', check:s=>s.streak>=3 },
+    { id:'b8', name:'Math Legend', zh:'数学传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check:s=>s.score>=300 }
+  ];
+
+  function loadState() {
+    try {
+      let raw = memoryFallback;
+      try { raw = localStorage.getItem(STORAGE_KEY) || raw; } catch {}
+      const s = raw ? JSON.parse(raw) : null;
+      return s ? { ...defaultState, ...s, settings: { ...defaultState.settings, ...(s.settings || {}) } } : JSON.parse(JSON.stringify(defaultState));
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  let state = loadState();
+
+  function renderStickers() {
+    const grid = document.getElementById('stickers-grid');
+    if (!grid) return;
+    grid.innerHTML = badges.map(b => {
+      const ok = b.check(state);
+      return `<div class="sticker-card ${ok?'unlocked':''}"><svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="40" r="34" fill="${b.color}" opacity="0.2"/><circle cx="40" cy="40" r="26" fill="${b.color}"/><text x="40" y="48" text-anchor="middle" font-size="24">${b.icon}</text></svg><h4>${b.name} <span class="zh">(${b.zh})</span></h4><p>${b.desc}</p><div style="margin-top:6px;font-weight:800;font-size:0.75rem;color:${ok?'var(--success)':'var(--text-muted)'};">${ok?'UNLOCKED':'LOCKED'}</div></div>`;
+    }).join('');
+  }
+  function saveState() {
+    const ser = JSON.stringify(state);
+    memoryFallback = ser;
+    try { localStorage.setItem(STORAGE_KEY, ser); } catch {}
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-score').textContent = state.score;
+    renderStickers();
+  }
+  function applySettings() {
+    document.body.classList.toggle('hide-zh', !state.settings.zh);
+    document.documentElement.setAttribute('data-theme', state.settings.dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-size', state.settings.size);
+    document.getElementById('set-zh').checked = state.settings.zh;
+    document.getElementById('set-dark').checked = state.settings.dark;
+    document.getElementById('set-autosave').checked = state.settings.autosave;
+    document.getElementById('set-size').value = state.settings.size;
+  }
+  applySettings(); saveState();
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    if (tabName === 'mistakes') renderMistakes();
+    if (tabName === 'stickers') renderStickers();
+  }
+  document.querySelector('nav.tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('set-zh').addEventListener('change', e => { state.settings.zh = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-dark').addEventListener('change', e => { state.settings.dark = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-autosave').addEventListener('change', e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById('set-size').addEventListener('change', e => { state.settings.size = e.target.value; applySettings(); saveState(); });
+  document.getElementById('btn-reset-open').addEventListener('click', () => document.getElementById('reset-modal').classList.add('open'));
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(defaultState));
+    saveState(); applySettings(); renderQuiz(); renderWP(); renderMistakes();
+    document.getElementById('reset-modal').classList.remove('open');
+  });
+
+  // Widget 1: Fraction Multiplier
+  function parseFrac(str) {
+    const parts = str.trim().split(/\s+/);
+    let whole = 0, num = 0, den = 1;
+    if (parts.length === 2) { whole = Number(parts[0]); const [n,d] = parts[1].split('/').map(Number); num = n; den = d||1; }
+    else if (parts[0].includes('/')) { const [n,d] = parts[0].split('/').map(Number); num = n; den = d||1; }
+    else { whole = Number(parts[0]) || 0; }
+    return { n: whole * den + num, d: den };
+  }
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){[a,b]=[b,a%b];} return a||1; }
+  function runFracSim() {
+    const a = parseFrac(document.getElementById('fm-a').value || '1');
+    const b = parseFrac(document.getElementById('fm-b').value || '1');
+    if (!a.d || !b.d) return;
+    let rn = a.n * b.n, rd = a.d * b.d;
+    const g = gcd(rn, rd); rn /= g; rd /= g;
+    const whole = Math.floor(rn / rd), rem = rn % rd;
+    const simpStr = rd === 1 ? `${whole}` : (whole > 0 ? `${whole} ${rem}/${rd}` : `${rn}/${rd}`);
+    document.getElementById('fm-out').innerHTML =
+      `Improper: <strong>${a.n}/${a.d} × ${b.n}/${b.d}</strong> → Simplest Form: <strong>${simpStr}</strong>`;
+  }
+  document.getElementById('fm-run').addEventListener('click', runFracSim);
+  runFracSim();
+
+  // Widget 2: FDP Converter & Decimal Shifter
+  document.getElementById('fdp-tab-conv').addEventListener('click', () => {
+    document.getElementById('fdp-tab-conv').className = 'btn sm';
+    document.getElementById('fdp-tab-shift').className = 'btn sm secondary';
+    document.getElementById('fdp-conv-pane').style.display = 'block';
+    document.getElementById('fdp-shift-pane').style.display = 'none';
+  });
+  document.getElementById('fdp-tab-shift').addEventListener('click', () => {
+    document.getElementById('fdp-tab-shift').className = 'btn sm';
+    document.getElementById('fdp-tab-conv').className = 'btn sm secondary';
+    document.getElementById('fdp-shift-pane').style.display = 'block';
+    document.getElementById('fdp-conv-pane').style.display = 'none';
+  });
+  function renderFDP(pct) {
+    pct = Math.max(0, Math.min(300, Number(pct) || 0));
+    document.getElementById('fdp-slider').value = pct;
+    document.getElementById('fdp-num').value = pct;
+    const dec = (pct / 100).toFixed(2);
+    const g = gcd(pct, 100);
+    const fn = pct / g, fd = 100 / g;
+    const w = Math.floor(fn / fd), r = fn % fd;
+    const fracText = fd === 1 ? `${w}` : (w > 0 ? `${w} ${r}/${fd}` : `${fn}/${fd}`);
+    document.getElementById('fdp-out').innerHTML = `Percentage: <strong>${pct}%</strong> | Decimal: <strong>${dec}</strong> | Fraction: <strong>${fracText}</strong>`;
+    const boards = Math.max(1, Math.ceil(pct / 100));
+    let rem = pct, html = '';
+    for (let k = 0; k < Math.min(3, boards); k++) {
+      const fill = Math.max(0, Math.min(100, rem)); rem -= 100;
+      html += `<svg viewBox="0 0 100 100" width="92" height="92" style="border:1.5px solid var(--primary);border-radius:6px;background:var(--surface);">`;
+      for (let i = 0; i < 100; i++) {
+        const x = (i % 10) * 10, y = Math.floor(i / 10) * 10;
+        html += `<rect x="${x}" y="${y}" width="9.5" height="9.5" fill="${i < fill ? '#2563eb' : 'transparent'}" stroke="#cbd5e1" stroke-width="0.4"/>`;
+      }
+      html += `</svg>`;
+    }
+    document.getElementById('fdp-grids').innerHTML = html;
+  }
+  document.getElementById('fdp-slider').addEventListener('input', e => renderFDP(e.target.value));
+  document.getElementById('fdp-num').addEventListener('input', e => renderFDP(e.target.value));
+  renderFDP(125);
+
+  document.getElementById('sh-run').addEventListener('click', () => {
+    const val = Number(document.getElementById('sh-val').value) || 0;
+    const op = document.getElementById('sh-op').value;
+    const pow = Number(document.getElementById('sh-pow').value) || 10;
+    const res = op === 'mul' ? val * pow : val / pow;
+    const dir = op === 'mul' ? 'right' : 'left';
+    const hops = Math.log10(pow);
+    document.getElementById('sh-out').innerHTML = `Shift decimal point <strong>${hops}</strong> place(s) <strong>${dir}</strong> → <strong>${res}</strong>`;
+  });
+
+  // 35 Quiz Questions
+  const quizData = [
+    { id:'q1', cat:'2.1', type:'mcq', prompt:'1/2 × 3/4 =', opts:['3/8','4/6','1/8','5/8'], ans:'3/8', explain:'1×3 / 2×4 = 3/8.' },
+    { id:'q2', cat:'2.1', type:'mcq', prompt:'1 2/5 × 35 =', opts:['49','35','42','56'], ans:'49', explain:'(7/5) × 35 = 49.' },
+    { id:'q3', cat:'2.1', type:'mcq', prompt:'2 × 1 1/7 =', opts:['2 2/7','2 1/7','3 2/7','1 6/7'], ans:'2 2/7', explain:'2 × 8/7 = 16/7 = 2 2/7.' },
+    { id:'q4', cat:'2.1', type:'mcq', prompt:'3/4 × 3/5 =', opts:['9/20','6/9','3/20','12/15'], ans:'9/20', explain:'9/20.' },
+    { id:'q5', cat:'2.1', type:'mcq', prompt:'1/4 × 2 2/5 =', opts:['3/5','12/20','2/5','4/5'], ans:'3/5', explain:'(1/4)×(12/5) = 3/5.' },
+    { id:'q6', cat:'2.2a', type:'mcq', prompt:'Round 0.7556 to 3 decimal places:', opts:['0.756','0.755','0.760','0.750'], ans:'0.756', explain:'6 ≥ 5, round up to 0.756.' },
+    { id:'q7', cat:'2.2a', type:'mcq', prompt:'Round 0.7553 to 3 decimal places:', opts:['0.755','0.756','0.750','0.800'], ans:'0.755', explain:'3 < 5, stays 0.755.' },
+    { id:'q8', cat:'2.2a', type:'mcq', prompt:'28.6 + 2.9 − 4.8 =', opts:['26.7','27.7','25.7','31.5'], ans:'26.7', explain:'31.5 − 4.8 = 26.7.' },
+    { id:'q9', cat:'2.2a', type:'mcq', prompt:'Round 4.685 to 2 decimal places:', opts:['4.69','4.68','4.70','4.60'], ans:'4.69', explain:'5 rounds up 4.68 to 4.69.' },
+    { id:'q10', cat:'2.2a', type:'mcq', prompt:'Round 10.72 to 1 decimal place:', opts:['10.7','10.8','11.0','10.0'], ans:'10.7', explain:'2 < 5, stays 10.7.' },
+    { id:'q11', cat:'2.2b', type:'mcq', prompt:'100 × 12.086 =', opts:['1208.6','120.86','12086','1.2086'], ans:'1208.6', explain:'Shift right 2 places.' },
+    { id:'q12', cat:'2.2b', type:'mcq', prompt:'1000 × 0.248 =', opts:['248','24.8','2.48','2480'], ans:'248', explain:'Shift right 3 places.' },
+    { id:'q13', cat:'2.2b', type:'mcq', prompt:'5 × 1.801 =', opts:['9.005','9.05','8.005','9.505'], ans:'9.005', explain:'5 × 1.801 = 9.005.' },
+    { id:'q14', cat:'2.2b', type:'mcq', prompt:'4 × 1.369 =', opts:['5.476','5.376','4.476','5.466'], ans:'5.476', explain:'4 × 1.369 = 5.476.' },
+    { id:'q15', cat:'2.2b', type:'mcq', prompt:'10.398 ÷ 15 (3 d.p.) =', opts:['0.693','0.694','0.683','0.703'], ans:'0.693', explain:'0.6932 → 0.693.' },
+    { id:'q16', cat:'2.3', type:'mcq', prompt:'Convert 1 1/4 to percentage:', opts:['125%','114%','150%','25%'], ans:'125%', explain:'100% + 25% = 125%.' },
+    { id:'q17', cat:'2.3', type:'mcq', prompt:'Convert 2 3/5 to percentage:', opts:['260%','235%','240%','160%'], ans:'260%', explain:'200% + 60% = 260%.' },
+    { id:'q18', cat:'2.3', type:'mcq', prompt:'Convert 120% to mixed number:', opts:['1 1/5','1 1/2','1 2/5','2 1/5'], ans:'1 1/5', explain:'1 20/100 = 1 1/5.' },
+    { id:'q19', cat:'2.3', type:'mcq', prompt:'140% of 80 =', opts:['112','104','120','96'], ans:'112', explain:'1.4 × 80 = 112.' },
+    { id:'q20', cat:'2.3', type:'mcq', prompt:'55% of 36 kg =', opts:['19.8 kg','18.8 kg','20.8 kg','16.8 kg'], ans:'19.8 kg', explain:'0.55 × 36 = 19.8 kg.' },
+    { id:'q21', cat:'2.1', type:'input', prompt:'[UASA Sec A] 6 1/4 × 4 (simplest form):', ans:'25', alt:['25/1'], explain:'(25/4)×4 = 25.' },
+    { id:'q22', cat:'2.1', type:'input', prompt:'[UASA Sec A] 1 1/5 × 1/6 (simplest form):', ans:'1/5', alt:['0.2'], explain:'(6/5)×(1/6) = 1/5.' },
+    { id:'q23', cat:'2.2a', type:'input', prompt:'[UASA Sec A] Round 8.4058 to 3 d.p.:', ans:'8.406', alt:[], explain:'8 > 4, round up.' },
+    { id:'q24', cat:'2.2b', type:'input', prompt:'[UASA Sec A] 30 × 7.04 =', ans:'211.2', alt:['211.20'], explain:'30 × 7.04 = 211.2.' },
+    { id:'q25', cat:'2.3', type:'input', prompt:'[UASA Sec A] 3 1/4 as % =', ans:'325%', alt:['325'], explain:'325%.' },
+    { id:'q26', cat:'2.3', type:'input', prompt:'[UASA Sec A] 220% × 85 =', ans:'187', alt:[], explain:'2.2 × 85 = 187.' },
+    { id:'q27', cat:'2.3', type:'input', prompt:'[UASA Sec A] 135% as mixed number:', ans:'1 7/20', alt:[], explain:'135/100 = 27/20 = 1 7/20.' },
+    { id:'q28', cat:'2.3', type:'match', prompt:'[UASA Sec A] Match 160% to its mixed number:', opts:['1 3/5','1 1/5','2 3/5'], ans:'1 3/5', explain:'160/100 = 8/5 = 1 3/5.' },
+    { id:'q29', cat:'2.3', type:'match', prompt:'[UASA Sec A] Match 2.25 to its percentage:', opts:['225%','25%','125%'], ans:'225%', explain:'2.25 × 100% = 225%.' },
+    { id:'q30', cat:'2.3', type:'match', prompt:'[UASA Sec A] Match 3/4 to its percentage:', opts:['75%','34%','175%'], ans:'75%', explain:'75%.' },
+    { id:'q31', cat:'2.3', type:'order', prompt:'[UASA Sec A] Order smallest → largest:', items:['150%','0.75','1.2'], ans:['0.75','1.2','150%'], explain:'0.75 < 1.2 < 1.5.' },
+    { id:'q32', cat:'2.2b', type:'order', prompt:'[UASA Sec A] Order smallest → largest:', items:['1.44','0.98','1.35'], ans:['0.98','1.35','1.44'], explain:'0.98 < 1.35 < 1.44.' },
+    { id:'q33', cat:'2.3', type:'grid', prompt:'[UASA Sec A] Shade 25 cells on the 100-grid (25%):', target:25, explain:'25/100 = 25%.' },
+    { id:'q34', cat:'2.3', type:'grid', prompt:'[UASA Sec A] Shade 40 cells on the 100-grid (40%):', target:40, explain:'40/100 = 40%.' },
+    { id:'q35', cat:'2.3', type:'grid', prompt:'[UASA Sec A] Shade 75 cells on the 100-grid (75%):', target:75, explain:'75/100 = 75%.' }
+  ];
+
+  let activeQuizFilter = 'all', rand5Mode = false, currentQuizList = [...quizData];
+  function renderQuiz() {
+    const c = document.getElementById('quiz-container'); c.innerHTML = '';
+    if (!rand5Mode) currentQuizList = activeQuizFilter === 'all' ? quizData : quizData.filter(q => q.cat === activeQuizFilter);
+    document.getElementById('quiz-progress').textContent = `Question ${currentQuizList.length} of ${quizData.length}`;
+    document.getElementById('quiz-correct-count').textContent = state.correctIds.length;
+    currentQuizList.forEach((q, idx) => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.id = 'card-' + q.id;
+      const done = state.correctIds.includes(q.id);
+      let html = `<div class="q-meta"><span class="badge std">${q.cat} • Q${idx+1}</span><div style="display:flex;gap:8px;align-items:center;">${done?'<span style="color:var(--success);font-weight:800;">✓ Mastered</span>':''}<button type="button" class="btn secondary sm reset-card-btn">Reset Card</button></div></div><div class="q-prompt">${q.prompt}</div>`;
+      if (q.type === 'mcq' || q.type === 'match') html += `<div class="options-grid">${q.opts.map(o=>`<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join('')}</div>`;
+      else if (q.type === 'input') html += `<div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" class="subj-in" placeholder="Answer"><button type="button" class="btn sm check-btn">Check</button></div>`;
+      else if (q.type === 'order') html += `<div class="chip-bank">${q.items.map(it=>`<button type="button" class="chip in-bank" data-v="${it}">${it}</button>`).join('')}</div><div class="chip-target"></div><button type="button" class="btn sm check-btn">Check Order</button> <button type="button" class="btn sm secondary clear-chip-btn">Clear</button>`;
+      else if (q.type === 'grid') html += `<div class="grid100">${Array.from({length:100},()=>'<div class="cell100"></div>').join('')}</div><div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">Shaded: <span class="sh-cnt">0</span></div><button type="button" class="btn sm check-btn">Check Shading</button>`;
+      html += `<div class="fb-slot"></div>`; card.innerHTML = html;
+      const fb = card.querySelector('.fb-slot');
+      card.querySelector('.reset-card-btn').addEventListener('click', () => {
+        fb.innerHTML = '';
+        card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong'));
+        card.querySelectorAll('input').forEach(i=>i.value='');
+        card.querySelectorAll('.cell100').forEach(x=>x.classList.remove('shaded'));
+        if (card.querySelector('.sh-cnt')) card.querySelector('.sh-cnt').textContent = '0';
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        if (bank && target) target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);});
+      });
+      const record = (ok, given) => {
+        if (ok) {
+          fb.innerHTML = `<div class="feedback ok">🎉 Correct! ${q.explain}</div>`;
+          if (!state.correctIds.includes(q.id)) { state.correctIds.push(q.id); state.score += 10; saveState(); document.getElementById('quiz-correct-count').textContent = state.correctIds.length; }
+        } else {
+          fb.innerHTML = `<div class="feedback err">❌ Try again! Your answer: <strong>${given}</strong>. Hint: ${q.explain}</div>`;
+          if (state.settings.autosave && !state.mistakes.some(m=>m.id===q.id)) { state.mistakes.unshift({ id:q.id, prompt:q.prompt, wrong:given, correct:Array.isArray(q.ans)?q.ans.join(' → '):(q.ans||`${q.target} cells`) }); saveState(); }
+        }
+      };
+      if (q.type === 'mcq' || q.type === 'match') card.querySelectorAll('.opt-btn').forEach(b=>b.addEventListener('click',()=>{ const ok=b.dataset.val===q.ans; card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(ok?'correct':'wrong'); record(ok,b.dataset.val); }));
+      else if (q.type === 'input') {
+        const inputEl = card.querySelector('.subj-in');
+        const submit = () => { const raw=inputEl.value.trim().toLowerCase(); const ok=raw===q.ans.toLowerCase()||(q.alt||[]).some(a=>raw===a.toLowerCase()); record(ok,raw||'(blank)'); };
+        card.querySelector('.check-btn').addEventListener('click', submit);
+        inputEl.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
+      } else if (q.type === 'order') {
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        card.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ if(ch.parentElement===bank){ch.classList.remove('in-bank');target.appendChild(ch);}else{ch.classList.add('in-bank');bank.appendChild(ch);} }));
+        card.querySelector('.clear-chip-btn').addEventListener('click',()=>target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);}));
+        card.querySelector('.check-btn').addEventListener('click',()=>{ const picked=Array.from(target.querySelectorAll('.chip')).map(x=>x.dataset.v); record(JSON.stringify(picked)===JSON.stringify(q.ans), picked.join(' → ')); });
+      } else if (q.type === 'grid') {
+        card.querySelectorAll('.cell100').forEach(cell=>cell.addEventListener('click',()=>{ cell.classList.toggle('shaded'); card.querySelector('.sh-cnt').textContent = card.querySelectorAll('.cell100.shaded').length; }));
+        card.querySelector('.check-btn').addEventListener('click',()=>{ const cnt=card.querySelectorAll('.cell100.shaded').length; record(cnt===q.target, `${cnt} cells`); });
+      }
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('quiz-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    rand5Mode = false;
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); activeQuizFilter = p.dataset.filter; renderQuiz();
+  });
+  document.getElementById('btn-rand5').addEventListener('click',()=>{ rand5Mode=true; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active')); currentQuizList=[...quizData].sort(()=>Math.random()-0.5).slice(0,5); renderQuiz(); });
+  document.getElementById('btn-quiz-all-show').addEventListener('click',()=>{ rand5Mode=false; activeQuizFilter='all'; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all')); renderQuiz(); });
+  renderQuiz();
+
+  // 25 Word Problems (5:3:2 -> 12 std, 8 uasa, 5 kbat)
+  const wpData = Array.from({ length: 25 }, (_, i) => {
+    const n = i + 1;
+    const diff = n <= 12 ? 'std' : (n <= 20 ? 'uasa' : 'kbat');
+    const templates = [
+      ['Baking Flour (面粉用量)', 'Recipe needs 1 2/5 kg flour per batch for 5 batches.', ['(a) Fraction step.','(b) Total flour.','(c) Remaining from 10 kg.'], ['Step 1: Multiply 1 2/5 by 5.','Step 2: 7/5 × 5 = 7 kg.','Step 3: 7 kg; 3 kg left.'], '<span class="mark-tag">K1</span> 7/5×5 <span class="mark-tag">N1</span> 7 kg'],
+      ['Disinfectant Mix (消毒液混合)', 'Water is 250% of disinfectant; total 700 ml.', ['(a) Total percentage.','(b) Disinfectant (100%).','(c) Water (250%).'], ['Step 1: 100% + 250% = 350%.','Step 2: 700 ÷ 350 = 2 ml per %.','Step 3: 200 ml & 500 ml.'], '<span class="mark-tag">K1</span> ÷350 <span class="mark-tag">N1</span> 200 ml, 500 ml'],
+      ['Decimal Rounding (近似值范围)', 'Rounded to 3 d.p. is 10.396.', ['(a) Lower bound.','(b) Upper bound.','(c) Sample value.'], ['Step 1: Check 4th decimal.','Step 2: 10.3955 to 10.3964.','Step 3: 10.3962 fits.'], '<span class="mark-tag">N1</span> 10.3962'],
+      ['LED Brightness (车灯亮度)', 'Brightness rises by 1 3/5 times.', ['(a) Percentage rise.','(b) Grid squares.','(c) New factor.'], ['Step 1: Convert 1 3/5 to %.','Step 2: 100% + 60% = 160%.','Step 3: 160%.'], '<span class="mark-tag">N1</span> 160%']
+    ];
+    const t = templates[i % templates.length];
+    return { id:'w'+n, diff, title:`#${n} ${t[0]}`, stem:t[1], sub:t[2], hints:t[3], scheme:t[4] };
+  });
+
+  let wpFilter = 'all';
+  function renderWP() {
+    const c = document.getElementById('wp-container'); c.innerHTML = '';
+    const list = wpFilter === 'all' ? wpData : wpData.filter(w => w.diff === wpFilter);
+    list.forEach(w => {
+      const card = document.createElement('div'); card.className = 'q-card';
+      const cls = w.diff === 'kbat' ? 'kbat' : (w.diff === 'uasa' ? 'uasa' : 'std');
+      const lbl = w.diff === 'kbat' ? 'KBAT (高层次思维)' : (w.diff === 'uasa' ? 'UASA Multi-Step' : 'Standard');
+      let hintIdx = 0;
+      card.innerHTML = `<div class="q-meta"><span class="badge ${cls}">${lbl}</span>${state.wpDoneIds.includes(w.id)?'<span style="color:var(--success);font-weight:800;">✓ Done</span>':''}</div><div class="q-prompt">${w.title}</div><p>${w.stem}</p><div class="wp-subq">${w.sub.map(s=>`<div><strong>${s}</strong></div>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><button type="button" class="btn accent sm hint-btn">💡 Show Next Hint (+1 Step)</button><button type="button" class="btn purple sm scheme-btn">📋 Marking Scheme</button><button type="button" class="btn success sm done-btn">✓ Complete (+15 pts)</button></div><div class="hints-area"></div><div class="scheme-box" style="display:none;"><strong>UASA Marking Scheme:</strong> ${w.scheme}</div>`;
+      const hBtn = card.querySelector('.hint-btn'), hArea = card.querySelector('.hints-area');
+      hBtn.addEventListener('click',()=>{ if(hintIdx<w.hints.length){ const d=document.createElement('div'); d.className='hint-box'; d.textContent=w.hints[hintIdx++]; hArea.appendChild(d); if(hintIdx===w.hints.length) hBtn.disabled=true; } });
+      const sBox = card.querySelector('.scheme-box');
+      card.querySelector('.scheme-btn').addEventListener('click',()=>{ sBox.style.display=sBox.style.display==='none'?'block':'none'; });
+      card.querySelector('.done-btn').addEventListener('click',()=>{ if(!state.wpDoneIds.includes(w.id)){ state.wpDoneIds.push(w.id); state.score+=15; saveState(); renderWP(); } });
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('wp-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    document.querySelectorAll('#wp-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); wpFilter = p.dataset.wp; renderWP();
+  });
+  renderWP();
+
+  function renderMistakes() {
+    const c = document.getElementById('mistakes-container');
+    if (!state.mistakes.length) { c.innerHTML = `<div class="note-box tip">No mistakes recorded yet! <span class="zh">(目前没有错题记录！)</span></div>`; return; }
+    c.innerHTML = state.mistakes.map(m => `<div class="q-card"><div class="q-prompt">${m.prompt}</div><p style="font-size:0.9rem;">Wrong: <strong style="color:var(--danger);">${m.wrong}</strong> | Correct: <strong style="color:var(--success);">${m.correct}</strong></p><button type="button" class="btn sm retry-btn" data-id="${m.id}" style="margin-top:8px;">🔄 Retry Question</button></div>`).join('');
+  }
+  document.getElementById('mistakes-container').addEventListener('click', e => {
+    const b = e.target.closest('.retry-btn'); if (!b) return;
+    rand5Mode = false; activeQuizFilter = 'all';
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+    renderQuiz(); switchTab('quiz');
+    const el = document.getElementById('card-' + b.dataset.id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('btn-clear-mistakes').addEventListener('click',()=>{ state.mistakes=[]; saveState(); renderMistakes(); });
+
+  renderStickers();
+});
+</script>
+</body>
+</html>

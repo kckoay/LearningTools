@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第八单元：国徽 (Sejarah Tahun 5 • Jata Negara)</title>
+  <style>
+    :root {
+      --bg: #f6f3eb;
+      --surface: #ffffff;
+      --surface-2: #fbf5e4;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --primary: #b45309;
+      --primary-dark: #451a03;
+      --gold: #eab308;
+      --gold-soft: #fef9c3;
+      --crimson: #b91c1c;
+      --crimson-soft: #fee2e2;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #e3d3a8;
+      --shadow: 0 8px 24px rgba(69, 26, 3, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #14110b;
+      --surface: #201a11;
+      --surface-2: #2c2317;
+      --text: #f3f4f6;
+      --muted: #a8a29e;
+      --primary: #fbbf24;
+      --primary-dark: #78350f;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --crimson: #f87171;
+      --crimson-soft: rgba(248, 113, 113, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #443522;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term { color: var(--teal); font-weight: 600; font-style: italic; }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--crimson) 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.15rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; gap: 10px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: var(--primary-dark); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--primary-dark);
+      font-size: calc(1.2rem * var(--font-scale));
+      font-weight: 800;
+    }
+    body.dark .section-title { color: var(--primary); }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+    .panel-box {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .zone-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zone-btn.active { border-color: var(--crimson); background: var(--crimson-soft); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .game-item {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-right: 6px; }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #92400e; }
+    body.dark .badge-diff { color: #fcd34d; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .chip-pool, .chip-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      margin: 8px 0;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--indigo);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 8: The National Coat of Arms (五年级历史 • 第八单元：国徽 / Jata Negara)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Story &amp; Revision App (国徽解码记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">8.1 时空连环画：国徽的三次变身 (Evolution of Jata Negara)</h2>
+        <div class="grid-3">
+          <div class="panel-box">
+            <svg viewBox="0 0 220 72" width="100%" aria-label="1948 国徽">
+              <rect width="220" height="72" rx="8" fill="#fef3c7"/>
+              <polygon points="110,10 132,36 110,62 88,36" fill="#991b1b" stroke="#d4a017" stroke-width="3"/>
+              <text x="110" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">1948</text>
+            </svg>
+            <strong>1948 (马来亚联合邦)</strong>
+            <p style="font-size:0.85rem;margin:4px 0 0;">盾牌两侧双虎护托，上方11角星，格言以英文与爪夷文呈现。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 220 72" width="100%" aria-label="1963 国徽">
+              <rect width="220" height="72" rx="8" fill="#e0e7ff"/>
+              <polygon points="110,10 132,36 110,62 88,36" fill="#1e3a8a" stroke="#facc15" stroke-width="3"/>
+              <text x="110" y="40" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="bold">1963</text>
+            </svg>
+            <strong>1963 (马来西亚成立)</strong>
+            <p style="font-size:0.85rem;margin:4px 0 0;">增至14角星，加入沙巴、砂拉越与新加坡标志，格言改用马来文。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 220 72" width="100%" aria-label="现代国徽">
+              <rect width="220" height="72" rx="8" fill="#dcfce7"/>
+              <polygon points="110,10 132,36 110,62 88,36" fill="#b91c1c" stroke="#eab308" stroke-width="3"/>
+              <text x="110" y="40" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="bold">1965–今</text>
+            </svg>
+            <strong>1965–至今 (现代国徽)</strong>
+            <p style="font-size:0.85rem;margin:4px 0 0;">新加坡槽位改由国花大红花（Bunga Raya）取代，徽饰更精细。</p>
+          </div>
+        </div>
+        <div class="hook-box">
+          演变口诀：“1948 初登场，1963 加新沙砂，1965 换大红花，现代国徽定天下！”
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">8.2 国徽密码破译站 (Interactive Jata Negara Decoder)</h2>
+        <div class="grid-2">
+          <div class="panel-box">
+            <svg viewBox="0 0 360 270" width="100%" aria-label="国徽密码图解">
+              <rect width="360" height="270" rx="12" fill="#fffbeb"/>
+              <!-- Crescent & 14-point star -->
+              <circle cx="180" cy="36" r="20" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+              <text x="180" y="40" text-anchor="middle" font-size="10" font-weight="bold">★ 14角星</text>
+              <!-- Tigers -->
+              <rect x="24" y="92" width="66" height="82" rx="10" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+              <text x="57" y="138" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">虎 (左)</text>
+              <rect x="270" y="92" width="66" height="82" rx="10" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+              <text x="303" y="138" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">虎 (右)</text>
+              <!-- Shield -->
+              <path d="M98,64 H262 V155 Q262,202 180,224 Q98,202 98,155 Z" fill="#fef3c7" stroke="#451a03" stroke-width="4"/>
+              <rect x="112" y="76" width="136" height="28" rx="4" fill="#fde68a"/>
+              <text x="180" y="94" text-anchor="middle" font-size="10" font-weight="bold">5 把马来短剑 (NNMTB)</text>
+              <rect x="112" y="110" width="32" height="72" fill="#ef4444"/><rect x="144" y="110" width="36" height="72" fill="#111827"/>
+              <rect x="180" y="110" width="36" height="72" fill="#facc15"/><rect x="216" y="110" width="32" height="72" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="180" y="150" text-anchor="middle" font-size="9" font-weight="bold" fill="#fef08a">4色条纹</text>
+              <rect x="122" y="186" width="34" height="22" fill="#0f766e"/><text x="139" y="201" text-anchor="middle" fill="#fff" font-size="8">沙巴</text>
+              <rect x="162" y="186" width="36" height="22" fill="#dc2626"/><text x="180" y="201" text-anchor="middle" fill="#fff" font-size="8">大红花</text>
+              <rect x="204" y="186" width="34" height="22" fill="#1d4ed8"/><text x="221" y="201" text-anchor="middle" fill="#fff" font-size="8">砂拉越</text>
+              <!-- Scroll -->
+              <rect x="52" y="232" width="256" height="28" rx="8" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+              <text x="180" y="250" text-anchor="middle" font-size="10" font-weight="bold">BERSEKUTU BERTAMBAH MUTU</text>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-2" id="decoderButtons"></div>
+            <div id="decoderDetail" class="feedback ok" style="margin-top:12px;">点击左侧任一国徽密码区块，查看官方含义。</div>
+            <div class="hook-box">
+              四州颜色绝招口诀：“红黄雪兰莪，黑白是彭亨；黑白黄霹雳，红黑黄森美兰！”
+            </div>
+          </div>
+        </div>
+
+        <h3 style="color:var(--primary);margin:18px 0 8px;">互动小游戏 1：国徽拼图大挑战 (Build-a-Jata Shield Puzzle)</h3>
+        <div class="chip-pool" id="jataPool"></div>
+        <div class="chip-slot" id="jataSlot"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnCheckJata">🧩 核对国徽拼图</button>
+          <button class="btn btn-ghost" id="btnResetJata">重排</button>
+        </div>
+        <div id="jataFeedback" class="feedback" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">8.3 尊重与爱护国徽的礼仪 (Etiquette &amp; Respect)</h2>
+        <div class="grid-2">
+          <div class="panel-box" style="border-color:var(--ok);">
+            <strong style="color:var(--ok);">✓ 应该做 (Do)</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li>在政府建筑物、学校与官方文件上庄重展示。</li>
+              <li>保持国徽清晰完整，心怀自豪。</li>
+            </ul>
+          </div>
+          <div class="panel-box" style="border-color:var(--err);">
+            <strong style="color:var(--err);">✗ 禁止做 (Don't)</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li>擅自篡改设计（<span class="bm-term">mengubah suai</span>）。</li>
+              <li>未经许可用于商业广告或不洁物品。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="color:var(--teal);margin:18px 0 8px;">互动小游戏 2：四州颜色与国徽快问快答</h3>
+        <div id="colorGameContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题盾徽/演变分析（30%）与 5 题高层次思维 KBAT（20%）。请按「+1 提示」逐层揭示。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与国徽徽章贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>自动保存错题 (Auto-save Wrong Answers)</strong></div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空积分、错题本、国徽拼图与贴纸记录。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit8_state_v1";
+
+      const DECODER_ZONES = [
+        { id: "z1", label: "1. 新月与14角星", text: "新月象征伊斯兰教为联邦宗教；14角星象征13州与联邦直辖区团结。" },
+        { id: "z2", label: "2. 两头老虎", text: "象征勇敢与力量（keberanian dan kekuatan），守护国家主权。" },
+        { id: "z3", label: "3. 5把马来短剑", text: "代表前马来属邦：玻璃市、吉打、吉兰丹、登嘉楼、柔佛。" },
+        { id: "z4", label: "4. 4色条纹", text: "代表前马来联邦：雪兰莪（红黄）、彭亨（黑白）、霹雳（黑白黄）、森美兰（红黑黄）。" },
+        { id: "z5", label: "5. 左右与底部州徽", text: "左槟城（槟榔树与槟威大桥）、右马六甲（马六甲树）、底沙巴、大红花、砂拉越。" },
+        { id: "z6", label: "6. 格言卷轴", text: "Bersekutu Bertambah Mutu（团结就是力量），以马来文与爪夷文书写。" }
+      ];
+
+      const JATA_PIECES = [
+        "新月与14角星",
+        "5把马来短剑",
+        "4色条纹",
+        "左右州徽(槟/甲)",
+        "底部(沙/花/砂)",
+        "格言卷轴"
+      ];
+
+      const COLOR_GAMES = [
+        { id: "cg1", clue: "红 + 黄（Merah & Kuning）代表哪一州？", ans: "Selangor（雪兰莪）" },
+        { id: "cg2", clue: "黑 + 白（Hitam & Putih）代表哪一州？", ans: "Pahang（彭亨）" },
+        { id: "cg3", clue: "黑 + 白 + 黄代表哪一州？", ans: "Perak（霹雳）" },
+        { id: "cg4", clue: "红 + 黑 + 黄代表哪一州？", ans: "Negeri Sembilan（森美兰）" }
+      ];
+
+      const COLOR_CHOICES = [
+        "Selangor（雪兰莪）",
+        "Pahang（彭亨）",
+        "Perak（霹雳）",
+        "Negeri Sembilan（森美兰）"
+      ];
+
+      const STICKERS = [
+        { id: "st1", icon: "🛡️", name: "国徽解码王 (Shield Codebreaker)", desc: "探索国徽六大密码区块" },
+        { id: "st2", icon: "🎨", name: "四州颜色通 (4-Color Master)", desc: "完成至少 2 题四州颜色配对" },
+        { id: "st3", icon: "🧩", name: "盾徽拼图大师", desc: "完成国徽拼图挑战" },
+        { id: "st4", icon: "🌺", name: "国花守护者 (Bunga Raya Guardian)", desc: "掌握1965年大红花取代演变" },
+        { id: "st5", icon: "📝", name: "UASA 测验先锋", desc: "作答至少 5 道测验题" },
+        { id: "st6", icon: "💡", name: "探究思维星", desc: "展开历史探究提示" },
+        { id: "st7", icon: "📜", name: "礼仪模范生", desc: "累计积分达 120 分" },
+        { id: "st8", icon: "🇲🇾", name: "团结精神之星 (Bersekutu Unity Star)", desc: "累计积分达 250 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "8.1", label: "8.1 Evolution of Jata Negara" },
+        { id: "8.2", label: "8.2 Meanings of Symbols & Colors" },
+        { id: "8.3", label: "8.3 Motto & State Crests" },
+        { id: "8.4", label: "8.4 Respecting Jata Negara" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "8.1", prompt: "现代国徽中，1965年取代新加坡槽位的是哪一项？", options: ["国花大红花（Bunga Raya）", "11角星", "英文格言", "盾牌外框"], ans: 0, explain: "1965年后由大红花取代。" },
+        { id: "Q02", type: "mcq", sub: "8.1", prompt: "国徽最初诞生于哪一年？", options: ["1948 年", "1963 年", "1965 年", "1970 年"], ans: 0, explain: "马来亚联合邦时期确立雏形。" },
+        { id: "Q03", type: "mcq", sub: "8.2", prompt: "国徽上14角星象征什么？", options: ["13州与联邦直辖区团结", "14座皇宫", "14条河流", "14种语言"], ans: 0, explain: "反映联邦组成。" },
+        { id: "Q04", type: "mcq", sub: "8.2", prompt: "黄色新月（Bulan Sabit）象征什么？", options: ["伊斯兰教为联邦宗教", "航海贸易", "森林保护", "农业丰收"], ans: 0, explain: "依据《联邦宪法》。" },
+        { id: "Q05", type: "mcq", sub: "8.2", prompt: "盾牌两侧两头老虎象征什么？", options: ["勇敢与力量", "和平鸽", "丰收", "商业"], ans: 0, explain: "护托国徽象征捍卫主权。" },
+        { id: "Q06", type: "mcq", sub: "8.2", prompt: "五把马来短剑代表哪一类州属？", options: ["前马来属邦（NNMTB）", "前海峡殖民地", "联邦直辖区", "邻国"], ans: 0, explain: "玻璃市、吉打、吉兰丹、登嘉楼、柔佛。" },
+        { id: "Q07", type: "mcq", sub: "8.2", prompt: "红与黄代表前马来联邦中的哪一州？", options: ["Selangor（雪兰莪）", "Pahang", "Perak", "Negeri Sembilan"], ans: 0, explain: "口诀：红黄雪兰莪。" },
+        { id: "Q08", type: "mcq", sub: "8.2", prompt: "黑与白代表哪一州？", options: ["Pahang（彭亨）", "Selangor", "Perak", "Negeri Sembilan"], ans: 0, explain: "口诀：黑白是彭亨。" },
+        { id: "Q09", type: "mcq", sub: "8.2", prompt: "黑、白、黄代表哪一州？", options: ["Perak（霹雳）", "Negeri Sembilan", "Selangor", "Pahang"], ans: 0, explain: "口诀：黑白黄霹雳。" },
+        { id: "Q10", type: "mcq", sub: "8.2", prompt: "红、黑、黄代表哪一州？", options: ["Negeri Sembilan（森美兰）", "Perak", "Pahang", "Selangor"], ans: 0, explain: "口诀：红黑黄森美兰。" },
+        { id: "Q11", type: "mcq", sub: "8.3", prompt: "盾面左侧的槟榔树与槟威大桥代表？", options: ["Pulau Pinang（槟城）", "Melaka", "Sabah", "Sarawak"], ans: 0, explain: "位于盾牌左侧。" },
+        { id: "Q12", type: "mcq", sub: "8.3", prompt: "盾面右侧的马六甲树代表？", options: ["Melaka（马六甲）", "Pulau Pinang", "Johor", "Kedah"], ans: 0, explain: "位于盾牌右侧。" },
+        { id: "Q13", type: "mcq", sub: "8.3", prompt: "国徽格言“Bersekutu Bertambah Mutu”意为？", options: ["团结就是力量", "勇往直前", "尊重长者", "勤俭持家"], ans: 0, explain: "强调协商与团结。" },
+        { id: "Q14", type: "mcq", sub: "8.3", prompt: "国徽格言以哪两种文字书写？", options: ["马来文与爪夷文", "中文与淡米尔文", "日文与韩文", "拉丁文与俄文"], ans: 0, explain: "展现国家遗产。" },
+        { id: "Q15", type: "mcq", sub: "8.1", prompt: "1963年马来西亚成立时，国徽修改包括？", options: ["加入沙巴、砂拉越与新加坡标志", "移除所有老虎", "取消格言", "改为圆形"], ans: 0, explain: "配合联邦版图扩大。" },
+        { id: "Q16", type: "mcq", sub: "8.4", prompt: "下列哪项属于尊重国徽的行为？", options: ["在官方场合庄重展示并保持整洁", "随意涂鸦修改", "印在垃圾袋上", "当作恶搞迷因"], ans: 0, explain: "国徽是国家尊严象征。" },
+        { id: "Q17", type: "mcq", sub: "8.4", prompt: "在社交媒体篡改国徽可能带来的后果是？", options: ["冒犯国家象征并触犯相关规范", "获得奖学金", "自动免税", "提升网速"], ans: 0, explain: "必须爱护与尊重。" },
+        { id: "Q18", type: "mcq", sub: "8.3", prompt: "盾牌底部位于沙巴与砂拉越州徽之间的是？", options: ["Bunga Raya（大红花）", "稻穗", "帆船", "指南针"], ans: 0, explain: "我国国花。" },
+        { id: "Q19", type: "mcq", sub: "8.4", prompt: "除了政府建筑物，国徽也常见于？", options: ["护照、身份证与官方文件", "游乐场门票", "零食包装", "雨伞内衬"], ans: 0, explain: "象征官方权威。" },
+        { id: "Q20", type: "mcq", sub: "8.2", prompt: "“Bersekutu Bertambah Mutu”卷轴底色为？", options: ["皇室黄（Kuning Diraja）", "纯黑", "深灰", "粉红"], ans: 0, explain: "象征皇室尊荣。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "8.2", prompt: "配对：红与黄对应州属？", options: ["Selangor", "Pahang", "Perak", "Negeri Sembilan"], ans: 0, explain: "雪兰莪。" },
+        { id: "Q22", type: "match", sub: "8.2", prompt: "配对：黑与白对应州属？", options: ["Pahang", "Selangor", "Perak", "Negeri Sembilan"], ans: 0, explain: "彭亨。" },
+        { id: "Q23", type: "match", sub: "8.2", prompt: "配对：黑、白、黄对应州属？", options: ["Perak", "Negeri Sembilan", "Selangor", "Pahang"], ans: 0, explain: "霹雳。" },
+        { id: "Q24", type: "match", sub: "8.2", prompt: "配对：红、黑、黄对应州属？", options: ["Negeri Sembilan", "Perak", "Pahang", "Selangor"], ans: 0, explain: "森美兰。" },
+        { id: "Q25", type: "match", sub: "8.3", prompt: "配对：盾牌左侧代表？", options: ["Pulau Pinang", "Melaka", "Sabah", "Sarawak"], ans: 0, explain: "槟榔树与槟威大桥。" },
+
+        { id: "Q26", type: "dropdown", sub: "8.3", prompt: "归类：Melaka（马六甲）位于盾牌哪一侧？", options: ["右侧（马六甲树）", "左侧", "底部中央", "上方"], ans: 0, explain: "右马六甲。" },
+        { id: "Q27", type: "dropdown", sub: "8.3", prompt: "归类：Bunga Raya 位于盾牌哪一处？", options: ["底部中央（沙巴与砂拉越之间）", "左侧", "右侧", "顶端"], ans: 0, explain: "我国国花。" },
+        { id: "Q28", type: "dropdown", sub: "8.1", prompt: "演变：1948年国徽上方星角数为？", options: ["11 角星", "14 角星", "5 角星", "20 角星"], ans: 0, explain: "1963年增至14角星。" },
+        { id: "Q29", type: "dropdown", sub: "8.4", prompt: "礼仪：未经许可擅自修改国徽称为？", options: ["Mengubah suai（篡改）", "Memelihara", "Menghormati", "Menghargai"], ans: 0, explain: "禁止不当改动。" },
+
+        { id: "Q30", type: "order", sub: "8.1", prompt: "排序题：按国徽演变年份点击词块（1948 → 1963 → 1965–今）。", chips: ["1948 联合邦", "1963 马来西亚", "1965–今 现代"], expectedOrder: ["1948 联合邦", "1963 马来西亚", "1965–今 现代"], explain: "三次重要调整。" },
+        { id: "Q31", type: "order", sub: "8.3", prompt: "排序题：按格言词序点击词块。", chips: ["Bersekutu", "Bertambah", "Mutu"], expectedOrder: ["Bersekutu", "Bertambah", "Mutu"], explain: "团结就是力量。" },
+
+        { id: "Q32", type: "tf", sub: "8.2", prompt: "判断（Betul / Salah）：14角星代表13州与联邦直辖区团结。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q33", type: "tf", sub: "8.2", prompt: "判断（Betul / Salah）：Perak 的代表色是红与黄。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，红与黄是 Selangor；Perak 为黑白黄。" },
+        { id: "Q34", type: "tf", sub: "8.4", prompt: "判断（Betul / Salah）：国徽可用于商业广告以招揽生意。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，必须尊重与合规使用。" },
+        { id: "Q35", type: "tf", sub: "8.3", prompt: "判断（Betul / Salah）：Bersekutu Bertambah Mutu 意为团结就是力量。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 ratio -> 13 Recall, 7 Analysis, 5 KBAT)
+      const STIMULI = [
+        "【国徽演变】1948 → 1963 → 1965 至今，见证国家组成与团结。",
+        "【盾徽密码】14角星、双虎、五短剑与四色条纹各具深意。",
+        "【国家格言】Bersekutu Bertambah Mutu 倡导共识与合作。",
+        "【数位公民】网传篡改国徽图片，班会讨论正确应对方式。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20; // 5 KBAT (20%)
+        const isAnalysis = !isKbat && idx > 13; // 7 Analysis (30%)
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "盾徽/演变分析 (30%)" : "基础回忆与理解 (50%)";
+        const topics = [
+          "国徽演变历程", "14角星与新月", "五短剑与四色条纹", "左右与底部州徽", "格言与尊重礼仪"
+        ];
+        const topic = topics[i % topics.length];
+        return {
+          id: `U8C${String(idx).padStart(2, "0")}`,
+          topic,
+          isKbat,
+          diffLabel,
+          stimulus: STIMULI[i % STIMULI.length],
+          qa: `写出与「${topic}」相关的两项标志或州属名称。`,
+          qb: `说明「${topic}」所代表的含义或历史背景。`,
+          qc: isKbat
+            ? `结合「${topic}」的精神，五年级学生在小组活动或网络上应如何展现团结与尊重？`
+            : `为什么了解「${topic}」能强化我们的国民身份认同？`,
+          hints: [
+            "Step 1（回忆国徽密码/颜色口诀）：核对红黄雪兰莪、黑白彭亨、黑白黄霹雳、红黑黄森美兰。",
+            "Step 2（联系国家象征与团结价值观）：尊重官方标志等于维护国家尊严。",
+            "Step 3（标准答案与得分点）：(a) 标志/州属 2分；(b) 含义 2分；(c) 行动+价值观 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：混淆 Perak（黑白黄）与 Negeri Sembilan（红黑黄），或漏写 14 角星包含联邦直辖区。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        jataDone: false,
+        colorDone: {},
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      let jataSelected = [];
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderCounters();
+      }
+      function addScore(pts) { state.score += pts; saveState(); }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        if (!state.mistakes.some((m) => m.id === item.id)) {
+          state.mistakes.unshift(item);
+          saveState();
+        }
+      }
+      function computeUnlockedStickers() {
+        const u = [];
+        if (state.score >= 10) u.push("st1");
+        if (Object.keys(state.colorDone).length >= 2) u.push("st2");
+        if (state.jataDone) u.push("st3");
+        if (state.quizAnswered["Q01"]) u.push("st4");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st5");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st6");
+        if (state.score >= 120) u.push("st7");
+        if (state.score >= 250) u.push("st8");
+        return u;
+      }
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakes();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function renderDecoder() {
+        const wrap = document.getElementById("decoderButtons");
+        const detail = document.getElementById("decoderDetail");
+        wrap.innerHTML = "";
+        DECODER_ZONES.forEach((z, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "zone-btn" + (idx === 0 ? " active" : "");
+          btn.textContent = z.label;
+          btn.addEventListener("click", () => {
+            wrap.querySelectorAll(".zone-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            detail.textContent = z.text;
+            addScore(2);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderJataBuilder() {
+        const pool = document.getElementById("jataPool");
+        const slot = document.getElementById("jataSlot");
+        pool.innerHTML = ""; slot.innerHTML = "";
+        JATA_PIECES.forEach((p) => {
+          if (!jataSelected.includes(p)) {
+            const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = p;
+            chip.addEventListener("click", () => { jataSelected.push(p); renderJataBuilder(); });
+            pool.appendChild(chip);
+          }
+        });
+        jataSelected.forEach((p, i) => {
+          const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = `${i + 1}. ${p}`;
+          chip.addEventListener("click", () => { jataSelected.splice(i, 1); renderJataBuilder(); });
+          slot.appendChild(chip);
+        });
+      }
+
+      function renderColorGame() {
+        const wrap = document.getElementById("colorGameContainer");
+        wrap.innerHTML = "";
+        COLOR_GAMES.forEach((g) => {
+          const box = document.createElement("div"); box.className = "game-item";
+          const done = state.colorDone[g.id];
+          const sel = document.createElement("select"); sel.className = "btn btn-ghost";
+          sel.innerHTML = `<option value="">-- 选择州属 --</option>` + COLOR_CHOICES.map((c) => `<option value="${c}" ${done === c ? "selected" : ""}>${c}</option>`).join("");
+          const fb = document.createElement("div"); fb.className = "feedback " + (done ? "ok" : ""); fb.style.display = done ? "block" : "none";
+          if (done) fb.textContent = "✓ 配对正确：" + done;
+          sel.addEventListener("change", () => {
+            if (!sel.value) return;
+            if (sel.value === g.ans) {
+              state.colorDone[g.id] = sel.value; fb.className = "feedback ok"; fb.style.display = "block"; fb.textContent = "✓ 正确！+15 积分。"; addScore(15);
+            } else {
+              fb.className = "feedback err"; fb.style.display = "block"; fb.textContent = `✗ 正确答案为 ${g.ans}。`;
+              recordMistake({ id: "CG_" + g.id, source: "4-Color Detective", prompt: g.clue, wrongAnswer: sel.value, correctAnswer: g.ans });
+            }
+            saveState();
+          });
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">${g.clue}</div>`;
+          box.append(sel, fb);
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters"); row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const p = document.createElement("button"); p.className = "pill" + (activeQuizSub === sub.id ? " active" : ""); p.textContent = sub.label;
+          p.addEventListener("click", () => { activeQuizSub = sub.id; random5Ids = null; renderQuizFilters(); renderQuiz(); });
+          row.appendChild(p);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer"); container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        else if (activeQuizSub !== "all") list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${idx + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div"); fb.className = "feedback"; fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.correct ? "ok" : "err"); fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain; }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div"); pool.className = "chip-pool";
+            const slot = document.createElement("div"); slot.className = "chip-slot";
+            const paint = () => {
+              pool.innerHTML = ""; slot.innerHTML = "";
+              q.chips.forEach((ch) => {
+                if (!sel.includes(ch)) {
+                  const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = ch;
+                  chip.addEventListener("click", () => { sel.push(ch); orderSelections[q.id] = sel; paint(); });
+                  pool.appendChild(chip);
+                }
+              });
+              sel.forEach((ch, k) => {
+                const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = `${k + 1}. ${ch}`;
+                chip.addEventListener("click", () => { sel.splice(k, 1); paint(); });
+                slot.appendChild(chip);
+              });
+            };
+            paint();
+            const checkBtn = document.createElement("button"); checkBtn.className = "btn btn-primary"; checkBtn.textContent = "核对顺序";
+            checkBtn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder);
+              state.quizAnswered[q.id] = { correct: ok }; fb.style.display = "block";
+              if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 顺序正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+              else { fb.className = "feedback err"; fb.textContent = "✗ 顺序有误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") }); }
+              saveState(); document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, checkBtn);
+          } else {
+            q.options.forEach((opt, oi) => {
+              const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = oi === q.ans; state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong"); fb.style.display = "block";
+                if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 回答正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+                else { fb.className = "feedback err"; fb.textContent = "✗ 回答错误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] }); }
+                saveState(); document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb); container.appendChild(card);
+        });
+      }
+
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer"); container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.topic}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area"); const schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => { hintsArea.innerHTML = ""; for (let k = 0; k < s; k++) { const h = document.createElement("div"); h.className = "feedback ok"; h.textContent = item.hints[k]; hintsArea.appendChild(h); } };
+          paintHints(step);
+          card.querySelector(".btn-hint").addEventListener("click", () => { const cur = state.inquiryHints[item.id] || 0; if (cur < 3) { state.inquiryHints[item.id] = cur + 1; addScore(5); saveState(); paintHints(cur + 1); } });
+          card.querySelector(".btn-scheme").addEventListener("click", () => { schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none"; });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer"); container.innerHTML = "";
+        if (!state.mistakes.length) { container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>'; return; }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div><div style="font-weight:700;margin:6px 0;">${m.prompt}</div><div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div><div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div><button class="btn btn-primary" style="margin-top:10px;">重做此题 (Retry)</button>`;
+          card.querySelector("button").addEventListener("click", () => { state.mistakes.splice(idx, 1); saveState(); renderMistakes(); document.querySelector('[data-tab="quiz"]').click(); });
+          container.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid"); const unlocked = computeUnlockedStickers(); grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id); const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `<div style="font-size:2.2rem;">${st.icon}</div><div style="font-weight:800;margin-top:6px;">${st.name}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div><div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm"), tDark = document.getElementById("toggleDark"), tAuto = document.getElementById("toggleAutoSave"), sFont = document.getElementById("selectFontSize"), modal = document.getElementById("resetModal");
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm); document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm; tDark.checked = !!state.settings.dark; tAuto.checked = !!state.settings.autoSave; sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState(); quizSessionScore = 0; random5Ids = null; jataSelected = []; saveState(); apply();
+          renderDecoder(); renderJataBuilder(); renderColorGame(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers();
+          document.getElementById("jataFeedback").style.display = "none"; modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs(); renderDecoder(); renderJataBuilder(); renderColorGame(); renderQuizFilters(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers(); initSettings(); updateHeaderCounters();
+        document.getElementById("btnCheckJata").addEventListener("click", () => {
+          const fb = document.getElementById("jataFeedback"); fb.style.display = "block";
+          if (JSON.stringify(jataSelected) === JSON.stringify(JATA_PIECES)) { state.jataDone = true; addScore(25); saveState(); fb.className = "feedback ok"; fb.textContent = "🧩 国徽拼图完成！获得 25 积分。"; }
+          else { fb.className = "feedback err"; fb.textContent = "✗ 拼图顺序尚未完成，请按由上至下、由左至右排列。"; recordMistake({ id: "JATA_PUZ", source: "Jata Puzzle", prompt: "Build-a-Jata", wrongAnswer: jataSelected.join(" → "), correctAnswer: JATA_PIECES.join(" → ") }); }
+        });
+        document.getElementById("btnResetJata").addEventListener("click", () => { jataSelected = []; renderJataBuilder(); document.getElementById("jataFeedback").style.display = "none"; });
+        document.getElementById("btnRandom5").addEventListener("click", () => { const pool = QUIZ_QUESTIONS.map((q) => q.id); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } random5Ids = pool.slice(0, 5); quizSessionScore = 0; renderQuiz(); });
+        document.getElementById("btnClearMistakes").addEventListener("click", () => { state.mistakes = []; saveState(); renderMistakes(); });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Standard 5 Math • Ch 1: Whole Numbers & Operations (五年级数学：整数与基本运算)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fa;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --border: #cbd5e1;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --primary-light: #1e3a8a;
+    --accent: #fbbf24;
+    --accent-light: #451a03;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --purple: #a78bfa;
+    --purple-light: #4c1d95;
+    --border: #475569;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  [data-size="large"] { --font-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.55;
+    padding-bottom: 40px;
+  }
+  .hide-zh .zh { display: none !important; }
+  
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: calc(1.15rem * var(--font-scale)); font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: calc(0.82rem * var(--font-scale)); opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Navigation Tabs */
+  nav.tabs {
+    max-width: 1040px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 105px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+
+  /* Main Container */
+  main { max-width: 1040px; margin: 18px auto; padding: 0 14px; }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Layout */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: calc(1.2rem * var(--font-scale)); color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .card h3 { font-size: calc(1.02rem * var(--font-scale)); margin: 14px 0 6px; color: var(--text); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .note-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .note-box.warn { border-left-color: var(--accent); background: var(--accent-light); }
+  .note-box.tip { border-left-color: var(--success); background: var(--success-light); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 4px; }
+
+  /* Buttons & Pills */
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: calc(0.9rem * var(--font-scale));
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.accent { background: var(--accent); color: #1e293b; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.sm { padding: 6px 12px; font-size: calc(0.82rem * var(--font-scale)); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  .filter-pill {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: calc(0.82rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: calc(0.74rem * var(--font-scale));
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .badge.std { background: var(--primary-light); color: var(--primary-dark); }
+  .badge.uasa { background: var(--accent-light); color: #92400e; }
+  .badge.kbat { background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .badge.std { color: #dbeafe; }
+  [data-theme="dark"] .badge.uasa { color: #fef3c7; }
+  [data-theme="dark"] .badge.kbat { color: #ede9fe; }
+
+  /* Widgets */
+  .widget-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .widget-header h4 { font-size: calc(1rem * var(--font-scale)); color: var(--primary); }
+  input[type="text"], input[type="number"], select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(0.95rem * var(--font-scale));
+    font-weight: 600;
+  }
+  .sieve-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    max-width: 520px;
+    margin: 10px auto;
+  }
+  .sieve-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: calc(0.82rem * var(--font-scale));
+    cursor: pointer;
+    user-select: none;
+  }
+  .sieve-cell.prime { background: #10b981; color: #fff; border-color: #059669; }
+  .sieve-cell.comp { background: var(--surface-alt); color: var(--text-muted); text-decoration: line-through; opacity: 0.55; }
+  .sieve-cell.one { background: var(--accent-light); color: #92400e; }
+
+  /* Quiz UI */
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .q-prompt { font-size: calc(1.02rem * var(--font-scale)); font-weight: 700; margin-bottom: 12px; }
+  .q-svg { margin: 10px 0 14px; text-align: center; overflow-x: auto; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .opt-btn {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: calc(0.92rem * var(--font-scale));
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+  [data-theme="dark"] .opt-btn.correct { color: #d1fae5; }
+  [data-theme="dark"] .opt-btn.wrong { color: #fee2e2; }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: calc(0.9rem * var(--font-scale));
+  }
+  .feedback.ok { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+  [data-theme="dark"] .feedback.ok { color: #d1fae5; }
+  [data-theme="dark"] .feedback.err { color: #fee2e2; }
+
+  /* Chip Ordering */
+  .chip-bank, .chip-target {
+    display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; padding: 10px;
+    border-radius: 10px; background: var(--surface-alt); border: 2px dashed var(--border); margin: 8px 0;
+  }
+  .chip {
+    background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; user-select: none; font-size: calc(0.88rem * var(--font-scale));
+  }
+  .chip.in-bank { background: var(--surface); color: var(--text); border: 1.5px solid var(--primary); }
+
+  /* Word Problem Hints & Scheme */
+  .wp-subq { margin: 10px 0; padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; }
+  .hint-box {
+    margin-top: 10px; padding: 10px 14px; background: var(--accent-light);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: calc(0.9rem * var(--font-scale));
+  }
+  .scheme-box {
+    margin-top: 10px; padding: 12px 14px; background: var(--surface-alt);
+    border: 1.5px solid var(--purple); border-radius: 10px; font-size: calc(0.88rem * var(--font-scale));
+  }
+  .mark-tag { display: inline-block; background: var(--purple); color: #fff; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px; }
+
+  /* Stickers Grid */
+  .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .sticker-card {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    opacity: 0.5;
+    filter: grayscale(100%);
+    transition: all 0.25s;
+  }
+  .sticker-card.unlocked { opacity: 1; filter: none; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+  .sticker-card h4 { margin: 8px 0 4px; font-size: calc(0.95rem * var(--font-scale)); }
+  .sticker-card p { font-size: calc(0.78rem * var(--font-scale)); color: var(--text-muted); }
+
+  /* Settings */
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .toggle { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0; background: var(--border);
+    border-radius: 999px; transition: 0.25s;
+  }
+  .slider:before {
+    content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px;
+    background: #fff; border-radius: 50%; transition: 0.25s;
+  }
+  .toggle input:checked + .slider { background: var(--primary); }
+  .toggle input:checked + .slider:before { transform: translateX(22px); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow); }
+  .modal h3 { margin-bottom: 10px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Standard 5 Mathematics • Chapter 1: Whole Numbers & Operations <span class="zh">(五年级数学 • 第一单元：整数与基本运算)</span></h1>
+      <p>KSSR Semakan • UASA & KBAT Bilingual Mastery App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill" title="Daily Streak">🔥 <span id="hdr-streak">1</span> <span class="zh">连胜天</span></div>
+      <div class="stat-pill" title="Total Score">⭐ <span id="hdr-score">0</span> <span class="zh">积分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="summary">📖 Summary <span class="zh">(总结)</span></button>
+  <button class="tab-btn" data-tab="quiz">📝 Quiz Mode <span class="zh">(测验)</span></button>
+  <button class="tab-btn" data-tab="word">💡 Word Problems <span class="zh">(应用题)</span></button>
+  <button class="tab-btn" data-tab="mistakes">📕 Mistakes <span class="zh">(错题本)</span></button>
+  <button class="tab-btn" data-tab="stickers">🏆 Stickers <span class="zh">(贴纸)</span></button>
+  <button class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">(设置)</span></button>
+</nav>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>1.1 Number Value & Number Patterns <span class="zh">(数值与数列)</span></h2>
+      <div class="grid-2">
+        <div>
+          <h3>Numbers up to 1,000,000 <span class="zh">(1,000,000 以内的数目)</span></h3>
+          <ul class="clean">
+            <li>Read and write numbers in numerals and words, e.g., <strong>761 350</strong> = seven hundred sixty-one thousand three hundred fifty <span class="zh">(七十六万一千三百五十)</span>.</li>
+            <li><strong>Place Value <span class="zh">(数位)</span></strong>: the position name of a digit — Millions <span class="zh">(百万位)</span>, Hundred Thousands <span class="zh">(十万位)</span>, Ten Thousands <span class="zh">(万位)</span>, Thousands <span class="zh">(千位)</span>, Hundreds <span class="zh">(百位)</span>, Tens <span class="zh">(十位)</span>, Ones <span class="zh">(个位)</span>.</li>
+            <li><strong>Digit Value <span class="zh">(数值)</span></strong>: the actual value a digit represents, e.g., in 462 783, digit 6 has place value <em>ten thousands</em> and digit value <strong>60 000</strong>.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Partitioning Numbers <span class="zh">(分析数目)</span></h3>
+          <div class="note-box">
+            <strong>Place Value Partition <span class="zh">(数位分析)</span>:</strong> Keep zeros if writing every place value, e.g.,<br>
+            402 783 = 4 hundred thousands + 0 ten thousands + 2 thousands + 7 hundreds + 8 tens + 3 ones.
+          </div>
+          <div class="note-box tip">
+            <strong>Digit Value Partition <span class="zh">(数值分析)</span>:</strong> You may omit zero digits, e.g.,<br>
+            402 783 = 400 000 + 2 000 + 700 + 80 + 3.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <h3>Comparing, Ordering & Patterns <span class="zh">(比较、排列与数列)</span></h3>
+          <ul class="clean">
+            <li>Compare digit by digit from the highest place value (left to right).</li>
+            <li><strong>Ascending <span class="zh">(顺序)</span></strong>: smallest → largest. <strong>Descending <span class="zh">(逆序)</span></strong>: largest → smallest.</li>
+            <li>Patterns can increase/decrease by 1s, 10s, 100s, 1 000s, 10 000s, 100 000s, or by multiplying/dividing by a constant factor.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Prime Numbers within 100 <span class="zh">(100 以内的质数)</span></h3>
+          <div class="note-box warn">
+            A <strong>Prime Number <span class="zh">(质数)</span></strong> is a whole number greater than 1 that can only be divided exactly by <strong>1 and itself</strong>.<br>
+            • <strong>1 is NOT a prime number</strong> (nor composite).<br>
+            • <strong>2 is the ONLY even prime number</strong>.<br>
+            • All other whole numbers &gt; 1 are <strong>Composite Numbers <span class="zh">(合数)</span></strong>.
+          </div>
+        </div>
+      </div>
+
+      <h3>Estimation & Rounding Off <span class="zh">(估算与近似值)</span></h3>
+      <p>Use a <strong>reference set <span class="zh">(参考组)</span></strong> to estimate quantities with words like <em>about</em> <span class="zh">(大约)</span>, <em>more than</em> <span class="zh">(多于)</span>, or <em>less than</em> <span class="zh">(少于)</span>. For rounding off (up to the nearest hundred thousand): underline the target place digit, look at the digit to its right — if <strong>5 or more</strong>, add 1 to the target digit; if <strong>less than 5</strong>, keep it. Replace all digits to the right with zeros.</p>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>🏠 Interactive Widget 1: Place Value, Partitioning & Rounding Explorer <span class="zh">(数位分析与近似值模拟器)</span></h4>
+          <button class="btn sm secondary" id="pv-random">🎲 Random Number <span class="zh">(随机)</span></button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px;">
+          <label><strong>Number (1–1,000,000):</strong></label>
+          <input type="number" id="pv-input" min="1" max="1000000" value="462783" style="width:150px;">
+          <button class="btn sm" id="pv-mode-place">Place Value <span class="zh">(数位)</span></button>
+          <button class="btn sm secondary" id="pv-mode-digit">Digit Value <span class="zh">(数值)</span></button>
+        </div>
+        <div id="pv-svg-wrap" style="text-align:center; overflow-x:auto;"></div>
+        <div id="pv-partition-out" class="note-box" style="font-weight:600; margin-top:10px;"></div>
+        <div style="margin-top:12px;">
+          <label><strong>Rounding Off Selector <span class="zh">(近似值滑块)</span>:</strong> <span id="round-label">Nearest Ten Thousand (万位近似值)</span></label>
+          <input type="range" id="round-slider" min="1" max="5" value="4" style="width:100%; margin:6px 0;">
+          <div id="round-svg-wrap" style="text-align:center; overflow-x:auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1.2 Basic & Mixed Operations + Unknowns <span class="zh">(基本运算、混合运算与未知数)</span></h2>
+      <div class="grid-2">
+        <div>
+          <h3>Basic Operations <span class="zh">(基本运算)</span></h3>
+          <ul class="clean">
+            <li><strong>Addition <span class="zh">(加法)</span></strong>: sum up to 1,000,000. Always align place values vertically.</li>
+            <li><strong>Subtraction <span class="zh">(减法)</span></strong>: subtract with regrouping <span class="zh">(借位)</span> carefully across zeros.</li>
+            <li><strong>Multiplication <span class="zh">(乘法)</span></strong>: product up to 1,000,000. Quick rule for ×10, ×100, ×1000: shift digits left / append zeros.</li>
+            <li><strong>Division <span class="zh">(除法)</span></strong>: dividend up to 1,000,000, with or without <strong>remainder <span class="zh">(余数)</span></strong>.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Mixed Operations & Unknowns <span class="zh">(混合运算与未知数)</span></h3>
+          <div class="note-box">
+            <strong>Order of Operations (BODMAS / <span class="zh">先乘除，后加减，有括号先算括号</span>):</strong><br>
+            1. <strong>Brackets <span class="zh">(括号)</span></strong> `( )` first<br>
+            2. <strong>Multiplication & Division <span class="zh">(乘除)</span></strong> from left to right<br>
+            3. <strong>Addition & Subtraction <span class="zh">(加减)</span></strong> from left to right
+          </div>
+          <div class="note-box tip">
+            <strong>Finding Unknowns <span class="zh">(寻找未知数)</span> — Inverse Rules <span class="zh">(乘除互逆)</span>:</strong><br>
+            • If <code>a × p = c</code> → <code>p = c ÷ a</code><br>
+            • If <code>p ÷ b = c</code> → <code>p = c × b</code><br>
+            • If <code>a ÷ p = c</code> → <code>p = a ÷ c</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>🧪 Interactive Widget 2: BODMAS Step-by-Step & Prime Sieve Lab <span class="zh">(混合运算与质数探索器)</span></h4>
+          <div style="display:flex; gap:6px;">
+            <button class="btn sm" id="lab-tab-bodmas">BODMAS Lab</button>
+            <button class="btn sm secondary" id="lab-tab-sieve">1–100 Prime Sieve</button>
+          </div>
+        </div>
+        <div id="lab-bodmas-pane">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+            <select id="bodmas-select">
+              <option value="0">3 × (32 400 + 16 750)</option>
+              <option value="1">25 590 - 100 × 50</option>
+              <option value="2">RM3 720 ÷ 4 - RM165</option>
+              <option value="3">(2 090 - 310) ÷ 2</option>
+              <option value="4">250 + 6 × 85</option>
+            </select>
+            <button class="btn sm" id="bodmas-next">Next Step <span class="zh">(下一步)</span></button>
+            <button class="btn sm secondary" id="bodmas-reset">Reset</button>
+          </div>
+          <div id="bodmas-steps" style="background:var(--surface); padding:12px; border-radius:10px; border:1px solid var(--border); font-family:monospace; font-size:calc(1rem * var(--font-scale));"></div>
+        </div>
+        <div id="lab-sieve-pane" style="display:none;">
+          <p style="font-size:calc(0.85rem * var(--font-scale)); text-align:center; margin-bottom:6px;">
+            Click any number to test if it is <strong>Prime <span class="zh">(质数 - green)</span></strong> or <strong>Composite <span class="zh">(合数 - crossed out)</span></strong>! Found: <strong id="prime-count">0</strong> / 25
+            <button class="btn sm secondary" id="sieve-reveal" style="margin-left:8px;">Reveal All 25</button>
+            <button class="btn sm secondary" id="sieve-reset">Clear</button>
+          </p>
+          <div class="sieve-grid" id="sieve-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">Quiz Mode <span class="zh">(测验 — UASA Section A & KSSR Mastery)</span></h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn accent sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+          <button class="btn secondary sm" id="btn-quiz-all-show">Show All</button>
+        </div>
+      </div>
+      <div class="pill-row" id="quiz-filters">
+        <button class="filter-pill active" data-filter="all">All (35)</button>
+        <button class="filter-pill" data-filter="1.1a">1.1a Place Value & Partition</button>
+        <button class="filter-pill" data-filter="1.1b">1.1b Prime, Rounding & Patterns</button>
+        <button class="filter-pill" data-filter="1.2a">1.2a Basic Operations</button>
+        <button class="filter-pill" data-filter="1.2b">1.2b Mixed Operations & Unknowns</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:calc(0.88rem * var(--font-scale)); margin-bottom:12px; color:var(--text-muted);">
+        <span id="quiz-progress">Question 1 of 35</span>
+        <span>Answered correctly: <strong id="quiz-correct-count">0</strong></span>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD PROBLEMS -->
+  <section id="tab-word" class="tab-panel">
+    <div class="card">
+      <h2>Word Problems <span class="zh">(应用题 — UASA Section B & KBAT)</span></h2>
+      <p style="color:var(--text-muted); font-size:calc(0.88rem * var(--font-scale)); margin-bottom:12px;">
+        25 multi-step problems following a <strong>5:3:2 difficulty ratio</strong> (Standard Application : Multi-Step UASA : High-Level KBAT). Use <strong>Show Next Hint (+1 Step)</strong> to learn one step at a time!
+      </p>
+      <div class="pill-row" id="wp-filters">
+        <button class="filter-pill active" data-wp="all">All (25)</button>
+        <button class="filter-pill" data-wp="std">Standard (12)</button>
+        <button class="filter-pill" data-wp="uasa">Multi-Step UASA (8)</button>
+        <button class="filter-pill" data-wp="kbat">KBAT (5)</button>
+      </div>
+      <div id="wp-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES NOTEBOOK -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn danger sm" id="btn-clear-mistakes">🗑 Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks & Achievement Stickers <span class="zh">(连胜与贴纸徽章)</span></h2>
+      <p style="margin-bottom:14px; color:var(--text-muted);">Practice daily and solve questions to unlock all 8 math badges! <span class="zh">(每天练习解锁全部8枚徽章)</span></p>
+      <div class="sticker-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div>
+          <strong>Show Chinese <span class="zh">[中文]</span></strong>
+          <div style="font-size:0.82rem; color:var(--text-muted);">Display bilingual English + Simplified Chinese terms & hints</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Dark Mode <span class="zh">(深色模式)</span></strong>
+          <div style="font-size:0.82rem; color:var(--text-muted);">Easier on the eyes for night study</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="set-dark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Auto-save Wrong Answers to Mistakes Notebook</strong>
+          <div style="font-size:0.82rem; color:var(--text-muted);">Automatically log missed Quiz & Word Problem attempts</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="set-autosave" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Text Size <span class="zh">(字体大小)</span></strong>
+          <div style="font-size:0.82rem; color:var(--text-muted);">Switch between Normal and Large text</div>
+        </div>
+        <select id="set-size">
+          <option value="normal">Normal (标准)</option>
+          <option value="large">Large (大号)</option>
+        </select>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div>
+          <strong style="color:var(--danger);">Reset All Progress <span class="zh">(重置进度)</span></strong>
+          <div style="font-size:0.82rem; color:var(--text-muted);">Clear score, streak, answered questions, stickers & mistakes</div>
+        </div>
+        <button class="btn danger sm" id="btn-reset-open">Reset</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Reset Confirmation Modal -->
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(确定重置所有进度？)</span></h3>
+    <p style="color:var(--text-muted); font-size:0.9rem;">This will erase your total score, daily streak, unlocked stickers, and mistakes notebook. This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn secondary sm" id="btn-reset-cancel">Cancel</button>
+      <button class="btn danger sm" id="btn-reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* =====================================================
+     STATE & LOCALSTORAGE
+     ===================================================== */
+  const STORAGE_KEY = 's5_math_ch1_state_v1';
+  const defaultState = {
+    score: 0,
+    streak: 1,
+    lastVisit: new Date().toISOString().slice(0, 10),
+    correctIds: [],
+    wpDoneIds: [],
+    mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, size: 'normal' }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!saved) return JSON.parse(JSON.stringify(defaultState));
+      return { ...defaultState, ...saved, settings: { ...defaultState.settings, ...(saved.settings || {}) } };
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updateHeader();
+    renderStickers();
+  }
+  function updateStreak() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastVisit !== today) {
+      const prev = new Date(state.lastVisit);
+      const now = new Date(today);
+      const diffDays = Math.round((now - prev) / 86400000);
+      state.streak = diffDays === 1 ? state.streak + 1 : 1;
+      state.lastVisit = today;
+      saveState();
+    }
+  }
+  function updateHeader() {
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-score').textContent = state.score;
+  }
+  function applySettings() {
+    document.body.classList.toggle('hide-zh', !state.settings.zh);
+    document.documentElement.setAttribute('data-theme', state.settings.dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-size', state.settings.size);
+    document.getElementById('set-zh').checked = state.settings.zh;
+    document.getElementById('set-dark').checked = state.settings.dark;
+    document.getElementById('set-autosave').checked = state.settings.autosave;
+    document.getElementById('set-size').value = state.settings.size;
+  }
+  updateStreak();
+  applySettings();
+  updateHeader();
+
+  /* =====================================================
+     TAB NAVIGATION
+     ===================================================== */
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'mistakes') renderMistakes();
+      if (btn.dataset.tab === 'stickers') renderStickers();
+    });
+  });
+
+  /* =====================================================
+     SETTINGS EVENTS
+     ===================================================== */
+  document.getElementById('set-zh').addEventListener('change', e => { state.settings.zh = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-dark').addEventListener('change', e => { state.settings.dark = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-autosave').addEventListener('change', e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById('set-size').addEventListener('change', e => { state.settings.size = e.target.value; applySettings(); saveState(); });
+  document.getElementById('btn-reset-open').addEventListener('click', () => document.getElementById('reset-modal').classList.add('open'));
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(defaultState));
+    saveState(); applySettings(); renderQuiz(); renderWP(); renderMistakes();
+    document.getElementById('reset-modal').classList.remove('open');
+  });
+
+  /* =====================================================
+     SVG HELPERS
+     ===================================================== */
+  function svgPlaceValueHouse(num) {
+    const s = String(num).padStart(7, ' ');
+    const labels = [
+      ['M', '百万'], ['HTh', '十万'], ['TTh', '万'], ['Th', '千'], ['H', '百'], ['T', '十'], ['O', '个']
+    ];
+    const colors = ['#7c3aed','#2563eb','#0891b2','#059669','#d97706','#ea580c','#dc2626'];
+    let cols = '';
+    for (let i = 0; i < 7; i++) {
+      const ch = s[i].trim() || '';
+      const x = 10 + i * 74;
+      cols += `<g>
+        <rect x="${x}" y="38" width="68" height="32" rx="6" fill="${colors[i]}"/>
+        <text x="${x+34}" y="58" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${labels[i][0]}</text>
+        <rect x="${x}" y="72" width="68" height="44" rx="6" fill="var(--surface)" stroke="${colors[i]}" stroke-width="2"/>
+        <text x="${x+34}" y="102" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="800">${ch || '—'}</text>
+        <text x="${x+34}" y="132" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">${labels[i][1]}</text>
+      </g>`;
+    }
+    return `<svg viewBox="0 0 538 144" width="100%" style="max-width:540px;">
+      <polygon points="10,36 269,4 528,36" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/>
+      <text x="269" y="29" text-anchor="middle" fill="var(--primary-dark)" font-size="12" font-weight="800">Place Value House (数位屋)</text>
+      ${cols}
+    </svg>`;
+  }
+
+  function svgNumberLine(low, mid, high, val, rounded) {
+    const pos = Math.max(0, Math.min(1, (val - low) / (high - low)));
+    const vx = 40 + pos * 420;
+    const rx = rounded === low ? 40 : 460;
+    return `<svg viewBox="0 0 500 84" width="100%" style="max-width:500px;">
+      <line x1="40" y1="45" x2="460" y2="45" stroke="var(--border)" stroke-width="4"/>
+      <circle cx="40" cy="45" r="6" fill="${rounded===low?'#10b981':'var(--text-muted)'}"/>
+      <circle cx="250" cy="45" r="4" fill="var(--accent)"/>
+      <circle cx="460" cy="45" r="6" fill="${rounded===high?'#10b981':'var(--text-muted)'}"/>
+      <circle cx="${vx}" cy="45" r="8" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+      <text x="40" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${low.toLocaleString()}</text>
+      <text x="250" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">${mid.toLocaleString()}</text>
+      <text x="460" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${high.toLocaleString()}</text>
+      <text x="${vx}" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#ef4444">${val.toLocaleString()}</text>
+      <rect x="${rx-32}" y="2" width="64" height="16" rx="4" fill="#10b981" opacity="0.18"/>
+    </svg>`;
+  }
+
+  function svgCards(nums) {
+    const boxes = nums.map((n, i) => `<g transform="translate(${10 + i*72}, 8)">
+      <rect width="60" height="44" rx="8" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"/>
+      <text x="30" y="29" text-anchor="middle" font-size="18" font-weight="800" fill="var(--primary)">${n}</text>
+    </g>`).join('');
+    return `<svg viewBox="0 0 ${12 + nums.length*72} 60" width="100%" style="max-width:${12 + nums.length*72}px;">${boxes}</svg>`;
+  }
+
+  function svgBarModel(parts) {
+    const totalW = 420;
+    let x = 20;
+    const sum = parts.reduce((a, b) => a + b.w, 0);
+    const rects = parts.map(p => {
+      const w = (p.w / sum) * totalW;
+      const g = `<g><rect x="${x}" y="20" width="${w}" height="34" fill="${p.c}" stroke="#fff" stroke-width="2" rx="4"/>
+        <text x="${x + w/2}" y="42" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">${p.label}</text></g>`;
+      x += w;
+      return g;
+    }).join('');
+    return `<svg viewBox="0 0 460 66" width="100%" style="max-width:460px;">${rects}</svg>`;
+  }
+
+  /* =====================================================
+     WIDGET 1: PLACE VALUE & ROUNDING EXPLORER
+     ===================================================== */
+  let pvMode = 'place';
+  const pvInput = document.getElementById('pv-input');
+  const roundSlider = document.getElementById('round-slider');
+  const placeNames = [
+    ['millions', '百万位'], ['hundred thousands', '十万位'], ['ten thousands', '万位'],
+    ['thousands', '千位'], ['hundreds', '百位'], ['tens', '十位'], ['ones', '个位']
+  ];
+  function updatePVWidget() {
+    let val = parseInt(pvInput.value, 10);
+    if (isNaN(val) || val < 1) val = 1;
+    if (val > 1000000) val = 1000000;
+    pvInput.value = val;
+    document.getElementById('pv-svg-wrap').innerHTML = svgPlaceValueHouse(val);
+    const digits = String(val).padStart(7, '0').split('').map(Number);
+    const out = document.getElementById('pv-partition-out');
+    if (pvMode === 'place') {
+      const parts = [];
+      for (let i = 0; i < 7; i++) {
+        if (val >= Math.pow(10, 6 - i) || i === 6) {
+          parts.push(`${digits[i]} ${placeNames[i][0]} <span class="zh">(${placeNames[i][1]})</span>`);
+        }
+      }
+      out.innerHTML = `${val.toLocaleString()} = ` + parts.join(' + ');
+    } else {
+      const parts = [];
+      for (let i = 0; i < 7; i++) {
+        const dv = digits[i] * Math.pow(10, 6 - i);
+        if (dv > 0) parts.push(dv.toLocaleString());
+      }
+      out.innerHTML = `${val.toLocaleString()} = ` + parts.join(' + ');
+    }
+    const power = parseInt(roundSlider.value, 10); // 1=10, 2=100, 3=1000, 4=10000, 5=100000
+    const unit = Math.pow(10, power);
+    const names = {
+      1: ['Nearest Ten', '十位近似值'], 2: ['Nearest Hundred', '百位近似值'],
+      3: ['Nearest Thousand', '千位近似值'], 4: ['Nearest Ten Thousand', '万位近似值'],
+      5: ['Nearest Hundred Thousand', '十万位近似值']
+    };
+    const low = Math.floor(val / unit) * unit;
+    const mid = low + unit / 2;
+    const high = low + unit;
+    const rounded = Math.round(val / unit) * unit;
+    document.getElementById('round-label').innerHTML = `${names[power][0]} <span class="zh">(${names[power][1]})</span> → <strong>${rounded.toLocaleString()}</strong>`;
+    document.getElementById('round-svg-wrap').innerHTML = svgNumberLine(low, mid, high, val, rounded);
+  }
+  pvInput.addEventListener('input', updatePVWidget);
+  roundSlider.addEventListener('input', updatePVWidget);
+  document.getElementById('pv-random').addEventListener('click', () => {
+    pvInput.value = Math.floor(Math.random() * 900000) + 100000;
+    updatePVWidget();
+  });
+  document.getElementById('pv-mode-place').addEventListener('click', (e) => {
+    pvMode = 'place';
+    e.target.className = 'btn sm';
+    document.getElementById('pv-mode-digit').className = 'btn sm secondary';
+    updatePVWidget();
+  });
+  document.getElementById('pv-mode-digit').addEventListener('click', (e) => {
+    pvMode = 'digit';
+    e.target.className = 'btn sm';
+    document.getElementById('pv-mode-place').className = 'btn sm secondary';
+    updatePVWidget();
+  });
+  updatePVWidget();
+
+  /* =====================================================
+     WIDGET 2: BODMAS LAB & PRIME SIEVE
+     ===================================================== */
+  const bodmasData = [
+    ['3 × (32 400 + 16 750)', 'Step 1 (Brackets): 32 400 + 16 750 = 49 150', 'Step 2 (Multiply): 3 × 49 150 = 147 450'],
+    ['25 590 - 100 × 50', 'Step 1 (Multiply first): 100 × 50 = 5 000', 'Step 2 (Subtract): 25 590 - 5 000 = 20 590'],
+    ['RM3 720 ÷ 4 - RM165', 'Step 1 (Divide first): RM3 720 ÷ 4 = RM930', 'Step 2 (Subtract): RM930 - RM165 = RM765'],
+    ['(2 090 - 310) ÷ 2', 'Step 1 (Brackets): 2 090 - 310 = 1 780', 'Step 2 (Divide): 1 780 ÷ 2 = 890'],
+    ['250 + 6 × 85', 'Step 1 (Multiply first): 6 × 85 = 510', 'Step 2 (Add): 250 + 510 = 760']
+  ];
+  let bodmasStep = 0;
+  function renderBodmas() {
+    const idx = parseInt(document.getElementById('bodmas-select').value, 10);
+    const steps = bodmasData[idx];
+    document.getElementById('bodmas-steps').innerHTML = steps.slice(0, bodmasStep + 1)
+      .map((s, i) => `<div style="padding:4px 0; ${i===bodmasStep?'color:var(--primary);font-weight:800;':''}">${s}</div>`).join('');
+  }
+  document.getElementById('bodmas-select').addEventListener('change', () => { bodmasStep = 0; renderBodmas(); });
+  document.getElementById('bodmas-next').addEventListener('click', () => {
+    const idx = parseInt(document.getElementById('bodmas-select').value, 10);
+    if (bodmasStep < bodmasData[idx].length - 1) bodmasStep++;
+    renderBodmas();
+  });
+  document.getElementById('bodmas-reset').addEventListener('click', () => { bodmasStep = 0; renderBodmas(); });
+  renderBodmas();
+
+  function isPrime(n) {
+    if (n < 2) return false;
+    for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+    return true;
+  }
+  const sieveGrid = document.getElementById('sieve-grid');
+  let foundPrimes = new Set();
+  for (let i = 1; i <= 100; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'sieve-cell' + (i === 1 ? ' one' : '');
+    cell.textContent = i;
+    cell.dataset.num = i;
+    cell.addEventListener('click', () => {
+      if (i === 1) return;
+      if (isPrime(i)) {
+        cell.classList.add('prime');
+        foundPrimes.add(i);
+      } else {
+        cell.classList.add('comp');
+      }
+      document.getElementById('prime-count').textContent = foundPrimes.size;
+    });
+    sieveGrid.appendChild(cell);
+  }
+  document.getElementById('sieve-reveal').addEventListener('click', () => {
+    document.querySelectorAll('.sieve-cell').forEach(c => {
+      const n = parseInt(c.dataset.num, 10);
+      if (n === 1) return;
+      if (isPrime(n)) { c.classList.add('prime'); foundPrimes.add(n); }
+      else c.classList.add('comp');
+    });
+    document.getElementById('prime-count').textContent = foundPrimes.size;
+  });
+  document.getElementById('sieve-reset').addEventListener('click', () => {
+    foundPrimes.clear();
+    document.querySelectorAll('.sieve-cell').forEach(c => c.classList.remove('prime', 'comp'));
+    document.getElementById('prime-count').textContent = 0;
+  });
+  document.getElementById('lab-tab-bodmas').addEventListener('click', (e) => {
+    e.target.className = 'btn sm';
+    document.getElementById('lab-tab-sieve').className = 'btn sm secondary';
+    document.getElementById('lab-bodmas-pane').style.display = 'block';
+    document.getElementById('lab-sieve-pane').style.display = 'none';
+  });
+  document.getElementById('lab-tab-sieve').addEventListener('click', (e) => {
+    e.target.className = 'btn sm';
+    document.getElementById('lab-tab-bodmas').className = 'btn sm secondary';
+    document.getElementById('lab-bodmas-pane').style.display = 'none';
+    document.getElementById('lab-sieve-pane').style.display = 'block';
+  });
+
+  /* =====================================================
+     QUIZ DATA (35 QUESTIONS: 20 MCQ + 15 SUBJECTIVE)
+     ===================================================== */
+  const quizData = [
+    // 20 MCQs
+    { id:'q1', cat:'1.1a', type:'mcq', prompt:'Write "seven hundred sixty-one thousand three hundred fifty" (七十六万一千三百五十) in numerals.', opts:['761 350','716 350','760 350','761 035'], ans:'761 350', explain:'700 000 + 61 000 + 350 = 761 350.' },
+    { id:'q2', cat:'1.1a', type:'mcq', prompt:'What is the place value (数位) of digit 6 in 462 783?', svg:svgPlaceValueHouse(462783), opts:['Ten thousands (万位)','Hundred thousands (十万位)','Thousands (千位)','Hundreds (百位)'], ans:'Ten thousands (万位)', explain:'Counting from right: ones(3), tens(8), hundreds(7), thousands(2), ten thousands(6).' },
+    { id:'q3', cat:'1.1a', type:'mcq', prompt:'What is the digit value (数值) of digit 9 in 594 128?', opts:['90 000','9 000','900 000','900'], ans:'90 000', explain:'9 is in the ten thousands place, so its digit value is 90 000.' },
+    { id:'q4', cat:'1.1a', type:'mcq', prompt:'Which digit-value partition matches 805 420?', opts:['800 000 + 5 000 + 400 + 20','800 000 + 50 000 + 400 + 20','80 000 + 5 000 + 400 + 20','800 000 + 5 000 + 420'], ans:'800 000 + 5 000 + 400 + 20', explain:'8 in HTh, 5 in Th, 4 in H, 2 in T.' },
+    { id:'q5', cat:'1.1a', type:'mcq', prompt:'Using the digit cards below, what is the SMALLEST 5-digit number that can be formed?', svg:svgCards([1,2,3,5,7,0]), opts:['10 235','12 357','01 235','10 253'], ans:'10 235', explain:'Cannot start with 0. Put 1 first, then 0, then 2, 3, 5.' },
+    { id:'q6', cat:'1.1a', type:'mcq', prompt:'Which number is the largest?', opts:['642 910','642 190','624 999','641 999'], ans:'642 910', explain:'Compare HTh (6), TTh (4), Th (2), then H (9 > 1).' },
+    { id:'q7', cat:'1.1b', type:'mcq', prompt:'Which of the following is a prime number (质数)?', opts:['29','21','33','39'], ans:'29', explain:'29 is only divisible by 1 and 29. (21=3×7, 33=3×11, 39=3×13).' },
+    { id:'q8', cat:'1.1b', type:'mcq', prompt:'Round off RM462 783 to the nearest hundred thousand (十万位近似值).', opts:['RM500 000','RM460 000','RM400 000','RM463 000'], ans:'RM500 000', explain:'Look at the ten thousands digit (6 ≥ 5), so round up 4 → 5.' },
+    { id:'q9', cat:'1.1b', type:'mcq', prompt:'Round off 761 350 to the nearest ten thousand (万位近似值).', opts:['760 000','770 000','800 000','761 000'], ans:'760 000', explain:'Look at the thousands digit (1 < 5), so keep 6.' },
+    { id:'q10', cat:'1.1b', type:'mcq', prompt:'Which number becomes 280 000 when rounded off to the nearest ten thousand?', opts:['276 400','274 999','285 000','290 000'], ans:'276 400', explain:'Range for 280 000 is 275 000 to 284 999.' },
+    { id:'q11', cat:'1.1b', type:'mcq', prompt:'What is the next number in the pattern: 120 000, 125 000, 130 000, ___?', opts:['135 000','140 000','131 000','150 000'], ans:'135 000', explain:'Increasing by 5 000 each step.' },
+    { id:'q12', cat:'1.1b', type:'mcq', prompt:'Which statement about prime numbers is TRUE?', opts:['2 is the only even prime number','1 is a prime number','All odd numbers are prime','There are 20 primes under 100'], ans:'2 is the only even prime number', explain:'1 is neither prime nor composite; there are 25 primes under 100.' },
+    { id:'q13', cat:'1.2a', type:'mcq', prompt:'Calculate: 245 380 + 184 620 =', opts:['430 000','429 000','420 000','439 900'], ans:'430 000', explain:'245 380 + 184 620 = 430 000.' },
+    { id:'q14', cat:'1.2a', type:'mcq', prompt:'Calculate: 500 000 - 128 450 =', opts:['371 550','381 550','372 550','371 650'], ans:'371 550', explain:'500 000 - 128 450 = 371 550.' },
+    { id:'q15', cat:'1.2a', type:'mcq', prompt:'Calculate: 1 250 × 100 =', opts:['125 000','12 500','1 250 000','12 050'], ans:'125 000', explain:'Append two zeros when multiplying by 100.' },
+    { id:'q16', cat:'1.2a', type:'mcq', prompt:'Calculate: 110 000 ÷ 10 =', opts:['11 000','1 100','110 000','110'], ans:'11 000', explain:'Remove one zero when dividing by 10.' },
+    { id:'q17', cat:'1.2b', type:'mcq', prompt:'Solve: 250 + 6 × 85 =', opts:['760','21 760','750','860'], ans:'760', explain:'Multiply first: 6 × 85 = 510; then 250 + 510 = 760.' },
+    { id:'q18', cat:'1.2b', type:'mcq', prompt:'Solve: 25 590 - 100 × 50 =', opts:['20 590','1 274 500','25 090','20 090'], ans:'20 590', explain:'100 × 50 = 5 000; 25 590 - 5 000 = 20 590.' },
+    { id:'q19', cat:'1.2b', type:'mcq', prompt:'Solve: 3 × (RM32 400 + RM16 750) =', opts:['RM147 450','RM113 950','RM49 150','RM147 350'], ans:'RM147 450', explain:'Brackets first: 49 150 × 3 = 147 450.' },
+    { id:'q20', cat:'1.2b', type:'mcq', prompt:'Find the value of k: k × 12 = 1 440', opts:['120','144','12','102'], ans:'120', explain:'k = 1 440 ÷ 12 = 120.' },
+
+    // 15 UASA Section A Short Subjective Questions
+    { id:'q21', cat:'1.1a', type:'input', prompt:'[UASA Sec A] Write the digit value (数值) of digit 4 in 462 783. (Numbers only)', ans:'400000', explain:'4 is in the hundred thousands place = 400 000.' },
+    { id:'q22', cat:'1.1b', type:'input', prompt:'[UASA Sec A] Round off 462 783 to the nearest thousand (千位近似值).', ans:'463000', explain:'7 ≥ 5, so 462 000 rounds up to 463 000.' },
+    { id:'q23', cat:'1.1b', type:'input', prompt:'[UASA Sec A] How many prime numbers (质数) are there between 62 and 90?', ans:'6', explain:'They are 67, 71, 73, 79, 83, 89 (6 primes).' },
+    { id:'q24', cat:'1.2a', type:'input', prompt:'[UASA Sec A] Calculate: 426 634 - 328 208 - 13 386 =', ans:'85040', explain:'426 634 - 328 208 = 98 426; 98 426 - 13 386 = 85 040.' },
+    { id:'q25', cat:'1.2a', type:'input', prompt:'[UASA Sec A] Calculate: 20 030 × 15 =', ans:'300450', explain:'20 030 × (12 + 3) = 300 450.' },
+    { id:'q26', cat:'1.2a', type:'input', prompt:'[UASA Sec A] Calculate: 3 720 ÷ 4 =', ans:'930', explain:'3 720 ÷ 4 = 930.' },
+    { id:'q27', cat:'1.2b', type:'input', prompt:'[UASA Sec A] Calculate: 4 × 1 730 + 6 545 =', ans:'13465', explain:'4 × 1 730 = 6 920; 6 920 + 6 545 = 13 465.' },
+    { id:'q28', cat:'1.2b', type:'input', prompt:'[UASA Sec A] Calculate: (2 090 - 310) ÷ 2 =', ans:'890', explain:'1 780 ÷ 2 = 890.' },
+    { id:'q29', cat:'1.2b', type:'input', prompt:'[UASA Sec A] Find k: 824 921 ÷ (7 + 6) = k', ans:'63455.46', alt:['63455','63455R6','63455 r 6'], explain:'824 921 ÷ 13 = 63 455 remainder 6 (accept 63455 or 63455R6).' },
+    { id:'q30', cat:'1.2b', type:'input', prompt:'[UASA Sec A] Find p: p ÷ 8 = 125', ans:'1000', explain:'p = 125 × 8 = 1 000.' },
+    { id:'q31', cat:'1.1a', type:'order', prompt:'[UASA Sec A] Tap the numbers to arrange them in ASCENDING order (顺序: smallest → largest).', items:['345 100','354 010','345 010','350 410'], ans:['345 010','345 100','350 410','354 010'], explain:'345 010 < 345 100 < 350 410 < 354 010.' },
+    { id:'q32', cat:'1.1a', type:'order', prompt:'[UASA Sec A] Tap the numbers to arrange them in DESCENDING order (逆序: largest → smallest).', items:['801 200','810 020','800 999','810 200'], ans:['810 200','810 020','801 200','800 999'], explain:'810 200 > 810 020 > 801 200 > 800 999.' },
+    { id:'q33', cat:'1.2b', type:'order', prompt:'[UASA Sec A] Arrange the BODMAS steps in the CORRECT order to solve 3 × (10 + 5) - 4.', items:['Subtract 4','Add 10 + 5 inside brackets','Multiply by 3'], ans:['Add 10 + 5 inside brackets','Multiply by 3','Subtract 4'], explain:'Brackets first → Multiplication → Subtraction.' },
+    { id:'q34', cat:'1.1b', type:'multi_prime', prompt:'[UASA Sec A] Select ALL prime numbers (质数) from the set below:', pool:[11,15,17,21,23,27], ans:[11,17,23], explain:'11, 17, and 23 are prime. 15=3×5, 21=3×7, 27=3×9.' },
+    { id:'q35', cat:'1.1b', type:'multi_prime', prompt:'[UASA Sec A] Select ALL prime numbers (质数) from the set below:', pool:[2,9,13,25,31,35], ans:[2,13,31], explain:'2 is the only even prime. 13 and 31 are prime.' }
+  ];
+
+  let activeQuizFilter = 'all';
+  let rand5Mode = false;
+  let currentQuizList = [...quizData];
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+    if (!rand5Mode) {
+      currentQuizList = activeQuizFilter === 'all' ? quizData : quizData.filter(q => q.cat === activeQuizFilter);
+    }
+    document.getElementById('quiz-progress').textContent = `Showing ${currentQuizList.length} of ${quizData.length} questions`;
+    document.getElementById('quiz-correct-count').textContent = state.correctIds.length;
+
+    currentQuizList.forEach((q, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = 'card-' + q.id;
+      const done = state.correctIds.includes(q.id);
+      let html = `<div class="q-meta">
+        <span class="badge std">${q.cat} • Q${idx+1}</span>
+        ${done ? '<span style="color:var(--success);font-weight:800;">✓ Mastered</span>' : ''}
+      </div>
+      <div class="q-prompt">${q.prompt}</div>`;
+      if (q.svg) html += `<div class="q-svg">${q.svg}</div>`;
+
+      if (q.type === 'mcq') {
+        html += `<div class="options-grid">` +
+          q.opts.map(o => `<button class="opt-btn" data-val="${o}">${o}</button>`).join('') +
+        `</div>`;
+      } else if (q.type === 'input') {
+        html += `<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" class="subj-in" placeholder="Type your answer..." style="min-width:180px;">
+          <button class="btn sm check-btn">Check <span class="zh">(检查)</span></button>
+        </div>`;
+      } else if (q.type === 'order') {
+        html += `<div style="font-size:0.82rem;color:var(--text-muted);">Tap chips in order into the box below:</div>
+          <div class="chip-bank">${q.items.map(it => `<span class="chip in-bank" data-v="${it}">${it}</span>`).join('')}</div>
+          <div class="chip-target"></div>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button class="btn sm check-btn">Check Order</button>
+            <button class="btn sm secondary clear-chip-btn">Clear</button>
+          </div>`;
+      } else if (q.type === 'multi_prime') {
+        html += `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          ${q.pool.map(n => `<button class="opt-btn prime-pick" data-n="${n}" style="padding:8px 16px;">${n}</button>`).join('')}
+        </div>
+        <button class="btn sm check-btn">Check Selection</button>`;
+      }
+      html += `<div class="fb-slot"></div>`;
+      card.innerHTML = html;
+
+      // Wire events
+      const fb = card.querySelector('.fb-slot');
+      const recordResult = (ok, given) => {
+        if (ok) {
+          fb.innerHTML = `<div class="feedback ok">🎉 Correct! ${q.explain}</div>`;
+          if (!state.correctIds.includes(q.id)) {
+            state.correctIds.push(q.id);
+            state.score += 10;
+            saveState();
+            document.getElementById('quiz-correct-count').textContent = state.correctIds.length;
+          }
+        } else {
+          fb.innerHTML = `<div class="feedback err">❌ Not quite. Your answer: <strong>${given}</strong>. Hint: ${q.explain}</div>`;
+          if (state.settings.autosave) addMistake(q.id, q.prompt, given, Array.isArray(q.ans) ? q.ans.join(', ') : q.ans, 'quiz');
+        }
+      };
+
+      if (q.type === 'mcq') {
+        card.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ok = btn.dataset.val === q.ans;
+            card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct','wrong'));
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            recordResult(ok, btn.dataset.val);
+          });
+        });
+      } else if (q.type === 'input') {
+        card.querySelector('.check-btn').addEventListener('click', () => {
+          const raw = card.querySelector('.subj-in').value.replace(/[\s,RM]/gi, '');
+          const cleanAns = q.ans.replace(/[\s,RM]/gi, '');
+          const alts = (q.alt || []).map(a => a.replace(/[\s,RM]/gi, '').toLowerCase());
+          const ok = raw.toLowerCase() === cleanAns.toLowerCase() || alts.includes(raw.toLowerCase());
+          recordResult(ok, card.querySelector('.subj-in').value || '(blank)');
+        });
+      } else if (q.type === 'order') {
+        const bank = card.querySelector('.chip-bank');
+        const target = card.querySelector('.chip-target');
+        card.querySelectorAll('.chip').forEach(ch => {
+          ch.addEventListener('click', () => {
+            if (ch.parentElement === bank) { ch.classList.remove('in-bank'); target.appendChild(ch); }
+            else { ch.classList.add('in-bank'); bank.appendChild(ch); }
+          });
+        });
+        card.querySelector('.clear-chip-btn').addEventListener('click', () => {
+          target.querySelectorAll('.chip').forEach(ch => { ch.classList.add('in-bank'); bank.appendChild(ch); });
+        });
+        card.querySelector('.check-btn').addEventListener('click', () => {
+          const picked = Array.from(target.querySelectorAll('.chip')).map(c => c.dataset.v);
+          const ok = JSON.stringify(picked) === JSON.stringify(q.ans);
+          recordResult(ok, picked.join(' → ') || '(empty)');
+        });
+      } else if (q.type === 'multi_prime') {
+        card.querySelectorAll('.prime-pick').forEach(b => b.addEventListener('click', () => b.classList.toggle('selected')));
+        card.querySelector('.check-btn').addEventListener('click', () => {
+          const picked = Array.from(card.querySelectorAll('.prime-pick.selected')).map(b => Number(b.dataset.n)).sort((a,b)=>a-b);
+          const ansSorted = [...q.ans].sort((a,b)=>a-b);
+          const ok = JSON.stringify(picked) === JSON.stringify(ansSorted);
+          recordResult(ok, picked.join(', ') || '(none)');
+        });
+      }
+      container.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll('#quiz-filters .filter-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      rand5Mode = false;
+      document.querySelectorAll('#quiz-filters .filter-pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      activeQuizFilter = p.dataset.filter;
+      renderQuiz();
+    });
+  });
+  document.getElementById('btn-rand5').addEventListener('click', () => {
+    rand5Mode = true;
+    const shuffled = [...quizData].sort(() => Math.random() - 0.5);
+    currentQuizList = shuffled.slice(0, 5);
+    renderQuiz();
+  });
+  document.getElementById('btn-quiz-all-show').addEventListener('click', () => {
+    rand5Mode = false; activeQuizFilter = 'all'; renderQuiz();
+  });
+  renderQuiz();
+
+  /* =====================================================
+     WORD PROBLEMS DATA (25 MULTI-STEP: 12 STD, 8 UASA, 5 KBAT)
+     ===================================================== */
+  const wpData = [
+    { id:'w1', diff:'std', title:'Biscuit Factory Feedback Gift (饼干厂回馈活动)',
+      stem:'A biscuit factory prepares 20 030 boxes of sandwich biscuits. Each box has 12 packs plus 3 free gift packs.',
+      sub:['(a) How many packs are in 1 box?','(b) Calculate the total number of biscuit packs needed.'],
+      hints:['Step 1 (Keywords): "12 packs plus 3 free" → Add first, then multiply by 20 030 boxes.','Step 2 (Working): 20 030 × (12 + 3) = 20 030 × 15','Step 3 (Answer): (a) 15 packs; (b) 300 450 packs.'],
+      scheme:'<span class="mark-tag">K1</span> 20 030 × (12 + 3) <br><span class="mark-tag">N1</span> 300 450 packs' },
+    { id:'w2', diff:'std', title:'Pomegranate Orchard Export (果农出口石榴)',
+      stem:'A farmer harvests 110 000 pomegranates every week. Workers pack 10 pomegranates into each box. He needs to export 12 000 boxes.',
+      sub:['(a) How many boxes can be packed in one week?','(b) Is 1 week\'s harvest enough? Prove it.'],
+      hints:['Step 1 (Keywords): "pack 10 into each box" → Division.','Step 2 (Working): 110 000 ÷ 10 = 11 000 boxes. Compare 11 000 vs 12 000.','Step 3 (Answer): 11 000 < 12 000, so NOT enough (short of 1 000 boxes).'],
+      scheme:'<span class="mark-tag">K1</span> 110 000 ÷ 10 <br><span class="mark-tag">N1</span> 11 000 boxes <br><span class="mark-tag">P1</span> Not enough (11 000 < 12 000)' },
+    { id:'w3', diff:'std', title:'Picture Books Donation (绘本捐赠)',
+      stem:'A library has 25 590 picture books. They send away 100 boxes with 50 books in each box.',
+      sub:['(a) How many books are sent away?','(b) How many books remain in the library?'],
+      hints:['Step 1 (Keywords): "send away" → Subtract after finding total sent (multiply).','Step 2 (Working): 25 590 - (100 × 50) = 25 590 - 5 000','Step 3 (Answer): 20 590 books remain.'],
+      scheme:'<span class="mark-tag">K1</span> 100 × 50 = 5 000 <br><span class="mark-tag">K1</span> 25 590 - 5 000 <br><span class="mark-tag">N1</span> 20 590' },
+    { id:'w4', diff:'std', title:'School Building Fund (建校基金筹款)',
+      stem:'By December, a school raised RM462 783 for its building fund.',
+      sub:['(a) Round off the fund to the nearest ten thousand.','(b) Round off the fund to the nearest hundred thousand.'],
+      hints:['Step 1 (Keywords): Look at the digit to the right of the target place value.','Step 2 (Working): For ten thousands (6), right digit is 2 (<5). For hundred thousands (4), right digit is 6 (≥5).','Step 3 (Answer): (a) RM460 000; (b) RM500 000.'],
+      scheme:'<span class="mark-tag">N1</span> RM460 000 <br><span class="mark-tag">N1</span> RM500 000' },
+    { id:'w5', diff:'std', title:'SEGAK Fitness Test Participants (国家体能标准测试)',
+      stem:'426 634 Year 6 students joined the test: 328 208 from SK and 13 386 from SJK(T). The rest are from SJK(C).',
+      sub:['(a) Calculate the number of SJK(C) students.','(b) If 11 685 more students from private schools joined, find the new total.'],
+      hints:['Step 1: Subtract SK and SJK(T) from total to get SJK(C).','Step 2: 426 634 - 328 208 - 13 386 = 85 040. Then 426 634 + 11 685.','Step 3: (a) 85 040 students; (b) 438 319 students.'],
+      scheme:'<span class="mark-tag">K1</span> 426 634 - 328 208 - 13 386 <br><span class="mark-tag">N1</span> 85 040 <br><span class="mark-tag">N1</span> 438 319' },
+    { id:'w6', diff:'std', title:'Community Clean-Up (义务清洁工作)',
+      stem:'In Taman Indah, there are 325 volunteer groups. Each group has 30 men and 25 women.',
+      sub:['(a) How many people are in 1 group?','(b) Find the total number of volunteers.'],
+      hints:['Step 1: Add men and women in one group first.','Step 2: 325 × (30 + 25) = 325 × 55.','Step 3: 17 875 volunteers.'],
+      scheme:'<span class="mark-tag">K1</span> 325 × (30 + 25) <br><span class="mark-tag">N1</span> 17 875' },
+    { id:'w7', diff:'std', title:'Savings Comparison (储蓄比较)',
+      stem:'Three friends saved RM3 720 equally among 4 equal shares, and Kumar saved RM165 less than one share.',
+      sub:['(a) Find the value of one share.','(b) Calculate Kumar\'s savings.'],
+      hints:['Step 1: Divide first, then subtract RM165.','Step 2: RM3 720 ÷ 4 - RM165 = RM930 - RM165.','Step 3: Kumar saved RM765.'],
+      scheme:'<span class="mark-tag">K1</span> RM3 720 ÷ 4 = RM930 <br><span class="mark-tag">N1</span> RM765' },
+    { id:'w8', diff:'std', title:'Durian Export Crates (榴莲装筐)',
+      stem:'An orchard collects 48 600 durians. Every 12 durians are packed into 1 crate.',
+      sub:['(a) How many crates are needed?','(b) If each crate is sold for RM150, what is the total sales?'],
+      hints:['Step 1: Divide 48 600 by 12 to find crates.','Step 2: 48 600 ÷ 12 = 4 050 crates. Multiply 4 050 × 150.','Step 3: (a) 4 050 crates; (b) RM607 500.'],
+      scheme:'<span class="mark-tag">K1</span> 48 600 ÷ 12 = 4 050 <br><span class="mark-tag">N1</span> RM607 500' },
+    { id:'w9', diff:'std', title:'School Bookshop Stock (学校书店存货)',
+      stem:'A bookshop ordered 15 400 exercise books and 8 650 drawing books. It sold 12 300 books in January.',
+      sub:['(a) Find the total books ordered.','(b) How many books are left?'],
+      hints:['Step 1: Add both types, then subtract books sold.','Step 2: 15 400 + 8 650 - 12 300 = 24 050 - 12 300.','Step 3: 11 750 books left.'],
+      scheme:'<span class="mark-tag">K1</span> 15 400 + 8 650 - 12 300 <br><span class="mark-tag">N1</span> 11 750' },
+    { id:'w10', diff:'std', title:'Charity Run T-Shirts (义跑T恤)',
+      stem:'Organizers packed 125 boxes of T-shirts. Each box contains 48 T-shirts.',
+      sub:['(a) How many T-shirts are there in total?','(b) Round off the total to the nearest thousand.'],
+      hints:['Step 1: Multiply 125 by 48.','Step 2: 125 × 48 = 6 000.','Step 3: 6 000 T-shirts (already at nearest thousand).'],
+      scheme:'<span class="mark-tag">K1</span> 125 × 48 <br><span class="mark-tag">N1</span> 6 000' },
+    { id:'w11', diff:'std', title:'Penang Bridge Traffic (槟城大桥车流量)',
+      stem:'On Saturday, 68 450 cars crossed the bridge. On Sunday, 14 280 fewer cars crossed.',
+      sub:['(a) How many cars crossed on Sunday?','(b) Find the total cars for both days.'],
+      hints:['Step 1: Subtract to find Sunday, then add Saturday + Sunday.','Step 2: Sunday = 68 450 - 14 280 = 54 170. Total = 68 450 + 54 170.','Step 3: 122 620 cars.'],
+      scheme:'<span class="mark-tag">K1</span> 68 450 - 14 280 = 54 170 <br><span class="mark-tag">N1</span> 122 620' },
+    { id:'w12', diff:'std', title:'Printer Paper Bundles (复印纸)',
+      stem:'A company buys 350 bundles of A4 paper. Each bundle has 500 sheets.',
+      sub:['(a) Total sheets bought?','(b) If 45 000 sheets are used, how many remain?'],
+      hints:['Step 1: 350 × 500 first.','Step 2: 175 000 - 45 000.','Step 3: 130 000 sheets remain.'],
+      scheme:'<span class="mark-tag">K1</span> 350 × 500 = 175 000 <br><span class="mark-tag">N1</span> 130 000' },
+
+    // 8 Multi-Step UASA
+    { id:'w13', diff:'uasa', title:'Dumpling Wrapping Teams (包粽子比赛)',
+      stem:'Group A and Group B wrapped 2 090 dumplings in total. Group A wrapped 310 more dumplings than Group B.',
+      svg: svgBarModel([{w:1.2,c:'#2563eb',label:'Group A (+310)'},{w:1,c:'#10b981',label:'Group B'}]),
+      sub:['(a) How many dumplings did Group B wrap?','(b) Group A has 20 members. Average per member?'],
+      hints:['Step 1: Remove the extra 310, then divide by 2 to get Group B.','Step 2: (2 090 - 310) ÷ 2 = 890. Group A = 890 + 310 = 1 200. Then 1 200 ÷ 20.','Step 3: (a) 890 dumplings; (b) 60 dumplings per member.'],
+      scheme:'<span class="mark-tag">K1</span> (2 090 - 310) ÷ 2 <br><span class="mark-tag">N1</span> 890 <br><span class="mark-tag">K1</span> 1 200 ÷ 20 <br><span class="mark-tag">N1</span> 60' },
+    { id:'w14', diff:'uasa', title:'BMI Health Screening (学生BMI测试)',
+      stem:'In a survey: Overweight (38 566 boys, 37 012 girls); Obese (42 555 boys, 25 674 girls); Normal (122 591 boys, 136 508 girls).',
+      sub:['(a) Total overweight and obese students?','(b) Difference between normal-weight boys and girls?'],
+      hints:['Step 1: Add all 4 overweight/obese numbers for (a). Subtract normal boys from girls for (b).','Step 2: (a) 75 578 + 68 229 = 143 807. (b) 136 508 - 122 591.','Step 3: (a) 143 807 students; (b) 13 917 students.'],
+      scheme:'<span class="mark-tag">K1</span> Add 4 values <br><span class="mark-tag">N1</span> 143 807 <br><span class="mark-tag">N1</span> 13 917' },
+    { id:'w15', diff:'uasa', title:'Essay Writing Competition (作文比赛字数)',
+      stem:'Lijian wrote 135 words MORE than the word limit. Xinyi wrote 45 words FEWER than the word limit.',
+      sub:['(a) Draw a mental bar model of the gap.','(b) What is the difference between their word counts?'],
+      hints:['Step 1: One is above the limit (+135), one is below (-45). Add the two gaps!','Step 2: 135 + 45 = 180.','Step 3: 180 words difference.'],
+      scheme:'<span class="mark-tag">K1</span> 135 + 45 <br><span class="mark-tag">N1</span> 180 words' },
+    { id:'w16', diff:'uasa', title:'Quarterly Fruit Sales (季度水果销量)',
+      stem:'April sales: 16 580 kg. May sales: double of April. June sales: 26 740 kg.',
+      sub:['(a) Find May sales.','(b) Total sales for all 3 months?'],
+      hints:['Step 1: Double means × 2.','Step 2: 16 580 × 2 = 33 160. Total = 16 580 + 33 160 + 26 740.','Step 3: 76 480 kg.'],
+      scheme:'<span class="mark-tag">K1</span> 16 580 × 2 = 33 160 <br><span class="mark-tag">N1</span> 76 480 kg' },
+    { id:'w17', diff:'uasa', title:'Unknown Boxes (未知数装箱)',
+      stem:'A bakery made 18 000 cookies and packed them equally into k boxes. Each box holds 24 cookies.',
+      sub:['(a) Write a number sentence with k.','(b) Find the value of k.'],
+      hints:['Step 1: 18 000 ÷ k = 24.','Step 2: k = 18 000 ÷ 24.','Step 3: k = 750 boxes.'],
+      scheme:'<span class="mark-tag">K1</span> 18 000 ÷ 24 <br><span class="mark-tag">N1</span> 750' },
+    { id:'w18', diff:'uasa', title:'Installment TV Purchase (分期付款买电视)',
+      stem:'A TV costs RM59 999 cash. On a 36-month plan, a buyer pays RM1 790.50 per month.',
+      sub:['(a) Calculate the total paid over 36 months.','(b) How much extra is paid compared to cash?'],
+      hints:['Step 1: Multiply 36 × 1 790.50, then subtract 59 999.','Step 2: RM64 458 - RM59 999.','Step 3: RM4 459 extra.'],
+      scheme:'<span class="mark-tag">K1</span> 36 × RM1 790.50 = RM64 458 <br><span class="mark-tag">N1</span> RM4 459' },
+    { id:'w19', diff:'uasa', title:'Library Book Return (图书馆借还书)',
+      stem:'A library had 312 450 books. Students borrowed 18 200 books in Week 1 and returned 9 450 in Week 2.',
+      sub:['(a) Calculate the books remaining after Week 2.','(b) Round off to the nearest thousand.'],
+      hints:['Step 1: Subtract borrowed, add returned.','Step 2: 312 450 - 18 200 + 9 450 = 303 700.','Step 3: 303 700 → rounded to nearest thousand: 304 000.'],
+      scheme:'<span class="mark-tag">K1</span> 312 450 - 18 200 + 9 450 <br><span class="mark-tag">N1</span> 304 000' },
+    { id:'w20', diff:'uasa', title:'Charity Concert Tickets (慈善音乐会门票)',
+      stem:'2 450 VIP tickets (RM120 each) and 5 800 standard tickets (RM50 each) were sold.',
+      sub:['(a) Total VIP revenue?','(b) Total concert revenue?'],
+      hints:['Step 1: Multiply each category separately, then add.','Step 2: (2 450 × 120) + (5 800 × 50) = 294 000 + 290 000.','Step 3: RM584 000.'],
+      scheme:'<span class="mark-tag">K1</span> 294 000 + 290 000 <br><span class="mark-tag">N1</span> RM584 000' },
+
+    // 5 High-Level KBAT
+    { id:'w21', diff:'kbat', title:'KBAT: Maximum Difference of Rounded Books (万位近似值最大差)',
+      stem:'Sunshine Bookshop has different numbers of Chinese and English books, but BOTH round off to 280 000 to the nearest ten thousand.',
+      sub:['(a) What is the largest possible number of books?','(b) What is the smallest possible number?','(c) Find the MAXIMUM possible difference between them.'],
+      hints:['Step 1: Numbers rounding to 280 000 (nearest TTh) range from 275 000 to 284 999.','Step 2: Subtract smallest from largest: 284 999 - 275 000.','Step 3: 9 999 books.'],
+      scheme:'<span class="mark-tag">P1</span> Range 275 000 to 284 999 <br><span class="mark-tag">K1</span> 284 999 - 275 000 <br><span class="mark-tag">N1</span> 9 999' },
+    { id:'w22', diff:'kbat', title:'KBAT: Alphabet Charm Box (英文字母吊饰)',
+      stem:'A box has charms for all 26 English letters. Vowels (A, E, I, O, U) have 1 000 charms each. Each of the remaining 21 letters has 100 MORE than E.',
+      sub:['(a) Total vowel charms?','(b) Total consonant charms?','(c) Grand total in the box?'],
+      hints:['Step 1: 5 vowels × 1 000 = 5 000. Consonants = 21 × (1 000 + 100).','Step 2: 21 × 1 100 = 23 100. Add 5 000 + 23 100.','Step 3: 28 100 charms.'],
+      scheme:'<span class="mark-tag">K1</span> 5 × 1 000 = 5 000 <br><span class="mark-tag">K1</span> 21 × 1 100 = 23 100 <br><span class="mark-tag">N1</span> 28 100' },
+    { id:'w23', diff:'kbat', title:'KBAT: Prove Prime Count (证明质数个数)',
+      stem:'Amir claims there are EXACTLY 6 prime numbers between 62 and 90.',
+      sub:['(a) List all numbers between 62 and 90 that are prime.','(b) Is Amir correct? Explain.'],
+      hints:['Step 1: Check odd numbers only (even numbers > 2 are not prime).','Step 2: Eliminate multiples of 3, 5, and 7: 67, 71, 73, 79, 83, 89 remain.','Step 3: Yes, Amir is correct (exactly 6 primes).'],
+      scheme:'<span class="mark-tag">P1</span> List: 67, 71, 73, 79, 83, 89 <br><span class="mark-tag">N1</span> Amir is correct (6 primes)' },
+    { id:'w24', diff:'kbat', title:'KBAT: Digit Card Puzzle (数字卡拼图)',
+      stem:'Using cards 1, 2, 3, 5, 7, 0 once each: form the smallest 5-digit number.',
+      sub:['(a) What is that smallest 5-digit number?','(b) How many digits in your number are prime?'],
+      hints:['Step 1: Put 1 first, then 0, then next smallest digits: 1, 0, 2, 3, 5.','Step 2: Check each digit for primality: 2, 3, and 5 are prime (1 and 0 are NOT prime!).','Step 3: (a) 10 235; (b) 3 prime digits.'],
+      scheme:'<span class="mark-tag">N1</span> 10 235 <br><span class="mark-tag">N1</span> 3 prime digits (2, 3, 5)' },
+    { id:'w25', diff:'kbat', title:'KBAT: Reverse Operations Mystery (逆向思维谜题)',
+      stem:'Wei Ming thought of a number. He multiplied it by 4, added 1 200, then divided by 2. His final answer was 1 500.',
+      sub:['(a) What was the number before dividing by 2?','(b) What was Wei Ming\'s original number?'],
+      hints:['Step 1: Work backwards using inverse operations: ×2, -1 200, ÷4.','Step 2: 1 500 × 2 = 3 000; 3 000 - 1 200 = 1 800; 1 800 ÷ 4 = 450.','Step 3: Original number is 450.'],
+      scheme:'<span class="mark-tag">K1</span> 1 500 × 2 = 3 000 <br><span class="mark-tag">K1</span> (3 000 - 1 200) ÷ 4 <br><span class="mark-tag">N1</span> 450' }
+  ];
+
+  let wpFilter = 'all';
+  function renderWP() {
+    const container = document.getElementById('wp-container');
+    container.innerHTML = '';
+    const list = wpFilter === 'all' ? wpData : wpData.filter(w => w.diff === wpFilter);
+    list.forEach((w, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const badgeCls = w.diff === 'kbat' ? 'kbat' : (w.diff === 'uasa' ? 'uasa' : 'std');
+      const badgeTxt = w.diff === 'kbat' ? 'KBAT (高层次思维)' : (w.diff === 'uasa' ? 'UASA Multi-Step' : 'Standard');
+      let hintIdx = 0;
+      card.innerHTML = `<div class="q-meta">
+        <span class="badge ${badgeCls}">${badgeTxt} • #${idx+1}</span>
+        ${state.wpDoneIds.includes(w.id) ? '<span style="color:var(--success);font-weight:800;">✓ Completed</span>' : ''}
+      </div>
+      <div class="q-prompt">${w.title}</div>
+      <p style="margin-bottom:8px;">${w.stem}</p>
+      ${w.svg ? `<div class="q-svg">${w.svg}</div>` : ''}
+      <div class="wp-subq">${w.sub.map(s => `<div style="margin-bottom:4px;"><strong>${s}</strong></div>`).join('')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <button class="btn accent sm hint-btn">💡 Show Next Hint (+1 Step)</button>
+        <button class="btn purple sm scheme-btn">📋 Toggle UASA Marking Scheme</button>
+        <button class="btn success sm done-btn">✓ Mark Complete (+15 pts)</button>
+      </div>
+      <div class="hints-area"></div>
+      <div class="scheme-box" style="display:none;"><strong>UASA Marking Scheme <span class="zh">(评分标准)</span>:</strong><br>${w.scheme}</div>`;
+
+      const hintsArea = card.querySelector('.hints-area');
+      const hintBtn = card.querySelector('.hint-btn');
+      hintBtn.addEventListener('click', () => {
+        if (hintIdx < w.hints.length) {
+          const div = document.createElement('div');
+          div.className = 'hint-box';
+          div.textContent = w.hints[hintIdx];
+          hintsArea.appendChild(div);
+          hintIdx++;
+          if (hintIdx === w.hints.length) hintBtn.disabled = true;
+        }
+      });
+      const schemeBox = card.querySelector('.scheme-box');
+      card.querySelector('.scheme-btn').addEventListener('click', () => {
+        schemeBox.style.display = schemeBox.style.display === 'none' ? 'block' : 'none';
+      });
+      card.querySelector('.done-btn').addEventListener('click', () => {
+        if (!state.wpDoneIds.includes(w.id)) {
+          state.wpDoneIds.push(w.id);
+          state.score += 15;
+          saveState();
+          renderWP();
+        }
+      });
+      container.appendChild(card);
+    });
+  }
+  document.querySelectorAll('#wp-filters .filter-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#wp-filters .filter-pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      wpFilter = p.dataset.wp;
+      renderWP();
+    });
+  });
+  renderWP();
+
+  /* =====================================================
+     MISTAKES NOTEBOOK
+     ===================================================== */
+  function addMistake(id, prompt, wrong, correct, source) {
+    if (!state.mistakes.some(m => m.id === id)) {
+      state.mistakes.unshift({ id, prompt, wrong, correct, source, date: new Date().toLocaleDateString() });
+      saveState();
+    }
+  }
+  function renderMistakes() {
+    const c = document.getElementById('mistakes-container');
+    if (state.mistakes.length === 0) {
+      c.innerHTML = `<div class="note-box tip">No mistakes recorded yet! Keep up the great work! <span class="zh">(目前没有错题记录，继续加油！)</span></div>`;
+      return;
+    }
+    c.innerHTML = state.mistakes.map((m, i) => `<div class="q-card">
+      <div class="q-meta"><span class="badge std">${m.source}</span><span style="font-size:0.8rem;color:var(--text-muted);">${m.date}</span></div>
+      <div class="q-prompt">${m.prompt}</div>
+      <p style="font-size:0.9rem;">Your answer: <span style="color:var(--danger);font-weight:700;">${m.wrong}</span> | Correct: <span style="color:var(--success);font-weight:700;">${m.correct}</span></p>
+      <button class="btn sm retry-btn" data-id="${m.id}" data-i="${i}" style="margin-top:8px;">🔄 Retry Question <span class="zh">(重做此题)</span></button>
+    </div>`).join('');
+    c.querySelectorAll('.retry-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelector('.tab-btn[data-tab="quiz"]').click();
+        const el = document.getElementById('card-' + b.dataset.id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
+  document.getElementById('btn-clear-mistakes').addEventListener('click', () => {
+    state.mistakes = [];
+    saveState();
+    renderMistakes();
+  });
+
+  /* =====================================================
+     STICKERS / ACHIEVEMENT BADGES (8 SVG BADGES)
+     ===================================================== */
+  const badges = [
+    { id:'b1', name:'First Step', zh:'初试牛刀', desc:'Answer 1 Quiz question correctly', color:'#2563eb', icon:'⭐', check: s => s.correctIds.length >= 1 },
+    { id:'b2', name:'Prime Hunter', zh:'质数猎人', desc:'Score 50+ points', color:'#10b981', icon:'🔢', check: s => s.score >= 50 },
+    { id:'b3', name:'BODMAS Master', zh:'运算大师', desc:'Master 10 Quiz questions', color:'#7c3aed', icon:'🧮', check: s => s.correctIds.length >= 10 },
+    { id:'b4', name:'Million Club', zh:'百万富翁', desc:'Score 150+ points', color:'#f59e0b', icon:'💎', check: s => s.score >= 150 },
+    { id:'b5', name:'Word Wizard', zh:'应用题达人', desc:'Complete 3 Word Problems', color:'#0891b2', icon:'📚', check: s => s.wpDoneIds.length >= 3 },
+    { id:'b6', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#ec4899', icon:'🏆', check: s => s.wpDoneIds.length >= 10 },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach a 3-day streak', color:'#ea580c', icon:'🔥', check: s => s.streak >= 3 },
+    { id:'b8', name:'Math Legend', zh:'数学传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check: s => s.score >= 300 }
+  ];
+  function renderStickers() {
+    const g = document.getElementById('stickers-grid');
+    g.innerHTML = badges.map(b => {
+      const ok = b.check(state);
+      return `<div class="sticker-card ${ok?'unlocked':''}">
+        <svg viewBox="0 0 80 80" width="68" height="68">
+          <circle cx="40" cy="40" r="34" fill="${b.color}" opacity="0.18"/>
+          <circle cx="40" cy="40" r="28" fill="${b.color}"/>
+          <text x="40" y="49" text-anchor="middle" font-size="26">${b.icon}</text>
+        </svg>
+        <h4>${b.name} <span class="zh">(${b.zh})</span></h4>
+        <p>${b.desc}</p>
+        <div style="margin-top:6px;font-weight:800;font-size:0.75rem;color:${ok?'var(--success)':'var(--text-muted)'};">${ok?'UNLOCKED':'LOCKED'}</div>
+      </div>`;
+    }).join('');
+  }
+  renderStickers();
+});
+</script>
+</body>
+</html>

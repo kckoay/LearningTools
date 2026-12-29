@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第二单元：马来西亚的伊斯兰教 (Sejarah Tahun 5)</title>
+  <style>
+    :root {
+      --bg: #f5f2ea;
+      --surface: #ffffff;
+      --surface-2: #faf5e8;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --gold: #d4a017;
+      --gold-soft: #fef3c7;
+      --maroon: #8b1e24;
+      --maroon-soft: #fee2e2;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #dfd6c3;
+      --shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #11161d;
+      --surface: #1a212c;
+      --surface-2: #242d3b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #2dd4bf;
+      --primary-dark: #0f766e;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --maroon: #f87171;
+      --maroon-soft: rgba(248, 113, 113, 0.16);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #2e3a4c;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term {
+      color: var(--primary);
+      font-weight: 600;
+      font-style: italic;
+    }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1160px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.15rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; gap: 10px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: var(--primary); }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: calc(1.2rem * var(--font-scale));
+      font-weight: 800;
+    }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+    .relic-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .flip-card {
+      background: var(--surface-2);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      min-height: 155px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .flip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .flip-card.flipped { background: var(--indigo-soft); border-color: var(--indigo); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .detective-item {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .leader-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .leader-btn.solved { border-color: var(--gold); background: var(--gold-soft); color: #78350f; }
+    body.dark .leader-btn.solved { color: #fde68a; }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-right: 6px; }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #92400e; }
+    body.dark .badge-diff { color: #fcd34d; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .chip-pool, .chip-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      margin: 8px 0;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--indigo);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 2: Islam in Malaysia (五年级历史 • 第二单元：马来西亚的伊斯兰教)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Story &amp; Revision App (故事记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">2.1 历史小侦探：伊斯兰教传入马来半岛的三条路线 (3 Pathways &amp; Proofs)</h2>
+        <div class="grid-2">
+          <div>
+            <p>
+              伊斯兰教主要通过海上贸易与文化交流传入马来半岛（<span class="bm-term">Tanah Melayu</span>）：
+              <strong>① 阿拉伯与波斯</strong>（<span class="bm-term">Pedagang Arab dan Parsi</span>）、
+              <strong>② 印度</strong>（古吉拉特与马拉巴尔商船）及
+              <strong>③ 中国</strong>（广州/泉州商旅与郑和下西洋外交往来）。
+            </p>
+            <div class="hook-box">
+              记忆口诀：“阿印中三条路，商船扬帆来传教；吉打彭亨登嘉楼，石碑墓碑作铁证！”
+            </div>
+          </div>
+          <div class="relic-card">
+            <svg viewBox="0 0 380 155" width="100%" aria-label="马六甲海峡传教路线图">
+              <rect width="380" height="155" rx="12" fill="#e0f2fe"/>
+              <path d="M18 42 Q125 22 210 88 T360 128" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="8 5"/>
+              <path d="M18 118 Q130 135 210 88" fill="none" stroke="#d4a017" stroke-width="4" stroke-dasharray="8 5"/>
+              <path d="M352 28 Q290 52 210 88" fill="none" stroke="#8b1e24" stroke-width="4" stroke-dasharray="8 5"/>
+              <circle cx="210" cy="88" r="14" fill="#0f766e"/>
+              <text x="210" y="118" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">Selat Melaka 马六甲海峡</text>
+              <text x="20" y="28" font-size="11" font-weight="bold" fill="#0f766e">阿拉伯/波斯</text>
+              <text x="20" y="142" font-size="11" font-weight="bold" fill="#92400e">印度</text>
+              <text x="305" y="24" font-size="11" font-weight="bold" fill="#8b1e24">中国</text>
+            </svg>
+          </div>
+        </div>
+
+        <h3 style="margin:14px 0 8px;color:var(--primary);">三大历史铁证 (Archaeological Proof Clues)</h3>
+        <div class="grid-3">
+          <div class="relic-card">
+            <svg viewBox="0 0 180 68" width="100%">
+              <rect x="42" y="6" width="96" height="56" rx="14" fill="#d6d3d1" stroke="#57534e" stroke-width="3"/>
+              <text x="90" y="39" text-anchor="middle" font-size="12" font-weight="bold" fill="#1c1917">1303 M</text>
+            </svg>
+            <strong>登嘉楼铭文石碑 (Batu Bersurat Terengganu)</strong>
+            <p style="font-size:0.88rem;margin:4px 0 0;">以爪夷文（<span class="bm-term">Tulisan Jawi</span>）刻载伊斯兰教法条文，证明早期已传入。</p>
+          </div>
+          <div class="relic-card">
+            <svg viewBox="0 0 180 68" width="100%">
+              <path d="M55 62 L55 24 Q90 4 125 24 L125 62 Z" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+              <text x="90" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">903 M</text>
+            </svg>
+            <strong>吉打丹绒英吉墓碑 (Kedah Tombstone)</strong>
+            <p style="font-size:0.88rem;margin:4px 0 0;">谢赫阿都卡迪尔墓碑（903年），见证早期穆斯林足迹。</p>
+          </div>
+          <div class="relic-card">
+            <svg viewBox="0 0 180 68" width="100%">
+              <path d="M55 62 L55 24 Q90 4 125 24 L125 62 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+              <text x="90" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">1028 M</text>
+            </svg>
+            <strong>彭亨北根墓碑 (Pahang Tombstone)</strong>
+            <p style="font-size:0.88rem;margin:4px 0 0;">刻有可兰经经文（1028年），佐证伊斯兰教在东海岸传播。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">2.2 四大生活大变身：伊斯兰教带来的影响 (Click to Flip)</h2>
+        <div class="grid-4" id="impactFlipGrid"></div>
+
+        <div style="margin-top:18px;">
+          <h3 style="color:var(--primary);margin:0 0 8px;">互动小游戏 1：古代港口与文物配对游戏 — 连击：<span id="detectiveCombo">0</span></h3>
+          <div id="detectiveContainer"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">2.3 联邦宗教与多元和谐 (Federal Constitution Article 3(1))</h2>
+        <p>
+          根据《联邦宪法》第3(1)条文，伊斯兰教为联邦宗教（<span class="bm-term">Agama Persekutuan</span>），同时其他宗教可在和平与和谐下自由奉行。
+        </p>
+        <div class="hook-box">
+          防错金句：“有苏丹的州，苏丹当宗教领袖；没苏丹的州和联邦直辖区，全由国家元首 (Agong) 担任！”
+        </div>
+        <h3 style="color:var(--primary);margin:12px 0 8px;">互动小游戏 2：宗教最高领袖大挑战（已通关：<span id="leaderSolvedCount">0</span>/8）</h3>
+        <div class="grid-4" id="leaderGameGrid"></div>
+        <div id="leaderFeedback" class="feedback" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题文物/史料分析（30%）与 5 题高层次思维 KBAT（20%）。请按「+1 提示」逐层揭示。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与文物和谐贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>自动保存错题 (Auto-save Wrong Answers)</strong></div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空积分、错题本、挑战进度与贴纸。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit2_state_v1";
+
+      const IMPACT_CARDS = [
+        { title: "1. 行政制度 (Pentadbiran)", before: "早期：拉惹称号，传统习惯治理", after: "之后：改称苏丹（Sultan），宗教学者（Ulama）辅政，伊斯兰教成国教" },
+        { title: "2. 法律制度 (Perundangan)", before: "早期：口头习俗为主", after: "之后：融入伊斯兰教法，制定《马六甲法典》与《马六甲海事法典》" },
+        { title: "3. 教育与文字 (Pendidikan)", before: "早期：口传与早期书写", after: "之后：兴起爪夷文（Tulisan Jawi），王宫、清真寺、祈祷室与私塾传授知识" },
+        { title: "4. 艺术与文化 (Kesenian)", before: "早期：地方传统乐舞", after: "之后：阿拉伯书法（Khat）、清真寺圆顶与宣礼塔、Compang、Nasyid 与互助精神" }
+      ];
+
+      const DETECTIVE_ITEMS = [
+        { id: "d1", label: "Batu Bersurat Terengganu (1303 M)", cat: "proof" },
+        { id: "d2", label: "Hukum Kanun Melaka & Undang-Undang Laut", cat: "law" },
+        { id: "d3", label: "Tulisan Jawi & Seni Khat", cat: "culture" },
+        { id: "d4", label: "Gelaran Sultan & Penasihat Ulama", cat: "law" },
+        { id: "d5", label: "Batu Nisan Kedah (903 M) & Pahang (1028 M)", cat: "proof" },
+        { id: "d6", label: "Compang, Nasyid & Gotong-royong", cat: "culture" }
+      ];
+
+      const LEADER_CASES = [
+        { name: "Johor 柔佛", ans: "Ruler" },
+        { name: "Perlis 玻璃市", ans: "Ruler" },
+        { name: "Negeri Sembilan 森美兰", ans: "Ruler" },
+        { name: "Pulau Pinang 槟城", ans: "Agong" },
+        { name: "Melaka 马六甲", ans: "Agong" },
+        { name: "Sabah 沙巴", ans: "Agong" },
+        { name: "Sarawak 砂拉越", ans: "Agong" },
+        { name: "Putrajaya 布城直辖区", ans: "Agong" }
+      ];
+
+      const STICKERS = [
+        { id: "st1", icon: "⛵", name: "丝路航海家 (Silk & Spice Navigator)", desc: "探索三条传教路线" },
+        { id: "st2", icon: "🪨", name: "古碑小侦探 (Relic Detective)", desc: "完成文物分类挑战" },
+        { id: "st3", icon: "📜", name: "法典解读者", desc: "答对法律与行政测验" },
+        { id: "st4", icon: "🕌", name: "宗教领袖达人", desc: "通关至少 4 个州属/直辖区" },
+        { id: "st5", icon: "📝", name: "UASA 测验先锋", desc: "作答至少 5 道测验题" },
+        { id: "st6", icon: "💡", name: "探究思维星", desc: "展开历史探究提示" },
+        { id: "st7", icon: "🛡️", name: "宪法小卫士 (Constitution Guardian)", desc: "累计积分达 120 分" },
+        { id: "st8", icon: "🤝", name: "团结小大使 (Unity Ambassador)", desc: "累计积分达 250 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "2.1", label: "2.1 Arrival & Proofs" },
+        { id: "2.2", label: "2.2 Impact on Admin, Law & Culture" },
+        { id: "2.3", label: "2.3 Religion of Federation & Unity" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "2.1", prompt: "伊斯兰教传入马来半岛最主要的媒介是什么？", options: ["海上贸易与商旅往来", "太空探测", "铁路运输", "现代广播"], ans: 0, explain: "阿拉伯、波斯、印度与中国商船往来马六甲海峡促进传教。" },
+        { id: "Q02", type: "mcq", sub: "2.1", prompt: "登嘉楼铭文石碑（Batu Bersurat Terengganu）发现于哪一年？", options: ["1303 年", "903 年", "1028 年", "1957 年"], ans: 0, explain: "登嘉楼铭文石碑以爪夷文镌刻，年份为 1303 年。" },
+        { id: "Q03", type: "mcq", sub: "2.1", prompt: "吉打丹绒英吉墓碑的纪年为？", options: ["903 年", "1303 年", "1511 年", "1824 年"], ans: 0, explain: "吉打丹绒英吉墓碑见证早期伊斯兰教传播。" },
+        { id: "Q04", type: "mcq", sub: "2.1", prompt: "彭亨北根墓碑刻有哪类文字与经文？", options: ["可兰经经文（1028年）", "拉丁字母诗歌", "甲骨文占卜", "现代法典"], ans: 0, explain: "彭亨墓碑是东海岸早期历史文物之一。" },
+        { id: "Q05", type: "mcq", sub: "2.1", prompt: "明代郑和下西洋与马六甲苏丹王朝的关系体现了哪条路线？", options: ["中国传教与外交路线", "南极航线", "太平洋孤岛路线", "北欧路线"], ans: 0, explain: "中国商旅与使节往来加强了文化交流。" },
+        { id: "Q06", type: "mcq", sub: "2.2", prompt: "伊斯兰教传入后，统治者称号多由 Raja 改为？", options: ["Sultan（苏丹）", "Gabenor", "Presiden", "Residen"], ans: 0, explain: "伊斯兰教义影响下，多数统治者改称苏丹。" },
+        { id: "Q07", type: "mcq", sub: "2.2", prompt: "下列哪部法典体现了马六甲苏丹王朝融入伊斯兰教法的法律制度？", options: ["Hukum Kanun Melaka", "Carta Atlantik", "Akta Pelajaran", "Piagam PBB"], ans: 0, explain: "《马六甲法典》与《马六甲海事法典》皆受伊斯兰影响。" },
+        { id: "Q08", type: "mcq", sub: "2.2", prompt: "早期穆斯林在马来半岛使用的书写文字主要是？", options: ["Tulisan Jawi（爪夷文）", "西里尔字母", "楔形文字", "象形文字"], ans: 0, explain: "爪夷文促进了宗教文献与行政记录。" },
+        { id: "Q09", type: "mcq", sub: "2.2", prompt: "下列哪项属于伊斯兰艺术与文化（Kesenian）？", options: ["Seni Khat（阿拉伯书法）", "Wayang Kulit 现代电影", "蒸汽机车", "油画肖像"], ans: 0, explain: "书法、圆顶建筑与 Compang/Nasyid 皆属文化遗产。" },
+        { id: "Q10", type: "mcq", sub: "2.2", prompt: "在伊斯兰教教育体系中，传统宗教寄宿学校称为？", options: ["Sekolah Pondok（私塾）", "Universiti Angkasa", "Maktab Tentera", "Balai Cerap"], ans: 0, explain: "清真寺、祈祷室与私塾是重要学习场所。" },
+        { id: "Q11", type: "mcq", sub: "2.2", prompt: "宗教学者在苏丹统治时期扮演什么角色？", options: ["担任宗教与施政顾问（Ulama）", "负责建造港口码头", "管理铁路时刻表", "主持奥运会"], ans: 0, explain: "宗教学者协助苏丹普及教义与治理。" },
+        { id: "Q12", type: "mcq", sub: "2.2", prompt: "《马六甲海事法典》（Undang-Undang Laut Melaka）主要规范？", options: ["海上贸易、船员职责与航行秩序", "学校考试分数", "农业灌溉税率", "电信频谱"], ans: 0, explain: "保障马六甲港口与航运安全。" },
+        { id: "Q13", type: "mcq", sub: "2.3", prompt: "《联邦宪法》第3(1)条文规定伊斯兰教为？", options: ["联邦宗教（Agama Persekutuan）", "唯一允许存在的宗教", "仅限东马宗教", "已废止宗教"], ans: 0, explain: "宪法保障伊斯兰教为联邦宗教，同时允许其他宗教和平奉行。" },
+        { id: "Q14", type: "mcq", sub: "2.3", prompt: "槟城州（Pulau Pinang）的伊斯兰教最高领袖是谁？", options: ["Yang di-Pertuan Agong（国家元首）", "Yang di-Pertua Negeri（州元首）", "首席部长", "市议会主席"], ans: 1 - 1, explain: "易错题！没有苏丹的州属由国家元首担任伊斯兰教最高领袖。" },
+        { id: "Q15", type: "mcq", sub: "2.3", prompt: "雪兰莪州（Selangor）的伊斯兰教最高领袖是谁？", options: ["雪兰莪苏丹（Sultan Selangor）", "槟城州元首", "砂拉越总理", "首相"], ans: 0, explain: "有苏丹的州属由该州苏丹担任宗教领袖。" },
+        { id: "Q16", type: "mcq", sub: "2.3", prompt: "联邦直辖区（吉隆坡、布城、纳闽）的伊斯兰教最高领袖是谁？", options: ["Yang di-Pertuan Agong（国家元首）", "各州苏丹理事会", "最高法院院长", "教育部总监"], ans: 0, explain: "联邦直辖区由国家元首担任伊斯兰教最高领袖。" },
+        { id: "Q17", type: "mcq", sub: "2.3", prompt: "面对多元宗教社会，学生应秉持什么态度？", options: ["互相尊重、和平共处与包容", "排斥不同信仰同学", "禁止讨论节日", "只与同族交往"], ans: 0, explain: "尊重与宽容维系马来西亚的团结。" },
+        { id: "Q18", type: "mcq", sub: "2.1", prompt: "印度商船沿着哪条路线将伊斯兰教带入马来半岛？", options: ["印度洋与马六甲海峡香料贸易航线", "北冰洋破冰航线", "内陆沙漠马车", "南美航线"], ans: 0, explain: "印度商人通过贸易与通婚传播信仰。" },
+        { id: "Q19", type: "mcq", sub: "2.2", prompt: "“Gotong-royong（守望相助）”在社区中体现何种价值？", options: ["团结合作与公民责任", "个人主义", "商业垄断", "闭门造车"], ans: 0, explain: "互助精神加强族群凝聚力。" },
+        { id: "Q20", type: "mcq", sub: "2.3", prompt: "砂拉越与沙巴没有苏丹，其伊斯兰教最高领袖是？", options: ["Yang di-Pertuan Agong", "州元首本人", "州议长", "内政部长"], ans: 0, explain: "切记州元首并非伊斯兰教最高领袖，国家元首才是。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "2.1", prompt: "配对：登嘉楼铭文石碑（1303年）最突出的历史价值是？", options: ["证明伊斯兰教与教法早期已传入", "记载拿破仑战争", "发现石油矿床", "规划高铁线路"], ans: 0, explain: "石碑上的爪夷文条文是重要铁证。" },
+        { id: "Q22", type: "match", sub: "2.1", prompt: "配对：古吉拉特与马拉巴尔商船属于哪一传教路线？", options: ["印度路线", "北欧路线", "澳洲路线", "美洲路线"], ans: 0, explain: "印度商旅是重要传教渠道。" },
+        { id: "Q23", type: "match", sub: "2.2", prompt: "配对：Seni Khat 指的是？", options: ["阿拉伯书法艺术", "航海指南针", "城墙防御工事", "铸币模具"], ans: 0, explain: "Khat 为传统书法艺术。" },
+        { id: "Q24", type: "match", sub: "2.2", prompt: "配对：清真寺与祈祷室在教育上的作用是？", options: ["传授宗教与道德知识", "只作仓库", "拍卖土地", "办理护照"], ans: 0, explain: "宗教场所兼具教育与社区功能。" },
+        { id: "Q25", type: "match", sub: "2.3", prompt: "配对：宪法第3(1)条文对其他宗教的态度是？", options: ["可在和平与和谐下奉行", "一律禁止", "必须缴交重税", "限期迁出"], ans: 0, explain: "体现多元宗教和谐共处。" },
+
+        { id: "Q26", type: "dropdown", sub: "2.3", prompt: "选择：Melaka（马六甲）的伊斯兰教最高领袖是？", options: ["Yang di-Pertuan Agong", "Sultan Melaka", "Yang di-Pertua Negeri Melaka", "Perdana Menteri"], ans: 0, explain: "马六甲无苏丹，由国家元首担任宗教最高领袖。" },
+        { id: "Q27", type: "dropdown", sub: "2.3", prompt: "选择：Kedah（吉打）的伊斯兰教最高领袖是？", options: ["Sultan Kedah", "Yang di-Pertuan Agong", "Gabenor Kedah", "Ketua Menteri"], ans: 0, explain: "吉打有苏丹，由苏丹担任宗教最高领袖。" },
+        { id: "Q28", type: "dropdown", sub: "2.3", prompt: "选择：Labuan（纳闽直辖区）的伊斯兰教最高领袖是？", options: ["Yang di-Pertuan Agong", "Raja Labuan", "Sultan Labuan", "Datuk Bandar"], ans: 0, explain: "联邦直辖区由国家元首担任宗教最高领袖。" },
+        { id: "Q29", type: "dropdown", sub: "2.3", prompt: "选择：Pahang（彭亨）的伊斯兰教最高领袖是？", options: ["Sultan Pahang", "Yang di-Pertuan Agong", "Yang di-Pertua Negeri", "Speaker"], ans: 0, explain: "彭亨有苏丹，由苏丹担任宗教最高领袖。" },
+
+        { id: "Q30", type: "order", sub: "2.2", prompt: "分类排序：按文物年代先后排列（903M → 1028M → 1303M）。", chips: ["吉打墓碑 (903M)", "彭亨墓碑 (1028M)", "登嘉楼石碑 (1303M)"], expectedOrder: ["吉打墓碑 (903M)", "彭亨墓碑 (1028M)", "登嘉楼石碑 (1303M)"], explain: "年代顺序为 903M、1028M、1303M。" },
+        { id: "Q31", type: "order", sub: "2.2", prompt: "分类排序：按「行政 → 法律 → 教育 → 艺术」点击词块。", chips: ["苏丹与宗教学者", "马六甲法典", "爪夷文与私塾", "阿拉伯书法 Khat"], expectedOrder: ["苏丹与宗教学者", "马六甲法典", "爪夷文与私塾", "阿拉伯书法 Khat"], explain: "对应四大影响面向。" },
+
+        { id: "Q32", type: "tf", sub: "2.3", prompt: "判断（Betul / Salah）：《联邦宪法》第3(1)条文规定伊斯兰教为联邦宗教。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q33", type: "tf", sub: "2.3", prompt: "判断（Betul / Salah）：槟城州元首是槟城伊斯兰教最高领袖。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，槟城伊斯兰教最高领袖为国家元首。" },
+        { id: "Q34", type: "tf", sub: "2.2", prompt: "判断（Betul / Salah）：《马六甲海事法典》与海上贸易秩序有关。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q35", type: "tf", sub: "2.1", prompt: "判断（Betul / Salah）：伊斯兰教仅通过战争征服传入马来半岛。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，主要通过贸易、通婚与文化交流传入。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 ratio -> 13 Recall, 7 Analysis, 5 KBAT)
+      const STIMULI = [
+        "【文物线索】在瓜拉伯朗发现的登嘉楼铭文石碑（1303年）。",
+        "【法律史料】《马六甲法典》与《马六甲海事法典》规范港口与航行。",
+        "【宪法条文】《联邦宪法》第3(1)条文确立联邦宗教与和谐共处。",
+        "【校园情境】开斋节、农历新年与屠妖节期间，华小师生互相拜访与祝贺。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20; // 5 KBAT (20%)
+        const isAnalysis = !isKbat && idx > 13; // 7 Analysis (30%)
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "文物/史料分析 (30%)" : "基础回忆与理解 (50%)";
+        const themes = [
+          "三条传教路线", "三大历史铁证", "行政与法典演变", "爪夷文与教育文化", "联邦宗教与最高领袖"
+        ];
+        const theme = themes[i % themes.length];
+        return {
+          id: `U2C${String(idx).padStart(2, "0")}`,
+          theme,
+          isKbat,
+          diffLabel,
+          stimulus: STIMULI[i % STIMULI.length],
+          qa: `写出与「${theme}」相关的两项史实或专有名词。`,
+          qb: `分析「${theme}」如何促进早期社会秩序或文化交融。`,
+          qc: isKbat
+            ? `在多元宗教的马来西亚学校中，你会采取哪两项具体行动维护「${theme}」所倡导的和谐？`
+            : `为什么保留「${theme}」的历史证据对现代学生很重要？`,
+          hints: [
+            "Step 1（回忆故事/口诀）：想一想「阿印中三条路」与「有苏丹看苏丹，无苏丹看国家元首」。",
+            "Step 2（联系历史影响与团结价值观）：说明商贸交流、法制与尊重如何带来和平。",
+            "Step 3（标准答案与得分点）：(a) 准确术语 2分；(b) 因果分析 2分；(c) 具体行动+价值观 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：误以为槟城/马六甲/沙巴/砂拉越的州元首是伊斯兰教最高领袖，或在 KBAT 题漏写宪法保障的和平共处。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        detectiveDone: {},
+        detectiveCombo: 0,
+        leaderSolved: [],
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderCounters();
+      }
+      function addScore(pts) {
+        state.score += pts;
+        saveState();
+      }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        if (!state.mistakes.some((m) => m.id === item.id)) {
+          state.mistakes.unshift(item);
+          saveState();
+        }
+      }
+      function computeUnlockedStickers() {
+        const u = [];
+        if (state.score >= 10) u.push("st1");
+        if (Object.keys(state.detectiveDone).length >= 2) u.push("st2");
+        if (state.quizAnswered["Q07"] || state.quizAnswered["Q12"]) u.push("st3");
+        if (state.leaderSolved.length >= 4) u.push("st4");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st5");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st6");
+        if (state.score >= 120) u.push("st7");
+        if (state.score >= 250) u.push("st8");
+        return u;
+      }
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+        document.getElementById("leaderSolvedCount").textContent = state.leaderSolved.length;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakes();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function renderImpactCards() {
+        const grid = document.getElementById("impactFlipGrid");
+        grid.innerHTML = "";
+        IMPACT_CARDS.forEach((c) => {
+          const card = document.createElement("div");
+          card.className = "flip-card";
+          card.innerHTML = `<strong>${c.title}</strong><p style="margin-top:8px;">${c.before}</p><div style="font-size:0.8rem;color:var(--muted);">点击查看变化</div>`;
+          let flipped = false;
+          card.addEventListener("click", () => {
+            flipped = !flipped;
+            card.classList.toggle("flipped", flipped);
+            card.innerHTML = flipped
+              ? `<strong>${c.title}</strong><p style="margin-top:8px;color:var(--indigo);font-weight:700;">${c.after}</p><div style="font-size:0.8rem;">再点一次翻回</div>`
+              : `<strong>${c.title}</strong><p style="margin-top:8px;">${c.before}</p><div style="font-size:0.8rem;color:var(--muted);">点击查看变化</div>`;
+            addScore(2);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderDetectiveGame() {
+        const wrap = document.getElementById("detectiveContainer");
+        wrap.innerHTML = "";
+        DETECTIVE_ITEMS.forEach((item) => {
+          const box = document.createElement("div");
+          box.className = "detective-item";
+          const done = state.detectiveDone[item.id];
+          box.innerHTML = `
+            <div style="font-weight:700;">${item.label}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <button class="btn btn-ghost" data-cat="proof">传教铁证 (Proof)</button>
+              <button class="btn btn-ghost" data-cat="law">行政与法典 (Law &amp; Admin)</button>
+              <button class="btn btn-ghost" data-cat="culture">文字与艺术 (Culture &amp; Arts)</button>
+            </div>
+            <div class="feedback ${done ? "ok" : ""}" style="${done ? "" : "display:none;"}">${done ? "✓ 配对成功！" : ""}</div>
+          `;
+          const fb = box.querySelector(".feedback");
+          box.querySelectorAll("button").forEach((b) => {
+            b.addEventListener("click", () => {
+              if (b.dataset.cat === item.cat) {
+                state.detectiveDone[item.id] = true;
+                state.detectiveCombo += 1;
+                document.getElementById("detectiveCombo").textContent = state.detectiveCombo;
+                fb.className = "feedback ok";
+                fb.style.display = "block";
+                fb.textContent = "✓ 配对正确！+10 积分。";
+                addScore(10);
+              } else {
+                state.detectiveCombo = 0;
+                document.getElementById("detectiveCombo").textContent = 0;
+                fb.className = "feedback err";
+                fb.style.display = "block";
+                fb.textContent = "✗ 再想想该文物/制度所属类别。";
+                recordMistake({ id: "DET_" + item.id, source: "Relic Detective", prompt: item.label, wrongAnswer: b.textContent, correctAnswer: item.cat });
+              }
+              saveState();
+            });
+          });
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderLeaderGame() {
+        const grid = document.getElementById("leaderGameGrid");
+        const fb = document.getElementById("leaderFeedback");
+        grid.innerHTML = "";
+        LEADER_CASES.forEach((lc) => {
+          const solved = state.leaderSolved.includes(lc.name);
+          const btn = document.createElement("button");
+          btn.className = "leader-btn" + (solved ? " solved" : "");
+          btn.innerHTML = `${solved ? "✓ " : "🕌 "}${lc.name}<div style="font-size:0.78rem;opacity:0.85;">${solved ? (lc.ans === "Ruler" ? "州统治者" : "国家元首 Agong") : "点击判定领袖"}</div>`;
+          btn.addEventListener("click", () => {
+            const pick = prompt(`${lc.name} 的伊斯兰教最高领袖是谁？\n输入 A = 州苏丹/统治者 (Ruler)\n输入 B = 国家元首 (Yang di-Pertuan Agong)`, lc.ans === "Ruler" ? "A" : "B");
+            if (pick === null) return;
+            const norm = pick.trim().toUpperCase() === "A" ? "Ruler" : pick.trim().toUpperCase() === "B" ? "Agong" : pick.trim();
+            if (norm === lc.ans) {
+              if (!state.leaderSolved.includes(lc.name)) {
+                state.leaderSolved.push(lc.name);
+                addScore(15);
+              }
+              fb.className = "feedback ok";
+              fb.style.display = "block";
+              fb.textContent = `✓ 答对了！${lc.name} 的伊斯兰教最高领袖是 ${lc.ans === "Ruler" ? "该州统治者/苏丹" : "国家元首 (Yang di-Pertuan Agong)"}。`;
+              renderLeaderGame();
+            } else {
+              fb.className = "feedback err";
+              fb.style.display = "block";
+              fb.textContent = `✗ 考题陷阱！${lc.name} 的伊斯兰教最高领袖是 ${lc.ans === "Ruler" ? "该州统治者/苏丹" : "国家元首 (Yang di-Pertuan Agong)"}。`;
+              recordMistake({ id: "LDR_" + lc.name, source: "Head of Islam Challenge", prompt: lc.name, wrongAnswer: pick, correctAnswer: lc.ans });
+            }
+            saveState();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters");
+        row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const p = document.createElement("button");
+          p.className = "pill" + (activeQuizSub === sub.id ? " active" : "");
+          p.textContent = sub.label;
+          p.addEventListener("click", () => {
+            activeQuizSub = sub.id;
+            random5Ids = null;
+            renderQuizFilters();
+            renderQuiz();
+          });
+          row.appendChild(p);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        else if (activeQuizSub !== "all") list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, idx) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${idx + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.style.display = prev ? "block" : "none";
+          if (prev) {
+            fb.classList.add(prev.correct ? "ok" : "err");
+            fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain;
+          }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div");
+            pool.className = "chip-pool";
+            const slot = document.createElement("div");
+            slot.className = "chip-slot";
+            const paint = () => {
+              pool.innerHTML = "";
+              slot.innerHTML = "";
+              q.chips.forEach((ch) => {
+                if (!sel.includes(ch)) {
+                  const chip = document.createElement("span");
+                  chip.className = "chip";
+                  chip.textContent = ch;
+                  chip.addEventListener("click", () => { sel.push(ch); orderSelections[q.id] = sel; paint(); });
+                  pool.appendChild(chip);
+                }
+              });
+              sel.forEach((ch, k) => {
+                const chip = document.createElement("span");
+                chip.className = "chip";
+                chip.textContent = `${k + 1}. ${ch}`;
+                chip.addEventListener("click", () => { sel.splice(k, 1); paint(); });
+                slot.appendChild(chip);
+              });
+            };
+            paint();
+            const checkBtn = document.createElement("button");
+            checkBtn.className = "btn btn-primary";
+            checkBtn.textContent = "核对顺序";
+            checkBtn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder);
+              state.quizAnswered[q.id] = { correct: ok };
+              fb.style.display = "block";
+              if (ok) {
+                fb.className = "feedback ok";
+                fb.textContent = "✓ 顺序正确！+10 分。" + q.explain;
+                quizSessionScore += 10;
+                addScore(10);
+              } else {
+                fb.className = "feedback err";
+                fb.textContent = "✗ 顺序有误。" + q.explain;
+                recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") });
+              }
+              saveState();
+              document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, checkBtn);
+          } else {
+            q.options.forEach((opt, oi) => {
+              const b = document.createElement("button");
+              b.className = "option-btn";
+              b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = oi === q.ans;
+                state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong");
+                fb.style.display = "block";
+                if (ok) {
+                  fb.className = "feedback ok";
+                  fb.textContent = "✓ 回答正确！+10 分。" + q.explain;
+                  quizSessionScore += 10;
+                  addScore(10);
+                } else {
+                  fb.className = "feedback err";
+                  fb.textContent = "✗ 回答错误。" + q.explain;
+                  recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] });
+                }
+                saveState();
+                document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+      }
+
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer");
+        container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.theme}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area");
+          const schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => {
+            hintsArea.innerHTML = "";
+            for (let k = 0; k < s; k++) {
+              const h = document.createElement("div");
+              h.className = "feedback ok";
+              h.textContent = item.hints[k];
+              hintsArea.appendChild(h);
+            }
+          };
+          paintHints(step);
+          card.querySelector(".btn-hint").addEventListener("click", () => {
+            const cur = state.inquiryHints[item.id] || 0;
+            if (cur < 3) {
+              state.inquiryHints[item.id] = cur + 1;
+              addScore(5);
+              saveState();
+              paintHints(cur + 1);
+            }
+          });
+          card.querySelector(".btn-scheme").addEventListener("click", () => {
+            schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none";
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer");
+        container.innerHTML = "";
+        if (!state.mistakes.length) {
+          container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>';
+          return;
+        }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          card.innerHTML = `
+            <div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div>
+            <div style="font-weight:700;margin:6px 0;">${m.prompt}</div>
+            <div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div>
+            <div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div>
+            <button class="btn btn-primary" style="margin-top:10px;">重做此题 (Retry)</button>
+          `;
+          card.querySelector("button").addEventListener("click", () => {
+            state.mistakes.splice(idx, 1);
+            saveState();
+            renderMistakes();
+            document.querySelector('[data-tab="quiz"]').click();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid");
+        const unlocked = computeUnlockedStickers();
+        grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id);
+          const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `
+            <div style="font-size:2.2rem;">${st.icon}</div>
+            <div style="font-weight:800;margin-top:6px;">${st.name}</div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div>
+            <div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm");
+        const tDark = document.getElementById("toggleDark");
+        const tAuto = document.getElementById("toggleAutoSave");
+        const sFont = document.getElementById("selectFontSize");
+        const modal = document.getElementById("resetModal");
+
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm);
+          document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm;
+          tDark.checked = !!state.settings.dark;
+          tAuto.checked = !!state.settings.autoSave;
+          sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; saveState(); });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState();
+          quizSessionScore = 0;
+          random5Ids = null;
+          saveState();
+          apply();
+          renderDetectiveGame();
+          renderLeaderGame();
+          renderQuiz();
+          renderInquiry();
+          renderMistakes();
+          renderStickers();
+          modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs();
+        renderImpactCards();
+        renderDetectiveGame();
+        renderLeaderGame();
+        renderQuizFilters();
+        renderQuiz();
+        renderInquiry();
+        renderMistakes();
+        renderStickers();
+        initSettings();
+        updateHeaderCounters();
+
+        document.getElementById("btnRandom5").addEventListener("click", () => {
+          const pool = QUIZ_QUESTIONS.map((q) => q.id);
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          random5Ids = pool.slice(0, 5);
+          quizSessionScore = 0;
+          renderQuiz();
+        });
+
+        document.getElementById("btnClearMistakes").addEventListener("click", () => {
+          state.mistakes = [];
+          saveState();
+          renderMistakes();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

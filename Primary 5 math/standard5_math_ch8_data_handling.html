@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Standard 5 Math • Ch 8: Data Handling (五年级数学 • 第八单元：数据处理)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fa;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --border: #cbd5e1;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --primary-light: #1e3a8a;
+    --accent: #fbbf24;
+    --accent-light: #451a03;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --purple: #a78bfa;
+    --purple-light: #4c1d95;
+    --border: #475569;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  [data-size="large"] { --font-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+  .hide-zh .zh { display: none !important; }
+
+  header {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: calc(1.12rem * var(--font-scale)); font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: calc(0.82rem * var(--font-scale)); opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1080px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+
+  main { max-width: 1080px; margin: 18px auto; padding: 0 14px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: calc(1.18rem * var(--font-scale)); color: var(--primary); margin-bottom: 10px; }
+  .note-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .note-box.tip { border-left-color: var(--success); background: var(--success-light); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; }
+
+  table.stat-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(0.86rem * var(--font-scale)); }
+  table.stat-table th, table.stat-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  table.stat-table th { background: var(--surface-alt); color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: calc(0.88rem * var(--font-scale));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.accent { background: var(--accent); color: #1e293b; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.sm { padding: 6px 12px; font-size: calc(0.82rem * var(--font-scale)); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-pill {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: calc(0.82rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: calc(0.74rem * var(--font-scale)); font-weight: 800; text-transform: uppercase;
+  }
+  .badge.std { background: var(--primary-light); color: var(--primary-dark); }
+  .badge.uasa { background: var(--accent-light); color: #92400e; }
+  .badge.kbat { background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .badge.std { color: #dbeafe; }
+  [data-theme="dark"] .badge.uasa { color: #fef3c7; }
+  [data-theme="dark"] .badge.kbat { color: #ede9fe; }
+
+  .widget-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .widget-header h4 { font-size: calc(1rem * var(--font-scale)); color: var(--primary); }
+  input[type="text"], input[type="number"], select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(0.9rem * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .num-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .num-pill {
+    background: var(--surface); border: 2px solid var(--primary); border-radius: 10px;
+    padding: 6px 12px; font-weight: 800; transition: transform 0.25s ease;
+  }
+  .num-pill.min { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+  .num-pill.max { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .num-pill.med { border-color: var(--purple); background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .num-pill.min { color: #fee2e2; }
+  [data-theme="dark"] .num-pill.max { color: #d1fae5; }
+  [data-theme="dark"] .num-pill.med { color: #ede9fe; }
+
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .q-prompt { font-size: calc(1.02rem * var(--font-scale)); font-weight: 700; margin-bottom: 12px; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .opt-btn {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; text-align: left; font-weight: 600; font-size: calc(0.92rem * var(--font-scale));
+    color: var(--text); cursor: pointer;
+  }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+  [data-theme="dark"] .opt-btn.correct { color: #d1fae5; }
+  [data-theme="dark"] .opt-btn.wrong { color: #fee2e2; }
+
+  .feedback { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback.ok { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+  [data-theme="dark"] .feedback.ok { color: #d1fae5; }
+  [data-theme="dark"] .feedback.err { color: #fee2e2; }
+
+  .chip-bank, .chip-target {
+    display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; padding: 10px;
+    border-radius: 10px; background: var(--surface-alt); border: 2px dashed var(--border); margin: 8px 0;
+  }
+  .chip {
+    background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; user-select: none; border: none;
+  }
+  .chip.in-bank { background: var(--surface); color: var(--text); border: 1.5px solid var(--primary); }
+
+  .wp-subq { margin: 10px 0; padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; }
+  .hint-box {
+    margin-top: 10px; padding: 10px 14px; background: var(--accent-light);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: calc(0.9rem * var(--font-scale));
+  }
+  .scheme-box {
+    margin-top: 10px; padding: 12px 14px; background: var(--surface-alt);
+    border: 1.5px solid var(--purple); border-radius: 10px; font-size: calc(0.88rem * var(--font-scale));
+  }
+  .mark-tag { display: inline-block; background: var(--purple); color: #fff; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px; }
+
+  .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .sticker-card {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 14px;
+    padding: 16px; text-align: center; opacity: 0.5; filter: grayscale(100%);
+  }
+  .sticker-card.unlocked { opacity: 1; filter: none; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+  .sticker-card h4 { margin: 8px 0 4px; }
+  .sticker-card p { font-size: calc(0.78rem * var(--font-scale)); color: var(--text-muted); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .toggle { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 999px; transition: 0.25s; }
+  .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+  .toggle input:checked + .slider { background: var(--primary); }
+  .toggle input:checked + .slider:before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  .pie-slice { cursor: pointer; transition: opacity 0.2s; }
+  .pie-slice:hover { opacity: 0.85; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Standard 5 Mathematics • Chapter 8: Data Handling <span class="zh">(五年级数学 • 第八单元：数据处理)</span></h1>
+      <p>KSSR Semakan • UASA & KBAT Bilingual Mastery App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">1</span> <span class="zh">连胜天</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">积分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="summary">📖 Summary <span class="zh">(总结)</span></button>
+  <button type="button" class="tab-btn" data-tab="quiz">📝 Quiz Mode <span class="zh">(测验)</span></button>
+  <button type="button" class="tab-btn" data-tab="word">💡 Word Problems <span class="zh">(应用题)</span></button>
+  <button type="button" class="tab-btn" data-tab="mistakes">📕 Mistakes <span class="zh">(错题本)</span></button>
+  <button type="button" class="tab-btn" data-tab="stickers">🏆 Stickers <span class="zh">(贴纸)</span></button>
+  <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">(设置)</span></button>
+</nav>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>8.1 Pie Charts <span class="zh">(饼分图)</span></h2>
+      <ul class="clean">
+        <li>A full circle represents <strong>100%</strong> or <strong>1 whole</strong> <span class="zh">(整体 1)</span>. Missing sector = 100% − sum of known sectors.</li>
+        <li><strong>Sector Quantity</strong> = Percentage/Fraction × Total; <strong>Total</strong> = Sector Quantity ÷ Percentage/Fraction.</li>
+      </ul>
+
+      <!-- WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>🥧 Interactive Widget 1: Pie Chart Builder & Sector Solver <span class="zh">(饼分图构建与扇形计算器)</span></h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="pie-preset">
+              <option value="clubs">SJKC Clubs (200)</option>
+              <option value="fruits">Favourite Fruits (120)</option>
+              <option value="transport">Transport (150)</option>
+            </select>
+            <select id="pie-label-mode">
+              <option value="pct">Percentage (%)</option>
+              <option value="qty">Quantity (数量)</option>
+              <option value="frac">Fraction (分数)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">
+          <svg id="pie-svg" viewBox="0 0 220 220" width="220" height="220"></svg>
+          <div style="flex:1;min-width:230px;">
+            <div id="pie-inputs" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;"></div>
+            <div id="pie-detail" class="note-box" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>8.2 Mode, Median, Mean & Range <span class="zh">(众数、中位数、平均数与极差)</span></h2>
+      <table class="stat-table">
+        <thead>
+          <tr><th>Measure <span class="zh">(统计量)</span></th><th>Rule / Formula</th><th>Exam Trap <span class="zh">(易错点)</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Mode</strong> <span class="zh">(众数)</span></td><td>Most frequent value</td><td>Value itself, NOT frequency count</td></tr>
+          <tr><td><strong>Median</strong> <span class="zh">(中位数)</span></td><td>Middle after sorting (even: avg of 2 middle)</td><td>Must sort ascending/descending first</td></tr>
+          <tr><td><strong>Mean</strong> <span class="zh">(平均数)</span></td><td>Sum ÷ Count (Total = Mean × Count)</td><td>Affected by extreme values</td></tr>
+          <tr><td><strong>Range</strong> <span class="zh">(极差)</span></td><td>Maximum − Minimum</td><td>Changes if new min/max joins</td></tr>
+        </tbody>
+      </table>
+
+      <!-- WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>📊 Interactive Widget 2: Mode, Median, Mean & Range Lab <span class="zh">(统计四宝计算与排序模拟器)</span></h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn sm" id="btn-sort-data">↕ Sort Data <span class="zh">(由小到大排列)</span></button>
+            <button type="button" class="btn accent sm" id="btn-rand-data">🎲 Randomize</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="stat-input" value="12, 8, 15, 10, 12, 18, 9" style="flex:1;min-width:220px;">
+          <button type="button" class="btn secondary sm" id="btn-apply-stat">Apply</button>
+        </div>
+        <div class="num-strip" id="stat-pills"></div>
+        <div id="stat-readout" class="note-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Quiz Mode <span class="zh">(测验 — UASA Section A Style)</span></h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn accent sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+          <button type="button" class="btn secondary sm" id="btn-quiz-all-show">Show All</button>
+        </div>
+      </div>
+      <div class="pill-row" id="quiz-filters">
+        <button type="button" class="filter-pill active" data-filter="all">All (35)</button>
+        <button type="button" class="filter-pill" data-filter="8.1a">8.1a Reading Pie Charts</button>
+        <button type="button" class="filter-pill" data-filter="8.1b">8.1b Pie Chart Percentages & Totals</button>
+        <button type="button" class="filter-pill" data-filter="8.2a">8.2a Mode & Range</button>
+        <button type="button" class="filter-pill" data-filter="8.2b">8.2b Median & Mean</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:12px;color:var(--text-muted);">
+        <span id="quiz-progress">Question 35 of 35</span>
+        <span>Mastered: <strong id="quiz-correct-count">0</strong></span>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD PROBLEMS -->
+  <section id="tab-word" class="tab-panel">
+    <div class="card">
+      <h2>Word Problems <span class="zh">(应用题 — UASA Section B & KBAT)</span></h2>
+      <div class="pill-row" id="wp-filters">
+        <button type="button" class="filter-pill active" data-wp="all">All (25)</button>
+        <button type="button" class="filter-pill" data-wp="std">Standard (12)</button>
+        <button type="button" class="filter-pill" data-wp="uasa">Multi-Step UASA (8)</button>
+        <button type="button" class="filter-pill" data-wp="kbat">KBAT (5)</button>
+      </div>
+      <div id="wp-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button type="button" class="btn danger sm" id="btn-clear-mistakes">🗑 Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks & Achievement Stickers <span class="zh">(连胜与贴纸徽章)</span></h2>
+      <div class="sticker-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Show Chinese <span class="zh">[中文]</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Dark Mode <span class="zh">(深色模式)</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-dark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Auto-save Wrong Answers</strong></div>
+        <label class="toggle"><input type="checkbox" id="set-autosave" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Text Size <span class="zh">(字体大小)</span></strong></div>
+        <select id="set-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong style="color:var(--danger);">Reset All Progress <span class="zh">(重置进度)</span></strong></div>
+        <button type="button" class="btn danger sm" id="btn-reset-open">Reset</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(确定重置？)</span></h3>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary sm" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="btn danger sm" id="btn-reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 's5_math_ch8_data_v1';
+  const defaultState = {
+    score: 0, streak: 1, correctIds: [], wpDoneIds: [], mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, size: 'normal' }
+  };
+  let memoryFallback = null;
+
+  const badges = [
+    { id:'b1', name:'Pie Chart Pro', zh:'饼分图大师', desc:'Master 1 Quiz question', color:'#2563eb', icon:'🥧', check:s=>s.correctIds.length>=1 },
+    { id:'b2', name:'Median Detective', zh:'中位数侦探', desc:'Score 50+ points', color:'#7c3aed', icon:'🕵️', check:s=>s.score>=50 },
+    { id:'b3', name:'Mean Machine', zh:'平均数达人', desc:'Master 10 Quiz questions', color:'#0f766e', icon:'📈', check:s=>s.correctIds.length>=10 },
+    { id:'b4', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#f59e0b', icon:'🏆', check:s=>s.wpDoneIds.length>=10 },
+    { id:'b5', name:'Mode Master', zh:'众数高手', desc:'Score 100+ points', color:'#0891b2', icon:'🎯', check:s=>s.score>=100 },
+    { id:'b6', name:'Range Ranger', zh:'极差能手', desc:'Complete 3 Word Problems', color:'#ec4899', icon:'📐', check:s=>s.wpDoneIds.length>=3 },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach 3-day streak', color:'#ea580c', icon:'🔥', check:s=>s.streak>=3 },
+    { id:'b8', name:'Data Legend', zh:'数据传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check:s=>s.score>=300 }
+  ];
+
+  function loadState() {
+    try {
+      let raw = memoryFallback;
+      try { raw = localStorage.getItem(STORAGE_KEY) || raw; } catch {}
+      const s = raw ? JSON.parse(raw) : null;
+      return s ? { ...defaultState, ...s, settings: { ...defaultState.settings, ...(s.settings || {}) } } : JSON.parse(JSON.stringify(defaultState));
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  let state = loadState();
+
+  function renderStickers() {
+    const grid = document.getElementById('stickers-grid');
+    if (!grid) return;
+    grid.innerHTML = badges.map(b => {
+      const ok = b.check(state);
+      return `<div class="sticker-card ${ok?'unlocked':''}"><svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="40" r="34" fill="${b.color}" opacity="0.2"/><circle cx="40" cy="40" r="26" fill="${b.color}"/><text x="40" y="48" text-anchor="middle" font-size="24">${b.icon}</text></svg><h4>${b.name} <span class="zh">(${b.zh})</span></h4><p>${b.desc}</p><div style="margin-top:6px;font-weight:800;font-size:0.75rem;color:${ok?'var(--success)':'var(--text-muted)'};">${ok?'UNLOCKED':'LOCKED'}</div></div>`;
+    }).join('');
+  }
+  function saveState() {
+    const ser = JSON.stringify(state);
+    memoryFallback = ser;
+    try { localStorage.setItem(STORAGE_KEY, ser); } catch {}
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-score').textContent = state.score;
+    renderStickers();
+  }
+  function applySettings() {
+    document.body.classList.toggle('hide-zh', !state.settings.zh);
+    document.documentElement.setAttribute('data-theme', state.settings.dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-size', state.settings.size);
+    document.getElementById('set-zh').checked = state.settings.zh;
+    document.getElementById('set-dark').checked = state.settings.dark;
+    document.getElementById('set-autosave').checked = state.settings.autosave;
+    document.getElementById('set-size').value = state.settings.size;
+  }
+  applySettings(); saveState();
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    if (tabName === 'mistakes') renderMistakes();
+    if (tabName === 'stickers') renderStickers();
+  }
+  document.querySelector('nav.tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('set-zh').addEventListener('change', e => { state.settings.zh = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-dark').addEventListener('change', e => { state.settings.dark = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-autosave').addEventListener('change', e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById('set-size').addEventListener('change', e => { state.settings.size = e.target.value; applySettings(); saveState(); });
+  document.getElementById('btn-reset-open').addEventListener('click', () => document.getElementById('reset-modal').classList.add('open'));
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(defaultState));
+    saveState(); applySettings(); renderQuiz(); renderWP(); renderMistakes();
+    document.getElementById('reset-modal').classList.remove('open');
+  });
+
+  // Widget 1: Pie Chart Builder & Sector Solver
+  const presets = {
+    clubs: [ {lbl:'Chess',val:50,col:'#2563eb'}, {lbl:'Robotics',val:60,col:'#10b981'}, {lbl:' Choir',val:40,col:'#f59e0b'}, {lbl:'Art',val:50,col:'#7c3aed'} ],
+    fruits: [ {lbl:'Mango',val:42,col:'#f59e0b'}, {lbl:'Rambutan',val:30,col:'#ef4444'}, {lbl:'Banana',val:24,col:'#eab308'}, {lbl:'Papaya',val:24,col:'#10b981'} ],
+    transport: [ {lbl:'Bus',val:60,col:'#2563eb'}, {lbl:'Car',val:45,col:'#7c3aed'}, {lbl:'Walk',val:30,col:'#10b981'}, {lbl:'Bike',val:15,col:'#f59e0b'} ]
+  };
+  let slices = presets.clubs.map(x=>({...x})), activeSlice = 0;
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+  function renderPieInputs() {
+    const box = document.getElementById('pie-inputs');
+    box.innerHTML = slices.map((s,i)=>`<label style="font-size:0.82rem;font-weight:700;">${s.lbl}: <input type="number" min="0" data-idx="${i}" class="pie-val" value="${s.val}" style="width:72px;"></label>`).join('');
+    box.querySelectorAll('.pie-val').forEach(inp=>inp.addEventListener('input',()=>{ slices[+inp.dataset.idx].val = Math.max(0,+inp.value||0); drawPie(); }));
+  }
+  function drawPie() {
+    const total = slices.reduce((a,b)=>a+b.val,0) || 1;
+    const mode = document.getElementById('pie-label-mode').value;
+    const cx=110, cy=110, r=88;
+    let angle = -Math.PI/2, svg = '';
+    slices.forEach((s,i)=>{
+      const frac = s.val / total;
+      const sweep = frac * 2 * Math.PI;
+      const x1 = cx + r*Math.cos(angle), y1 = cy + r*Math.sin(angle);
+      const x2 = cx + r*Math.cos(angle+sweep), y2 = cy + r*Math.sin(angle+sweep);
+      const large = sweep > Math.PI ? 1 : 0;
+      const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
+      const mid = angle + sweep/2;
+      const lx = cx + r*0.58*Math.cos(mid), ly = cy + r*0.58*Math.sin(mid);
+      const g = gcd(s.val, total);
+      const txt = mode==='pct' ? `${(frac*100).toFixed(0)}%` : (mode==='qty' ? `${s.val}` : `${s.val/g}/${total/g}`);
+      svg += `<path class="pie-slice" data-i="${i}" d="${d}" fill="${s.col}" stroke="#fff" stroke-width="2"/>`;
+      if (frac > 0.08) svg += `<text x="${lx}" y="${ly+4}" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${txt}</text>`;
+      angle += sweep;
+    });
+    document.getElementById('pie-svg').innerHTML = svg;
+    document.querySelectorAll('.pie-slice').forEach(p=>p.addEventListener('click',()=>{ activeSlice=+p.dataset.i; drawPie(); }));
+    const cur = slices[activeSlice] || slices[0];
+    const pct = ((cur.val/total)*100).toFixed(1);
+    document.getElementById('pie-detail').innerHTML = `<strong>Selected: ${cur.lbl}</strong><br>Quantity: ${cur.val} / ${total} (${pct}%)<br>Formula: ${cur.val} ÷ ${total} × 100% = <strong>${pct}%</strong>`;
+  }
+  document.getElementById('pie-preset').addEventListener('change',e=>{ slices = presets[e.target.value].map(x=>({...x})); activeSlice=0; renderPieInputs(); drawPie(); });
+  document.getElementById('pie-label-mode').addEventListener('change',drawPie);
+  renderPieInputs(); drawPie();
+
+  // Widget 2: Mode, Median, Mean & Range Lab
+  let statNums = [12, 8, 15, 10, 12, 18, 9];
+  function renderStatLab() {
+    const n = statNums.length;
+    const sorted = [...statNums].sort((a,b)=>a-b);
+    const min = sorted[0], max = sorted[n-1];
+    const range = max - min;
+    const sum = statNums.reduce((a,b)=>a+b,0);
+    const mean = (sum/n).toFixed(2);
+    const median = n%2===1 ? sorted[Math.floor(n/2)] : ((sorted[n/2-1]+sorted[n/2])/2);
+    const freq = {}; statNums.forEach(x=>freq[x]=(freq[x]||0)+1);
+    const maxF = Math.max(...Object.values(freq));
+    const modes = maxF>1 ? Object.keys(freq).filter(k=>freq[k]===maxF).join(', ') : 'No mode';
+
+    const midIdx = n%2===1 ? [Math.floor(n/2)] : [n/2-1, n/2];
+    document.getElementById('stat-pills').innerHTML = statNums.map((x,i)=>{
+      let cls = '';
+      if (x===min) cls='min'; else if (x===max) cls='max'; else if (midIdx.includes(i)) cls='med';
+      return `<div class="num-pill ${cls}">${x}</div>`;
+    }).join('');
+    document.getElementById('stat-readout').innerHTML =
+      `Sorted: [${sorted.join(', ')}] | Count (n) = ${n} | Sum = ${sum}<br>` +
+      `<strong>Mode (众数):</strong> ${modes} | <strong>Median (中位数):</strong> ${median} | <strong>Mean (平均数):</strong> ${mean} | <strong>Range (极差):</strong> ${range}`;
+  }
+  document.getElementById('btn-apply-stat').addEventListener('click',()=>{
+    const parsed = document.getElementById('stat-input').value.split(',').map(s=>Number(s.trim())).filter(x=>!Number.isNaN(x));
+    if (parsed.length>=2) { statNums = parsed; renderStatLab(); }
+  });
+  document.getElementById('btn-sort-data').addEventListener('click',()=>{ statNums = [...statNums].sort((a,b)=>a-b); document.getElementById('stat-input').value = statNums.join(', '); renderStatLab(); });
+  document.getElementById('btn-rand-data').addEventListener('click',()=>{ statNums = Array.from({length:7},()=>Math.floor(Math.random()*14)+5); document.getElementById('stat-input').value = statNums.join(', '); renderStatLab(); });
+  renderStatLab();
+
+  // 35 Quiz Questions
+  const quizData = [
+    { id:'q1', cat:'8.1a', type:'mcq', prompt:'A full pie chart represents:', opts:['100%','50%','180%','75%'], ans:'100%', explain:'1 whole = 100%.' },
+    { id:'q2', cat:'8.1a', type:'mcq', prompt:'Sectors are 31%, 18%, 33%, 8%. Missing sector %:', opts:['10%','12%','20%','5%'], ans:'10%', explain:'100 − 90 = 10%.' },
+    { id:'q3', cat:'8.1a', type:'mcq', prompt:'In the cocoa export chart (31%, 18%, 33%, 8%, 10%), largest is:', opts:['Cocoa powder (33%)','Cocoa beans (31%)','Butter (18%)','Paste (8%)'], ans:'Cocoa powder (33%)', explain:'33% is largest.' },
+    { id:'q4', cat:'8.1a', type:'mcq', prompt:'Sectors are 20%, 50%, 30%. Smallest sector is:', opts:['20%','30%','50%','10%'], ans:'20%', explain:'20% < 30% < 50%.' },
+    { id:'q5', cat:'8.1a', type:'mcq', prompt:'Difference between 50% and 10% in a pie chart:', opts:['40%','60%','5%','25%'], ans:'40%', explain:'50% − 10% = 40%.' },
+    { id:'q6', cat:'8.1b', type:'mcq', prompt:'Total 200 houses. Single-storey is 35%. How many?', opts:['70','35','100','50'], ans:'70', explain:'35% × 200 = 70.' },
+    { id:'q7', cat:'8.1b', type:'mcq', prompt:'Total 150 campers. 11-year-olds are 50%. How many?', opts:['75','50','30','100'], ans:'75', explain:'0.5 × 150 = 75.' },
+    { id:'q8', cat:'8.1b', type:'mcq', prompt:'25 pupils. 48% answered 3 riddles. How many pupils?', opts:['12','10','15','8'], ans:'12', explain:'0.48 × 25 = 12.' },
+    { id:'q9', cat:'8.1b', type:'mcq', prompt:'Total 200 houses. Detached is 5%. How many?', opts:['10','5','20','15'], ans:'10', explain:'0.05 × 200 = 10.' },
+    { id:'q10', cat:'8.1b', type:'mcq', prompt:'Range of 70 houses and 10 houses:', opts:['60','80','7','65'], ans:'60', explain:'70 − 10 = 60.' },
+    { id:'q11', cat:'8.2a', type:'mcq', prompt:'Mode of 13, 20, 13, 21, 14:', opts:['13','14','20','21'], ans:'13', explain:'13 appears twice.' },
+    { id:'q12', cat:'8.2a', type:'mcq', prompt:'Range of 100 mℓ, 400 mℓ, 600 mℓ:', opts:['500 mℓ','600 mℓ','300 mℓ','1 100 mℓ'], ans:'500 mℓ', explain:'600 − 100 = 500 mℓ.' },
+    { id:'q13', cat:'8.2a', type:'mcq', prompt:'Mode is defined as:', opts:['Most frequent value','Middle value','Sum ÷ count','Max − Min'], ans:'Most frequent value', explain:'Most frequent data value.' },
+    { id:'q14', cat:'8.2a', type:'mcq', prompt:'Range of 12, 39, 70, 29, 18, 75 if min is 9:', opts:['66','63','57','75'], ans:'66', explain:'75 − 9 = 66.' },
+    { id:'q15', cat:'8.2a', type:'mcq', prompt:'If every value appears once, the dataset has:', opts:['No mode','Mean = 0','Range = 0','Median = 0'], ans:'No mode', explain:'No repeated mode.' },
+    { id:'q16', cat:'8.2b', type:'mcq', prompt:'Mean of 5, 1, 6:', opts:['4','12','3','6'], ans:'4', explain:'(5+1+6)÷3 = 4.' },
+    { id:'q17', cat:'8.2b', type:'mcq', prompt:'Median of 2, 6, 7, 11, 18:', opts:['7','6','11','8.8'], ans:'7', explain:'Middle of 5 sorted numbers.' },
+    { id:'q18', cat:'8.2b', type:'mcq', prompt:'3 numbers have mean 116. Their total sum is:', opts:['348','116','38.7','232'], ans:'348', explain:'3 × 116 = 348.' },
+    { id:'q19', cat:'8.2b', type:'mcq', prompt:'Median of 12, 13, 14, 15, 18, 19:', opts:['14.5','14','15','15.5'], ans:'14.5', explain:'(14+15)÷2 = 14.5.' },
+    { id:'q20', cat:'8.2b', type:'mcq', prompt:'Mean of 84, 86, 92, 98:', opts:['90','89','91','92'], ans:'90', explain:'360 ÷ 4 = 90.' },
+    { id:'q21', cat:'8.2b', type:'input', prompt:'[UASA Sec A] 5 numbers have mean 117. Total sum:', ans:'585', alt:[], explain:'5 × 117 = 585.' },
+    { id:'q22', cat:'8.2b', type:'input', prompt:'[UASA Sec A] Total 585 − removed 321 =', ans:'264', alt:[], explain:'264.' },
+    { id:'q23', cat:'8.2b', type:'input', prompt:'[UASA Sec A] Remaining 2 numbers sum 264. Their mean:', ans:'132', alt:[], explain:'264 ÷ 2 = 132.' },
+    { id:'q24', cat:'8.1b', type:'input', prompt:'[UASA Sec A] 25 pupils; 16% got 1 riddle. How many?', ans:'4', alt:[], explain:'0.16 × 25 = 4.' },
+    { id:'q25', cat:'8.2a', type:'input', prompt:'[UASA Sec A] Mode of 3.6, 1.2, 2.4, 1.2, 3.6, 1.2:', ans:'1.2', alt:[], explain:'1.2 appears 3 times.' },
+    { id:'q26', cat:'8.2b', type:'input', prompt:'[UASA Sec A] Median of 35.6, 36.6, 37.0, 37.2, 37.5:', ans:'37', alt:['37.0'], explain:'Middle term is 37.' },
+    { id:'q27', cat:'8.2a', type:'input', prompt:'[UASA Sec A] Max 50, range 27. Minimum value:', ans:'23', alt:[], explain:'50 − 27 = 23.' },
+    { id:'q28', cat:'8.2a', type:'match', prompt:'[UASA Sec A] Match term: Max − Min', opts:['Range (极差)','Mode (众数)','Mean (平均数)'], ans:'Range (极差)', explain:'Range = Max − Min.' },
+    { id:'q29', cat:'8.2b', type:'match', prompt:'[UASA Sec A] Match term: Sum ÷ Count', opts:['Mean (平均数)','Median (中位数)','Range (极差)'], ans:'Mean (平均数)', explain:'Mean = Sum ÷ Count.' },
+    { id:'q30', cat:'8.2b', type:'match', prompt:'[UASA Sec A] Match term: Middle sorted value', opts:['Median (中位数)','Mode (众数)','Range (极差)'], ans:'Median (中位数)', explain:'Median is middle.' },
+    { id:'q31', cat:'8.2b', type:'order', prompt:'[UASA Sec A] Sort ascending to find median:', items:['18','6','11','2','7'], ans:['2','6','7','11','18'], explain:'2 < 6 < 7 < 11 < 18.' },
+    { id:'q32', cat:'8.1a', type:'order', prompt:'[UASA Sec A] Order pie percentages smallest → largest:', items:['33%','8%','18%'], ans:['8%','18%','33%'], explain:'8% < 18% < 33%.' },
+    { id:'q33', cat:'8.1b', type:'input', prompt:'[UASA Sec A] 4 bamboo lengths average 5. Total bamboos:', ans:'20', alt:[], explain:'4 × 5 = 20.' },
+    { id:'q34', cat:'8.2b', type:'input', prompt:'[UASA Sec A] Mean of 115, 116, 117:', ans:'116', alt:[], explain:'348 ÷ 3 = 116.' },
+    { id:'q35', cat:'8.1b', type:'input', prompt:'[UASA Sec A] 150 campers; 20% are 10 yrs. How many?', ans:'30', alt:[], explain:'0.2 × 150 = 30.' }
+  ];
+
+  let activeQuizFilter = 'all', rand5Mode = false, currentQuizList = [...quizData];
+  function renderQuiz() {
+    const c = document.getElementById('quiz-container'); c.innerHTML = '';
+    if (!rand5Mode) currentQuizList = activeQuizFilter === 'all' ? quizData : quizData.filter(q => q.cat === activeQuizFilter);
+    document.getElementById('quiz-progress').textContent = `Question ${currentQuizList.length} of ${quizData.length}`;
+    document.getElementById('quiz-correct-count').textContent = state.correctIds.length;
+    currentQuizList.forEach((q, idx) => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.id = 'card-' + q.id;
+      const done = state.correctIds.includes(q.id);
+      let html = `<div class="q-meta"><span class="badge std">${q.cat} • Q${idx+1}</span><div style="display:flex;gap:8px;align-items:center;">${done?'<span style="color:var(--success);font-weight:800;">✓ Mastered</span>':''}<button type="button" class="btn secondary sm reset-card-btn">Reset Card</button></div></div><div class="q-prompt">${q.prompt}</div>`;
+      if (q.type === 'mcq' || q.type === 'match') html += `<div class="options-grid">${q.opts.map(o=>`<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join('')}</div>`;
+      else if (q.type === 'input') html += `<div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" class="subj-in" placeholder="Answer"><button type="button" class="btn sm check-btn">Check</button></div>`;
+      else if (q.type === 'order') html += `<div class="chip-bank">${q.items.map(it=>`<button type="button" class="chip in-bank" data-v="${it}">${it}</button>`).join('')}</div><div class="chip-target"></div><button type="button" class="btn sm check-btn">Check Order</button> <button type="button" class="btn sm secondary clear-chip-btn">Clear</button>`;
+      html += `<div class="fb-slot"></div>`; card.innerHTML = html;
+      const fb = card.querySelector('.fb-slot');
+      card.querySelector('.reset-card-btn').addEventListener('click', () => {
+        fb.innerHTML = '';
+        card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong'));
+        card.querySelectorAll('input').forEach(i=>i.value='');
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        if (bank && target) target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);});
+      });
+      const record = (ok, given) => {
+        if (ok) {
+          fb.innerHTML = `<div class="feedback ok">🎉 Correct! ${q.explain}</div>`;
+          if (!state.correctIds.includes(q.id)) { state.correctIds.push(q.id); state.score += 10; saveState(); document.getElementById('quiz-correct-count').textContent = state.correctIds.length; }
+        } else {
+          fb.innerHTML = `<div class="feedback err">❌ Try again! Your answer: <strong>${given}</strong>. Hint: ${q.explain}</div>`;
+          if (state.settings.autosave && !state.mistakes.some(m=>m.id===q.id)) { state.mistakes.unshift({ id:q.id, prompt:q.prompt, wrong:given, correct:Array.isArray(q.ans)?q.ans.join(' → '):q.ans }); saveState(); }
+        }
+      };
+      if (q.type === 'mcq' || q.type === 'match') card.querySelectorAll('.opt-btn').forEach(b=>b.addEventListener('click',()=>{ const ok=b.dataset.val===q.ans; card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(ok?'correct':'wrong'); record(ok,b.dataset.val); }));
+      else if (q.type === 'input') {
+        const inputEl = card.querySelector('.subj-in');
+        const submit = () => { const raw=inputEl.value.trim().toLowerCase(); const ok=raw===q.ans.toLowerCase()||(q.alt||[]).some(a=>raw===a.toLowerCase()); record(ok,raw||'(blank)'); };
+        card.querySelector('.check-btn').addEventListener('click', submit);
+        inputEl.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
+      } else if (q.type === 'order') {
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        card.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ if(ch.parentElement===bank){ch.classList.remove('in-bank');target.appendChild(ch);}else{ch.classList.add('in-bank');bank.appendChild(ch);} }));
+        card.querySelector('.clear-chip-btn').addEventListener('click',()=>target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);}));
+        card.querySelector('.check-btn').addEventListener('click',()=>{ const picked=Array.from(target.querySelectorAll('.chip')).map(x=>x.dataset.v); record(JSON.stringify(picked)===JSON.stringify(q.ans), picked.join(' → ')); });
+      }
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('quiz-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    rand5Mode = false;
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); activeQuizFilter = p.dataset.filter; renderQuiz();
+  });
+  document.getElementById('btn-rand5').addEventListener('click',()=>{ rand5Mode=true; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active')); currentQuizList=[...quizData].sort(()=>Math.random()-0.5).slice(0,5); renderQuiz(); });
+  document.getElementById('btn-quiz-all-show').addEventListener('click',()=>{ rand5Mode=false; activeQuizFilter='all'; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all')); renderQuiz(); });
+  renderQuiz();
+
+  // 25 Word Problems (5:3:2 -> 12 std, 8 uasa, 5 kbat)
+  const wpData = Array.from({ length: 25 }, (_, i) => {
+    const n = i + 1;
+    const diff = n <= 12 ? 'std' : (n <= 20 ? 'uasa' : 'kbat');
+    const templates = [
+      ['Housing Estate Pie Chart (房屋饼分图)', '200 houses: 35% single-storey, 5% detached. 3/5 of single-storey are Chinese.', ['(a) Single-storey count.','(b) Range with detached.','(c) Non-Chinese single-storey.'], ['Step 1: 35% × 200 = 70.','Step 2: 70 − 10 = 60.','Step 3: 2/5 × 70 = 28.'], '<span class="mark-tag">K1</span> 35%×200 <span class="mark-tag">N1</span> 28'],
+      ['Campers Pie Chart (生活营人数)', '150 campers: 50% are 11 yrs; 1/5 of 11-yr are girls.', ['(a) Total 11-yr campers.','(b) Female 11-yr campers.','(c) Male 11-yr campers.'], ['Step 1: 0.5 × 150 = 75.','Step 2: 1/5 × 75 = 15 girls.','Step 3: 75 − 15 = 60 boys.'], '<span class="mark-tag">N1</span> 60 boys'],
+      ['Reverse Mean Check (逆向平均数)', '5 numbers have mean 117; 3 removed sum to 321.', ['(a) Total of 5 numbers.','(b) Sum of 2 remaining.','(c) Mean of 2 remaining.'], ['Step 1: 5 × 117 = 585.','Step 2: 585 − 321 = 264.','Step 3: 264 ÷ 2 = 132.'], '<span class="mark-tag">N1</span> 132'],
+      ['API Hourly Average (空气污染指数)', '6pm–8pm API: 115, 116, 117. 6pm–9pm mean is 117.', ['(a) Mean 6pm–8pm.','(b) Total for 4 hours.','(c) API at 9pm.'], ['Step 1: 348 ÷ 3 = 116.','Step 2: 4 × 117 = 468.','Step 3: 468 − 348 = 120.'], '<span class="mark-tag">N1</span> 120']
+    ];
+    const t = templates[i % templates.length];
+    return { id:'w'+n, diff, title:`#${n} ${t[0]}`, stem:t[1], sub:t[2], hints:t[3], scheme:t[4] };
+  });
+
+  let wpFilter = 'all';
+  function renderWP() {
+    const c = document.getElementById('wp-container'); c.innerHTML = '';
+    const list = wpFilter === 'all' ? wpData : wpData.filter(w => w.diff === wpFilter);
+    list.forEach(w => {
+      const card = document.createElement('div'); card.className = 'q-card';
+      const cls = w.diff === 'kbat' ? 'kbat' : (w.diff === 'uasa' ? 'uasa' : 'std');
+      const lbl = w.diff === 'kbat' ? 'KBAT (高层次思维)' : (w.diff === 'uasa' ? 'UASA Multi-Step' : 'Standard');
+      let hintIdx = 0;
+      card.innerHTML = `<div class="q-meta"><span class="badge ${cls}">${lbl}</span>${state.wpDoneIds.includes(w.id)?'<span style="color:var(--success);font-weight:800;">✓ Done</span>':''}</div><div class="q-prompt">${w.title}</div><p>${w.stem}</p><div class="wp-subq">${w.sub.map(s=>`<div><strong>${s}</strong></div>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><button type="button" class="btn accent sm hint-btn">💡 Show Next Hint (+1 Step)</button><button type="button" class="btn purple sm scheme-btn">📋 Marking Scheme</button><button type="button" class="btn success sm done-btn">✓ Complete (+15 pts)</button></div><div class="hints-area"></div><div class="scheme-box" style="display:none;"><strong>UASA Marking Scheme:</strong> ${w.scheme}</div>`;
+      const hBtn = card.querySelector('.hint-btn'), hArea = card.querySelector('.hints-area');
+      hBtn.addEventListener('click',()=>{ if(hintIdx<w.hints.length){ const d=document.createElement('div'); d.className='hint-box'; d.textContent=w.hints[hintIdx++]; hArea.appendChild(d); if(hintIdx===w.hints.length) hBtn.disabled=true; } });
+      const sBox = card.querySelector('.scheme-box');
+      card.querySelector('.scheme-btn').addEventListener('click',()=>{ sBox.style.display=sBox.style.display==='none'?'block':'none'; });
+      card.querySelector('.done-btn').addEventListener('click',()=>{ if(!state.wpDoneIds.includes(w.id)){ state.wpDoneIds.push(w.id); state.score+=15; saveState(); renderWP(); } });
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('wp-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    document.querySelectorAll('#wp-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); wpFilter = p.dataset.wp; renderWP();
+  });
+  renderWP();
+
+  function renderMistakes() {
+    const c = document.getElementById('mistakes-container');
+    if (!state.mistakes.length) { c.innerHTML = `<div class="note-box tip">No mistakes recorded yet! <span class="zh">(目前没有错题记录！)</span></div>`; return; }
+    c.innerHTML = state.mistakes.map(m => `<div class="q-card"><div class="q-prompt">${m.prompt}</div><p style="font-size:0.9rem;">Wrong: <strong style="color:var(--danger);">${m.wrong}</strong> | Correct: <strong style="color:var(--success);">${m.correct}</strong></p><button type="button" class="btn sm retry-btn" data-id="${m.id}" style="margin-top:8px;">🔄 Retry Question</button></div>`).join('');
+  }
+  document.getElementById('mistakes-container').addEventListener('click', e => {
+    const b = e.target.closest('.retry-btn'); if (!b) return;
+    rand5Mode = false; activeQuizFilter = 'all';
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+    renderQuiz(); switchTab('quiz');
+    const el = document.getElementById('card-' + b.dataset.id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('btn-clear-mistakes').addEventListener('click',()=>{ state.mistakes=[]; saveState(); renderMistakes(); });
+
+  renderStickers();
+});
+</script>
+</body>
+</html>
+"""
+with open("standard5_math_ch8_data_handling.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+print("Saved standard5_math_ch8_data_handling.html, bytes:", len(html_code.encode("utf-8")))

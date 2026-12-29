@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Standard 5 Math • Ch 7: Coordinates, Ratio & Proportion (五年级数学 • 第七单元：坐标、比与比例)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fa;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --border: #cbd5e1;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --primary-light: #1e3a8a;
+    --accent: #fbbf24;
+    --accent-light: #451a03;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --purple: #a78bfa;
+    --purple-light: #4c1d95;
+    --border: #475569;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  [data-size="large"] { --font-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+  .hide-zh .zh { display: none !important; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e, #2563eb);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: calc(1.12rem * var(--font-scale)); font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: calc(0.82rem * var(--font-scale)); opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1080px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+
+  main { max-width: 1080px; margin: 18px auto; padding: 0 14px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: calc(1.18rem * var(--font-scale)); color: var(--primary); margin-bottom: 10px; }
+  .note-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .note-box.tip { border-left-color: var(--success); background: var(--success-light); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: calc(0.88rem * var(--font-scale));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.accent { background: var(--accent); color: #1e293b; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.sm { padding: 6px 12px; font-size: calc(0.82rem * var(--font-scale)); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-pill {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: calc(0.82rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: calc(0.74rem * var(--font-scale)); font-weight: 800; text-transform: uppercase;
+  }
+  .badge.std { background: var(--primary-light); color: var(--primary-dark); }
+  .badge.uasa { background: var(--accent-light); color: #92400e; }
+  .badge.kbat { background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .badge.std { color: #dbeafe; }
+  [data-theme="dark"] .badge.uasa { color: #fef3c7; }
+  [data-theme="dark"] .badge.kbat { color: #ede9fe; }
+
+  .widget-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .widget-header h4 { font-size: calc(1rem * var(--font-scale)); color: var(--primary); }
+  input[type="text"], input[type="number"], select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(0.9rem * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .q-prompt { font-size: calc(1.02rem * var(--font-scale)); font-weight: 700; margin-bottom: 12px; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .opt-btn {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; text-align: left; font-weight: 600; font-size: calc(0.92rem * var(--font-scale));
+    color: var(--text); cursor: pointer;
+  }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+  [data-theme="dark"] .opt-btn.correct { color: #d1fae5; }
+  [data-theme="dark"] .opt-btn.wrong { color: #fee2e2; }
+
+  .feedback { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback.ok { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+  [data-theme="dark"] .feedback.ok { color: #d1fae5; }
+  [data-theme="dark"] .feedback.err { color: #fee2e2; }
+
+  .chip-bank, .chip-target {
+    display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; padding: 10px;
+    border-radius: 10px; background: var(--surface-alt); border: 2px dashed var(--border); margin: 8px 0;
+  }
+  .chip {
+    background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; user-select: none; border: none;
+  }
+  .chip.in-bank { background: var(--surface); color: var(--text); border: 1.5px solid var(--primary); }
+
+  .wp-subq { margin: 10px 0; padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; }
+  .hint-box {
+    margin-top: 10px; padding: 10px 14px; background: var(--accent-light);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: calc(0.9rem * var(--font-scale));
+  }
+  .scheme-box {
+    margin-top: 10px; padding: 12px 14px; background: var(--surface-alt);
+    border: 1.5px solid var(--purple); border-radius: 10px; font-size: calc(0.88rem * var(--font-scale));
+  }
+  .mark-tag { display: inline-block; background: var(--purple); color: #fff; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px; }
+
+  .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .sticker-card {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 14px;
+    padding: 16px; text-align: center; opacity: 0.5; filter: grayscale(100%);
+  }
+  .sticker-card.unlocked { opacity: 1; filter: none; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+  .sticker-card h4 { margin: 8px 0 4px; }
+  .sticker-card p { font-size: calc(0.78rem * var(--font-scale)); color: var(--text-muted); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .toggle { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 999px; transition: 0.25s; }
+  .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+  .toggle input:checked + .slider { background: var(--primary); }
+  .toggle input:checked + .slider:before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  .grid-dot { cursor: pointer; }
+  .grid-dot:hover { r: 6; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Standard 5 Mathematics • Chapter 7: Coordinates, Ratio & Proportion <span class="zh">(五年级数学 • 第七单元：坐标、比与比例)</span></h1>
+      <p>KSSR Semakan • UASA & KBAT Bilingual Mastery App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">1</span> <span class="zh">连胜天</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">积分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="summary">📖 Summary <span class="zh">(总结)</span></button>
+  <button type="button" class="tab-btn" data-tab="quiz">📝 Quiz Mode <span class="zh">(测验)</span></button>
+  <button type="button" class="tab-btn" data-tab="word">💡 Word Problems <span class="zh">(应用题)</span></button>
+  <button type="button" class="tab-btn" data-tab="mistakes">📕 Mistakes <span class="zh">(错题本)</span></button>
+  <button type="button" class="tab-btn" data-tab="stickers">🏆 Stickers <span class="zh">(贴纸)</span></button>
+  <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">(设置)</span></button>
+</nav>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>7.1 Coordinates in the First Quadrant <span class="zh">(第一象限的坐标)</span></h2>
+      <ul class="clean">
+        <li><strong>Axes & Origin:</strong> Horizontal <strong>x-axis</strong> <span class="zh">(x轴 / 横轴)</span>, vertical <strong>y-axis</strong> <span class="zh">(y轴 / 纵轴)</span>, and <strong>Origin (0, 0)</strong> <span class="zh">(原点)</span>. Always read <strong>(x, y)</strong>: go right first, then up <span class="zh">(先横后直)</span>.</li>
+        <li><strong>Distance:</strong> Horizontal distance <span class="zh">(横向距离)</span> = |x₂ − x₁|; Vertical distance <span class="zh">(直向距离)</span> = |y₂ − y₁|. Multiply by the grid scale (e.g., 1 unit = 2 km) for actual distance.</li>
+      </ul>
+
+      <!-- WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>🧭 Interactive Widget 1: First-Quadrant Coordinate & Distance Explorer <span class="zh">(第一象限坐标与距离模拟器)</span></h4>
+          <select id="grid-scale">
+            <option value="1|unit">1 unit = 1 unit</option>
+            <option value="2|km">1 unit = 2 km</option>
+            <option value="50|m">1 unit = 50 m</option>
+          </select>
+        </div>
+        <p style="font-size:0.86rem;margin-bottom:8px;">Click any two grid intersections to plot <strong>Point A</strong> and <strong>Point B</strong>.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">
+          <svg id="coord-lab-svg" viewBox="0 0 260 260" width="260" height="260" style="background:var(--surface);border-radius:10px;border:1px solid var(--border);"></svg>
+          <div id="coord-lab-info" class="note-box" style="flex:1;min-width:220px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>7.2 Ratio <span class="zh">(比)</span> & 7.3 Proportion <span class="zh">(比例)</span></h2>
+      <ul class="clean">
+        <li><strong>Ratio (a : b):</strong> Part-to-Part <span class="zh">(部分与部分)</span>, Part-to-Whole <span class="zh">(部分与整体)</span>, Whole-to-Part <span class="zh">(整体与部分)</span>. Always convert to the <strong>same unit</strong> first, simplify by HCF, and remember <strong>a ratio has no units</strong> <span class="zh">(比不带单位)</span>.</li>
+        <li><strong>Proportion:</strong> Use the <strong>Unitary Method</strong> <span class="zh">(归一法 — find 1 unit first)</span> or equivalent ratio scaling <span class="zh">(倍比法)</span>.</li>
+      </ul>
+
+      <!-- WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>⚖️ Interactive Widget 2: Ratio Simplifier & Unitary Proportion Lab <span class="zh">(最简比与归一法比例实验室)</span></h4>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+          <div class="note-box" style="margin:0;">
+            <strong>(a) Ratio Simplifier <span class="zh">(化简比)</span></strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              <input type="number" id="r-val1" value="50" style="width:74px;">
+              <select id="r-unit1"><option value="1|sen">sen</option><option value="100|RM">RM</option><option value="1|g">g</option><option value="1000|kg">kg</option><option value="1|cm">cm</option><option value="100|m">m</option><option value="1|min">min</option><option value="60|hr">hr</option></select>
+              <span style="font-weight:800;align-self:center;">:</span>
+              <input type="number" id="r-val2" value="2" style="width:74px;">
+              <select id="r-unit2"><option value="1|sen">sen</option><option value="100|RM" selected>RM</option><option value="1|g">g</option><option value="1000|kg">kg</option><option value="1|cm">cm</option><option value="100|m">m</option><option value="1|min">min</option><option value="60|hr">hr</option></select>
+            </div>
+            <div id="ratio-out" style="margin-top:10px;font-size:0.9rem;"></div>
+          </div>
+          <div class="note-box" style="margin:0;border-left-color:var(--success);">
+            <strong>(b) Unitary Proportion <span class="zh">(归一法)</span></strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;">
+              <input type="number" id="p-qty1" value="4" style="width:60px;"> notebooks = RM
+              <input type="number" id="p-cost1" value="14" step="0.5" style="width:70px;">
+              → <input type="number" id="p-qty2" value="7" style="width:60px;"> notebooks?
+            </div>
+            <div id="prop-out" style="margin-top:10px;font-size:0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Quiz Mode <span class="zh">(测验 — UASA Section A Style)</span></h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn accent sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+          <button type="button" class="btn secondary sm" id="btn-quiz-all-show">Show All</button>
+        </div>
+      </div>
+      <div class="pill-row" id="quiz-filters">
+        <button type="button" class="filter-pill active" data-filter="all">All (35)</button>
+        <button type="button" class="filter-pill" data-filter="7.1a">7.1a Coordinates & Plotting</button>
+        <button type="button" class="filter-pill" data-filter="7.1b">7.1b Horizontal & Vertical Distance</button>
+        <button type="button" class="filter-pill" data-filter="7.2">7.2 Ratios & Simplifying</button>
+        <button type="button" class="filter-pill" data-filter="7.3">7.3 Unitary Proportion</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:12px;color:var(--text-muted);">
+        <span id="quiz-progress">Question 35 of 35</span>
+        <span>Mastered: <strong id="quiz-correct-count">0</strong></span>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD PROBLEMS -->
+  <section id="tab-word" class="tab-panel">
+    <div class="card">
+      <h2>Word Problems <span class="zh">(应用题 — UASA Section B & KBAT)</span></h2>
+      <div class="pill-row" id="wp-filters">
+        <button type="button" class="filter-pill active" data-wp="all">All (25)</button>
+        <button type="button" class="filter-pill" data-wp="std">Standard (12)</button>
+        <button type="button" class="filter-pill" data-wp="uasa">Multi-Step UASA (8)</button>
+        <button type="button" class="filter-pill" data-wp="kbat">KBAT (5)</button>
+      </div>
+      <div id="wp-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button type="button" class="btn danger sm" id="btn-clear-mistakes">🗑 Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks & Achievement Stickers <span class="zh">(连胜与贴纸徽章)</span></h2>
+      <div class="sticker-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Show Chinese <span class="zh">[中文]</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Dark Mode <span class="zh">(深色模式)</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-dark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Auto-save Wrong Answers</strong></div>
+        <label class="toggle"><input type="checkbox" id="set-autosave" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Text Size <span class="zh">(字体大小)</span></strong></div>
+        <select id="set-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong style="color:var(--danger);">Reset All Progress <span class="zh">(重置进度)</span></strong></div>
+        <button type="button" class="btn danger sm" id="btn-reset-open">Reset</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(确定重置？)</span></h3>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary sm" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="btn danger sm" id="btn-reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 's5_math_ch7_coord_ratio_v1';
+  const defaultState = {
+    score: 0, streak: 1, correctIds: [], wpDoneIds: [], mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, size: 'normal' }
+  };
+  let memoryFallback = null;
+
+  const badges = [
+    { id:'b1', name:'Grid Navigator', zh:'坐标导航员', desc:'Master 1 Quiz question', color:'#2563eb', icon:'🧭', check:s=>s.correctIds.length>=1 },
+    { id:'b2', name:'Ratio Simplifier', zh:'化简达人', desc:'Score 50+ points', color:'#0f766e', icon:'⚖️', check:s=>s.score>=50 },
+    { id:'b3', name:'Proportion Pro', zh:'比例大师', desc:'Master 10 Quiz questions', color:'#0891b2', icon:'📊', check:s=>s.correctIds.length>=10 },
+    { id:'b4', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#7c3aed', icon:'🏆', check:s=>s.wpDoneIds.length>=10 },
+    { id:'b5', name:'Distance Ace', zh:'距离高手', desc:'Score 100+ points', color:'#f59e0b', icon:'📏', check:s=>s.score>=100 },
+    { id:'b6', name:'Ratio Solver', zh:'应用题能手', desc:'Complete 3 Word Problems', color:'#ec4899', icon:'📚', check:s=>s.wpDoneIds.length>=3 },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach 3-day streak', color:'#ea580c', icon:'🔥', check:s=>s.streak>=3 },
+    { id:'b8', name:'Math Legend', zh:'数学传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check:s=>s.score>=300 }
+  ];
+
+  function loadState() {
+    try {
+      let raw = memoryFallback;
+      try { raw = localStorage.getItem(STORAGE_KEY) || raw; } catch {}
+      const s = raw ? JSON.parse(raw) : null;
+      return s ? { ...defaultState, ...s, settings: { ...defaultState.settings, ...(s.settings || {}) } } : JSON.parse(JSON.stringify(defaultState));
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  let state = loadState();
+
+  function renderStickers() {
+    const grid = document.getElementById('stickers-grid');
+    if (!grid) return;
+    grid.innerHTML = badges.map(b => {
+      const ok = b.check(state);
+      return `<div class="sticker-card ${ok?'unlocked':''}"><svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="40" r="34" fill="${b.color}" opacity="0.2"/><circle cx="40" cy="40" r="26" fill="${b.color}"/><text x="40" y="48" text-anchor="middle" font-size="24">${b.icon}</text></svg><h4>${b.name} <span class="zh">(${b.zh})</span></h4><p>${b.desc}</p><div style="margin-top:6px;font-weight:800;font-size:0.75rem;color:${ok?'var(--success)':'var(--text-muted)'};">${ok?'UNLOCKED':'LOCKED'}</div></div>`;
+    }).join('');
+  }
+  function saveState() {
+    const ser = JSON.stringify(state);
+    memoryFallback = ser;
+    try { localStorage.setItem(STORAGE_KEY, ser); } catch {}
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-score').textContent = state.score;
+    renderStickers();
+  }
+  function applySettings() {
+    document.body.classList.toggle('hide-zh', !state.settings.zh);
+    document.documentElement.setAttribute('data-theme', state.settings.dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-size', state.settings.size);
+    document.getElementById('set-zh').checked = state.settings.zh;
+    document.getElementById('set-dark').checked = state.settings.dark;
+    document.getElementById('set-autosave').checked = state.settings.autosave;
+    document.getElementById('set-size').value = state.settings.size;
+  }
+  applySettings(); saveState();
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    if (tabName === 'mistakes') renderMistakes();
+    if (tabName === 'stickers') renderStickers();
+  }
+  document.querySelector('nav.tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('set-zh').addEventListener('change', e => { state.settings.zh = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-dark').addEventListener('change', e => { state.settings.dark = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-autosave').addEventListener('change', e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById('set-size').addEventListener('change', e => { state.settings.size = e.target.value; applySettings(); saveState(); });
+  document.getElementById('btn-reset-open').addEventListener('click', () => document.getElementById('reset-modal').classList.add('open'));
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(defaultState));
+    saveState(); applySettings(); renderQuiz(); renderWP(); renderMistakes();
+    document.getElementById('reset-modal').classList.remove('open');
+  });
+
+  // Widget 1: First-Quadrant Coordinate & Distance Explorer
+  let ptA = [2, 3], ptB = [7, 6], nextPt = 'A';
+  function renderCoordLab() {
+    const svg = document.getElementById('coord-lab-svg');
+    const [scaleVal, scaleUnit] = document.getElementById('grid-scale').value.split('|');
+    const sc = +scaleVal;
+    const pad = 28, step = 21;
+    let html = '';
+    for (let i = 0; i <= 10; i++) {
+      const p = pad + i * step;
+      html += `<line x1="${p}" y1="${pad}" x2="${p}" y2="${pad + 10*step}" stroke="var(--border)" stroke-width="${i===0?2:1}"/>`;
+      html += `<line x1="${pad}" y1="${p}" x2="${pad + 10*step}" y2="${p}" stroke="var(--border)" stroke-width="${i===0?2:1}"/>`;
+      html += `<text x="${p}" y="${pad + 10*step + 14}" font-size="9" text-anchor="middle" fill="var(--text-muted)">${i}</text>`;
+      html += `<text x="${pad - 12}" y="${pad + (10-i)*step + 3}" font-size="9" text-anchor="middle" fill="var(--text-muted)">${i}</text>`;
+    }
+    const ax = pad + ptA[0]*step, ay = pad + (10-ptA[1])*step;
+    const bx = pad + ptB[0]*step, by = pad + (10-ptB[1])*step;
+    html += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${ay}" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="4,3"/>`;
+    html += `<line x1="${bx}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--danger)" stroke-width="2.5" stroke-dasharray="4,3"/>`;
+    html += `<circle cx="${ax}" cy="${ay}" r="6" fill="var(--primary)"/><text x="${ax}" y="${ay-9}" font-size="10" font-weight="800" text-anchor="middle" fill="var(--primary)">A(${ptA[0]},${ptA[1]})</text>`;
+    html += `<circle cx="${bx}" cy="${by}" r="6" fill="var(--danger)"/><text x="${bx}" y="${by-9}" font-size="10" font-weight="800" text-anchor="middle" fill="var(--danger)">B(${ptB[0]},${ptB[1]})</text>`;
+    for (let x = 0; x <= 10; x++) {
+      for (let y = 0; y <= 10; y++) {
+        html += `<circle class="grid-dot" cx="${pad+x*step}" cy="${pad+(10-y)*step}" r="5" fill="transparent" data-x="${x}" data-y="${y}"/>`;
+      }
+    }
+    svg.innerHTML = html;
+    svg.querySelectorAll('.grid-dot').forEach(d => d.addEventListener('click', () => {
+      const xy = [+d.dataset.x, +d.dataset.y];
+      if (nextPt === 'A') { ptA = xy; nextPt = 'B'; } else { ptB = xy; nextPt = 'A'; }
+      renderCoordLab();
+    }));
+    const dx = Math.abs(ptB[0] - ptA[0]), dy = Math.abs(ptB[1] - ptA[1]);
+    document.getElementById('coord-lab-info').innerHTML =
+      `<strong>Point A:</strong> (${ptA[0]}, ${ptA[1]}) | <strong>Point B:</strong> (${ptB[0]}, ${ptB[1]})<br>` +
+      `Horizontal Distance <span class="zh">(横向距离)</span>: |${ptB[0]}−${ptA[0]}| = <strong>${dx} units</strong> = <strong>${dx*sc} ${scaleUnit}</strong><br>` +
+      `Vertical Distance <span class="zh">(直向距离)</span>: |${ptB[1]}−${ptA[1]}| = <strong>${dy} units</strong> = <strong>${dy*sc} ${scaleUnit}</strong><br>` +
+      `Next click moves: <strong>Point ${nextPt}</strong>`;
+  }
+  document.getElementById('grid-scale').addEventListener('change', renderCoordLab);
+  renderCoordLab();
+
+  // Widget 2: Ratio Simplifier & Unitary Proportion Lab
+  function gcd(a, b) { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+  function updateRatioLab() {
+    const v1 = +document.getElementById('r-val1').value || 0;
+    const [m1, u1] = document.getElementById('r-unit1').value.split('|');
+    const v2 = +document.getElementById('r-val2').value || 0;
+    const [m2, u2] = document.getElementById('r-unit2').value.split('|');
+    const n1 = Math.round(v1 * (+m1)), n2 = Math.round(v2 * (+m2));
+    const g = gcd(n1, n2);
+    const s1 = n1 / g, s2 = n2 / g;
+    document.getElementById('ratio-out').innerHTML =
+      `Raw: ${v1} ${u1} : ${v2} ${u2}<br>Converted: ${n1} : ${n2}<br>Simplest Ratio (÷${g}): <strong>${s1} : ${s2}</strong>`;
+  }
+  function updatePropLab() {
+    const q1 = +document.getElementById('p-qty1').value || 1;
+    const c1 = +document.getElementById('p-cost1').value || 0;
+    const q2 = +document.getElementById('p-qty2').value || 1;
+    const unit = c1 / q1;
+    const total = unit * q2;
+    document.getElementById('prop-out').innerHTML =
+      `Step 1 (1 unit): RM${c1.toFixed(2)} ÷ ${q1} = <strong>RM${unit.toFixed(2)}</strong><br>` +
+      `Step 2 (${q2} units): RM${unit.toFixed(2)} × ${q2} = <strong>RM${total.toFixed(2)}</strong>`;
+  }
+  ['r-val1','r-unit1','r-val2','r-unit2'].forEach(id => document.getElementById(id).addEventListener('input', updateRatioLab));
+  ['p-qty1','p-cost1','p-qty2'].forEach(id => document.getElementById(id).addEventListener('input', updatePropLab));
+  updateRatioLab(); updatePropLab();
+
+  // 35 Quiz Questions
+  const quizData = [
+    { id:'q1', cat:'7.1a', type:'mcq', prompt:'In coordinates (x, y), which coordinate is written first?', opts:['x-coordinate (horizontal)','y-coordinate (vertical)','Origin','Scale'], ans:'x-coordinate (horizontal)', explain:'Always go right first (x), then up (y).' },
+    { id:'q2', cat:'7.1a', type:'mcq', prompt:'What are the coordinates of the Origin?', opts:['(0, 0)','(1, 1)','(0, 1)','(1, 0)'], ans:'(0, 0)', explain:'Origin is at (0, 0).' },
+    { id:'q3', cat:'7.1a', type:'mcq', prompt:'Bookshop is at (8, 5). Which value is the y-coordinate?', opts:['5','8','13','3'], ans:'5', explain:'The second number is y.' },
+    { id:'q4', cat:'7.1a', type:'mcq', prompt:'Clinic is at (4, 3). Going from Origin to Clinic:', opts:['Right 4, Up 3','Right 3, Up 4','Left 4, Down 3','Up 4, Left 3'], ans:'Right 4, Up 3', explain:'x=4 right, y=3 up.' },
+    { id:'q5', cat:'7.1a', type:'mcq', prompt:'Point P(2, 3) moves 5 units right. New coordinates?', opts:['(7, 3)','(2, 8)','(5, 3)','(7, 8)'], ans:'(7, 3)', explain:'2+5 = 7, y stays 3.' },
+    { id:'q6', cat:'7.1b', type:'mcq', prompt:'Horizontal distance between (4, 3) and (8, 5):', opts:['4 units','2 units','6 units','12 units'], ans:'4 units', explain:'|8 − 4| = 4 units.' },
+    { id:'q7', cat:'7.1b', type:'mcq', prompt:'Vertical distance between (4, 3) and (8, 5):', opts:['2 units','4 units','8 units','1 unit'], ans:'2 units', explain:'|5 − 3| = 2 units.' },
+    { id:'q8', cat:'7.1b', type:'mcq', prompt:'If 1 unit = 2 km, what is the actual distance of 5 units?', opts:['10 km','7 km','2.5 km','20 km'], ans:'10 km', explain:'5 × 2 km = 10 km.' },
+    { id:'q9', cat:'7.1b', type:'mcq', prompt:'Horizontal distance between (8, 2) and (8, 7):', opts:['0 units','5 units','8 units','9 units'], ans:'0 units', explain:'Same x-coordinate: |8 − 8| = 0.' },
+    { id:'q10', cat:'7.1b', type:'mcq', prompt:'Vertical distance between (2, 3) and (7, 6):', opts:['3 units','5 units','8 units','9 units'], ans:'3 units', explain:'|6 − 3| = 3 units.' },
+    { id:'q11', cat:'7.2', type:'mcq', prompt:'Yellow triangles: 4, Red triangles: 3. Ratio yellow to red?', opts:['4 : 3','3 : 4','4 : 7','3 : 7'], ans:'4 : 3', explain:'Part-to-part = 4 : 3.' },
+    { id:'q12', cat:'7.2', type:'mcq', prompt:'Simplify 2 : 8:', opts:['1 : 4','2 : 4','1 : 2','4 : 1'], ans:'1 : 4', explain:'Divide both by 2.' },
+    { id:'q13', cat:'7.2', type:'mcq', prompt:'Does a ratio carry units (e.g., cm, kg, RM)?', opts:['No','Yes, always','Only RM','Only kg'], ans:'No', explain:'Ratios have no units.' },
+    { id:'q14', cat:'7.2', type:'mcq', prompt:'50 sen : RM2 in simplest form:', opts:['1 : 4','50 : 2','1 : 2','5 : 2'], ans:'1 : 4', explain:'50 : 200 → 1 : 4.' },
+    { id:'q15', cat:'7.2', type:'mcq', prompt:'400 g : 1.2 kg in simplest form:', opts:['1 : 3','4 : 12','1 : 4','3 : 1'], ans:'1 : 3', explain:'400 : 1200 → 1 : 3.' },
+    { id:'q16', cat:'7.3', type:'mcq', prompt:'2 boxes hold 12 dictionaries. How many in 5 boxes?', opts:['30','24','60','18'], ans:'30', explain:'1 box = 6, 5 boxes = 30.' },
+    { id:'q17', cat:'7.3', type:'mcq', prompt:'4 people pay RM16. How much for 9 people?', opts:['RM36','RM32','RM40','RM28'], ans:'RM36', explain:'1 person = RM4, 9×4 = RM36.' },
+    { id:'q18', cat:'7.3', type:'mcq', prompt:'6 plates of cake weigh 1 800 g. Weight of 2 plates?', opts:['600 g','300 g','900 g','1 200 g'], ans:'600 g', explain:'1 plate = 300 g, 2×300 = 600 g.' },
+    { id:'q19', cat:'7.3', type:'mcq', prompt:'8 hours parking costs RM12.80. Cost for 12 hours?', opts:['RM19.20','RM16.00','RM18.40','RM20.00'], ans:'RM19.20', explain:'1 hr = RM1.60, 12×1.60 = RM19.20.' },
+    { id:'q20', cat:'7.3', type:'mcq', prompt:'10 oranges need 6 apples. 15 oranges need how many apples?', opts:['9','8','10','12'], ans:'9', explain:'1.5×6 = 9 apples.' },
+    { id:'q21', cat:'7.2', type:'input', prompt:'[UASA Sec A] Simplify ratio 16 : 72 (format a:b):', ans:'2:9', alt:['2 : 9'], explain:'Divide both by 8 → 2:9.' },
+    { id:'q22', cat:'7.2', type:'input', prompt:'[UASA Sec A] Complete: 2 : 5 = 4 : ___', ans:'10', alt:[], explain:'Multiply by 2.' },
+    { id:'q23', cat:'7.3', type:'input', prompt:'[UASA Sec A] Complete: 14 : 3 = ___ : 9', ans:'42', alt:[], explain:'14 × 3 = 42.' },
+    { id:'q24', cat:'7.1b', type:'input', prompt:'[UASA Sec A] Distance between (2, 3) and (7, 6) horizontal units:', ans:'5', alt:['5 units'], explain:'|7 − 2| = 5.' },
+    { id:'q25', cat:'7.3', type:'input', prompt:'[UASA Sec A] 4 lions eat 24 kg meat/day. How many kg for 6 lions?', ans:'36', alt:['36 kg'], explain:'1 lion = 6 kg, 6×6 = 36 kg.' },
+    { id:'q26', cat:'7.3', type:'input', prompt:'[UASA Sec A] 8 spoons salt : 80 mℓ water. Spoons for 200 mℓ?', ans:'20', alt:['20 spoons'], explain:'1 spoon per 10 mℓ → 20.' },
+    { id:'q27', cat:'7.2', type:'input', prompt:'[UASA Sec A] Boys:Girls = 6:7. Ratio of boys to total students (a:b):', ans:'6:13', alt:['6 : 13'], explain:'6 + 7 = 13 → 6:13.' },
+    { id:'q28', cat:'7.2', type:'match', prompt:'[UASA Sec A] Match 25 min : 1 hour:', opts:['5:12','1:4','2:5'], ans:'5:12', explain:'25 : 60 → 5:12.' },
+    { id:'q29', cat:'7.2', type:'match', prompt:'[UASA Sec A] Match 600 mℓ : 1.5 ℓ:', opts:['2:5','1:5','3:5'], ans:'2:5', explain:'600 : 1500 → 2:5.' },
+    { id:'q30', cat:'7.2', type:'match', prompt:'[UASA Sec A] Match 80 sen : RM4:', opts:['1:5','1:4','2:5'], ans:'1:5', explain:'80 : 400 → 1:5.' },
+    { id:'q31', cat:'7.2', type:'order', prompt:'[UASA Sec A] Order ratios smallest → largest:', items:['1:2','1:4','3:4'], ans:['1:4','1:2','3:4'], explain:'0.25 < 0.5 < 0.75.' },
+    { id:'q32', cat:'7.1a', type:'order', prompt:'[UASA Sec A] Order coordinates moving right:', items:['(5, 2)','(2, 2)','(8, 2)'], ans:['(2, 2)','(5, 2)','(8, 2)'], explain:'x increases: 2, 5, 8.' },
+    { id:'q33', cat:'7.1a', type:'plot', prompt:'[UASA Sec A] Click (4, 3) on the grid below:', ans:[4,3], explain:'Right 4, Up 3.' },
+    { id:'q34', cat:'7.1b', type:'input', prompt:'[UASA Sec A] 5 units = 10 km. What is 11 units (km)?', ans:'22', alt:['22 km'], explain:'1 unit = 2 km → 22 km.' },
+    { id:'q35', cat:'7.3', type:'input', prompt:'[UASA Sec A] 50 m rope = 40 kg. Mass of 40 m rope (kg)?', ans:'32', alt:['32 kg'], explain:'40×40÷50 = 32 kg.' }
+  ];
+
+  let activeQuizFilter = 'all', rand5Mode = false, currentQuizList = [...quizData];
+  function renderQuiz() {
+    const c = document.getElementById('quiz-container'); c.innerHTML = '';
+    if (!rand5Mode) currentQuizList = activeQuizFilter === 'all' ? quizData : quizData.filter(q => q.cat === activeQuizFilter);
+    document.getElementById('quiz-progress').textContent = `Question ${currentQuizList.length} of ${quizData.length}`;
+    document.getElementById('quiz-correct-count').textContent = state.correctIds.length;
+    currentQuizList.forEach((q, idx) => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.id = 'card-' + q.id;
+      const done = state.correctIds.includes(q.id);
+      let html = `<div class="q-meta"><span class="badge std">${q.cat} • Q${idx+1}</span><div style="display:flex;gap:8px;align-items:center;">${done?'<span style="color:var(--success);font-weight:800;">✓ Mastered</span>':''}<button type="button" class="btn secondary sm reset-card-btn">Reset Card</button></div></div><div class="q-prompt">${q.prompt}</div>`;
+      if (q.type === 'mcq' || q.type === 'match') html += `<div class="options-grid">${q.opts.map(o=>`<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join('')}</div>`;
+      else if (q.type === 'input') html += `<div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" class="subj-in" placeholder="Answer"><button type="button" class="btn sm check-btn">Check</button></div>`;
+      else if (q.type === 'order') html += `<div class="chip-bank">${q.items.map(it=>`<button type="button" class="chip in-bank" data-v="${it}">${it}</button>`).join('')}</div><div class="chip-target"></div><button type="button" class="btn sm check-btn">Check Order</button> <button type="button" class="btn sm secondary clear-chip-btn">Clear</button>`;
+      else if (q.type === 'plot') {
+        const pad=22, step=22;
+        let s=`<svg class="mini-grid" viewBox="0 0 180 180" width="180" height="180" style="background:var(--surface-alt);border-radius:8px;border:1px solid var(--border);">`;
+        for(let i=0;i<=6;i++){
+          const p=pad+i*step;
+          s+=`<line x1="${p}" y1="${pad}" x2="${p}" y2="${pad+6*step}" stroke="var(--border)"/>`;
+          s+=`<line x1="${pad}" y1="${p}" x2="${pad+6*step}" y2="${p}" stroke="var(--border)"/>`;
+          s+=`<text x="${p}" y="${pad+6*step+12}" font-size="9" text-anchor="middle" fill="var(--text-muted)">${i}</text>`;
+          s+=`<text x="${pad-10}" y="${pad+(6-i)*step+3}" font-size="9" text-anchor="middle" fill="var(--text-muted)">${i}</text>`;
+        }
+        for(let x=0;x<=6;x++) for(let y=0;y<=6;y++) s+=`<circle class="grid-dot" cx="${pad+x*step}" cy="${pad+(6-y)*step}" r="6" fill="transparent" data-x="${x}" data-y="${y}"/>`;
+        s+=`</svg>`;
+        html += s;
+      }
+      html += `<div class="fb-slot"></div>`; card.innerHTML = html;
+      const fb = card.querySelector('.fb-slot');
+      card.querySelector('.reset-card-btn').addEventListener('click', () => {
+        fb.innerHTML = '';
+        card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong'));
+        card.querySelectorAll('input').forEach(i=>i.value='');
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        if (bank && target) target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);});
+      });
+      const record = (ok, given) => {
+        if (ok) {
+          fb.innerHTML = `<div class="feedback ok">🎉 Correct! ${q.explain}</div>`;
+          if (!state.correctIds.includes(q.id)) { state.correctIds.push(q.id); state.score += 10; saveState(); document.getElementById('quiz-correct-count').textContent = state.correctIds.length; }
+        } else {
+          fb.innerHTML = `<div class="feedback err">❌ Try again! Your answer: <strong>${given}</strong>. Hint: ${q.explain}</div>`;
+          if (state.settings.autosave && !state.mistakes.some(m=>m.id===q.id)) { state.mistakes.unshift({ id:q.id, prompt:q.prompt, wrong:given, correct:Array.isArray(q.ans)?q.ans.join(', '):q.ans }); saveState(); }
+        }
+      };
+      if (q.type === 'mcq' || q.type === 'match') card.querySelectorAll('.opt-btn').forEach(b=>b.addEventListener('click',()=>{ const ok=b.dataset.val===q.ans; card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(ok?'correct':'wrong'); record(ok,b.dataset.val); }));
+      else if (q.type === 'input') {
+        const inputEl = card.querySelector('.subj-in');
+        const submit = () => { const raw=inputEl.value.trim().toLowerCase(); const ok=raw===q.ans.toLowerCase()||(q.alt||[]).some(a=>raw===a.toLowerCase()); record(ok,raw||'(blank)'); };
+        card.querySelector('.check-btn').addEventListener('click', submit);
+        inputEl.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
+      } else if (q.type === 'order') {
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        card.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ if(ch.parentElement===bank){ch.classList.remove('in-bank');target.appendChild(ch);}else{ch.classList.add('in-bank');bank.appendChild(ch);} }));
+        card.querySelector('.clear-chip-btn').addEventListener('click',()=>target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);}));
+        card.querySelector('.check-btn').addEventListener('click',()=>{ const picked=Array.from(target.querySelectorAll('.chip')).map(x=>x.dataset.v); record(JSON.stringify(picked)===JSON.stringify(q.ans), picked.join(' → ')); });
+      } else if (q.type === 'plot') {
+        card.querySelectorAll('.grid-dot').forEach(d=>d.addEventListener('click',()=>{
+          const x=+d.dataset.x, y=+d.dataset.y;
+          record(x===q.ans[0]&&y===q.ans[1], `(${x}, ${y})`);
+        }));
+      }
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('quiz-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    rand5Mode = false;
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); activeQuizFilter = p.dataset.filter; renderQuiz();
+  });
+  document.getElementById('btn-rand5').addEventListener('click',()=>{ rand5Mode=true; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active')); currentQuizList=[...quizData].sort(()=>Math.random()-0.5).slice(0,5); renderQuiz(); });
+  document.getElementById('btn-quiz-all-show').addEventListener('click',()=>{ rand5Mode=false; activeQuizFilter='all'; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all')); renderQuiz(); });
+  renderQuiz();
+
+  // 25 Word Problems (5:3:2 -> 12 std, 8 uasa, 5 kbat)
+  const wpData = Array.from({ length: 25 }, (_, i) => {
+    const n = i + 1;
+    const diff = n <= 12 ? 'std' : (n <= 20 ? 'uasa' : 'kbat');
+    const templates = [
+      ['Town Map Navigation (地图坐标导航)', 'Home to School is 5 units = 10 km; School to Shop is 11 units.', ['(a) Distance of 1 unit.','(b) School to Shop distance (km).','(c) Horizontal:Vertical ratio if (3,2).'], ['Step 1: 10 ÷ 5 = 2 km/unit.','Step 2: 11 × 2 = 22 km.','Step 3: Ratio 3 : 2.'], '<span class="mark-tag">K1</span> 10÷5 <span class="mark-tag">N1</span> 22 km'],
+      ['School Students Ratio (男女生人数比)', 'Year 5 boys:girls = 5:3. There are 42 girls.', ['(a) Find 1 part.','(b) Boys count.','(c) Total Year 5 students.'], ['Step 1: 42 ÷ 3 = 14.','Step 2: 5 × 14 = 70 boys.','Step 3: 70 + 42 = 112 students.'], '<span class="mark-tag">K1</span> 42÷3×8 <span class="mark-tag">N1</span> 112'],
+      ['Flower Garden Ratio (花圃花卉比)', 'Roses:Orchids = 5:7. Total = 168 pots.', ['(a) Total parts.','(b) Pots per part.','(c) Number of rose pots.'], ['Step 1: 5 + 7 = 12 parts.','Step 2: 168 ÷ 12 = 14.','Step 3: 5 × 14 = 70 pots.'], '<span class="mark-tag">N1</span> 70 pots'],
+      ['Bus Passengers (长途巴士乘客)', '42 passengers. Adults:Children = 5:1. Boys:Girls = 4:3.', ['(a) Total children.','(b) 1 part of children.','(c) Number of girls.'], ['Step 1: 42 ÷ 6 = 7 children.','Step 2: 7 ÷ 7 = 1.','Step 3: 3 × 1 = 3 girls.'], '<span class="mark-tag">N1</span> 3 girls']
+    ];
+    const t = templates[i % templates.length];
+    return { id:'w'+n, diff, title:`#${n} ${t[0]}`, stem:t[1], sub:t[2], hints:t[3], scheme:t[4] };
+  });
+
+  let wpFilter = 'all';
+  function renderWP() {
+    const c = document.getElementById('wp-container'); c.innerHTML = '';
+    const list = wpFilter === 'all' ? wpData : wpData.filter(w => w.diff === wpFilter);
+    list.forEach(w => {
+      const card = document.createElement('div'); card.className = 'q-card';
+      const cls = w.diff === 'kbat' ? 'kbat' : (w.diff === 'uasa' ? 'uasa' : 'std');
+      const lbl = w.diff === 'kbat' ? 'KBAT (高层次思维)' : (w.diff === 'uasa' ? 'UASA Multi-Step' : 'Standard');
+      let hintIdx = 0;
+      card.innerHTML = `<div class="q-meta"><span class="badge ${cls}">${lbl}</span>${state.wpDoneIds.includes(w.id)?'<span style="color:var(--success);font-weight:800;">✓ Done</span>':''}</div><div class="q-prompt">${w.title}</div><p>${w.stem}</p><div class="wp-subq">${w.sub.map(s=>`<div><strong>${s}</strong></div>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><button type="button" class="btn accent sm hint-btn">💡 Show Next Hint (+1 Step)</button><button type="button" class="btn purple sm scheme-btn">📋 Marking Scheme</button><button type="button" class="btn success sm done-btn">✓ Complete (+15 pts)</button></div><div class="hints-area"></div><div class="scheme-box" style="display:none;"><strong>UASA Marking Scheme:</strong> ${w.scheme}</div>`;
+      const hBtn = card.querySelector('.hint-btn'), hArea = card.querySelector('.hints-area');
+      hBtn.addEventListener('click',()=>{ if(hintIdx<w.hints.length){ const d=document.createElement('div'); d.className='hint-box'; d.textContent=w.hints[hintIdx++]; hArea.appendChild(d); if(hintIdx===w.hints.length) hBtn.disabled=true; } });
+      const sBox = card.querySelector('.scheme-box');
+      card.querySelector('.scheme-btn').addEventListener('click',()=>{ sBox.style.display=sBox.style.display==='none'?'block':'none'; });
+      card.querySelector('.done-btn').addEventListener('click',()=>{ if(!state.wpDoneIds.includes(w.id)){ state.wpDoneIds.push(w.id); state.score+=15; saveState(); renderWP(); } });
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('wp-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    document.querySelectorAll('#wp-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); wpFilter = p.dataset.wp; renderWP();
+  });
+  renderWP();
+
+  function renderMistakes() {
+    const c = document.getElementById('mistakes-container');
+    if (!state.mistakes.length) { c.innerHTML = `<div class="note-box tip">No mistakes recorded yet! <span class="zh">(目前没有错题记录！)</span></div>`; return; }
+    c.innerHTML = state.mistakes.map(m => `<div class="q-card"><div class="q-prompt">${m.prompt}</div><p style="font-size:0.9rem;">Wrong: <strong style="color:var(--danger);">${m.wrong}</strong> | Correct: <strong style="color:var(--success);">${m.correct}</strong></p><button type="button" class="btn sm retry-btn" data-id="${m.id}" style="margin-top:8px;">🔄 Retry Question</button></div>`).join('');
+  }
+  document.getElementById('mistakes-container').addEventListener('click', e => {
+    const b = e.target.closest('.retry-btn'); if (!b) return;
+    rand5Mode = false; activeQuizFilter = 'all';
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+    renderQuiz(); switchTab('quiz');
+    const el = document.getElementById('card-' + b.dataset.id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('btn-clear-mistakes').addEventListener('click',()=>{ state.mistakes=[]; saveState(); renderMistakes(); });
+
+  renderStickers();
+});
+</script>
+</body>
+</html>

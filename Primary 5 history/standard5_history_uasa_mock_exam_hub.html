@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 全册总复习与UASA模拟考场 (Units 1–12)</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-2: #fef9e7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #ca8a04;
+      --gold-soft: #fef08a;
+      --crimson: #991b1b;
+      --navy: #1e3a8a;
+      --teal: #0f766e;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #e2d5a8;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0c1220;
+      --surface: #151f35;
+      --surface-2: #202d49;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --crimson: #f87171;
+      --navy: #60a5fa;
+      --teal: #2dd4bf;
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #334155;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term { color: var(--teal); font-weight: 600; font-style: italic; }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #0f172a 0%, #991b1b 52%, #a16207 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1220px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.1rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.83rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-weight: 700;
+      font-size: calc(0.86rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 13px;
+      font-size: calc(0.86rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: #713f12; }
+
+    main { max-width: 1220px; margin: 0 auto; padding: 20px 18px 60px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 12px;
+      color: var(--crimson);
+      font-size: calc(1.16rem * var(--font-scale));
+      font-weight: 800;
+    }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    body.dark .hook-box { color: #fef08a; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .flip-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .flip-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .flip-front { font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .flip-back { display: none; font-size: 0.9rem; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .flip-card.flipped .flip-back { display: block; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.87rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin: 10px 0 16px; }
+    .nav-cell {
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .nav-cell.done { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 13px;
+      margin: 5px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.selected { border-color: var(--navy); background: var(--indigo-soft); }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-right: 6px; }
+    .badge-unit { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-mark { background: var(--gold-soft); color: #854d0e; }
+    body.dark .badge-mark { color: #fde047; }
+
+    .bar-wrap { margin-bottom: 10px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { height: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width 0.3s; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 430px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+    textarea, select.form-select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Grand UASA Mock Exam &amp; Revision Hub (五年级历史 • 全册总复习与UASA模拟考场)</h1>
+          <p>KSSR Semakan Units 1–12 • Master Mnemonics &amp; Full 50-Mark UASA Papers (全册口诀宝典 • 仿真模拟试卷)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+          <div class="counter-pill">🏆 最佳等级 <span id="bestGradeCount">-</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="cheat">1. 全册口诀宝典 (1–12)</button>
+        <button class="tab-btn" data-tab="paper1">2. 模拟试卷一 (50分)</button>
+        <button class="tab-btn" data-tab="paper2">3. 模拟试卷二 (50分)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本与弱项 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/10)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: MASTER CHEAT SHEET -->
+    <section id="tab-cheat" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">三大主题知识岛 (3 Thematic Story Islands — Units 1–12)</h2>
+        <div class="pill-row" id="islandTabs">
+          <button class="pill active" data-island="1">岛 1：国家遗产 (Units 1–3)</button>
+          <button class="pill" data-island="2">岛 2：独立抗争 (Units 4–6)</button>
+          <button class="pill" data-island="3">岛 3：国家象征 (Units 7–12)</button>
+        </div>
+        <div id="islandContent"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">全册互动大师小游戏 1：历史年份与事件连连看 (Chronology Blitz)</h2>
+        <p style="color:var(--muted);margin-top:0;">点击左侧年份，再点击右侧对应事件完成配对（共 10 组）：</p>
+        <div class="grid-2" id="chronoGame"></div>
+        <div id="chronoStatus" class="feedback" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>全册互动大师小游戏 2：国家象征与英雄快问快答 (60s Lightning Round)</span>
+          <button class="btn btn-gold" id="btnStartLightning">⚡ 开始 60 秒挑战</button>
+        </div>
+        <div style="font-weight:700;margin-bottom:8px;">
+          倒计时：<span id="lightningTimer">60</span>s • 命中：<span id="lightningHits">0</span>
+        </div>
+        <div id="lightningBox" class="q-card">点击「开始 60 秒挑战」作答。</div>
+      </div>
+    </section>
+
+    <!-- TAB 2 & 3: MOCK PAPERS -->
+    <section id="tab-paper1" class="tab-panel"></section>
+    <section id="tab-paper2" class="tab-panel"></section>
+
+    <!-- TAB 4: MISTAKES & WEAK UNITS -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">12 单元掌握度诊断 (Unit-by-Unit Diagnostic)</h2>
+        <div id="unitBars"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">全册成就贴纸 (10 Grand Badges)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>考试计时提示 (Exam Timer Alerts)</strong></div>
+          <input type="checkbox" id="toggleAlerts" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="form-select" style="width:auto;">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置全册进度？</h3>
+      <p>此操作将清空模拟考成绩、错题本、贴纸与积分。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_uasa_hub_v1";
+
+      const ISLANDS = {
+        1: [
+          { unit: "Unit 1", title: "君主立宪是国家保护伞 (Institusi Raja)", rhyme: "柔吉丹彭霹雪登七苏丹，玻璃市 Raja，森美兰 Yang di-Pertuan Besar，槟甲沙砂 Yang di-Pertua Negeri", detail: "Waadat（君臣协议：斯里德里布阿纳与德芒乐巴尔达温）、Daulat & Derhaka；演变：君主专制 → 英顾问制 → 君主立宪（Raja Berperlembagaan）。" },
+          { unit: "Unit 2", title: "马来西亚的伊斯兰教 (Agama Islam)", rhyme: "三路传入（阿拉伯/波斯、印度、中国）、三石佐证（吉打903M、彭亨1028M、登嘉楼石碑1303M）", detail: "《马六甲法典》（Hukum Kanun Melaka）；联邦宪法第3(1)条：国家元首为无君主州属及联邦直辖区伊斯兰教首脑。" },
+          { unit: "Unit 3", title: "马来语是我们的遗产 (Bahasa Melayu Warisan Kita)", rhyme: "南岛语系（Rumpun Austronesia）→ 古、古典、前现代、现代（Rumi）", detail: "马六甲港口通用语（Lingua Franca）；借词翻转卡：梵语（Sanskrit）、阿拉伯语、华语、淡米尔语、欧洲语。" }
+        ],
+        2: [
+          { unit: "Unit 4", title: "国家主权的挑战 (Kedaulatan Negara Dicabar)", rhyme: "葡 1511、荷 1641、英 1786、日 1941、再回英 • 3G（Gold, Glory, Gospel）", detail: "海峡殖民地（NNS：槟甲新3港）、马来联邦（NNMB：霹雪森彭4州）、马来属邦（NNMTB：吉玻丹登柔5州）、砂拉越布鲁克与沙巴渣打公司（SBUB）。" },
+          { unit: "Unit 5", title: "地方领袖的起义与抗争 (Bangkit Berjuang)", rhyme: "多赛（南宁）、伦塔与沙里夫马沙呵（砂）、马哈拉惹里拉（霹）、安塔（森）、巴哈曼（彭）、末沙烈与安达南（沙）、督江谷（丹）、阿都拉曼林望（登）", detail: "十大地方领袖捍卫主权与传统权益。" },
+          { unit: "Unit 6", title: "国家独立的历史 (Sejarah Kemerdekaan)", rhyme: "1946 反对马来亚联邦 → 联盟 → 1956年2月8日伦敦协定 → 1957年8月31日独立", detail: "拿督翁嘉化；联盟领袖（东姑阿都拉曼、敦陈祯禄、敦善班丹、敦李孝式）；1956年2月20日班达希里草场；1957年8月30日午夜降旗；默迪卡体育场七声 Merdeka！" }
+        ],
+        3: [
+          { unit: "Unit 7", title: "国家元首 (Yang di-Pertuan Agong)", rhyme: "森雪玻登吉丹彭柔霹 • 统治者理事会选举，任期5年", detail: "登基大典（Istiadat Pertabalan）五步骤与皇室御用器物（Alat Kebesaran Diraja：Muskat、Pending Diraja、Cogan Alam）。" },
+          { unit: "Unit 8", title: "国徽 (Jata Negara)", rhyme: "红黄雪兰莪，黑白彭亨，黑白黄霹雳，红黑黄森美兰", detail: "14角星与新月、双虎、五把马来短剑（NNMTB）、1965年大红花、格言 Bersekutu Bertambah Mutu。" },
+          { unit: "Unit 9", title: "国旗 (Jalur Gemilang)", rhyme: "1950年5月26日首升 • 1997年8月31日命名 • 14条纹（7红7白）", detail: "设计师莫哈末韩查（Mohamed bin Hamzah）；四色：红、白、深蓝、黄。" },
+          { unit: "Unit 10", title: "国歌 (Negaraku)", rhyme: "取材霹雳州歌旋律 • 1957年8月31日首奏", detail: "东姑阿都拉曼委员会主导；领会歌词含义，唱国歌须立正致敬。" },
+          { unit: "Unit 11", title: "国语 (Bahasa Kebangsaan)", rhyme: "三大法盾：第152条、1963/67国语法令、1996教育法令", detail: "四大机构：国家语文局（DBP）、国大（UKM）、国家翻译与书籍院（ITBM）、师范学院（IPG）。" },
+          { unit: "Unit 12", title: "国花 (Bunga Raya)", rhyme: "1958年7花评选 • 1960年7月28日宣布 • Hibiscus rosa-sinensis", detail: "红象征坚毅勇敢与团结；五瓣象征五大国家原则（Rukun Negara）。" }
+        ]
+      };
+
+      const CHRONO_PAIRS = [
+        { year: "903 M", event: "吉打伊斯兰石碑佐证" },
+        { year: "1303 M", event: "登嘉楼刻石（Batu Bersurat）" },
+        { year: "1511", event: "葡萄牙占领马六甲" },
+        { year: "1786", event: "英殖民介入槟城" },
+        { year: "1941", event: "日军登陆马来亚" },
+        { year: "1946", event: "反对马来亚联邦（Malayan Union）" },
+        { year: "26 Mei 1950", event: "联合邦国旗首升" },
+        { year: "31 Ogos 1957", event: "马来亚联合邦独立" },
+        { year: "28 Julai 1960", event: "宣布大红花为国花" },
+        { year: "31 Ogos 1997", event: "国旗命名为 Jalur Gemilang" }
+      ];
+
+      const LIGHTNING_ITEMS = [
+        { q: "国徽中央四色：红、黑、白、黄代表哪一州？", a: "森美兰", opts: ["森美兰", "雪兰莪", "彭亨", "玻璃市"] },
+        { q: "国家语文局的马来文缩写是？", a: "DBP", opts: ["DBP", "UKM", "ITBM", "IPG"] },
+        { q: "反抗英殖民统治的南宁领袖是？", a: "Dol Said", opts: ["Dol Said", "Tok Janggut", "Mat Salleh", "Rentap"] },
+        { q: "大红花的五片花瓣象征？", a: "Rukun Negara", opts: ["Rukun Negara", "14州属", "4种语言", "3G因素"] },
+        { q: "国歌 Negaraku 取材自哪一州歌旋律？", a: "霹雳", opts: ["霹雳", "柔佛", "吉打", "登嘉楼"] }
+      ];
+
+      const STICKERS = [
+        { id: "s1", icon: "🗺️", name: "全册通 (All-Units Explorer)", desc: "浏览三大知识岛全部单元" },
+        { id: "s2", icon: "⏳", name: "年份大师", desc: "完成全册历史年份连连看" },
+        { id: "s3", icon: "⚡", name: "闪电快答手", desc: "快问快答累计命中 ≥ 3 题" },
+        { id: "s4", icon: "📝", name: "试卷一挑战者", desc: "提交 UASA 模拟试卷一" },
+        { id: "s5", icon: "📘", name: "试卷二挑战者", desc: "提交 UASA 模拟试卷二" },
+        { id: "s6", icon: "🎯", name: "选择题满分王 (Bahagian A Ace)", desc: "单份试卷选择题 ≥ 18/20" },
+        { id: "s7", icon: "🧠", name: "爱国思维大师 (KBAT Patriot)", desc: "完成试卷自评与关键词核对" },
+        { id: "s8", icon: "🛡️", name: "错题克星", desc: "重做并清空错题记录" },
+        { id: "s9", icon: "🌟", name: "积分达人", desc: "累计积分达 120 分" },
+        { id: "s10", icon: "👑", name: "模拟考A级状元 (Grade A Champion)", desc: "任一试卷达 A 级（≥ 40/50）" }
+      ];
+
+      function makeSvg(kind) {
+        if (kind === "jata") return `<svg viewBox="0 0 220 72" width="220" height="72"><rect width="220" height="72" rx="8" fill="#fef3c7"/><polygon points="110,10 155,24 140,62 80,62 65,24" fill="#991b1b" stroke="#ca8a04" stroke-width="3"/><text x="110" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">JATA NEGARA</text></svg>`;
+        if (kind === "flag") return `<svg viewBox="0 0 220 72" width="220" height="72"><rect width="220" height="72" rx="6" fill="#dc2626"/><rect y="12" width="220" height="10" fill="#fff"/><rect y="34" width="220" height="10" fill="#fff"/><rect y="56" width="220" height="10" fill="#fff"/><rect width="100" height="40" fill="#1e3a8a"/><circle cx="52" cy="20" r="11" fill="#facc15"/></svg>`;
+        return `<svg viewBox="0 0 220 72" width="220" height="72"><rect width="220" height="72" rx="8" fill="#fee2e2"/><circle cx="110" cy="36" r="22" fill="#dc2626"/><circle cx="110" cy="36" r="6" fill="#facc15"/><text x="110" y="66" text-anchor="middle" font-size="9" font-weight="bold" fill="#991b1b">SEJARAH UASA</text></svg>`;
+      }
+
+      const PAPERS = {
+        paper1: {
+          title: "UASA 模拟试卷一 (Mock Paper 1 — 50 Marks, 75 Mins)",
+          secA: [
+            { id: "P1A01", u: 1, svg: "jata", q: "《马来纪年》记载的君臣协议（Waadat）发生在哪两位人物之间？", opts: ["斯里德里布阿纳与德芒乐巴尔达温", "东姑阿都拉曼与拿督翁", "莫哈末韩查与敦马哈迪", "多赛与伦塔"], ans: 0 },
+            { id: "P1A02", u: 1, q: "下列哪一州属的统治者称号为 Raja？", opts: ["玻璃市（Perlis）", "雪兰莪（Selangor）", "柔佛（Johor）", "彭亨（Pahang）"], ans: 0 },
+            { id: "P1A03", u: 2, q: "登嘉楼刻石（Batu Bersurat Terengganu）的年份是？", opts: ["1303 M", "903 M", "1028 M", "1511 M"], ans: 0 },
+            { id: "P1A04", u: 2, q: "联邦宪法第3(1)条阐明伊斯兰教为？", opts: ["联邦宗教（Agama Persekutuan）", "唯一私人信仰", "仅限东马宗教", "已废除制度"], ans: 0 },
+            { id: "P1A05", u: 3, q: "马来语属于哪一语系？", opts: ["南岛语系（Rumpun Austronesia）", "闪米特语系", "斯拉夫语系", "凯尔特语系"], ans: 0 },
+            { id: "P1A06", u: 3, q: "马六甲王朝时期，马来语在港口扮演什么角色？", opts: ["通用语（Lingua Franca）", "秘密密码", "仅限宫廷禁语", "航海仪器"], ans: 0 },
+            { id: "P1A07", u: 4, svg: "flag", q: "葡萄牙占领马六甲是在哪一年？", opts: ["1511", "1641", "1786", "1941"], ans: 0 },
+            { id: "P1A08", u: 4, q: "下列哪项属于海峡殖民地（NNS）？", opts: ["槟城、马六甲、新加坡", "霹雳、雪兰莪、森美兰", "吉打、玻璃市、吉兰丹", "砂拉越、沙巴、纳闽"], ans: 0 },
+            { id: "P1A09", u: 5, q: "在南宁抗争英殖民统治的地方领袖是？", opts: ["Dol Said", "Mat Salleh", "Tok Janggut", "Rentap"], ans: 0 },
+            { id: "P1A10", u: 5, q: "Dato' Maharaja Lela 与哪一州属的抗英起义有关？", opts: ["霹雳（Perak）", "吉兰丹", "登嘉楼", "砂拉越"], ans: 0 },
+            { id: "P1A11", u: 6, q: "1946年全民团结反对哪一项殖民计划？", opts: ["马来亚联邦（Malayan Union）", "东盟宪章", "新经济政策", "多媒体超级走廊"], ans: 0 },
+            { id: "P1A12", u: 6, q: "《伦敦协定》（Perjanjian London）签署日期是？", opts: ["1956年2月8日", "1946年4月1日", "1960年7月28日", "1997年8月31日"], ans: 0 },
+            { id: "P1A13", u: 7, q: "国家元首由谁选举产生，任期多少年？", opts: ["统治者理事会，5年", "国会下议院，3年", "各州州务大臣，10年", "联合国，终身"], ans: 0 },
+            { id: "P1A14", u: 7, q: "国家元首身穿的黑色毛绒绣金线礼服称为？", opts: ["Muskat", "Pending Diraja", "Cogan Alam", "Keris"], ans: 0 },
+            { id: "P1A15", u: 8, svg: "jata", q: "国徽中央“红、黄”颜色代表哪一州属？", opts: ["雪兰莪（Selangor）", "彭亨", "霹雳", "森美兰"], ans: 0 },
+            { id: "P1A16", u: 8, q: "国徽格言 Bersekutu Bertambah Mutu 意为？", opts: ["团结就是力量", "勇往直前", "法制至上", "和平共处"], ans: 0 },
+            { id: "P1A17", u: 9, svg: "flag", q: "辉煌条纹（Jalur Gemilang）的设计者是？", opts: ["莫哈末韩查（Mohamed bin Hamzah）", "东姑阿都拉曼", "拿督翁嘉化", "敦陈祯禄"], ans: 0 },
+            { id: "P1A18", u: 10, q: "国歌 Negaraku 首次正式演奏是在？", opts: ["1957年8月31日", "1946年5月11日", "1965年8月9日", "1997年8月31日"], ans: 0 },
+            { id: "P1A19", u: 11, q: "下列哪一机构负责出版词典与推广国语？", opts: ["国家语文局（DBP）", "国家银行", "气象局", "关税局"], ans: 0 },
+            { id: "P1A20", u: 12, q: "大红花获选为国花后，其红色象征？", opts: ["坚毅、勇敢与辉煌成就", "哀伤与退缩", "寒冷", "孤立"], ans: 0 }
+          ],
+          secB: [
+            { id: "P1B1", u: 5, title: "Q1 (5m) — 配对/归类：地方领袖与州属/阵线", items: [
+              { prompt: "Dol Said", opts: ["Naning", "Sabah", "Terengganu"], ans: 0 },
+              { prompt: "Mat Salleh", opts: ["Sabah", "Naning", "Perak"], ans: 0 },
+              { prompt: "Hj. Abdul Rahman Limbong", opts: ["Terengganu", "Sabah", "Naning"], ans: 0 },
+              { prompt: "Dato' Maharaja Lela", opts: ["Perak", "Naning", "Terengganu"], ans: 0 },
+              { prompt: "Rentap", opts: ["Sarawak", "Perak", "Sabah"], ans: 0 }
+            ]},
+            { id: "P1B2", u: 11, title: "Q2 (5m) — 填空/下拉：国语机构与法律", items: [
+              { prompt: "联邦宪法第 ___ 条明定国语地位", opts: ["152", "3", "160", "10"], ans: 0 },
+              { prompt: "国家语文局缩写", opts: ["DBP", "UKM", "ITBM", "IPG"], ans: 0 },
+              { prompt: "马来西亚国立大学缩写", opts: ["UKM", "DBP", "IPG", "ITBM"], ans: 0 },
+              { prompt: "国家翻译与书籍院缩写", opts: ["ITBM", "DBP", "UKM", "IPG"], ans: 0 },
+              { prompt: "师范学院缩写", opts: ["IPG", "ITBM", "DBP", "UKM"], ans: 0 }
+            ]},
+            { id: "P1B3", u: 6, title: "Q3 (5m) — 排序：迈向独立事件顺序", steps: ["1946 反对马来亚联邦", "1956 伦敦协定", "1957 独立宣言"], expected: ["1946 反对马来亚联邦", "1956 伦敦协定", "1957 独立宣言"] },
+            { id: "P1B4", u: 12, title: "Q4 (5m) — 判断（Betul / Salah）", statements: [
+              { text: "槟城与马六甲由州元首（TYT）出任首脑。", ans: 0 },
+              { text: "1965年后国徽已完全取消。", ans: 1 },
+              { text: "第152条保障国语地位并尊重其他语言。", ans: 0 },
+              { text: "1958年候选花名单包含大红花。", ans: 0 },
+              { text: "1960年7月28日为宣布国花日期。", ans: 0 }
+            ]}
+          ],
+          secC: [
+            { id: "P1C1", u: 6, svg: "flag", title: "Q1 (5m) — 独立庆典与团结", qa: "(a) 写出 1957 年 8 月 31 日独立庆典的两个重要元素。(2m)", qb: "(b) 华小生如何在国庆月展现爱国与团结精神？(3m)", model: "国旗升起、高喊 Merdeka、奏唱 Negaraku；尊重各族、爱护国旗与国花。", keys: ["Merdeka", "Negaraku", "国旗", "团结", "尊重"] },
+            { id: "P1C2", u: 12, title: "Q2 (5m) — 五瓣花与国家原则", qa: "(a) 写出大红花学名与宣布年份。(2m)", qb: "(b) 举例说明如何在校园实践「培养德行」（Kesopanan dan Kesusilaan）。(3m)", model: "Hibiscus rosa-sinensis，1960年；礼貌问候、守规矩、爱护校园花草。", keys: ["Hibiscus", "1960", "礼貌", "守规矩", "团结"] }
+          ]
+        },
+        paper2: {
+          title: "UASA 模拟试卷二 (Mock Paper 2 — 50 Marks, 75 Mins)",
+          secA: [
+            { id: "P2A01", u: 1, q: "森美兰州君主的传统称号是？", opts: ["Yang di-Pertuan Besar", "Sultan", "Raja", "Tuan Yang Terutama"], ans: 0 },
+            { id: "P2A02", u: 2, q: "伊斯兰教传入马来半岛的三大途径不包括？", opts: ["南极航线", "阿拉伯与波斯", "印度", "中国"], ans: 0 },
+            { id: "P2A03", u: 3, q: "古典马来语主要采用哪一种文字书写？", opts: ["爪夷文（Jawi）", "西里尔字母", "楔形文字", "象形文字"], ans: 0 },
+            { id: "P2A04", u: 4, q: "荷兰占领马六甲是在哪一年？", opts: ["1641", "1511", "1786", "1941"], ans: 0 },
+            { id: "P2A05", u: 4, q: "下列哪组属于马来属邦（NNMTB）？", opts: ["吉打、玻璃市、吉兰丹、登嘉楼、柔佛", "槟城、马六甲、新加坡", "霹雳、雪兰莪、森美兰、彭亨", "沙巴、砂拉越"], ans: 0 },
+            { id: "P2A06", u: 5, q: "在砂拉越抗争布鲁克统治的领袖包括？", opts: ["Rentap 与 Sharif Masahor", "Dol Said", "Tok Janggut", "Mat Salleh"], ans: 0 },
+            { id: "P2A07", u: 5, q: "在吉兰丹起义反抗英殖民的是？", opts: ["Tok Janggut", "Yamtuan Antah", "Dato' Bahaman", "Antanom"], ans: 0 },
+            { id: "P2A08", u: 6, q: "1956年2月20日，东姑阿都拉曼在何处宣布独立日期？", opts: ["马六甲班达希里草场", "槟城旧关仔角", "亚庇草场", "古晋广场"], ans: 0 },
+            { id: "P2A09", u: 6, q: "联盟（Parti Perikatan）代表族群领袖不包括？", opts: ["拿督翁嘉化", "敦陈祯禄", "敦善班丹", "敦李孝式"], ans: 0 },
+            { id: "P2A10", u: 7, q: "国家元首登基大典（Istiadat Pertabalan）属于？", opts: ["皇室传统仪式", "地方选举", "税务审计", "体育赛事"], ans: 0 },
+            { id: "P2A11", u: 7, q: "镶有红宝石的纯金腰饰称为？", opts: ["Pending Diraja", "Muskat", "Cogan Agama", "Payung"], ans: 0 },
+            { id: "P2A12", u: 8, svg: "jata", q: "国徽中央“黑、白”代表哪一州属？", opts: ["彭亨（Pahang）", "雪兰莪", "柔佛", "吉打"], ans: 0 },
+            { id: "P2A13", u: 8, q: "国徽上的五把马来短剑代表？", opts: ["前马来属邦（NNMTB）", "五大海洋", "五所大学", "五大港口"], ans: 0 },
+            { id: "P2A14", u: 9, svg: "flag", q: "辉煌条纹正式命名为 Jalur Gemilang 是在？", opts: ["1997年8月31日", "1950年5月26日", "1957年8月31日", "1963年9月16日"], ans: 0 },
+            { id: "P2A15", u: 9, q: "辉煌条纹的深蓝色象征？", opts: ["全民团结", "皇室主权", "纯洁高尚", "勇敢坚毅"], ans: 0 },
+            { id: "P2A16", u: 10, q: "国歌 Negaraku 旋律源自哪一州歌？", opts: ["霹雳州歌", "雪兰莪州歌", "槟城州歌", "砂拉越州歌"], ans: 0 },
+            { id: "P2A17", u: 10, q: "唱国歌时，国民应有的正确举止是？", opts: ["立正肃立、专心唱颂", "走动交谈", "坐着玩手机", "背对国旗"], ans: 0 },
+            { id: "P2A18", u: 11, q: "巩固国语地位的法律不包括？", opts: ["1963/67年国语法令", "联邦宪法第152条", "1996年教育法令", "道路交通法令"], ans: 0 },
+            { id: "P2A19", u: 12, q: "1958年候选国花共有几种？", opts: ["7种", "5种", "9种", "12种"], ans: 0 },
+            { id: "P2A20", u: 12, q: "大红花的五片花瓣象征？", opts: ["五大国家原则", "五大州属", "五种乐器", "五大节日"], ans: 0 }
+          ],
+          secB: [
+            { id: "P2B1", u: 4, title: "Q1 (5m) — 归类：英殖民时期行政分组", items: [
+              { prompt: "槟城、马六甲、新加坡", opts: ["NNS", "NNMB", "NNMTB"], ans: 0 },
+              { prompt: "霹雳、雪兰莪、森美兰、彭亨", opts: ["NNMB", "NNS", "NNMTB"], ans: 0 },
+              { prompt: "吉打、玻璃市、吉兰丹、登嘉楼、柔佛", opts: ["NNMTB", "NNS", "NNMB"], ans: 0 },
+              { prompt: "砂拉越统治者", opts: ["Brooke", "SBUB", "NNS"], ans: 0 },
+              { prompt: "北婆罗洲（沙巴）特许公司", opts: ["SBUB", "Brooke", "NNMB"], ans: 0 }
+            ]},
+            { id: "P2B2", u: 8, title: "Q2 (5m) — 填空/下拉：国徽中央颜色面板", items: [
+              { prompt: "红、黄", opts: ["Selangor", "Pahang", "Perak", "N. Sembilan"], ans: 0 },
+              { prompt: "黑、白", opts: ["Pahang", "Selangor", "Perak", "N. Sembilan"], ans: 0 },
+              { prompt: "黑、白、黄", opts: ["Perak", "Pahang", "Selangor", "N. Sembilan"], ans: 0 },
+              { prompt: "红、黑、黄", opts: ["N. Sembilan", "Perak", "Pahang", "Selangor"], ans: 0 },
+              { prompt: "1965年新增国花", opts: ["Bunga Raya", "Mawar", "Teratai", "Melur"], ans: 0 }
+            ]},
+            { id: "P2B3", u: 12, title: "Q3 (5m) — 排序：国花选拔与象征过程", steps: ["1958 征询7种候选花", "1960年7月28日宣布国花", "1965 列入国徽"], expected: ["1958 征询7种候选花", "1960年7月28日宣布国花", "1965 列入国徽"] },
+            { id: "P2B4", u: 10, title: "Q4 (5m) — 判断（Betul / Salah）", statements: [
+              { text: "Negaraku 旋律源自霹雳州歌。", ans: 0 },
+              { text: "1965年独立时才开始唱 Negaraku。", ans: 1 },
+              { text: "国旗有14道红白相间条纹。", ans: 0 },
+              { text: "国家元首由统治者理事会轮流选出。", ans: 0 },
+              { text: "珍视国家象征有助于巩固团结。", ans: 0 }
+            ]}
+          ],
+          secC: [
+            { id: "P2C1", u: 8, svg: "jata", title: "Q1 (5m) — 国徽与团结", qa: "(a) 写出国徽的两个标志及其含义。(2m)", qb: "(b) 为什么多元族群应共同维护国徽与国家原则？(3m)", model: "14角星象征州属团结、双虎象征勇敢；促进和谐与主权。", keys: ["团结", "勇敢", "Jata", "和谐", "主权"] },
+            { id: "P2C2", u: 11, title: "Q2 (5m) — 国语与多元社会", qa: "(a) 写出巩固国语地位的一项法令或机构。(2m)", qb: "(b) 华小生在掌握国语的同时如何保留母语优势？(3m)", model: "第152条/DBP；积极使用国语交流，同时珍视华文与文化。", keys: ["152", "DBP", "国语", "母语", "尊重"] }
+          ]
+        }
+      };
+
+      const GRADE_ORDER = { A: 5, B: 4, C: 3, D: 2, E: 1 };
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        bestGrade: "-",
+        visitedIslands: { 1: true },
+        chronoDone: false,
+        lightningHits: 0,
+        paperSubmitted: { paper1: false, paper2: false },
+        paperAnswers: {},
+        unitStats: {},
+        mistakes: [],
+        settings: { bm: true, dark: false, alerts: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let selectedYear = null;
+      const chronoMatched = {};
+      const orderState = {};
+      const paperTimers = { paper1: 4500, paper2: 4500 };
+      const paperIntervals = { paper1: null, paper2: null };
+      const paperModes = { paper1: "practice", paper2: "practice" };
+      let lightningInterval = null;
+      let lightningLeft = 60;
+      let lightningScore = 0;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) { return defaultState(); }
+      }
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateCounters(); }
+      function addScore(pts) { state.score += pts; saveState(); }
+      function recordUnit(u, ok) {
+        if (!state.unitStats[u]) state.unitStats[u] = { right: 0, total: 0 };
+        state.unitStats[u].total += 1;
+        if (ok) state.unitStats[u].right += 1;
+      }
+      function recordMistake(item) {
+        if (!state.mistakes.some((m) => m.id === item.id)) state.mistakes.unshift(item);
+      }
+      function calcGrade(marks) {
+        if (marks >= 40) return "A";
+        if (marks >= 32) return "B";
+        if (marks >= 25) return "C";
+        if (marks >= 20) return "D";
+        return "E";
+      }
+      function updateBestGrade(g) {
+        if (state.bestGrade === "-" || (GRADE_ORDER[g] || 0) > (GRADE_ORDER[state.bestGrade] || 0)) state.bestGrade = g;
+      }
+
+      function computeUnlockedStickers() {
+        const u = [];
+        if (Object.keys(state.visitedIslands).length >= 3) u.push("s1");
+        if (state.chronoDone) u.push("s2");
+        if (state.lightningHits >= 3) u.push("s3");
+        if (state.paperSubmitted.paper1) u.push("s4");
+        if (state.paperSubmitted.paper2) u.push("s5");
+        if ((state.paperAnswers.p1_secA_score || 0) >= 18 || (state.paperAnswers.p2_secA_score || 0) >= 18) u.push("s6");
+        if (state.paperAnswers.rubricDone) u.push("s7");
+        if (state.mistakes.length === 0 && (state.paperSubmitted.paper1 || state.paperSubmitted.paper2)) u.push("s8");
+        if (state.score >= 120) u.push("s9");
+        if (state.bestGrade === "A") u.push("s10");
+        return u;
+      }
+
+      function updateCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("bestGradeCount").textContent = state.bestGrade;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakesTab();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function renderIsland(id) {
+        state.visitedIslands[id] = true; saveState();
+        const wrap = document.getElementById("islandContent"); wrap.innerHTML = "";
+        const grid = document.createElement("div"); grid.className = "grid-3";
+        ISLANDS[id].forEach((item) => {
+          const card = document.createElement("div"); card.className = "flip-card";
+          card.innerHTML = `<span class="badge badge-unit">${item.unit}</span><div class="flip-front">${item.title}</div><div class="hook-box" style="font-size:0.84rem;">口诀：${item.rhyme}</div><div style="font-size:0.8rem;color:var(--muted);">点击翻转查看重点（BM 术语）</div><div class="flip-back">${item.detail}</div>`;
+          card.addEventListener("click", () => card.classList.toggle("flipped"));
+          grid.appendChild(card);
+        });
+        wrap.appendChild(grid);
+      }
+
+      function renderChrono() {
+        const wrap = document.getElementById("chronoGame"); wrap.innerHTML = "";
+        const left = document.createElement("div"), right = document.createElement("div");
+        CHRONO_PAIRS.forEach((p) => {
+          const b = document.createElement("button"); b.type = "button";
+          b.className = "option-btn" + (chronoMatched[p.year] ? " correct" : selectedYear === p.year ? " selected" : "");
+          b.textContent = `${p.year} ${chronoMatched[p.year] ? "✓" : ""}`;
+          b.addEventListener("click", () => { if (!chronoMatched[p.year]) { selectedYear = p.year; renderChrono(); } });
+          left.appendChild(b);
+        });
+        const events = [...CHRONO_PAIRS].sort((a, b) => a.event.localeCompare(b.event));
+        events.forEach((p) => {
+          const b = document.createElement("button"); b.type = "button";
+          b.className = "option-btn" + (chronoMatched[p.year] ? " correct" : "");
+          b.textContent = p.event;
+          b.addEventListener("click", () => {
+            const st = document.getElementById("chronoStatus"); st.style.display = "block";
+            if (!selectedYear) { st.className = "feedback err"; st.textContent = "请先点击左侧年份。"; return; }
+            if (selectedYear === p.year) {
+              chronoMatched[p.year] = true; selectedYear = null; addScore(8);
+              st.className = "feedback ok"; st.textContent = `✓ 配对成功（${p.year}）！`;
+              if (Object.keys(chronoMatched).length === CHRONO_PAIRS.length) { state.chronoDone = true; addScore(30); st.textContent = "🎉 全册 10 组历史年份连连看完成！+30 奖励分。"; }
+              saveState(); renderChrono();
+            } else {
+              st.className = "feedback err"; st.textContent = "✗ 年份与事件不符，请再试。";
+              recordMistake({ id: "CHR_" + selectedYear, source: "Chronology Blitz", prompt: selectedYear, wrongAnswer: p.event, correctAnswer: CHRONO_PAIRS.find((x) => x.year === selectedYear).event });
+              saveState();
+            }
+          });
+          right.appendChild(b);
+        });
+        wrap.append(left, right);
+      }
+
+      function startLightning() {
+        clearInterval(lightningInterval); lightningLeft = 60; lightningScore = 0;
+        const nextQ = () => {
+          const item = LIGHTNING_ITEMS[Math.floor(Math.random() * LIGHTNING_ITEMS.length)];
+          const box = document.getElementById("lightningBox");
+          box.innerHTML = `<div style="font-weight:800;margin-bottom:8px;">${item.q}</div>`;
+          item.opts.forEach((o) => {
+            const b = document.createElement("button"); b.className = "option-btn"; b.textContent = o;
+            b.addEventListener("click", () => {
+              if (o === item.a) { lightningScore += 1; state.lightningHits += 1; addScore(5); }
+              document.getElementById("lightningHits").textContent = lightningScore; saveState(); nextQ();
+            });
+            box.appendChild(b);
+          });
+        };
+        nextQ();
+        lightningInterval = setInterval(() => {
+          lightningLeft -= 1; document.getElementById("lightningTimer").textContent = lightningLeft;
+          if (lightningLeft <= 0) { clearInterval(lightningInterval); document.getElementById("lightningBox").innerHTML = `⏱️ 时间到！本轮命中 <strong>${lightningScore}</strong> 题。`; }
+        }, 1000);
+      }
+
+      function renderPaper(paperKey) {
+        const pData = PAPERS[paperKey], host = document.getElementById("tab-" + paperKey), prefix = paperKey === "paper1" ? "p1" : "p2";
+        const answers = state.paperAnswers[prefix] || (state.paperAnswers[prefix] = { secA: {}, secB: {}, secC: {} });
+        const mm = String(Math.floor(paperTimers[paperKey] / 60)).padStart(2, "0"), ss = String(paperTimers[paperKey] % 60).padStart(2, "0");
+
+        host.innerHTML = `
+          <div class="card">
+            <div class="section-title">
+              <span>${pData.title}</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <span class="badge badge-mark" id="${prefix}_timer">⏱️ ${mm}:${ss}</span>
+                <button class="btn btn-ghost" id="${prefix}_modeBtn">模式：${paperModes[paperKey] === "exam" ? "限时模考" : "练习模式"}</button>
+                <button class="btn btn-primary" id="${prefix}_submitBtn">提交试卷并评分</button>
+              </div>
+            </div>
+            <div class="nav-grid" id="${prefix}_nav"></div>
+            <div id="${prefix}_report" class="feedback ok" style="display:none;"></div>
+          </div>
+          <div class="card"><h3 style="color:var(--crimson);margin-top:0;">Bahagian A（20 题 • 20 分）</h3><div id="${prefix}_secA"></div></div>
+          <div class="card"><h3 style="color:var(--crimson);margin-top:0;">Bahagian B（4 题 • 20 分）</h3><div id="${prefix}_secB"></div></div>
+          <div class="card"><h3 style="color:var(--crimson);margin-top:0;">Bahagian C（2 题 • 10 分 • 自评关键词）</h3><div id="${prefix}_secC"></div></div>
+        `;
+
+        const nav = document.getElementById(`${prefix}_nav`);
+        for (let i = 1; i <= 26; i++) {
+          const cell = document.createElement("button"); cell.type = "button"; cell.className = "nav-cell";
+          cell.textContent = i <= 20 ? `A${i}` : i <= 24 ? `B${i - 20}` : `C${i - 24}`;
+          nav.appendChild(cell);
+        }
+
+        const secAEl = document.getElementById(`${prefix}_secA`);
+        pData.secA.forEach((q, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `<span class="badge badge-unit">Unit ${q.u}</span><span class="badge badge-mark">1m</span><strong>A${idx + 1}.</strong> ${q.q}${q.svg ? `<div style="margin:8px 0;">${makeSvg(q.svg)}</div>` : ""}`;
+          q.opts.forEach((opt, oi) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "option-btn" + (answers.secA[q.id] === oi ? " selected" : "");
+            b.textContent = opt;
+            b.addEventListener("click", () => { answers.secA[q.id] = oi; saveState(); renderPaper(paperKey); });
+            card.appendChild(b);
+          });
+          secAEl.appendChild(card);
+        });
+
+        const secBEl = document.getElementById(`${prefix}_secB`);
+        pData.secB.forEach((bq) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `<span class="badge badge-unit">Unit ${bq.u}</span><strong>${bq.title}</strong>`;
+          if (bq.items) {
+            bq.items.forEach((it, ii) => {
+              const row = document.createElement("div"); row.style.margin = "8px 0";
+              const sel = document.createElement("select"); sel.className = "form-select"; sel.style.width = "auto"; sel.style.marginLeft = "8px";
+              it.opts.forEach((o, oi) => { const op = document.createElement("option"); op.value = oi; op.textContent = o; sel.appendChild(op); });
+              const key = `${bq.id}_${ii}`; if (answers.secB[key] !== undefined) sel.value = answers.secB[key];
+              sel.addEventListener("change", () => { answers.secB[key] = Number(sel.value); saveState(); });
+              row.innerHTML = `<span>${it.prompt}</span>`; row.appendChild(sel); card.appendChild(row);
+            });
+          } else if (Array.isArray(bq.steps)) {
+            const ord = orderState[bq.id] || (Array.isArray(answers.secB[bq.id]) ? [...answers.secB[bq.id]] : [...bq.steps]);
+            const box = document.createElement("div"); box.style.display = "flex"; box.style.flexWrap = "wrap"; box.style.gap = "8px"; box.style.marginTop = "8px";
+            ord.forEach((st, si) => {
+              const b = document.createElement("button"); b.type = "button"; b.className = "pill active"; b.textContent = `${si + 1}. ${st}`;
+              b.addEventListener("click", () => { if (si < ord.length - 1) { [ord[si], ord[si + 1]] = [ord[si + 1], ord[si]]; orderState[bq.id] = ord; answers.secB[bq.id] = ord; saveState(); renderPaper(paperKey); } });
+              box.appendChild(b);
+            });
+            card.appendChild(box);
+          } else if (Array.isArray(bq.statements)) {
+            bq.statements.forEach((st, si) => {
+              const row = document.createElement("div"); row.style.margin = "8px 0";
+              const sel = document.createElement("select"); sel.className = "form-select"; sel.style.width = "auto"; sel.style.marginLeft = "8px";
+              ["Betul（正确）", "Salah（错误）"].forEach((label, oi) => { const op = document.createElement("option"); op.value = oi; op.textContent = label; sel.appendChild(op); });
+              const key = `${bq.id}_stmt_${si}`; if (answers.secB[key] !== undefined) sel.value = answers.secB[key];
+              sel.addEventListener("change", () => { answers.secB[key] = Number(sel.value); saveState(); });
+              row.innerHTML = `<span>${si + 1}. ${st.text}</span>`; row.appendChild(sel); card.appendChild(row);
+            });
+          }
+          secBEl.appendChild(card);
+        });
+
+        const secCEl = document.getElementById(`${prefix}_secC`);
+        pData.secC.forEach((cq) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const saved = answers.secC[cq.id] || { text: "", marks: 0 };
+          card.innerHTML = `<span class="badge badge-unit">Unit ${cq.u}</span><strong>${cq.title}</strong>${cq.svg ? `<div style="margin:8px 0;">${makeSvg(cq.svg)}</div>` : ""}<p style="margin:6px 0;">${cq.qa}</p><p style="margin:6px 0;">${cq.qb}</p>`;
+          const ta = document.createElement("textarea"); ta.rows = 3; ta.placeholder = "在此输入作答草稿（可含马来文关键词）..."; ta.value = saved.text;
+          ta.addEventListener("input", () => { answers.secC[cq.id] = Object.assign({}, saved, { text: ta.value }); saveState(); });
+          const btnChk = document.createElement("button"); btnChk.type = "button"; btnChk.className = "btn btn-teal"; btnChk.style.marginTop = "8px"; btnChk.textContent = "核对标准答案与得分点";
+          const rubricBox = document.createElement("div"); rubricBox.className = "hook-box"; rubricBox.style.display = "none";
+          btnChk.addEventListener("click", () => {
+            rubricBox.style.display = "block";
+            rubricBox.innerHTML = `<div><strong>参考要点：</strong>${cq.model}</div><div style="margin-top:6px;">关键词勾选（每项 1 分，上限 5 分）：</div>`;
+            cq.keys.forEach((k) => {
+              const lbl = document.createElement("label"); lbl.style.marginRight = "12px"; lbl.style.fontSize = "0.86rem";
+              const cb = document.createElement("input"); cb.type = "checkbox";
+              cb.addEventListener("change", () => {
+                const checked = rubricBox.querySelectorAll("input:checked").length;
+                answers.secC[cq.id] = { text: ta.value, marks: Math.min(5, checked) };
+                state.paperAnswers.rubricDone = true; saveState();
+              });
+              lbl.append(cb, " " + k); rubricBox.appendChild(lbl);
+            });
+          });
+          card.append(ta, btnChk, rubricBox); secCEl.appendChild(card);
+        });
+
+        document.getElementById(`${prefix}_modeBtn`).addEventListener("click", () => {
+          paperModes[paperKey] = paperModes[paperKey] === "exam" ? "practice" : "exam";
+          clearInterval(paperIntervals[paperKey]);
+          if (paperModes[paperKey] === "exam") {
+            paperIntervals[paperKey] = setInterval(() => {
+              paperTimers[paperKey] = Math.max(0, paperTimers[paperKey] - 1);
+              const el = document.getElementById(`${prefix}_timer`);
+              if (el) el.textContent = `⏱️ ${String(Math.floor(paperTimers[paperKey] / 60)).padStart(2, "0")}:${String(paperTimers[paperKey] % 60).padStart(2, "0")}`;
+              if (paperTimers[paperKey] === 0) { clearInterval(paperIntervals[paperKey]); document.getElementById(`${prefix}_submitBtn`).click(); }
+            }, 1000);
+          }
+          renderPaper(paperKey);
+        });
+
+        document.getElementById(`${prefix}_submitBtn`).addEventListener("click", () => {
+          let mA = 0;
+          pData.secA.forEach((q) => {
+            const ok = answers.secA[q.id] === q.ans; recordUnit(q.u, ok);
+            if (ok) mA += 1;
+            else recordMistake({ id: q.id, source: pData.title, prompt: q.q, wrongAnswer: answers.secA[q.id] !== undefined ? q.opts[answers.secA[q.id]] : "未作答", correctAnswer: q.opts[q.ans] });
+          });
+          state.paperAnswers[prefix + "_secA_score"] = mA;
+
+          let mB = 0;
+          pData.secB.forEach((bq) => {
+            if (bq.items) {
+              let subOk = 0;
+              bq.items.forEach((it, ii) => { if (answers.secB[`${bq.id}_${ii}`] === it.ans) subOk += 1; });
+              mB += subOk; recordUnit(bq.u, subOk >= 3);
+            } else if (Array.isArray(bq.statements)) {
+              let subOk = 0;
+              bq.statements.forEach((st, si) => { if (answers.secB[`${bq.id}_stmt_${si}`] === st.ans) subOk += 1; });
+              mB += subOk; recordUnit(bq.u, subOk >= 3);
+            } else if (Array.isArray(bq.steps)) {
+              const ord = answers.secB[bq.id] || bq.steps;
+              const ok = JSON.stringify(ord) === JSON.stringify(bq.expected);
+              if (ok) mB += 5; recordUnit(bq.u, ok);
+            }
+          });
+
+          const mC = pData.secC.reduce((acc, cq) => acc + ((answers.secC[cq.id] && answers.secC[cq.id].marks) || 0), 0);
+          const total = mA + mB + mC, grade = calcGrade(total);
+          state.paperSubmitted[paperKey] = true; updateBestGrade(grade); addScore(total); saveState();
+          const rep = document.getElementById(`${prefix}_report`); rep.style.display = "block";
+          rep.textContent = `📊 成绩报告：Bahagian A ${mA}/20 + Bahagian B ${mB}/20 + Bahagian C ${mC}/10 = ${total}/50（等级 ${grade}）！`;
+        });
+      }
+
+      function renderMistakesTab() {
+        const bars = document.getElementById("unitBars"); bars.innerHTML = "";
+        for (let u = 1; u <= 12; u++) {
+          const st = state.unitStats[u] || { right: 0, total: 0 };
+          const pct = st.total ? Math.round((st.right / st.total) * 100) : 0;
+          const wrap = document.createElement("div"); wrap.className = "bar-wrap";
+          wrap.innerHTML = `<div class="bar-label"><span>Unit ${u}</span><span>${st.right}/${st.total} (${pct}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>`;
+          bars.appendChild(wrap);
+        }
+        const list = document.getElementById("mistakesList"); list.innerHTML = "";
+        if (!state.mistakes.length) { list.innerHTML = '<p style="color:var(--muted);">目前没有错题记录。</p>'; return; }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div><div style="font-weight:700;margin:6px 0;">${m.prompt}</div><div>你的作答：<strong>${m.wrongAnswer}</strong></div><div>正确答案：<strong>${m.correctAnswer}</strong></div><button class="btn btn-primary" style="margin-top:8px;">重做此题 (Retry)</button>`;
+          card.querySelector("button").addEventListener("click", () => { state.mistakes.splice(idx, 1); saveState(); renderMistakesTab(); document.querySelector('[data-tab="paper1"]').click(); });
+          list.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid"); const unlocked = computeUnlockedStickers(); grid.innerHTML = "";
+        STICKERS.forEach((s) => {
+          const ok = unlocked.includes(s.id); const card = document.createElement("div");
+          card.className = "sticker-card" + (ok ? " unlocked" : "");
+          card.innerHTML = `<div style="font-size:2rem;">${s.icon}</div><div style="font-weight:800;margin-top:6px;">${s.name}</div><div style="font-size:0.82rem;color:var(--muted);">${s.desc}</div><div style="font-size:0.78rem;font-weight:700;margin-top:6px;">${ok ? "✓ 已解锁" : "🔒 未解锁"}</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm"), tDark = document.getElementById("toggleDark"), tAlerts = document.getElementById("toggleAlerts"), sFont = document.getElementById("selectFontSize"), modal = document.getElementById("resetModal");
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm); document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm; tDark.checked = !!state.settings.dark; tAlerts.checked = !!state.settings.alerts; sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAlerts.addEventListener("change", () => { state.settings.alerts = tAlerts.checked; });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState(); saveState(); apply(); renderIsland(1); renderChrono(); renderPaper("paper1"); renderPaper("paper2"); renderMistakesTab(); renderStickers(); modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs(); initSettings(); renderIsland(1); renderChrono(); renderPaper("paper1"); renderPaper("paper2"); renderMistakesTab(); renderStickers(); updateCounters();
+        document.querySelectorAll("#islandTabs .pill").forEach((p) => {
+          p.addEventListener("click", () => { document.querySelectorAll("#islandTabs .pill").forEach((x) => x.classList.toggle("active", x === p)); renderIsland(p.dataset.island); });
+        });
+        document.getElementById("btnStartLightning").addEventListener("click", startLightning);
+        document.getElementById("btnClearMistakes").addEventListener("click", () => { state.mistakes = []; saveState(); renderMistakesTab(); });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Standard 5 Math • Ch 3: Money (五年级数学：钱币)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fa;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --border: #cbd5e1;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --primary: #14b8a6;
+    --primary-dark: #0d9488;
+    --primary-light: #134e4a;
+    --accent: #fbbf24;
+    --accent-light: #451a03;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --purple: #a78bfa;
+    --purple-light: #4c1d95;
+    --border: #475569;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  [data-size="large"] { --font-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.55;
+    padding-bottom: 44px;
+  }
+  .hide-zh .zh { display: none !important; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: calc(1.12rem * var(--font-scale)); font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: calc(0.82rem * var(--font-scale)); opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1060px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+
+  main { max-width: 1060px; margin: 18px auto; padding: 0 14px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: calc(1.18rem * var(--font-scale)); color: var(--primary); margin-bottom: 10px; }
+  .card h3 { font-size: calc(1.02rem * var(--font-scale)); margin: 14px 0 6px; color: var(--text); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .note-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .note-box.tip { border-left-color: var(--success); background: var(--success-light); }
+  .note-box.warn { border-left-color: var(--accent); background: var(--accent-light); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; }
+
+  table.sim-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: calc(0.86rem * var(--font-scale));
+  }
+  table.sim-table th, table.sim-table td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: right;
+  }
+  table.sim-table th:first-child, table.sim-table td:first-child { text-align: center; }
+  table.sim-table th { background: var(--surface-alt); color: var(--primary); font-weight: 800; }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: calc(0.88rem * var(--font-scale));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.accent { background: var(--accent); color: #1e293b; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.sm { padding: 6px 12px; font-size: calc(0.82rem * var(--font-scale)); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-pill {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: calc(0.82rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: calc(0.74rem * var(--font-scale)); font-weight: 800; text-transform: uppercase;
+  }
+  .badge.std { background: var(--primary-light); color: var(--primary-dark); }
+  .badge.uasa { background: var(--accent-light); color: #92400e; }
+  .badge.kbat { background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .badge.std { color: #ccfbf1; }
+  [data-theme="dark"] .badge.uasa { color: #fef3c7; }
+  [data-theme="dark"] .badge.kbat { color: #ede9fe; }
+
+  .widget-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .widget-header h4 { font-size: calc(1rem * var(--font-scale)); color: var(--primary); }
+  input[type="text"], input[type="number"], select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(0.9rem * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .q-prompt { font-size: calc(1.02rem * var(--font-scale)); font-weight: 700; margin-bottom: 12px; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .opt-btn {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; text-align: left; font-weight: 600; font-size: calc(0.92rem * var(--font-scale));
+    color: var(--text); cursor: pointer;
+  }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+  [data-theme="dark"] .opt-btn.correct { color: #d1fae5; }
+  [data-theme="dark"] .opt-btn.wrong { color: #fee2e2; }
+
+  .feedback { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback.ok { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+  [data-theme="dark"] .feedback.ok { color: #d1fae5; }
+  [data-theme="dark"] .feedback.err { color: #fee2e2; }
+
+  .chip-bank, .chip-target {
+    display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; padding: 10px;
+    border-radius: 10px; background: var(--surface-alt); border: 2px dashed var(--border); margin: 8px 0;
+  }
+  .chip {
+    background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; user-select: none; border: none;
+  }
+  .chip.in-bank { background: var(--surface); color: var(--text); border: 1.5px solid var(--primary); }
+
+  .receipt-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+    background: var(--surface-alt); padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin: 8px 0;
+  }
+  .receipt-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 700; }
+
+  .wp-subq { margin: 10px 0; padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; }
+  .hint-box {
+    margin-top: 10px; padding: 10px 14px; background: var(--accent-light);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: calc(0.9rem * var(--font-scale));
+  }
+  .scheme-box {
+    margin-top: 10px; padding: 12px 14px; background: var(--surface-alt);
+    border: 1.5px solid var(--purple); border-radius: 10px; font-size: calc(0.88rem * var(--font-scale));
+  }
+  .mark-tag { display: inline-block; background: var(--purple); color: #fff; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px; }
+
+  .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .sticker-card {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 14px;
+    padding: 16px; text-align: center; opacity: 0.5; filter: grayscale(100%);
+  }
+  .sticker-card.unlocked { opacity: 1; filter: none; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+  .sticker-card h4 { margin: 8px 0 4px; }
+  .sticker-card p { font-size: calc(0.78rem * var(--font-scale)); color: var(--text-muted); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .toggle { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 999px; transition: 0.25s; }
+  .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+  .toggle input:checked + .slider { background: var(--primary); }
+  .toggle input:checked + .slider:before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Standard 5 Mathematics • Chapter 3: Money <span class="zh">(五年级数学 • 第三单元：钱币)</span></h1>
+      <p>KSSR Semakan • UASA & KBAT Bilingual Mastery App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">1</span> <span class="zh">连胜天</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">积分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="summary">📖 Summary <span class="zh">(总结)</span></button>
+  <button type="button" class="tab-btn" data-tab="quiz">📝 Quiz Mode <span class="zh">(测验)</span></button>
+  <button type="button" class="tab-btn" data-tab="word">💡 Word Problems <span class="zh">(应用题)</span></button>
+  <button type="button" class="tab-btn" data-tab="mistakes">📕 Mistakes <span class="zh">(错题本)</span></button>
+  <button type="button" class="tab-btn" data-tab="stickers">🏆 Stickers <span class="zh">(贴纸)</span></button>
+  <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">(设置)</span></button>
+</nav>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>3.1 Basic & Mixed Operations Involving Money <span class="zh">(钱币的基本运算与混合运算)</span></h2>
+      <div class="grid-2">
+        <div>
+          <h3>Operations up to RM1,000,000 <span class="zh">(百万以内的币值运算)</span></h3>
+          <ul class="clean">
+            <li>Align decimal points <span class="zh">(小数点对齐)</span> for addition and subtraction of Ringgit &amp; sen.</li>
+            <li>Multiply/divide by 1-digit or 2-digit whole numbers, 10, 100, and 1,000 (shift decimal point <span class="zh">(移动小数点)</span>).</li>
+            <li><strong>BODMAS:</strong> Brackets <code>()</code> first → Multiplication/Division → Addition/Subtraction.</li>
+            <li><strong>Unknowns <span class="zh">(未知数)</span>:</strong> Use inverse operations to solve for <em>p</em> or □.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>BODMAS Flow Diagram <span class="zh">(运算顺序示意图)</span></h3>
+          <svg viewBox="0 0 320 90" width="100%" style="max-width:320px;display:block;margin:auto;">
+            <rect x="6" y="20" width="90" height="46" rx="8" fill="#0f766e"/>
+            <text x="51" y="48" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">( ) 括号</text>
+            <polygon points="104,43 116,36 116,50" fill="var(--accent)"/>
+            <rect x="120" y="20" width="92" height="46" rx="8" fill="#f59e0b"/>
+            <text x="166" y="48" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800">× ÷ 乘除</text>
+            <polygon points="220,43 232,36 232,50" fill="var(--purple)"/>
+            <rect x="236" y="20" width="78" height="46" rx="8" fill="#7c3aed"/>
+            <text x="275" y="48" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">+ − 加减</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3.2 Savings and Investment <span class="zh">(储蓄与投资)</span></h2>
+      <div class="grid-2">
+        <div class="note-box tip">
+          <strong>Savings <span class="zh">(储蓄)</span>:</strong> Safe keeping in bank accounts/fixed deposits for emergencies &amp; short-term goals; low risk, low return, principal protected.
+        </div>
+        <div class="note-box warn">
+          <strong>Investment <span class="zh">(投资)</span>:</strong> Putting money into shares/unit trusts for dividends <span class="zh">(股息)</span> &amp; bonuses <span class="zh">(红利)</span>; higher potential return, higher risk.
+        </div>
+      </div>
+      <ul class="clean">
+        <li><strong>Simple Interest <span class="zh">(单利)</span>:</strong> Calculated strictly on original principal <span class="zh">(本金)</span> each year.</li>
+        <li><strong>Compound Interest <span class="zh">(复利)</span>:</strong> Calculated on principal <strong>plus</strong> accumulated interest from previous years <span class="zh">(利滚利)</span>.</li>
+      </ul>
+
+      <!-- INTERACTIVE WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>📈 Interactive Widget 1: Simple vs. Compound Interest Growth Simulator <span class="zh">(单利与复利对比模拟器)</span></h4>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px;">
+          <label style="font-size:0.85rem;font-weight:700;">Principal (本金 RM)
+            <input type="number" id="sim-p" min="1000" max="50000" step="1000" value="10000" style="display:block;width:130px;margin-top:4px;">
+          </label>
+          <label style="font-size:0.85rem;font-weight:700;">Annual Rate (年利率 %)
+            <input type="number" id="sim-r" min="1" max="15" step="0.5" value="4" style="display:block;width:100px;margin-top:4px;">
+          </label>
+          <label style="font-size:0.85rem;font-weight:700;">Years (年数)
+            <select id="sim-y" style="display:block;margin-top:4px;">
+              <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option>
+            </select>
+          </label>
+          <button type="button" class="btn sm" id="sim-run">Calculate Growth</button>
+        </div>
+        <div id="sim-chart" style="text-align:center;margin:8px 0;"></div>
+        <div id="sim-table-wrap"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3.3 Credit and Debt Management <span class="zh">(贷款与债务管理)</span></h2>
+      <ul class="clean">
+        <li><strong>Credit <span class="zh">(贷款/信用)</span>:</strong> Buying now and paying later; <strong>Debt <span class="zh">(负债/债务)</span>:</strong> money owed that must be repaid.</li>
+        <li><strong>Cash Purchase <span class="zh">(现金支付)</span> vs. Installment <span class="zh">(分期付款)</span>:</strong> Down payment <span class="zh">(头期)</span> + (Monthly installment <span class="zh">(月供)</span> × months) often costs more due to interest/charges.</li>
+      </ul>
+
+      <!-- INTERACTIVE WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>🧾 Interactive Widget 2: Cash vs. Installment & Receipt Builder Lab <span class="zh">(现金与分期付款计算器)</span></h4>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn sm" id="lab-tab-inst">Cash vs. Installment</button>
+            <button type="button" class="btn sm secondary" id="lab-tab-rcpt">Receipt Builder</button>
+          </div>
+        </div>
+        <div id="lab-inst-pane">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
+            <label style="font-size:0.84rem;font-weight:700;">Cash Price (RM)
+              <input type="number" id="inst-cash" value="3199" step="0.01" style="display:block;width:120px;margin-top:4px;">
+            </label>
+            <label style="font-size:0.84rem;font-weight:700;">Down Payment (RM)
+              <input type="number" id="inst-down" value="500" step="0.01" style="display:block;width:120px;margin-top:4px;">
+            </label>
+            <label style="font-size:0.84rem;font-weight:700;">Monthly (RM)
+              <input type="number" id="inst-m" value="102" step="0.01" style="display:block;width:110px;margin-top:4px;">
+            </label>
+            <label style="font-size:0.84rem;font-weight:700;">Months
+              <input type="number" id="inst-n" value="36" min="1" max="120" style="display:block;width:85px;margin-top:4px;">
+            </label>
+            <button type="button" class="btn sm" id="inst-calc">Compare</button>
+          </div>
+          <div id="inst-out" class="note-box" style="margin-top:12px;font-weight:700;"></div>
+        </div>
+        <div id="lab-rcpt-pane" style="display:none;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
+            <label style="font-size:0.84rem;font-weight:700;">Qty
+              <input type="number" id="rcpt-qty" value="3" min="1" style="display:block;width:75px;margin-top:4px;">
+            </label>
+            <label style="font-size:0.84rem;font-weight:700;">Unit Price (RM)
+              <input type="number" id="rcpt-price" value="125.50" step="0.01" style="display:block;width:120px;margin-top:4px;">
+            </label>
+            <label style="font-size:0.84rem;font-weight:700;">Discount (RM)
+              <input type="number" id="rcpt-disc" value="20" step="0.01" style="display:block;width:110px;margin-top:4px;">
+            </label>
+            <label style="font-size:0.84rem;font-weight:700;">Paid (RM)
+              <input type="number" id="rcpt-paid" value="400" step="0.01" style="display:block;width:110px;margin-top:4px;">
+            </label>
+            <button type="button" class="btn sm" id="rcpt-calc">Compute Bill</button>
+          </div>
+          <div id="rcpt-out" class="note-box" style="margin-top:12px;font-weight:700;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Quiz Mode <span class="zh">(测验 — UASA Section A & KSSR Mastery)</span></h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn accent sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+          <button type="button" class="btn secondary sm" id="btn-quiz-all-show">Show All</button>
+        </div>
+      </div>
+      <div class="pill-row" id="quiz-filters">
+        <button type="button" class="filter-pill active" data-filter="all">All (35)</button>
+        <button type="button" class="filter-pill" data-filter="3.1a">3.1a Basic Money Ops</button>
+        <button type="button" class="filter-pill" data-filter="3.1b">3.1b Mixed Money Ops & Unknowns</button>
+        <button type="button" class="filter-pill" data-filter="3.2">3.2 Savings & Interest</button>
+        <button type="button" class="filter-pill" data-filter="3.3">3.3 Credit & Installments</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:12px;color:var(--text-muted);">
+        <span id="quiz-progress">Question 35 of 35</span>
+        <span>Mastered: <strong id="quiz-correct-count">0</strong></span>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD PROBLEMS -->
+  <section id="tab-word" class="tab-panel">
+    <div class="card">
+      <h2>Word Problems <span class="zh">(应用题 — UASA Section B & KBAT)</span></h2>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">
+        25 multi-step problems following a <strong>5:3:2 difficulty ratio</strong> (Standard : Multi-Step UASA : KBAT). Click <strong>Show Next Hint (+1 Step)</strong> one step at a time.
+      </p>
+      <div class="pill-row" id="wp-filters">
+        <button type="button" class="filter-pill active" data-wp="all">All (25)</button>
+        <button type="button" class="filter-pill" data-wp="std">Standard (12)</button>
+        <button type="button" class="filter-pill" data-wp="uasa">Multi-Step UASA (8)</button>
+        <button type="button" class="filter-pill" data-wp="kbat">KBAT (5)</button>
+      </div>
+      <div id="wp-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button type="button" class="btn danger sm" id="btn-clear-mistakes">🗑 Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks & Achievement Stickers <span class="zh">(连胜与贴纸徽章)</span></h2>
+      <div class="sticker-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Show Chinese <span class="zh">[中文]</span></strong><div style="font-size:0.82rem;color:var(--text-muted);">Toggle bilingual text</div></div>
+        <label class="toggle"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Dark Mode <span class="zh">(深色模式)</span></strong><div style="font-size:0.82rem;color:var(--text-muted);">Switch light/dark theme</div></div>
+        <label class="toggle"><input type="checkbox" id="set-dark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Auto-save Wrong Answers</strong><div style="font-size:0.82rem;color:var(--text-muted);">Log missed questions to Mistakes Notebook</div></div>
+        <label class="toggle"><input type="checkbox" id="set-autosave" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Text Size <span class="zh">(字体大小)</span></strong></div>
+        <select id="set-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong style="color:var(--danger);">Reset All Progress <span class="zh">(重置进度)</span></strong></div>
+        <button type="button" class="btn danger sm" id="btn-reset-open">Reset</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(确定重置？)</span></h3>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-top:6px;">This will clear score, streak, badges, and mistakes.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary sm" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="btn danger sm" id="btn-reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 's5_math_ch3_state_v1';
+  const defaultState = {
+    score: 0, streak: 1, lastVisit: new Date().toISOString().slice(0, 10),
+    correctIds: [], wpDoneIds: [], mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, size: 'normal' }
+  };
+  let memoryFallback = null;
+  let state = loadState();
+
+  const badges = [
+    { id:'b1', name:'Smart Saver', zh:'储蓄小达人', desc:'Master 1 Quiz question', color:'#0f766e', icon:'🐷', check:s=>s.correctIds.length>=1 },
+    { id:'b2', name:'Interest Wizard', zh:'利息魔法师', desc:'Score 50+ points', color:'#2563eb', icon:'📈', check:s=>s.score>=50 },
+    { id:'b3', name:'Debt-Free Hero', zh:'精明消费者', desc:'Master 10 Quiz questions', color:'#7c3aed', icon:'🛡️', check:s=>s.correctIds.length>=10 },
+    { id:'b4', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#ec4899', icon:'🏆', check:s=>s.wpDoneIds.length>=10 },
+    { id:'b5', name:'BODMAS Pro', zh:'运算高手', desc:'Score 100+ points', color:'#f59e0b', icon:'🧮', check:s=>s.score>=100 },
+    { id:'b6', name:'Word Solver', zh:'应用题能手', desc:'Complete 3 Word Problems', color:'#0891b2', icon:'📚', check:s=>s.wpDoneIds.length>=3 },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach 3-day streak', color:'#ea580c', icon:'🔥', check:s=>s.streak>=3 },
+    { id:'b8', name:'Money Legend', zh:'理财传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check:s=>s.score>=300 }
+  ];
+
+  function loadState() {
+    try {
+      let raw = memoryFallback;
+      try { raw = localStorage.getItem(STORAGE_KEY) || raw; } catch {}
+      const s = raw ? JSON.parse(raw) : null;
+      return s ? { ...defaultState, ...s, settings: { ...defaultState.settings, ...(s.settings || {}) } } : JSON.parse(JSON.stringify(defaultState));
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  function renderStickers() {
+    const grid = document.getElementById('stickers-grid');
+    if (!grid) return;
+    grid.innerHTML = badges.map(b => {
+      const ok = b.check(state);
+      return `<div class="sticker-card ${ok?'unlocked':''}"><svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="40" r="34" fill="${b.color}" opacity="0.2"/><circle cx="40" cy="40" r="26" fill="${b.color}"/><text x="40" y="48" text-anchor="middle" font-size="24">${b.icon}</text></svg><h4>${b.name} <span class="zh">(${b.zh})</span></h4><p>${b.desc}</p><div style="margin-top:6px;font-weight:800;font-size:0.75rem;color:${ok?'var(--success)':'var(--text-muted)'};">${ok?'UNLOCKED':'LOCKED'}</div></div>`;
+    }).join('');
+  }
+  function saveState() {
+    const serialized = JSON.stringify(state);
+    memoryFallback = serialized;
+    try { localStorage.setItem(STORAGE_KEY, serialized); } catch {}
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-score').textContent = state.score;
+    renderStickers();
+  }
+  function applySettings() {
+    document.body.classList.toggle('hide-zh', !state.settings.zh);
+    document.documentElement.setAttribute('data-theme', state.settings.dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-size', state.settings.size);
+    document.getElementById('set-zh').checked = state.settings.zh;
+    document.getElementById('set-dark').checked = state.settings.dark;
+    document.getElementById('set-autosave').checked = state.settings.autosave;
+    document.getElementById('set-size').value = state.settings.size;
+  }
+  applySettings(); saveState();
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    if (tabName === 'mistakes') renderMistakes();
+    if (tabName === 'stickers') renderStickers();
+  }
+  document.querySelector('nav.tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('set-zh').addEventListener('change', e => { state.settings.zh = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-dark').addEventListener('change', e => { state.settings.dark = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-autosave').addEventListener('change', e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById('set-size').addEventListener('change', e => { state.settings.size = e.target.value; applySettings(); saveState(); });
+  document.getElementById('btn-reset-open').addEventListener('click', () => document.getElementById('reset-modal').classList.add('open'));
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(defaultState));
+    saveState(); applySettings(); renderQuiz(); renderWP(); renderMistakes();
+    document.getElementById('reset-modal').classList.remove('open');
+  });
+
+  const fmtRM = n => 'RM' + Number(n).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  // Widget 1: Simple vs Compound Interest Simulator
+  function runSim() {
+    const p = Math.max(0, Number(document.getElementById('sim-p').value) || 0);
+    const r = Math.max(0, Number(document.getElementById('sim-r').value) || 0) / 100;
+    const y = Math.max(1, Math.min(5, parseInt(document.getElementById('sim-y').value, 10) || 3));
+    let compAmt = p;
+    let rows = '';
+    let maxVal = p * (1 + r * y);
+    const yearly = [];
+    for (let yr = 1; yr <= y; yr++) {
+      const si = p * r * yr;
+      const siTotal = p + si;
+      const ciInterest = compAmt * r;
+      compAmt += ciInterest;
+      maxVal = Math.max(maxVal, siTotal, compAmt);
+      yearly.push({ yr, siTotal, compAmt });
+      rows += `<tr><td>Year ${yr}</td><td>${fmtRM(siTotal)}</td><td>${fmtRM(compAmt)}</td><td>${fmtRM(compAmt - siTotal)}</td></tr>`;
+    }
+    const bars = yearly.map((d, i) => {
+      const x = 35 + i * 78;
+      const hS = Math.max(4, Math.round((d.siTotal / maxVal) * 110));
+      const hC = Math.max(4, Math.round((d.compAmt / maxVal) * 110));
+      return `<rect x="${x}" y="${130 - hS}" width="26" height="${hS}" fill="#0f766e" rx="3"/>
+              <rect x="${x + 30}" y="${130 - hC}" width="26" height="${hC}" fill="#f59e0b" rx="3"/>
+              <text x="${x + 28}" y="148" text-anchor="middle" font-size="11" fill="var(--text)">Y${d.yr}</text>`;
+    }).join('');
+    document.getElementById('sim-chart').innerHTML = `<svg viewBox="0 0 ${Math.max(240, 45 + y * 78)} 158" width="100%" style="max-width:440px;">
+      <line x1="25" y1="130" x2="${Math.max(230, 35 + y * 78)}" y2="130" stroke="var(--border)" stroke-width="2"/>
+      ${bars}
+    </svg>`;
+    document.getElementById('sim-table-wrap').innerHTML = `<table class="sim-table">
+      <thead><tr><th>Year</th><th>Simple Total (单利)</th><th>Compound Total (复利)</th><th>Extra Gain</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  }
+  document.getElementById('sim-run').addEventListener('click', runSim);
+  runSim();
+
+  // Widget 2: Cash vs Installment & Receipt Builder
+  document.getElementById('lab-tab-inst').addEventListener('click', () => {
+    document.getElementById('lab-tab-inst').className = 'btn sm';
+    document.getElementById('lab-tab-rcpt').className = 'btn sm secondary';
+    document.getElementById('lab-inst-pane').style.display = 'block';
+    document.getElementById('lab-rcpt-pane').style.display = 'none';
+  });
+  document.getElementById('lab-tab-rcpt').addEventListener('click', () => {
+    document.getElementById('lab-tab-rcpt').className = 'btn sm';
+    document.getElementById('lab-tab-inst').className = 'btn sm secondary';
+    document.getElementById('lab-rcpt-pane').style.display = 'block';
+    document.getElementById('lab-inst-pane').style.display = 'none';
+  });
+  function runInst() {
+    const cash = Number(document.getElementById('inst-cash').value) || 0;
+    const down = Number(document.getElementById('inst-down').value) || 0;
+    const m = Number(document.getElementById('inst-m').value) || 0;
+    const n = Number(document.getElementById('inst-n').value) || 0;
+    const instTotal = down + m * n;
+    const diff = instTotal - cash;
+    document.getElementById('inst-out').innerHTML =
+      `Cash: <strong>${fmtRM(cash)}</strong> | Installment Total: <strong>${fmtRM(instTotal)}</strong> | Extra Paid: <strong style="color:${diff > 0 ? 'var(--danger)' : 'var(--success)'};">${fmtRM(diff)}</strong>`;
+  }
+  document.getElementById('inst-calc').addEventListener('click', runInst);
+  runInst();
+
+  function runRcpt() {
+    const qty = Number(document.getElementById('rcpt-qty').value) || 0;
+    const price = Number(document.getElementById('rcpt-price').value) || 0;
+    const disc = Number(document.getElementById('rcpt-disc').value) || 0;
+    const paid = Number(document.getElementById('rcpt-paid').value) || 0;
+    const sub = qty * price;
+    const total = Math.max(0, sub - disc);
+    const change = paid - total;
+    document.getElementById('rcpt-out').innerHTML =
+      `Subtotal: <strong>${fmtRM(sub)}</strong> | After Discount: <strong>${fmtRM(total)}</strong> | Change: <strong>${fmtRM(change)}</strong>`;
+  }
+  document.getElementById('rcpt-calc').addEventListener('click', runRcpt);
+  runRcpt();
+
+  // 35 Quiz Questions
+  const quizData = [
+    { id:'q1', cat:'3.1a', type:'mcq', prompt:'RM158 000 + RM13 000 =', opts:['RM171 000','RM178 000','RM161 000','RM181 000'], ans:'RM171 000', explain:'158 000 + 13 000 = 171 000.' },
+    { id:'q2', cat:'3.1a', type:'mcq', prompt:'RM15 000 − RM2 000 − RM5 000 =', opts:['RM8 000','RM7 000','RM10 000','RM9 000'], ans:'RM8 000', explain:'15 000 − 7 000 = 8 000.' },
+    { id:'q3', cat:'3.1a', type:'mcq', prompt:'10 × RM56 573.85 =', opts:['RM565 738.50','RM56 573.85','RM5 657 385','RM56 5738.50'], ans:'RM565 738.50', explain:'Shift decimal right 1 place.' },
+    { id:'q4', cat:'3.1a', type:'mcq', prompt:'RM450 000 ÷ 3 =', opts:['RM150 000','RM125 000','RM135 000','RM160 000'], ans:'RM150 000', explain:'450 000 ÷ 3 = 150 000.' },
+    { id:'q5', cat:'3.1a', type:'mcq', prompt:'RM1 000 000 ÷ 32 =', opts:['RM31 250','RM32 500','RM30 250','RM31 500'], ans:'RM31 250', explain:'1 000 000 ÷ 32 = 31 250.' },
+    { id:'q6', cat:'3.1b', type:'mcq', prompt:'RM80 499.95 + RM390 001 ÷ 20 =', opts:['RM100 000.00','RM99 999.95','RM100 500.00','RM95 000.00'], ans:'RM100 000.00', explain:'Divide first: 19 500.05; add: 100 000.00.' },
+    { id:'q7', cat:'3.1b', type:'mcq', prompt:'95 × (RM4 799 − RM2 300) =', opts:['RM237 405','RM455 905','RM218 500','RM247 405'], ans:'RM237 405', explain:'95 × 2 499 = 237 405.' },
+    { id:'q8', cat:'3.1b', type:'mcq', prompt:'6 × RM35 997 =', opts:['RM215 982','RM210 982','RM216 982','RM205 982'], ans:'RM215 982', explain:'6 × 35 997 = 215 982.' },
+    { id:'q9', cat:'3.1b', type:'mcq', prompt:'Find p: p + RM98 110.75 + RM508 975.25 = RM1 000 000', opts:['RM392 914.00','RM607 086.00','RM391 914.00','RM402 914.00'], ans:'RM392 914.00', explain:'1 000 000 − 607 086 = 392 914.' },
+    { id:'q10', cat:'3.1b', type:'mcq', prompt:'18 × (RM58 746 − RM6 000) =', opts:['RM949 428','RM1 057 428','RM940 428','RM959 428'], ans:'RM949 428', explain:'18 × 52 746 = 949 428.' },
+    { id:'q11', cat:'3.2', type:'mcq', prompt:'Simple interest on RM1 000 at 3% p.a. for 3 years is:', opts:['RM90','RM92.73','RM30','RM100'], ans:'RM90', explain:'1 000 × 0.03 × 3 = RM90.' },
+    { id:'q12', cat:'3.2', type:'mcq', prompt:'Which statement about savings (储蓄) is TRUE?', opts:['Low risk, principal protected','High risk, no interest','Always loses principal','No bank account needed'], ans:'Low risk, principal protected', explain:'Bank savings protect principal with low risk.' },
+    { id:'q13', cat:'3.2', type:'mcq', prompt:'What is dividend (股息)?', opts:['Return distributed from company profit','A monthly loan bill','A bank penalty fee','A credit card limit'], ans:'Return distributed from company profit', explain:'Dividends are returns paid to investors.' },
+    { id:'q14', cat:'3.2', type:'mcq', prompt:'Why does compound interest (复利) grow faster over time?', opts:['Interest is added to principal each year','Tax is subtracted','Rate is multiplied by 10','Principal is halved'], ans:'Interest is added to principal each year', explain:'Interest earns interest in later years.' },
+    { id:'q15', cat:'3.2', type:'mcq', prompt:'Which is an example of investment (投资)?', opts:['Unit trust / shares','Cash in pocket','Water bill','Parking ticket'], ans:'Unit trust / shares', explain:'Unit trusts and shares are investments.' },
+    { id:'q16', cat:'3.3', type:'mcq', prompt:'Cash RM3 199 vs 36 × RM102 installment. Extra paid?', opts:['RM473','RM3 672','RM400','RM573'], ans:'RM473', explain:'3 672 − 3 199 = RM473.' },
+    { id:'q17', cat:'3.3', type:'mcq', prompt:'What is debt (负债)?', opts:['Money owed that must be repaid','Free bank bonus','Cash discount','Interest rate'], ans:'Money owed that must be repaid', explain:'Debt is unpaid money owed.' },
+    { id:'q18', cat:'3.3', type:'mcq', prompt:'TV cash RM59 999 vs 36 × RM1 790.50 (RM64 458). Extra?', opts:['RM4 459','RM4 559','RM3 459','RM5 459'], ans:'RM4 459', explain:'64 458 − 59 999 = RM4 459.' },
+    { id:'q19', cat:'3.3', type:'mcq', prompt:'What is a down payment (头期)?', opts:['Initial upfront payment','Final rebate','Annual dividend','Tax receipt'], ans:'Initial upfront payment', explain:'Down payment is paid upfront.' },
+    { id:'q20', cat:'3.3', type:'mcq', prompt:'Paying late on credit cards usually leads to:', opts:['Interest charges & credit record impact','Lower prices','Automatic refund','Free installments'], ans:'Interest charges & credit record impact', explain:'Late repayment incurs interest and record impact.' },
+    { id:'q21', cat:'3.1a', type:'input', prompt:'[UASA Sec A] RM160 000 + RM98 860.95 + RM100 521.50 =', ans:'RM359 382.45', alt:['359382.45','rm359382.45','359,382.45'], explain:'Sum is RM359 382.45.' },
+    { id:'q22', cat:'3.1a', type:'input', prompt:'[UASA Sec A] 100 × RM9 634.40 =', ans:'RM963 440', alt:['963440','963440.00','rm963440'], explain:'Shift right 2 places.' },
+    { id:'q23', cat:'3.1b', type:'input', prompt:'[UASA Sec A] 5 × RM179 985 =', ans:'RM899 925', alt:['899925','rm899925'], explain:'5 × 179 985 = 899 925.' },
+    { id:'q24', cat:'3.1b', type:'input', prompt:'[UASA Sec A] Find p: p ÷ 4 = RM25 000', ans:'RM100 000', alt:['100000','rm100000'], explain:'25 000 × 4 = 100 000.' },
+    { id:'q25', cat:'3.2', type:'input', prompt:'[UASA Sec A] 1-year simple interest on RM20 000 at 5% p.a. =', ans:'RM1 000', alt:['1000','1000.00','rm1000'], explain:'20 000 × 0.05 = RM1 000.' },
+    { id:'q26', cat:'3.3', type:'input', prompt:'[UASA Sec A] Down payment RM600 + 12 × RM150 =', ans:'RM2 400', alt:['2400','rm2400'], explain:'600 + 1 800 = RM2 400.' },
+    { id:'q27', cat:'3.3', type:'input', prompt:'[UASA Sec A] Extra paid if cash is RM1 800 and installment is RM2 050:', ans:'RM250', alt:['250','rm250'], explain:'2 050 − 1 800 = RM250.' },
+    { id:'q28', cat:'3.2', type:'match', prompt:'[UASA Sec A] Match Principal (本金) to its meaning:', opts:['Initial money deposited/borrowed','Yearly interest percentage','Extra profit share'], ans:'Initial money deposited/borrowed', explain:'Principal is the starting sum.' },
+    { id:'q29', cat:'3.2', type:'match', prompt:'[UASA Sec A] Match Annual Interest Rate (年利率) to its meaning:', opts:['Percentage rate charged/earned per year','Total loan balance','One-time cash gift'], ans:'Percentage rate charged/earned per year', explain:'Annual rate applies per year.' },
+    { id:'q30', cat:'3.3', type:'match', prompt:'[UASA Sec A] Match Dividend (股息) to its meaning:', opts:['Return distributed from company profits','Unpaid credit balance','Monthly bank fee'], ans:'Return distributed from company profits', explain:'Dividends share company profits.' },
+    { id:'q31', cat:'3.1b', type:'order', prompt:'[UASA Sec A] Order BODMAS steps (first → last):', items:['Add/Subtract','Brackets ( )','Multiply/Divide'], ans:['Brackets ( )','Multiply/Divide','Add/Subtract'], explain:'Brackets, then ×/÷, then +/−.' },
+    { id:'q32', cat:'3.3', type:'order', prompt:'[UASA Sec A] Rank total cost (lowest → highest):', items:['RM6 419','RM7 380','RM3 672'], ans:['RM3 672','RM6 419','RM7 380'], explain:'3 672 < 6 419 < 7 380.' },
+    { id:'q33', cat:'3.1a', type:'receipt', prompt:'[UASA Sec A] Complete receipt: 2 × RM45.50 = subtotal; discount RM11.00 → total =', subtotal:'91.00', total:'80.00', explain:'Subtotal RM91.00, total RM80.00.' },
+    { id:'q34', cat:'3.1a', type:'receipt', prompt:'[UASA Sec A] Complete receipt: 4 × RM25.00 = subtotal; discount RM0.00 → total =', subtotal:'100.00', total:'100.00', explain:'Subtotal RM100.00, total RM100.00.' },
+    { id:'q35', cat:'3.1a', type:'receipt', prompt:'[UASA Sec A] Complete receipt: 3 × RM30.00 = subtotal; discount RM5.00 → total =', subtotal:'90.00', total:'85.00', explain:'Subtotal RM90.00, total RM85.00.' }
+  ];
+
+  let activeQuizFilter = 'all', rand5Mode = false, currentQuizList = [...quizData];
+  function renderQuiz() {
+    const c = document.getElementById('quiz-container'); c.innerHTML = '';
+    if (!rand5Mode) currentQuizList = activeQuizFilter === 'all' ? quizData : quizData.filter(q => q.cat === activeQuizFilter);
+    document.getElementById('quiz-progress').textContent = `Question ${currentQuizList.length} of ${quizData.length}`;
+    document.getElementById('quiz-correct-count').textContent = state.correctIds.length;
+    currentQuizList.forEach((q, idx) => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.id = 'card-' + q.id;
+      const done = state.correctIds.includes(q.id);
+      let html = `<div class="q-meta"><span class="badge std">${q.cat} • Q${idx+1}</span><div style="display:flex;gap:8px;align-items:center;">${done?'<span style="color:var(--success);font-weight:800;">✓ Mastered</span>':''}<button type="button" class="btn secondary sm reset-card-btn">Reset Card</button></div></div><div class="q-prompt">${q.prompt}</div>`;
+      if (q.type === 'mcq' || q.type === 'match') html += `<div class="options-grid">${q.opts.map(o=>`<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join('')}</div>`;
+      else if (q.type === 'input') html += `<div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" class="subj-in" placeholder="e.g. RM1 000"><button type="button" class="btn sm check-btn">Check</button></div>`;
+      else if (q.type === 'order') html += `<div class="chip-bank">${q.items.map(it=>`<button type="button" class="chip in-bank" data-v="${it}">${it}</button>`).join('')}</div><div class="chip-target"></div><button type="button" class="btn sm check-btn">Check Order</button> <button type="button" class="btn sm secondary clear-chip-btn">Clear</button>`;
+      else if (q.type === 'receipt') html += `<div class="receipt-grid"><label>Subtotal (RM)<input type="text" class="rc-sub" placeholder="0.00"></label><label>Total (RM)<input type="text" class="rc-tot" placeholder="0.00"></label></div><button type="button" class="btn sm check-btn">Check Receipt</button>`;
+      html += `<div class="fb-slot"></div>`; card.innerHTML = html;
+      const fb = card.querySelector('.fb-slot');
+      card.querySelector('.reset-card-btn').addEventListener('click', () => {
+        fb.innerHTML = '';
+        card.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('correct','wrong'));
+        card.querySelectorAll('input').forEach(i => i.value = '');
+        const bank = card.querySelector('.chip-bank'), target = card.querySelector('.chip-target');
+        if (bank && target) target.querySelectorAll('.chip').forEach(ch => { ch.classList.add('in-bank'); bank.appendChild(ch); });
+      });
+      const record = (ok, given) => {
+        if (ok) {
+          fb.innerHTML = `<div class="feedback ok">🎉 Correct! ${q.explain}</div>`;
+          if (!state.correctIds.includes(q.id)) { state.correctIds.push(q.id); state.score += 10; saveState(); document.getElementById('quiz-correct-count').textContent = state.correctIds.length; }
+        } else {
+          fb.innerHTML = `<div class="feedback err">❌ Try again! Your answer: <strong>${given}</strong>. Hint: ${q.explain}</div>`;
+          if (state.settings.autosave && !state.mistakes.some(m=>m.id===q.id)) { state.mistakes.unshift({ id:q.id, prompt:q.prompt, wrong:given, correct:Array.isArray(q.ans)?q.ans.join(' → '):(q.ans||`Sub RM${q.subtotal}, Tot RM${q.total}`), date:new Date().toLocaleDateString() }); saveState(); }
+        }
+      };
+      if (q.type === 'mcq' || q.type === 'match') card.querySelectorAll('.opt-btn').forEach(b=>b.addEventListener('click',()=>{ const ok=b.dataset.val===q.ans; card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(ok?'correct':'wrong'); record(ok,b.dataset.val); }));
+      else if (q.type === 'input') {
+        const inputEl = card.querySelector('.subj-in');
+        const submitInput = () => { const raw=inputEl.value.trim().replace(/\s+/g,' '); const norm=s=>s.toLowerCase().replace(/,/g,'').replace(/\s+/g,''); const ok = norm(raw)===norm(q.ans) || (q.alt||[]).some(a=>norm(raw)===norm(a)); record(ok, raw||'(blank)'); };
+        card.querySelector('.check-btn').addEventListener('click', submitInput);
+        inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') submitInput(); });
+      } else if (q.type === 'order') {
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        card.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ if(ch.parentElement===bank){ch.classList.remove('in-bank');target.appendChild(ch);}else{ch.classList.add('in-bank');bank.appendChild(ch);} }));
+        card.querySelector('.clear-chip-btn').addEventListener('click',()=>target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);}));
+        card.querySelector('.check-btn').addEventListener('click',()=>{ const picked=Array.from(target.querySelectorAll('.chip')).map(x=>x.dataset.v); record(JSON.stringify(picked)===JSON.stringify(q.ans), picked.join(' → ')); });
+      } else if (q.type === 'receipt') {
+        card.querySelector('.check-btn').addEventListener('click',()=>{
+          const s = card.querySelector('.rc-sub').value.trim();
+          const t = card.querySelector('.rc-tot').value.trim();
+          const ok = Number(s) === Number(q.subtotal) && Number(t) === Number(q.total);
+          record(ok, `Sub ${s||'-'}, Tot ${t||'-'}`);
+        });
+      }
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('quiz-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    rand5Mode = false;
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); activeQuizFilter = p.dataset.filter; renderQuiz();
+  });
+  document.getElementById('btn-rand5').addEventListener('click',()=>{ rand5Mode=true; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active')); currentQuizList=[...quizData].sort(()=>Math.random()-0.5).slice(0,5); renderQuiz(); });
+  document.getElementById('btn-quiz-all-show').addEventListener('click',()=>{ rand5Mode=false; activeQuizFilter='all'; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all')); renderQuiz(); });
+  renderQuiz();
+
+  // 25 Word Problems (5:3:2 ratio -> 12 std, 8 uasa, 5 kbat)
+  const wpData = [
+    { id:'w1', diff:'std', title:'Charity Donation (捐款总额)', stem:'Rita received RM158 000 from a foundation and RM13 000 from relatives.', sub:['(a) Addition sentence.','(b) Total donation.','(c) Shortfall from RM200 000.'], hints:['Step 1: Combine both donations.','Step 2: RM158 000 + RM13 000 = RM171 000.','Step 3: (b) RM171 000; (c) RM29 000.'], scheme:'<span class="mark-tag">K1</span> RM158 000 + RM13 000 <span class="mark-tag">N1</span> RM171 000' },
+    { id:'w2', diff:'std', title:'Overseas Trip Budget (旅游预算)', stem:'RM15 000 budget: RM2 000 for visa and RM5 000 for flight.', sub:['(a) Total spent.','(b) Remaining funds.','(c) Fraction left.'], hints:['Step 1: Subtract both expenses from RM15 000.','Step 2: 15 000 − 7 000 = 8 000.','Step 3: (b) RM8 000; (c) 8/15.'], scheme:'<span class="mark-tag">K1</span> RM15 000 − RM7 000 <span class="mark-tag">N1</span> RM8 000' },
+    { id:'w3', diff:'std', title:'Lucky Draw Prize (抽奖奖金)', stem:'RM1 000 000 is shared equally among 32 winners.', sub:['(a) Division sentence.','(b) Prize per winner.','(c) Prize for 2 winners.'], hints:['Step 1: Divide RM1 000 000 by 32.','Step 2: 1 000 000 ÷ 32 = 31 250.','Step 3: (b) RM31 250; (c) RM62 500.'], scheme:'<span class="mark-tag">K1</span> ÷32 <span class="mark-tag">N1</span> RM31 250' },
+    { id:'w4', diff:'std', title:'Bank Cheque Deposit (支票存款)', stem:'Mr. Lee deposits RM160 000, plus transfers of RM98 860.95 and RM100 521.50.', sub:['(a) Sum of transfers.','(b) Total balance.','(c) Round to nearest RM1 000.'], hints:['Step 1: Align decimal points.','Step 2: RM359 382.45.','Step 3: (b) RM359 382.45; (c) RM359 000.'], scheme:'<span class="mark-tag">K1</span> Add 3 amounts <span class="mark-tag">N1</span> RM359 382.45' },
+    { id:'w5', diff:'std', title:'Simple Interest Passbook (单利储蓄)', stem:'RM10 000 deposited at 3% p.a. simple interest.', sub:['(a) Interest for 1 year.','(b) Interest for 3 years.','(c) Total after 3 years.'], hints:['Step 1: Simple interest uses original principal.','Step 2: 10 000 × 0.03 × 3 = RM900.','Step 3: (a) RM300; (b) RM900; (c) RM10 900.'], scheme:'<span class="mark-tag">K1</span> P×R×T <span class="mark-tag">N1</span> RM10 900' },
+    { id:'w6', diff:'std', title:'Phone B Orders (手机订单)', stem:'Phone A is RM4 799; Phone B is RM2 300 cheaper. Order 95 units of B.', sub:['(a) Price of Phone B.','(b) Total for 95 units.','(c) Savings vs Phone A.'], hints:['Step 1: 4 799 − 2 300 = 2 499.','Step 2: 95 × 2 499 = RM237 405.','Step 3: (a) RM2 499; (b) RM237 405.'], scheme:'<span class="mark-tag">K1</span> 95×(4799−2300) <span class="mark-tag">N1</span> RM237 405' },
+    { id:'w7', diff:'std', title:'Sofa Cash vs Installment (沙发付款)', stem:'Sofa X cash RM3 199; installment 36 × RM102.', sub:['(a) Installment total.','(b) Extra paid.','(c) Cheaper choice.'], hints:['Step 1: 36 × 102 = RM3 672.','Step 2: 3 672 − 3 199 = RM473.','Step 3: Cash is cheaper by RM473.'], scheme:'<span class="mark-tag">K1</span> 36×102−3199 <span class="mark-tag">N1</span> RM473' },
+    { id:'w8', diff:'std', title:'Multiply by 100 (百倍币值)', stem:'A machine costs RM9 634.40. Find cost of 100 machines.', sub:['(a) Shift direction.','(b) Total cost.','(c) Cost of 10 machines.'], hints:['Step 1: ×100 shifts right 2 places.','Step 2: RM963 440.','Step 3: (b) RM963 440; (c) RM96 344.'], scheme:'<span class="mark-tag">N1</span> RM963 440' },
+    { id:'w9', diff:'std', title:'Social Welfare Allocation (拨款分配)', stem:'Total RM671 638; local events RM404 000, development RM158 000.', sub:['(a) Sum of first two.','(b) Welfare amount.','(c) Share of total.'], hints:['Step 1: Subtract both from total.','Step 2: 671 638 − 562 000 = 109 638.','Step 3: RM109 638.'], scheme:'<span class="mark-tag">K1</span> 671638−404000−158000 <span class="mark-tag">N1</span> RM109 638' },
+    { id:'w10', diff:'std', title:'Watch Sales Day 1–2 (手表促销)', stem:'18 orders at (RM58 746 − RM6 000) each.', sub:['(a) Net price per watch.','(b) Total sales.','(c) Average per day.'], hints:['Step 1: 58 746 − 6 000 = 52 746.','Step 2: 18 × 52 746 = RM949 428.','Step 3: (b) RM949 428; (c) RM474 714.'], scheme:'<span class="mark-tag">K1</span> 18×52746 <span class="mark-tag">N1</span> RM949 428' },
+    { id:'w11', diff:'std', title:'Mixed Op Check (混合运算)', stem:'RM80 499.95 + RM390 001 ÷ 20.', sub:['(a) Division step.','(b) Final sum.','(c) Round to RM10.'], hints:['Step 1: Divide first.','Step 2: 19 500.05.','Step 3: RM100 000.00.'], scheme:'<span class="mark-tag">K1</span> ÷20 first <span class="mark-tag">N1</span> RM100 000' },
+    { id:'w12', diff:'std', title:'School Fund Check (建校基金)', stem:'5 × RM179 985 vs RM850 000 target.', sub:['(a) Total collected.','(b) Target met?','(c) Surplus.'], hints:['Step 1: Multiply 179 985 by 5.','Step 2: RM899 925.','Step 3: Yes, surplus RM49 925.'], scheme:'<span class="mark-tag">N1</span> RM899 925 <span class="mark-tag">J1</span> Met' },
+    { id:'w13', diff:'uasa', title:'Flood Fund Gap (筹款差距)', stem:'Collected RM112 118; target RM450 000; 36 families share target.', sub:['(a) Amount still needed.','(b) Per family at target.','(c) Extra if 40 families.'], hints:['Step 1: 450 000 − 112 118.','Step 2: 337 882 needed; 450 000 ÷ 36 = 12 500.','Step 3: (a) RM337 882; (b) RM12 500.'], scheme:'<span class="mark-tag">K1</span> −/÷ <span class="mark-tag">N1</span> RM337 882 <span class="mark-tag">N1</span> RM12 500' },
+    { id:'w14', diff:'uasa', title:'Treadmill Budget (健身器材预算)', stem:'Budget RM120 000 for 15 treadmills at RM7 980 each.', sub:['(a) Total cost.','(b) Enough budget?','(c) Difference.'], hints:['Step 1: 15 × 7 980.','Step 2: RM119 700.','Step 3: Yes, RM300 left.'], scheme:'<span class="mark-tag">K1</span> 15×7980 <span class="mark-tag">N1</span> RM119 700' },
+    { id:'w15', diff:'uasa', title:'Smart Classroom Fund (智能教室)', stem:'RM555 000 donation; RM185 000 hall; 20 rooms × RM16 800.', sub:['(a) Left for rooms.','(b) Cost of 20 rooms.','(c) Enough?'], hints:['Step 1: 555 000 − 185 000 = 370 000.','Step 2: 20 × 16 800 = 336 000.','Step 3: Yes, RM34 000 left.'], scheme:'<span class="mark-tag">K1</span> − & × <span class="mark-tag">N1</span> RM336 000' },
+    { id:'w16', diff:'uasa', title:'Education Top-Up (教育费追加)', stem:'RM285 750 for 3 children; adds RM5 000 each; goal RM100 000 each.', sub:['(a) Total added.','(b) New total.','(c) Enough for goal?'], hints:['Step 1: 3 × 5 000 = 15 000.','Step 2: 285 750 + 15 000 = 300 750.','Step 3: Yes (+RM750).'], scheme:'<span class="mark-tag">N1</span> RM300 750 <span class="mark-tag">J1</span> Enough' },
+    { id:'w17', diff:'uasa', title:'TV Installment Plan (电视分期)', stem:'Cash RM59 999; 36 × RM1 790.50; 24 × RM2 599.30.', sub:['(a) 36-month extra.','(b) 24-month total.','(c) Cheaper plan.'], hints:['Step 1: 36 × 1 790.50 = 64 458.','Step 2: 24 × 2 599.30 = 62 383.20.','Step 3: (a) RM4 459; 24-month is cheaper.'], scheme:'<span class="mark-tag">K1</span> Compare plans <span class="mark-tag">N1</span> RM4 459' },
+    { id:'w18', diff:'uasa', title:'Partner Shop Choice (合伙创业)', stem:'RM125 000 capital: Shop A RM450 000 ÷ 3; Shop B RM607 946 ÷ 5.', sub:['(a) Share A.','(b) Share B.','(c) Best fit.'], hints:['Step 1: A = RM150 000; B = RM121 589.20.','Step 2: Compare against RM125 000.','Step 3: Shop B fits budget.'], scheme:'<span class="mark-tag">K1</span> Divide shares <span class="mark-tag">J1</span> Shop B' },
+    { id:'w19', diff:'uasa', title:'Compound vs Simple 2-Yr (复利对比)', stem:'RM10 000 at 5% p.a. for 2 years.', sub:['(a) Simple total.','(b) Compound total.','(c) Difference.'], hints:['Step 1: Simple = 11 000.','Step 2: Y1 10 500; Y2 11 025.','Step 3: RM25 difference.'], scheme:'<span class="mark-tag">K1</span> Y1 & Y2 <span class="mark-tag">N1</span> RM25' },
+    { id:'w20', diff:'uasa', title:'Watch Cost Back-Calc (手表成本)', stem:'Total orders RM949 428 for 18 watches; profit RM20 870.50 each.', sub:['(a) Revenue per watch.','(b) Cost per watch.','(c) Total cost.'], hints:['Step 1: 949 428 ÷ 18 = 52 746.','Step 2: 52 746 − 20 870.50 = 31 875.50.','Step 3: RM31 875.50 each.'], scheme:'<span class="mark-tag">K1</span> ÷18 − profit <span class="mark-tag">N1</span> RM31 875.50' },
+    { id:'w21', diff:'kbat', title:'KBAT: Doubling Investment (倍增投资)', stem:'4-year plan doubles each year; total RM367 500 (15× Year 1).', sub:['(a) Ratio sum.','(b) Year 1 investment.','(c) Year 4 investment.'], hints:['Step 1: 1 + 2 + 4 + 8 = 15.','Step 2: 367 500 ÷ 15 = RM24 500.','Step 3: Year 4 = RM196 000.'], scheme:'<span class="mark-tag">P1</span> 15 parts <span class="mark-tag">N1</span> RM24 500' },
+    { id:'w22', diff:'kbat', title:'KBAT: Budget Trade-Off (预算取舍)', stem:'Budget RM4 000: Sofa X cash RM3 199 (36×102); Sofa Y cash RM6 419 (36×205).', sub:['(a) Affordable cash?','(b) Installment gap.','(c) Financial advice.'], hints:['Step 1: Both exceed RM4 000? Only X is within budget.','Step 2: X installment RM3 672.','Step 3: Buy X cash to avoid debt.'], scheme:'<span class="mark-tag">P1</span> Budget check <span class="mark-tag">J1</span> X cash' },
+    { id:'w23', diff:'kbat', title:'KBAT: Interest Gap 100k (大额利息差)', stem:'RM100 000 at 3% p.a. for 3 years: Simple vs Compound.', sub:['(a) Simple total.','(b) Compound total.','(c) Extra from compound.'], hints:['Step 1: Simple = RM109 000.','Step 2: Compound = RM109 272.70.','Step 3: RM272.70 extra.'], scheme:'<span class="mark-tag">K1</span> Compound <span class="mark-tag">N1</span> RM272.70' },
+    { id:'w24', diff:'kbat', title:'KBAT: Triple Investment (三倍投资)', stem:'3-year plan triples each year (1 + 3 + 9 = 13× Year 1); total RM455 000.', sub:['(a) Multiplier.','(b) Year 1 sum.','(c) Year 2 sum.'], hints:['Step 1: 1 + 3 + 9 = 13.','Step 2: 455 000 ÷ 13 = RM35 000.','Step 3: Year 2 = RM105 000.'], scheme:'<span class="mark-tag">P1</span> ÷13 <span class="mark-tag">N1</span> RM35 000' },
+    { id:'w25', diff:'kbat', title:'KBAT: Rebate vs Discount (折扣比较)', stem:'RM12 000 laptop: Plan A 10% off; Plan B RM1 000 rebate + 12×RM50 fee.', sub:['(a) Plan A price.','(b) Plan B total.','(c) Better deal.'], hints:['Step 1: A = 12 000 × 0.9 = RM10 800.','Step 2: B = 11 000 + 600 = RM11 600.','Step 3: Plan A saves RM800.'], scheme:'<span class="mark-tag">K1</span> Compare A & B <span class="mark-tag">J1</span> Plan A' }
+  ];
+
+  let wpFilter = 'all';
+  function renderWP() {
+    const c = document.getElementById('wp-container'); c.innerHTML = '';
+    const list = wpFilter === 'all' ? wpData : wpData.filter(w => w.diff === wpFilter);
+    list.forEach((w, idx) => {
+      const card = document.createElement('div'); card.className = 'q-card';
+      const badgeCls = w.diff === 'kbat' ? 'kbat' : (w.diff === 'uasa' ? 'uasa' : 'std');
+      const badgeLabel = w.diff === 'kbat' ? 'KBAT (高层次思维)' : (w.diff === 'uasa' ? 'UASA Multi-Step' : 'Standard');
+      let hintIdx = 0;
+      card.innerHTML = `<div class="q-meta"><span class="badge ${badgeCls}">${badgeLabel} • #${idx+1}</span>${state.wpDoneIds.includes(w.id)?'<span style="color:var(--success);font-weight:800;">✓ Done</span>':''}</div><div class="q-prompt">${w.title}</div><p>${w.stem}</p><div class="wp-subq">${w.sub.map(s=>`<div><strong>${s}</strong></div>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><button type="button" class="btn accent sm hint-btn">💡 Show Next Hint (+1 Step)</button><button type="button" class="btn purple sm scheme-btn">📋 Marking Scheme</button><button type="button" class="btn success sm done-btn">✓ Complete (+15 pts)</button></div><div class="hints-area"></div><div class="scheme-box" style="display:none;"><strong>UASA Marking Scheme:</strong> ${w.scheme}</div>`;
+      const hBtn = card.querySelector('.hint-btn'), hArea = card.querySelector('.hints-area');
+      hBtn.addEventListener('click',()=>{ if(hintIdx<w.hints.length){ const d=document.createElement('div'); d.className='hint-box'; d.textContent=w.hints[hintIdx++]; hArea.appendChild(d); if(hintIdx===w.hints.length) hBtn.disabled=true; } });
+      const sBox = card.querySelector('.scheme-box');
+      card.querySelector('.scheme-btn').addEventListener('click',()=>{ sBox.style.display=sBox.style.display==='none'?'block':'none'; });
+      card.querySelector('.done-btn').addEventListener('click',()=>{ if(!state.wpDoneIds.includes(w.id)){ state.wpDoneIds.push(w.id); state.score+=15; saveState(); renderWP(); } });
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('wp-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    document.querySelectorAll('#wp-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); wpFilter = p.dataset.wp; renderWP();
+  });
+  renderWP();
+
+  function renderMistakes() {
+    const c = document.getElementById('mistakes-container');
+    if (!state.mistakes.length) { c.innerHTML = `<div class="note-box tip">No mistakes recorded yet! <span class="zh">(目前没有错题记录！)</span></div>`; return; }
+    c.innerHTML = state.mistakes.map(m => `<div class="q-card"><div class="q-prompt">${m.prompt}</div><p style="font-size:0.9rem;">Wrong: <strong style="color:var(--danger);">${m.wrong}</strong> | Correct: <strong style="color:var(--success);">${m.correct}</strong></p><button type="button" class="btn sm retry-btn" data-id="${m.id}" style="margin-top:8px;">🔄 Retry Question</button></div>`).join('');
+  }
+  document.getElementById('mistakes-container').addEventListener('click', e => {
+    const b = e.target.closest('.retry-btn'); if (!b) return;
+    rand5Mode = false; activeQuizFilter = 'all';
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+    renderQuiz(); switchTab('quiz');
+    const el = document.getElementById('card-' + b.dataset.id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('btn-clear-mistakes').addEventListener('click',()=>{ state.mistakes=[]; saveState(); renderMistakes(); });
+
+  renderStickers();
+});
+</script>
+</body>
+</html>

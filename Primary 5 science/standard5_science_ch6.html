@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Standard 5 Science • Chapter 6: Heat (五年级科学 • 第六单元：热)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --text: #142136;
+    --muted: #52647c;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --ok: #15803d;
+    --ok-light: #dcfce7;
+    --border: #d7e2ee;
+    --shadow: 0 6px 20px rgba(15, 34, 54, 0.06);
+    --radius: 14px;
+    --font-size: 15px;
+  }
+
+  body.dark {
+    --bg: #0b1220;
+    --surface: #131d30;
+    --surface-2: #1b2840;
+    --text: #e8eef7;
+    --muted: #9fb0c8;
+    --primary: #2dd4bf;
+    --primary-light: #134e4a;
+    --accent: #60a5fa;
+    --accent-light: #1e3a8a;
+    --warn: #fbbf24;
+    --warn-light: #451a03;
+    --danger: #f87171;
+    --danger-light: #450a0a;
+    --ok: #4ade80;
+    --ok-light: #052e16;
+    --border: #253654;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  body.large-text { --font-size: 17.5px; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: var(--font-size);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.56;
+  }
+
+  .zh { color: var(--primary); font-weight: 500; }
+  body.hide-zh .zh { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 18px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-block h1 { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.55rem); font-weight: 800; }
+  .title-block p { margin: 3px 0 0; font-size: 0.88rem; opacity: 0.94; }
+  .counters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1180px;
+    margin: 12px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px 10px 0 0;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .tab-btn.active { background: var(--bg); color: var(--text); border-bottom-color: transparent; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.22rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { margin: 14px 0 6px; font-size: 1.03rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary); }
+
+  .widget-box {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .badge-std { background: var(--ok-light); color: var(--ok); }
+  .badge-mv { background: var(--accent-light); color: var(--accent); }
+  .badge-kbat { background: var(--warn-light); color: var(--warn); }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chip {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.accent { background: var(--accent); }
+  .btn.danger { background: var(--danger); }
+  .btn.small { padding: 6px 11px; font-size: 0.82rem; }
+
+  select, input[type="text"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .option-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+  .option-btn.correct { border-color: var(--ok); background: var(--ok-light); color: var(--ok); }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+
+  .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
+  .feedback.ok { background: var(--ok-light); color: var(--ok); }
+  .feedback.err { background: var(--danger-light); color: var(--danger); }
+  .feedback.info { background: var(--accent-light); color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface-2); }
+
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0; }
+  .check-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .check-card.checked { border-color: var(--primary); background: var(--primary-light); }
+
+  .subq {
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .marking-box {
+    background: var(--warn-light);
+    color: var(--text);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .sticker-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .sticker-card.locked { opacity: 0.48; filter: grayscale(0.9); }
+  .sticker-card.unlocked { border-color: var(--warn); background: var(--surface); }
+
+  .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .progress-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>Standard 5 Science • Chapter 6: Heat <span class="zh" style="color:#fef08a;">(五年级科学 • 第六单元：热)</span></h1>
+      <p>KSSR Semakan • UASA &amp; KBAT Bilingual Mastery App <span class="zh" style="color:#bae6fd;">(双语互动复习)</span></p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="streakVal">0</span>d <span class="zh" style="color:#fef08a;">连胜天数</span></div>
+      <div class="counter-pill">⭐ <span id="scoreVal">0</span> <span class="zh" style="color:#fef08a;">积分</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">1. Summary <span class="zh" style="color:inherit;">(总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">2. Quiz Mode <span class="zh" style="color:inherit;">(测验)</span></button>
+    <button class="tab-btn" data-tab="lab">3. Experiment &amp; KBAT Lab <span class="zh" style="color:inherit;">(实验与高思维题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">4. Mistakes <span class="zh" style="color:inherit;">(错题本)</span></button>
+    <button class="tab-btn" data-tab="stickers">5. Streaks &amp; Stickers <span class="zh" style="color:inherit;">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">6. Settings <span class="zh" style="color:inherit;">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>6.1 Heat and Temperature <span class="zh">(热与温度)</span></h2>
+      <table>
+        <thead>
+          <tr><th>Aspect <span class="zh">(方面)</span></th><th>Heat <span class="zh">(热 / 热量)</span></th><th>Temperature <span class="zh">(温度)</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Meaning <span class="zh">(含义)</span></td><td>Form of energy transferred from hotter to cooler object</td><td>Degree of hotness or coldness of an object</td></tr>
+          <tr><td>Tool &amp; Unit <span class="zh">(工具与单位)</span></td><td>Measured in Joules (J)</td><td>Thermometer (温度计) in degree Celsius (°C / 摄氏度)</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>Thermometer &amp; Equilibrium <span class="zh">(温度计与热平衡)</span>:</strong> Hold vertically, bulb in liquid without touching glass walls, read meniscus at <strong>eye level <span class="zh">(视线水平)</span></strong>. Water boils at 100°C, freezes at 0°C, and cools until room temperature (~25°C–28°C) where it stays constant.
+      </div>
+
+      <div class="widget-box" id="widget2">
+        <h3>Interactive Widget 2: Heating/Cooling Curve &amp; Thermometer Precision Trainer <span class="zh">(水温变化曲线与温度计读数器)</span></h3>
+        <div class="filter-row">
+          <button class="chip active" id="w2-mode-curve">Heating &amp; Cooling Curve <span class="zh">(升降温曲线)</span></button>
+          <button class="chip" id="w2-mode-therm">Thermometer Trainer <span class="zh">(读数训练)</span></button>
+        </div>
+        <div id="w2-body"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6.2 Expansion and Contraction of Materials <span class="zh">(物体的热胀冷缩)</span></h2>
+      <p>Materials <strong>expand <span class="zh">(膨胀)</span></strong> when heated and <strong>contract <span class="zh">(收缩)</span></strong> when cooled; mass stays unchanged. Examples: railway gaps, bridge rollers, loose overhead cables, thermometer liquid, hot-water jar lid, dented ping-pong ball.</p>
+
+      <div class="widget-box" id="widget1">
+        <h3>Interactive Widget 1: Expansion &amp; Contraction 3-State Lab <span class="zh">(固液气热胀冷缩模拟器)</span></h3>
+        <div class="filter-row">
+          <button class="chip active" data-state="solid">Solid: Ball &amp; Ring <span class="zh">(固体)</span></button>
+          <button class="chip" data-state="liquid">Liquid: Tube <span class="zh">(液体)</span></button>
+          <button class="chip" data-state="gas">Gas: Balloon <span class="zh">(气体)</span></button>
+        </div>
+        <label>Temperature <span class="zh">(温度)</span>: <strong id="w1-temp-lbl">50°C</strong>
+          <input type="range" id="w1-temp" min="0" max="100" value="50" style="width:100%;" />
+        </label>
+        <div class="svg-wrap" id="w1-svg"></div>
+        <div id="w1-info" class="feedback info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <h2>Quiz Mode — UASA Section A &amp; B Style <span class="zh">(测验 • 35题自动批改)</span></h2>
+      <div class="filter-row" id="quiz-filters"></div>
+      <div class="filter-row">
+        <button class="btn small accent" id="btn-rand5">Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+        <button class="btn small secondary" id="btn-all35">Show Full Pool <span class="zh">(全部题目)</span></button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="quiz-counter">Question 1 of 35</strong>
+        <span id="quiz-session-score">Session Score: 0</span>
+      </div>
+      <div id="quiz-container"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn secondary" id="quiz-prev">← Previous</button>
+        <button class="btn" id="quiz-submit">Check Answer <span class="zh">(提交作答)</span></button>
+        <button class="btn accent" id="quiz-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXPERIMENT & KBAT LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <h2>Experiment &amp; KBAT Lab — UASA Section C <span class="zh">(实验与高思维题 • 25题)</span></h2>
+      <p>Ratio: 5 Standard (50%) : 3 Graphs &amp; Expansion Experiments (30%) : 2 KBAT (20%).</p>
+      <div class="filter-row">
+        <button class="chip active" data-labfilter="all">All (25)</button>
+        <button class="chip" data-labfilter="std">Standard (13)</button>
+        <button class="chip" data-labfilter="mv">Graphs &amp; Exp (7)</button>
+        <button class="chip" data-labfilter="kbat">KBAT (5)</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="lab-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="lab-counter">Case 1 of 25</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn small secondary" id="lab-prev">← Prev</button>
+          <button class="btn small secondary" id="lab-next">Next →</button>
+        </div>
+      </div>
+      <div id="lab-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2>Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn small danger" id="btn-clear-mistakes">Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks &amp; Stickers <span class="zh">(连胜与贴纸成就)</span></h2>
+      <p id="sticker-summary"></p>
+      <div class="grid-2" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row"><div><strong>Show Chinese [中文]</strong> <span class="zh">(双语术语与提示)</span></div><input type="checkbox" id="opt-zh" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Dark Mode</strong> <span class="zh">(深色模式)</span></div><input type="checkbox" id="opt-dark" style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Auto-save Wrong Answers</strong> <span class="zh">(自动收录错题本)</span></div><input type="checkbox" id="opt-autosave" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Large Text Size</strong> <span class="zh">(大字号模式)</span></div><input type="checkbox" id="opt-large" style="width:20px;height:20px;" /></div>
+      <div class="setting-row" style="border-bottom:none;"><div><strong>Reset All Progress</strong> <span class="zh">(重置所有积分、连胜与错题)</span></div><button class="btn danger small" id="btn-open-reset">Reset All Progress</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-card">
+    <h3>Confirm Reset? <span class="zh">(确认重置进度？)</span></h3>
+    <p>This will clear your score, streak, stickers, and mistakes notebook.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="btn secondary small" id="btn-cancel-reset">Cancel</button>
+      <button class="btn danger small" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "sjkc_y5_sci_ch6_v1";
+  const TODAY = new Date().toISOString().slice(0, 10);
+
+  const defaultState = {
+    score: 0,
+    streak: 1,
+    lastActive: TODAY,
+    answeredQuiz: {},
+    completedLabs: [],
+    mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, large: false }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      const merged = { ...structuredClone(defaultState), ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+      if (merged.lastActive !== TODAY) {
+        const diff = Math.round((new Date(TODAY + "T00:00:00") - new Date(merged.lastActive + "T00:00:00")) / 86400000);
+        if (diff === 1) merged.streak += 1;
+        else if (diff > 1) merged.streak = 1;
+        merged.lastActive = TODAY;
+      }
+      return merged;
+    } catch { return structuredClone(defaultState); }
+  }
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHeaderAndSettings(); }
+  function addScore(pts) { state.score += pts; saveState(); }
+  function recordMistake(entry) { state.mistakes = [entry, ...state.mistakes.filter(m => m.id !== entry.id)].slice(0, 60); }
+
+  // WIDGET 1: 3-STATE EXPANSION & CONTRACTION
+  let w1State = "solid", w1Temp = 50;
+  function renderWidget1() {
+    document.querySelectorAll("[data-state]").forEach(b => b.classList.toggle("active", b.dataset.state === w1State));
+    document.getElementById("w1-temp-lbl").textContent = `${w1Temp}°C`;
+    const factor = 0.75 + (w1Temp / 100) * 0.55;
+    let svg = "", info = "";
+    if (w1State === "solid") {
+      const r = Math.round(18 * factor);
+      const fits = r <= 20;
+      svg = `<svg width="320" height="100" viewBox="0 0 320 100"><circle cx="95" cy="52" r="${r}" fill="#d97706"/><circle cx="220" cy="52" r="21" fill="none" stroke="#0f766e" stroke-width="5"/></svg>`;
+      info = `Ball radius ~${r}px — ${fits ? "Passes through ring (能穿过铜环)." : "Expanded! Too big for ring (膨胀卡住)."}`;
+    } else if (w1State === "liquid") {
+      const h = Math.round(18 + (w1Temp / 100) * 52);
+      svg = `<svg width="320" height="110" viewBox="0 0 320 110"><rect x="148" y="12" width="24" height="80" rx="6" fill="#e2e8f0" stroke="#0f172a"/><rect x="151" y="${90 - h}" width="18" height="${h}" fill="#ef4444"/></svg>`;
+      info = `Liquid column rises/falls with temperature (受热上升，遇冷下降).`;
+    } else {
+      const rx = Math.round(16 * factor), ry = Math.round(22 * factor);
+      svg = `<svg width="320" height="110" viewBox="0 0 320 110"><rect x="115" y="64" width="60" height="36" rx="4" fill="#cbd5e1"/><ellipse cx="145" cy="${54 - (ry - 22)}" rx="${rx}" ry="${ry}" fill="#38bdf8"/></svg>`;
+      info = `Air inside expands/contracts, inflating/deflating balloon (气体热胀冷缩).`;
+    }
+    document.getElementById("w1-svg").innerHTML = svg;
+    document.getElementById("w1-info").innerHTML = `<strong>${w1Temp}°C:</strong> ${info}`;
+  }
+  document.querySelectorAll("[data-state]").forEach(b => b.addEventListener("click", () => { w1State = b.dataset.state; renderWidget1(); }));
+  document.getElementById("w1-temp").addEventListener("input", e => { w1Temp = Number(e.target.value); renderWidget1(); });
+
+  // WIDGET 2: CURVE & THERMOMETER TRAINER
+  let w2Mode = "curve";
+  function renderWidget2() {
+    document.getElementById("w2-mode-curve").classList.toggle("active", w2Mode === "curve");
+    document.getElementById("w2-mode-therm").classList.toggle("active", w2Mode === "therm");
+    const body = document.getElementById("w2-body");
+    if (w2Mode === "curve") {
+      body.innerHTML = `<div class="svg-wrap"><svg width="460" height="130" viewBox="0 0 460 130">
+        <line x1="40" y1="108" x2="430" y2="108" stroke="#0f172a" stroke-width="2"/><line x1="40" y1="14" x2="40" y2="108" stroke="#0f172a" stroke-width="2"/>
+        <polyline points="45,98 145,22 225,22 335,86 420,86" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <text x="95" y="45" font-size="10" fill="#dc2626">Gains heat → 100°C</text>
+        <text x="270" y="65" font-size="10" fill="#2563eb">Loses heat → 28°C</text>
+        <text x="355" y="102" font-size="10" fill="#15803d">Plateau (不变)</text>
+      </svg></div><div class="feedback info">Water boils at 100°C and cools to room temperature (~28°C) where it stays constant.</div>`;
+    } else {
+      body.innerHTML = `<p>Which reading avoids parallax error? <span class="zh">(哪项读数可避免视差？)</span></p>
+        <div class="filter-row">
+          <button class="chip" data-th="eye">Eye level with meniscus (视线水平)</button>
+          <button class="chip" data-th="high">Looking down from above</button>
+          <button class="chip" data-th="low">Looking up from below</button>
+        </div><div id="w2-th-res"></div>`;
+      body.querySelectorAll("[data-th]").forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.th === "eye";
+        if (ok) addScore(3);
+        document.getElementById("w2-th-res").innerHTML = `<div class="feedback ${ok ? "ok" : "err"}">${ok ? "Correct! Eye-level reading prevents parallax error. +3 pts" : "Incorrect — always align eye level with the meniscus."}</div>`;
+      }));
+    }
+  }
+  document.getElementById("w2-mode-curve").addEventListener("click", () => { w2Mode = "curve"; renderWidget2(); });
+  document.getElementById("w2-mode-therm").addEventListener("click", () => { w2Mode = "therm"; renderWidget2(); });
+
+  // 35 QUIZ QUESTIONS
+  const QUIZ_CATS = ["All (35)", "6.1a Heat vs. Temperature", "6.1b Heating & Cooling Curves", "6.2a Solid, Liquid & Gas Experiments", "6.2b Daily Life Applications"];
+  const QUIZ_QUESTIONS = [
+    { id: 1, type: "mcq", cat: "6.1a Heat vs. Temperature", q: "Heat is a form of ____ transferred from hotter to cooler objects. (热是一种能)", opts: ["Energy (能)", "Mass", "Volume", "Colour"], ans: 0 },
+    { id: 2, type: "mcq", cat: "6.1a Heat vs. Temperature", q: "Standard unit of temperature is: (温度的标准单位是？)", opts: ["Degree Celsius (°C)", "Kilogram", "Metre", "Litre"], ans: 0 },
+    { id: 3, type: "mcq", cat: "6.1a Heat vs. Temperature", q: "To avoid parallax error, read a thermometer at: (避免视差须？)", opts: ["Eye level with meniscus", "From above", "From below", "Outside room"], ans: 0 },
+    { id: 4, type: "mcq", cat: "6.1a Heat vs. Temperature", q: "Thermometer bulb should NOT touch: (玻璃泡不可触碰？)", opts: ["Beaker bottom or sides", "Water", "Air", "Label"], ans: 0 },
+    { id: 5, type: "mcq", cat: "6.1a Heat vs. Temperature", q: "Heat flows from: (热传递方向？)", opts: ["Hotter to cooler object", "Cooler to hotter", "Sideways only", "Nowhere"], ans: 0 },
+    { id: 6, type: "mcq", cat: "6.1b Heating & Cooling Curves", q: "Boiling point of pure water is: (水的沸点是？)", opts: ["100°C", "0°C", "28°C", "50°C"], ans: 0 },
+    { id: 7, type: "mcq", cat: "6.1b Heating & Cooling Curves", q: "Freezing point of water is: (水的冰点是？)", opts: ["0°C", "100°C", "37°C", "80°C"], ans: 0 },
+    { id: 8, type: "mcq", cat: "6.1b Heating & Cooling Curves", q: "Hot water left in a room cools until it: (热水置室后会？)", opts: ["Reaches room temp & stays constant", "Drops to -50°C", "Boils", "Disappears"], ans: 0 },
+    { id: 9, type: "mcq", cat: "6.1b Heating & Cooling Curves", q: "When water gains heat, its temperature: (受热时温度？)", opts: ["Increases (上升)", "Decreases", "Vanishes", "Freezes"], ans: 0 },
+    { id: 10, type: "mcq", cat: "6.1b Heating & Cooling Curves", q: "Why does cooling stop dropping at 28°C? (为何停在28°C？)", opts: ["Thermal equilibrium with room", "Bulb broke", "Air vanished", "Gravity stopped"], ans: 0 },
+    { id: 11, type: "mcq", cat: "6.2a Solid, Liquid & Gas Experiments", q: "A heated metal ball cannot pass through the ring because it: (铜球受热？)", opts: ["Expands (膨胀)", "Contracts", "Melts into gas", "Loses mass"], ans: 0 },
+    { id: 12, type: "mcq", cat: "6.2a Solid, Liquid & Gas Experiments", q: "In a flask with glass tube, hot water causes level to: (热水使水位？)", opts: ["Rise (上升)", "Drop", "Freeze", "Explode"], ans: 0 },
+    { id: 13, type: "mcq", cat: "6.2a Solid, Liquid & Gas Experiments", q: "Balloon on bottle in hot water: (瓶口气球遇热？)", opts: ["Inflates (胀大)", "Shrinks", "Turns black", "Sinks"], ans: 0 },
+    { id: 14, type: "mcq", cat: "6.2a Solid, Liquid & Gas Experiments", q: "During expansion or contraction, mass: (热胀冷缩时质量？)", opts: ["Remains unchanged", "Doubles", "Becomes zero", "Turns to heat"], ans: 0 },
+    { id: 15, type: "mcq", cat: "6.2a Solid, Liquid & Gas Experiments", q: "Cooling a heated metal ball makes it: (冷却铜球会？)", opts: ["Contract (收缩)", "Expand", "Glow red", "Float"], ans: 0 },
+    { id: 16, type: "mcq", cat: "6.2b Daily Life Applications", q: "Gaps on railway tracks prevent: (铁轨留缝隙防？)", opts: ["Bending/buckling in heat", "Rain", "Trains stopping", "Rust only"], ans: 0 },
+    { id: 17, type: "mcq", cat: "6.2b Daily Life Applications", q: "Overhead cables are hung loosely so they do not snap when: (电线松弛防？)", opts: ["Contracting in cold", "Heating up", "Shining", "Floating"], ans: 0 },
+    { id: 18, type: "mcq", cat: "6.2b Daily Life Applications", q: "Tight metal jar lid loosens when soaked in hot water because it: (拧盖泡热水？)", opts: ["Expands (膨胀)", "Contracts", "Dissolves", "Freezes"], ans: 0 },
+    { id: 19, type: "mcq", cat: "6.2b Daily Life Applications", q: "Dented ping-pong ball recovers in hot water because air inside: (乒乓球复原？)", opts: ["Expands (膨胀)", "Contracts", "Disappears", "Turns solid"], ans: 0 },
+    { id: 20, type: "mcq", cat: "6.2b Daily Life Applications", q: "Concrete bridges use rollers/gaps to allow: (桥梁滚轮作用？)", opts: ["Expansion & contraction", "Traffic jams", "Noise", "Water leaks"], ans: 0 },
+    { id: 21, type: "mcq", cat: "6.1a Heat vs. Temperature", q: "Touch alone cannot accurately measure: (触觉无法准确测？)", opts: ["Temperature", "Color", "Shape", "Sound"], ans: 0 },
+    { id: 22, type: "mcq", cat: "6.1b Heating & Cooling Curves", q: "At 100°C during boiling, water temperature: (沸腾时温度？)", opts: ["Remains constant", "Rises to 200°C", "Drops to 0°C", "Flashes"], ans: 0 },
+    { id: 23, type: "mcq", cat: "6.2a Solid, Liquid & Gas Experiments", q: "Cold water in flask tube experiment causes level to: (冷水使水位？)", opts: ["Drop (下降)", "Rise", "Boil", "Overflow"], ans: 0 },
+    { id: 24, type: "mcq", cat: "6.2b Daily Life Applications", q: "Thermometers use mercury/alcohol because they: (温度计用酒精/水银？)", opts: ["Expand/contract clearly", "Are solid rocks", "Are heavy", "Never freeze"], ans: 0 },
+    { id: 25, type: "mcq", cat: "6.2b Daily Life Applications", q: "Two stuck glasses separate if ice is placed in top glass because it: (冰块分杯？)", opts: ["Contracts inner glass", "Melts outer glass", "Adds glue", "Heats table"], ans: 0 },
+
+    // 10 Section B
+    { id: 26, type: "match", cat: "6.2b Daily Life Applications", q: "Match scenario to principle: (匹配现象与原理)", pairs: [
+      { left: "Railway gaps", opts: ["Expands when heated", "Contracts when cooled"], ans: "Expands when heated" },
+      { left: "Loose power lines", opts: ["Expands when heated", "Contracts when cooled"], ans: "Contracts when cooled" }
+    ]},
+    { id: 27, type: "check", cat: "6.1a Heat vs. Temperature", q: "Tick thermometer steps: (勾选正确步骤)", options: ["Hold vertically", "Bulb not touching wall", "Read at eye level", "Shake while reading"], ans: [0, 1, 2] },
+    { id: 28, type: "check", cat: "6.1b Heating & Cooling Curves", q: "Tick true statements about cooling water: (勾选冷却正确陈述)", options: ["Temp decreases at first", "Stops at room temp", "Mass stays unchanged", "Reaches 500°C"], ans: [0, 1, 2] },
+    { id: 29, type: "group", cat: "6.2a Solid, Liquid & Gas Experiments", q: "Classify thermal change: (分类热变化)", items: [
+      { name: "Gaining heat", bucket: "Expand" },
+      { name: "Losing heat", bucket: "Contract" }
+    ], buckets: ["Expand", "Contract"] },
+    { id: 30, type: "match", cat: "6.1a Heat vs. Temperature", q: "Match concept to unit: (匹配概念与单位)", pairs: [
+      { left: "Heat", opts: ["Joules (J)", "°C"], ans: "Joules (J)" },
+      { left: "Temperature", opts: ["Joules (J)", "°C"], ans: "°C" }
+    ]},
+    { id: 31, type: "check", cat: "6.2b Daily Life Applications", q: "Tick hot-water tricks: (勾选热水妙招)", options: ["Tight metal lid", "Dented ping-pong ball", "Glass thermometer", "Wet phone"], ans: [0, 1] },
+    { id: 32, type: "group", cat: "6.1b Heating & Cooling Curves", q: "Classify water points: (分类水温点)", items: [
+      { name: "0°C", bucket: "Freezing" },
+      { name: "100°C", bucket: "Boiling" }
+    ], buckets: ["Freezing", "Boiling"] },
+    { id: 33, type: "match", cat: "6.2a Solid, Liquid & Gas Experiments", q: "Match apparatus to state: (匹配装置与物态)", pairs: [
+      { left: "Metal ball & ring", opts: ["Solid", "Gas"], ans: "Solid" },
+      { left: "Bottle & balloon", opts: ["Solid", "Gas"], ans: "Gas" }
+    ]},
+    { id: 34, type: "check", cat: "6.2a Solid, Liquid & Gas Experiments", q: "Tick unchanged quantities: (勾选不变物理量)", options: ["Mass during expansion", "Room temp at plateau", "Boiling point of water", "Balloon size in hot water"], ans: [0, 1, 2] },
+    { id: 35, type: "group", cat: "6.2b Daily Life Applications", q: "Classify engineering feature: (分类工程设计)", items: [
+      { name: "Bridge rollers", bucket: "Expansion" },
+      { name: "Sagging cable", bucket: "Contraction" }
+    ], buckets: ["Expansion", "Contraction"] }
+  ];
+
+  let quizFilter = "All (35)", quizPool = QUIZ_QUESTIONS.map(q => q.id), quizIdx = 0, sessionScore = 0, tempSelection = {};
+
+  function renderQuizFilters() {
+    const wrap = document.getElementById("quiz-filters");
+    wrap.innerHTML = QUIZ_CATS.map(c => `<button class="chip ${c === quizFilter ? "active" : ""}" data-qcat="${c}">${c}</button>`).join("");
+    wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      quizFilter = b.dataset.qcat;
+      quizPool = quizFilter === "All (35)" ? QUIZ_QUESTIONS.map(q => q.id) : QUIZ_QUESTIONS.filter(q => q.cat === quizFilter).map(q => q.id);
+      quizIdx = 0; tempSelection = {}; renderQuizFilters(); renderQuizQuestion();
+    }));
+  }
+  function currentQuizQ() { return QUIZ_QUESTIONS.find(q => q.id === (quizPool[quizIdx] || 1)); }
+
+  function renderQuizQuestion() {
+    const q = currentQuizQ();
+    const total = quizPool.length;
+    document.getElementById("quiz-counter").textContent = `Question ${quizIdx + 1} of ${total} (Q#${q.id})`;
+    document.getElementById("quiz-progress-bar").style.width = `${((quizIdx + 1) / total) * 100}%`;
+    document.getElementById("quiz-session-score").textContent = `Session Score: ${sessionScore}`;
+    const prevRec = state.answeredQuiz[q.id];
+    let html = `<div class="badge badge-mv" style="margin-bottom:8px;">${q.cat}</div><p><strong>${q.q}</strong></p>`;
+    if (q.type === "mcq") {
+      html += q.opts.map((opt, idx) => {
+        let cls = "option-btn";
+        if (tempSelection[q.id] === idx) cls += " selected";
+        if (prevRec) { if (idx === q.ans) cls += " correct"; else if (idx === prevRec.picked && !prevRec.correct) cls += " wrong"; }
+        return `<button class="${cls}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      }).join("");
+    } else if (q.type === "match") {
+      html += q.pairs.map((p, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:180px;">${p.left}</span><select data-match="${i}" style="max-width:240px;"><option value="">-- Choose --</option>${p.opts.map(o => `<option value="${o}" ${tempSelection[q.id]?.[i] === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+    } else if (q.type === "check") {
+      const picked = tempSelection[q.id] || [];
+      html += `<div class="check-grid">${q.options.map((op, i) => `<div class="check-card ${picked.includes(i) ? "checked" : ""}" data-chk="${i}"><span>${picked.includes(i) ? "☑" : "☐"}</span><span>${op}</span></div>`).join("")}</div>`;
+    } else if (q.type === "group") {
+      html += q.items.map((it, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:160px;">${it.name}</span><select data-grp="${i}" style="max-width:220px;"><option value="">-- Bucket --</option>${q.buckets.map(b => `<option value="${b}" ${tempSelection[q.id]?.[i] === b ? "selected" : ""}>${b}</option>`).join("")}</select></div>`).join("");
+    }
+    if (prevRec) html += `<div class="feedback ${prevRec.correct ? "ok" : "err"}">${prevRec.correct ? "Correct! ✓" : "Recorded in Mistakes Notebook. ✗"}</div>`;
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = html;
+    container.querySelectorAll("[data-opt]").forEach(btn => btn.addEventListener("click", () => { tempSelection[q.id] = Number(btn.dataset.opt); renderQuizQuestion(); }));
+    container.querySelectorAll("[data-match]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.match)] = sel.value; }));
+    container.querySelectorAll("[data-chk]").forEach(card => card.addEventListener("click", () => { const idx = Number(card.dataset.chk); const set = new Set(tempSelection[q.id] || []); if (set.has(idx)) set.delete(idx); else set.add(idx); tempSelection[q.id] = [...set]; renderQuizQuestion(); }));
+    container.querySelectorAll("[data-grp]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.grp)] = sel.value; }));
+  }
+
+  document.getElementById("quiz-submit").addEventListener("click", () => {
+    const q = currentQuizQ();
+    let isCorrect = false, userSummary = "", ansSummary = "";
+    if (q.type === "mcq") { const p = tempSelection[q.id]; if (p === undefined) return; isCorrect = p === q.ans; userSummary = q.opts[p]; ansSummary = q.opts[q.ans]; }
+    else if (q.type === "match") { const p = tempSelection[q.id] || []; isCorrect = q.pairs.every((pair, i) => p[i] === pair.ans); userSummary = p.join(", "); ansSummary = q.pairs.map(pair => pair.ans).join(", "); }
+    else if (q.type === "check") { const p = [...(tempSelection[q.id] || [])].sort(); const t = [...q.ans].sort(); isCorrect = JSON.stringify(p) === JSON.stringify(t); userSummary = p.map(i => q.options[i]).join(", "); ansSummary = t.map(i => q.options[i]).join(", "); }
+    else if (q.type === "group") { const p = tempSelection[q.id] || []; isCorrect = q.items.every((it, i) => p[i] === it.bucket); userSummary = p.join(", "); ansSummary = q.items.map(it => it.bucket).join(", "); }
+    state.answeredQuiz[q.id] = { correct: isCorrect, picked: tempSelection[q.id] };
+    if (isCorrect) { sessionScore += 2; addScore(2); }
+    else if (state.settings.autosave) { recordMistake({ id: "Q" + q.id, source: "Quiz", prompt: q.q, userAnswer: userSummary || "(blank)", modelAnswer: ansSummary }); }
+    saveState(); renderQuizQuestion();
+  });
+
+  document.getElementById("quiz-prev").addEventListener("click", () => { if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); } });
+  document.getElementById("quiz-next").addEventListener("click", () => { if (quizIdx < quizPool.length - 1) { quizIdx++; renderQuizQuestion(); } });
+  document.getElementById("btn-rand5").addEventListener("click", () => { quizPool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 5).map(q => q.id); quizIdx = 0; sessionScore = 0; renderQuizQuestion(); });
+  document.getElementById("btn-all35").addEventListener("click", () => { quizFilter = "All (35)"; quizPool = QUIZ_QUESTIONS.map(q => q.id); quizIdx = 0; renderQuizFilters(); renderQuizQuestion(); });
+
+  // 25 STRUCTURED & KBAT CASES (5:3:2 -> 13 std, 7 mv, 5 kbat)
+  const LAB_CASES = [
+    ["Hot Water Cooling 85°C → 28°C (水温冷却曲线)", "std", ["0–20 min", "After 20 min"], ["Decreases", "Constant (28°C)"]],
+    ["Metal Ball & Ring Test (铜球铜环实验)", "std", ["Heated ball", "Cooled ball"], ["Stuck", "Passes through"]],
+    ["Flask Glass Tube Test (烧瓶水位变化)", "std", ["Hot water", "Ice water"], ["Rises", "Drops"]],
+    ["Bottle & Balloon Test (瓶口气球变化)", "std", ["Hot bath", "Cold bath"], ["Inflates", "Deflates"]],
+    ["Thermometer Parallax Check (视差对比)", "std", ["Eye level", "Tilted view"], ["Accurate", "Parallax error"]],
+    ["Boiling Point Check (沸点实验)", "std", ["95°C → 100°C", "Continued heat"], ["Rises", "Stays 100°C"]],
+    ["Freezing Point Check (冰点观察)", "std", ["Ice-water mix", "Melting"], ["0°C", "Gains heat"]],
+    ["Railway Track Gaps (铁轨空隙)", "std", ["Hot noon", "Cool night"], ["Expands safely", "Contracts"]],
+    ["Tight Jar Lid Trick (拧开紧盖)", "std", ["Cold lid", "Hot water soak"], ["Stuck", "Loosens"]],
+    ["Dented Ping-Pong Ball (凹陷乒乓球)", "std", ["Dented", "In hot water"], ["Air expands", "Round again"]],
+    ["Bridge Expansion Joints (桥梁伸缩缝)", "std", ["Summer", "Winter"], ["Expands", "Contracts"]],
+    ["Overhead Cables (架空电线)", "std", ["Loose sag", "Too tight"], ["Safe", "Risk snapping"]],
+    ["Mass Conservation Check (质量守恒)", "std", ["Before heating", "After heating"], ["Same mass", "Volume changed"]],
+    ["Tube Diameter Comparison (玻璃管粗细)", "mv", ["Narrow tube", "Wide tube"], ["Larger rise", "Smaller rise"]],
+    ["Initial Water Temp Test (初始水温)", "mv", ["40°C", "90°C"], ["Shorter cool", "Longer cool"]],
+    ["Cooling Curve Plateau (热平衡分析)", "mv", ["Water 28°C", "Room 28°C"], ["Equal temp", "No net flow"]],
+    ["MV/RV/CV in Expansion (变数辨析)", "mv", ["Water temp", "Tube height"], ["MV", "RV"]],
+    ["Heating Rate Plot (升温速率)", "mv", ["0–10 min", "10–15 min"], ["Steep rise", "100°C flat"]],
+    ["Alcohol vs Water (测温液体)", "mv", ["Alcohol", "Plain water"], ["Clear scale", "Irregular"]],
+    ["Cooling Rate Table (散热记录)", "mv", ["Min 0", "Min 25"], ["85°C", "28°C"]],
+    ["KBAT: Stuck Drinking Glasses (KBAT 分离杯子)", "kbat", ["Ice in top", "Warm bottom"], ["Contracts", "Expands"]],
+    ["KBAT: Concrete Courtyard (KBAT 庭院防裂)", "kbat", ["Expansion joints", "Solid slab"], ["No cracks", "Buckles"]],
+    ["KBAT: Hot Pipe Repair (KBAT 管道检修)", "kbat", ["Cool & isolate", "Work live"], ["Safe", "Scald risk"]],
+    ["KBAT: Desert Bridge Design (KBAT 沙漠桥梁)", "kbat", ["Wide joints", "Fixed beam"], ["Accommodates heat", "Warps"]],
+    ["KBAT: Science Fair Thermometer (KBAT 测温改进)", "kbat", ["Clear markings", "No parallax"], ["Reliable", "Accurate"]]
+  ].map(([title, tier, a, b], i) => ({
+    id: i + 1, title, tier, rows: a.map((x, idx) => [x, b[idx]]),
+    hints: [
+      `Step 1: Decide whether the material gains heat (受热) or loses heat (散热) in ${title}.`,
+      `Step 2: Apply expansion/contraction or thermal equilibrium (room temperature plateau).`,
+      `Step 3: Use UASA keywords (expand, contract, thermal equilibrium, eye level, unchanged).`
+    ],
+    marking: `<strong>(a)</strong> Trend + equilibrium reason (1m–2m). <strong>(b)</strong> MV, RV, CV (1m–2m). <strong>(c)</strong> Observation + inference (1m–2m). <strong>(d)</strong> KBAT solution (1m–2m).`
+  }));
+
+  let labFilter = "all", labPool = LAB_CASES.map(x => x.id), labIdx = 0, labHintStep = {}, labShowScheme = {};
+
+  function renderLab() {
+    const item = LAB_CASES.find(x => x.id === (labPool[labIdx] || 1));
+    document.getElementById("lab-counter").textContent = `Case ${labIdx + 1} of ${labPool.length} (C#${item.id})`;
+    document.getElementById("lab-progress-bar").style.width = `${((labIdx + 1) / labPool.length) * 100}%`;
+    const badge = item.tier === "kbat" ? `<span class="badge badge-kbat">KBAT (高层次思维)</span>` : item.tier === "mv" ? `<span class="badge badge-mv">Graphs &amp; Exp (曲线与实验)</span>` : `<span class="badge badge-std">Standard (基础应用)</span>`;
+    const step = labHintStep[item.id] || 0;
+    const hintsHtml = item.hints.slice(0, step).map((h, idx) => `<div class="feedback info">Hint ${idx + 1}: ${h}</div>`).join("");
+    const schemeHtml = labShowScheme[item.id] ? `<div class="marking-box"><strong>UASA Science Marking Scheme <span class="zh">(评分标准)</span>:</strong><br>${item.marking}</div>` : "";
+    document.getElementById("lab-container").innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><h3 style="margin:0;">${item.title}</h3>${badge}</div>
+      <table><thead><tr><th>Condition / 条件</th><th>Result / 结果</th></tr></thead><tbody>${item.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table>
+      <div class="subq"><strong>(a)</strong> Temperature trend &amp; constant reason. <span class="zh">(变化形式与不变原因)</span><input type="text" placeholder="Type (a) answer..." /></div>
+      <div class="subq"><strong>(b)</strong> State MV, RV, and CV. <span class="zh">(操纵性、反应性、固定性变数)</span><input type="text" placeholder="Type (b) answer..." /></div>
+      <div class="subq"><strong>(c)</strong> Observation &amp; inference on transfer. <span class="zh">(观察与推断)</span><input type="text" placeholder="Type (c) answer..." /></div>
+      <div class="subq"><strong>(d)</strong> Practical expansion/contraction solution (KBAT). <span class="zh">(应用热胀冷缩解决问题)</span><input type="text" placeholder="Type (d) answer..." /></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn small accent" id="btn-next-hint">Show Next Hint (+1 Step) (${step}/3)</button>
+        <button class="btn small secondary" id="btn-toggle-scheme">Toggle Marking Scheme <span class="zh">(评分标准)</span></button>
+        <button class="btn small" id="btn-mark-done">Mark Completed (+10 pts)</button>
+      </div>
+      ${hintsHtml}${schemeHtml}
+    `;
+    document.getElementById("btn-next-hint").addEventListener("click", () => { if (step < 3) { labHintStep[item.id] = step + 1; addScore(1); renderLab(); } });
+    document.getElementById("btn-toggle-scheme").addEventListener("click", () => { labShowScheme[item.id] = !labShowScheme[item.id]; renderLab(); });
+    document.getElementById("btn-mark-done").addEventListener("click", () => { if (!state.completedLabs.includes(item.id)) { state.completedLabs.push(item.id); addScore(10); saveState(); } renderLab(); });
+  }
+
+  document.querySelectorAll("[data-labfilter]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-labfilter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); labFilter = btn.dataset.labfilter;
+    labPool = labFilter === "all" ? LAB_CASES.map(x => x.id) : LAB_CASES.filter(x => x.tier === labFilter).map(x => x.id);
+    labIdx = 0; renderLab();
+  }));
+  document.getElementById("lab-prev").addEventListener("click", () => { if (labIdx > 0) { labIdx--; renderLab(); } });
+  document.getElementById("lab-next").addEventListener("click", () => { if (labIdx < labPool.length - 1) { labIdx++; renderLab(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-list");
+    if (!state.mistakes.length) { el.innerHTML = `<p style="color:var(--muted);">No mistakes recorded yet. <span class="zh">目前没有错题。</span></p>`; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="subq"><strong>[${m.id}] ${m.prompt}</strong><div style="font-size:0.88rem;margin-top:4px;">Your answer: <span style="color:var(--danger);">${m.userAnswer}</span> | Model: <span style="color:var(--ok);">${m.modelAnswer}</span></div><button class="btn small secondary" style="margin-top:8px;" data-retry="${m.id}">Retry Question <span class="zh">(重做此题)</span></button></div>`).join("");
+    el.querySelectorAll("[data-retry]").forEach(btn => btn.addEventListener("click", () => { const id = btn.dataset.retry; if (id.startsWith("Q")) { quizPool = [Number(id.slice(1))]; quizIdx = 0; switchTab("quiz"); renderQuizQuestion(); } }));
+  }
+
+  const STICKERS = [
+    { id: "tp", name: "Thermometer Pro", zh: "温度计专家", need: () => state.score >= 5, color: "#0f766e" },
+    { id: "em", name: "Expansion Master", zh: "热胀冷缩大师", need: () => state.score >= 15, color: "#dc2626" },
+    { id: "ed", name: "Equilibrium Detective", zh: "热平衡侦探", need: () => Object.keys(state.answeredQuiz).length >= 5, color: "#2563eb" },
+    { id: "kp", name: "KBAT Physicist", zh: "高思维物理学家", need: () => state.completedLabs.length >= 1, color: "#d97706" },
+    { id: "sk", name: "Streak Keeper", zh: "连胜小能手", need: () => state.streak >= 2, color: "#15803d" },
+    { id: "qe", name: "Quiz Explorer", zh: "测验先锋", need: () => Object.keys(state.answeredQuiz).length >= 20, color: "#0891b2" },
+    { id: "gm", name: "Graph Master", zh: "曲线分析师", need: () => state.completedLabs.length >= 5, color: "#7c3aed" },
+    { id: "c6", name: "Ch 6 Champion", zh: "第六单元冠军", need: () => state.score >= 60, color: "#b45309" }
+  ];
+
+  function renderStickers() {
+    const unlocked = STICKERS.filter(s => s.need()).length;
+    document.getElementById("sticker-summary").textContent = `Unlocked ${unlocked} / ${STICKERS.length} stickers.`;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(s => {
+      const ok = s.need();
+      return `<div class="sticker-card ${ok ? "unlocked" : "locked"}"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="${s.color}"/><polygon points="28,11 33,22 45,23 36,31 39,43 28,37 17,43 20,31 11,23 23,22" fill="#fef08a"/></svg><div><strong>${s.name}</strong> <span class="zh">(${s.zh})</span></div><div style="font-size:0.8rem;color:var(--muted);">${ok ? "Unlocked ✓" : "Locked"}</div></div>`;
+    }).join("");
+  }
+
+  function renderHeaderAndSettings() {
+    document.getElementById("streakVal").textContent = state.streak;
+    document.getElementById("scoreVal").textContent = state.score;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("dark", state.settings.dark);
+    document.body.classList.toggle("large-text", state.settings.large);
+    document.getElementById("opt-zh").checked = state.settings.zh;
+    document.getElementById("opt-dark").checked = state.settings.dark;
+    document.getElementById("opt-autosave").checked = state.settings.autosave;
+    document.getElementById("opt-large").checked = state.settings.large;
+    renderMistakes(); renderStickers();
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  document.getElementById("opt-zh").addEventListener("change", e => { state.settings.zh = e.target.checked; saveState(); });
+  document.getElementById("opt-dark").addEventListener("change", e => { state.settings.dark = e.target.checked; saveState(); });
+  document.getElementById("opt-autosave").addEventListener("change", e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById("opt-large").addEventListener("change", e => { state.settings.large = e.target.checked; saveState(); });
+
+  document.getElementById("btn-clear-mistakes").addEventListener("click", () => { state.mistakes = []; saveState(); });
+  document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => { state = structuredClone(defaultState); saveState(); renderQuizQuestion(); renderLab(); document.getElementById("reset-modal").classList.remove("open"); });
+
+  renderHeaderAndSettings(); renderWidget1(); renderWidget2(); renderQuizFilters(); renderQuizQuestion(); renderLab();
+})();
+</script>
+</body>
+</html>

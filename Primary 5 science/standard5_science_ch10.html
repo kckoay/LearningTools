@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Standard 5 Science • Chapter 10: Machines (五年级科学 • 第十单元：机械)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --text: #142136;
+    --muted: #52647c;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --ok: #15803d;
+    --ok-light: #dcfce7;
+    --border: #d7e2ee;
+    --shadow: 0 6px 20px rgba(15, 34, 54, 0.06);
+    --radius: 14px;
+    --font-size: 15px;
+  }
+
+  body.dark {
+    --bg: #0b1220;
+    --surface: #131d30;
+    --surface-2: #1b2840;
+    --text: #e8eef7;
+    --muted: #9fb0c8;
+    --primary: #2dd4bf;
+    --primary-light: #134e4a;
+    --accent: #60a5fa;
+    --accent-light: #1e3a8a;
+    --warn: #fbbf24;
+    --warn-light: #451a03;
+    --danger: #f87171;
+    --danger-light: #450a0a;
+    --ok: #4ade80;
+    --ok-light: #052e16;
+    --border: #253654;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  body.large-text { --font-size: 17.5px; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: var(--font-size);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.56;
+  }
+
+  .zh { color: var(--primary); font-weight: 500; }
+  body.hide-zh .zh { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 18px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-block h1 { margin: 0; font-size: clamp(1.08rem, 2.1vw, 1.52rem); font-weight: 800; }
+  .title-block p { margin: 3px 0 0; font-size: 0.88rem; opacity: 0.94; }
+  .counters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1180px;
+    margin: 12px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px 10px 0 0;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .tab-btn.active { background: var(--bg); color: var(--text); border-bottom-color: transparent; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.22rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { margin: 14px 0 6px; font-size: 1.03rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary); }
+
+  .widget-box {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .badge-std { background: var(--ok-light); color: var(--ok); }
+  .badge-mv { background: var(--accent-light); color: var(--accent); }
+  .badge-kbat { background: var(--warn-light); color: var(--warn); }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chip {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.accent { background: var(--accent); }
+  .btn.danger { background: var(--danger); }
+  .btn.small { padding: 6px 11px; font-size: 0.82rem; }
+
+  select, input[type="text"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .option-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+  .option-btn.correct { border-color: var(--ok); background: var(--ok-light); color: var(--ok); }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+
+  .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
+  .feedback.ok { background: var(--ok-light); color: var(--ok); }
+  .feedback.err { background: var(--danger-light); color: var(--danger); }
+  .feedback.info { background: var(--accent-light); color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface-2); }
+
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0; }
+  .check-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .check-card.checked { border-color: var(--primary); background: var(--primary-light); }
+
+  .subq {
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .marking-box {
+    background: var(--warn-light);
+    color: var(--text);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .sticker-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .sticker-card.locked { opacity: 0.48; filter: grayscale(0.9); }
+  .sticker-card.unlocked { border-color: var(--warn); background: var(--surface); }
+
+  .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .progress-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>Standard 5 Science • Chapter 10: Machines <span class="zh" style="color:#fef08a;">(五年级科学 • 第十单元：机械)</span></h1>
+      <p>KSSR Semakan • UASA &amp; KBAT Bilingual Mastery App <span class="zh" style="color:#bae6fd;">(双语互动复习)</span></p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="streakVal">0</span>d <span class="zh" style="color:#fef08a;">连胜天数</span></div>
+      <div class="counter-pill">⭐ <span id="scoreVal">0</span> <span class="zh" style="color:#fef08a;">积分</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">1. Summary <span class="zh" style="color:inherit;">(总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">2. Quiz Mode <span class="zh" style="color:inherit;">(测验)</span></button>
+    <button class="tab-btn" data-tab="lab">3. Experiment &amp; KBAT Lab <span class="zh" style="color:inherit;">(实验与高思维题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">4. Mistakes <span class="zh" style="color:inherit;">(错题本)</span></button>
+    <button class="tab-btn" data-tab="stickers">5. Streaks &amp; Stickers <span class="zh" style="color:inherit;">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">6. Settings <span class="zh" style="color:inherit;">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>10.1 Uses of Tools &amp; Seven Simple Machines <span class="zh">(工具的用途与七种简单机械)</span></h2>
+      <p>Tools make work easier, faster, and safer <span class="zh">(使工作更轻松、快速、安全)</span>. The 7 simple machines are <strong>Lever (杠杆)</strong>, <strong>Wheel and axle (轮轴)</strong>, <strong>Gear (齿轮)</strong>, <strong>Pulley (滑轮)</strong>, <strong>Inclined plane (斜面)</strong>, <strong>Wedge (尖劈)</strong>, and <strong>Screw (螺旋)</strong>.</p>
+      <div class="svg-wrap">
+        <svg width="560" height="104" viewBox="0 0 560 104">
+          <rect x="10" y="14" width="170" height="32" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="95" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Lever • Wheel &amp; Axle • Gear</text>
+          <rect x="195" y="14" width="160" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+          <text x="275" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">Pulley • Inclined Plane</text>
+          <rect x="370" y="14" width="180" height="32" rx="8" fill="#fef3c7" stroke="#d97706"/>
+          <text x="460" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Wedge • Screw</text>
+          <line x1="120" y1="78" x2="440" y2="78" stroke="#0f766e" stroke-width="4"/>
+          <polygon points="280,58 262,94 298,94" fill="#d97706"/>
+          <rect x="135" y="56" width="34" height="20" fill="#2563eb"/>
+          <text x="280" y="103" text-anchor="middle" font-size="10" fill="#52647c">Fulcrum (支点)</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>10.2 Complex Machines <span class="zh">(复杂机械)</span> &amp; 10.3 Sustainable Machines <span class="zh">(可持续使用的机械)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Complex Machine <span class="zh">(复杂机械)</span>:</strong> Two or more simple machines working together. Every part has a role—if one breaks, operation is disrupted.
+        </div>
+        <div class="info-box">
+          <strong>Sustainable Machine <span class="zh">(可持续机械)</span>:</strong> Durable, safe, eco-friendly, energy-saving, and low maintenance cost.
+        </div>
+      </div>
+
+      <div class="widget-box" id="widget1">
+        <h3>Interactive Widget 1: Complex Machine X-Ray Dissector <span class="zh">(复杂机械透视拆解模拟器)</span></h3>
+        <div class="filter-row" id="w1-tools"></div>
+        <div class="svg-wrap" id="w1-svg"></div>
+        <div class="filter-row" id="w1-parts"></div>
+        <div id="w1-info" class="feedback info"></div>
+      </div>
+
+      <div class="widget-box" id="widget2">
+        <h3>Interactive Widget 2: Inclined Plane &amp; Lever Effort Lab <span class="zh">(斜面坡度与杠杆省力实验室)</span></h3>
+        <div class="filter-row">
+          <button class="chip active" id="w2-mode-ramp">Ramp Slope Mode <span class="zh">(斜面坡度)</span></button>
+          <button class="chip" id="w2-mode-lever">Lever Fulcrum Mode <span class="zh">(杠杆支点)</span></button>
+        </div>
+        <div id="w2-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <h2>Quiz Mode — UASA Section A &amp; B Style <span class="zh">(测验 • 35题自动批改)</span></h2>
+      <div class="filter-row" id="quiz-filters"></div>
+      <div class="filter-row">
+        <button class="btn small accent" id="btn-rand5">Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+        <button class="btn small secondary" id="btn-all35">Show Full Pool <span class="zh">(全部题目)</span></button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="quiz-counter">Question 1 of 35</strong>
+        <span id="quiz-session-score">Session Score: 0</span>
+      </div>
+      <div id="quiz-container"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn secondary" id="quiz-prev">← Previous</button>
+        <button class="btn" id="quiz-submit">Check Answer <span class="zh">(提交作答)</span></button>
+        <button class="btn accent" id="quiz-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXPERIMENT & KBAT LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <h2>Experiment &amp; KBAT Lab — UASA Section C <span class="zh">(实验与高思维题 • 25题)</span></h2>
+      <p>Ratio: 5 Standard (50%) : 3 Ramp/Lever &amp; Tool Analysis (30%) : 2 KBAT (20%).</p>
+      <div class="filter-row">
+        <button class="chip active" data-labfilter="all">All (25)</button>
+        <button class="chip" data-labfilter="std">Standard (13)</button>
+        <button class="chip" data-labfilter="mv">Fair-Test (7)</button>
+        <button class="chip" data-labfilter="kbat">KBAT (5)</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="lab-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="lab-counter">Case 1 of 25</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn small secondary" id="lab-prev">← Prev</button>
+          <button class="btn small secondary" id="lab-next">Next →</button>
+        </div>
+      </div>
+      <div id="lab-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2>Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn small danger" id="btn-clear-mistakes">Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks &amp; Stickers <span class="zh">(连胜与贴纸成就)</span></h2>
+      <p id="sticker-summary"></p>
+      <div class="grid-2" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row"><div><strong>Show Chinese [中文]</strong> <span class="zh">(双语术语与提示)</span></div><input type="checkbox" id="opt-zh" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Dark Mode</strong> <span class="zh">(深色模式)</span></div><input type="checkbox" id="opt-dark" style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Auto-save Wrong Answers</strong> <span class="zh">(自动收录错题本)</span></div><input type="checkbox" id="opt-autosave" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Large Text Size</strong> <span class="zh">(大字号模式)</span></div><input type="checkbox" id="opt-large" style="width:20px;height:20px;" /></div>
+      <div class="setting-row" style="border-bottom:none;"><div><strong>Reset All Progress</strong> <span class="zh">(重置所有积分、连胜与错题)</span></div><button class="btn danger small" id="btn-open-reset">Reset All Progress</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-card">
+    <h3>Confirm Reset? <span class="zh">(确认重置进度？)</span></h3>
+    <p>This will clear your score, streak, stickers, and mistakes notebook.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="btn secondary small" id="btn-cancel-reset">Cancel</button>
+      <button class="btn danger small" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "sjkc_y5_sci_ch10_v1";
+  const TODAY = new Date().toISOString().slice(0, 10);
+
+  const defaultState = {
+    score: 0,
+    streak: 1,
+    lastActive: TODAY,
+    answeredQuiz: {},
+    completedLabs: [],
+    mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, large: false }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      const merged = { ...structuredClone(defaultState), ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+      if (merged.lastActive !== TODAY) {
+        const diff = Math.round((new Date(TODAY + "T00:00:00") - new Date(merged.lastActive + "T00:00:00")) / 86400000);
+        if (diff === 1) merged.streak += 1;
+        else if (diff > 1) merged.streak = 1;
+        merged.lastActive = TODAY;
+      }
+      return merged;
+    } catch { return structuredClone(defaultState); }
+  }
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHeaderAndSettings(); }
+  function addScore(pts) { state.score += pts; saveState(); }
+  function recordMistake(entry) { state.mistakes = [entry, ...state.mistakes.filter(m => m.id !== entry.id)].slice(0, 60); }
+
+  // WIDGET 1: COMPLEX MACHINE X-RAY DISSECTOR
+  const TOOLS = {
+    scissors: { name: "Scissors (剪刀)", parts: [["Lever (杠杆)", "Handles pivot to multiply force."], ["Wedge (尖劈)", "Sharp blades cut paper."], ["Screw (螺旋)", "Pivot screw holds blades."]] },
+    sharpener: { name: "Pencil Sharpener (削笔器)", parts: [["Wheel & Axle (轮轴)", "Crank handle turns axle."], ["Gear (齿轮)", "Rotates cutter smoothly."], ["Wedge (尖劈)", "Blade shaves wood."]] },
+    wheelbarrow: { name: "Wheelbarrow (手推车)", parts: [["Lever (杠杆)", "Handles lift heavy load."], ["Wheel & Axle (轮轴)", "Front wheel rolls easily."]] },
+    bicycle: { name: "Bicycle (脚车)", parts: [["Wheel & Axle (轮轴)", "Wheels & pedals move bike."], ["Gear (齿轮)", "Chain & sprockets transfer force."], ["Lever (杠杆)", "Brake levers stop bike."]] },
+    beater: { name: "Egg Beater (打蛋器)", parts: [["Wheel & Axle (轮轴)", "Crank handle turns shaft."], ["Gear (齿轮)", "Bevel gears spin whisks."]] },
+    stapler: { name: "Stapler (订书机)", parts: [["Lever (杠杆)", "Top arm presses down."], ["Wedge (尖劈)", "Staple legs pierce paper."]] }
+  };
+  let curTool = "scissors", curPart = 0;
+
+  function renderWidget1() {
+    const tWrap = document.getElementById("w1-tools");
+    tWrap.innerHTML = Object.entries(TOOLS).map(([k, v]) => `<button class="chip ${k === curTool ? "active" : ""}" data-tool="${k}">${v.name}</button>`).join("");
+    tWrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curTool = b.dataset.tool; curPart = 0; renderWidget1(); }));
+
+    const tool = TOOLS[curTool];
+    const pWrap = document.getElementById("w1-parts");
+    pWrap.innerHTML = tool.parts.map((p, i) => `<button class="chip ${i === curPart ? "active" : ""}" data-part="${i}">${p[0]}</button>`).join("");
+    pWrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curPart = Number(b.dataset.part); addScore(1); renderWidget1(); }));
+
+    document.getElementById("w1-svg").innerHTML = `<svg width="340" height="84" viewBox="0 0 340 84">
+      <rect x="10" y="16" width="320" height="52" rx="12" fill="#0f172a"/>
+      ${tool.parts.map((p, i) => `<rect x="${26 + i * 102}" y="26" width="90" height="32" rx="6" fill="${i === curPart ? "#0f766e" : "#334155"}" stroke="#fef08a" stroke-width="${i === curPart ? 2.5 : 1}"/>
+      <text x="${71 + i * 102}" y="46" text-anchor="middle" font-size="10" fill="#fff">${p[0].split(" ")[0]}</text>`).join("")}
+    </svg>`;
+    const [pname, desc] = tool.parts[curPart];
+    document.getElementById("w1-info").innerHTML = `<strong>${tool.name} → ${pname}:</strong> ${desc} <em>If missing/broken, the tool cannot work properly.</em>`;
+  }
+
+  // WIDGET 2: INCLINED PLANE & LEVER EFFORT LAB
+  let w2Mode = "ramp", rampLen = 60, fulcrumPos = 35;
+  function renderWidget2() {
+    document.getElementById("w2-mode-ramp").classList.toggle("active", w2Mode === "ramp");
+    document.getElementById("w2-mode-lever").classList.toggle("active", w2Mode === "lever");
+    const body = document.getElementById("w2-body");
+    if (w2Mode === "ramp") {
+      const effort = (100 - rampLen * 0.55).toFixed(0);
+      body.innerHTML = `<label>Ramp Length / Gentleness: <strong>${rampLen}%</strong> (Effort ≈ <strong>${effort} N</strong>)<input type="range" id="w2-ramp" min="30" max="95" value="${rampLen}" style="width:100%;"/></label><div class="feedback info">Longer, gentler inclined plane requires less effort force.</div>`;
+      body.querySelector("#w2-ramp").addEventListener("input", e => { rampLen = Number(e.target.value); renderWidget2(); });
+    } else {
+      const effort = (120 - fulcrumPos * 0.8).toFixed(0);
+      body.innerHTML = `<label>Fulcrum Closer to Load: <strong>${fulcrumPos}%</strong> (Effort ≈ <strong>${effort} N</strong>)<input type="range" id="w2-lever" min="15" max="80" value="${fulcrumPos}" style="width:100%;"/></label><div class="feedback info">Moving the fulcrum closer to the load reduces effort needed.</div>`;
+      body.querySelector("#w2-lever").addEventListener("input", e => { fulcrumPos = Number(e.target.value); renderWidget2(); });
+    }
+  }
+  document.getElementById("w2-mode-ramp").addEventListener("click", () => { w2Mode = "ramp"; renderWidget2(); });
+  document.getElementById("w2-mode-lever").addEventListener("click", () => { w2Mode = "lever"; renderWidget2(); });
+
+  // 35 QUIZ QUESTIONS
+  const QUIZ_CATS = ["All (35)", "10.1 Seven Simple Machines", "10.2a Complex Machines Breakdown", "10.2b Function of Each Part", "10.3 Sustainable Machines"];
+  const QUIZ_QUESTIONS = [
+    { id: 1, type: "mcq", cat: "10.1 Seven Simple Machines", q: "Which tool uses a lever? (用杠杆的工具？)", opts: ["Crowbar (铁撬)", "Ramp", "Flagpole", "Screw"], ans: 0 },
+    { id: 2, type: "mcq", cat: "10.1 Seven Simple Machines", q: "Doorknob is an example of: (门把属于？)", opts: ["Wheel and axle (轮轴)", "Pulley", "Wedge", "Inclined plane"], ans: 0 },
+    { id: 3, type: "mcq", cat: "10.1 Seven Simple Machines", q: "Axe blade splits wood using a: (斧头刀刃？)", opts: ["Wedge (尖劈)", "Lever", "Pulley", "Gear"], ans: 0 },
+    { id: 4, type: "mcq", cat: "10.1 Seven Simple Machines", q: "Flagpole uses a: (旗杆使用？)", opts: ["Pulley (滑轮)", "Screw", "Wedge", "Lever"], ans: 0 },
+    { id: 5, type: "mcq", cat: "10.1 Seven Simple Machines", q: "Staircase is an example of: (楼梯属于？)", opts: ["Inclined plane (斜面)", "Gear", "Pulley", "Screw"], ans: 0 },
+    { id: 6, type: "mcq", cat: "10.2a Complex Machines Breakdown", q: "Complex machine consists of: (复杂机械由？)", opts: ["2+ simple machines", "Only 1 wheel", "No moving parts", "Batteries only"], ans: 0 },
+    { id: 7, type: "mcq", cat: "10.2a Complex Machines Breakdown", q: "Pencil sharpener combines: (削笔器组合？)", opts: ["Wheel/axle, gear, wedge", "Pulley only", "Lever only", "Screw only"], ans: 0 },
+    { id: 8, type: "mcq", cat: "10.2a Complex Machines Breakdown", q: "Wheelbarrow combines: (手推车组合？)", opts: ["Lever & wheel/axle", "Pulley & wedge", "Gear & screw", "Ramp & rope"], ans: 0 },
+    { id: 9, type: "mcq", cat: "10.2a Complex Machines Breakdown", q: "Scissors combine: (剪刀组合？)", opts: ["Lever, wedge, screw", "Pulley only", "Ramp only", "Gear only"], ans: 0 },
+    { id: 10, type: "mcq", cat: "10.2a Complex Machines Breakdown", q: "Bicycle chain & sprockets are: (链条齿轮？)", opts: ["Gears (齿轮)", "Wedges", "Ramps", "Screws"], ans: 0 },
+    { id: 11, type: "mcq", cat: "10.2b Function of Each Part", q: "If a gear breaks in a sharpener: (齿轮坏了？)", opts: ["Cutter cannot rotate", "Paper glows", "Wood melts", "No effect"], ans: 0 },
+    { id: 12, type: "mcq", cat: "10.2b Function of Each Part", q: "Moving fulcrum closer to load: (支点靠近重物？)", opts: ["Reduces effort needed", "Increases weight", "Stops lever", "Breaks axle"], ans: 0 },
+    { id: 13, type: "mcq", cat: "10.2b Function of Each Part", q: "Longer, gentler ramp makes lifting: (长斜坡？)", opts: ["Easier with less force", "Harder", "Impossible", "Heavier"], ans: 0 },
+    { id: 14, type: "mcq", cat: "10.2b Function of Each Part", q: "Screw holds wood by: (螺旋作用？)", opts: ["Spiral inclined plane", "Cutting", "Rolling", "Floating"], ans: 0 },
+    { id: 15, type: "mcq", cat: "10.2b Function of Each Part", q: "Why do we use tools? (使用工具目的？)", opts: ["Easier, faster, safer", "Waste energy", "Make noise", "Rust faster"], ans: 0 },
+    { id: 16, type: "mcq", cat: "10.3 Sustainable Machines", q: "Sustainable machines should be: (可持续特征？)", opts: ["Durable, safe, eco-friendly", "Fragile & noisy", "Toxic", "Single-use"], ans: 0 },
+    { id: 17, type: "mcq", cat: "10.3 Sustainable Machines", q: "Modern steam iron vs charcoal iron: (现代熨斗？)", opts: ["Cleaner & safer", "More smoke", "Heavier ash", "Shorter life"], ans: 0 },
+    { id: 18, type: "mcq", cat: "10.3 Sustainable Machines", q: "Rusted playground swing is: (生锈秋千？)", opts: ["Unsafe & needs repair", "Eco-friendly", "Stronger", "Ready to use"], ans: 0 },
+    { id: 19, type: "mcq", cat: "10.3 Sustainable Machines", q: "Good material choice helps: (选材好处？)", opts: ["Lower maintenance cost", "More waste", "Faster breakage", "Danger"], ans: 0 },
+    { id: 20, type: "mcq", cat: "10.3 Sustainable Machines", q: "Combining machines requires: (组合要求？)", opts: ["Every part doing its job", "Removing gears", "Ignoring safety", "Rust"], ans: 0 },
+    { id: 21, type: "mcq", cat: "10.1 Seven Simple Machines", q: "Egg beater crank is a: (打蛋器摇柄？)", opts: ["Wheel and axle", "Wedge", "Screw", "Ramp"], ans: 0 },
+    { id: 22, type: "mcq", cat: "10.1 Seven Simple Machines", q: "Bottle cap uses a: (瓶盖使用？)", opts: ["Screw (螺旋)", "Pulley", "Wedge", "Lever"], ans: 0 },
+    { id: 23, type: "mcq", cat: "10.2b Function of Each Part", q: "Stapler pressing arm acts as: (订书机压臂？)", opts: ["Lever (杠杆)", "Pulley", "Gear", "Screw"], ans: 0 },
+    { id: 24, type: "mcq", cat: "10.3 Sustainable Machines", q: "Sustainable farming machine saves: (农业机械节省？)", opts: ["Time, effort & fuel", "Water only", "Seeds", "Soil"], ans: 0 },
+    { id: 25, type: "mcq", cat: "10.1 Seven Simple Machines", q: "Needle pierces cloth using a: (针使用？)", opts: ["Wedge (尖劈)", "Gear", "Pulley", "Lever"], ans: 0 },
+
+    // 10 Section B
+    { id: 26, type: "match", cat: "10.1 Seven Simple Machines", q: "Match tool to simple machine: (匹配工具)", pairs: [
+      { left: "Doorknob", opts: ["Wheel & axle", "Pulley"], ans: "Wheel & axle" },
+      { left: "Flagpole", opts: ["Wheel & axle", "Pulley"], ans: "Pulley" }
+    ]},
+    { id: 27, type: "group", cat: "10.2a Complex Machines Breakdown", q: "Classify simple vs complex: (分类机械)", items: [
+      { name: "Ramp", bucket: "Simple" },
+      { name: "Bicycle", bucket: "Complex" }
+    ], buckets: ["Simple", "Complex"] },
+    { id: 28, type: "check", cat: "10.3 Sustainable Machines", q: "Tick sustainable traits: (勾选可持续特征)", options: ["Durable", "Safe", "Eco-friendly", "Fragile"], ans: [0, 1, 2] },
+    { id: 29, type: "match", cat: "10.1 Seven Simple Machines", q: "Match tool to machine: (匹配机械)", pairs: [
+      { left: "Axe", opts: ["Wedge", "Screw"], ans: "Wedge" },
+      { left: "Bottle cap", opts: ["Wedge", "Screw"], ans: "Screw" }
+    ]},
+    { id: 30, type: "check", cat: "10.2a Complex Machines Breakdown", q: "Tick parts in a bicycle: (勾选脚车机械)", options: ["Wheel & axle", "Gear", "Lever", "Magnet"], ans: [0, 1, 2] },
+    { id: 31, type: "group", cat: "10.2b Function of Each Part", q: "Classify effort change: (分类省力)", items: [
+      { name: "Gentle ramp", bucket: "Less Effort" },
+      { name: "Steep ramp", bucket: "More Effort" }
+    ], buckets: ["Less Effort", "More Effort"] },
+    { id: 32, type: "match", cat: "10.2b Function of Each Part", q: "Match part to role: (匹配功能)", pairs: [
+      { left: "Wedge blade", opts: ["Cut/split", "Rotate"], ans: "Cut/split" },
+      { left: "Gear teeth", opts: ["Cut/split", "Rotate"], ans: "Rotate" }
+    ]},
+    { id: 33, type: "check", cat: "10.3 Sustainable Machines", q: "Tick sustainable benefits: (勾选益处)", options: ["Less waste", "Lower cost", "Safer use", "More rust"], ans: [0, 1, 2] },
+    { id: 34, type: "group", cat: "10.2a Complex Machines Breakdown", q: "Classify tools: (分类工具)", items: [
+      { name: "Crowbar", bucket: "Simple" },
+      { name: "Pencil sharpener", bucket: "Complex" }
+    ], buckets: ["Simple", "Complex"] },
+    { id: 35, type: "match", cat: "10.1 Seven Simple Machines", q: "Match example: (匹配例子)", pairs: [
+      { left: "Staircase", opts: ["Inclined plane", "Lever"], ans: "Inclined plane" },
+      { left: "Crowbar", opts: ["Inclined plane", "Lever"], ans: "Lever" }
+    ]}
+  ];
+
+  let quizFilter = "All (35)", quizPool = QUIZ_QUESTIONS.map(q => q.id), quizIdx = 0, sessionScore = 0, tempSelection = {};
+
+  function renderQuizFilters() {
+    const wrap = document.getElementById("quiz-filters");
+    wrap.innerHTML = QUIZ_CATS.map(c => `<button class="chip ${c === quizFilter ? "active" : ""}" data-qcat="${c}">${c}</button>`).join("");
+    wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      quizFilter = b.dataset.qcat;
+      quizPool = quizFilter === "All (35)" ? QUIZ_QUESTIONS.map(q => q.id) : QUIZ_QUESTIONS.filter(q => q.cat === quizFilter).map(q => q.id);
+      quizIdx = 0; tempSelection = {}; renderQuizFilters(); renderQuizQuestion();
+    }));
+  }
+  function currentQuizQ() { return QUIZ_QUESTIONS.find(q => q.id === (quizPool[quizIdx] || 1)); }
+
+  function renderQuizQuestion() {
+    const q = currentQuizQ();
+    const total = quizPool.length;
+    document.getElementById("quiz-counter").textContent = `Question ${quizIdx + 1} of ${total} (Q#${q.id})`;
+    document.getElementById("quiz-progress-bar").style.width = `${((quizIdx + 1) / total) * 100}%`;
+    document.getElementById("quiz-session-score").textContent = `Session Score: ${sessionScore}`;
+    const prevRec = state.answeredQuiz[q.id];
+    let html = `<div class="badge badge-mv" style="margin-bottom:8px;">${q.cat}</div><p><strong>${q.q}</strong></p>`;
+    if (q.type === "mcq") {
+      html += q.opts.map((opt, idx) => {
+        let cls = "option-btn";
+        if (tempSelection[q.id] === idx) cls += " selected";
+        if (prevRec) { if (idx === q.ans) cls += " correct"; else if (idx === prevRec.picked && !prevRec.correct) cls += " wrong"; }
+        return `<button class="${cls}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      }).join("");
+    } else if (q.type === "match") {
+      html += q.pairs.map((p, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:180px;">${p.left}</span><select data-match="${i}" style="max-width:240px;"><option value="">-- Choose --</option>${p.opts.map(o => `<option value="${o}" ${tempSelection[q.id]?.[i] === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+    } else if (q.type === "check") {
+      const picked = tempSelection[q.id] || [];
+      html += `<div class="check-grid">${q.options.map((op, i) => `<div class="check-card ${picked.includes(i) ? "checked" : ""}" data-chk="${i}"><span>${picked.includes(i) ? "☑" : "☐"}</span><span>${op}</span></div>`).join("")}</div>`;
+    } else if (q.type === "group") {
+      html += q.items.map((it, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:160px;">${it.name}</span><select data-grp="${i}" style="max-width:220px;"><option value="">-- Bucket --</option>${q.buckets.map(b => `<option value="${b}" ${tempSelection[q.id]?.[i] === b ? "selected" : ""}>${b}</option>`).join("")}</select></div>`).join("");
+    }
+    if (prevRec) html += `<div class="feedback ${prevRec.correct ? "ok" : "err"}">${prevRec.correct ? "Correct! ✓" : "Recorded in Mistakes Notebook. ✗"}</div>`;
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = html;
+    container.querySelectorAll("[data-opt]").forEach(btn => btn.addEventListener("click", () => { tempSelection[q.id] = Number(btn.dataset.opt); renderQuizQuestion(); }));
+    container.querySelectorAll("[data-match]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.match)] = sel.value; }));
+    container.querySelectorAll("[data-chk]").forEach(card => card.addEventListener("click", () => { const idx = Number(card.dataset.chk); const set = new Set(tempSelection[q.id] || []); if (set.has(idx)) set.delete(idx); else set.add(idx); tempSelection[q.id] = [...set]; renderQuizQuestion(); }));
+    container.querySelectorAll("[data-grp]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.grp)] = sel.value; }));
+  }
+
+  document.getElementById("quiz-submit").addEventListener("click", () => {
+    const q = currentQuizQ();
+    let isCorrect = false, userSummary = "", ansSummary = "";
+    if (q.type === "mcq") { const p = tempSelection[q.id]; if (p === undefined) return; isCorrect = p === q.ans; userSummary = q.opts[p]; ansSummary = q.opts[q.ans]; }
+    else if (q.type === "match") { const p = tempSelection[q.id] || []; isCorrect = q.pairs.every((pair, i) => p[i] === pair.ans); userSummary = p.join(", "); ansSummary = q.pairs.map(pair => pair.ans).join(", "); }
+    else if (q.type === "check") { const p = [...(tempSelection[q.id] || [])].sort(); const t = [...q.ans].sort(); isCorrect = JSON.stringify(p) === JSON.stringify(t); userSummary = p.map(i => q.options[i]).join(", "); ansSummary = t.map(i => q.options[i]).join(", "); }
+    else if (q.type === "group") { const p = tempSelection[q.id] || []; isCorrect = q.items.every((it, i) => p[i] === it.bucket); userSummary = p.join(", "); ansSummary = q.items.map(it => it.bucket).join(", "); }
+    state.answeredQuiz[q.id] = { correct: isCorrect, picked: tempSelection[q.id] };
+    if (isCorrect) { sessionScore += 2; addScore(2); }
+    else if (state.settings.autosave) { recordMistake({ id: "Q" + q.id, source: "Quiz", prompt: q.q, userAnswer: userSummary || "(blank)", modelAnswer: ansSummary }); }
+    saveState(); renderQuizQuestion();
+  });
+
+  document.getElementById("quiz-prev").addEventListener("click", () => { if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); } });
+  document.getElementById("quiz-next").addEventListener("click", () => { if (quizIdx < quizPool.length - 1) { quizIdx++; renderQuizQuestion(); } });
+  document.getElementById("btn-rand5").addEventListener("click", () => { quizPool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 5).map(q => q.id); quizIdx = 0; sessionScore = 0; renderQuizQuestion(); });
+  document.getElementById("btn-all35").addEventListener("click", () => { quizFilter = "All (35)"; quizPool = QUIZ_QUESTIONS.map(q => q.id); quizIdx = 0; renderQuizFilters(); renderQuizQuestion(); });
+
+  // 25 STRUCTURED & KBAT CASES (5:3:2 -> 13 std, 7 mv, 5 kbat)
+  const LAB_CASES = [
+    ["Pencil Sharpener Breakdown (削笔器拆解)", "std", ["Crank", "Blade"], ["Wheel & axle", "Wedge"]],
+    ["Scissors Parts (剪刀结构)", "std", ["Handles", "Edges"], ["Lever", "Wedge"]],
+    ["Wheelbarrow Check (手推车分析)", "std", ["Tray/handles", "Wheel"], ["Lever", "Wheel & axle"]],
+    ["Bicycle Systems (脚车系统)", "std", ["Chain", "Brakes"], ["Gear", "Lever"]],
+    ["Egg Beater Check (打蛋器分析)", "std", ["Handle", "Beaters"], ["Wheel & axle", "Gear"]],
+    ["Stapler Parts (订书机分析)", "std", ["Arm", "Staple"], ["Lever", "Wedge"]],
+    ["Flagpole Pulley (旗杆滑轮)", "std", ["Rope", "Wheel"], ["Pulley", "Lift load"]],
+    ["Staircase Ramp (楼梯斜面)", "std", ["Slope", "Steps"], ["Inclined plane", "Less effort"]],
+    ["Crowbar Lever (铁撬杠杆)", "std", ["Fulcrum", "Effort"], ["Lever", "Lift stone"]],
+    ["Screw Fastener (螺旋紧固)", "std", ["Threads", "Head"], ["Screw", "Hold tight"]],
+    ["Axe Splitting (斧头劈柴)", "std", ["Edge", "Handle"], ["Wedge", "Lever"]],
+    ["Doorknob Turn (门把转动)", "std", ["Knob", "Spindle"], ["Wheel & axle", "Rotate"]],
+    ["Sustainable Iron (可持续熨斗)", "std", ["Steam", "Auto-off"], ["Safe", "Energy-saving"]],
+    ["Ramp P vs Q Force (斜坡拉力实验)", "mv", ["Ramp P (steep)", "Ramp Q (gentle)"], ["Higher force", "Lower force"]],
+    ["Lever Fulcrum Shift (支点移动实验)", "mv", ["Near load", "Far from load"], ["Less effort", "More effort"]],
+    ["MV/RV/CV: Ramp Test (斜面变数)", "mv", ["Ramp length", "Spring balance"], ["MV", "RV"]],
+    ["Constant Variables (固定变数)", "mv", ["Block mass", "Surface"], ["CV", "Fair test"]],
+    ["Gear Ratio Test (齿轮传动)", "mv", ["Large gear", "Small gear"], ["Torque", "Speed"]],
+    ["Harvesting Tool Test (收割对比)", "mv", ["Sickle", "Harvester"], ["Slow", "Fast & efficient"]],
+    ["Material Durability (材料耐用度)", "mv", ["Steel", "Soft plastic"], ["Durable", "Breaks easily"]],
+    ["KBAT: Snapped Bicycle Chain (KBAT 断链)", "kbat", ["Chain broken", "Pedals spin"], ["No drive", "Repair/replace"]],
+    ["KBAT: Loose Pivot Screw (KBAT 螺丝松)", "kbat", ["Loose pivot", "Blades gap"], ["Cannot cut", "Tighten screw"]],
+    ["KBAT: Grocery Lifter Design (KBAT 提物器)", "kbat", ["Elderly user", "Stairs"], ["Wheels + ramp", "Safe & easy"]],
+    ["KBAT: Rusted Swing Repair (KBAT 秋千修复)", "kbat", ["Rusted joint", "Paint/replace"], ["Safety first", "Sustainable"]],
+    ["KBAT: Eco Farm Machine (KBAT 环保农机)", "kbat", ["Solar/electric", "Low noise"], ["Low pollution", "Cost-saving"]]
+  ].map(([title, tier, a, b], i) => ({
+    id: i + 1, title, tier, rows: a.map((x, idx) => [x, b[idx]]),
+    hints: [
+      `Step 1: Identify each part's motion and simple machine principle in ${title}.`,
+      `Step 2: Apply UASA machine function, variable, or sustainability sentence frame.`,
+      `Step 3: Include keywords (lever, wheel and axle, gear, wedge, pulley, inclined plane, durable, safe).`
+    ],
+    marking: `<strong>(a)</strong> Simple machines in X &amp; Y (1m–2m). <strong>(b)</strong> MV, RV, CV (1m–2m). <strong>(c)</strong> Function / failure impact (1m–2m). <strong>(d)</strong> Two sustainable characteristics (1m–2m).`
+  }));
+
+  let labFilter = "all", labPool = LAB_CASES.map(x => x.id), labIdx = 0, labHintStep = {}, labShowScheme = {};
+
+  function renderLab() {
+    const item = LAB_CASES.find(x => x.id === (labPool[labIdx] || 1));
+    document.getElementById("lab-counter").textContent = `Case ${labIdx + 1} of ${labPool.length} (C#${item.id})`;
+    document.getElementById("lab-progress-bar").style.width = `${((labIdx + 1) / labPool.length) * 100}%`;
+    const badge = item.tier === "kbat" ? `<span class="badge badge-kbat">KBAT (高层次思维)</span>` : item.tier === "mv" ? `<span class="badge badge-mv">Fair-Test (实验分析)</span>` : `<span class="badge badge-std">Standard (基础应用)</span>`;
+    const step = labHintStep[item.id] || 0;
+    const hintsHtml = item.hints.slice(0, step).map((h, idx) => `<div class="feedback info">Hint ${idx + 1}: ${h}</div>`).join("");
+    const schemeHtml = labShowScheme[item.id] ? `<div class="marking-box"><strong>UASA Science Marking Scheme <span class="zh">(评分标准)</span>:</strong><br>${item.marking}</div>` : "";
+    document.getElementById("lab-container").innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><h3 style="margin:0;">${item.title}</h3>${badge}</div>
+      <table><thead><tr><th>Part / Condition</th><th>Principle / Result</th></tr></thead><tbody>${item.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table>
+      <div class="subq"><strong>(a)</strong> Name simple machines in Part X and Part Y. <span class="zh">(写出X与Y的简单机械)</span><input type="text" placeholder="Type (a) answer..." /></div>
+      <div class="subq"><strong>(b)</strong> Identify MV, RV, and one CV. <span class="zh">(操纵性、反应性、固定性变数)</span><input type="text" placeholder="Type (b) answer..." /></div>
+      <div class="subq"><strong>(c)</strong> How it helps or effect if damaged. <span class="zh">(功能或损坏后果)</span><input type="text" placeholder="Type (c) answer..." /></div>
+      <div class="subq"><strong>(d)</strong> Two sustainable characteristics (KBAT). <span class="zh">(可持续机械的两个特征)</span><input type="text" placeholder="Type (d) answer..." /></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn small accent" id="btn-next-hint">Show Next Hint (+1 Step) (${step}/3)</button>
+        <button class="btn small secondary" id="btn-toggle-scheme">Toggle Marking Scheme <span class="zh">(评分标准)</span></button>
+        <button class="btn small" id="btn-mark-done">Mark Completed (+10 pts)</button>
+      </div>
+      ${hintsHtml}${schemeHtml}
+    `;
+    document.getElementById("btn-next-hint").addEventListener("click", () => { if (step < 3) { labHintStep[item.id] = step + 1; addScore(1); renderLab(); } });
+    document.getElementById("btn-toggle-scheme").addEventListener("click", () => { labShowScheme[item.id] = !labShowScheme[item.id]; renderLab(); });
+    document.getElementById("btn-mark-done").addEventListener("click", () => { if (!state.completedLabs.includes(item.id)) { state.completedLabs.push(item.id); addScore(10); saveState(); } renderLab(); });
+  }
+
+  document.querySelectorAll("[data-labfilter]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-labfilter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); labFilter = btn.dataset.labfilter;
+    labPool = labFilter === "all" ? LAB_CASES.map(x => x.id) : LAB_CASES.filter(x => x.tier === labFilter).map(x => x.id);
+    labIdx = 0; renderLab();
+  }));
+  document.getElementById("lab-prev").addEventListener("click", () => { if (labIdx > 0) { labIdx--; renderLab(); } });
+  document.getElementById("lab-next").addEventListener("click", () => { if (labIdx < labPool.length - 1) { labIdx++; renderLab(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-list");
+    if (!state.mistakes.length) { el.innerHTML = `<p style="color:var(--muted);">No mistakes recorded yet. <span class="zh">目前没有错题。</span></p>`; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="subq"><strong>[${m.id}] ${m.prompt}</strong><div style="font-size:0.88rem;margin-top:4px;">Your answer: <span style="color:var(--danger);">${m.userAnswer}</span> | Model: <span style="color:var(--ok);">${m.modelAnswer}</span></div><button class="btn small secondary" style="margin-top:8px;" data-retry="${m.id}">Retry Question <span class="zh">(重做此题)</span></button></div>`).join("");
+    el.querySelectorAll("[data-retry]").forEach(btn => btn.addEventListener("click", () => { const id = btn.dataset.retry; if (id.startsWith("Q")) { quizPool = [Number(id.slice(1))]; quizIdx = 0; switchTab("quiz"); renderQuizQuestion(); } }));
+  }
+
+  const STICKERS = [
+    { id: "ll", name: "Lever Legend", zh: "杠杆大师", need: () => state.score >= 5, color: "#0f766e" },
+    { id: "gp", name: "Gear & Pulley Pro", zh: "齿轮滑轮专家", need: () => state.score >= 15, color: "#2563eb" },
+    { id: "md", name: "Machine Dissector", zh: "机械拆解师", need: () => Object.keys(state.answeredQuiz).length >= 5, color: "#0891b2" },
+    { id: "ki", name: "KBAT Inventor", zh: "高思维发明家", need: () => state.completedLabs.length >= 1, color: "#d97706" },
+    { id: "sk", name: "Streak Keeper", zh: "连胜小能手", need: () => state.streak >= 2, color: "#15803d" },
+    { id: "qe", name: "Quiz Explorer", zh: "测验先锋", need: () => Object.keys(state.answeredQuiz).length >= 20, color: "#7c3aed" },
+    { id: "ft", name: "Fair-Test Pro", zh: "实验分析师", need: () => state.completedLabs.length >= 5, color: "#db2777" },
+    { id: "c10", name: "Ch 10 Champion", zh: "第十单元冠军", need: () => state.score >= 60, color: "#b45309" }
+  ];
+
+  function renderStickers() {
+    const unlocked = STICKERS.filter(s => s.need()).length;
+    document.getElementById("sticker-summary").textContent = `Unlocked ${unlocked} / ${STICKERS.length} stickers.`;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(s => {
+      const ok = s.need();
+      return `<div class="sticker-card ${ok ? "unlocked" : "locked"}"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="${s.color}"/><polygon points="28,11 33,22 45,23 36,31 39,43 28,37 17,43 20,31 11,23 23,22" fill="#fef08a"/></svg><div><strong>${s.name}</strong> <span class="zh">(${s.zh})</span></div><div style="font-size:0.8rem;color:var(--muted);">${ok ? "Unlocked ✓" : "Locked"}</div></div>`;
+    }).join("");
+  }
+
+  function renderHeaderAndSettings() {
+    document.getElementById("streakVal").textContent = state.streak;
+    document.getElementById("scoreVal").textContent = state.score;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("dark", state.settings.dark);
+    document.body.classList.toggle("large-text", state.settings.large);
+    document.getElementById("opt-zh").checked = state.settings.zh;
+    document.getElementById("opt-dark").checked = state.settings.dark;
+    document.getElementById("opt-autosave").checked = state.settings.autosave;
+    document.getElementById("opt-large").checked = state.settings.large;
+    renderMistakes(); renderStickers();
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  document.getElementById("opt-zh").addEventListener("change", e => { state.settings.zh = e.target.checked; saveState(); });
+  document.getElementById("opt-dark").addEventListener("change", e => { state.settings.dark = e.target.checked; saveState(); });
+  document.getElementById("opt-autosave").addEventListener("change", e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById("opt-large").addEventListener("change", e => { state.settings.large = e.target.checked; saveState(); });
+
+  document.getElementById("btn-clear-mistakes").addEventListener("click", () => { state.mistakes = []; saveState(); });
+  document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => { state = structuredClone(defaultState); saveState(); renderQuizQuestion(); renderLab(); document.getElementById("reset-modal").classList.remove("open"); });
+
+  renderHeaderAndSettings(); renderWidget1(); renderWidget2(); renderQuizFilters(); renderQuizQuestion(); renderLab();
+})();
+</script>
+</body>
+</html>

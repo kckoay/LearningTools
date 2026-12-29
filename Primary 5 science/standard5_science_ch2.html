@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Standard 5 Science • Chapter 2: Humans (五年级科学 • 第二单元：人类)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --text: #152236;
+    --muted: #52647c;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --artery: #dc2626;
+    --vein: #1d4ed8;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --ok: #15803d;
+    --ok-light: #dcfce7;
+    --border: #d7e2ee;
+    --shadow: 0 6px 20px rgba(15, 34, 54, 0.06);
+    --radius: 14px;
+    --font-size: 15px;
+  }
+
+  body.dark {
+    --bg: #0b1220;
+    --surface: #131d30;
+    --surface-2: #1b2840;
+    --text: #e8eef7;
+    --muted: #9fb0c8;
+    --primary: #2dd4bf;
+    --primary-light: #134e4a;
+    --accent: #60a5fa;
+    --accent-light: #1e3a8a;
+    --warn: #fbbf24;
+    --warn-light: #451a03;
+    --danger: #f87171;
+    --danger-light: #450a0a;
+    --ok: #4ade80;
+    --ok-light: #052e16;
+    --border: #253654;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  body.large-text { --font-size: 17.5px; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: var(--font-size);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.56;
+  }
+
+  .zh { color: var(--primary); font-weight: 500; }
+  body.hide-zh .zh { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 18px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+    font-weight: 800;
+  }
+  .title-block p {
+    margin: 3px 0 0;
+    font-size: 0.88rem;
+    opacity: 0.94;
+  }
+  .counters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1180px;
+    margin: 12px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px 10px 0 0;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--text);
+    border-bottom-color: transparent;
+  }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.22rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card h3 { margin: 14px 0 6px; font-size: 1.03rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary); }
+
+  .widget-box {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .badge-std { background: var(--ok-light); color: var(--ok); }
+  .badge-mv { background: var(--accent-light); color: var(--accent); }
+  .badge-kbat { background: var(--warn-light); color: var(--warn); }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chip {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.accent { background: var(--accent); }
+  .btn.danger { background: var(--danger); }
+  .btn.small { padding: 6px 11px; font-size: 0.82rem; }
+
+  select, input[type="text"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .option-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+  .option-btn.correct { border-color: var(--ok); background: var(--ok-light); color: var(--ok); }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+
+  .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
+  .feedback.ok { background: var(--ok-light); color: var(--ok); }
+  .feedback.err { background: var(--danger-light); color: var(--danger); }
+  .feedback.info { background: var(--accent-light); color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface-2); }
+
+  .order-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .order-chip {
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0; }
+  .check-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .check-card.checked { border-color: var(--primary); background: var(--primary-light); }
+
+  .subq {
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .marking-box {
+    background: var(--warn-light);
+    color: var(--text);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .sticker-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .sticker-card.locked { opacity: 0.48; filter: grayscale(0.9); }
+  .sticker-card.unlocked { border-color: var(--warn); background: var(--surface); }
+
+  .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .progress-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .skel-part { cursor: pointer; transition: 0.15s ease; }
+  .skel-part:hover { opacity: 0.8; }
+
+  @keyframes pulseFlow {
+    0% { stroke-dashoffset: 28; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .flow-anim { stroke-dasharray: 7 7; animation: pulseFlow 1s linear infinite; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>Standard 5 Science • Chapter 2: Humans <span class="zh" style="color:#fef08a;">(五年级科学 • 第二单元：人类)</span></h1>
+      <p>KSSR Semakan • UASA &amp; KBAT Bilingual Mastery App <span class="zh" style="color:#bae6fd;">(双语互动复习)</span></p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="streakVal">0</span>d <span class="zh" style="color:#fef08a;">连胜天数</span></div>
+      <div class="counter-pill">⭐ <span id="scoreVal">0</span> <span class="zh" style="color:#fef08a;">积分</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">1. Summary <span class="zh" style="color:inherit;">(总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">2. Quiz Mode <span class="zh" style="color:inherit;">(测验)</span></button>
+    <button class="tab-btn" data-tab="lab">3. Structured &amp; KBAT Lab <span class="zh" style="color:inherit;">(实验与高思维题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">4. Mistakes <span class="zh" style="color:inherit;">(错题本)</span></button>
+    <button class="tab-btn" data-tab="stickers">5. Streaks &amp; Stickers <span class="zh" style="color:inherit;">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">6. Settings <span class="zh" style="color:inherit;">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>2.1 Human Skeletal System <span class="zh">(人体的骨骼系统)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Main Bones &amp; Functions <span class="zh">(主要骨骼及其功能)</span>:</strong>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>Skull <span class="zh">(头骨)</span>:</strong> Protects the brain from injury <span class="zh">(保护脑部免受伤害)</span>.</li>
+            <li><strong>Backbone / Spine <span class="zh">(脊柱)</span>:</strong> Supports the body &amp; protects the spinal cord <span class="zh">(支撑身体并保护脊髓)</span>.</li>
+            <li><strong>Ribs / Rib Cage <span class="zh">(肋骨)</span>:</strong> Protects internal organs such as heart &amp; lungs <span class="zh">(保护心脏和肺等内脏)</span>.</li>
+            <li><strong>Hand &amp; Leg Bones <span class="zh">(手骨和腿骨)</span>:</strong> Support the body &amp; enable movement <span class="zh">(支撑身体并协助移动)</span>.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <strong>Joints &amp; Importance <span class="zh">(关节与重要性)</span>:</strong>
+          <p style="margin:6px 0;">A <strong>joint <span class="zh">(关节)</span></strong> is where two or more bones meet <span class="zh">(骨头与骨头连接的地方)</span>: neck, shoulder, elbow, wrist, backbone, hip, knee, ankle. They allow bending &amp; flexibility <span class="zh">(让身体能够弯曲和灵活活动)</span>.</p>
+          <p style="margin:0;"><strong>Without a skeleton <span class="zh">(若没有骨骼)</span>:</strong> Body collapses/loses shape, organs are unprotected, unable to stand upright.</p>
+        </div>
+      </div>
+
+      <div class="widget-box" id="widget1">
+        <h3>Interactive Widget 1: Human Skeleton &amp; Joint Explorer <span class="zh">(人体骨骼与关节结构模拟器)</span></h3>
+        <div class="filter-row">
+          <button class="chip active" id="w1-mode-explore">Explore Mode <span class="zh">(探索模式)</span></button>
+          <button class="chip" id="w1-mode-quiz">Label Quiz Mode <span class="zh">(标签测试模式)</span></button>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <div class="svg-wrap">
+            <svg width="240" height="330" viewBox="0 0 240 330">
+              <ellipse class="skel-part" data-part="skull" cx="120" cy="40" rx="28" ry="32" fill="#f8fafc" stroke="#0f766e" stroke-width="3"/>
+              <line class="skel-part" data-part="backbone" x1="120" y1="72" x2="120" y2="188" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+              <path class="skel-part" data-part="ribs" d="M84 96 Q120 88 156 96 M80 116 Q120 108 160 116 M86 136 Q120 128 154 136" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+              <line class="skel-part" data-part="limbs" x1="82" y1="96" x2="48" y2="178" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+              <line class="skel-part" data-part="limbs" x1="158" y1="96" x2="192" y2="178" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+              <ellipse class="skel-part" data-part="limbs" cx="120" cy="196" rx="34" ry="14" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
+              <line class="skel-part" data-part="limbs" x1="98" y1="208" x2="88" y2="306" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+              <line class="skel-part" data-part="limbs" x1="142" y1="208" x2="152" y2="306" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+              <circle class="skel-part" data-part="joints" cx="120" cy="74" r="6" fill="#f59e0b"/>
+              <circle class="skel-part" data-part="joints" cx="82" cy="96" r="6" fill="#f59e0b"/>
+              <circle class="skel-part" data-part="joints" cx="158" cy="96" r="6" fill="#f59e0b"/>
+              <circle class="skel-part" data-part="joints" cx="65" cy="138" r="6" fill="#f59e0b"/>
+              <circle class="skel-part" data-part="joints" cx="175" cy="138" r="6" fill="#f59e0b"/>
+              <circle class="skel-part" data-part="joints" cx="93" cy="256" r="6" fill="#f59e0b"/>
+              <circle class="skel-part" data-part="joints" cx="147" cy="256" r="6" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div id="w1-panel"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2.2 Human Blood Circulatory System <span class="zh">(人体的血液循环系统)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Main Parts <span class="zh">(主要部分)</span>:</strong>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>Heart <span class="zh">(心脏)</span>:</strong> Pumps blood to lungs &amp; body <span class="zh">(把血液泵送到肺和全身)</span>.</li>
+            <li><strong>Blood Vessels <span class="zh">(血管)</span>:</strong> Tubes transporting blood <span class="zh">(输送血液的管道)</span>.</li>
+            <li><strong>Blood <span class="zh">(血液)</span>:</strong> Carries oxygen <span class="zh">(氧气)</span>, nutrients <span class="zh">(营养素)</span>, water, carbon dioxide <span class="zh">(二氧化碳)</span> &amp; waste.</li>
+            <li><strong>Lungs <span class="zh">(肺)</span>:</strong> Absorbs oxygen &amp; releases carbon dioxide <span class="zh">(吸收氧气，排出二氧化碳)</span>.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <strong>Circulatory Pathways <span class="zh">(血液循环途径)</span>:</strong>
+          <p style="margin:6px 0;"><span style="color:var(--vein);font-weight:700;">Pathway 1 (Heart ↔ Lungs):</span> Heart (CO₂-rich) → Lungs (releases CO₂, absorbs O₂) → Heart (O₂-rich).</p>
+          <p style="margin:0;"><span style="color:var(--artery);font-weight:700;">Pathway 2 (Heart ↔ Body):</span> Heart (O₂-rich) → Body (delivers O₂ &amp; nutrients, collects CO₂) → Heart (CO₂-rich).</p>
+        </div>
+      </div>
+
+      <div class="widget-box" id="widget2">
+        <h3>Interactive Widget 2: Animated Blood Circulation &amp; Heart Rate Simulator <span class="zh">(血液循环路径与心跳模拟器)</span></h3>
+        <div class="filter-row">
+          <button class="chip active" data-act="rest">Resting <span class="zh">(休息)</span></button>
+          <button class="chip" data-act="walk">Brisk Walking <span class="zh">(快走)</span></button>
+          <button class="chip" data-act="run">Running <span class="zh">(跑步)</span></button>
+        </div>
+        <div class="svg-wrap">
+          <svg width="420" height="220" viewBox="0 0 420 220">
+            <rect x="145" y="14" width="130" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" class="skel-part" data-org="lungs"/>
+            <text x="210" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Lungs (肺)</text>
+            <circle cx="210" cy="112" r="30" fill="#fee2e2" stroke="#dc2626" stroke-width="3" class="skel-part" data-org="heart"/>
+            <text x="210" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Heart (心)</text>
+            <rect x="135" y="168" width="150" height="40" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5" class="skel-part" data-org="body"/>
+            <text x="210" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Body Cells (身体细胞)</text>
+            <path class="flow-anim" d="M182 58 V86" fill="none" stroke="#dc2626" stroke-width="4"/>
+            <path class="flow-anim" d="M238 86 V58" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+            <path class="flow-anim" d="M192 140 V168" fill="none" stroke="#dc2626" stroke-width="4"/>
+            <path class="flow-anim" d="M228 168 V140" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+            <text x="92" y="112" text-anchor="middle" font-size="11" fill="#dc2626">O₂-rich (红)</text>
+            <text x="332" y="112" text-anchor="middle" font-size="11" fill="#1d4ed8">CO₂-rich (蓝)</text>
+          </svg>
+        </div>
+        <div id="w2-readout" class="feedback info"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2.3 Relationship Between Systems &amp; Care <span class="zh">(人体各系统之间的关联与照顾)</span></h2>
+      <p>The <strong>Skeletal System <span class="zh">(骨骼)</span></strong> protects the heart and lungs; the <strong>Digestive System <span class="zh">(消化)</span></strong> absorbs nutrients; the <strong>Respiratory System <span class="zh">(呼吸)</span></strong> supplies oxygen; the <strong>Blood Circulatory System <span class="zh">(血液循环)</span></strong> transports both to all cells.</p>
+      <p><strong>Care habits <span class="zh">(照顾方法)</span>:</strong> Calcium/vitamin D-rich balanced diet, regular exercise, hydration, good posture, protective sports gear, no smoking.</p>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <h2>Quiz Mode — UASA Section A &amp; B Style <span class="zh">(测验 • 35题自动批改)</span></h2>
+      <div class="filter-row" id="quiz-filters"></div>
+      <div class="filter-row">
+        <button class="btn small accent" id="btn-rand5">Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+        <button class="btn small secondary" id="btn-all35">Show Full Pool <span class="zh">(全部题目)</span></button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <strong id="quiz-counter">Question 1 of 35</strong>
+        <span id="quiz-session-score">Session Score: 0</span>
+      </div>
+      <div id="quiz-container"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn secondary" id="quiz-prev">← Previous</button>
+        <button class="btn" id="quiz-submit">Check Answer <span class="zh">(提交作答)</span></button>
+        <button class="btn accent" id="quiz-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: STRUCTURED & KBAT LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <h2>Structured &amp; KBAT Lab — UASA Section C <span class="zh">(实验与高思维题 • 25题)</span></h2>
+      <p>Ratio: 5 Standard (50%) : 3 Multi-System (30%) : 2 KBAT (20%). <span class="zh">(按 5:3:2 比例编排，附逐级提示与评分标准。)</span></p>
+      <div class="filter-row">
+        <button class="chip active" data-labfilter="all">All (25)</button>
+        <button class="chip" data-labfilter="std">Standard (13)</button>
+        <button class="chip" data-labfilter="mv">Multi-System (7)</button>
+        <button class="chip" data-labfilter="kbat">KBAT (5)</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="lab-progress-bar"></div></div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <strong id="lab-counter">Case 1 of 25</strong>
+        <div style="display:flex; gap:6px;">
+          <button class="btn small secondary" id="lab-prev">← Prev</button>
+          <button class="btn small secondary" id="lab-next">Next →</button>
+        </div>
+      </div>
+      <div id="lab-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2>Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn small danger" id="btn-clear-mistakes">Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks &amp; Stickers <span class="zh">(连胜与贴纸成就)</span></h2>
+      <p id="sticker-summary"></p>
+      <div class="grid-2" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Show Chinese [中文]</strong> <span class="zh">(双语术语与提示)</span></div>
+        <input type="checkbox" id="opt-zh" checked style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <div><strong>Dark Mode</strong> <span class="zh">(深色模式)</span></div>
+        <input type="checkbox" id="opt-dark" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <div><strong>Auto-save Wrong Answers</strong> <span class="zh">(自动收录错题本)</span></div>
+        <input type="checkbox" id="opt-autosave" checked style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row">
+        <div><strong>Large Text Size</strong> <span class="zh">(大字号模式)</span></div>
+        <input type="checkbox" id="opt-large" style="width:20px;height:20px;" />
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong>Reset All Progress</strong> <span class="zh">(重置所有积分、连胜与错题)</span></div>
+        <button class="btn danger small" id="btn-open-reset">Reset All Progress</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-card">
+    <h3>Confirm Reset? <span class="zh">(确认重置进度？)</span></h3>
+    <p>This will clear your score, streak, completed cases, stickers, and mistakes notebook.</p>
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+      <button class="btn secondary small" id="btn-cancel-reset">Cancel</button>
+      <button class="btn danger small" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "sjkc_y5_sci_ch2_v1";
+  const TODAY = new Date().toISOString().slice(0, 10);
+
+  const defaultState = {
+    score: 0,
+    streak: 1,
+    lastActive: TODAY,
+    answeredQuiz: {},
+    completedLabs: [],
+    mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, large: false }
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      const merged = { ...structuredClone(defaultState), ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+      if (merged.lastActive !== TODAY) {
+        const diff = Math.round((new Date(TODAY + "T00:00:00") - new Date(merged.lastActive + "T00:00:00")) / 86400000);
+        if (diff === 1) merged.streak += 1;
+        else if (diff > 1) merged.streak = 1;
+        merged.lastActive = TODAY;
+      }
+      return merged;
+    } catch { return structuredClone(defaultState); }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    renderHeaderAndSettings();
+  }
+
+  function addScore(pts) { state.score += pts; saveState(); }
+  function recordMistake(entry) { state.mistakes = [entry, ...state.mistakes.filter(m => m.id !== entry.id)].slice(0, 60); }
+
+  // WIDGET 1: SKELETON & JOINT EXPLORER
+  const SKEL_INFO = {
+    skull: { title: "Skull (头骨)", desc: "Protects the brain from injury. (保护脑部免受伤害。)" },
+    backbone: { title: "Backbone / Spine (脊柱)", desc: "Supports the body and protects the spinal cord. (支撑身体并保护脊髓。)" },
+    ribs: { title: "Ribs / Rib Cage (肋骨)", desc: "Protects internal organs such as the heart and lungs. (保护心脏和肺等内脏。)" },
+    limbs: { title: "Hand & Leg Bones (手骨和腿骨)", desc: "Provide support and enable movement. (支撑身体并协助移动。)" },
+    joints: { title: "Joints (关节)", desc: "Where two or more bones meet for bending and flexibility. (骨头连接处，使身体能弯曲活动。)" }
+  };
+  let w1Mode = "explore";
+  let w1Target = "skull";
+
+  function renderWidget1() {
+    document.getElementById("w1-mode-explore").classList.toggle("active", w1Mode === "explore");
+    document.getElementById("w1-mode-quiz").classList.toggle("active", w1Mode === "quiz");
+    const panel = document.getElementById("w1-panel");
+    if (w1Mode === "explore") {
+      const info = SKEL_INFO[w1Target];
+      panel.innerHTML = `<div class="info-box"><strong>${info.title}</strong><p style="margin:6px 0 0;">${info.desc}</p></div>`;
+    } else {
+      panel.innerHTML = `<div class="info-box"><strong>Label Quiz:</strong> Which part is highlighted? (点击骨骼或关节作答)<div id="w1-q-res" style="margin-top:8px;"></div></div>`;
+    }
+  }
+
+  document.getElementById("w1-mode-explore").addEventListener("click", () => { w1Mode = "explore"; renderWidget1(); });
+  document.getElementById("w1-mode-quiz").addEventListener("click", () => {
+    w1Mode = "quiz";
+    w1Target = ["skull", "backbone", "ribs", "limbs", "joints"][Math.floor(Math.random() * 5)];
+    renderWidget1();
+  });
+  document.querySelectorAll("#widget1 .skel-part").forEach(el => el.addEventListener("click", () => {
+    const clicked = el.dataset.part;
+    if (w1Mode === "explore") {
+      w1Target = clicked;
+      renderWidget1();
+    } else {
+      const res = document.getElementById("w1-q-res");
+      if (clicked === w1Target) {
+        addScore(5);
+        res.innerHTML = `<div class="feedback ok">Correct! +5 pts — ${SKEL_INFO[w1Target].title}</div>`;
+      } else {
+        res.innerHTML = `<div class="feedback err">Try again! Target: ${SKEL_INFO[w1Target].title}</div>`;
+      }
+    }
+  }));
+
+  // WIDGET 2: CIRCULATION & HEART RATE
+  const ACTIVITY = {
+    rest: { label: "Resting (休息)", hr: "70 bpm", br: "14 breaths/min", note: "Low oxygen demand; steady heart rate." },
+    walk: { label: "Brisk Walking (快走)", hr: "105 bpm", br: "22 breaths/min", note: "Moderate oxygen demand; blood circulates faster." },
+    run: { label: "Running (跑步)", hr: "155 bpm", br: "36 breaths/min", note: "High oxygen demand; heart pumps rapidly to supply O₂ & remove CO₂." }
+  };
+  let actKey = "rest";
+  let orgSelected = "heart";
+
+  function renderWidget2() {
+    document.querySelectorAll("#widget2 .chip").forEach(c => c.classList.toggle("active", c.dataset.act === actKey));
+    const a = ACTIVITY[actKey];
+    const orgNotes = {
+      lungs: "Lungs (肺): Blood releases CO₂ and absorbs O₂.",
+      heart: "Heart (心脏): Pumps O₂-rich blood to body and CO₂-rich blood to lungs.",
+      body: "Body Cells (身体细胞): Receive O₂ & nutrients, release CO₂ & waste."
+    };
+    document.getElementById("w2-readout").innerHTML = `<strong>${a.label}</strong> — Heart Rate: <strong>${a.hr}</strong> | Breathing: <strong>${a.br}</strong><br>${a.note}<br><em>${orgNotes[orgSelected]}</em>`;
+  }
+  document.querySelectorAll("#widget2 .chip").forEach(c => c.addEventListener("click", () => { actKey = c.dataset.act; renderWidget2(); }));
+  document.querySelectorAll("#widget2 .skel-part").forEach(el => el.addEventListener("click", () => { orgSelected = el.dataset.org; renderWidget2(); }));
+
+  // 35 QUIZ QUESTIONS
+  const QUIZ_CATS = [
+    "All (35)",
+    "2.1a Bones & Skeleton",
+    "2.1b Joints & Movement",
+    "2.2a Heart, Blood & Lungs",
+    "2.2b Circulation Pathways",
+    "2.3 System Interactions & Care"
+  ];
+
+  const QUIZ_QUESTIONS = [
+    { id: 1, type: "mcq", cat: "2.1a Bones & Skeleton", q: "Which bone protects the brain? (保护脑部的骨骼是？)", opts: ["Skull (头骨)", "Ribs (肋骨)", "Femur (大腿骨)", "Pelvis"], ans: 0 },
+    { id: 2, type: "mcq", cat: "2.1a Bones & Skeleton", q: "Which structure protects the heart and lungs? (保护心脏和肺的是？)", opts: ["Rib cage (肋骨)", "Skull", "Wrist", "Ankle"], ans: 0 },
+    { id: 3, type: "mcq", cat: "2.1a Bones & Skeleton", q: "What is the main function of the backbone? (脊柱的主要功能是？)", opts: ["Pump blood", "Support body & protect spinal cord", "Digest food", "Filter air"], ans: 1 },
+    { id: 4, type: "mcq", cat: "2.1a Bones & Skeleton", q: "Without a skeletal system, a human would: (没有骨骼系统，人会：)", opts: ["Run faster", "Collapse and lose upright shape", "Breathe underwater", "Grow taller"], ans: 1 },
+    { id: 5, type: "mcq", cat: "2.1a Bones & Skeleton", q: "Hand and leg bones mainly provide: (手骨和腿骨主要提供：)", opts: ["Support and movement", "Gas exchange", "Digestion", "Hormones"], ans: 0 },
+    { id: 6, type: "mcq", cat: "2.1b Joints & Movement", q: "What is a joint? (什么是关节？)", opts: ["Where two or more bones meet", "A type of blood cell", "Air sac in lungs", "Digestive juice"], ans: 0 },
+    { id: 7, type: "mcq", cat: "2.1b Joints & Movement", q: "Which joint allows the arm to bend in the middle? (手臂中部的关节是？)", opts: ["Elbow (肘关节)", "Ankle", "Neck", "Hip"], ans: 0 },
+    { id: 8, type: "mcq", cat: "2.1b Joints & Movement", q: "Why do joints matter? (关节的重要性是？)", opts: ["Allow bending & flexibility", "Store fat", "Make urine", "Stop bleeding"], ans: 0 },
+    { id: 9, type: "mcq", cat: "2.1b Joints & Movement", q: "Which pair are both joints? (哪组都是关节？)", opts: ["Knee & shoulder", "Skull & rib", "Heart & lung", "Blood & vein"], ans: 0 },
+    { id: 10, type: "mcq", cat: "2.1b Joints & Movement", q: "A plaster cast on the knee temporarily restricts: (膝盖打石膏会限制：)", opts: ["Leg bending movement", "Brain thinking", "Lung gas exchange", "Vision"], ans: 0 },
+    { id: 11, type: "mcq", cat: "2.2a Heart, Blood & Lungs", q: "Which organ pumps blood throughout the body? (把血液泵送到全身的是？)", opts: ["Heart (心脏)", "Liver", "Stomach", "Kidney"], ans: 0 },
+    { id: 12, type: "mcq", cat: "2.2a Heart, Blood & Lungs", q: "Where does blood absorb oxygen and release carbon dioxide? (气体交换在：)", opts: ["Lungs (肺)", "Skull", "Bones", "Skin"], ans: 0 },
+    { id: 13, type: "mcq", cat: "2.2a Heart, Blood & Lungs", q: "Blood transports all of the following EXCEPT: (血液不输送：)", opts: ["Oxygen", "Nutrients", "Carbon dioxide", "Bone marrow"], ans: 3 },
+    { id: 14, type: "mcq", cat: "2.2a Heart, Blood & Lungs", q: "Blood vessels are: (血管是：)", opts: ["Tubes carrying blood", "Solid bones", "Joint fluids", "Airways"], ans: 0 },
+    { id: 15, type: "mcq", cat: "2.2a Heart, Blood & Lungs", q: "During running, heart rate: (跑步时心跳率会：)", opts: ["Increases (增加)", "Stops", "Decreases to 0", "Never changes"], ans: 0 },
+    { id: 16, type: "mcq", cat: "2.2b Circulation Pathways", q: "Blood returning from the lungs to the heart is rich in: (从肺回心脏的血富含：)", opts: ["Oxygen (氧气)", "Carbon dioxide", "Sand", "Smoke"], ans: 0 },
+    { id: 17, type: "mcq", cat: "2.2b Circulation Pathways", q: "Blood leaving the body cells back to the heart is rich in: (从身体回心脏的血富含：)", opts: ["Carbon dioxide (二氧化碳)", "Pure nitrogen", "Sunlight", "Calcium"], ans: 0 },
+    { id: 18, type: "mcq", cat: "2.2b Circulation Pathways", q: "In diagrams, oxygen-rich blood is commonly coded: (含氧血通常标为：)", opts: ["Red (红色)", "Blue", "Yellow", "Green"], ans: 0 },
+    { id: 19, type: "mcq", cat: "2.2b Circulation Pathways", q: "Pathway 1 connects the heart with the: (途径1连接心脏与：)", opts: ["Lungs (肺)", "Feet only", "Teeth", "Ears"], ans: 0 },
+    { id: 20, type: "mcq", cat: "2.2b Circulation Pathways", q: "Pathway 2 delivers oxygen and nutrients to: (途径2把氧气和营养送往：)", opts: ["Body cells (身体细胞)", "Air", "Clouds", "Shoes"], ans: 0 },
+    { id: 21, type: "mcq", cat: "2.3 System Interactions & Care", q: "Which system absorbs nutrients from food? (吸收营养的系统是？)", opts: ["Digestive system (消化系统)", "Skeletal system", "Joints", "Nails"], ans: 0 },
+    { id: 22, type: "mcq", cat: "2.3 System Interactions & Care", q: "Which nutrient strengthens bones? (强化骨骼的营养素是？)", opts: ["Calcium (钙质)", "Sugar", "Caffeine", "Oil"], ans: 0 },
+    { id: 23, type: "mcq", cat: "2.3 System Interactions & Care", q: "Wearing a helmet while cycling protects the: (骑车戴头盔保护：)", opts: ["Skull & brain", "Ankle", "Stomach", "Toes"], ans: 0 },
+    { id: 24, type: "mcq", cat: "2.3 System Interactions & Care", q: "Smoking harms the: (吸烟会损害：)", opts: ["Lungs & circulatory system", "Hair colour", "Ruler", "Eyebrows"], ans: 0 },
+    { id: 25, type: "mcq", cat: "2.3 System Interactions & Care", q: "Good posture supports the: (良好坐姿有助于：)", opts: ["Backbone (脊柱)", "Teeth", "Nails", "Hair"], ans: 0 },
+
+    // 10 Section B
+    { id: 26, type: "match", cat: "2.1a Bones & Skeleton", q: "Match bone to function: (匹配骨骼与功能)", pairs: [
+      { left: "Skull (头骨)", opts: ["Protects brain", "Pumps blood"], ans: "Protects brain" },
+      { left: "Ribs (肋骨)", opts: ["Protects heart & lungs", "Pumps blood"], ans: "Protects heart & lungs" }
+    ]},
+    { id: 27, type: "match", cat: "2.2a Heart, Blood & Lungs", q: "Match circulatory part to role: (匹配循环器官与功能)", pairs: [
+      { left: "Heart (心脏)", opts: ["Pumps blood", "Absorbs O₂"], ans: "Pumps blood" },
+      { left: "Lungs (肺)", opts: ["Pumps blood", "Absorbs O₂ & releases CO₂"], ans: "Absorbs O₂ & releases CO₂" }
+    ]},
+    { id: 28, type: "order", cat: "2.2b Circulation Pathways", q: "Order the circulation loop: (排序血液循环路径)", items: ["Lungs", "Heart (O₂)", "Body", "Heart (CO₂)"], ans: ["Lungs", "Heart (O₂)", "Body", "Heart (CO₂)"] },
+    { id: 29, type: "check", cat: "2.3 System Interactions & Care", q: "Tick ALL healthy habits for body systems: (勾选健康习惯)", options: ["Calcium-rich diet", "Regular exercise", "Smoking", "Good posture"], ans: [0, 1, 3] },
+    { id: 30, type: "check", cat: "2.2b Circulation Pathways", q: "Tick TRUE statements about blood circulation: (勾选正确陈述)", options: ["Lungs release CO₂", "Blood carries nutrients", "Bones pump blood", "Heart pumps blood"], ans: [0, 1, 3] },
+    { id: 31, type: "match", cat: "2.1b Joints & Movement", q: "Match joint location: (匹配关节位置)", pairs: [
+      { left: "Between upper & lower arm", opts: ["Elbow", "Knee"], ans: "Elbow" },
+      { left: "Between thigh & lower leg", opts: ["Elbow", "Knee"], ans: "Knee" }
+    ]},
+    { id: 32, type: "order", cat: "2.3 System Interactions & Care", q: "Order nutrient journey to cells: (排序营养到达细胞)", items: ["Digest food", "Absorb nutrients", "Blood transport", "Cell energy"], ans: ["Digest food", "Absorb nutrients", "Blood transport", "Cell energy"] },
+    { id: 33, type: "check", cat: "2.1a Bones & Skeleton", q: "Tick main bones in KSSR Year 5: (勾选主要骨骼)", options: ["Skull", "Ribs", "Backbone", "Stomach"], ans: [0, 1, 2] },
+    { id: 34, type: "match", cat: "2.2b Circulation Pathways", q: "Match blood gas state: (匹配血液气体)", pairs: [
+      { left: "Heart → Body", opts: ["Oxygen-rich", "CO₂-rich"], ans: "Oxygen-rich" },
+      { left: "Body → Heart", opts: ["Oxygen-rich", "CO₂-rich"], ans: "CO₂-rich" }
+    ]},
+    { id: 35, type: "order", cat: "2.2b Circulation Pathways", q: "Order gas exchange at lungs: (排序肺部气体交换)", items: ["CO₂-rich blood arrives", "CO₂ released", "O₂ absorbed", "O₂-rich blood leaves"], ans: ["CO₂-rich blood arrives", "CO₂ released", "O₂ absorbed", "O₂-rich blood leaves"] }
+  ];
+
+  let quizFilter = "All (35)";
+  let quizPool = QUIZ_QUESTIONS.map(q => q.id);
+  let quizIdx = 0;
+  let sessionScore = 0;
+  let tempSelection = {};
+
+  function renderQuizFilters() {
+    const wrap = document.getElementById("quiz-filters");
+    wrap.innerHTML = QUIZ_CATS.map(c => `<button class="chip ${c === quizFilter ? "active" : ""}" data-qcat="${c}">${c}</button>`).join("");
+    wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      quizFilter = b.dataset.qcat;
+      quizPool = quizFilter === "All (35)" ? QUIZ_QUESTIONS.map(q => q.id) : QUIZ_QUESTIONS.filter(q => q.cat === quizFilter).map(q => q.id);
+      quizIdx = 0;
+      tempSelection = {};
+      renderQuizFilters();
+      renderQuizQuestion();
+    }));
+  }
+
+  function currentQuizQ() { return QUIZ_QUESTIONS.find(q => q.id === (quizPool[quizIdx] || 1)); }
+
+  function renderQuizQuestion() {
+    const q = currentQuizQ();
+    const total = quizPool.length;
+    document.getElementById("quiz-counter").textContent = `Question ${quizIdx + 1} of ${total} (Q#${q.id})`;
+    document.getElementById("quiz-progress-bar").style.width = `${((quizIdx + 1) / total) * 100}%`;
+    document.getElementById("quiz-session-score").textContent = `Session Score: ${sessionScore}`;
+
+    const prevRec = state.answeredQuiz[q.id];
+    let html = `<div class="badge badge-mv" style="margin-bottom:8px;">${q.cat}</div><p><strong>${q.q}</strong></p>`;
+
+    if (q.type === "mcq") {
+      html += q.opts.map((opt, idx) => {
+        let cls = "option-btn";
+        if (tempSelection[q.id] === idx) cls += " selected";
+        if (prevRec) {
+          if (idx === q.ans) cls += " correct";
+          else if (idx === prevRec.picked && !prevRec.correct) cls += " wrong";
+        }
+        return `<button class="${cls}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      }).join("");
+    } else if (q.type === "match") {
+      html += q.pairs.map((p, i) => `
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+          <span style="flex:1; min-width:180px;">${p.left}</span>
+          <select data-match="${i}" style="max-width:240px;">
+            <option value="">-- Choose --</option>
+            ${p.opts.map(o => `<option value="${o}" ${tempSelection[q.id]?.[i] === o ? "selected" : ""}>${o}</option>`).join("")}
+          </select>
+        </div>`).join("");
+    } else if (q.type === "order") {
+      const picked = tempSelection[q.id] || [];
+      html += `<div class="order-list">${q.items.map(it => `<button type="button" class="order-chip" data-ord="${it}">${it}</button>`).join("")}</div>
+        <div class="feedback info">Selected: <strong>${picked.length ? picked.join(" → ") : "(tap chips above)"}</strong></div>`;
+    } else if (q.type === "check") {
+      const picked = tempSelection[q.id] || [];
+      html += `<div class="check-grid">${q.options.map((op, i) => `<div class="check-card ${picked.includes(i) ? "checked" : ""}" data-chk="${i}"><span>${picked.includes(i) ? "☑" : "☐"}</span><span>${op}</span></div>`).join("")}</div>`;
+    }
+
+    if (prevRec) {
+      html += `<div class="feedback ${prevRec.correct ? "ok" : "err"}">${prevRec.correct ? "Correct! ✓" : "Recorded in Mistakes Notebook. ✗"}</div>`;
+    }
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = html;
+
+    container.querySelectorAll("[data-opt]").forEach(btn => btn.addEventListener("click", () => { tempSelection[q.id] = Number(btn.dataset.opt); renderQuizQuestion(); }));
+    container.querySelectorAll("[data-match]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.match)] = sel.value; }));
+    container.querySelectorAll("[data-ord]").forEach(btn => btn.addEventListener("click", () => {
+      const arr = tempSelection[q.id] || [];
+      if (!arr.includes(btn.dataset.ord)) arr.push(btn.dataset.ord);
+      tempSelection[q.id] = arr;
+      renderQuizQuestion();
+    }));
+    container.querySelectorAll("[data-chk]").forEach(card => card.addEventListener("click", () => {
+      const idx = Number(card.dataset.chk);
+      const set = new Set(tempSelection[q.id] || []);
+      if (set.has(idx)) set.delete(idx); else set.add(idx);
+      tempSelection[q.id] = [...set];
+      renderQuizQuestion();
+    }));
+  }
+
+  document.getElementById("quiz-submit").addEventListener("click", () => {
+    const q = currentQuizQ();
+    let isCorrect = false, userSummary = "", ansSummary = "";
+    if (q.type === "mcq") {
+      const p = tempSelection[q.id];
+      if (p === undefined) return;
+      isCorrect = p === q.ans; userSummary = q.opts[p]; ansSummary = q.opts[q.ans];
+    } else if (q.type === "match") {
+      const p = tempSelection[q.id] || [];
+      isCorrect = q.pairs.every((pair, i) => p[i] === pair.ans);
+      userSummary = p.join(", "); ansSummary = q.pairs.map(pair => pair.ans).join(", ");
+    } else if (q.type === "order") {
+      const p = tempSelection[q.id] || [];
+      isCorrect = JSON.stringify(p) === JSON.stringify(q.ans);
+      userSummary = p.join(" → "); ansSummary = q.ans.join(" → ");
+    } else if (q.type === "check") {
+      const p = [...(tempSelection[q.id] || [])].sort();
+      const t = [...q.ans].sort();
+      isCorrect = JSON.stringify(p) === JSON.stringify(t);
+      userSummary = p.map(i => q.options[i]).join(", "); ansSummary = t.map(i => q.options[i]).join(", ");
+    }
+    state.answeredQuiz[q.id] = { correct: isCorrect, picked: tempSelection[q.id] };
+    if (isCorrect) { sessionScore += 2; addScore(2); }
+    else if (state.settings.autosave) { recordMistake({ id: "Q" + q.id, source: "Quiz", prompt: q.q, userAnswer: userSummary || "(blank)", modelAnswer: ansSummary }); }
+    saveState();
+    renderQuizQuestion();
+  });
+
+  document.getElementById("quiz-prev").addEventListener("click", () => { if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); } });
+  document.getElementById("quiz-next").addEventListener("click", () => { if (quizIdx < quizPool.length - 1) { quizIdx++; renderQuizQuestion(); } });
+  document.getElementById("btn-rand5").addEventListener("click", () => {
+    quizPool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 5).map(q => q.id);
+    quizIdx = 0; sessionScore = 0; renderQuizQuestion();
+  });
+  document.getElementById("btn-all35").addEventListener("click", () => {
+    quizFilter = "All (35)"; quizPool = QUIZ_QUESTIONS.map(q => q.id); quizIdx = 0; renderQuizFilters(); renderQuizQuestion();
+  });
+
+  // 25 STRUCTURED & KBAT CASES (5:3:2 -> 13 std, 7 mv, 5 kbat)
+  const LAB_CASES = [
+    ["Pulse Rate Before & After Rope Skipping (跳绳前后脉搏)", "std", ["Rest", "2 min skip", "5 min skip"], ["72 bpm", "118 bpm", "146 bpm"]],
+    ["Skull Protection in Cycling (骑车头骨保护)", "std", ["No helmet", "Helmet"], ["High head injury risk", "Brain protected"]],
+    ["Rib Cage & Heart Safety (肋骨保护心脏)", "std", ["Rib cage intact", "Fractured rib"], ["Heart shielded", "Pain & reduced protection"]],
+    ["Backbone Posture Study (脊柱坐姿对比)", "std", ["Slouched", "Upright"], ["Back strain", "Balanced support"]],
+    ["Elbow Joint Movement (肘关节活动)", "std", ["Free joint", "Splinted"], ["Full bend", "Stiff arm"]],
+    ["Vessel P vs Q Oxygen Check (血管P与Q含氧)", "std", ["Vessel P (from lungs)", "Vessel Q (to lungs)"], ["O₂-rich", "CO₂-rich"]],
+    ["Knee Joint in Football (足球膝关节)", "std", ["Warm-up", "Cold joint"], ["Flexible", "Sprain risk"]],
+    ["Hand Bones & Grip (手骨握力)", "std", ["Normal", "Swollen wrist"], ["Strong grip", "Weak grip"]],
+    ["Lungs Gas Exchange (肺部气体交换)", "std", ["Inhale", "Exhale"], ["Absorb O₂", "Release CO₂"]],
+    ["Hydration & Blood Flow (水分与血液)", "std", ["Dehydrated", "Hydrated"], ["Thick/slow", "Smooth flow"]],
+    ["Calcium Intake & Bone (钙质与骨骼)", "std", ["Low calcium", "Calcium-rich"], ["Brittle risk", "Strong bones"]],
+    ["Resting vs Jogging Breath (呼吸频率)", "std", ["Sitting", "Jogging"], ["15/min", "34/min"]],
+    ["Skeleton Missing Model (无骨骼模型)", "std", ["With frame", "Without frame"], ["Upright", "Collapsed"]],
+    ["Digestive + Circulatory Link (消化与循环)", "mv", ["Meal absorbed", "Blood carries"], ["Glucose in blood", "Delivered to cells"]],
+    ["Respiratory + Circulatory Link (呼吸与循环)", "mv", ["Deep breath", "Heart rate"], ["More O₂", "Faster transport"]],
+    ["Skeletal + Respiratory Link (骨骼与呼吸)", "mv", ["Ribs expand", "Lungs inflate"], ["Air enters", "O₂ uptake"]],
+    ["Exercise Recovery Time (运动恢复脉搏)", "mv", ["1 min rest", "5 min rest"], ["138 bpm", "84 bpm"]],
+    ["Blood Vessel Blockage (血管阻塞)", "mv", ["Clear vessel", "Narrowed"], ["Normal flow", "Reduced O₂"]],
+    ["Smoking Impact on Lungs (吸烟对肺影响)", "mv", ["Non-smoker", "Smoker"], ["Clear alveoli", "Reduced O₂"]],
+    ["Balanced Diet & Growth (均衡饮食)", "mv", ["Balanced", "Deficient"], ["Healthy growth", "Fatigue"]],
+    ["KBAT: Cast on Elbow During Exam (KBAT 肘部打石膏)", "kbat", ["Right arm", "Left arm"], ["Writing affected", "Adaptable"]],
+    ["KBAT: Blocked Lung Pathway (KBAT 肺循环受阻)", "kbat", ["Normal", "Impaired"], ["O₂-rich", "Low O₂ risk"]],
+    ["KBAT: Sports Gear Redesign (KBAT 护具改良)", "kbat", ["Thin pad", "Multi-layer"], ["Impact high", "Damped"]],
+    ["KBAT: Sudden Fainting Case (KBAT 晕倒分析)", "kbat", ["Skipped meal", "Hydrated"], ["Low energy", "Stable"]],
+    ["KBAT: Multi-System Failure (KBAT 多系统关联)", "kbat", ["Single issue", "Chain effect"], ["Localised", "Body-wide"]]
+  ].map(([title, tier, a, b], i) => ({
+    id: i + 1,
+    title,
+    tier,
+    rows: a.map((x, idx) => [x, b[idx]]),
+    hints: [
+      `Step 1: Identify target bone/joint/organ and gas direction in ${a[0]} → ${a[2]}.`,
+      `Step 2: Link structure to function (e.g., protects brain, pumps O₂-rich blood, transports nutrients).`,
+      `Step 3: Include exact UASA keywords (oxygen, carbon dioxide, protects, supports, transports).`
+    ],
+    marking: `<strong>(a)</strong> Name + function (1m+1m). <strong>(b)</strong> Gas comparison / observation (1m). <strong>(c)</strong> Two-system interaction (1m). <strong>(d)</strong> KBAT consequence/prevention (1m).`
+  }));
+
+  let labFilter = "all";
+  let labPool = LAB_CASES.map(x => x.id);
+  let labIdx = 0;
+  let labHintStep = {};
+  let labShowScheme = {};
+
+  function renderLab() {
+    const item = LAB_CASES.find(x => x.id === (labPool[labIdx] || 1));
+    document.getElementById("lab-counter").textContent = `Case ${labIdx + 1} of ${labPool.length} (C#${item.id})`;
+    document.getElementById("lab-progress-bar").style.width = `${((labIdx + 1) / labPool.length) * 100}%`;
+
+    const badge = item.tier === "kbat"
+      ? `<span class="badge badge-kbat">KBAT (高层次思维)</span>`
+      : item.tier === "mv"
+      ? `<span class="badge badge-mv">Multi-System (多系统分析)</span>`
+      : `<span class="badge badge-std">Standard (基础应用)</span>`;
+
+    const step = labHintStep[item.id] || 0;
+    const hintsHtml = item.hints.slice(0, step).map((h, idx) => `<div class="feedback info">Hint ${idx + 1}: ${h}</div>`).join("");
+    const schemeHtml = labShowScheme[item.id] ? `<div class="marking-box"><strong>UASA Science Marking Scheme <span class="zh">(评分标准)</span>:</strong><br>${item.marking}</div>` : "";
+
+    document.getElementById("lab-container").innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><h3 style="margin:0;">${item.title}</h3>${badge}</div>
+      <table><thead><tr><th>Condition / 情境</th><th>Outcome / 表现</th></tr></thead><tbody>${item.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table>
+      <div class="subq"><strong>(a)</strong> Identify bone, joint, or vessel X and state its function. <span class="zh">(写出名称与功能)</span><input type="text" placeholder="Type (a) answer..." /></div>
+      <div class="subq"><strong>(b)</strong> Compare gas content (O₂ vs CO₂) or state one chart observation. <span class="zh">(气体对比或观察)</span><input type="text" placeholder="Type (b) answer..." /></div>
+      <div class="subq"><strong>(c)</strong> Explain how two systems work together. <span class="zh">(解释两系统配合)</span><input type="text" placeholder="Type (c) answer..." /></div>
+      <div class="subq"><strong>(d)</strong> Predict consequence if injured or blocked (KBAT). <span class="zh">(预测受损后果)</span><input type="text" placeholder="Type (d) answer..." /></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn small accent" id="btn-next-hint">Show Next Hint (+1 Step) (${step}/3)</button>
+        <button class="btn small secondary" id="btn-toggle-scheme">Toggle Marking Scheme <span class="zh">(评分标准)</span></button>
+        <button class="btn small" id="btn-mark-done">Mark Completed (+10 pts)</button>
+      </div>
+      ${hintsHtml}${schemeHtml}
+    `;
+    document.getElementById("btn-next-hint").addEventListener("click", () => { if (step < 3) { labHintStep[item.id] = step + 1; addScore(1); renderLab(); } });
+    document.getElementById("btn-toggle-scheme").addEventListener("click", () => { labShowScheme[item.id] = !labShowScheme[item.id]; renderLab(); });
+    document.getElementById("btn-mark-done").addEventListener("click", () => {
+      if (!state.completedLabs.includes(item.id)) { state.completedLabs.push(item.id); addScore(10); saveState(); }
+      renderLab();
+    });
+  }
+
+  document.querySelectorAll("[data-labfilter]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-labfilter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    labFilter = btn.dataset.labfilter;
+    labPool = labFilter === "all" ? LAB_CASES.map(x => x.id) : LAB_CASES.filter(x => x.tier === labFilter).map(x => x.id);
+    labIdx = 0; renderLab();
+  }));
+  document.getElementById("lab-prev").addEventListener("click", () => { if (labIdx > 0) { labIdx--; renderLab(); } });
+  document.getElementById("lab-next").addEventListener("click", () => { if (labIdx < labPool.length - 1) { labIdx++; renderLab(); } });
+
+  // MISTAKES & STICKERS
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-list");
+    if (!state.mistakes.length) { el.innerHTML = `<p style="color:var(--muted);">No mistakes recorded yet. <span class="zh">目前没有错题。</span></p>`; return; }
+    el.innerHTML = state.mistakes.map(m => `
+      <div class="subq">
+        <strong>[${m.id}] ${m.prompt}</strong>
+        <div style="font-size:0.88rem;margin-top:4px;">Your answer: <span style="color:var(--danger);">${m.userAnswer}</span> | Model: <span style="color:var(--ok);">${m.modelAnswer}</span></div>
+        <button class="btn small secondary" style="margin-top:8px;" data-retry="${m.id}">Retry Question <span class="zh">(重做此题)</span></button>
+      </div>`).join("");
+    el.querySelectorAll("[data-retry]").forEach(btn => btn.addEventListener("click", () => {
+      const id = btn.dataset.retry;
+      if (id.startsWith("Q")) { quizPool = [Number(id.slice(1))]; quizIdx = 0; switchTab("quiz"); renderQuizQuestion(); }
+    }));
+  }
+
+  const STICKERS = [
+    { id: "bone", name: "Bone Detective", zh: "骨骼侦探", need: () => state.score >= 5, color: "#0f766e" },
+    { id: "joint", name: "Joint Specialist", zh: "关节专家", need: () => state.score >= 15, color: "#2563eb" },
+    { id: "pulse", name: "Heart & Pulse Pro", zh: "循环大师", need: () => Object.keys(state.answeredQuiz).length >= 5, color: "#dc2626" },
+    { id: "kbat", name: "KBAT Biologist", zh: "高思维生物学家", need: () => state.completedLabs.length >= 1, color: "#d97706" },
+    { id: "streak", name: "Streak Keeper", zh: "连胜小能手", need: () => state.streak >= 2, color: "#7c3aed" },
+    { id: "quiz20", name: "Quiz Explorer", zh: "测验先锋", need: () => Object.keys(state.answeredQuiz).length >= 20, color: "#0891b2" },
+    { id: "lab5", name: "System Analyst", zh: "系统分析师", need: () => state.completedLabs.length >= 5, color: "#15803d" },
+    { id: "champ", name: "Ch 2 Champion", zh: "第二单元冠军", need: () => state.score >= 60, color: "#b45309" }
+  ];
+
+  function renderStickers() {
+    const unlocked = STICKERS.filter(s => s.need()).length;
+    document.getElementById("sticker-summary").textContent = `Unlocked ${unlocked} / ${STICKERS.length} stickers.`;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(s => {
+      const ok = s.need();
+      return `<div class="sticker-card ${ok ? "unlocked" : "locked"}">
+        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="${s.color}"/><polygon points="28,11 33,22 45,23 36,31 39,43 28,37 17,43 20,31 11,23 23,22" fill="#fef08a"/></svg>
+        <div><strong>${s.name}</strong> <span class="zh">(${s.zh})</span></div>
+        <div style="font-size:0.8rem;color:var(--muted);">${ok ? "Unlocked ✓" : "Locked"}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderHeaderAndSettings() {
+    document.getElementById("streakVal").textContent = state.streak;
+    document.getElementById("scoreVal").textContent = state.score;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("dark", state.settings.dark);
+    document.body.classList.toggle("large-text", state.settings.large);
+    document.getElementById("opt-zh").checked = state.settings.zh;
+    document.getElementById("opt-dark").checked = state.settings.dark;
+    document.getElementById("opt-autosave").checked = state.settings.autosave;
+    document.getElementById("opt-large").checked = state.settings.large;
+    renderMistakes();
+    renderStickers();
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  document.getElementById("opt-zh").addEventListener("change", e => { state.settings.zh = e.target.checked; saveState(); });
+  document.getElementById("opt-dark").addEventListener("change", e => { state.settings.dark = e.target.checked; saveState(); });
+  document.getElementById("opt-autosave").addEventListener("change", e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById("opt-large").addEventListener("change", e => { state.settings.large = e.target.checked; saveState(); });
+
+  document.getElementById("btn-clear-mistakes").addEventListener("click", () => { state.mistakes = []; saveState(); });
+  document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+    state = structuredClone(defaultState);
+    saveState();
+    renderQuizQuestion();
+    renderLab();
+    document.getElementById("reset-modal").classList.remove("open");
+  });
+
+  renderHeaderAndSettings();
+  renderWidget1();
+  renderWidget2();
+  renderQuizFilters();
+  renderQuizQuestion();
+  renderLab();
+})();
+</script>
+</body>
+</html>

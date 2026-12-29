@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Standard 5 Math • Year-End UASA Mock Exam Hub (五年级数学年终 UASA 模拟考场)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fa;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #1d4ed8;
+    --primary-dark: #1e40af;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --border: #cbd5e1;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --primary-light: #1e3a8a;
+    --accent: #fbbf24;
+    --accent-light: #451a03;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --purple: #a78bfa;
+    --purple-light: #4c1d95;
+    --border: #475569;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  [data-size="large"] { --font-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+  .hide-zh .zh { display: none !important; }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb, #7c3aed);
+    color: #fff;
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand h1 { font-size: calc(1.1rem * var(--font-scale)); font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: calc(0.8rem * var(--font-scale)); opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.83rem * var(--font-scale));
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .stat-pill.timer { background: #f59e0b; color: #1e293b; }
+
+  nav.tabs {
+    max-width: 1120px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 120px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: calc(0.82rem * var(--font-scale));
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+
+  main { max-width: 1120px; margin: 18px auto; padding: 0 14px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: calc(1.16rem * var(--font-scale)); color: var(--primary); margin-bottom: 10px; }
+  .card h3 { font-size: calc(1rem * var(--font-scale)); margin: 12px 0 6px; color: var(--text); }
+  .note-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 11px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .note-box.tip { border-left-color: var(--success); background: var(--success-light); }
+  .note-box.warn { border-left-color: var(--accent); background: var(--accent-light); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; }
+
+  table.stat-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(0.85rem * var(--font-scale)); }
+  table.stat-table th, table.stat-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  table.stat-table th { background: var(--surface-alt); color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.accent { background: var(--accent); color: #1e293b; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.sm { padding: 6px 11px; font-size: calc(0.8rem * var(--font-scale)); }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: calc(0.73rem * var(--font-scale)); font-weight: 800; text-transform: uppercase;
+  }
+  .badge.std { background: var(--primary-light); color: var(--primary-dark); }
+  .badge.uasa { background: var(--accent-light); color: #92400e; }
+  .badge.kbat { background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .badge.std { color: #dbeafe; }
+  [data-theme="dark"] .badge.uasa { color: #fef3c7; }
+  [data-theme="dark"] .badge.kbat { color: #ede9fe; }
+
+  .widget-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .widget-header h4 { font-size: calc(0.98rem * var(--font-scale)); color: var(--primary); }
+  input[type="text"], input[type="number"], input[type="range"], select {
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(0.88rem * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .ch-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: calc(0.86rem * var(--font-scale));
+  }
+  .ch-card h4 { color: var(--primary); margin-bottom: 4px; font-size: calc(0.92rem * var(--font-scale)); }
+
+  .palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .pal-btn {
+    min-width: 40px; height: 34px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer;
+    font-size: calc(0.8rem * var(--font-scale));
+  }
+  .pal-btn.done { background: var(--success-light); border-color: var(--success); color: #065f46; }
+  .pal-btn.wrong { background: var(--danger-light); border-color: var(--danger); color: #991b1b; }
+
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .q-prompt { font-size: calc(0.98rem * var(--font-scale)); font-weight: 700; margin-bottom: 10px; }
+  .svg-wrap { background: var(--surface-alt); border-radius: 10px; padding: 10px; margin: 10px 0; text-align: center; overflow-x: auto; }
+  .fb-ok { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--success-light); color: #065f46; border: 1px solid var(--success); font-weight: 700; font-size: calc(0.86rem * var(--font-scale)); }
+  .fb-err { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); font-weight: 700; font-size: calc(0.86rem * var(--font-scale)); }
+  [data-theme="dark"] .fb-ok { color: #d1fae5; }
+  [data-theme="dark"] .fb-err { color: #fee2e2; }
+
+  .wp-subq { margin: 8px 0; padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; }
+  .hint-box {
+    margin-top: 8px; padding: 9px 12px; background: var(--accent-light);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: calc(0.86rem * var(--font-scale));
+  }
+  .scheme-box {
+    margin-top: 8px; padding: 10px 12px; background: var(--surface-alt);
+    border: 1.5px solid var(--purple); border-radius: 10px; font-size: calc(0.85rem * var(--font-scale));
+  }
+  .mark-tag { display: inline-block; background: var(--purple); color: #fff; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.72rem; margin-right: 4px; }
+
+  .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .sticker-card {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 14px;
+    padding: 16px; text-align: center; opacity: 0.5; filter: grayscale(100%);
+  }
+  .sticker-card.unlocked { opacity: 1; filter: none; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+  .sticker-card h4 { margin: 8px 0 4px; }
+  .sticker-card p { font-size: calc(0.78rem * var(--font-scale)); color: var(--text-muted); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .toggle { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 999px; transition: 0.25s; }
+  .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+  .toggle input:checked + .slider { background: var(--primary); }
+  .toggle input:checked + .slider:before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Standard 5 Mathematics • Year-End UASA Mock Exam Hub <span class="zh">(五年级数学 • 年终 UASA 模拟考场)</span></h1>
+      <p>KSSR Semakan (Chapters 1–8) • 50-Mark Timed UASA & KBAT Simulator <span class="zh">(双语模拟测评)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill timer" id="hdr-timer-pill">⏱ <span id="hdr-timer">75:00</span></div>
+      <div class="stat-pill">🔥 <span id="hdr-streak">1</span> <span class="zh">连胜天</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">积分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="guide">📖 Exam Guide <span class="zh">(考纲与公式表)</span></button>
+  <button type="button" class="tab-btn" data-tab="p1">📝 Mock Paper 1 <span class="zh">(试卷一 • 50分)</span></button>
+  <button type="button" class="tab-btn" data-tab="p2">🔥 Mock Paper 2 <span class="zh">(试卷二 • 50分)</span></button>
+  <button type="button" class="tab-btn" data-tab="diag">📊 Mistakes & JSU <span class="zh">(错题与诊断)</span></button>
+  <button type="button" class="tab-btn" data-tab="stickers">🏆 Stickers <span class="zh">(贴纸)</span></button>
+  <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">(设置)</span></button>
+</nav>
+
+<main>
+  <!-- TAB 1: EXAM GUIDE & FORMULA SHEET -->
+  <section id="tab-guide" class="tab-panel active">
+    <div class="card">
+      <h2>Official UASA Mathematics Format & Grading Scale <span class="zh">(UASA 数学试卷结构与等级)</span></h2>
+      <ul class="clean">
+        <li><strong>Duration <span class="zh">(作答时间)</span>:</strong> 1 hour 15 minutes (75 minutes).</li>
+        <li><strong>100% Subjective <span class="zh">(无选择题)</span>:</strong> Section A <span class="zh">(甲组)</span> = 13 short questions (26 marks) + Section B <span class="zh">(乙组)</span> = 2 structured word problems × 12 marks (24 marks) = <strong>50 Marks Total</strong>.</li>
+        <li><strong>Grading Scale:</strong> Score ÷ 50 × 100% → <strong>A</strong> (82–100%), <strong>B</strong> (66–81%), <strong>C</strong> (50–65%), <strong>D</strong> (35–49%), <strong>E</strong> (20–34%), <strong>F</strong> (0–19%).</li>
+        <li><strong>JSU Difficulty Ratio:</strong> <strong>5 Easy : 3 Medium : 2 Hard</strong> across Chapters 1–8 (≥50% KBAT reasoning).</li>
+      </ul>
+
+      <!-- WIDGET 1: UASA Grade & JSU Target Simulator -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>🎯 Interactive Widget 1: UASA Grade & JSU Target Simulator <span class="zh">(成绩等级与目标计算器)</span></h4>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label><strong>Section A Score (0–26):</strong> <span id="sim-a-val">20</span>/26<br>
+              <input type="range" id="sim-a" min="0" max="26" value="20" style="width:100%;">
+            </label><br><br>
+            <label><strong>Section B Score (0–24):</strong> <span id="sim-b-val">18</span>/24<br>
+              <input type="range" id="sim-b" min="0" max="24" value="18" style="width:100%;">
+            </label>
+          </div>
+          <div class="note-box" id="sim-result" style="margin:0;"></div>
+        </div>
+      </div>
+
+      <!-- WIDGET 2: Rapid Cross-Chapter Formula Flash-Check -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>⚡ Interactive Widget 2: Rapid Formula Flash-Check <span class="zh">(八单元核心转换速查器)</span></h4>
+          <select id="flash-cat">
+            <option value="time">Time Conversions (时间换算)</option>
+            <option value="length">Length Conversions (长度换算)</option>
+            <option value="mass">Mass & Volume (质量与体积)</option>
+            <option value="fdp">FDP &gt;100% (分数/小数/百分比)</option>
+            <option value="geo">Polygons & Volume (空间与多边形)</option>
+            <option value="stat">Statistics (统计四宝)</option>
+          </select>
+        </div>
+        <div id="flash-output" class="note-box tip" style="margin:0;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>8-Chapter Master Formula & Trap Checklist <span class="zh">(八大单元核心公式与易错点)</span></h2>
+      <div class="grid-2">
+        <div class="ch-card"><h4>Ch 1: Whole Numbers <span class="zh">(整数与运算)</span></h4>Place/Digit value; Prime numbers within 100 (<strong>1 is NOT prime!</strong>); Rounding up to 100,000; BODMAS & unknowns.</div>
+        <div class="ch-card"><h4>Ch 2: Fractions, Decimals, % <span class="zh">(分数、小数与百分比)</span></h4>Cross-cancellation; Decimal rounding (3 d.p.) & ×/÷ 10, 100, 1000; Percentages &gt;100% (e.g., 1¾ = 175%).</div>
+        <div class="ch-card"><h4>Ch 3: Money <span class="zh">(钱币)</span></h4>Up to RM1,000,000; Simple Interest <span class="zh">(单利)</span> vs. Compound Interest <span class="zh">(复利)</span>; Cash vs. Installment cost.</div>
+        <div class="ch-card"><h4>Ch 4: Time <span class="zh">(时间与时刻)</span></h4>Leap year = 366 days (Feb 29); 1 decade = 10 yr; 1 century = 100 yr; Regrouping in hours/min & days/hr.</div>
+        <div class="ch-card"><h4>Ch 5: Measurement <span class="zh">(度量衡)</span></h4>1 km = 1,000 m; 1 m = 100 cm; 1 cm = 10 mm; 1 kg = 1,000 g; 1 ℓ = 1,000 mℓ.</div>
+        <div class="ch-card"><h4>Ch 6: Space <span class="zh">(空间)</span></h4>Regular polygons (3–8 sides, interior angles, symmetry); Composite Perimeter & Area; Cuboid Volume = L × W × H.</div>
+        <div class="ch-card"><h4>Ch 7: Coordinates & Ratio <span class="zh">(坐标、比与比例)</span></h4>First quadrant (x, y); Distance = x₂−x₁ or y₂−y₁; Simplest Ratio a:b (<strong>no units!</strong>); Unitary method.</div>
+        <div class="ch-card"><h4>Ch 8: Data Handling <span class="zh">(数据处理)</span></h4>Pie chart = 100% = 1 whole; Mode (most frequent); Median (<strong>sort first!</strong>); Mean = Sum ÷ n; Range = Max − Min.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOCK PAPER 1 -->
+  <section id="tab-p1" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <h2 style="margin:0;">Mock Paper 1 — Standard UASA <span class="zh">(模拟试卷一 • 50分)</span></h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn accent sm" id="p1-start">▶ Start 75m Timer</button>
+          <button type="button" class="btn secondary sm" id="p1-pause">⏸ Pause</button>
+          <button type="button" class="btn success sm" id="p1-submit">✅ Submit Paper 1</button>
+        </div>
+      </div>
+      <div class="palette" id="p1-palette"></div>
+      <div id="p1-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MOCK PAPER 2 -->
+  <section id="tab-p2" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <h2 style="margin:0;">Mock Paper 2 — KBAT Focus <span class="zh">(模拟试卷二 • 50分)</span></h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn accent sm" id="p2-start">▶ Start 75m Timer</button>
+          <button type="button" class="btn secondary sm" id="p2-pause">⏸ Pause</button>
+          <button type="button" class="btn success sm" id="p2-submit">✅ Submit Paper 2</button>
+        </div>
+      </div>
+      <div class="palette" id="p2-palette"></div>
+      <div id="p2-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES & JSU DIAGNOSTIC -->
+  <section id="tab-diag" class="tab-panel">
+    <div class="card">
+      <h2>Exam Report Card & JSU Chapter Diagnostic <span class="zh">(成绩单与八单元诊断)</span></h2>
+      <div id="report-summary" class="note-box">Submit Paper 1 or Paper 2 to view your score (/50), percentage, UASA grade, and chapter breakdown.</div>
+      <div class="svg-wrap"><svg id="jsu-chart" viewBox="0 0 600 220" width="100%" style="max-width:600px;"></svg></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button type="button" class="btn danger sm" id="btn-clear-mistakes">🗑 Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks & UASA Achievement Stickers <span class="zh">(连胜与贴纸徽章)</span></h2>
+      <div class="sticker-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row"><div><strong>Show Chinese <span class="zh">[中文]</span></strong></div><label class="toggle"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label></div>
+      <div class="setting-row"><div><strong>Dark Mode <span class="zh">(深色模式)</span></strong></div><label class="toggle"><input type="checkbox" id="set-dark"><span class="slider"></span></label></div>
+      <div class="setting-row"><div><strong>Timed Exam Mode (75 Min)</strong></div><label class="toggle"><input type="checkbox" id="set-timed" checked><span class="slider"></span></label></div>
+      <div class="setting-row"><div><strong>Auto-save Wrong Answers</strong></div><label class="toggle"><input type="checkbox" id="set-autosave" checked><span class="slider"></span></label></div>
+      <div class="setting-row"><div><strong>Text Size <span class="zh">(字体大小)</span></strong></div><select id="set-size"><option value="normal">Normal</option><option value="large">Large</option></select></div>
+      <div class="setting-row" style="border-bottom:none;"><div><strong style="color:var(--danger);">Reset All Progress <span class="zh">(重置进度)</span></strong></div><button type="button" class="btn danger sm" id="btn-reset-open">Reset</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(确定重置？)</span></h3>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary sm" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="btn danger sm" id="btn-reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 's5_math_uasa_hub_v1';
+  const defaultState = {
+    score: 0, streak: 1, results: {}, mistakes: [], chStats: {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0},
+    lastReport: null,
+    settings: { zh: true, dark: false, timed: true, autosave: true, size: 'normal' }
+  };
+  let memoryFallback = null;
+  function loadState() {
+    try {
+      let raw = memoryFallback;
+      try { raw = localStorage.getItem(STORAGE_KEY) || raw; } catch {}
+      const s = raw ? JSON.parse(raw) : null;
+      return s ? { ...defaultState, ...s, settings: { ...defaultState.settings, ...(s.settings || {}) } } : JSON.parse(JSON.stringify(defaultState));
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  let state = loadState();
+
+  // Badges
+  const badges = [
+    { id:'b1', name:'UASA Grade A Scholar', zh:'优等生', desc:'Score 41+/50 on a mock paper', color:'#1d4ed8', icon:'🎓', check:s=>s.lastReport && s.lastReport.score>=41 },
+    { id:'b2', name:'Section A Speedster', zh:'甲组神算手', desc:'Earn 100+ points', color:'#f59e0b', icon:'⚡', check:s=>s.score>=100 },
+    { id:'b3', name:'KBAT Mastermind', zh:'高思维大师', desc:'Earn 200+ points', color:'#7c3aed', icon:'🧠', check:s=>s.score>=200 },
+    { id:'b4', name:'All-Rounder', zh:'八单元全能王', desc:'Score marks in 6+ chapters', color:'#059669', icon:'🌟', check:s=>Object.values(s.chStats||{}).filter(v=>v>0).length>=6 },
+    { id:'b5', name:'Paper 1 Finisher', zh:'试卷一完成', desc:'Submit Mock Paper 1', color:'#0284c7', icon:'📝', check:s=>s.lastReport && s.lastReport.paper==='Paper 1' },
+    { id:'b6', name:'Paper 2 Challenger', zh:'试卷二挑战者', desc:'Submit Mock Paper 2', color:'#ea580c', icon:'🔥', check:s=>s.lastReport && s.lastReport.paper==='Paper 2' },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach 3-day streak', color:'#ec4899', icon:'📅', check:s=>s.streak>=3 },
+    { id:'b8', name:'Data Legend', zh:'满分传奇', desc:'Score 50/50', color:'#dc2626', icon:'👑', check:s=>s.lastReport && s.lastReport.score===50 }
+  ];
+  function renderStickers() {
+    document.getElementById('stickers-grid').innerHTML = badges.map(b => {
+      const ok = b.check(state);
+      return `<div class="sticker-card ${ok?'unlocked':''}"><svg viewBox="0 0 80 80" width="60" height="60"><circle cx="40" cy="40" r="34" fill="${b.color}" opacity="0.2"/><circle cx="40" cy="40" r="25" fill="${b.color}"/><text x="40" y="48" text-anchor="middle" font-size="22">${b.icon}</text></svg><h4>${b.name} <span class="zh">(${b.zh})</span></h4><p>${b.desc}</p><div style="margin-top:5px;font-weight:800;font-size:0.74rem;color:${ok?'var(--success)':'var(--text-muted)'};">${ok?'UNLOCKED':'LOCKED'}</div></div>`;
+    }).join('');
+  }
+  function saveState() {
+    const ser = JSON.stringify(state);
+    memoryFallback = ser;
+    try { localStorage.setItem(STORAGE_KEY, ser); } catch {}
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-score').textContent = state.score;
+    renderStickers();
+  }
+  function applySettings() {
+    document.body.classList.toggle('hide-zh', !state.settings.zh);
+    document.documentElement.setAttribute('data-theme', state.settings.dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-size', state.settings.size);
+    document.getElementById('set-zh').checked = state.settings.zh;
+    document.getElementById('set-dark').checked = state.settings.dark;
+    document.getElementById('set-timed').checked = state.settings.timed;
+    document.getElementById('set-autosave').checked = state.settings.autosave;
+    document.getElementById('set-size').value = state.settings.size;
+    document.getElementById('hdr-timer-pill').style.display = state.settings.timed ? 'flex' : 'none';
+  }
+  applySettings(); saveState();
+
+  function switchTab(t) {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+t));
+    if (t==='diag') { renderReport(); renderMistakes(); }
+    if (t==='stickers') renderStickers();
+  }
+  document.querySelector('nav.tabs').addEventListener('click',e=>{ const b=e.target.closest('.tab-btn'); if(b) switchTab(b.dataset.tab); });
+
+  document.getElementById('set-zh').addEventListener('change',e=>{ state.settings.zh=e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-dark').addEventListener('change',e=>{ state.settings.dark=e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-timed').addEventListener('change',e=>{ state.settings.timed=e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-autosave').addEventListener('change',e=>{ state.settings.autosave=e.target.checked; saveState(); });
+  document.getElementById('set-size').addEventListener('change',e=>{ state.settings.size=e.target.value; applySettings(); saveState(); });
+  document.getElementById('btn-reset-open').addEventListener('click',()=>document.getElementById('reset-modal').classList.add('open'));
+  document.getElementById('btn-reset-cancel').addEventListener('click',()=>document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('btn-reset-confirm').addEventListener('click',()=>{ state=JSON.parse(JSON.stringify(defaultState)); saveState(); applySettings(); renderPaper('p1'); renderPaper('p2'); renderReport(); renderMistakes(); document.getElementById('reset-modal').classList.remove('open'); });
+
+  // Timer (75 min)
+  let secsLeft = 75 * 60, timerId = null;
+  function fmtTimer(s){ const m=Math.floor(s/60), r=s%60; return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`; }
+  function startTimer(){ if(!state.settings.timed||timerId) return; timerId=setInterval(()=>{ if(secsLeft>0){ secsLeft--; document.getElementById('hdr-timer').textContent=fmtTimer(secsLeft); } else { clearInterval(timerId); timerId=null; } },1000); }
+  function pauseTimer(){ clearInterval(timerId); timerId=null; }
+  document.getElementById('p1-start').addEventListener('click',startTimer);
+  document.getElementById('p2-start').addEventListener('click',startTimer);
+  document.getElementById('p1-pause').addEventListener('click',pauseTimer);
+  document.getElementById('p2-pause').addEventListener('click',pauseTimer);
+
+  // Widget 1: Grade Simulator
+  function getGrade(pct){ if(pct>=82) return 'A'; if(pct>=66) return 'B'; if(pct>=50) return 'C'; if(pct>=35) return 'D'; if(pct>=20) return 'E'; return 'F'; }
+  function updateSim(){
+    const a=+document.getElementById('sim-a').value, b=+document.getElementById('sim-b').value;
+    document.getElementById('sim-a-val').textContent=a; document.getElementById('sim-b-val').textContent=b;
+    const tot=a+b, pct=tot*2, g=getGrade(pct);
+    document.getElementById('sim-result').innerHTML=`<strong>Total: ${tot} / 50 (${pct}%)</strong><br>UASA Grade: <span class="badge kbat" style="font-size:0.95rem;">Grade ${g}</span><br><small>Target for A (82%): 41/50 marks.</small>`;
+  }
+  document.getElementById('sim-a').addEventListener('input',updateSim);
+  document.getElementById('sim-b').addEventListener('input',updateSim);
+  updateSim();
+
+  // Widget 2: Formula Flash-Check
+  const flashData = {
+    time:'<strong>Time:</strong> 1 min = 60 s • 1 hr = 60 min • 1 day = 24 hr • 1 decade = 10 yr • 1 century = 100 yr • Leap year = 366 days.',
+    length:'<strong>Length:</strong> 1 km = 1,000 m • 1 m = 100 cm • 1 cm = 10 mm.',
+    mass:'<strong>Mass & Volume:</strong> 1 kg = 1,000 g • 1 ℓ = 1,000 mℓ.',
+    fdp:'<strong>FDP &gt;100%:</strong> 1 whole = 100% • 1⅗ = 160% • 3¼ = 325% • 1.25 = 125%.',
+    geo:'<strong>Polygons & Space:</strong> Pentagon (5), Hexagon (6), Heptagon (7), Octagon (8) • Cuboid V = L × W × H.',
+    stat:'<strong>Statistics:</strong> Pie = 100% • Mode = most frequent • Median = middle (sort first!) • Mean = Sum ÷ n • Range = Max − Min.'
+  };
+  function updateFlash(){ document.getElementById('flash-output').innerHTML = flashData[document.getElementById('flash-cat').value]; }
+  document.getElementById('flash-cat').addEventListener('change',updateFlash);
+  updateFlash();
+
+  // Papers Data (13 Sec A = 26m + 2 Sec B = 24m = 50m each)
+  const makeSecA = (prefix, isP2) => [
+    { id:prefix+'q1', num:1, ch:1, marks:2, prompt:`${isP2?'Round 845 672 to the nearest ten thousand.':'State the digit value of 7 in 374 520.'}`, ans:isP2?'850000':'70000', alt:isP2?['850 000','850,000']:['70 000','70,000'], hint:'Check place value carefully.', scheme:'<span class="mark-tag">N2</span>' },
+    { id:prefix+'q2', num:2, ch:1, marks:2, prompt:`${isP2?'Find p: 18 450 − p = 9 720.':'Which is prime: 21, 29, 39?'}`, ans:isP2?'8730':'29', alt:isP2?['8 730','8,730']:[], hint:'Inverse operation / factor check.', scheme:'<span class="mark-tag">K1</span><span class="mark-tag">N1</span>' },
+    { id:prefix+'q3', num:3, ch:2, marks:2, prompt:`${isP2?'Convert 3 1/4 to a percentage.':'Convert 1 3/5 to a percentage.'}`, ans:isP2?'325':'160', alt:isP2?['325%']:['160%'], hint:'Multiply by 100%.', scheme:'<span class="mark-tag">K1</span><span class="mark-tag">N1</span>' },
+    { id:prefix+'q4', num:4, ch:2, marks:2, prompt:`${isP2?'Round 4.685 to 2 decimal places.':'Calculate: 28.6 + 2.9 − 4.8'}`, ans:isP2?'4.69':'26.7', alt:[], hint:'Look at thousandths digit / left-to-right.', scheme:'<span class="mark-tag">K1</span><span class="mark-tag">N1</span>' },
+    { id:prefix+'q5', num:5, ch:3, marks:2, prompt:`${isP2?'RM20 000 at 5% simple interest for 1 year. Interest (RM)?':'RM10 000 at 4% simple interest for 1 year. Interest (RM)?'}`, ans:isP2?'1000':'400', alt:isP2?['RM1000','1 000']:['RM400'], hint:'P × R × T.', scheme:'<span class="mark-tag">K1</span><span class="mark-tag">N1</span>' },
+    { id:prefix+'q6', num:6, ch:3, marks:2, prompt:`${isP2?'Cash RM1 850 vs 12 × RM170 installment. Difference (RM)?':'RM450 000 + RM235 000 = RM?'}`, ans:isP2?'190':'685000', alt:isP2?['RM190']:['685 000','RM685000'], hint:'Compare total installment to cash.', scheme:'<span class="mark-tag">K1</span><span class="mark-tag">N1</span>' },
+    { id:prefix+'q7', num:7, ch:4, marks:2, prompt:`${isP2?'Convert 2.5 decades to years.':'Convert 1.25 centuries to years.'}`, ans:isP2?'25':'125', alt:[], hint:'1 decade=10 yr; 1 century=100 yr.', scheme:'<span class="mark-tag">N2</span>' },
+    { id:prefix+'q8', num:8, ch:4, marks:2, prompt:`${isP2?'Duration from 08:30 to 11:15 in minutes.':'How many days in a leap year?'}`, ans:isP2?'165':'366', alt:[], hint:'2 hr 45 min = 165 min.', scheme:'<span class="mark-tag">N2</span>' },
+    { id:prefix+'q9', num:9, ch:5, marks:2, prompt:`${isP2?'Convert 3 3/4 ℓ to mℓ.':'Convert 2.65 km to m.'}`, ans:isP2?'3750':'2650', alt:isP2?['3 750']:['2 650'], hint:'× 1 000.', scheme:'<span class="mark-tag">N2</span>' },
+    { id:prefix+'q10', num:10, ch:5, marks:2, prompt:`${isP2?'100 boxes weigh 75.5 kg. Mass per box in g?':'4.2 kg − 1 750 g = ? g'}`, ans:isP2?'755':'2450', alt:isP2?[]:['2 450'], hint:'Convert kg to g first.', scheme:'<span class="mark-tag">K1</span><span class="mark-tag">N1</span>' },
+    { id:prefix+'q11', num:11, ch:6, marks:2, prompt:`${isP2?'Volume of cuboid 8 cm × 5 cm × 4 cm (cm³).':'How many sides does a regular octagon have?'}`, ans:isP2?'160':'8', alt:[], hint:'L × W × H / octagon = 8.', scheme:'<span class="mark-tag">N2</span>' },
+    { id:prefix+'q12', num:12, ch:7, marks:2, prompt:`${isP2?'Ratio 5:7, total 168. Smaller share?':'Distance from (2,3) to (7,3) in units.'}`, ans:isP2?'70':'5', alt:[], hint:'168 ÷ 12 × 5 = 70.', scheme:'<span class="mark-tag">K1</span><span class="mark-tag">N1</span>' },
+    { id:prefix+'q13', num:13, ch:8, marks:2, prompt:`${isP2?'Mean of 115, 116, 117.':'Median of 2, 6, 7, 11, 18.'}`, ans:isP2?'116':'7', alt:[], hint:'Sum ÷ 3 / middle sorted.', scheme:'<span class="mark-tag">N2</span>' }
+  ];
+
+  const papers = {
+    p1: {
+      title: 'Paper 1',
+      secA: makeSecA('p1', false),
+      secB: [
+        { id:'p1q14', num:14, ch:8, marks:12, title:'Q14: SJKC Charity Carnival & Pie Chart (12m)', stem:'200 pupils attended: 35% visited Book Fair, 25% Games, 20% Food, rest Art. Tickets are RM5 each.', sub:['(a) Find % for Art. (2m)','(b) Find number of pupils at Book Fair. (3m)','(c) Total ticket sales in RM. (3m)','(d) Difference between Book Fair and Art pupils. (4m)'], ans:'20', alt:['20%'], hints:['Step 1: 100% − (35+25+20)% = 20%.','Step 2: 35% × 200 = 70 pupils.','Step 3: 200 × RM5 = RM1 000; 70 − 40 = 30.'], scheme:'(a) <span class="mark-tag">N2</span> 20% • (b) <span class="mark-tag">K1</span><span class="mark-tag">N2</span> 70 • (c) <span class="mark-tag">N3</span> RM1 000 • (d) <span class="mark-tag">N4</span> 30' },
+        { id:'p1q15', num:15, ch:6, marks:12, title:'Q15: Penang–KL Road Trip & Homestay (12m)', stem:'Depart 08:00, arrive 12:30. Distance 360 km. Homestay living room is 8 m × 5 m.', sub:['(a) Journey duration in hours. (3m)','(b) Average speed (km/h). (3m)','(c) Floor area in m². (3m)','(d) If fuel is 1 ℓ per 12 km, litres used. (3m)'], ans:'4.5', alt:['4.5 h','4.5 hours'], hints:['Step 1: 12:30 − 08:00 = 4.5 h.','Step 2: 360 ÷ 4.5 = 80 km/h.','Step 3: Area = 40 m²; Fuel = 30 ℓ.'], scheme:'(a) <span class="mark-tag">N3</span> 4.5 h • (b) <span class="mark-tag">N3</span> 80 • (c) <span class="mark-tag">N3</span> 40 m² • (d) <span class="mark-tag">N3</span> 30 ℓ' }
+      ]
+    },
+    p2: {
+      title: 'Paper 2',
+      secA: makeSecA('p2', true),
+      secB: [
+        { id:'p2q14', num:14, ch:7, marks:12, title:'Q14 (KBAT): Sports Day Hydration & Stats (12m)', stem:'Red:Blue drink ratio is 3:5, total 24 ℓ. Team jump scores (cm): 110, 120, 120, 130, 150.', sub:['(a) Volume of Blue drink (ℓ). (3m)','(b) Mode of scores. (2m)','(c) Range of scores. (3m)','(d) Mean of scores. (4m)'], ans:'15', alt:['15 ℓ','15l'], hints:['Step 1: 24 ÷ 8 × 5 = 15 ℓ.','Step 2: Mode = 120; Range = 150 − 110 = 40.','Step 3: Sum = 630 ÷ 5 = 126.'], scheme:'(a) <span class="mark-tag">N3</span> 15 ℓ • (b) <span class="mark-tag">N2</span> 120 • (c) <span class="mark-tag">N3</span> 40 • (d) <span class="mark-tag">N4</span> 126' },
+        { id:'p2q15', num:15, ch:3, marks:12, title:'Q15 (KBAT): Bakery Packaging & Savings (12m)', stem:'Cake box is 20 cm × 10 cm × 10 cm. RM10 000 saved at 5% simple interest for 2 years.', sub:['(a) Volume of 1 cake box (cm³). (3m)','(b) Volume of 5 boxes (cm³). (3m)','(c) 2-year simple interest (RM). (3m)','(d) Total savings after 2 years (RM). (3m)'], ans:'2000', alt:['2 000','2000 cm3'], hints:['Step 1: 20 × 10 × 10 = 2 000 cm³.','Step 2: 5 × 2 000 = 10 000 cm³.','Step 3: Interest = 10 000 × 0.05 × 2 = RM1 000.'], scheme:'(a) <span class="mark-tag">N3</span> 2 000 • (b) <span class="mark-tag">N3</span> 10 000 • (c) <span class="mark-tag">N3</span> RM1 000 • (d) <span class="mark-tag">N3</span> RM11 000' }
+      ]
+    }
+  };
+
+  function renderPaper(pk) {
+    const p = papers[pk];
+    const pal = document.getElementById(pk + '-palette');
+    const c = document.getElementById(pk + '-container');
+    const allQ = [...p.secA, ...p.secB];
+    pal.innerHTML = allQ.map(q=>`<button type="button" class="pal-btn" data-jump="${q.id}">Q${q.num}</button>`).join('');
+    pal.querySelectorAll('.pal-btn').forEach(b=>b.addEventListener('click',()=>{ const el=document.getElementById('card-'+b.dataset.jump); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }));
+
+    c.innerHTML = '';
+    p.secA.forEach(q => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.id = 'card-' + q.id;
+      card.innerHTML = `<div class="q-meta"><span class="badge std">Sec A • Q${q.num} • Ch ${q.ch} (${q.marks}m)</span></div><div class="q-prompt">${q.prompt}</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" class="ans-in" placeholder="Answer"><button type="button" class="btn sm chk-btn">Check</button><button type="button" class="btn accent sm hnt-btn">Hint</button><button type="button" class="btn purple sm sch-btn">Scheme</button></div><div class="fb-slot"></div><div class="hint-box" style="display:none;">${q.hint}</div><div class="scheme-box" style="display:none;">${q.scheme}</div>`;
+      const fb = card.querySelector('.fb-slot');
+      card.querySelector('.hnt-btn').addEventListener('click',()=>{ const el=card.querySelector('.hint-box'); el.style.display=el.style.display==='none'?'block':'none'; });
+      card.querySelector('.sch-btn').addEventListener('click',()=>{ const el=card.querySelector('.scheme-box'); el.style.display=el.style.display==='none'?'block':'none'; });
+      card.querySelector('.chk-btn').addEventListener('click',()=>{
+        const raw = card.querySelector('.ans-in').value.trim().toLowerCase();
+        const ok = raw === q.ans.toLowerCase() || (q.alt||[]).some(a=>raw===a.toLowerCase());
+        state.results[q.id] = ok ? q.marks : 0;
+        if (ok) { fb.innerHTML = `<div class="fb-ok">✅ Correct (+${q.marks}m)</div>`; state.chStats[q.ch]=(state.chStats[q.ch]||0)+q.marks; state.score+=q.marks; }
+        else { fb.innerHTML = `<div class="fb-err">❌ Answer: ${q.ans}</div>`; if(state.settings.autosave && !state.mistakes.some(m=>m.id===q.id)) state.mistakes.unshift({id:q.id,prompt:q.prompt,wrong:raw||'(blank)',correct:q.ans}); }
+        saveState();
+      });
+      c.appendChild(card);
+    });
+
+    p.secB.forEach(q => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.id = 'card-' + q.id;
+      let hi = 0;
+      card.innerHTML = `<div class="q-meta"><span class="badge kbat">Sec B • Q${q.num} • ${q.marks} marks</span></div><div class="q-prompt">${q.title}</div><p>${q.stem}</p><div class="wp-subq">${q.sub.map(s=>`<div><strong>${s}</strong></div>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><input type="text" class="ans-in" placeholder="Part (a) answer"><button type="button" class="btn sm chk-btn">Check (a)</button><button type="button" class="btn accent sm hnt-btn">💡 Next Hint (+1 Step)</button><button type="button" class="btn purple sm sch-btn">Marking Scheme</button></div><div class="fb-slot"></div><div class="hints-area"></div><div class="scheme-box" style="display:none;">${q.scheme}</div>`;
+      const fb = card.querySelector('.fb-slot'), hBtn = card.querySelector('.hnt-btn'), hArea = card.querySelector('.hints-area');
+      hBtn.addEventListener('click',()=>{ if(hi<q.hints.length){ const d=document.createElement('div'); d.className='hint-box'; d.textContent=q.hints[hi++]; hArea.appendChild(d); if(hi===q.hints.length) hBtn.disabled=true; } });
+      card.querySelector('.sch-btn').addEventListener('click',()=>{ const el=card.querySelector('.scheme-box'); el.style.display=el.style.display==='none'?'block':'none'; });
+      card.querySelector('.chk-btn').addEventListener('click',()=>{
+        const raw = card.querySelector('.ans-in').value.trim().toLowerCase();
+        const ok = raw === q.ans.toLowerCase() || (q.alt||[]).some(a=>raw===a.toLowerCase());
+        state.results[q.id] = ok ? q.marks : 0;
+        if (ok) { fb.innerHTML = `<div class="fb-ok">✅ Well done! Full credit recorded (+${q.marks}m)</div>`; state.chStats[q.ch]=(state.chStats[q.ch]||0)+q.marks; state.score+=q.marks; }
+        else { fb.innerHTML = `<div class="fb-err">❌ Part (a) model answer: ${q.ans}</div>`; }
+        saveState();
+      });
+      c.appendChild(card);
+    });
+  }
+  renderPaper('p1'); renderPaper('p2');
+
+  function submitPaper(pk) {
+    pauseTimer();
+    const p = papers[pk];
+    const allQ = [...p.secA, ...p.secB];
+    const tot = allQ.reduce((sum,q)=>sum+(state.results[q.id]||0),0);
+    const pct = tot * 2;
+    state.lastReport = { paper: p.title, score: tot, pct, grade: getGrade(pct), timeUsed: fmtTimer(75*60-secsLeft) };
+    saveState();
+    switchTab('diag');
+  }
+  document.getElementById('p1-submit').addEventListener('click',()=>submitPaper('p1'));
+  document.getElementById('p2-submit').addEventListener('click',()=>submitPaper('p2'));
+
+  function renderReport() {
+    const box = document.getElementById('report-summary');
+    if (state.lastReport) {
+      const r = state.lastReport;
+      box.innerHTML = `<strong>${r.paper} Result:</strong> ${r.score} / 50 (${r.pct}%) • <span class="badge kbat">Grade ${r.grade}</span> • Time: ${r.timeUsed}`;
+    }
+    const svg = document.getElementById('jsu-chart');
+    let out = '';
+    for (let ch=1; ch<=8; ch++) {
+      const val = state.chStats[ch] || 0;
+      const h = Math.min(140, val * 8);
+      const x = 40 + (ch-1)*68;
+      out += `<rect x="${x}" y="${175-h}" width="42" height="${h}" rx="5" fill="#2563eb"/><text x="${x+21}" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Ch ${ch}</text><text x="${x+21}" y="${168-h}" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${val}</text>`;
+    }
+    svg.innerHTML = out;
+  }
+  function renderMistakes() {
+    const c = document.getElementById('mistakes-container');
+    if (!state.mistakes.length) { c.innerHTML = `<div class="note-box tip">No mistakes recorded yet! <span class="zh">(目前没有错题记录！)</span></div>`; return; }
+    c.innerHTML = state.mistakes.map(m=>`<div class="q-card"><div class="q-prompt">${m.prompt}</div><p>Wrong: <strong style="color:var(--danger);">${m.wrong}</strong> | Correct: <strong style="color:var(--success);">${m.correct}</strong></p></div>`).join('');
+  }
+  document.getElementById('btn-clear-mistakes').addEventListener('click',()=>{ state.mistakes=[]; saveState(); renderMistakes(); });
+  renderReport(); renderStickers();
+});
+</script>
+</body>
+</html>

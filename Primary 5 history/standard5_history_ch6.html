@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第六单元：国家独立的历史 (Sejarah Tahun 5)</title>
+  <style>
+    :root {
+      --bg: #f6f4ec;
+      --surface: #ffffff;
+      --surface-2: #fbf6e9;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --gold: #d4a017;
+      --gold-soft: #fef3c7;
+      --crimson: #b91c1c;
+      --crimson-soft: #fee2e2;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #dcd5c2;
+      --shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0f1422;
+      --surface: #182034;
+      --surface-2: #222d47;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #60a5fa;
+      --primary-dark: #1e3a8a;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --crimson: #f87171;
+      --crimson-soft: rgba(248, 113, 113, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #2e3b5c;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term { color: var(--teal); font-weight: 600; font-style: italic; }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--crimson) 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.15rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; gap: 10px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: var(--primary-dark); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--primary-dark);
+      font-size: calc(1.2rem * var(--font-scale));
+      font-weight: 800;
+    }
+    body.dark .section-title { color: var(--primary); }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+
+    .leader-card {
+      background: var(--surface-2);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+      cursor: pointer;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .leader-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .leader-card.flipped { background: var(--teal-soft); border-color: var(--teal); }
+
+    .comic-panel {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .game-item {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-right: 6px; }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #92400e; }
+    body.dark .badge-diff { color: #fcd34d; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .chip-pool, .chip-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      margin: 8px 0;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--indigo);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 6: History of Independence (五年级历史 • 第六单元：国家独立的历史)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Story &amp; Revision App (独立故事记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">6.1 独立功臣英雄榜 (Merdeka Heroes Hall of Fame — 点击翻卡)</h2>
+        <div class="hook-box">
+          三大政党与功臣口诀：“巫统东姑阿都拉曼，马华陈祯禄李孝式，国大善班丹齐携手；三大民族组成联盟 (<span class="bm-term">Parti Perikatan</span>)，和平谈判争独立！”
+        </div>
+        <div class="grid-3" id="leadersGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">6.2 时空连环画：通往1957年独立的五大里程碑</h2>
+        <svg viewBox="0 0 760 112" width="100%" style="margin-bottom:12px;" aria-label="默迪卡火炬时间轴">
+          <rect width="760" height="112" rx="12" fill="#eff6ff"/>
+          <line x1="65" y1="58" x2="695" y2="58" stroke="#1d4ed8" stroke-width="5"/>
+          <circle cx="95" cy="58" r="11" fill="#b91c1c"/><text x="95" y="90" text-anchor="middle" font-size="11" font-weight="bold">1946 反对</text>
+          <circle cx="220" cy="58" r="11" fill="#0f766e"/><text x="220" y="90" text-anchor="middle" font-size="11" font-weight="bold">1948–60 紧急</text>
+          <circle cx="350" cy="58" r="11" fill="#3730a3"/><text x="350" y="90" text-anchor="middle" font-size="11" font-weight="bold">1955 大胜</text>
+          <circle cx="490" cy="58" r="11" fill="#d4a017"/><text x="490" y="90" text-anchor="middle" font-size="11" font-weight="bold">1956 伦敦协定</text>
+          <polygon points="650,30 662,58 638,58" fill="#facc15" stroke="#b91c1c" stroke-width="2"/><text x="650" y="90" text-anchor="middle" font-size="11" font-weight="bold">31.8.1957 独立</text>
+        </svg>
+
+        <div class="grid-5">
+          <div class="comic-panel"><strong>1. 1946 反对联邦</strong><p style="font-size:0.85rem;margin:4px 0 0;">翁惹化率众反对马来亚联邦，促成1948年马来亚联合邦。</p></div>
+          <div class="comic-panel"><strong>2. 1948–60 紧急状态</strong><p style="font-size:0.85rem;margin:4px 0 0;">应对马共威胁；1955年华玲会谈展现本地领袖担当。</p></div>
+          <div class="comic-panel"><strong>3. 1952 &amp; 1955 联盟胜选</strong><p style="font-size:0.85rem;margin:4px 0 0;">联盟在1955年立法议会选举赢下52席中的51席。</p></div>
+          <div class="comic-panel"><strong>4. 1956 伦敦与怡力广场</strong><p style="font-size:0.85rem;margin:4px 0 0;">8人代表团签伦敦协定（8 Feb）；20 Feb 于马六甲宣告独立日期。</p></div>
+          <div class="comic-panel"><strong>5. 1957 默迪卡时刻</strong><p style="font-size:0.85rem;margin:4px 0 0;">30晚雪兰莪俱乐部草场降旗升旗；31早默迪卡体育场高喊7声 Merdeka！</p></div>
+        </div>
+
+        <h3 style="color:var(--primary);margin:18px 0 8px;">互动小游戏 1：独立里程碑时间轴大挑战 (点选词块按先后排序)</h3>
+        <div class="chip-pool" id="milestonePool"></div>
+        <div class="chip-slot" id="milestoneSlot"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnCheckMilestone">🔥 点亮默迪卡火炬 (Verify Order)</button>
+          <button class="btn btn-ghost" id="btnResetMilestone">重排</button>
+        </div>
+        <div id="milestoneFeedback" class="feedback" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">6.3 里德委员会与协商精神 (Reid Commission &amp; Tolak Ansur)</h2>
+        <p>
+          里德委员会（<span class="bm-term">Suruhanjaya Reid</span>）通过各族协商与礼让（<span class="bm-term">rundingan dan tolak ansur</span>）草拟《1957年马来亚联合邦宪法》，让国家以和平方式迈向独立。
+        </p>
+        <h3 style="color:var(--teal);margin:12px 0 8px;">互动小游戏 2：独立历史地标与人物配对器</h3>
+        <div id="landmarkGameContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题时间线/史料分析（30%）与 5 题高层次思维 KBAT（20%）。请按「+1 提示」逐层揭示。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与独立徽章贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>自动保存错题 (Auto-save Wrong Answers)</strong></div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空积分、错题本、时间轴火炬与贴纸记录。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit6_state_v1";
+
+      const LEADERS = [
+        { name: "Dato' Onn Jaafar", role: "创办巫统 (UMNO, 1946)", contrib: "率众反对马来亚联邦（1946），凝聚马来社会力量。" },
+        { name: "Tunku Abdul Rahman", role: "独立之父 (Bapa Kemerdekaan)", contrib: "率领独立代表团赴伦敦，1957年8月31日高喊7声 Merdeka！" },
+        { name: "Tun Tan Cheng Lock", role: "创办马华 (MCA, 1949)", contrib: "团结华社并与巫统携手组成联盟，推动和平独立。" },
+        { name: "Tun V.T. Sambanthan", role: "国大党领袖 (MIC)", contrib: "凝聚印裔社群加入联盟，参与草拟1957年宪法。" },
+        { name: "Tun H.S. Lee", role: "联盟核心领袖 / 首任财长", contrib: "促成1952年吉隆坡市选合作，参与伦敦谈判。" },
+        { name: "Dato' Abdul Wahab (Panglima Bukit Gantang)", role: "统治者代表", contrib: "代表马来统治者参与1956年伦敦独立谈判。" }
+      ];
+
+      const MILESTONES = [
+        "Malayan Union (1946)",
+        "Persekutuan Tanah Melayu (1948)",
+        "Pilihan Raya MPP (1955)",
+        "Perjanjian London (8 Feb 1956)",
+        "Padang Bandar Hilir (20 Feb 1956)",
+        "Stadium Merdeka (31 Aug 1957)"
+      ];
+
+      const LANDMARK_ITEMS = [
+        { id: "lm1", place: "Padang Bandar Hilir, Melaka (20 Feb 1956)", ans: "东姑宣告独立日期" },
+        { id: "lm2", place: "Padang Kelab Selangor (30 Aug 1957, 11:58 PM)", ans: "降米字旗、升联合邦旗" },
+        { id: "lm3", place: "Stadium Merdeka (31 Aug 1957)", ans: "宣读独立宣言并喊7声 Merdeka" },
+        { id: "lm4", place: "London (8 Feb 1956)", ans: "签署伦敦协定" }
+      ];
+
+      const LANDMARK_CHOICES = [
+        "东姑宣告独立日期",
+        "降米字旗、升联合邦旗",
+        "宣读独立宣言并喊7声 Merdeka",
+        "签署伦敦协定"
+      ];
+
+      const STICKERS = [
+        { id: "st1", icon: "🤝", name: "联盟团结小使者 (Alliance Builder)", desc: "熟悉三大政党合作历程" },
+        { id: "st2", icon: "✈️", name: "伦敦谈判小代表 (London Mission Envoy)", desc: "答对1956年伦敦协定测验" },
+        { id: "st3", icon: "🕰️", name: "独立时刻达人 (1957 Timekeeper)", desc: "完成时间轴排序挑战" },
+        { id: "st4", icon: "🏛️", name: "地标记忆通", desc: "完成至少 2 个独立地标配对" },
+        { id: "st5", icon: "📝", name: "UASA 测验先锋", desc: "作答至少 5 道测验题" },
+        { id: "st6", icon: "💡", name: "探究思维星", desc: "展开历史探究提示" },
+        { id: "st7", icon: "📜", name: "协商精神卫士", desc: "累计积分达 120 分" },
+        { id: "st8", icon: "🇲🇾", name: "默迪卡之星 (Bapa Kemerdekaan Star)", desc: "累计积分达 250 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "6.1", label: "6.1 Independence Leaders" },
+        { id: "6.2", label: "6.2 Road to 1957 & London Mission" },
+        { id: "6.3", label: "6.3 Detik-Detik Pengisytiharan Kemerdekaan" },
+        { id: "6.4", label: "6.4 Preserving Independence" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "6.1", prompt: "谁被称为马来西亚“独立之父”（Bapa Kemerdekaan）？", options: ["Tunku Abdul Rahman", "Dato' Onn Jaafar", "Tun H.S. Lee", "Panglima Bukit Gantang"], ans: 0, explain: "东姑阿都拉曼率团谈判并于1957年宣读独立宣言。" },
+        { id: "Q02", type: "mcq", sub: "6.1", prompt: "1946年反对马来亚联邦（Malayan Union）并创立巫统的领袖是？", options: ["Dato' Onn Jaafar", "Tun Tan Cheng Lock", "Tun V.T. Sambanthan", "Chin Peng"], ans: 0, explain: "拿督翁惹化凝聚马来社会力量。" },
+        { id: "Q03", type: "mcq", sub: "6.1", prompt: "创办马华公会（MCA）并推动跨族联盟合作的领袖是？", options: ["Tun Tan Cheng Lock", "Dato' Onn Jaafar", "Dol Said", "Rentap"], ans: 0, explain: "敦陈祯禄与巫统携手迈向和平独立。" },
+        { id: "Q04", type: "mcq", sub: "6.1", prompt: "代表国大党（MIC）加入联盟并参与制宪的领袖是？", options: ["Tun V.T. Sambanthan", "Francis Light", "Stamford Raffles", "J.W.W. Birch"], ans: 0, explain: "敦善班丹促进印裔参与建国。" },
+        { id: "Q05", type: "mcq", sub: "6.2", prompt: "联盟（Parti Perikatan）在1955年立法议会选举中赢得多少席？", options: ["52席中的51席", "10席", "0席", "全部落败"], ans: 0, explain: "展现人民对联盟和平谈判路线的支持。" },
+        { id: "Q06", type: "mcq", sub: "6.2", prompt: "1955年华玲会谈（Rundingan Baling）与哪一历史议题相关？", options: ["寻求结束马共紧急状态与冲突", "签署航海条约", "修建跨海大桥", "申办奥运会"], ans: 0, explain: "显示本地领袖积极寻求和平解决危机。" },
+        { id: "Q07", type: "mcq", sub: "6.2", prompt: "《伦敦协定》（Perjanjian London）签署于哪一天？", options: ["1956年2月8日", "1946年4月1日", "1963年9月16日", "1957年1月1日"], ans: 0, explain: "确定独立路线图与制宪安排。" },
+        { id: "Q08", type: "mcq", sub: "6.2", prompt: "1956年赴伦敦的独立代表团共有多少名代表？", options: ["8名（4名联盟代表 + 4名统治者代表）", "2名", "50名", "100名"], ans: 0, explain: "体现联盟与马来统治者的团结。" },
+        { id: "Q09", type: "mcq", sub: "6.3", prompt: "东姑在马六甲怡力广场（Padang Bandar Hilir）宣告独立日期是？", options: ["1956年2月20日", "1957年8月30日", "1948年2月1日", "1955年7月27日"], ans: 0, explain: "回国后向民众宣布1957年8月31日独立。" },
+        { id: "Q10", type: "mcq", sub: "6.3", prompt: "1957年8月30日午夜前夕，在雪兰莪俱乐部草场进行了什么仪式？", options: ["降下米字旗，午夜升起联合邦旗", "举行足球决赛", "签署停战协定", "开启高铁通车"], ans: 0, explain: "象征主权交接的历史时刻。" },
+        { id: "Q11", type: "mcq", sub: "6.3", prompt: "1957年8月31日早上，在默迪卡体育场东姑高喊几声“Merdeka!”？", options: ["7 声", "1 声", "3 声", "12 声"], ans: 0, explain: "全国欢庆独立诞生。" },
+        { id: "Q12", type: "mcq", sub: "6.3", prompt: "负责草拟《1957年马来亚联合邦宪法》的委员会是？", options: ["Suruhanjaya Reid（里德委员会）", "财政部", "气象局", "红新月会"], ans: 0, explain: "通过协商与礼让拟定宪法。" },
+        { id: "Q13", type: "mcq", sub: "6.2", prompt: "马来亚联邦（Malayan Union, 1946）遭到反对的原因之一是？", options: ["削弱马来统治者权力与公民权争议", "税率太低", "建太多图书馆", "禁止出口橡胶"], ans: 0, explain: "随后由1948年马来亚联合邦取代。" },
+        { id: "Q14", type: "mcq", sub: "6.1", prompt: "Tun H.S. Lee 在独立后曾出任马来亚首位什么部长？", options: ["财政部长（Menteri Kewangan）", "宇航部长", "渔业部长", "旅游部长"], ans: 0, explain: "协助奠定早期财政基础。" },
+        { id: "Q15", type: "mcq", sub: "6.1", prompt: "Panglima Bukit Gantang 在1956年伦敦谈判中的身份是？", options: ["马来统治者代表", "英国首相", "联合国观察员", "记者"], ans: 0, explain: "代表统治者参与协商。" },
+        { id: "Q16", type: "mcq", sub: "6.4", prompt: "我国通过什么方式取得独立，避免了大规模流血战争？", options: ["协商与妥协（rundingan dan tolak ansur）", "全面封锁海港", "放弃宪法", "单方面宣战"], ans: 0, explain: "和平谈判是重要历史经验。" },
+        { id: "Q17", type: "mcq", sub: "6.4", prompt: "“Tolak ansur（礼让/协商）”在多元社会中指？", options: ["互相体谅、求同存异", "只顾自己利益", "拒绝沟通", "强行施压"], ans: 0, explain: "维护族群和谐的关键。" },
+        { id: "Q18", type: "mcq", sub: "6.4", prompt: "国庆月期间，学生应如何纪念独立功臣？", options: ["学习历史、爱护国旗与团结各族", "破坏海报", "迟到早退", "忽视国歌"], ans: 0, explain: "将感恩化为行动。" },
+        { id: "Q19", type: "mcq", sub: "6.3", prompt: "默迪卡体育场位于我国哪一座城市？", options: ["吉隆坡（Kuala Lumpur）", "亚庇", "古晋", "乔治市"], ans: 0, explain: "见证1957年8月31日独立大典。" },
+        { id: "Q20", type: "mcq", sub: "6.2", prompt: "联盟（Parti Perikatan）最早于1952年在哪场选举展现合作？", options: ["吉隆坡市议会选举", "世界盃预选赛", "州议会补选", "国会休会"], ans: 0, explain: "巫统与马华合作赢取席位，后吸纳国大党。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "6.1", prompt: "配对：Dato' Onn Jaafar 主要贡献是？", options: ["反对马来亚联邦并创立巫统", "创办马华", "任首任财长", "主持伦敦签字"], ans: 0, explain: "凝聚早期马来抗争。" },
+        { id: "Q22", type: "match", sub: "6.1", prompt: "配对：Tun Tan Cheng Lock 主要贡献是？", options: ["创立马华并促成联盟合作", "创立国大党", "任英军总司令", "建法摩沙堡"], ans: 0, explain: "推动跨族团结。" },
+        { id: "Q23", type: "match", sub: "6.1", prompt: "配对：Tun V.T. Sambanthan 主要贡献是？", options: ["领导国大党加入联盟并参与制宪", "创办巫统", "攻占马六甲", "废除宪法"], ans: 0, explain: "代表印裔社群贡献。" },
+        { id: "Q24", type: "match", sub: "6.3", prompt: "配对：Padang Kelab Selangor 对应仪式是？", options: ["1957年8月30日午夜降旗升旗", "1956年2月20日马六甲宣告", "1955年华玲会谈", "1946年联邦成立"], ans: 0, explain: "主权交接时刻。" },
+        { id: "Q25", type: "match", sub: "6.3", prompt: "配对：Padang Bandar Hilir 对应事件是？", options: ["1956年2月20日宣告独立日期", "降下米字旗", "签署伦敦协定", "升起联合邦旗"], ans: 0, explain: "东姑在马六甲向全民报喜。" },
+
+        { id: "Q26", type: "dropdown", sub: "6.2", prompt: "日期匹配：8 Feb 1956 发生了什么？", options: ["签署伦敦协定（Perjanjian London）", "默迪卡体育场宣读独立", "反对马来亚联邦", "华玲会谈"], ans: 0, explain: "伦敦协定确定独立日期。" },
+        { id: "Q27", type: "dropdown", sub: "6.3", prompt: "日期匹配：20 Feb 1956 发生了什么？", options: ["马六甲怡力广场宣告独立日期", "午夜升旗", "设立BMA", "制宪结束"], ans: 0, explain: "东姑宣告独立定于1957年8月31日。" },
+        { id: "Q28", type: "dropdown", sub: "6.3", prompt: "日期匹配：30 Aug 1957 午夜发生了什么？", options: ["降米字旗、升联合邦旗", "签署伦敦协定", "创立巫统", "华玲会谈"], ans: 0, explain: "雪兰莪俱乐部草场仪式。" },
+        { id: "Q29", type: "dropdown", sub: "6.3", prompt: "日期匹配：31 Aug 1957 发生了什么？", options: ["默迪卡体育场独立宣言与7声 Merdeka", "签署邦咯条约", "马六甲沦陷", "公布联邦宪法草案"], ans: 0, explain: "马来亚正式独立。" },
+
+        { id: "Q30", type: "order", sub: "6.2", prompt: "排序题：按先后点击词块（1946 → 1948 → 1955 → 1956 → 1957）。", chips: ["Malayan Union (1946)", "Persekutuan (1948)", "Pilihan Raya (1955)", "London (1956)", "Merdeka (1957)"], expectedOrder: ["Malayan Union (1946)", "Persekutuan (1948)", "Pilihan Raya (1955)", "London (1956)", "Merdeka (1957)"], explain: "通往独立的五阶段脉络。" },
+        { id: "Q31", type: "order", sub: "6.3", prompt: "排序题：按独立日当晚至隔日仪式点击词块。", chips: ["降米字旗", "升联合邦旗", "宣读独立宣言", "喊7声 Merdeka"], expectedOrder: ["降米字旗", "升联合邦旗", "宣读独立宣言", "喊7声 Merdeka"], explain: "先降旗升旗，再宣读宣言与欢呼。" },
+
+        { id: "Q32", type: "tf", sub: "6.3", prompt: "判断（Betul / Salah）：宣告独立日期的马六甲广场是 Padang Bandar Hilir。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q33", type: "tf", sub: "6.3", prompt: "判断（Betul / Salah）：1957年8月31日东姑只喊了1声 Merdeka。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，共高喊 7 声 Merdeka。" },
+        { id: "Q34", type: "tf", sub: "6.2", prompt: "判断（Betul / Salah）：里德委员会协助草拟1957年宪法。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q35", type: "tf", sub: "6.4", prompt: "判断（Betul / Salah）：我国独立完全仰赖各族分裂与对抗。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，靠的是联盟团结与和平协商。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 ratio -> 13 Recall, 7 Analysis, 5 KBAT)
+      const STIMULI = [
+        "【联盟合作】巫统、马华与国大党组成联盟，赢得1955年选举信任。",
+        "【伦敦协定】1956年8人代表团赴伦敦谈判，确立1957年独立日程。",
+        "【独立时刻】30晚雪兰莪俱乐部草场降旗升旗，31早默迪卡体育场欢呼。",
+        "【校园情境】国庆月举办“传承协商精神”主题班会。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20; // 5 KBAT (20%)
+        const isAnalysis = !isKbat && idx > 13; // 7 Analysis (30%)
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "时间线/史料分析 (30%)" : "基础回忆与理解 (50%)";
+        const topics = [
+          "联盟与独立功臣", "反对联邦与1955选举", "1956年伦敦谈判", "1957年独立仪式", "里德委员会与协商精神"
+        ];
+        const topic = topics[i % topics.length];
+        return {
+          id: `U6C${String(idx).padStart(2, "0")}`,
+          topic,
+          isKbat,
+          diffLabel,
+          stimulus: STIMULI[i % STIMULI.length],
+          qa: `写出与「${topic}」相关的两位人物或一项重要日期。`,
+          qb: `说明「${topic}」如何推动马来西亚和平迈向独立。`,
+          qc: isKbat
+            ? `结合「${topic}」的协商精神，五年级学生如何在国庆月展现团结与爱国？`
+            : `为什么记住「${topic}」的历史地标对我们很重要？`,
+          hints: [
+            "Step 1（回忆功臣/里程碑口诀）：核对联盟三党、伦敦协定（8 Feb 1956）与怡力广场（20 Feb 1956）。",
+            "Step 2（联系和平协商与团结价值观）：礼让与共识能化解分歧。",
+            "Step 3（标准答案与得分点）：(a) 人物/日期 2分；(b) 作用 2分；(c) 行动+价值观 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：混淆马六甲怡力广场（20 Feb 1956 宣告）、雪兰莪俱乐部草场（30 Aug 午夜升旗）与默迪卡体育场（31 Aug 宣读独立）。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        milestoneDone: false,
+        landmarkDone: {},
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      let milestoneSelected = [];
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderCounters();
+      }
+      function addScore(pts) { state.score += pts; saveState(); }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        if (!state.mistakes.some((m) => m.id === item.id)) {
+          state.mistakes.unshift(item);
+          saveState();
+        }
+      }
+      function computeUnlockedStickers() {
+        const u = [];
+        if (state.score >= 10) u.push("st1");
+        if (state.quizAnswered["Q07"] || state.quizAnswered["Q08"]) u.push("st2");
+        if (state.milestoneDone) u.push("st3");
+        if (Object.keys(state.landmarkDone).length >= 2) u.push("st4");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st5");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st6");
+        if (state.score >= 120) u.push("st7");
+        if (state.score >= 250) u.push("st8");
+        return u;
+      }
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakes();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function renderLeaders() {
+        const grid = document.getElementById("leadersGrid");
+        grid.innerHTML = "";
+        LEADERS.forEach((l, idx) => {
+          const card = document.createElement("div");
+          card.className = "leader-card";
+          const front = () => {
+            card.innerHTML = `
+              <div>
+                <svg viewBox="0 0 140 50" width="100%">
+                  <rect x="6" y="4" width="128" height="42" rx="8" fill="#1e3a8a"/>
+                  <circle cx="34" cy="25" r="13" fill="#facc15"/>
+                  <text x="88" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">MERDEKA #${idx + 1}</text>
+                </svg>
+                <div style="font-weight:800;margin-top:8px;">${l.name}</div>
+                <div style="font-size:0.86rem;color:var(--muted);">${l.role}</div>
+              </div>
+              <div style="font-size:0.8rem;color:var(--primary);font-weight:700;margin-top:8px;">点击翻看贡献</div>
+            `;
+          };
+          const back = () => {
+            card.innerHTML = `
+              <div>
+                <div style="font-weight:800;color:var(--teal);">${l.name}</div>
+                <p style="font-size:0.88rem;margin:6px 0 0;">${l.contrib}</p>
+              </div>
+              <div style="font-size:0.8rem;margin-top:8px;">再点一次翻回</div>
+            `;
+          };
+          front();
+          let flipped = false;
+          card.addEventListener("click", () => {
+            flipped = !flipped;
+            card.classList.toggle("flipped", flipped);
+            flipped ? back() : front();
+            addScore(2);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderMilestoneBuilder() {
+        const pool = document.getElementById("milestonePool");
+        const slot = document.getElementById("milestoneSlot");
+        pool.innerHTML = "";
+        slot.innerHTML = "";
+        MILESTONES.forEach((m) => {
+          if (!milestoneSelected.includes(m)) {
+            const chip = document.createElement("span");
+            chip.className = "chip";
+            chip.textContent = m;
+            chip.addEventListener("click", () => { milestoneSelected.push(m); renderMilestoneBuilder(); });
+            pool.appendChild(chip);
+          }
+        });
+        milestoneSelected.forEach((m, i) => {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = `${i + 1}. ${m}`;
+          chip.addEventListener("click", () => { milestoneSelected.splice(i, 1); renderMilestoneBuilder(); });
+          slot.appendChild(chip);
+        });
+      }
+
+      function renderLandmarkGame() {
+        const wrap = document.getElementById("landmarkGameContainer");
+        wrap.innerHTML = "";
+        LANDMARK_ITEMS.forEach((item) => {
+          const box = document.createElement("div");
+          box.className = "game-item";
+          const done = state.landmarkDone[item.id];
+          const sel = document.createElement("select");
+          sel.className = "btn btn-ghost";
+          sel.innerHTML = `<option value="">-- 选择历史事件 --</option>` + LANDMARK_CHOICES.map((c) => `<option value="${c}" ${done === c ? "selected" : ""}>${c}</option>`).join("");
+          const fb = document.createElement("div");
+          fb.className = "feedback " + (done ? "ok" : "");
+          fb.style.display = done ? "block" : "none";
+          if (done) fb.textContent = "✓ 配对正确：" + done;
+          sel.addEventListener("change", () => {
+            if (!sel.value) return;
+            if (sel.value === item.ans) {
+              state.landmarkDone[item.id] = sel.value;
+              fb.className = "feedback ok";
+              fb.style.display = "block";
+              fb.textContent = "✓ 配对正确！+15 积分。";
+              addScore(15);
+            } else {
+              fb.className = "feedback err";
+              fb.style.display = "block";
+              fb.textContent = `✗ 正确答案为 ${item.ans}。`;
+              recordMistake({ id: "LM_" + item.id, source: "Landmark Matcher", prompt: item.place, wrongAnswer: sel.value, correctAnswer: item.ans });
+            }
+            saveState();
+          });
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">${item.place}</div>`;
+          box.append(sel, fb);
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters");
+        row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const p = document.createElement("button");
+          p.className = "pill" + (activeQuizSub === sub.id ? " active" : "");
+          p.textContent = sub.label;
+          p.addEventListener("click", () => { activeQuizSub = sub.id; random5Ids = null; renderQuizFilters(); renderQuiz(); });
+          row.appendChild(p);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        else if (activeQuizSub !== "all") list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, idx) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${idx + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.correct ? "ok" : "err"); fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain; }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div"); pool.className = "chip-pool";
+            const slot = document.createElement("div"); slot.className = "chip-slot";
+            const paint = () => {
+              pool.innerHTML = ""; slot.innerHTML = "";
+              q.chips.forEach((ch) => {
+                if (!sel.includes(ch)) {
+                  const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = ch;
+                  chip.addEventListener("click", () => { sel.push(ch); orderSelections[q.id] = sel; paint(); });
+                  pool.appendChild(chip);
+                }
+              });
+              sel.forEach((ch, k) => {
+                const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = `${k + 1}. ${ch}`;
+                chip.addEventListener("click", () => { sel.splice(k, 1); paint(); });
+                slot.appendChild(chip);
+              });
+            };
+            paint();
+            const checkBtn = document.createElement("button"); checkBtn.className = "btn btn-primary"; checkBtn.textContent = "核对顺序";
+            checkBtn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder);
+              state.quizAnswered[q.id] = { correct: ok };
+              fb.style.display = "block";
+              if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 顺序正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+              else { fb.className = "feedback err"; fb.textContent = "✗ 顺序有误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") }); }
+              saveState();
+              document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, checkBtn);
+          } else {
+            q.options.forEach((opt, oi) => {
+              const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = oi === q.ans;
+                state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong");
+                fb.style.display = "block";
+                if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 回答正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+                else { fb.className = "feedback err"; fb.textContent = "✗ 回答错误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] }); }
+                saveState();
+                document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+      }
+
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer");
+        container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.topic}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area");
+          const schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => {
+            hintsArea.innerHTML = "";
+            for (let k = 0; k < s; k++) { const h = document.createElement("div"); h.className = "feedback ok"; h.textContent = item.hints[k]; hintsArea.appendChild(h); }
+          };
+          paintHints(step);
+          card.querySelector(".btn-hint").addEventListener("click", () => {
+            const cur = state.inquiryHints[item.id] || 0;
+            if (cur < 3) { state.inquiryHints[item.id] = cur + 1; addScore(5); saveState(); paintHints(cur + 1); }
+          });
+          card.querySelector(".btn-scheme").addEventListener("click", () => {
+            schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none";
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer");
+        container.innerHTML = "";
+        if (!state.mistakes.length) { container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>'; return; }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `
+            <div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div>
+            <div style="font-weight:700;margin:6px 0;">${m.prompt}</div>
+            <div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div>
+            <div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div>
+            <button class="btn btn-primary" style="margin-top:10px;">重做此题 (Retry)</button>
+          `;
+          card.querySelector("button").addEventListener("click", () => {
+            state.mistakes.splice(idx, 1); saveState(); renderMistakes(); document.querySelector('[data-tab="quiz"]').click();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid");
+        const unlocked = computeUnlockedStickers();
+        grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id);
+          const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `<div style="font-size:2.2rem;">${st.icon}</div><div style="font-weight:800;margin-top:6px;">${st.name}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div><div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm"), tDark = document.getElementById("toggleDark"), tAuto = document.getElementById("toggleAutoSave"), sFont = document.getElementById("selectFontSize"), modal = document.getElementById("resetModal");
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm);
+          document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm; tDark.checked = !!state.settings.dark; tAuto.checked = !!state.settings.autoSave; sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; saveState(); });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState(); quizSessionScore = 0; random5Ids = null; milestoneSelected = []; saveState(); apply();
+          renderLeaders(); renderMilestoneBuilder(); renderLandmarkGame(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers();
+          document.getElementById("milestoneFeedback").style.display = "none";
+          modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs(); renderLeaders(); renderMilestoneBuilder(); renderLandmarkGame(); renderQuizFilters(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers(); initSettings(); updateHeaderCounters();
+
+        document.getElementById("btnCheckMilestone").addEventListener("click", () => {
+          const fb = document.getElementById("milestoneFeedback");
+          fb.style.display = "block";
+          if (JSON.stringify(milestoneSelected) === JSON.stringify(MILESTONES)) {
+            state.milestoneDone = true;
+            addScore(25);
+            saveState();
+            fb.className = "feedback ok";
+            fb.textContent = "🔥 默迪卡火炬已点亮！顺序完全正确，获得 25 积分。";
+          } else {
+            fb.className = "feedback err";
+            fb.textContent = "✗ 顺序尚未完全正确，请按 1946 → 1948 → 1955 → 1956 → 1957 排序。";
+            recordMistake({ id: "MS_BUILD", source: "Timeline Builder", prompt: "Road to 1957", wrongAnswer: milestoneSelected.join(" → "), correctAnswer: MILESTONES.join(" → ") });
+          }
+        });
+        document.getElementById("btnResetMilestone").addEventListener("click", () => {
+          milestoneSelected = [];
+          renderMilestoneBuilder();
+          document.getElementById("milestoneFeedback").style.display = "none";
+        });
+        document.getElementById("btnRandom5").addEventListener("click", () => {
+          const pool = QUIZ_QUESTIONS.map((q) => q.id);
+          for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+          random5Ids = pool.slice(0, 5); quizSessionScore = 0; renderQuiz();
+        });
+        document.getElementById("btnClearMistakes").addEventListener("click", () => { state.mistakes = []; saveState(); renderMistakes(); });
+      });
+    })();
+  </script>
+</body>
+</html>

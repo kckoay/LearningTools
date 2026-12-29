@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第四单元：国家主权受威胁 (Sejarah Tahun 5)</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --surface: #ffffff;
+      --surface-2: #fbf5e8;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --primary: #7c2d12;
+      --primary-dark: #431407;
+      --gold: #d4a017;
+      --gold-soft: #fef3c7;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #e0d4be;
+      --shadow: 0 8px 24px rgba(67, 20, 7, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #141110;
+      --surface: #1f1a18;
+      --surface-2: #2b2421;
+      --text: #f3f4f6;
+      --muted: #a8a29e;
+      --primary: #fb923c;
+      --primary-dark: #7c2d12;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #3d332e;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term { color: var(--teal); font-weight: 600; font-style: italic; }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1160px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.15rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; gap: 10px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: var(--primary); }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: calc(1.2rem * var(--font-scale));
+      font-weight: 800;
+    }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .panel-box {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .puzzle-card {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 13px;
+      border: 2px solid var(--border);
+    }
+    .p-nns { border-top: 5px solid #0284c7; }
+    .p-nnmb { border-top: 5px solid #0f766e; }
+    .p-nnmtb { border-top: 5px solid #d97706; }
+    .p-borneo { border-top: 5px solid #7c2d12; }
+
+    .flip-card {
+      background: var(--surface-2);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+      cursor: pointer;
+      min-height: 135px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .flip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .flip-card.flipped { background: var(--teal-soft); border-color: var(--teal); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .game-item {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-right: 6px; }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #92400e; }
+    body.dark .badge-diff { color: #fcd34d; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .chip-pool, .chip-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      margin: 8px 0;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--indigo);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 4: Sovereignty of the Country Challenged (五年级历史 • 第四单元：国家主权受威胁)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Story &amp; Revision App (故事记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">4.1 历史小故事：西方列强的“3G”寻宝记 (Gold, Glory, Gospel)</h2>
+        <div class="grid-2">
+          <div>
+            <p>
+              西方列强跨海而来，主要受三大动机驱动：<strong>Gold（财富 <span class="bm-term">Kekayaan</span>）</strong>——香料、锡矿与黄金；<strong>Glory（荣耀 <span class="bm-term">Kemegahan</span>）</strong>——扩张版图与控制马六甲海峡航道；<strong>Gospel（宗教 <span class="bm-term">Keagamaan</span>）</strong>——传播基督教。
+            </p>
+            <div class="hook-box">
+              记忆口诀：“西方列强为哪般？三个 G 字记心间：Gold 财富抢香料，Glory 荣耀占航道，Gospel 传教来扩张！”
+            </div>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 380 140" width="100%" aria-label="3G 寻宝宝箱示意图">
+              <rect width="380" height="140" rx="12" fill="#fef3c7"/>
+              <rect x="65" y="42" width="250" height="72" rx="10" fill="#7c2d12" stroke="#d4a017" stroke-width="4"/>
+              <path d="M65 68 L315 68" stroke="#facc15" stroke-width="4"/>
+              <circle cx="190" cy="68" r="11" fill="#facc15"/>
+              <text x="190" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c2d12">3G TREASURE CHEST</text>
+              <text x="115" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#fef08a">GOLD</text>
+              <text x="190" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#fef08a">GLORY</text>
+              <text x="265" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#fef08a">GOSPEL</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">4.2 时空连环画：五大外来势力入侵顺序 (1511–1948)</h2>
+        <svg viewBox="0 0 760 110" width="100%" style="margin-bottom:10px;" aria-label="五大外来势力时间轴">
+          <rect width="760" height="110" rx="12" fill="#ffedd5"/>
+          <line x1="55" y1="56" x2="705" y2="56" stroke="#7c2d12" stroke-width="5"/>
+          <circle cx="95" cy="56" r="12" fill="#b91c1c"/><text x="95" y="88" text-anchor="middle" font-size="11" font-weight="bold">1511 葡</text>
+          <circle cx="235" cy="56" r="12" fill="#0284c7"/><text x="235" y="88" text-anchor="middle" font-size="11" font-weight="bold">1641 荷</text>
+          <circle cx="380" cy="56" r="12" fill="#0f766e"/><text x="380" y="88" text-anchor="middle" font-size="11" font-weight="bold">1786 英</text>
+          <circle cx="525" cy="56" r="12" fill="#d97706"/><text x="525" y="88" text-anchor="middle" font-size="11" font-weight="bold">1941 日</text>
+          <circle cx="665" cy="56" r="12" fill="#3730a3"/><text x="665" y="88" text-anchor="middle" font-size="11" font-weight="bold">1945+ 再回英</text>
+        </svg>
+        <div class="grid-5">
+          <div class="panel-box"><strong>1. Portugis (1511)</strong><p style="font-size:0.86rem;margin:4px 0 0;">攻陷马六甲，建法摩沙堡（A Famosa）。</p></div>
+          <div class="panel-box"><strong>2. Belanda (1641)</strong><p style="font-size:0.86rem;margin:4px 0 0;">联同柔佛击败葡萄牙，垄断锡矿贸易。</p></div>
+          <div class="panel-box"><strong>3. British (1786–1941)</strong><p style="font-size:0.86rem;margin:4px 0 0;">占据槟城、新加坡，扩张至马来半岛与婆罗洲。</p></div>
+          <div class="panel-box"><strong>4. Jepun (1941–1945)</strong><p style="font-size:0.86rem;margin:4px 0 0;">二战占领三年八个月（Zaman Pendudukan Jepun）。</p></div>
+          <div class="panel-box"><strong>5. 英军重返与马共 (1945+)</strong><p style="font-size:0.86rem;margin:4px 0 0;">军政管制（BMA）、马来亚联邦与马共威胁。</p></div>
+        </div>
+        <div class="hook-box">
+          朝代顺序口诀：“葡(1511) 荷(1641) 英(1786) 日(1941) 再回英，五大势力要分清！”
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">4.3 英国人的“拼图统治法”：四大行政制度</h2>
+        <div class="grid-4">
+          <div class="puzzle-card p-nns">
+            <strong>NNS 海峡殖民地 (1826)</strong>
+            <p style="font-size:0.88rem;margin:4px 0 0;">槟城、马六甲、新加坡（口诀：<strong>槟、甲、新</strong>）。</p>
+          </div>
+          <div class="puzzle-card p-nnmb">
+            <strong>NNMB 马来联邦 (1896)</strong>
+            <p style="font-size:0.88rem;margin:4px 0 0;">霹雳、雪兰莪、森美兰、彭亨（口诀：<strong>霹、雪、森、彭</strong>）。</p>
+          </div>
+          <div class="puzzle-card p-nnmtb">
+            <strong>NNMTB 马来属邦</strong>
+            <p style="font-size:0.88rem;margin:4px 0 0;">吉打、玻璃市、吉兰丹、登嘉楼、柔佛（口诀：<strong>吉、玻、丹、登、柔</strong>）。</p>
+          </div>
+          <div class="puzzle-card p-borneo">
+            <strong>砂拉越与沙巴</strong>
+            <p style="font-size:0.88rem;margin:4px 0 0;">布鲁克家族（Raja Putih）与北婆罗洲渣打公司（SBUB）。</p>
+          </div>
+        </div>
+
+        <h3 style="color:var(--primary);margin:16px 0 8px;">互动小游戏 1：英殖民行政拼图大挑战 — 连击：<span id="puzzleCombo">0</span></h3>
+        <div id="puzzleGameContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">4.4 殖民影响与守护国家主权</h2>
+        <div class="grid-4" id="impactFlipGrid"></div>
+
+        <h3 style="color:var(--teal);margin:16px 0 8px;">互动小游戏 2：入侵时间轴与人物配对器</h3>
+        <div id="invaderGameContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题地图/时间线分析（30%）与 5 题高层次思维 KBAT（20%）。请按「+1 提示」逐层思考。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与主权守护贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>自动保存错题 (Auto-save Wrong Answers)</strong></div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空积分、错题本、拼图进度与贴纸。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit4_state_v1";
+
+      const PUZZLE_STATES = [
+        { id: "p1", name: "Pulau Pinang 槟城", group: "NNS" },
+        { id: "p2", name: "Melaka 马六甲", group: "NNS" },
+        { id: "p3", name: "Singapura 新加坡", group: "NNS" },
+        { id: "p4", name: "Perak 霹雳", group: "NNMB" },
+        { id: "p5", name: "Selangor 雪兰莪", group: "NNMB" },
+        { id: "p6", name: "Negeri Sembilan 森美兰", group: "NNMB" },
+        { id: "p7", name: "Pahang 彭亨", group: "NNMB" },
+        { id: "p8", name: "Kedah 吉打", group: "NNMTB" },
+        { id: "p9", name: "Perlis 玻璃市", group: "NNMTB" },
+        { id: "p10", name: "Kelantan 吉兰丹", group: "NNMTB" },
+        { id: "p11", name: "Terengganu 登嘉楼", group: "NNMTB" },
+        { id: "p12", name: "Johor 柔佛", group: "NNMTB" },
+        { id: "p13", name: "Sarawak 砂拉越", group: "BORNEO" },
+        { id: "p14", name: "Sabah 沙巴", group: "BORNEO" }
+      ];
+
+      const IMPACT_CARDS = [
+        { title: "Pentadbiran 行政", text: "苏丹行政权受限，参政司/顾问官介入治理。" },
+        { title: "Ekonomi 经济", text: "锡矿与橡胶园发展，吸引外劳形成多元社会。" },
+        { title: "Sosial 社会", text: "兴建道路、铁路、医院与各源流学校。" },
+        { title: "Nasionalisme 民族觉醒", text: "激发志士与领袖争取独立与主权。" }
+      ];
+
+      const INVADER_MATCHES = [
+        { id: "i1", clue: "Alfonso de Albuquerque (1511)", ans: "Melaka — Portugis" },
+        { id: "i2", clue: "Francis Light (1786)", ans: "Pulau Pinang — British" },
+        { id: "i3", clue: "Stamford Raffles (1819)", ans: "Singapura — British" },
+        { id: "i4", clue: "Keluarga Brooke (Raja Putih)", ans: "Sarawak" },
+        { id: "i5", clue: "SBUB (北婆罗洲渣打公司)", ans: "Sabah" },
+        { id: "i6", clue: "Pendudukan Jepun (1941–1945)", ans: "Tanah Melayu & Borneo" }
+      ];
+
+      const INVADER_CHOICES = [
+        "Melaka — Portugis",
+        "Pulau Pinang — British",
+        "Singapura — British",
+        "Sarawak",
+        "Sabah",
+        "Tanah Melayu & Borneo"
+      ];
+
+      const STICKERS = [
+        { id: "st1", icon: "🏴‍☠️", name: "3G寻宝王 (3G Treasure Hunter)", desc: "探索3G动机与历史课本" },
+        { id: "st2", icon: "⏳", name: "时间轴大师 (Timeline Master)", desc: "完成入侵人物配对" },
+        { id: "st3", icon: "🧩", name: "州属分类达人 (State Grouping Pro)", desc: "完成至少 6 个州属拼图" },
+        { id: "st4", icon: "🏰", name: "法摩沙观察家", desc: "答对葡萄牙与荷兰测验" },
+        { id: "st5", icon: "📝", name: "UASA 测验先锋", desc: "作答至少 5 道测验题" },
+        { id: "st6", icon: "💡", name: "探究思维星", desc: "展开历史探究提示" },
+        { id: "st7", icon: "🛡️", name: "主权小卫士 (Sovereignty Guardian)", desc: "累计积分达 120 分" },
+        { id: "st8", icon: "🇲🇾", name: "爱国小先锋", desc: "累计积分达 250 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "4.1", label: "4.1 Foreign Powers & 3G" },
+        { id: "4.2", label: "4.2 British Admin Systems" },
+        { id: "4.3", label: "4.3 Impacts of Colonization" },
+        { id: "4.4", label: "4.4 Protecting Sovereignty" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "4.1", prompt: "“3G”中的 Gold 代表西方列强追求什么？", options: ["财富、香料与锡矿资源", "体育金牌", "高铁技术", "太空站"], ans: 0, explain: "Gold 象征财富与经济利益。" },
+        { id: "Q02", type: "mcq", sub: "4.1", prompt: "葡萄牙于哪一年攻陷马六甲苏丹王朝？", options: ["1511 年", "1641 年", "1786 年", "1941 年"], ans: 0, explain: "1511年葡萄牙占领马六甲。" },
+        { id: "Q03", type: "mcq", sub: "4.1", prompt: "荷兰（Belanda）联同哪一政权击败葡萄牙占领马六甲？", options: ["柔佛（Johor）", "暹罗", "清朝", "葡萄牙"], ans: 0, explain: "1641年荷兰与柔佛联盟夺取马六甲。" },
+        { id: "Q04", type: "mcq", sub: "4.1", prompt: "日本占领马来亚与婆罗洲（1941–1945）历时约？", options: ["3年8个月", "100年", "1个月", "10年"], ans: 0, explain: "二战日据时期带来严峻考验。" },
+        { id: "Q05", type: "mcq", sub: "4.1", prompt: "二战结束后，英军初期设立的过渡管理机构是？", options: ["British Military Administration (BMA)", "ASEAN", "PBB", "UNESCO"], ans: 0, explain: "1945年设立军政管制恢复秩序。" },
+        { id: "Q06", type: "mcq", sub: "4.2", prompt: "海峡殖民地（NNS）包含哪三个港市？", options: ["槟城、马六甲、新加坡", "柔佛、吉打、玻璃市", "霹雳、雪兰莪、彭亨", "沙巴、砂拉越、纳闽"], ans: 0, explain: "口诀：槟、甲、新。" },
+        { id: "Q07", type: "mcq", sub: "4.2", prompt: "马来联邦（NNMB，1896）由哪四州组成？", options: ["霹雳、雪兰莪、森美兰、彭亨", "槟城、马六甲、柔佛、吉打", "吉兰丹、登嘉楼、玻璃市、沙巴", "砂拉越、柔佛、雪兰莪、槟城"], ans: 0, explain: "口诀：霹、雪、森、彭。" },
+        { id: "Q08", type: "mcq", sub: "4.2", prompt: "下列哪一州属属于马来属邦（NNMTB）？", options: ["Kelantan（吉兰丹）", "Pulau Pinang（槟城）", "Melaka（马六甲）", "Singapura（新加坡）"], ans: 0, explain: "NNMTB 包括吉打、玻璃市、吉兰丹、登嘉楼与柔佛。" },
+        { id: "Q09", type: "mcq", sub: "4.2", prompt: "砂拉越曾由哪个家族统治，被称为“白人拉惹”？", options: ["布鲁克家族（Keluarga Brooke）", "德川幕府", "哈布斯堡王朝", "拿破仑家族"], ans: 0, explain: "布鲁克家族统治砂拉越。" },
+        { id: "Q10", type: "mcq", sub: "4.2", prompt: "沙巴在英殖民扩张前主要由哪一机构特许治理？", options: ["北婆罗洲渣打公司（SBUB）", "东印度群岛议会", "联合国托管局", "荷兰东印度公司"], ans: 0, explain: "SBUB 获皇家特许状管理北婆罗洲。" },
+        { id: "Q11", type: "mcq", sub: "4.3", prompt: "英殖民时期，锡矿与橡胶园的发展带来什么社会变化？", options: ["吸引外劳，形成多元族群人口结构", "人口全部迁出", "停止所有贸易", "废除所有港口"], ans: 0, explain: "推动经济与多元族群形成。" },
+        { id: "Q12", type: "mcq", sub: "4.3", prompt: "殖民时期在行政上对苏丹产生什么影响？", options: ["苏丹失去绝对行政权，需听取顾问/参政司", "苏丹成为全球元首", "取消所有皇室礼仪", "废除宗教事务"], ans: 0, explain: "分治与顾问制度削弱了传统主权。" },
+        { id: "Q13", type: "mcq", sub: "4.3", prompt: "下列哪项属于殖民时期基础设施发展？", options: ["铁路、公路与医院建设", "海底电缆登月", "太空发射场", "核潜艇基地"], ans: 0, explain: "多集中于资源运输与行政中心。" },
+        { id: "Q14", type: "mcq", sub: "4.4", prompt: "面对外来威胁，历史带给我们最重要的启示是？", options: ["全民团结、捍卫主权与居安思危", "彼此猜忌分裂", "放弃历史学习", "依赖外援"], ans: 0, explain: "团结是守护国家主权的盾牌。" },
+        { id: "Q15", type: "mcq", sub: "4.1", prompt: "“Gospel”在3G动机中指的是？", options: ["传播基督教信仰", "开采金矿", "修建运河", "铸造银币"], ans: 0, explain: "宗教传播是列强扩张的理由之一。" },
+        { id: "Q16", type: "mcq", sub: "4.1", prompt: "Francis Light 于1786年登上哪一岛屿？", options: ["Pulau Pinang（槟城）", "Labuan（纳闽）", "Langkawi（浮罗交怡）", "Tioman（刁曼岛）"], ans: 0, explain: "开启英人在马来半岛的据点。" },
+        { id: "Q17", type: "mcq", sub: "4.2", prompt: "“Glory”主要反映列强争夺？", options: ["帝国荣耀与战略航道控制权", "学校奖学金", "农业合作社", "环保奖章"], ans: 0, explain: "马六甲海峡具重要航运地位。" },
+        { id: "Q18", type: "mcq", sub: "4.3", prompt: "长期殖民统治最终催生了什么力量？", options: ["民族觉醒与争取独立意识", "永久放弃自治", "语言消失", "港口荒废"], ans: 0, explain: "激发抗争与建国运动。" },
+        { id: "Q19", type: "mcq", sub: "4.4", prompt: "华小学生在国庆月可以如何展现爱国精神？", options: ["学习历史、尊重国旗与各族同学", "破坏公共设施", "嘲笑历史文物", "漠不关心"], ans: 0, explain: "以实际行动维护和谐。" },
+        { id: "Q20", type: "mcq", sub: "4.4", prompt: "“分而治之”（Divide and Rule）策略为何会削弱本地力量？", options: ["将州属与族群分割，削弱联合抗争", "让全民高度统一", "免除所有税收", "提升苏丹军权"], ans: 0, explain: "行政分区使各州难以协同。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "4.1", prompt: "配对：A Famosa（法摩沙堡）与哪一势力有关？", options: ["Portugis（1511年）", "Belanda（1641年）", "Jepun（1941年）", "SBUB"], ans: 0, explain: "葡萄牙人在马六甲兴建防御堡垒。" },
+        { id: "Q22", type: "match", sub: "4.2", prompt: "配对：Stamford Raffles 主要与哪一据点相关？", options: ["Singapura（1819年）", "Kelantan", "Perlis", "Sabah"], ans: 0, explain: "拓展英人在海峡的商港。" },
+        { id: "Q23", type: "match", sub: "4.3", prompt: "配对：Sekolah Vernakular 指的是？", options: ["各源流学校", "航天学院", "海军基地", "气象站"], ans: 0, explain: "殖民时期出现不同媒介语学校。" },
+        { id: "Q24", type: "match", sub: "4.4", prompt: "配对：守护国家主权的核心根基是？", options: ["团结、法治与公民意识", "分裂对立", "忽视防务", "盲目排外"], ans: 0, explain: "凝聚力是最佳防线。" },
+        { id: "Q25", type: "match", sub: "4.1", prompt: "配对：Ancaman Komunis 在战后带来的挑战是？", options: ["威胁国家安全与社会秩序", "促进旅游业", "简化税收", "取消宵禁"], ans: 0, explain: "战后需应对安全挑战。" },
+
+        { id: "Q26", type: "dropdown", sub: "4.2", prompt: "分类：Johor（柔佛）属于？", options: ["NNMTB（马来属邦）", "NNS（海峡殖民地）", "NNMB（马来联邦）", "SBUB"], ans: 0, explain: "柔佛属 NNMTB。" },
+        { id: "Q27", type: "dropdown", sub: "4.2", prompt: "分类：Melaka（马六甲）属于？", options: ["NNS（海峡殖民地）", "NNMB（马来联邦）", "NNMTB（马来属邦）", "Brooke"], ans: 0, explain: "马六甲属 NNS。" },
+        { id: "Q28", type: "dropdown", sub: "4.2", prompt: "分类：Selangor（雪兰莪）属于？", options: ["NNMB（马来联邦）", "NNS（海峡殖民地）", "NNMTB（马来属邦）", "SBUB"], ans: 0, explain: "雪兰莪属 NNMB。" },
+        { id: "Q29", type: "dropdown", sub: "4.2", prompt: "分类：Sarawak（砂拉越）历史上由谁统治？", options: ["Keluarga Brooke", "NNS", "NNMB", "Belanda"], ans: 0, explain: "布鲁克家族统治砂拉越。" },
+
+        { id: "Q30", type: "order", sub: "4.1", prompt: "排序题：按入侵先后点击词块（1→2→3→4→5）。", chips: ["Portugis (1511)", "Belanda (1641)", "British (1786)", "Jepun (1941)", "BMA (1945)"], expectedOrder: ["Portugis (1511)", "Belanda (1641)", "British (1786)", "Jepun (1941)", "BMA (1945)"], explain: "顺序为 1511 → 1641 → 1786 → 1941 → 1945。" },
+        { id: "Q31", type: "order", sub: "4.2", prompt: "排序题：按州属数量由少到多排列英殖民行政组别。", chips: ["NNS (3港)", "NNMB (4州)", "NNMTB (5州)"], expectedOrder: ["NNS (3港)", "NNMB (4州)", "NNMTB (5州)"], explain: "3 < 4 < 5。" },
+
+        { id: "Q32", type: "tf", sub: "4.1", prompt: "判断（Betul / Salah）：3G 指 Gold、Glory 与 Gospel。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q33", type: "tf", sub: "4.2", prompt: "判断（Betul / Salah）：马来联邦（NNMB）包含槟城与马六甲。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，槟城与马六甲属 NNS。" },
+        { id: "Q34", type: "tf", sub: "4.3", prompt: "判断（Betul / Salah）：殖民时期锡矿与橡胶业带动了交通建设。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q35", type: "tf", sub: "4.4", prompt: "判断（Betul / Salah）：主权只需靠军队，与普通学生无关。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，团结、守法与爱国人人有责。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 ratio -> 13 Recall, 7 Analysis, 5 KBAT)
+      const STIMULI = [
+        "【史料线索】马六甲海峡扼守东西航线，吸引列强以 3G 为名扩张。",
+        "【时间轴】1511年葡萄牙 → 1641年荷兰 → 1786年英军 → 1941年日军 → 1945年BMA。",
+        "【行政地图】英殖民将 NNS、NNMB、NNMTB 与婆罗洲分开治理。",
+        "【校园情境】国庆月班会讨论“如何守护国家主权与和平”。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20; // 5 KBAT (20%)
+        const isAnalysis = !isKbat && idx > 13; // 7 Analysis (30%)
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "地图/时间线分析 (30%)" : "基础回忆与理解 (50%)";
+        const topics = [
+          "3G 扩张动机", "五大外来势力顺序", "NNS / NNMB / NNMTB 分类", "布鲁克家族与 SBUB", "殖民影响与主权守护"
+        ];
+        const topic = topics[i % topics.length];
+        return {
+          id: `U4C${String(idx).padStart(2, "0")}`,
+          topic,
+          isKbat,
+          diffLabel,
+          stimulus: STIMULI[i % STIMULI.length],
+          qa: `写出与「${topic}」相关的两项史实或地名。`,
+          qb: `说明「${topic}」对当时政局或社会带来的影响。`,
+          qc: isKbat
+            ? `结合「${topic}」的教训，五年级学生应如何以实际行动守护国家主权？`
+            : `为什么了解「${topic}」能提醒我们珍惜今日的独立与和平？`,
+          hints: [
+            "Step 1（回忆故事/口诀）：回想「Gold/Glory/Gospel」与「葡荷英日再回英」。",
+            "Step 2（联系教训与团结精神）：分治削弱力量，团结与法治能稳固国家。",
+            "Step 3（标准答案与得分点）：(a) 史实 2分；(b) 影响 2分；(c) 行动+价值观 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：混淆 NNMB（4州）与 NNMTB（5州），或 KBAT 题仅写空泛口号。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        puzzleDone: {},
+        puzzleCombo: 0,
+        invaderDone: {},
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderCounters();
+      }
+      function addScore(pts) { state.score += pts; saveState(); }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        if (!state.mistakes.some((m) => m.id === item.id)) {
+          state.mistakes.unshift(item);
+          saveState();
+        }
+      }
+      function computeUnlockedStickers() {
+        const u = [];
+        if (state.score >= 10) u.push("st1");
+        if (Object.keys(state.invaderDone).length >= 2) u.push("st2");
+        if (Object.keys(state.puzzleDone).length >= 6) u.push("st3");
+        if (state.quizAnswered["Q02"] || state.quizAnswered["Q03"]) u.push("st4");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st5");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st6");
+        if (state.score >= 120) u.push("st7");
+        if (state.score >= 250) u.push("st8");
+        return u;
+      }
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakes();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function renderPuzzleGame() {
+        const wrap = document.getElementById("puzzleGameContainer");
+        wrap.innerHTML = "";
+        PUZZLE_STATES.forEach((st) => {
+          const box = document.createElement("div");
+          box.className = "game-item";
+          const done = state.puzzleDone[st.id];
+          box.innerHTML = `
+            <div style="font-weight:700;">${st.name}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              <button class="btn btn-ghost" data-g="NNS">NNS 海峡殖民地</button>
+              <button class="btn btn-ghost" data-g="NNMB">NNMB 马来联邦</button>
+              <button class="btn btn-ghost" data-g="NNMTB">NNMTB 马来属邦</button>
+              <button class="btn btn-ghost" data-g="BORNEO">婆罗洲 (Brooke/SBUB)</button>
+            </div>
+            <div class="feedback ${done ? "ok" : ""}" style="${done ? "" : "display:none;"}">${done ? "✓ 拼图正确！" : ""}</div>
+          `;
+          const fb = box.querySelector(".feedback");
+          box.querySelectorAll("button").forEach((b) => {
+            b.addEventListener("click", () => {
+              if (b.dataset.g === st.group) {
+                state.puzzleDone[st.id] = true;
+                state.puzzleCombo += 1;
+                document.getElementById("puzzleCombo").textContent = state.puzzleCombo;
+                fb.className = "feedback ok";
+                fb.style.display = "block";
+                fb.textContent = "✓ 归类正确！+10 积分。";
+                addScore(10);
+              } else {
+                state.puzzleCombo = 0;
+                document.getElementById("puzzleCombo").textContent = 0;
+                fb.className = "feedback err";
+                fb.style.display = "block";
+                fb.textContent = `✗ 再核对口诀！${st.name} 属于 ${st.group}。`;
+                recordMistake({ id: "PUZ_" + st.id, source: "Admin Puzzle", prompt: st.name, wrongAnswer: b.textContent, correctAnswer: st.group });
+              }
+              saveState();
+            });
+          });
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderImpactCards() {
+        const grid = document.getElementById("impactFlipGrid");
+        grid.innerHTML = "";
+        IMPACT_CARDS.forEach((c) => {
+          const card = document.createElement("div");
+          card.className = "flip-card";
+          card.innerHTML = `<strong>${c.title}</strong><div style="font-size:0.84rem;color:var(--muted);margin-top:8px;">点击翻看影响</div>`;
+          let flipped = false;
+          card.addEventListener("click", () => {
+            flipped = !flipped;
+            card.classList.toggle("flipped", flipped);
+            card.innerHTML = flipped
+              ? `<strong>${c.title}</strong><p style="margin-top:8px;color:var(--teal);font-weight:700;">${c.text}</p>`
+              : `<strong>${c.title}</strong><div style="font-size:0.84rem;color:var(--muted);margin-top:8px;">点击翻看影响</div>`;
+            addScore(2);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderInvaderGame() {
+        const wrap = document.getElementById("invaderGameContainer");
+        wrap.innerHTML = "";
+        INVADER_MATCHES.forEach((item) => {
+          const box = document.createElement("div");
+          box.className = "game-item";
+          const done = state.invaderDone[item.id];
+          const sel = document.createElement("select");
+          sel.className = "btn btn-ghost";
+          sel.innerHTML = `<option value="">-- 选择对应地区/时期 --</option>` + INVADER_CHOICES.map((r) => `<option value="${r}" ${done === r ? "selected" : ""}>${r}</option>`).join("");
+          const fb = document.createElement("div");
+          fb.className = "feedback " + (done ? "ok" : "");
+          fb.style.display = done ? "block" : "none";
+          if (done) fb.textContent = "✓ 配对正确：" + done;
+          sel.addEventListener("change", () => {
+            if (!sel.value) return;
+            if (sel.value === item.ans) {
+              state.invaderDone[item.id] = sel.value;
+              fb.className = "feedback ok";
+              fb.style.display = "block";
+              fb.textContent = "✓ 配对正确！+10 积分。";
+              addScore(10);
+            } else {
+              fb.className = "feedback err";
+              fb.style.display = "block";
+              fb.textContent = `✗ 正确答案为 ${item.ans}。`;
+              recordMistake({ id: "INV_" + item.id, source: "Invader Matcher", prompt: item.clue, wrongAnswer: sel.value, correctAnswer: item.ans });
+            }
+            saveState();
+          });
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">${item.clue}</div>`;
+          box.append(sel, fb);
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters");
+        row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const p = document.createElement("button");
+          p.className = "pill" + (activeQuizSub === sub.id ? " active" : "");
+          p.textContent = sub.label;
+          p.addEventListener("click", () => { activeQuizSub = sub.id; random5Ids = null; renderQuizFilters(); renderQuiz(); });
+          row.appendChild(p);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        else if (activeQuizSub !== "all") list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, idx) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${idx + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.correct ? "ok" : "err"); fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain; }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div"); pool.className = "chip-pool";
+            const slot = document.createElement("div"); slot.className = "chip-slot";
+            const paint = () => {
+              pool.innerHTML = ""; slot.innerHTML = "";
+              q.chips.forEach((ch) => {
+                if (!sel.includes(ch)) {
+                  const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = ch;
+                  chip.addEventListener("click", () => { sel.push(ch); orderSelections[q.id] = sel; paint(); });
+                  pool.appendChild(chip);
+                }
+              });
+              sel.forEach((ch, k) => {
+                const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = `${k + 1}. ${ch}`;
+                chip.addEventListener("click", () => { sel.splice(k, 1); paint(); });
+                slot.appendChild(chip);
+              });
+            };
+            paint();
+            const checkBtn = document.createElement("button"); checkBtn.className = "btn btn-primary"; checkBtn.textContent = "核对顺序";
+            checkBtn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder);
+              state.quizAnswered[q.id] = { correct: ok };
+              fb.style.display = "block";
+              if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 顺序正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+              else { fb.className = "feedback err"; fb.textContent = "✗ 顺序有误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") }); }
+              saveState();
+              document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, checkBtn);
+          } else {
+            q.options.forEach((opt, oi) => {
+              const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = oi === q.ans;
+                state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong");
+                fb.style.display = "block";
+                if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 回答正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+                else { fb.className = "feedback err"; fb.textContent = "✗ 回答错误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] }); }
+                saveState();
+                document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+      }
+
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer");
+        container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.topic}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area");
+          const schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => {
+            hintsArea.innerHTML = "";
+            for (let k = 0; k < s; k++) { const h = document.createElement("div"); h.className = "feedback ok"; h.textContent = item.hints[k]; hintsArea.appendChild(h); }
+          };
+          paintHints(step);
+          card.querySelector(".btn-hint").addEventListener("click", () => {
+            const cur = state.inquiryHints[item.id] || 0;
+            if (cur < 3) { state.inquiryHints[item.id] = cur + 1; addScore(5); saveState(); paintHints(cur + 1); }
+          });
+          card.querySelector(".btn-scheme").addEventListener("click", () => {
+            schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none";
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer");
+        container.innerHTML = "";
+        if (!state.mistakes.length) { container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>'; return; }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `
+            <div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div>
+            <div style="font-weight:700;margin:6px 0;">${m.prompt}</div>
+            <div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div>
+            <div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div>
+            <button class="btn btn-primary" style="margin-top:10px;">重做此题 (Retry)</button>
+          `;
+          card.querySelector("button").addEventListener("click", () => {
+            state.mistakes.splice(idx, 1); saveState(); renderMistakes(); document.querySelector('[data-tab="quiz"]').click();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid");
+        const unlocked = computeUnlockedStickers();
+        grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id);
+          const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `<div style="font-size:2.2rem;">${st.icon}</div><div style="font-weight:800;margin-top:6px;">${st.name}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div><div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm"), tDark = document.getElementById("toggleDark"), tAuto = document.getElementById("toggleAutoSave"), sFont = document.getElementById("selectFontSize"), modal = document.getElementById("resetModal");
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm);
+          document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm; tDark.checked = !!state.settings.dark; tAuto.checked = !!state.settings.autoSave; sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; saveState(); });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState(); quizSessionScore = 0; random5Ids = null; saveState(); apply();
+          renderPuzzleGame(); renderImpactCards(); renderInvaderGame(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers();
+          modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs(); renderPuzzleGame(); renderImpactCards(); renderInvaderGame(); renderQuizFilters(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers(); initSettings(); updateHeaderCounters();
+        document.getElementById("btnRandom5").addEventListener("click", () => {
+          const pool = QUIZ_QUESTIONS.map((q) => q.id);
+          for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+          random5Ids = pool.slice(0, 5); quizSessionScore = 0; renderQuiz();
+        });
+        document.getElementById("btnClearMistakes").addEventListener("click", () => { state.mistakes = []; saveState(); renderMistakes(); });
+      });
+    })();
+  </script>
+</body>
+</html>

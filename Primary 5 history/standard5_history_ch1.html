@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第一单元：国家保护伞的君主制度 (Sejarah Tahun 5)</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-2: #fdf8ee;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --primary: #8b1e24;
+      --primary-2: #b91c1c;
+      --gold: #d4a017;
+      --gold-soft: #fef3c7;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #e2d9c8;
+      --shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #12151c;
+      --surface: #1b202b;
+      --surface-2: #242b3a;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #e0525a;
+      --primary-2: #f87171;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #2e3748;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term {
+      color: var(--teal);
+      font-weight: 600;
+      font-style: italic;
+    }
+    body.hide-bm .bm-term,
+    body.hide-bm .bm-inline {
+      display: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary) 0%, #5c1216 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 18px 0;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: calc(1.18rem * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: calc(0.84rem * var(--font-scale));
+      opacity: 0.9;
+    }
+    .counters {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 12px;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: calc(1.22rem * var(--font-scale));
+      font-weight: 800;
+    }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+    .comic-panel {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .flip-card {
+      background: var(--surface-2);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .flip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .flip-card.flipped { background: var(--indigo-soft); border-color: var(--indigo); }
+
+    .era-card {
+      border-radius: 14px;
+      padding: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+    }
+    .era-1 { border-top: 6px solid #b91c1c; }
+    .era-2 { border-top: 6px solid #d97706; }
+    .era-3 { border-top: 6px solid #0f766e; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.9rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .sorter-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .sorter-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .map-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .map-btn.collected { border-color: var(--gold); background: var(--gold-soft); color: #78350f; }
+    body.dark .map-btn.collected { color: #fde68a; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #92400e; }
+    body.dark .badge-diff { color: #fcd34d; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .chip-pool, .chip-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      margin: 8px 0;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--indigo);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 1: Institution of the Monarchy (五年级历史 • 第一单元：国家保护伞的君主制度)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Story &amp; Revision App (故事记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">1.1 为什么君主是“国家保护伞”？(The "Big Umbrella" Metaphor: Raja &amp; Kerajaan)</h2>
+        <div class="grid-2">
+          <div>
+            <p>
+              在早期马来王国（<span class="bm-term">Kerajaan Melayu Awal</span>）至马六甲苏丹王朝时代，君主（<span class="bm-term">Raja / Sultan</span>）是政府的首脑，庇护人民（<span class="bm-term">Rakyat</span>）与王国（<span class="bm-term">Kerajaan</span>），维持和平、团结与繁荣。伊斯兰教传入后，多数拉惹改称苏丹（<span class="bm-term">Sultan</span>）。
+            </p>
+            <div class="hook-box">
+              记忆口诀：“有王才有国，君主保护伞；人民齐团结，国家才平安。”
+            </div>
+            <p style="color:var(--muted);font-size:0.9rem;">
+              你知道吗？根据课本（SJ_BT.pdf），君主制度是我国重要的国家遗产（<span class="bm-term">Warisan Negara</span>），也是国家原则第二条“忠于君国”的根基。
+            </p>
+          </div>
+          <div class="comic-panel">
+            <svg viewBox="0 0 360 190" width="100%" aria-label="国家保护伞示意图">
+              <rect x="0" y="0" width="360" height="190" rx="12" fill="#eff6ff"/>
+              <path d="M40 105 Q180 12 320 105 Z" fill="#8b1e24" stroke="#d4a017" stroke-width="4"/>
+              <circle cx="180" cy="36" r="10" fill="#facc15"/>
+              <line x1="180" y1="105" x2="180" y2="162" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+              <text x="180" y="84" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="bold">Raja / Sultan 君主</text>
+              <circle cx="95" cy="144" r="16" fill="#0f766e"/>
+              <text x="95" y="176" text-anchor="middle" fill="#1f2937" font-size="12" font-weight="bold">Rakyat 人民</text>
+              <circle cx="265" cy="144" r="16" fill="#3730a3"/>
+              <text x="265" y="176" text-anchor="middle" fill="#1f2937" font-size="12" font-weight="bold">Kerajaan 王国</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">1.2 历史小漫画：千年前的君民契约 (Waadat, Daulat &amp; Derhaka)</h2>
+        <div class="grid-3">
+          <div class="comic-panel">
+            <svg viewBox="0 0 220 110" width="100%">
+              <rect width="220" height="110" rx="10" fill="#fef3c7"/>
+              <circle cx="65" cy="58" r="22" fill="#8b1e24"/>
+              <circle cx="155" cy="58" r="22" fill="#0f766e"/>
+              <path d="M87 58 L133 58" stroke="#d4a017" stroke-width="6" stroke-dasharray="6 4"/>
+              <text x="110" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Waadat 契约</text>
+              <text x="110" y="100" text-anchor="middle" font-size="11" fill="#374151">公平统治 × 永不背叛</text>
+            </svg>
+            <strong>Panel 1: 君臣协议</strong>
+            <p style="font-size:0.88rem;margin:6px 0 0;">斯里德里布阿纳（<span class="bm-term">Seri Teri Buana</span>）与德芒乐巴尔达温（<span class="bm-term">Demang Lebar Daun</span>）立约：君主公正不侮辱人民，人民效忠不叛逆（<span class="bm-term">Derhaka</span>）。</p>
+          </div>
+          <div class="comic-panel">
+            <svg viewBox="0 0 220 110" width="100%">
+              <rect width="220" height="110" rx="10" fill="#e0e7ff"/>
+              <polygon points="110,18 135,55 110,92 85,55" fill="#d4a017"/>
+              <text x="110" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">Daulat</text>
+              <text x="110" y="104" text-anchor="middle" font-size="11" fill="#1e1b4b">Keris &amp; Nobat 御用器物</text>
+            </svg>
+            <strong>Panel 2: 君权与御物</strong>
+            <p style="font-size:0.88rem;margin:6px 0 0;">君权（<span class="bm-term">Daulat</span>，源自阿拉伯语 <em>daulah</em>）象征最高主权，由御用器物（<span class="bm-term">Alat Kebesaran Diraja</span>）彰显。</p>
+          </div>
+          <div class="comic-panel">
+            <svg viewBox="0 0 220 110" width="100%">
+              <rect width="220" height="110" rx="10" fill="#dcfce7"/>
+              <text x="110" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">Bahasa Istana</text>
+              <text x="110" y="72" text-anchor="middle" font-size="12" fill="#166534">点击下方翻卡挑战！</text>
+              <text x="110" y="96" text-anchor="middle" font-size="11" fill="#15803d">Santap • Beradu • Murka</text>
+            </svg>
+            <strong>Panel 3: 王室用语</strong>
+            <p style="font-size:0.88rem;margin:6px 0 0;">了解王室礼仪用语，加深对君主尊严与传统文化的认识。</p>
+          </div>
+        </div>
+
+        <h3 style="margin:16px 0 8px;color:var(--primary);">点击翻卡：王室用语 (Bahasa Istana Flip-Cards)</h3>
+        <div class="grid-4" id="flipCardsGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">1.3 时空穿梭机：君主制度的三次变身 (Evolution of the Monarchy)</h2>
+        <div class="grid-3">
+          <div class="era-card era-1">
+            <strong>Level 1: 英殖民前（君主专制）</strong>
+            <p style="font-size:0.9rem;"><span class="bm-term">Pemerintahan Beraja Mutlak</span> — 拉惹或苏丹拥有行政、司法、律法与外交绝对权力，由大臣（<span class="bm-term">Pembesar</span>）协助。</p>
+          </div>
+          <div class="era-card era-2">
+            <strong>Level 2: 英殖民与日据时期</strong>
+            <p style="font-size:0.9rem;"><span class="bm-term">Sistem Residen / Penasihat</span> — 参政司/顾问官或日军掌控行政与税收；苏丹保留伊斯兰教与马来风俗领袖地位。</p>
+          </div>
+          <div class="era-card era-3">
+            <strong>Level 3: 独立至今（君主立宪）</strong>
+            <p style="font-size:0.9rem;"><span class="bm-term">Raja Berperlembagaan</span> — 依宪法行使权力；九位马来统治者每5年轮流推选国家元首（<span class="bm-term">Yang di-Pertuan Agong</span>）。</p>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <h3 style="color:var(--teal);margin:0 0 8px;">互动小游戏 1：时空能量分类站 (Time-Travel Power Sorter) — 连击：<span id="sorterCombo">0</span></h3>
+          <div id="sorterContainer"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">1.4 超强口诀：一秒记住全马各州统治者称号！</h2>
+        <div class="hook-box">
+          <div>• <strong>七个苏丹</strong>：“柔吉丹彭霹雪登，七州苏丹最常见”（Johor, Kedah, Kelantan, Pahang, Perak, Selangor, Terengganu = Sultan）</div>
+          <div>• <strong>两个特别王室称号</strong>：“玻璃市叫 Raja（拉惹），森美兰叫 Yang di-Pertuan Besar（严端）”</div>
+          <div>• <strong>四个无苏丹州属</strong>：“马六甲、槟城、沙巴、砂拉越，没有苏丹叫 Yang di-Pertua Negeri（州元首）”</div>
+        </div>
+
+        <h3 style="color:var(--primary);margin:14px 0 8px;">互动小游戏 2：全马州属称号寻宝图 (State Title Treasure Map)</h3>
+        <svg viewBox="0 0 560 120" width="100%" style="margin-bottom:10px;" aria-label="马来西亚统治者称号横幅">
+          <rect x="0" y="0" width="560" height="120" rx="12" fill="#fef9c3" stroke="#d4a017" stroke-width="2"/>
+          <text x="280" y="34" text-anchor="middle" font-size="16" font-weight="bold" fill="#8b1e24">MALAYSIA ROYAL &amp; STATE HEADS TREASURE BOARD</text>
+          <text x="280" y="62" text-anchor="middle" font-size="13" fill="#1f2937">点击下方各州/直辖区，选出正确称号收集皇冠（已收集：<span id="crownCountMap">0</span>/14）</text>
+          <text x="280" y="92" text-anchor="middle" font-size="12" fill="#0f766e">世界君主国彩蛋：英国、日本、泰国、文莱、沙特阿拉伯、丹麦、摩洛哥</text>
+        </svg>
+        <div class="grid-4" id="stateMapGrid"></div>
+        <div id="mapFeedback" class="feedback" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35 QUESTIONS) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25 QUESTIONS) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题史料/时间线分析（30%）与 5 题高层次思维 KBAT（20%）。请先尝试作答，再按「+1 提示」逐层思考。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES NOTEBOOK -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题 (Clear All)</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与皇家贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <p>完成测验、寻宝与历史探究即可解锁以下 8 枚徽章：</p>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div>
+            <strong>显示马来文专有名词 (Show Official BM Terms)</strong>
+            <div style="font-size:0.86rem;color:var(--muted);">在中文与英文旁显示括号内的马来文关键词</div>
+          </div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>深色模式 (Dark Mode)</strong>
+            <div style="font-size:0.86rem;color:var(--muted);">适合晚间或低光环境复习</div>
+          </div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>自动保存错题 (Auto-save Wrong Answers)</strong>
+            <div style="font-size:0.86rem;color:var(--muted);">答错测验或探究题时自动加入错题本</div>
+          </div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>字体大小 (Text Size)</strong>
+            <div style="font-size:0.86rem;color:var(--muted);">切换标准或大号字体</div>
+          </div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div>
+            <strong>重置所有进度 (Reset All Progress)</strong>
+            <div style="font-size:0.86rem;color:var(--muted);">清除积分、连胜、错题本与贴纸</div>
+          </div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空你的积分、错题记录与已解锁贴纸，无法撤销。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit1_state_v1";
+
+      const FLIP_CARDS = [
+        { common: "Eat (吃)", royal: "Santap (进膳)", bm: "Santap" },
+        { common: "Sleep (睡)", royal: "Beradu (就寝)", bm: "Beradu" },
+        { common: "Angry (生气)", royal: "Murka (震怒)", bm: "Murka" },
+        { common: "Bath (洗澡)", royal: "Bersiram (沐浴)", bm: "Bersiram" }
+      ];
+
+      const SORTER_ITEMS = [
+        { id: "s1", text: "君主拥有行政、司法、律法与外交绝对权力 (Pemerintahan Beraja Mutlak)", era: "era1" },
+        { id: "s2", text: "英国参政司/顾问官或日军掌控行政与税收，苏丹保留宗教与风俗地位", era: "era2" },
+        { id: "s3", text: "依联邦宪法行使权力，九位马来统治者每5年轮流推选国家元首", era: "era3" },
+        { id: "s4", text: "大臣（Pembesar）在传统王国中协助拉惹或苏丹处理州务", era: "era1" }
+      ];
+
+      const STATES_MAP = [
+        { name: "Johor 柔佛", title: "Sultan" },
+        { name: "Kedah 吉打", title: "Sultan" },
+        { name: "Kelantan 吉兰丹", title: "Sultan" },
+        { name: "Pahang 彭亨", title: "Sultan" },
+        { name: "Perak 霹雳", title: "Sultan" },
+        { name: "Selangor 雪兰莪", title: "Sultan" },
+        { name: "Terengganu 登嘉楼", title: "Sultan" },
+        { name: "Perlis 玻璃市", title: "Raja" },
+        { name: "Negeri Sembilan 森美兰", title: "Yang di-Pertuan Besar" },
+        { name: "Melaka 马六甲", title: "Yang di-Pertua Negeri" },
+        { name: "Pulau Pinang 槟城", title: "Yang di-Pertua Negeri" },
+        { name: "Sabah 沙巴", title: "Yang di-Pertua Negeri" },
+        { name: "Sarawak 砂拉越", title: "Yang di-Pertua Negeri" },
+        { name: "Wilayah Persekutuan 直辖区", title: "Yang di-Pertuan Agong" }
+      ];
+
+      const TITLE_CHOICES = ["Sultan", "Raja", "Yang di-Pertuan Besar", "Yang di-Pertua Negeri", "Yang di-Pertuan Agong"];
+
+      const STICKERS = [
+        { id: "st1", icon: "☂️", name: "保护伞小卫士", desc: "浏览总结并完成互动" },
+        { id: "st2", icon: "⏳", name: "时空小旅人 (Time-Travel Explorer)", desc: "答对分类站题目" },
+        { id: "st3", icon: "🤝", name: "契约通 (Waadat Scholar)", desc: "答对君臣协议测验" },
+        { id: "st4", icon: "👑", name: "各州称号达人 (State Title Master)", desc: "收集至少 5 个州属皇冠" },
+        { id: "st5", icon: "📝", name: "UASA 挑战者", desc: "完成至少 5 道测验题" },
+        { id: "st6", icon: "🧠", name: "KBAT 思维星", desc: "展开历史探究提示与作答" },
+        { id: "st7", icon: "🛡️", name: "爱国小公民 (Patriotic Citizen)", desc: "累计积分达 120 分" },
+        { id: "st8", icon: "🏆", name: "君主制度专家", desc: "累计积分达 250 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "1.1", label: "1.1 Raja & Kerajaan" },
+        { id: "1.2", label: "1.2 Daulat, Derhaka & Waadat" },
+        { id: "1.3", label: "1.3 Evolution of Monarchy" },
+        { id: "1.4", label: "1.4 State Titles & Patriotism" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "1.1", prompt: "在早期马来王国中，谁是政府的首脑？（Who is the head of government?）", options: ["Raja 或 Sultan（拉惹或苏丹）", "Bendahara（宰相）", "Pedagang（商人）", "Nelayan（渔夫）"], ans: 0, explain: "君主（Raja / Sultan）是政府的首脑，庇护国家与人民。" },
+        { id: "Q02", type: "mcq", sub: "1.1", prompt: "“Kerajaan（王国/政府）”在历史课本中指的是什么？", options: ["君主统治的州属或国家", "皇宫里的花园", "全国的学校", "海上的船队"], ans: 0, explain: "政府（Kerajaan）指由君主统治的州属或国家。" },
+        { id: "Q03", type: "mcq", sub: "1.1", prompt: "伊斯兰教传入马来世界后，大多数统治者的称号有何变化？", options: ["多改用 Sultan（苏丹）", "全部改称 Gabenor", "取消君主称号", "改称 Presiden"], ans: 0, explain: "伊斯兰教义传入后，多数拉惹改用苏丹（Sultan）称号。" },
+        { id: "Q04", type: "mcq", sub: "1.1", prompt: "为什么君主制度被称为“国家保护伞”（Payung Negara）？", options: ["象征庇护人民、维护和平与团结", "只负责下雨天遮阳", "只管理港口税收", "取代所有法院"], ans: 0, explain: "君主制度象征团结、稳定与国家遗产。" },
+        { id: "Q05", type: "mcq", sub: "1.2", prompt: "《马来纪年》（Sulalatus Salatin）记载了哪两位人物的君臣协议（Waadat）？", options: ["Seri Teri Buana 与 Demang Lebar Daun", "Parameswara 与 Hang Tuah", "Tunku Abdul Rahman 与 Onn Jaafar", "Mat Salleh 与 Rentap"], ans: 0, explain: "君主斯里德里布阿纳与人民德芒乐巴尔达温立下效忠协议。" },
+        { id: "Q06", type: "mcq", sub: "1.2", prompt: "“Daulat（君权）”一词源自哪个语言，原意为何？", options: ["阿拉伯语 daulah，意指国家或政府", "葡萄牙语，意指堡垒", "荷兰语，意指地图", "日语，意指旗帜"], ans: 0, explain: "Daulat 源自阿拉伯语 daulah，象征君主执政权力。" },
+        { id: "Q07", type: "mcq", sub: "1.2", prompt: "“Derhaka（背叛）”指的是什么行为？", options: ["人民违逆拉惹或苏丹的命令", "君主巡视州属", "人民参加国庆游行", "大臣协助治理"], ans: 0, explain: "背叛表示违逆君主命令，传统上将受相应惩罚。" },
+        { id: "Q08", type: "mcq", sub: "1.2", prompt: "君臣协议中，君主答应人民的条件是什么？", options: ["公正无私统治且不侮辱人民", "免除所有贸易", "让人民制定宪法", "关闭皇宫"], ans: 0, explain: "君主承诺公正统治、不羞辱子民；人民承诺效忠不背叛。" },
+        { id: "Q09", type: "mcq", sub: "1.2", prompt: "下列哪一项是国家元首的御用器物（Alat Kebesaran Diraja）？", options: ["Keris Panjang Diraja（皇家长剑）", "Kompas Pelaut", "Peta Dunia", "Mesin Cetak"], ans: 0, explain: "皇家长剑、世俗权杖（Cogan Alam）与黄盖伞皆为御用器物。" },
+        { id: "Q10", type: "mcq", sub: "1.2", prompt: "王室用语（Bahasa Istana）中，“Santap”的意思是？", options: ["进膳 / 用餐", "就寝 / 睡觉", "震怒 / 生气", "出巡 / 旅行"], ans: 0, explain: "Santap 指君主进膳；Beradu 指就寝；Murka 指震怒。" },
+        { id: "Q11", type: "mcq", sub: "1.3", prompt: "早期马来王国时期，君主在行政上拥有怎样的权力？", options: ["绝对权力（Pemerintahan Beraja Mutlak）", "没有权力", "仅由议会决定", "由联合国委任"], ans: 0, explain: "早期君主掌管行政、司法、律法与外交。" },
+        { id: "Q12", type: "mcq", sub: "1.3", prompt: "英殖民时代，英国官员主要负责什么事务？", options: ["担任行政顾问并介入行政管理", "成为伊斯兰教最高教长", "取代马来语为国语", "废除所有州属"], ans: 0, explain: "苏丹仍是州统治者与伊斯兰教、马来风俗领袖，但失去绝对行政权。" },
+        { id: "Q13", type: "mcq", sub: "1.3", prompt: "日据时期（1942年起），马来州属的行政事务由谁管理？", options: ["日本总督", "马来统治者理事会", "联邦宪法法院", "东盟秘书处"], ans: 0, explain: "日据时期苏丹不再拥有绝对行政权，行政由日本总督管理。" },
+        { id: "Q14", type: "mcq", sub: "1.3", prompt: "我国独立后确立了哪一项制度？", options: ["君主立宪制与国家元首制度", "军事独裁制", "城邦共和制", "无政府制"], ans: 0, explain: "独立后确立君主立宪制（Raja Berperlembagaan）与国家元首制度。" },
+        { id: "Q15", type: "mcq", sub: "1.3", prompt: "国家元首（Yang di-Pertuan Agong）由谁推举产生？", options: ["马来统治者理事会（Majlis Raja-Raja）", "各州议会议长", "学校家教协会", "国际法庭"], ans: 0, explain: "九位马来统治者通过马来统治者理事会轮流推举国家元首。" },
+        { id: "Q16", type: "mcq", sub: "1.4", prompt: "玻璃市（Perlis）州统治者的称号是？", options: ["Raja（拉惹）", "Sultan（苏丹）", "Yang di-Pertuan Besar", "Yang di-Pertua Negeri"], ans: 0, explain: "玻璃市州统治者称为 Raja。" },
+        { id: "Q17", type: "mcq", sub: "1.4", prompt: "森美兰（Negeri Sembilan）州统治者的称号是？", options: ["Yang di-Pertuan Besar（严端）", "Raja", "Yang di-Pertua Negeri", "Gabenor"], ans: 0, explain: "森美兰统治者称为最高统治者或严端（Yang di-Pertuan Besar）。" },
+        { id: "Q18", type: "mcq", sub: "1.4", prompt: "下列哪一组州属没有实行君主制度，由州元首领导？", options: ["槟城、马六甲、砂拉越、沙巴", "柔佛、吉打、彭亨、雪兰莪", "霹雳、登嘉楼、吉兰丹、玻璃市", "森美兰、柔佛、槟城、吉打"], ans: 0, explain: "槟城、马六甲、砂拉越与沙巴的州元首由国家元首委任。" },
+        { id: "Q19", type: "mcq", sub: "1.4", prompt: "吉隆坡、布城与纳闽联邦直辖区的最高统治者是谁？", options: ["Yang di-Pertuan Agong（国家元首）", "各州州务大臣", "市长", "首相"], ans: 0, explain: "国家元首是联邦直辖区的最高统治者。" },
+        { id: "Q20", type: "mcq", sub: "1.4", prompt: "君臣协议在国家原则（Rukun Negara）中体现为哪一条？", options: ["忠于君国（Kesetiaan kepada Raja dan Negara）", "信奉上苍", "尊法守纪", "培养德行"], ans: 0, explain: "国家原则第二条“忠于君国”延续了效忠君主的传统。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "1.2", prompt: "配对题：选出与 “Daulat” 最匹配的解释。", options: ["象征君主执政权力与尊严", "人民违逆君主命令", "州属的最高行政长官", "国家元首的官邸"], ans: 0, explain: "Daulat 象征君主的执政权力与国家主权。" },
+        { id: "Q22", type: "match", sub: "1.2", prompt: "配对题：选出与 “Waadat” 最匹配的解释。", options: ["君主与人民之间的效忠协议", "英国参政司条约", "联邦宪法修正案", "州议会辩论规则"], ans: 0, explain: "Waadat 指《马来纪年》记载的君臣协议。" },
+        { id: "Q23", type: "match", sub: "1.2", prompt: "配对题：王室用语 “Beradu” 对应哪项含义？", options: ["就寝 / 睡觉", "进膳 / 用餐", "震怒 / 生气", "召见大臣"], ans: 0, explain: "Beradu 意为就寝。" },
+        { id: "Q24", type: "match", sub: "1.3", prompt: "配对题：选出与 “Raja Berperlembagaan” 最匹配的解释。", options: ["君主依宪法行使权力的制度", "殖民总督直接统治", "无君主共和国", "地方酋长自治"], ans: 0, explain: "独立后我国实行君主立宪制度。" },
+        { id: "Q25", type: "match", sub: "1.4", prompt: "配对题：掌管马来统治者理事会事务的办公室是？", options: ["掌玺大臣办公室（Pejabat Penyimpan Mohor Besar Raja-raja）", "教育部", "气象局", "海关总署"], ans: 0, explain: "掌玺大臣办公室负责处理理事会事务。" },
+
+        { id: "Q26", type: "dropdown", sub: "1.4", prompt: "填空/选择：Sarawak（砂拉越）的首脑称号是？", options: ["Yang di-Pertua Negeri", "Sultan", "Raja", "Yang di-Pertuan Besar"], ans: 0, explain: "砂拉越没有苏丹，州元首由国家元首委任。" },
+        { id: "Q27", type: "dropdown", sub: "1.4", prompt: "填空/选择：Perak（霹雳）的统治者称号是？", options: ["Sultan", "Raja", "Yang di-Pertua Negeri", "Yang di-Pertuan Besar"], ans: 0, explain: "霹雳属于七个苏丹州属之一。" },
+        { id: "Q28", type: "dropdown", sub: "1.4", prompt: "填空/选择：Perlis（玻璃市）的统治者称号是？", options: ["Raja", "Sultan", "Yang di-Pertua Negeri", "Yang di-Pertuan Besar"], ans: 0, explain: "玻璃市州统治者称为 Raja。" },
+        { id: "Q29", type: "dropdown", sub: "1.4", prompt: "填空/选择：Negeri Sembilan（森美兰）的统治者称号是？", options: ["Yang di-Pertuan Besar", "Sultan", "Raja", "Yang di-Pertua Negeri"], ans: 0, explain: "森美兰统治者称为 Yang di-Pertuan Besar。" },
+
+        { id: "Q30", type: "order", sub: "1.3", prompt: "排序题：按时间先后点击词块，排列我国君主制度演变（1→2→3→4）。", chips: ["早期马来王国（绝对权力）", "英殖民顾问制度", "日据时期总督管理", "独立至今（君主立宪）"], expectedOrder: ["早期马来王国（绝对权力）", "英殖民顾问制度", "日据时期总督管理", "独立至今（君主立宪）"], explain: "顺序为：早期马来王国 → 英殖民时期 → 日据时期 → 独立至今。" },
+        { id: "Q31", type: "order", sub: "1.2", prompt: "排序题：按逻辑点击词块，组成君臣协议核心因果。", chips: ["立下君臣协议", "人民效忠不背叛", "君主公正统治", "国家和平繁荣"], expectedOrder: ["立下君臣协议", "人民效忠不背叛", "君主公正统治", "国家和平繁荣"], explain: "协议带来双向责任，促成和平与繁荣。" },
+
+        { id: "Q32", type: "tf", sub: "1.1", prompt: "判断（Betul / Salah）：政权或政府（Kerajaan）是指君主统治的州属或国家。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确，课本明确说明政府指君主统治的州属或国家。" },
+        { id: "Q33", type: "tf", sub: "1.3", prompt: "判断（Betul / Salah）：在日据时期，苏丹在行政上仍拥有绝对权力。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，日据时期苏丹在行政上不再拥有绝对权力。" },
+        { id: "Q34", type: "tf", sub: "1.4", prompt: "判断（Betul / Salah）：州元首是由各州苏丹自行委任的。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，州元首由国家元首委任。" },
+        { id: "Q35", type: "tf", sub: "1.4", prompt: "判断（Betul / Salah）：国家元首制度是在我国独立后确立的。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确，独立后确立国家元首制度。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 ratio -> 13 Recall, 7 Analysis, 5 KBAT)
+      const INQUIRY_SCENARIOS = [
+        "【史料：Sulalatus Salatin】君主与长老立下协议，互守承诺。",
+        "【时间线：15世纪—1957年】马来君主制度历经时代变迁。",
+        "【校园情境】国庆月期间，华小举办“认识国家元首与州属称号”展板比赛。",
+        "【社区情境】多元族群社区共同庆祝国家元首华诞与国庆日。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20; // 5 KBAT (20%)
+        const isAnalysis = !isKbat && idx > 13; // 7 Analysis (30%)
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "史料/时间线分析 (30%)" : "基础回忆与理解 (50%)";
+        const topics = [
+          "君主与政府含义", "君臣协议（Waadat）", "君权（Daulat）与背叛（Derhaka）",
+          "早期至现代君主制度演变", "全马各州统治者称号与国家元首"
+        ];
+        const topic = topics[i % topics.length];
+        return {
+          id: `C${String(idx).padStart(2, "0")}`,
+          num: idx,
+          topic,
+          isKbat,
+          diffLabel,
+          stimulus: INQUIRY_SCENARIOS[i % INQUIRY_SCENARIOS.length],
+          qa: `列出与「${topic}」相关的两个关键名词（附马来文术语）。`,
+          qb: `说明「${topic}」在历史发展或行政运作中的作用。`,
+          qc: isKbat
+            ? `身为五年级小学生，你会如何在日常生活中体现对君主与国家的效忠与团结？`
+            : `为什么马来西亚人应当珍惜并捍卫「${topic}」所代表的国家遗产？`,
+          hints: [
+            "Step 1（回忆故事/口诀）：回想课本第1单元口诀与《马来纪年》君臣协议。",
+            "Step 2（联系因果与公民价值观）：把君主庇护、法治与多元族群团结联系起来。",
+            "Step 3（标准答案与得分点）：(a) 准确术语 2分；(b) 因果说明 2分；(c) 公民行动+价值观 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：把森美兰 Yang di-Pertuan Besar 误写为 Yang di-Pertua Negeri，或 KBAT 题只写口号未举出具体行动。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        crowns: [],
+        sorterDone: {},
+        sorterCombo: 0,
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderCounters();
+      }
+      function addScore(pts) {
+        state.score += pts;
+        saveState();
+      }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        const exists = state.mistakes.some((m) => m.id === item.id);
+        if (!exists) {
+          state.mistakes.unshift(item);
+          saveState();
+        }
+      }
+
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        const unlocked = computeUnlockedStickers();
+        document.getElementById("stickersBadge").textContent = unlocked.length;
+        document.getElementById("crownCountMap").textContent = state.crowns.length;
+      }
+
+      function computeUnlockedStickers() {
+        const u = [];
+        if (state.score >= 10 || state.crowns.length > 0) u.push("st1");
+        if (Object.keys(state.sorterDone).length > 0) u.push("st2");
+        if (state.quizAnswered["Q05"] || state.quizAnswered["Q08"]) u.push("st3");
+        if (state.crowns.length >= 5) u.push("st4");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st5");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st6");
+        if (state.score >= 120) u.push("st7");
+        if (state.score >= 250) u.push("st8");
+        return u;
+      }
+
+      // Tabs
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + target));
+            if (target === "mistakes") renderMistakes();
+            if (target === "stickers") renderStickers();
+          });
+        });
+      }
+
+      // Summary widgets
+      function renderFlipCards() {
+        const grid = document.getElementById("flipCardsGrid");
+        grid.innerHTML = "";
+        FLIP_CARDS.forEach((fc) => {
+          const div = document.createElement("div");
+          div.className = "flip-card";
+          div.innerHTML = `<div style="font-weight:800;font-size:1.05rem;">${fc.common}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">点击翻看王室用语</div>`;
+          let flipped = false;
+          div.addEventListener("click", () => {
+            flipped = !flipped;
+            div.classList.toggle("flipped", flipped);
+            div.innerHTML = flipped
+              ? `<div style="font-weight:800;color:var(--indigo);font-size:1.05rem;">${fc.royal}</div><div style="font-size:0.82rem;margin-top:6px;">再点一次翻回</div>`
+              : `<div style="font-weight:800;font-size:1.05rem;">${fc.common}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">点击翻看王室用语</div>`;
+            addScore(2);
+          });
+          grid.appendChild(div);
+        });
+      }
+
+      function renderSorter() {
+        const wrap = document.getElementById("sorterContainer");
+        wrap.innerHTML = "";
+        SORTER_ITEMS.forEach((item) => {
+          const box = document.createElement("div");
+          box.className = "sorter-item";
+          const doneEra = state.sorterDone[item.id];
+          box.innerHTML = `
+            <div style="font-weight:700;">${item.text}</div>
+            <div class="sorter-btns">
+              <button class="btn btn-ghost" data-era="era1">Level 1: 英殖民前</button>
+              <button class="btn btn-ghost" data-era="era2">Level 2: 英殖民/日据</button>
+              <button class="btn btn-ghost" data-era="era3">Level 3: 独立至今</button>
+            </div>
+            <div class="feedback ${doneEra ? "ok" : ""}" style="${doneEra ? "" : "display:none;"}">${doneEra ? "✓ 已正确归类！" : ""}</div>
+          `;
+          const fb = box.querySelector(".feedback");
+          box.querySelectorAll("button").forEach((b) => {
+            b.addEventListener("click", () => {
+              if (b.dataset.era === item.era) {
+                state.sorterDone[item.id] = true;
+                state.sorterCombo += 1;
+                document.getElementById("sorterCombo").textContent = state.sorterCombo;
+                fb.className = "feedback ok";
+                fb.style.display = "block";
+                fb.textContent = "✓ 分类正确！连击 +1，获得 10 积分。";
+                addScore(10);
+              } else {
+                state.sorterCombo = 0;
+                document.getElementById("sorterCombo").textContent = 0;
+                fb.className = "feedback err";
+                fb.style.display = "block";
+                fb.textContent = "✗ 再想一想该权力属于哪一个时期。";
+                recordMistake({
+                  id: "SORTER_" + item.id,
+                  source: "Summary Sorter",
+                  prompt: item.text,
+                  wrongAnswer: b.textContent,
+                  correctAnswer: item.era.toUpperCase()
+                });
+              }
+              saveState();
+            });
+          });
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderStateMap() {
+        const grid = document.getElementById("stateMapGrid");
+        const fb = document.getElementById("mapFeedback");
+        grid.innerHTML = "";
+        STATES_MAP.forEach((st) => {
+          const btn = document.createElement("button");
+          const hasCrown = state.crowns.includes(st.name);
+          btn.className = "map-btn" + (hasCrown ? " collected" : "");
+          btn.innerHTML = `${hasCrown ? "👑 " : "📍 "}${st.name}<div style="font-size:0.78rem;opacity:0.8;">${hasCrown ? st.title : "点击选择称号"}</div>`;
+          btn.addEventListener("click", () => {
+            const pick = TITLE_CHOICES[(TITLE_CHOICES.indexOf(st.title) + (hasCrown ? 0 : 0)) % TITLE_CHOICES.length];
+            const choice = prompt(`请选择 ${st.name} 的称号：\n1. Sultan\n2. Raja\n3. Yang di-Pertuan Besar\n4. Yang di-Pertua Negeri\n5. Yang di-Pertuan Agong\n\n直接输入英文称号或序号(1-5)：`, st.title);
+            if (choice === null) return;
+            const mapNum = { "1": "Sultan", "2": "Raja", "3": "Yang di-Pertuan Besar", "4": "Yang di-Pertua Negeri", "5": "Yang di-Pertuan Agong" };
+            const normalized = (mapNum[choice.trim()] || choice.trim()).toLowerCase();
+            if (normalized === st.title.toLowerCase()) {
+              if (!state.crowns.includes(st.name)) {
+                state.crowns.push(st.name);
+                addScore(15);
+              }
+              fb.className = "feedback ok";
+              fb.style.display = "block";
+              fb.textContent = `👑 太棒了！${st.name} 的称号正是 ${st.title}。`;
+              renderStateMap();
+            } else {
+              fb.className = "feedback err";
+              fb.style.display = "block";
+              fb.textContent = `✗ 差一点！${st.name} 的正确称号是 ${st.title}。`;
+              recordMistake({
+                id: "MAP_" + st.name,
+                source: "Treasure Map",
+                prompt: st.name,
+                wrongAnswer: choice,
+                correctAnswer: st.title
+              });
+            }
+            saveState();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      // Quiz Mode
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters");
+        row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const pill = document.createElement("button");
+          pill.className = "pill" + (activeQuizSub === sub.id ? " active" : "");
+          pill.textContent = sub.label;
+          pill.addEventListener("click", () => {
+            activeQuizSub = sub.id;
+            random5Ids = null;
+            renderQuizFilters();
+            renderQuiz();
+          });
+          row.appendChild(pill);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) {
+          list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        } else if (activeQuizSub !== "all") {
+          list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+        }
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, i) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${i + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.style.display = prev ? "block" : "none";
+          if (prev) {
+            fb.classList.add(prev.correct ? "ok" : "err");
+            fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain;
+          }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div");
+            pool.className = "chip-pool";
+            const slot = document.createElement("div");
+            slot.className = "chip-slot";
+            const renderChips = () => {
+              pool.innerHTML = "";
+              slot.innerHTML = "";
+              q.chips.forEach((ch) => {
+                if (!sel.includes(ch)) {
+                  const c = document.createElement("span");
+                  c.className = "chip";
+                  c.textContent = ch;
+                  c.addEventListener("click", () => {
+                    sel.push(ch);
+                    orderSelections[q.id] = sel;
+                    renderChips();
+                  });
+                  pool.appendChild(c);
+                }
+              });
+              sel.forEach((ch, idx) => {
+                const c = document.createElement("span");
+                c.className = "chip";
+                c.textContent = `${idx + 1}. ${ch}`;
+                c.addEventListener("click", () => {
+                  sel.splice(idx, 1);
+                  renderChips();
+                });
+                slot.appendChild(c);
+              });
+            };
+            renderChips();
+            const checkBtn = document.createElement("button");
+            checkBtn.className = "btn btn-teal";
+            checkBtn.textContent = "核对顺序";
+            checkBtn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder);
+              state.quizAnswered[q.id] = { correct: ok };
+              fb.style.display = "block";
+              if (ok) {
+                fb.className = "feedback ok";
+                fb.textContent = "✓ 顺序正确！+10 分。" + q.explain;
+                quizSessionScore += 10;
+                addScore(10);
+              } else {
+                fb.className = "feedback err";
+                fb.textContent = "✗ 顺序有误。" + q.explain;
+                recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") });
+              }
+              saveState();
+              document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, checkBtn);
+          } else {
+            q.options.forEach((opt, idx) => {
+              const b = document.createElement("button");
+              b.className = "option-btn";
+              b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = idx === q.ans;
+                state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong");
+                fb.style.display = "block";
+                if (ok) {
+                  fb.className = "feedback ok";
+                  fb.textContent = "✓ 回答正确！+10 分。" + q.explain;
+                  quizSessionScore += 10;
+                  addScore(10);
+                } else {
+                  fb.className = "feedback err";
+                  fb.textContent = "✗ 回答错误。" + q.explain;
+                  recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] });
+                }
+                saveState();
+                document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+      }
+
+      // Historical Inquiry & KBAT Lab
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer");
+        container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.topic}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area");
+          const schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => {
+            hintsArea.innerHTML = "";
+            for (let k = 0; k < s; k++) {
+              const h = document.createElement("div");
+              h.className = "feedback ok";
+              h.textContent = item.hints[k];
+              hintsArea.appendChild(h);
+            }
+          };
+          paintHints(step);
+
+          card.querySelector(".btn-hint").addEventListener("click", () => {
+            const cur = state.inquiryHints[item.id] || 0;
+            if (cur < 3) {
+              state.inquiryHints[item.id] = cur + 1;
+              addScore(5);
+              saveState();
+              paintHints(cur + 1);
+            }
+          });
+          card.querySelector(".btn-scheme").addEventListener("click", () => {
+            schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none";
+          });
+          container.appendChild(card);
+        });
+      }
+
+      // Mistakes
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer");
+        container.innerHTML = "";
+        if (!state.mistakes.length) {
+          container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>';
+          return;
+        }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          card.innerHTML = `
+            <div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div>
+            <div style="font-weight:700;margin:6px 0;">${m.prompt}</div>
+            <div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div>
+            <div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div>
+            <button class="btn btn-teal" style="margin-top:10px;">重做此题 (Retry)</button>
+          `;
+          card.querySelector("button").addEventListener("click", () => {
+            state.mistakes.splice(idx, 1);
+            saveState();
+            renderMistakes();
+            document.querySelector('[data-tab="quiz"]').click();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      // Stickers
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid");
+        const unlocked = computeUnlockedStickers();
+        grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id);
+          const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `
+            <div style="font-size:2.2rem;">${st.icon}</div>
+            <div style="font-weight:800;margin-top:6px;">${st.name}</div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div>
+            <div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      // Settings & Modal
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm");
+        const tDark = document.getElementById("toggleDark");
+        const tAuto = document.getElementById("toggleAutoSave");
+        const sFont = document.getElementById("selectFontSize");
+        const modal = document.getElementById("resetModal");
+
+        const applySettings = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm);
+          document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm;
+          tDark.checked = !!state.settings.dark;
+          tAuto.checked = !!state.settings.autoSave;
+          sFont.value = state.settings.fontScale || "1";
+        };
+        applySettings();
+
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); applySettings(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); applySettings(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; saveState(); });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); applySettings(); });
+
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState();
+          quizSessionScore = 0;
+          random5Ids = null;
+          saveState();
+          applySettings();
+          renderSorter();
+          renderStateMap();
+          renderQuiz();
+          renderInquiry();
+          renderMistakes();
+          renderStickers();
+          modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs();
+        renderFlipCards();
+        renderSorter();
+        renderStateMap();
+        renderQuizFilters();
+        renderQuiz();
+        renderInquiry();
+        renderMistakes();
+        renderStickers();
+        initSettings();
+        updateHeaderCounters();
+
+        document.getElementById("btnRandom5").addEventListener("click", () => {
+          const pool = QUIZ_QUESTIONS.map((q) => q.id);
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          random5Ids = pool.slice(0, 5);
+          quizSessionScore = 0;
+          renderQuiz();
+        });
+
+        document.getElementById("btnClearMistakes").addEventListener("click", () => {
+          state.mistakes = [];
+          saveState();
+          renderMistakes();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

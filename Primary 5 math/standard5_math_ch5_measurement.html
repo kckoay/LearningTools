@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Standard 5 Math • Ch 5: Measurement (五年级数学 • 第五单元：度量衡)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fa;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --border: #cbd5e1;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --primary-light: #1e3a8a;
+    --accent: #fbbf24;
+    --accent-light: #451a03;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --purple: #a78bfa;
+    --purple-light: #4c1d95;
+    --border: #475569;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  [data-size="large"] { --font-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+  .hide-zh .zh { display: none !important; }
+
+  header {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: calc(1.12rem * var(--font-scale)); font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: calc(0.82rem * var(--font-scale)); opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1060px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+
+  main { max-width: 1060px; margin: 18px auto; padding: 0 14px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: calc(1.18rem * var(--font-scale)); color: var(--primary); margin-bottom: 10px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .note-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .note-box.tip { border-left-color: var(--success); background: var(--success-light); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: calc(0.88rem * var(--font-scale));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.accent { background: var(--accent); color: #1e293b; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.sm { padding: 6px 12px; font-size: calc(0.82rem * var(--font-scale)); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-pill {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: calc(0.82rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: calc(0.74rem * var(--font-scale)); font-weight: 800; text-transform: uppercase;
+  }
+  .badge.std { background: var(--primary-light); color: var(--primary-dark); }
+  .badge.uasa { background: var(--accent-light); color: #92400e; }
+  .badge.kbat { background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .badge.std { color: #dbeafe; }
+  [data-theme="dark"] .badge.uasa { color: #fef3c7; }
+  [data-theme="dark"] .badge.kbat { color: #ede9fe; }
+
+  .widget-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .widget-header h4 { font-size: calc(1rem * var(--font-scale)); color: var(--primary); }
+  input[type="text"], input[type="number"], input[type="range"], select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(0.9rem * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .q-prompt { font-size: calc(1.02rem * var(--font-scale)); font-weight: 700; margin-bottom: 12px; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .opt-btn {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; text-align: left; font-weight: 600; font-size: calc(0.92rem * var(--font-scale));
+    color: var(--text); cursor: pointer;
+  }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+  [data-theme="dark"] .opt-btn.correct { color: #d1fae5; }
+  [data-theme="dark"] .opt-btn.wrong { color: #fee2e2; }
+
+  .feedback { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback.ok { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+  [data-theme="dark"] .feedback.ok { color: #d1fae5; }
+  [data-theme="dark"] .feedback.err { color: #fee2e2; }
+
+  .chip-bank, .chip-target {
+    display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; padding: 10px;
+    border-radius: 10px; background: var(--surface-alt); border: 2px dashed var(--border); margin: 8px 0;
+  }
+  .chip {
+    background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; user-select: none; border: none;
+  }
+  .chip.in-bank { background: var(--surface); color: var(--text); border: 1.5px solid var(--primary); }
+
+  .wp-subq { margin: 10px 0; padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; }
+  .hint-box {
+    margin-top: 10px; padding: 10px 14px; background: var(--accent-light);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: calc(0.9rem * var(--font-scale));
+  }
+  .scheme-box {
+    margin-top: 10px; padding: 12px 14px; background: var(--surface-alt);
+    border: 1.5px solid var(--purple); border-radius: 10px; font-size: calc(0.88rem * var(--font-scale));
+  }
+  .mark-tag { display: inline-block; background: var(--purple); color: #fff; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px; }
+
+  .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .sticker-card {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 14px;
+    padding: 16px; text-align: center; opacity: 0.5; filter: grayscale(100%);
+  }
+  .sticker-card.unlocked { opacity: 1; filter: none; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+  .sticker-card h4 { margin: 8px 0 4px; }
+  .sticker-card p { font-size: calc(0.78rem * var(--font-scale)); color: var(--text-muted); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .toggle { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 999px; transition: 0.25s; }
+  .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+  .toggle input:checked + .slider { background: var(--primary); }
+  .toggle input:checked + .slider:before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Standard 5 Mathematics • Chapter 5: Measurement <span class="zh">(五年级数学 • 第五单元：度量衡)</span></h1>
+      <p>KSSR Semakan • UASA & KBAT Bilingual Mastery App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">1</span> <span class="zh">连胜天</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">积分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="summary">📖 Summary <span class="zh">(总结)</span></button>
+  <button type="button" class="tab-btn" data-tab="quiz">📝 Quiz Mode <span class="zh">(测验)</span></button>
+  <button type="button" class="tab-btn" data-tab="word">💡 Word Problems <span class="zh">(应用题)</span></button>
+  <button type="button" class="tab-btn" data-tab="mistakes">📕 Mistakes <span class="zh">(错题本)</span></button>
+  <button type="button" class="tab-btn" data-tab="stickers">🏆 Stickers <span class="zh">(贴纸)</span></button>
+  <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">(设置)</span></button>
+</nav>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>5.1 Length <span class="zh">(长度)</span></h2>
+      <ul class="clean">
+        <li>1 cm = 10 mm; 1 m = 100 cm; 1 km = 1,000 m.</li>
+        <li>Convert decimals (up to 3 d.p.) and fractions (denominators 2, 4, 5, 8, 10) before adding, subtracting, multiplying, or dividing.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5.2 Mass <span class="zh">(质量)</span> & 5.3 Volume of Liquid <span class="zh">(液体的体积)</span></h2>
+      <ul class="clean">
+        <li><strong>Mass <span class="zh">(质量)</span>:</strong> 1 kg = 1,000 g.</li>
+        <li><strong>Volume of Liquid <span class="zh">(液体的体积)</span>:</strong> 1 ℓ = 1,000 mℓ.</li>
+      </ul>
+
+      <!-- WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>📏 Interactive Widget 1: Metric Unit Bridge & Fraction/Decimal Converter <span class="zh">(度量衡单位换算桥模拟器)</span></h4>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <select id="ub-mode">
+            <option value="km_m">Length: km → m (×1000)</option>
+            <option value="m_cm">Length: m → cm (×100)</option>
+            <option value="cm_mm">Length: cm → mm (×10)</option>
+            <option value="kg_g">Mass: kg → g (×1000)</option>
+            <option value="l_ml">Volume: ℓ → mℓ (×1000)</option>
+          </select>
+          <input type="text" id="ub-val" value="3 3/8" style="width:110px;" aria-label="Value">
+          <button type="button" class="btn sm" id="ub-run">Convert</button>
+        </div>
+        <div id="ub-out" class="note-box" style="margin-top:12px;font-weight:700;"></div>
+        <svg viewBox="0 0 340 56" width="100%" style="max-width:360px;display:block;">
+          <rect x="10" y="12" width="95" height="32" rx="6" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/>
+          <text id="ub-svg-from" x="57" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)">3 3/8</text>
+          <text id="ub-svg-op" x="170" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">⇒ ×1000 ⇒</text>
+          <rect x="235" y="12" width="95" height="32" rx="6" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text id="ub-svg-to" x="282" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)">3375</text>
+        </svg>
+      </div>
+
+      <!-- WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>⚖️ Interactive Widget 2: Virtual Weighing Scale, Measuring Cylinder & Ruler Lab <span class="zh">(天平、量筒与直尺测量实验室)</span></h4>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <label>Mass (kg): <input type="range" id="lab-kg" min="0" max="10" step="0.25" value="3.75"></label>
+          <label>Volume (ℓ): <input type="range" id="lab-l" min="0" max="5" step="0.25" value="1.5"></label>
+          <label>Ruler (cm): <input type="range" id="lab-cm" min="0" max="20" step="0.5" value="12.5"></label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;align-items:flex-end;">
+          <svg viewBox="0 0 140 90" width="140" height="90">
+            <rect x="15" y="25" width="110" height="55" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"/>
+            <text id="lab-kg-txt" x="70" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="var(--primary)">3.75 kg</text>
+            <text id="lab-g-txt" x="70" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">3750 g</text>
+          </svg>
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <rect x="30" y="10" width="60" height="82" rx="4" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"/>
+            <rect id="lab-liq" x="32" y="50" width="56" height="40" fill="#3b82f6" opacity="0.65"/>
+            <text id="lab-ml-txt" x="60" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text)">1500 mℓ</text>
+          </svg>
+          <svg viewBox="0 0 220 65" width="220" height="65">
+            <rect x="10" y="15" width="200" height="36" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <rect id="lab-rul" x="10" y="15" width="125" height="36" fill="#f59e0b" opacity="0.35"/>
+            <text id="lab-mm-txt" x="110" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">12.5 cm (125 mm)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Quiz Mode <span class="zh">(测验 — UASA Section A Style)</span></h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn accent sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+          <button type="button" class="btn secondary sm" id="btn-quiz-all-show">Show All</button>
+        </div>
+      </div>
+      <div class="pill-row" id="quiz-filters">
+        <button type="button" class="filter-pill active" data-filter="all">All (35)</button>
+        <button type="button" class="filter-pill" data-filter="5.1">5.1 Length</button>
+        <button type="button" class="filter-pill" data-filter="5.2">5.2 Mass</button>
+        <button type="button" class="filter-pill" data-filter="5.3">5.3 Volume of Liquid</button>
+        <button type="button" class="filter-pill" data-filter="mix">Mixed Unit Comparisons</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:12px;color:var(--text-muted);">
+        <span id="quiz-progress">Question 35 of 35</span>
+        <span>Mastered: <strong id="quiz-correct-count">0</strong></span>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD PROBLEMS -->
+  <section id="tab-word" class="tab-panel">
+    <div class="card">
+      <h2>Word Problems <span class="zh">(应用题 — UASA Section B & KBAT)</span></h2>
+      <div class="pill-row" id="wp-filters">
+        <button type="button" class="filter-pill active" data-wp="all">All (25)</button>
+        <button type="button" class="filter-pill" data-wp="std">Standard (12)</button>
+        <button type="button" class="filter-pill" data-wp="uasa">Multi-Step UASA (8)</button>
+        <button type="button" class="filter-pill" data-wp="kbat">KBAT (5)</button>
+      </div>
+      <div id="wp-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button type="button" class="btn danger sm" id="btn-clear-mistakes">🗑 Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks & Achievement Stickers <span class="zh">(连胜与贴纸徽章)</span></h2>
+      <div class="sticker-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Show Chinese <span class="zh">[中文]</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Dark Mode <span class="zh">(深色模式)</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-dark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Auto-save Wrong Answers</strong></div>
+        <label class="toggle"><input type="checkbox" id="set-autosave" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Text Size <span class="zh">(字体大小)</span></strong></div>
+        <select id="set-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong style="color:var(--danger);">Reset All Progress <span class="zh">(重置进度)</span></strong></div>
+        <button type="button" class="btn danger sm" id="btn-reset-open">Reset</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(确定重置？)</span></h3>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary sm" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="btn danger sm" id="btn-reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 's5_math_ch5_measure_v1';
+  const defaultState = {
+    score: 0, streak: 1, correctIds: [], wpDoneIds: [], mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, size: 'normal' }
+  };
+  let memoryFallback = null;
+
+  const badges = [
+    { id:'b1', name:'Metric Master', zh:'度量衡大师', desc:'Master 1 Quiz question', color:'#2563eb', icon:'📐', check:s=>s.correctIds.length>=1 },
+    { id:'b2', name:'Precision Ruler', zh:'精准测量师', desc:'Score 50+ points', color:'#0f766e', icon:'📏', check:s=>s.score>=50 },
+    { id:'b3', name:'Liquid Alchemist', zh:'液体调配师', desc:'Master 10 Quiz questions', color:'#0891b2', icon:'🧪', check:s=>s.correctIds.length>=10 },
+    { id:'b4', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#7c3aed', icon:'🏆', check:s=>s.wpDoneIds.length>=10 },
+    { id:'b5', name:'Mass Ace', zh:'质量达人', desc:'Score 100+ points', color:'#f59e0b', icon:'⚖️', check:s=>s.score>=100 },
+    { id:'b6', name:'Word Solver', zh:'应用题能手', desc:'Complete 3 Word Problems', color:'#ec4899', icon:'📚', check:s=>s.wpDoneIds.length>=3 },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach 3-day streak', color:'#ea580c', icon:'🔥', check:s=>s.streak>=3 },
+    { id:'b8', name:'Metric Legend', zh:'度量衡传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check:s=>s.score>=300 }
+  ];
+
+  function loadState() {
+    try {
+      let raw = memoryFallback;
+      try { raw = localStorage.getItem(STORAGE_KEY) || raw; } catch {}
+      const s = raw ? JSON.parse(raw) : null;
+      return s ? { ...defaultState, ...s, settings: { ...defaultState.settings, ...(s.settings || {}) } } : JSON.parse(JSON.stringify(defaultState));
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  let state = loadState();
+
+  function renderStickers() {
+    const grid = document.getElementById('stickers-grid');
+    if (!grid) return;
+    grid.innerHTML = badges.map(b => {
+      const ok = b.check(state);
+      return `<div class="sticker-card ${ok?'unlocked':''}"><svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="40" r="34" fill="${b.color}" opacity="0.2"/><circle cx="40" cy="40" r="26" fill="${b.color}"/><text x="40" y="48" text-anchor="middle" font-size="24">${b.icon}</text></svg><h4>${b.name} <span class="zh">(${b.zh})</span></h4><p>${b.desc}</p><div style="margin-top:6px;font-weight:800;font-size:0.75rem;color:${ok?'var(--success)':'var(--text-muted)'};">${ok?'UNLOCKED':'LOCKED'}</div></div>`;
+    }).join('');
+  }
+  function saveState() {
+    const ser = JSON.stringify(state);
+    memoryFallback = ser;
+    try { localStorage.setItem(STORAGE_KEY, ser); } catch {}
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-score').textContent = state.score;
+    renderStickers();
+  }
+  function applySettings() {
+    document.body.classList.toggle('hide-zh', !state.settings.zh);
+    document.documentElement.setAttribute('data-theme', state.settings.dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-size', state.settings.size);
+    document.getElementById('set-zh').checked = state.settings.zh;
+    document.getElementById('set-dark').checked = state.settings.dark;
+    document.getElementById('set-autosave').checked = state.settings.autosave;
+    document.getElementById('set-size').value = state.settings.size;
+  }
+  applySettings(); saveState();
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    if (tabName === 'mistakes') renderMistakes();
+    if (tabName === 'stickers') renderStickers();
+  }
+  document.querySelector('nav.tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('set-zh').addEventListener('change', e => { state.settings.zh = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-dark').addEventListener('change', e => { state.settings.dark = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-autosave').addEventListener('change', e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById('set-size').addEventListener('change', e => { state.settings.size = e.target.value; applySettings(); saveState(); });
+  document.getElementById('btn-reset-open').addEventListener('click', () => document.getElementById('reset-modal').classList.add('open'));
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(defaultState));
+    saveState(); applySettings(); renderQuiz(); renderWP(); renderMistakes();
+    document.getElementById('reset-modal').classList.remove('open');
+  });
+
+  // Widget 1: Metric Unit Bridge
+  function parseVal(str) {
+    str = str.trim();
+    if (str.includes(' ')) { const [w,f]=str.split(/\s+/); const [n,d]=f.split('/').map(Number); return Number(w)+(n/(d||1)); }
+    if (str.includes('/')) { const [n,d]=str.split('/').map(Number); return n/(d||1); }
+    return Number(str)||0;
+  }
+  function runBridge() {
+    const mode = document.getElementById('ub-mode').value;
+    const raw = document.getElementById('ub-val').value || '1';
+    const v = parseVal(raw);
+    const map = { km_m:[1000,'km','m'], m_cm:[100,'m','cm'], cm_mm:[10,'cm','mm'], kg_g:[1000,'kg','g'], l_ml:[1000,'ℓ','mℓ'] };
+    const [f, u1, u2] = map[mode];
+    const out = +(v * f).toFixed(3);
+    document.getElementById('ub-out').innerHTML = `${raw} ${u1} × ${f} = <strong>${out} ${u2}</strong>`;
+    document.getElementById('ub-svg-from').textContent = `${raw} ${u1}`;
+    document.getElementById('ub-svg-op').textContent = `⇒ ×${f} ⇒`;
+    document.getElementById('ub-svg-to').textContent = `${out} ${u2}`;
+  }
+  document.getElementById('ub-run').addEventListener('click', runBridge);
+  document.getElementById('ub-mode').addEventListener('change', runBridge);
+  runBridge();
+
+  // Widget 2: Virtual Scale, Cylinder & Ruler Lab
+  function updateLab() {
+    const kg = +document.getElementById('lab-kg').value || 0;
+    const l = +document.getElementById('lab-l').value || 0;
+    const cm = +document.getElementById('lab-cm').value || 0;
+    document.getElementById('lab-kg-txt').textContent = `${kg} kg`;
+    document.getElementById('lab-g-txt').textContent = `${Math.round(kg*1000)} g`;
+    const h = Math.round((l / 5) * 78);
+    document.getElementById('lab-liq').setAttribute('y', 90 - h);
+    document.getElementById('lab-liq').setAttribute('height', h);
+    document.getElementById('lab-ml-txt').textContent = `${Math.round(l*1000)} mℓ`;
+    const rw = Math.round((cm / 20) * 200);
+    document.getElementById('lab-rul').setAttribute('width', rw);
+    document.getElementById('lab-mm-txt').textContent = `${cm} cm (${Math.round(cm*10)} mm)`;
+  }
+  ['lab-kg','lab-l','lab-cm'].forEach(id=>document.getElementById(id).addEventListener('input',updateLab));
+  updateLab();
+
+  // 35 Quiz Questions
+  const quizData = [
+    { id:'q1', cat:'5.1', type:'mcq', prompt:'Convert 297 cm to m:', opts:['2.97 m','29.7 m','0.297 m','2970 m'], ans:'2.97 m', explain:'297 ÷ 100 = 2.97 m.' },
+    { id:'q2', cat:'5.1', type:'mcq', prompt:'Convert 4 1/2 cm to mm:', opts:['45 mm','405 mm','4.5 mm','54 mm'], ans:'45 mm', explain:'4.5 × 10 = 45 mm.' },
+    { id:'q3', cat:'5.1', type:'mcq', prompt:'Convert 75 cm to m (fraction):', opts:['3/4 m','1/4 m','7/10 m','3/5 m'], ans:'3/4 m', explain:'75/100 = 3/4 m.' },
+    { id:'q4', cat:'5.1', type:'mcq', prompt:'1.22 m + 69 cm =', opts:['191 cm','1.91 cm','81.2 cm','129 cm'], ans:'191 cm', explain:'122 + 69 = 191 cm.' },
+    { id:'q5', cat:'5.1', type:'mcq', prompt:'45.5 cm ÷ 5 =', opts:['9.1 cm','91 cm','0.91 cm','8.1 cm'], ans:'9.1 cm', explain:'45.5 ÷ 5 = 9.1 cm.' },
+    { id:'q6', cat:'5.2', type:'mcq', prompt:'Convert 2.2 kg to g:', opts:['2200 g','220 g','22000 g','2.2 g'], ans:'2200 g', explain:'2.2 × 1000 = 2200 g.' },
+    { id:'q7', cat:'5.2', type:'mcq', prompt:'Convert 1 1/2 kg to g:', opts:['1500 g','1200 g','1050 g','150 g'], ans:'1500 g', explain:'1.5 × 1000 = 1500 g.' },
+    { id:'q8', cat:'5.2', type:'mcq', prompt:'Convert 5250 g to kg (decimal):', opts:['5.25 kg','52.5 kg','0.525 kg','525 kg'], ans:'5.25 kg', explain:'5250 ÷ 1000 = 5.25 kg.' },
+    { id:'q9', cat:'5.2', type:'mcq', prompt:'3 kg 700 g =', opts:['3.7 kg','3.07 kg','37 kg','0.37 kg'], ans:'3.7 kg', explain:'3 + 0.7 = 3.7 kg.' },
+    { id:'q10', cat:'5.2', type:'mcq', prompt:'3.2 kg + 1.5 kg =', opts:['4.7 kg','4.2 kg','5.7 kg','3.7 kg'], ans:'4.7 kg', explain:'3.2 + 1.5 = 4.7 kg.' },
+    { id:'q11', cat:'5.3', type:'mcq', prompt:'Convert 0.25 ℓ to mℓ:', opts:['250 mℓ','25 mℓ','2500 mℓ','0.25 mℓ'], ans:'250 mℓ', explain:'0.25 × 1000 = 250 mℓ.' },
+    { id:'q12', cat:'5.3', type:'mcq', prompt:'Convert 3/4 ℓ to mℓ:', opts:['750 mℓ','500 mℓ','250 mℓ','600 mℓ'], ans:'750 mℓ', explain:'3/4 × 1000 = 750 mℓ.' },
+    { id:'q13', cat:'5.3', type:'mcq', prompt:'Convert 4900 mℓ to ℓ:', opts:['4.9 ℓ','49 ℓ','0.49 ℓ','490 ℓ'], ans:'4.9 ℓ', explain:'4900 ÷ 1000 = 4.9 ℓ.' },
+    { id:'q14', cat:'5.3', type:'mcq', prompt:'8 ℓ 50 mℓ =', opts:['8.05 ℓ','8.5 ℓ','850 ℓ','80.5 ℓ'], ans:'8.05 ℓ', explain:'8 + 0.05 = 8.05 ℓ.' },
+    { id:'q15', cat:'5.3', type:'mcq', prompt:'39.2 ℓ ÷ 7 =', opts:['5.6 ℓ','5.5 ℓ','6.5 ℓ','0.56 ℓ'], ans:'5.6 ℓ', explain:'39.2 ÷ 7 = 5.6 ℓ.' },
+    { id:'q16', cat:'mix', type:'mcq', prompt:'Which is greater: 1.3 ℓ or 1 1/5 ℓ?', opts:['1.3 ℓ','1 1/5 ℓ','Equal','Cannot tell'], ans:'1.3 ℓ', explain:'1 1/5 = 1.2 < 1.3.' },
+    { id:'q17', cat:'mix', type:'mcq', prompt:'Convert 47 m to km:', opts:['0.047 km','0.47 km','4.7 km','47000 km'], ans:'0.047 km', explain:'47 ÷ 1000 = 0.047 km.' },
+    { id:'q18', cat:'mix', type:'mcq', prompt:'1.2 ℓ in mℓ is:', opts:['1200 mℓ','120 mℓ','12000 mℓ','1.2 mℓ'], ans:'1200 mℓ', explain:'1.2 × 1000 = 1200 mℓ.' },
+    { id:'q19', cat:'mix', type:'mcq', prompt:'10 kg 150 g − 4.7 kg =', opts:['5.45 kg','5.55 kg','6.45 kg','5.35 kg'], ans:'5.45 kg', explain:'10.15 − 4.7 = 5.45 kg.' },
+    { id:'q20', cat:'mix', type:'mcq', prompt:'18 1/2 km ÷ 10 =', opts:['1.85 km','18.5 km','0.185 km','185 km'], ans:'1.85 km', explain:'18.5 ÷ 10 = 1.85 km.' },
+    { id:'q21', cat:'5.1', type:'input', prompt:'[UASA Sec A] Convert 6 5/8 km into m:', ans:'6625', alt:['6625 m'], explain:'6.625 × 1000 = 6625 m.' },
+    { id:'q22', cat:'5.3', type:'input', prompt:'[UASA Sec A] 8 × 1.45 ℓ in mℓ:', ans:'11600', alt:['11600 ml','11600 mℓ'], explain:'11.6 × 1000 = 11600 mℓ.' },
+    { id:'q23', cat:'5.1', type:'input', prompt:'[UASA Sec A] 5.05 km = ___ m:', ans:'5050', alt:[], explain:'5.05 × 1000 = 5050.' },
+    { id:'q24', cat:'5.2', type:'input', prompt:'[UASA Sec A] 9.14 kg = ___ g:', ans:'9140', alt:[], explain:'9.14 × 1000 = 9140.' },
+    { id:'q25', cat:'5.3', type:'input', prompt:'[UASA Sec A] 5.15 ℓ = ___ mℓ:', ans:'5150', alt:[], explain:'5.15 × 1000 = 5150.' },
+    { id:'q26', cat:'5.1', type:'input', prompt:'[UASA Sec A] 700 m ÷ 100 = ___ km:', ans:'0.007', alt:[], explain:'7 m = 0.007 km.' },
+    { id:'q27', cat:'5.2', type:'input', prompt:'[UASA Sec A] 64000 g ÷ 1000 = ___ kg:', ans:'64', alt:[], explain:'64 kg.' },
+    { id:'q28', cat:'5.2', type:'match', prompt:'[UASA Sec A] Match 2 1/4 kg to grams:', opts:['2250 g','2040 g','2600 g'], ans:'2250 g', explain:'2.25 × 1000 = 2250 g.' },
+    { id:'q29', cat:'5.2', type:'match', prompt:'[UASA Sec A] Match 2.04 kg to grams:', opts:['2040 g','2400 g','2004 g'], ans:'2040 g', explain:'2.04 × 1000 = 2040 g.' },
+    { id:'q30', cat:'5.2', type:'match', prompt:'[UASA Sec A] Match 2 3/5 kg to grams:', opts:['2600 g','2300 g','2500 g'], ans:'2600 g', explain:'2.6 × 1000 = 2600 g.' },
+    { id:'q31', cat:'mix', type:'order', prompt:'[UASA Sec A] Order smallest → largest:', items:['1.2 km','450 m','2.5 km'], ans:['450 m','1.2 km','2.5 km'], explain:'0.45 < 1.2 < 2.5 km.' },
+    { id:'q32', cat:'mix', type:'order', prompt:'[UASA Sec A] Order smallest → largest:', items:['2.5 kg','800 g','1.25 kg'], ans:['800 g','1.25 kg','2.5 kg'], explain:'0.8 < 1.25 < 2.5 kg.' },
+    { id:'q33', cat:'5.3', type:'read', prompt:'[UASA Sec A] Cylinder shows 750 mℓ. Write in ℓ (decimal):', ans:'0.75', alt:['0.75 l','0.75 ℓ'], explain:'750 ÷ 1000 = 0.75 ℓ.' },
+    { id:'q34', cat:'5.2', type:'read', prompt:'[UASA Sec A] Scale shows 1 kg 250 g. Write in kg:', ans:'1.25', alt:['1.25 kg'], explain:'1.25 kg.' },
+    { id:'q35', cat:'5.1', type:'read', prompt:'[UASA Sec A] Ruler reads 8 cm 5 mm. Write in cm:', ans:'8.5', alt:['8.5 cm'], explain:'8.5 cm.' }
+  ];
+
+  let activeQuizFilter = 'all', rand5Mode = false, currentQuizList = [...quizData];
+  function renderQuiz() {
+    const c = document.getElementById('quiz-container'); c.innerHTML = '';
+    if (!rand5Mode) currentQuizList = activeQuizFilter === 'all' ? quizData : quizData.filter(q => q.cat === activeQuizFilter);
+    document.getElementById('quiz-progress').textContent = `Question ${currentQuizList.length} of ${quizData.length}`;
+    document.getElementById('quiz-correct-count').textContent = state.correctIds.length;
+    currentQuizList.forEach((q, idx) => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.id = 'card-' + q.id;
+      const done = state.correctIds.includes(q.id);
+      let html = `<div class="q-meta"><span class="badge std">${q.cat} • Q${idx+1}</span><div style="display:flex;gap:8px;align-items:center;">${done?'<span style="color:var(--success);font-weight:800;">✓ Mastered</span>':''}<button type="button" class="btn secondary sm reset-card-btn">Reset Card</button></div></div><div class="q-prompt">${q.prompt}</div>`;
+      if (q.type === 'mcq' || q.type === 'match') html += `<div class="options-grid">${q.opts.map(o=>`<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join('')}</div>`;
+      else if (q.type === 'input' || q.type === 'read') html += `<div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" class="subj-in" placeholder="Answer"><button type="button" class="btn sm check-btn">Check</button></div>`;
+      else if (q.type === 'order') html += `<div class="chip-bank">${q.items.map(it=>`<button type="button" class="chip in-bank" data-v="${it}">${it}</button>`).join('')}</div><div class="chip-target"></div><button type="button" class="btn sm check-btn">Check Order</button> <button type="button" class="btn sm secondary clear-chip-btn">Clear</button>`;
+      html += `<div class="fb-slot"></div>`; card.innerHTML = html;
+      const fb = card.querySelector('.fb-slot');
+      card.querySelector('.reset-card-btn').addEventListener('click', () => {
+        fb.innerHTML = '';
+        card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong'));
+        card.querySelectorAll('input').forEach(i=>i.value='');
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        if (bank && target) target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);});
+      });
+      const record = (ok, given) => {
+        if (ok) {
+          fb.innerHTML = `<div class="feedback ok">🎉 Correct! ${q.explain}</div>`;
+          if (!state.correctIds.includes(q.id)) { state.correctIds.push(q.id); state.score += 10; saveState(); document.getElementById('quiz-correct-count').textContent = state.correctIds.length; }
+        } else {
+          fb.innerHTML = `<div class="feedback err">❌ Try again! Your answer: <strong>${given}</strong>. Hint: ${q.explain}</div>`;
+          if (state.settings.autosave && !state.mistakes.some(m=>m.id===q.id)) { state.mistakes.unshift({ id:q.id, prompt:q.prompt, wrong:given, correct:Array.isArray(q.ans)?q.ans.join(' → '):q.ans }); saveState(); }
+        }
+      };
+      if (q.type === 'mcq' || q.type === 'match') card.querySelectorAll('.opt-btn').forEach(b=>b.addEventListener('click',()=>{ const ok=b.dataset.val===q.ans; card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(ok?'correct':'wrong'); record(ok,b.dataset.val); }));
+      else if (q.type === 'input' || q.type === 'read') {
+        const inputEl = card.querySelector('.subj-in');
+        const submit = () => { const raw=inputEl.value.trim().toLowerCase(); const ok=raw===q.ans.toLowerCase()||(q.alt||[]).some(a=>raw===a.toLowerCase()); record(ok,raw||'(blank)'); };
+        card.querySelector('.check-btn').addEventListener('click', submit);
+        inputEl.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
+      } else if (q.type === 'order') {
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        card.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ if(ch.parentElement===bank){ch.classList.remove('in-bank');target.appendChild(ch);}else{ch.classList.add('in-bank');bank.appendChild(ch);} }));
+        card.querySelector('.clear-chip-btn').addEventListener('click',()=>target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);}));
+        card.querySelector('.check-btn').addEventListener('click',()=>{ const picked=Array.from(target.querySelectorAll('.chip')).map(x=>x.dataset.v); record(JSON.stringify(picked)===JSON.stringify(q.ans), picked.join(' → ')); });
+      }
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('quiz-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    rand5Mode = false;
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); activeQuizFilter = p.dataset.filter; renderQuiz();
+  });
+  document.getElementById('btn-rand5').addEventListener('click',()=>{ rand5Mode=true; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active')); currentQuizList=[...quizData].sort(()=>Math.random()-0.5).slice(0,5); renderQuiz(); });
+  document.getElementById('btn-quiz-all-show').addEventListener('click',()=>{ rand5Mode=false; activeQuizFilter='all'; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all')); renderQuiz(); });
+  renderQuiz();
+
+  // 25 Word Problems (5:3:2 -> 12 std, 8 uasa, 5 kbat)
+  const wpData = Array.from({ length: 25 }, (_, i) => {
+    const n = i + 1;
+    const diff = n <= 12 ? 'std' : (n <= 20 ? 'uasa' : 'kbat');
+    const templates = [
+      ['Toy Car Distance (自制车滑行距离)', 'Tan travels 1 3/5 m; Hani is 0.67 m farther; Guoyan is 75 cm farther than Hani.', ['(a) Convert 1 3/5 m to cm.','(b) Find Hani distance.','(c) Find Guoyan distance in cm.'], ['Step 1: 1 3/5 m = 160 cm; 0.67 m = 67 cm.','Step 2: Hani = 227 cm.','Step 3: 227 + 75 = 302 cm.'], '<span class="mark-tag">K1</span> 160+67+75 <span class="mark-tag">N1</span> 302 cm'],
+      ['Baby Mass Growth (伟杰体重增长)', 'Birth mass 3.2 kg; at 4 months +1 1/2 kg; at 1 year 10 kg 150 g.', ['(a) Mass at 4 months in kg & g.','(b) Difference to 1 year.','(c) Check units.'], ['Step 1: 3.2 + 1.5 = 4.7 kg.','Step 2: 4 kg 700 g.','Step 3: 10.15 − 4.7 = 5.45 kg.'], '<span class="mark-tag">K1</span> 3.2+1.5 <span class="mark-tag">N1</span> 4 kg 700 g'],
+      ['Milk Consumption (鲜奶饮用量)', 'Xin En drinks 1/4 ℓ; brother drinks 150 mℓ more; total 1.2 ℓ.', ['(a) Convert 150 mℓ to ℓ.','(b) Brother volume.','(c) Father volume in mℓ.'], ['Step 1: 150 mℓ = 3/20 ℓ.','Step 2: Brother = 2/5 ℓ.','Step 3: 1200 − 250 − 400 = 550 mℓ.'], '<span class="mark-tag">N1</span> 550 mℓ'],
+      ['Petrol Usage (汽油消耗量)', '39.2 ℓ used over 7 days.', ['(a) Identify operation.','(b) Divide 39.2 by 7.','(c) Verify by multiplication.'], ['Step 1: 39.2 ÷ 7.','Step 2: 5.6 ℓ/day.','Step 3: 5.6 × 7 = 39.2 ℓ.'], '<span class="mark-tag">N1</span> 5.6 ℓ']
+    ];
+    const t = templates[i % templates.length];
+    return { id:'w'+n, diff, title:`#${n} ${t[0]}`, stem:t[1], sub:t[2], hints:t[3], scheme:t[4] };
+  });
+
+  let wpFilter = 'all';
+  function renderWP() {
+    const c = document.getElementById('wp-container'); c.innerHTML = '';
+    const list = wpFilter === 'all' ? wpData : wpData.filter(w => w.diff === wpFilter);
+    list.forEach(w => {
+      const card = document.createElement('div'); card.className = 'q-card';
+      const cls = w.diff === 'kbat' ? 'kbat' : (w.diff === 'uasa' ? 'uasa' : 'std');
+      const lbl = w.diff === 'kbat' ? 'KBAT (高层次思维)' : (w.diff === 'uasa' ? 'UASA Multi-Step' : 'Standard');
+      let hintIdx = 0;
+      card.innerHTML = `<div class="q-meta"><span class="badge ${cls}">${lbl}</span>${state.wpDoneIds.includes(w.id)?'<span style="color:var(--success);font-weight:800;">✓ Done</span>':''}</div><div class="q-prompt">${w.title}</div><p>${w.stem}</p><div class="wp-subq">${w.sub.map(s=>`<div><strong>${s}</strong></div>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><button type="button" class="btn accent sm hint-btn">💡 Show Next Hint (+1 Step)</button><button type="button" class="btn purple sm scheme-btn">📋 Marking Scheme</button><button type="button" class="btn success sm done-btn">✓ Complete (+15 pts)</button></div><div class="hints-area"></div><div class="scheme-box" style="display:none;"><strong>UASA Marking Scheme:</strong> ${w.scheme}</div>`;
+      const hBtn = card.querySelector('.hint-btn'), hArea = card.querySelector('.hints-area');
+      hBtn.addEventListener('click',()=>{ if(hintIdx<w.hints.length){ const d=document.createElement('div'); d.className='hint-box'; d.textContent=w.hints[hintIdx++]; hArea.appendChild(d); if(hintIdx===w.hints.length) hBtn.disabled=true; } });
+      const sBox = card.querySelector('.scheme-box');
+      card.querySelector('.scheme-btn').addEventListener('click',()=>{ sBox.style.display=sBox.style.display==='none'?'block':'none'; });
+      card.querySelector('.done-btn').addEventListener('click',()=>{ if(!state.wpDoneIds.includes(w.id)){ state.wpDoneIds.push(w.id); state.score+=15; saveState(); renderWP(); } });
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('wp-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    document.querySelectorAll('#wp-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); wpFilter = p.dataset.wp; renderWP();
+  });
+  renderWP();
+
+  function renderMistakes() {
+    const c = document.getElementById('mistakes-container');
+    if (!state.mistakes.length) { c.innerHTML = `<div class="note-box tip">No mistakes recorded yet! <span class="zh">(目前没有错题记录！)</span></div>`; return; }
+    c.innerHTML = state.mistakes.map(m => `<div class="q-card"><div class="q-prompt">${m.prompt}</div><p style="font-size:0.9rem;">Wrong: <strong style="color:var(--danger);">${m.wrong}</strong> | Correct: <strong style="color:var(--success);">${m.correct}</strong></p><button type="button" class="btn sm retry-btn" data-id="${m.id}" style="margin-top:8px;">🔄 Retry Question</button></div>`).join('');
+  }
+  document.getElementById('mistakes-container').addEventListener('click', e => {
+    const b = e.target.closest('.retry-btn'); if (!b) return;
+    rand5Mode = false; activeQuizFilter = 'all';
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+    renderQuiz(); switchTab('quiz');
+    const el = document.getElementById('card-' + b.dataset.id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('btn-clear-mistakes').addEventListener('click',()=>{ state.mistakes=[]; saveState(); renderMistakes(); });
+
+  renderStickers();
+});
+</script>
+</body>
+</html>
+"""
+with open("standard5_math_ch5_measurement.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+print("Saved standard5_math_ch5_measurement.html, bytes:", len(html_code.encode("utf-8")))

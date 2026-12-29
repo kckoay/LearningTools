@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第十一单元：国语 / Bahasa Kebangsaan</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-2: #fef9e7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #ca8a04;
+      --gold-soft: #fef08a;
+      --crimson: #991b1b;
+      --navy: #1e3a8a;
+      --teal: #0f766e;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #e2d5a8;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0c1220;
+      --surface: #151f35;
+      --surface-2: #202d49;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --crimson: #f87171;
+      --navy: #60a5fa;
+      --teal: #2dd4bf;
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #334155;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term { color: var(--teal); font-weight: 600; font-style: italic; }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #0f172a 0%, #991b1b 52%, #a16207 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.12rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; gap: 10px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: #713f12; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--crimson);
+      font-size: calc(1.18rem * var(--font-scale));
+      font-weight: 800;
+    }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    body.dark .hook-box { color: #fef08a; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    .panel-box {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    /* Click-to-Flip Institution Cards */
+    .flip-card {
+      perspective: 900px;
+      cursor: pointer;
+      min-height: 190px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      transition: transform 0.45s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .game-item {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-right: 6px; }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #854d0e; }
+    body.dark .badge-diff { color: #fde047; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 11: Bahasa Melayu as the National Language (五年级历史 • 第十一单元：国语 / Bahasa Kebangsaan)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Story &amp; Revision App (国语地位与机构记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">11.1 三大法律盾牌：国语的宪法与法律地位 (Legal Shield Comic)</h2>
+        <div class="grid-3">
+          <div class="panel-box">
+            <svg viewBox="0 0 240 66" width="100%" aria-label="宪法第152条文">
+              <rect width="240" height="66" rx="8" fill="#fef3c7"/>
+              <text x="120" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Perkara 152 (宪法第152条)</text>
+              <text x="120" y="48" text-anchor="middle" font-size="10" fill="#0f172a">定国语 • 保母语学习权</text>
+            </svg>
+            <strong>1. 联邦宪法第152条文</strong>
+            <p style="font-size:0.85rem;margin:4px 0 0;">确立马来语为国语（<span class="bm-term">Bahasa Kebangsaan</span>），同时保障自由学习与使用其他母语（<span class="bm-term">bahasa ibunda</span>）。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 240 66" width="100%" aria-label="1963/67年国语法令">
+              <rect width="240" height="66" rx="8" fill="#fee2e2"/>
+              <text x="120" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Akta Bahasa 1963/67</text>
+              <text x="120" y="48" text-anchor="middle" font-size="10" fill="#0f172a">官方行政与法庭用语</text>
+            </svg>
+            <strong>2. 1963/67年国语法令</strong>
+            <p style="font-size:0.85rem;margin:4px 0 0;">明定马来语为官方语言（<span class="bm-term">Bahasa Rasmi</span>），用于政府行政、国会与法庭事务。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 240 66" width="100%" aria-label="1996年教育法令">
+              <rect width="240" height="66" rx="8" fill="#dbeafe"/>
+              <text x="120" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Akta Pendidikan 1996</text>
+              <text x="120" y="48" text-anchor="middle" font-size="10" fill="#0f172a">国民教育主要教学媒介语</text>
+            </svg>
+            <strong>3. 1996年教育法令</strong>
+            <p style="font-size:0.85rem;margin:4px 0 0;">确立马来语为主要教学媒介语（<span class="bm-term">bahasa pengantar utama</span>），各校必修。</p>
+          </div>
+        </div>
+        <div class="hook-box">
+          三大法律口诀：“宪法 152 定国语，国语法令作官语，教育法令主教学；三大法律护国语，母语学习也受保！”
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">11.2 四大国语守护机构 (Click-to-Flip Superhero Cards)</h2>
+        <div class="grid-4" id="flipCardsGrid"></div>
+
+        <h3 style="color:var(--crimson);margin:18px 0 8px;">互动小游戏 1：四大机构任务配对器 (6 Missions)</h3>
+        <div id="guardianMatchContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">11.3 国语六大角色、现代挑战与爱护行动</h2>
+        <div class="hook-box">
+          六大角色：官方语言（Bahasa Rasmi）• 团结语言（Bahasa Perpaduan）• 知识语言（Bahasa Ilmu）• 法律语言（Bahasa Perundangan）• 经济语言（Bahasa Ekonomi）• 沟通语言（Bahasa Komunikasi）。
+        </div>
+        <div class="grid-3">
+          <div class="panel-box"><strong>挑战 1：混杂式语言</strong><p style="font-size:0.85rem;margin:4px 0 0;"><span class="bm-term">Bahasa Rojak</span>，随意掺杂外语与俚语。</p></div>
+          <div class="panel-box"><strong>挑战 2：招牌与网络用语</strong><p style="font-size:0.85rem;margin:4px 0 0;">忽视正确拼写（<span class="bm-term">ejaan</span>）与语法（<span class="bm-term">tatabahasa</span>）。</p></div>
+          <div class="panel-box"><strong>挑战 3：缺乏自信</strong><p style="font-size:0.85rem;margin:4px 0 0;">在公开场合羞于使用规范国语。</p></div>
+        </div>
+
+        <h3 style="color:var(--teal);margin:18px 0 8px;">互动小游戏 2：语言小医生 — 修复混杂语与招牌 (6 Cases)</h3>
+        <div id="doctorContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题机构/法令分析（30%）与 5 题高层次思维 KBAT（20%）。请按「+1 提示」逐层揭示。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与国语徽章贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>自动保存错题 (Auto-save Wrong Answers)</strong></div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空积分、错题本、机构配对与贴纸记录。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit11_state_v1";
+
+      const INSTITUTIONS = [
+        { id: "DBP", name: "DBP • 国家语文出版局", year: "1956年", color: "#991b1b", mission: "出版词典（Kamus Dewan）与刊物、规范拼写与构词、推动国语月（Bulan Bahasa Kebangsaan）。" },
+        { id: "UKM", name: "UKM • 马来西亚国民大学", year: "1970年", color: "#1e3a8a", mission: "巩固马来语作为知识语言（Bahasa Ilmu）的地位，在高等教育领域推广国语。" },
+        { id: "ITBM", name: "ITBM • 马来西亚翻译与图书学院", year: "机构", color: "#0f766e", mission: "翻译世界知识文献为马来文，并将本地作品译介至国际语言。" },
+        { id: "IPG", name: "IPG • 师范学院", year: "师资", color: "#b45309", mission: "培训专业马来文教师（guru Bahasa Melayu），提升全国国语教学素质。" }
+      ];
+
+      const GUARDIAN_MISSIONS = [
+        { id: "gm1", text: "出版《Kamus Dewan》词典并规范国文拼写与构词。", ans: "DBP" },
+        { id: "gm2", text: "在大学阶段巩固马来语作为知识语言（Bahasa Ilmu）的地位。", ans: "UKM" },
+        { id: "gm3", text: "将国际学术书籍翻译为马来文，并推广本地著作。", ans: "ITBM" },
+        { id: "gm4", text: "培训具备教学专业能力的国语师资。", ans: "IPG" },
+        { id: "gm5", text: "每年十月推动国语月与国语十年计划活动。", ans: "DBP" },
+        { id: "gm6", text: "在高等学府展现马来语学术与研究能力。", ans: "UKM" }
+      ];
+
+      const DOCTOR_CASES = [
+        { id: "dc1", text: "商店招牌仅使用外文，完全没有马来文国语标示。", expected: "Perlu Diperbaiki", why: "应尊重国语在公共招牌的地位。" },
+        { id: "dc2", text: "学生在作文中写道：“I nak go kantin beli makanan。”", expected: "Perlu Diperbaiki", why: "属于混杂式语言（Bahasa Rojak）。" },
+        { id: "dc3", text: "学生在周会以清晰、礼貌且规范的马来语发表演讲。", expected: "Betul", why: "展现自信与尊重国语。" },
+        { id: "dc4", text: "社交媒体贴文刻意拼错国语词汇并夹杂大量俚语。", expected: "Perlu Diperbaiki", why: "影响规范国语与国民尊严。" },
+        { id: "dc5", text: "华小生积极参加国语月诗歌朗诵与写作比赛。", expected: "Betul", why: "促进团结与掌握国语。" },
+        { id: "dc6", text: "政府部门会议与官方公函采用规范马来语。", expected: "Betul", why: "符合官方语言规定。" }
+      ];
+
+      const STICKERS = [
+        { id: "st1", icon: "⚖️", name: "宪法守护者 (Article 152 Defender)", desc: "探索四大国语机构卡片" },
+        { id: "st2", icon: "📚", name: "语文局小专家 (DBP Dictionary Master)", desc: "完成至少 3 项机构配对" },
+        { id: "st3", icon: "🩺", name: "语言小医生 (Language Doctor)", desc: "完成至少 3 个招牌/混杂语检核" },
+        { id: "st4", icon: "📝", name: "UASA 测验先锋", desc: "作答至少 5 道测验题" },
+        { id: "st5", icon: "💡", name: "探究思维星", desc: "展开历史探究提示" },
+        { id: "st6", icon: "🏛️", name: "法令熟知者", desc: "累计积分达 80 分" },
+        { id: "st7", icon: "🏅", name: "国语推广员", desc: "累计积分达 160 分" },
+        { id: "st8", icon: "🇲🇾", name: "国语小大使 (Bahasa Jiwa Bangsa Champion)", desc: "累计积分达 260 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "11.1", label: "11.1 Constitution & Language Acts" },
+        { id: "11.2", label: "11.2 Institutions (DBP, UKM, ITBM, IPG)" },
+        { id: "11.3", label: "11.3 Roles of Bahasa Kebangsaan" },
+        { id: "11.4", label: "11.4 Challenges & Respecting BM" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "11.1", prompt: "《联邦宪法》哪一条文阐明马来语为国语？", options: ["第152条文（Perkara 152）", "第3条文", "第11条文", "第39条文"], ans: 0, explain: "同时保障其他母语学习与使用。" },
+        { id: "Q02", type: "mcq", sub: "11.1", prompt: "哪项法令明定马来语为我国的官方语言？", options: ["1963/67年国语法令", "1948年协定", "1957年宪法", "1971年原则"], ans: 0, explain: "Akta Bahasa Kebangsaan 1963/67。" },
+        { id: "Q03", type: "mcq", sub: "11.1", prompt: "1996年教育法令确立马来语为国民教育体系的？", options: ["主要教学媒介语", "唯一家庭语言", "选修外语", "仅限体育用语"], ans: 0, explain: "各源流学校皆须修读国语。" },
+        { id: "Q04", type: "mcq", sub: "11.1", prompt: "根据宪法第152条文，华小与淡小能否继续学习母语？", options: ["可以，受宪法保障", "不可以", "仅限私人补习", "须获州议会特批"], ans: 0, explain: "多元语言自由受保障。" },
+        { id: "Q05", type: "mcq", sub: "11.2", prompt: "国家语文出版局（DBP）成立于哪一年？", options: ["1956年", "1970年", "1996年", "1963年"], ans: 0, explain: "负责出版、词典与规范国语。" },
+        { id: "Q06", type: "mcq", sub: "11.2", prompt: "马来西亚国立大学（UKM）成立于哪一年？", options: ["1970年", "1956年", "1948年", "1997年"], ans: 0, explain: "巩固国语作为知识语言的地位。" },
+        { id: "Q07", type: "mcq", sub: "11.2", prompt: "负责翻译世界知识文献与本地著作的机构是？", options: ["ITBM", "DBP", "IPG", "PDRM"], ans: 0, explain: "马来西亚翻译与图书学院。" },
+        { id: "Q08", type: "mcq", sub: "11.2", prompt: "主要负责培训国语教师的机构是？", options: ["IPG（师范学院）", "UKM", "ITBM", "SPRM"], ans: 0, explain: "提升教学素质。" },
+        { id: "Q09", type: "mcq", sub: "11.3", prompt: "“Bahasa Jiwa Bangsa”的意思是？", options: ["语言是民族的灵魂", "经济决定一切", "科技取代语言", "旅游优先"], ans: 0, explain: "国语象征国民认同。" },
+        { id: "Q10", type: "mcq", sub: "11.3", prompt: "每年几月是马来西亚的国语月（Bulan Bahasa Kebangsaan）？", options: ["十月", "一月", "五月", "十二月"], ans: 0, explain: "鼓励全民应用规范国语。" },
+        { id: "Q11", type: "mcq", sub: "11.3", prompt: "法庭事务与官方会议通常使用什么语言？", options: ["马来语", "仅限英语", "仅限方言", "无规定"], ans: 0, explain: "法律与行政语言。" },
+        { id: "Q12", type: "mcq", sub: "11.4", prompt: "“Bahasa Rojak”指的是？", options: ["混杂式语言", "古马来文", "官方公函", "文学诗歌"], ans: 0, explain: "夹杂其他语言的用法。" },
+        { id: "Q13", type: "mcq", sub: "11.4", prompt: "下列哪项属于普及国语的挑战？", options: ["使用者的态度与害羞", "举办国语月", "出版词典", "设立国立大学"], ans: 0, explain: "需自信使用。" },
+        { id: "Q14", type: "mcq", sub: "11.4", prompt: "面对信息技术领域以英语为主的现象，我们应？", options: ["积极学习并推广规范国语", "完全放弃国语", "拒绝科技", "禁止外语"], ans: 0, explain: "与时并进。" },
+        { id: "Q15", type: "mcq", sub: "11.1", prompt: "《1956年拉萨报告书》主张？", options: ["国语成为国民学校教学媒介语", "废除学校", "取消考试", "合并州属"], ans: 0, explain: "奠定教育方向。" },
+        { id: "Q16", type: "mcq", sub: "11.3", prompt: "政府推行的 MBMMBI 政策全称为？", options: ["巩固国语强化英语政策", "全民体育计划", "环保绿化运动", "数码税务系统"], ans: 0, explain: "2012年推行。" },
+        { id: "Q17", type: "mcq", sub: "11.3", prompt: "国语作为沟通语言的主要作用是？", options: ["促进多元族群沟通与团结", "限制交流", "取代母语", "划分阶层"], ans: 0, explain: "社会凝聚力。" },
+        { id: "Q18", type: "mcq", sub: "11.4", prompt: "家庭在推广规范国语方面应扮演什么角色？", options: ["鼓励与指导孩子使用规范国语", "完全不理会", "只用俚语", "禁止阅读"], ans: 0, explain: "家庭教育重要。" },
+        { id: "Q19", type: "mcq", sub: "11.3", prompt: "歌曲《Bahasa Jiwa Bangsa》的词曲作者是？", options: ["多蓝利（Dol Ramli）", "东姑阿都拉曼", "莫哈末韩查", "Saiful Bahri"], ans: 0, explain: "呼吁全民应用国语。" },
+        { id: "Q20", type: "mcq", sub: "11.4", prompt: "华小生掌握国语与母语的好处是？", options: ["兼顾文化传承与国民团结", "毫无帮助", "减缓学习", "削弱身份"], ans: 0, explain: "双语/多语优势。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "11.2", prompt: "机构配对：出版词典与规范拼写 →", options: ["DBP", "UKM", "ITBM", "IPG"], ans: 0, explain: "国家语文出版局。" },
+        { id: "Q22", type: "match", sub: "11.2", prompt: "机构配对：1970年巩固知识语言地位 →", options: ["UKM", "DBP", "ITBM", "IPG"], ans: 0, explain: "马来西亚国立大学。" },
+        { id: "Q23", type: "match", sub: "11.2", prompt: "机构配对：翻译世界文献与图书 →", options: ["ITBM", "DBP", "UKM", "IPG"], ans: 0, explain: "翻译与图书学院。" },
+        { id: "Q24", type: "match", sub: "11.2", prompt: "机构配对：培训国语师资 →", options: ["IPG", "DBP", "UKM", "ITBM"], ans: 0, explain: "师范学院。" },
+        { id: "Q25", type: "match", sub: "11.3", prompt: "角色配对：法庭与司法事务用语 →", options: ["法律语言", "商业语言", "文学语言", "体育语言"], ans: 0, explain: "Bahasa Perundangan。" },
+
+        { id: "Q26", type: "dropdown", sub: "11.1", prompt: "法律归类：宪法第152条文主要规范？", options: ["国语地位与母语保障", "交通罚款", "税收比例", "选举日期"], ans: 0, explain: "核心宪法条款。" },
+        { id: "Q27", type: "dropdown", sub: "11.1", prompt: "法律归类：1963/67年国语法令主要规范？", options: ["官方语言地位", "建筑高度", "渔业配额", "邮费标准"], ans: 0, explain: "官方行政用语。" },
+        { id: "Q28", type: "dropdown", sub: "11.4", prompt: "行为归类：参加国语月演讲比赛属于？", options: ["Cara Memartabatkan（维护国语）", "Cabaran（挑战）", "违规行为", "无关活动"], ans: 0, explain: "积极推广。" },
+        { id: "Q29", type: "dropdown", sub: "11.4", prompt: "行为归类：在作文中滥用 Bahasa Rojak 属于？", options: ["Cabaran（挑战）", "Cara Memartabatkan", "官方规范", "模范作法"], ans: 0, explain: "需加以纠正。" },
+
+        { id: "Q30", type: "order", sub: "11.2", prompt: "排序题：按成立/发展顺序点击（DBP 1956 → 1963/67法令 → UKM 1970 → 2012 MBMMBI）。", chips: ["DBP 1956", "1963/67法令", "UKM 1970", "2012 MBMMBI"], expectedOrder: ["DBP 1956", "1963/67法令", "UKM 1970", "2012 MBMMBI"], explain: "历史时间线。" },
+        { id: "Q31", type: "order", sub: "11.1", prompt: "排序题：法律层级（宪法第152条 → 国语法令 → 教育法令）。", chips: ["宪法第152条", "国语法令", "教育法令"], expectedOrder: ["宪法第152条", "国语法令", "教育法令"], explain: "三大法律盾牌。" },
+
+        { id: "Q32", type: "tf", sub: "11.1", prompt: "判断（Betul / Salah）：宪法第152条文禁止人民学习母语。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "宪法保障母语学习权。" },
+        { id: "Q33", type: "tf", sub: "11.2", prompt: "判断（Betul / Salah）：DBP 成立于 1956 年。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q34", type: "tf", sub: "11.4", prompt: "判断（Betul / Salah）：在日常沟通中使用 Bahasa Rojak 有助巩固国语。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "应使用规范国语。" },
+        { id: "Q35", type: "tf", sub: "11.3", prompt: "判断（Betul / Salah）：UKM 的成立巩固了国语作为知识语言的地位。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "1970年成立。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 -> 13 Recall, 7 Analysis, 5 KBAT)
+      const STIMULI = [
+        "【宪法保障】联邦宪法第152条文确立马来语为国语，同时保障各族母语学习。",
+        "【知识语言】1970年成立马来西亚国立大学（UKM），巩固国语学术地位。",
+        "【语言挑战】社交媒体与日常沟通中常见混杂式语言（Bahasa Rojak）。",
+        "【国语月】每年十月举办国语月，鼓励全民自信应用规范国语。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20;
+        const isAnalysis = !isKbat && idx > 13;
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "机构/法令分析 (30%)" : "基础回忆与理解 (50%)";
+        const topics = ["宪法第152条文", "DBP 出版与规范", "UKM 知识语言", "ITBM 翻译使命", "混杂语与国语月"];
+        const topic = topics[i % topics.length];
+        return {
+          id: `U11C${String(idx).padStart(2, "0")}`,
+          topic,
+          isKbat,
+          diffLabel,
+          stimulus: STIMULI[i % STIMULI.length],
+          qa: `写出与「${topic}」相关的法令名称、年份或机构缩写。`,
+          qb: `说明「${topic}」在巩固国语地位方面的作用。`,
+          qc: isKbat
+            ? `若同学在群组与作文中频繁使用 Bahasa Rojak，五年级华小生应如何提出建议并示范「${topic}」？`
+            : `为什么掌握规范国语能促进多元族群团结与国家尊严？`,
+          hints: [
+            "Step 1（回忆法律盾牌/四大机构口诀）：Perkara 152；DBP (1956)；UKM (1970)；ITBM (翻译)。",
+            "Step 2（联系国家团结与实际行动）：规范用语促进沟通、尊重与国民认同。",
+            "Step 3（标准答案与得分点）：(a) 法令/机构 2分；(b) 作用 2分；(c) 行动+理由 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：混淆 DBP（词典/出版）与 ITBM（翻译），或漏答 Perkara 152。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        flippedCards: {},
+        guardianDone: {},
+        doctorDone: {},
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateHeaderCounters(); }
+      function addScore(pts) { state.score += pts; saveState(); }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        if (!state.mistakes.some((m) => m.id === item.id)) { state.mistakes.unshift(item); saveState(); }
+      }
+      function computeUnlockedStickers() {
+        const u = [];
+        if (Object.keys(state.flippedCards).length >= 2) u.push("st1");
+        if (Object.values(state.guardianDone).filter(Boolean).length >= 3) u.push("st2");
+        if (Object.keys(state.doctorDone).length >= 3) u.push("st3");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st4");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st5");
+        if (state.score >= 80) u.push("st6");
+        if (state.score >= 160) u.push("st7");
+        if (state.score >= 260) u.push("st8");
+        return u;
+      }
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakes();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function renderFlipCards() {
+        const grid = document.getElementById("flipCardsGrid"); grid.innerHTML = "";
+        INSTITUTIONS.forEach((inst) => {
+          const card = document.createElement("div"); card.className = "flip-card" + (state.flippedCards[inst.id] ? " flipped" : "");
+          card.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-face">
+                <svg viewBox="0 0 180 54" width="100%" aria-label="${inst.id}">
+                  <rect width="180" height="54" rx="8" fill="${inst.color}"/>
+                  <text x="90" y="33" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">${inst.id} • ${inst.year}</text>
+                </svg>
+                <div style="font-weight:800;margin-top:8px;">${inst.name}</div>
+                <div style="font-size:0.8rem;color:var(--muted);">点击翻转查看主要任务</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div style="font-weight:800;color:var(--indigo);">${inst.id} 主要任务</div>
+                <p style="font-size:0.88rem;margin:6px 0;">${inst.mission}</p>
+                <div style="font-size:0.78rem;color:var(--muted);">再次点击翻回</div>
+              </div>
+            </div>
+          `;
+          card.addEventListener("click", () => { card.classList.toggle("flipped"); state.flippedCards[inst.id] = card.classList.contains("flipped"); addScore(3); saveState(); });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderGuardianMatch() {
+        const wrap = document.getElementById("guardianMatchContainer"); wrap.innerHTML = "";
+        GUARDIAN_MISSIONS.forEach((m) => {
+          const box = document.createElement("div"); box.className = "game-item";
+          const sel = document.createElement("select"); sel.className = "btn btn-ghost";
+          sel.innerHTML = `<option value="">-- 选择守护机构 --</option>` + ["DBP", "UKM", "ITBM", "IPG"].map((o) => `<option value="${o}" ${state.guardianDone[m.id] === o ? "selected" : ""}>${o}</option>`).join("");
+          const fb = document.createElement("div"); fb.className = "feedback"; fb.style.display = state.guardianDone[m.id] ? "block" : "none";
+          if (state.guardianDone[m.id]) { const ok = state.guardianDone[m.id] === m.ans; fb.classList.add(ok ? "ok" : "err"); fb.textContent = ok ? `✓ 正确（${m.ans}）` : `✗ 应为 ${m.ans}`; }
+          sel.addEventListener("change", () => {
+            if (!sel.value) return; state.guardianDone[m.id] = sel.value; fb.style.display = "block";
+            if (sel.value === m.ans) { fb.className = "feedback ok"; fb.textContent = `✓ 配对正确！+12 分（${m.ans}）。`; addScore(12); }
+            else { fb.className = "feedback err"; fb.textContent = `✗ 正确机构为 ${m.ans}。`; recordMistake({ id: "GM_" + m.id, source: "Institution Matcher", prompt: m.text, wrongAnswer: sel.value, correctAnswer: m.ans }); }
+            saveState();
+          });
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">${m.text}</div>`;
+          box.append(sel, fb); wrap.appendChild(box);
+        });
+      }
+
+      function renderDoctor() {
+        const wrap = document.getElementById("doctorContainer"); wrap.innerHTML = "";
+        DOCTOR_CASES.forEach((c) => {
+          const box = document.createElement("div"); box.className = "game-item";
+          const prev = state.doctorDone[c.id];
+          const fb = document.createElement("div"); fb.className = "feedback"; fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.ok ? "ok" : "err"); fb.textContent = (prev.ok ? "✓ " : "✗ ") + c.why; }
+          const bOk = document.createElement("button"); bOk.className = "btn btn-teal"; bOk.textContent = "Betul（规范维护）";
+          const bFix = document.createElement("button"); bFix.className = "btn btn-danger"; bFix.textContent = "Perlu Diperbaiki（需修复）";
+          const check = (pick) => {
+            const ok = pick === c.expected; state.doctorDone[c.id] = { ok }; fb.style.display = "block";
+            if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 诊断正确！+10 分。" + c.why; addScore(10); }
+            else { fb.className = "feedback err"; fb.textContent = `✗ 应为 ${c.expected}。` + c.why; recordMistake({ id: "DC_" + c.id, source: "Language Doctor", prompt: c.text, wrongAnswer: pick, correctAnswer: c.expected }); }
+            saveState();
+          };
+          bOk.addEventListener("click", () => check("Betul")); bFix.addEventListener("click", () => check("Perlu Diperbaiki"));
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:8px;">${c.text}</div>`;
+          const row = document.createElement("div"); row.style.display = "flex"; row.style.flexWrap = "wrap"; row.style.gap = "8px";
+          row.append(bOk, bFix); box.append(row, fb); wrap.appendChild(box);
+        });
+      }
+
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters"); row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const p = document.createElement("button"); p.className = "pill" + (activeQuizSub === sub.id ? " active" : ""); p.textContent = sub.label;
+          p.addEventListener("click", () => { activeQuizSub = sub.id; random5Ids = null; renderQuizFilters(); renderQuiz(); });
+          row.appendChild(p);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer"); container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        else if (activeQuizSub !== "all") list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${idx + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div"); fb.className = "feedback"; fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.correct ? "ok" : "err"); fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain; }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div"); pool.style.display = "flex"; pool.style.flexWrap = "wrap"; pool.style.gap = "8px"; pool.style.margin = "8px 0";
+            const slot = document.createElement("div"); slot.style.display = "flex"; slot.style.flexWrap = "wrap"; slot.style.gap = "8px"; slot.style.minHeight = "38px"; slot.style.padding = "6px"; slot.style.border = "1px dashed var(--border)"; slot.style.borderRadius = "10px";
+            const paint = () => {
+              pool.innerHTML = ""; slot.innerHTML = "";
+              q.chips.forEach((ch) => { if (!sel.includes(ch)) { const b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = ch; b.addEventListener("click", () => { sel.push(ch); orderSelections[q.id] = sel; paint(); }); pool.appendChild(b); } });
+              sel.forEach((ch, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "pill active"; b.textContent = `${k + 1}. ${ch}`; b.addEventListener("click", () => { sel.splice(k, 1); paint(); }); slot.appendChild(b); });
+            };
+            paint();
+            const btn = document.createElement("button"); btn.className = "btn btn-primary"; btn.style.marginTop = "8px"; btn.textContent = "核对顺序";
+            btn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder); state.quizAnswered[q.id] = { correct: ok }; fb.style.display = "block";
+              if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 顺序正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+              else { fb.className = "feedback err"; fb.textContent = "✗ 顺序有误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") }); }
+              saveState(); document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, btn);
+          } else {
+            q.options.forEach((opt, oi) => {
+              const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = oi === q.ans; state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong"); fb.style.display = "block";
+                if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 回答正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+                else { fb.className = "feedback err"; fb.textContent = "✗ 回答错误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] }); }
+                saveState(); document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb); container.appendChild(card);
+        });
+      }
+
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer"); container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.topic}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area"), schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => { hintsArea.innerHTML = ""; for (let k = 0; k < s; k++) { const h = document.createElement("div"); h.className = "feedback ok"; h.textContent = item.hints[k]; hintsArea.appendChild(h); } };
+          paintHints(step);
+          card.querySelector(".btn-hint").addEventListener("click", () => { const cur = state.inquiryHints[item.id] || 0; if (cur < 3) { state.inquiryHints[item.id] = cur + 1; addScore(5); saveState(); paintHints(cur + 1); } });
+          card.querySelector(".btn-scheme").addEventListener("click", () => { schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none"; });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer"); container.innerHTML = "";
+        if (!state.mistakes.length) { container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>'; return; }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div><div style="font-weight:700;margin:6px 0;">${m.prompt}</div><div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div><div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div><button class="btn btn-primary" style="margin-top:10px;">重做此题 (Retry)</button>`;
+          card.querySelector("button").addEventListener("click", () => { state.mistakes.splice(idx, 1); saveState(); renderMistakes(); document.querySelector('[data-tab="quiz"]').click(); });
+          container.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid"); const unlocked = computeUnlockedStickers(); grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id); const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `<div style="font-size:2.2rem;">${st.icon}</div><div style="font-weight:800;margin-top:6px;">${st.name}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div><div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm"), tDark = document.getElementById("toggleDark"), tAuto = document.getElementById("toggleAutoSave"), sFont = document.getElementById("selectFontSize"), modal = document.getElementById("resetModal");
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm); document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm; tDark.checked = !!state.settings.dark; tAuto.checked = !!state.settings.autoSave; sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState(); quizSessionScore = 0; random5Ids = null; saveState(); apply();
+          renderFlipCards(); renderGuardianMatch(); renderDoctor(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers();
+          modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs(); renderFlipCards(); renderGuardianMatch(); renderDoctor(); renderQuizFilters(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers(); initSettings(); updateHeaderCounters();
+        document.getElementById("btnRandom5").addEventListener("click", () => { const pool = QUIZ_QUESTIONS.map((q) => q.id); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } random5Ids = pool.slice(0, 5); quizSessionScore = 0; renderQuiz(); });
+        document.getElementById("btnClearMistakes").addEventListener("click", () => { state.mistakes = []; saveState(); renderMistakes(); });
+      });
+    })();
+  </script>
+</body>
+</html>

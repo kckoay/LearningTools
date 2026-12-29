@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Standard 5 Science • Chapter 3: Animals (五年级科学 • 第三单元：动物)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --text: #152236;
+    --muted: #52647c;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --ok: #15803d;
+    --ok-light: #dcfce7;
+    --border: #d7e2ee;
+    --shadow: 0 6px 20px rgba(15, 34, 54, 0.06);
+    --radius: 14px;
+    --font-size: 15px;
+  }
+
+  body.dark {
+    --bg: #0b1220;
+    --surface: #131d30;
+    --surface-2: #1b2840;
+    --text: #e8eef7;
+    --muted: #9fb0c8;
+    --primary: #2dd4bf;
+    --primary-light: #134e4a;
+    --accent: #60a5fa;
+    --accent-light: #1e3a8a;
+    --warn: #fbbf24;
+    --warn-light: #451a03;
+    --danger: #f87171;
+    --danger-light: #450a0a;
+    --ok: #4ade80;
+    --ok-light: #052e16;
+    --border: #253654;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  body.large-text { --font-size: 17.5px; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: var(--font-size);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.56;
+  }
+
+  .zh { color: var(--primary); font-weight: 500; }
+  body.hide-zh .zh { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 18px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-block h1 { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.55rem); font-weight: 800; }
+  .title-block p { margin: 3px 0 0; font-size: 0.88rem; opacity: 0.94; }
+  .counters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1180px;
+    margin: 12px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px 10px 0 0;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .tab-btn.active { background: var(--bg); color: var(--text); border-bottom-color: transparent; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.22rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { margin: 14px 0 6px; font-size: 1.03rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary); }
+
+  .widget-box {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .animal-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .animal-card.active { border-color: var(--primary); background: var(--primary-light); }
+
+  .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .badge-std { background: var(--ok-light); color: var(--ok); }
+  .badge-mv { background: var(--accent-light); color: var(--accent); }
+  .badge-kbat { background: var(--warn-light); color: var(--warn); }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chip {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.accent { background: var(--accent); }
+  .btn.danger { background: var(--danger); }
+  .btn.small { padding: 6px 11px; font-size: 0.82rem; }
+
+  select, input[type="text"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .option-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+  .option-btn.correct { border-color: var(--ok); background: var(--ok-light); color: var(--ok); }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+
+  .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
+  .feedback.ok { background: var(--ok-light); color: var(--ok); }
+  .feedback.err { background: var(--danger-light); color: var(--danger); }
+  .feedback.info { background: var(--accent-light); color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface-2); }
+
+  .order-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .order-chip {
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0; }
+  .check-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .check-card.checked { border-color: var(--primary); background: var(--primary-light); }
+
+  .subq {
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .marking-box {
+    background: var(--warn-light);
+    color: var(--text);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .sticker-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .sticker-card.locked { opacity: 0.48; filter: grayscale(0.9); }
+  .sticker-card.unlocked { border-color: var(--warn); background: var(--surface); }
+
+  .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .progress-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>Standard 5 Science • Chapter 3: Animals <span class="zh" style="color:#fef08a;">(五年级科学 • 第三单元：动物)</span></h1>
+      <p>KSSR Semakan • UASA &amp; KBAT Bilingual Mastery App <span class="zh" style="color:#bae6fd;">(双语互动复习)</span></p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="streakVal">0</span>d <span class="zh" style="color:#fef08a;">连胜天数</span></div>
+      <div class="counter-pill">⭐ <span id="scoreVal">0</span> <span class="zh" style="color:#fef08a;">积分</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">1. Summary <span class="zh" style="color:inherit;">(总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">2. Quiz Mode <span class="zh" style="color:inherit;">(测验)</span></button>
+    <button class="tab-btn" data-tab="lab">3. Structured &amp; KBAT Lab <span class="zh" style="color:inherit;">(实验与高思维题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">4. Mistakes <span class="zh" style="color:inherit;">(错题本)</span></button>
+    <button class="tab-btn" data-tab="stickers">5. Streaks &amp; Stickers <span class="zh" style="color:inherit;">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">6. Settings <span class="zh" style="color:inherit;">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>3.1 Survival of Animal Species <span class="zh">(动物物种的生存)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Enemy Defence <span class="zh">(保护自己免受天敌伤害)</span>:</strong>
+          <p style="margin:6px 0 0;"><strong>Characteristics <span class="zh">(特殊特征)</span>:</strong> Sharp spines (porcupine, pufferfish), hard shells (tortoise), scales (pangolin, crocodile), horns, venom/stingers, camouflage (chameleon, stick insect), false eyespots.<br>
+          <strong>Behaviours <span class="zh">(本能行为)</span>:</strong> Curling into a ball (pangolin), detaching tail (lizard), squirting ink (squid), puffing up, living in groups, pretending to be dead.</p>
+        </div>
+        <div class="info-box">
+          <strong>Extreme Weather &amp; Eggs/Young <span class="zh">(恶劣气候与护卵育幼)</span>:</strong>
+          <p style="margin:6px 0 0;"><strong>Cold:</strong> Thick fur, blubber/fat, small ears, hibernation, migration.<br>
+          <strong>Hot/Dry:</strong> Humps (fat/energy), mud wallowing, large ears, estivation.<br>
+          <strong>Eggs &amp; Young:</strong> Hiding/incubating/slimy eggs; feeding milk/food, pouch/mouth carrying, group defence.</p>
+        </div>
+      </div>
+
+      <div class="widget-box" id="widget1">
+        <h3>Interactive Widget 1: Animal Survival &amp; Adaptation Inspector <span class="zh">(动物自卫、抗寒耐热与育幼分类模拟器)</span></h3>
+        <div class="filter-row" id="w1-cats"></div>
+        <div class="grid-3" id="w1-cards"></div>
+        <div id="w1-detail" class="feedback info"></div>
+        <div style="margin-top:12px; border-top:1px solid var(--border); padding-top:10px;">
+          <strong>Sorting Challenge <span class="zh">(特征 vs 行为快速分类)</span>:</strong>
+          <span id="w1-sort-prompt" style="margin-left:6px;"></span>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn small" id="w1-sort-char">Characteristic <span class="zh">(特征)</span></button>
+            <button class="btn small accent" id="w1-sort-beh">Behaviour <span class="zh">(行为)</span></button>
+          </div>
+          <div id="w1-sort-res"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3.2 Design an Imaginary Animal Model <span class="zh">(设计想象中的动物模型)</span></h2>
+      <p>Combine survival features to justify how an imaginary animal withstands predators and extreme weather (e.g., thick fur + fat hump + camouflage + detaching tail). <span class="zh">(结合自卫特征与抗逆本能说明其生存优势。)</span></p>
+    </div>
+
+    <div class="card">
+      <h2>3.3 Food Relationship Among Living Things <span class="zh">(生物之间的食物关系)</span></h2>
+      <p>The <strong>Sun <span class="zh">(太阳)</span></strong> is the main energy source. Arrows (→) mean <strong>"is eaten by" <span class="zh">(被……吃)</span></strong> from <strong>Producer <span class="zh">(生产者)</span></strong> to <strong>Consumers <span class="zh">(消费者)</span></strong>. Overlapping food chains form a <strong>food web <span class="zh">(食物网)</span></strong> in habitats such as paddy fields, oil palm plantations, forests, ponds, and gardens.</p>
+
+      <div class="widget-box" id="widget2">
+        <h3>Interactive Widget 2: Habitat Food Web &amp; Population Ripple Simulator <span class="zh">(栖息地食物网与数量变化模拟器)</span></h3>
+        <div class="filter-row" id="w2-hab-btns"></div>
+        <div class="svg-wrap" id="w2-svg"></div>
+        <div class="grid-2">
+          <div>
+            <label><strong>Select Organism <span class="zh">(选择生物)</span></strong></label>
+            <select id="w2-org"></select>
+          </div>
+          <div>
+            <label><strong>Simulate Change <span class="zh">(模拟变化)</span></strong></label>
+            <select id="w2-change">
+              <option value="decrease">Decreases / Wiped out (数量减少或消失)</option>
+              <option value="increase">Increases sharply (数量骤增)</option>
+            </select>
+          </div>
+        </div>
+        <div id="w2-ripple" class="feedback info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <h2>Quiz Mode — UASA Section A &amp; B Style <span class="zh">(测验 • 35题自动批改)</span></h2>
+      <div class="filter-row" id="quiz-filters"></div>
+      <div class="filter-row">
+        <button class="btn small accent" id="btn-rand5">Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+        <button class="btn small secondary" id="btn-all35">Show Full Pool <span class="zh">(全部题目)</span></button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="quiz-counter">Question 1 of 35</strong>
+        <span id="quiz-session-score">Session Score: 0</span>
+      </div>
+      <div id="quiz-container"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn secondary" id="quiz-prev">← Previous</button>
+        <button class="btn" id="quiz-submit">Check Answer <span class="zh">(提交作答)</span></button>
+        <button class="btn accent" id="quiz-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: STRUCTURED & KBAT LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <h2>Structured &amp; KBAT Lab — UASA Section C <span class="zh">(实验与高思维题 • 25题)</span></h2>
+      <p>Ratio: 5 Standard (50%) : 3 Food Web Analysis (30%) : 2 KBAT (20%). <span class="zh">(按 5:3:2 比例编排，附逐级提示与评分标准。)</span></p>
+      <div class="filter-row">
+        <button class="chip active" data-labfilter="all">All (25)</button>
+        <button class="chip" data-labfilter="std">Standard (13)</button>
+        <button class="chip" data-labfilter="mv">Food Web Analysis (7)</button>
+        <button class="chip" data-labfilter="kbat">KBAT (5)</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="lab-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="lab-counter">Case 1 of 25</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn small secondary" id="lab-prev">← Prev</button>
+          <button class="btn small secondary" id="lab-next">Next →</button>
+        </div>
+      </div>
+      <div id="lab-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2>Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn small danger" id="btn-clear-mistakes">Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks &amp; Stickers <span class="zh">(连胜与贴纸成就)</span></h2>
+      <p id="sticker-summary"></p>
+      <div class="grid-2" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row"><div><strong>Show Chinese [中文]</strong> <span class="zh">(双语术语与提示)</span></div><input type="checkbox" id="opt-zh" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Dark Mode</strong> <span class="zh">(深色模式)</span></div><input type="checkbox" id="opt-dark" style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Auto-save Wrong Answers</strong> <span class="zh">(自动收录错题本)</span></div><input type="checkbox" id="opt-autosave" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Large Text Size</strong> <span class="zh">(大字号模式)</span></div><input type="checkbox" id="opt-large" style="width:20px;height:20px;" /></div>
+      <div class="setting-row" style="border-bottom:none;"><div><strong>Reset All Progress</strong> <span class="zh">(重置所有积分、连胜与错题)</span></div><button class="btn danger small" id="btn-open-reset">Reset All Progress</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-card">
+    <h3>Confirm Reset? <span class="zh">(确认重置进度？)</span></h3>
+    <p>This will clear your score, streak, stickers, and mistakes notebook.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="btn secondary small" id="btn-cancel-reset">Cancel</button>
+      <button class="btn danger small" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "sjkc_y5_sci_ch3_v1";
+  const TODAY = new Date().toISOString().slice(0, 10);
+
+  const defaultState = {
+    score: 0,
+    streak: 1,
+    lastActive: TODAY,
+    answeredQuiz: {},
+    completedLabs: [],
+    mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, large: false }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      const merged = { ...structuredClone(defaultState), ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+      if (merged.lastActive !== TODAY) {
+        const diff = Math.round((new Date(TODAY + "T00:00:00") - new Date(merged.lastActive + "T00:00:00")) / 86400000);
+        if (diff === 1) merged.streak += 1;
+        else if (diff > 1) merged.streak = 1;
+        merged.lastActive = TODAY;
+      }
+      return merged;
+    } catch { return structuredClone(defaultState); }
+  }
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHeaderAndSettings(); }
+  function addScore(pts) { state.score += pts; saveState(); }
+  function recordMistake(entry) { state.mistakes = [entry, ...state.mistakes.filter(m => m.id !== entry.id)].slice(0, 60); }
+
+  // WIDGET 1: SURVIVAL INSPECTOR + SORTING
+  const W1_DATA = {
+    defence: [
+      { name: "Pangolin (穿山甲)", kind: "char", note: "Hard scales + curls into a ball (硬鳞与蜷缩成球)." },
+      { name: "Lizard (蜥蜴)", kind: "beh", note: "Detaches tail to distract predators (自断尾巴)." },
+      { name: "Porcupine (豪猪)", kind: "char", note: "Sharp quills/spines for defence (尖刺自卫)." }
+    ],
+    cold: [
+      { name: "Polar Bear (北极熊)", kind: "char", note: "Thick fur & fat layer retain heat (厚毛与脂肪保暖)." },
+      { name: "Arctic Bird (候鸟)", kind: "beh", note: "Migrates to warmer regions (迁徙避寒)." },
+      { name: "Bear (熊)", kind: "beh", note: "Hibernates in winter (冬眠)." }
+    ],
+    heat: [
+      { name: "Camel (骆驼)", kind: "char", note: "Hump stores fat for energy/water (驼峰储脂)." },
+      { name: "Buffalo (水牛)", kind: "beh", note: "Wallows in mud to cool down (泥泞打滚降温)." },
+      { name: "Fennec Fox (耳廓狐)", kind: "char", note: "Large ears release body heat (大耳朵散热)." }
+    ],
+    young: [
+      { name: "Turtle (海龟)", kind: "beh", note: "Hides eggs in sand & lays many eggs (藏卵与多产)." },
+      { name: "Kangaroo (袋鼠)", kind: "beh", note: "Carries young in pouch (育儿袋护幼)." },
+      { name: "Hen (母鸡)", kind: "beh", note: "Incubates eggs & attacks threats (孵卵与护幼)." }
+    ]
+  };
+  const SORT_ITEMS = [
+    { label: "Sharp quills (尖刺)", kind: "char" },
+    { label: "Detaching tail (自断尾巴)", kind: "beh" },
+    { label: "Hard shell (硬壳)", kind: "char" },
+    { label: "Migrating (迁徙)", kind: "beh" }
+  ];
+  let w1Cat = "defence", w1Selected = 0, w1SortIdx = 0;
+
+  function renderWidget1() {
+    const cats = [["defence", "Enemy Defence 自卫"], ["cold", "Extreme Cold 抗严寒"], ["heat", "Extreme Heat 耐炎热"], ["young", "Eggs & Young 护卵育幼"]];
+    const catRow = document.getElementById("w1-cats");
+    catRow.innerHTML = cats.map(([k, lbl]) => `<button class="chip ${k === w1Cat ? "active" : ""}" data-w1c="${k}">${lbl}</button>`).join("");
+    catRow.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { w1Cat = b.dataset.w1c; w1Selected = 0; renderWidget1(); }));
+
+    const list = W1_DATA[w1Cat];
+    const cards = document.getElementById("w1-cards");
+    cards.innerHTML = list.map((a, i) => `
+      <div class="animal-card ${i === w1Selected ? "active" : ""}" data-w1i="${i}">
+        <svg width="36" height="24" viewBox="0 0 36 24"><rect x="2" y="4" width="32" height="16" rx="8" fill="#0f766e" opacity="0.85"/></svg>
+        <div><strong>${a.name}</strong></div>
+      </div>`).join("");
+    cards.querySelectorAll(".animal-card").forEach(c => c.addEventListener("click", () => { w1Selected = Number(c.dataset.w1i); renderWidget1(); }));
+
+    const cur = list[w1Selected];
+    document.getElementById("w1-detail").innerHTML = `<strong>${cur.name}</strong> — ${cur.note} (${cur.kind === "char" ? "Specific Characteristic 特征" : "Specific Behaviour 行为"})`;
+    document.getElementById("w1-sort-prompt").textContent = `Item: "${SORT_ITEMS[w1SortIdx].label}"`;
+  }
+
+  function handleSort(guess) {
+    const target = SORT_ITEMS[w1SortIdx].kind;
+    const res = document.getElementById("w1-sort-res");
+    if (guess === target) { addScore(3); res.innerHTML = `<div class="feedback ok">Correct! +3 pts</div>`; }
+    else { res.innerHTML = `<div class="feedback err">Not quite! That is a ${target === "char" ? "Characteristic (特征)" : "Behaviour (行为)"}.</div>`; }
+    w1SortIdx = (w1SortIdx + 1) % SORT_ITEMS.length;
+    document.getElementById("w1-sort-prompt").textContent = `Item: "${SORT_ITEMS[w1SortIdx].label}"`;
+  }
+  document.getElementById("w1-sort-char").addEventListener("click", () => handleSort("char"));
+  document.getElementById("w1-sort-beh").addEventListener("click", () => handleSort("beh"));
+
+  // WIDGET 2: FOOD WEB SIMULATOR
+  const HABITATS = {
+    paddy: {
+      label: "Paddy Field (稻田)",
+      chains: 3,
+      orgs: ["Paddy (稻)", "Rat (鼠)", "Frog (蛙)", "Snake (蛇)", "Owl (猫头鹰)"],
+      edges: [["Paddy (稻)", "Rat (鼠)"], ["Paddy (稻)", "Frog (蛙)"], ["Rat (鼠)", "Snake (蛇)"], ["Rat (鼠)", "Owl (猫头鹰)"], ["Frog (蛙)", "Snake (蛇)"]]
+    },
+    palm: {
+      label: "Oil Palm Plantation (油棕园)",
+      chains: 2,
+      orgs: ["Oil Palm (油棕)", "Rat (鼠)", "Snake (蛇)", "Barn Owl (谷仓猫头鹰)"],
+      edges: [["Oil Palm (油棕)", "Rat (鼠)"], ["Rat (鼠)", "Snake (蛇)"], ["Rat (鼠)", "Barn Owl (谷仓猫头鹰)"]]
+    },
+    pond: {
+      label: "Pond (池塘)",
+      chains: 2,
+      orgs: ["Algae (水藻)", "Tadpole (蝌蚪)", "Snail (田螺)", "Small Fish (小鱼)", "Big Fish (大鱼)"],
+      edges: [["Algae (水藻)", "Tadpole (蝌蚪)"], ["Algae (水藻)", "Snail (田螺)"], ["Tadpole (蝌蚪)", "Small Fish (小鱼)"], ["Snail (田螺)", "Big Fish (大鱼)"], ["Small Fish (小鱼)", "Big Fish (大鱼)"]]
+    }
+  };
+  let habKey = "paddy";
+
+  function renderWidget2() {
+    const btns = document.getElementById("w2-hab-btns");
+    btns.innerHTML = Object.entries(HABITATS).map(([k, h]) => `<button class="chip ${k === habKey ? "active" : ""}" data-hab="${k}">${h.label}</button>`).join("");
+    btns.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { habKey = b.dataset.hab; renderWidget2(); }));
+
+    const h = HABITATS[habKey];
+    document.getElementById("w2-svg").innerHTML = `<svg width="460" height="110" viewBox="0 0 460 110">
+      <rect x="10" y="12" width="440" height="86" rx="12" fill="#eef3f9" stroke="#0f766e" stroke-width="2"/>
+      <text x="230" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">${h.label} • ${h.chains} Food Chains (食物链)</text>
+      <text x="230" y="68" text-anchor="middle" font-size="11" fill="#334155">${h.orgs.join("  →  ")}</text>
+      <text x="230" y="88" text-anchor="middle" font-size="10" fill="#64748b">Arrow (→) = "is eaten by" (被……吃)</text>
+    </svg>`;
+
+    const orgSel = document.getElementById("w2-org");
+    const prevOrg = orgSel.value;
+    orgSel.innerHTML = h.orgs.map(o => `<option value="${o}">${o}</option>`).join("");
+    if (h.orgs.includes(prevOrg)) orgSel.value = prevOrg;
+
+    const updateRipple = () => {
+      const org = orgSel.value;
+      const ch = document.getElementById("w2-change").value;
+      const prey = h.edges.filter(e => e[1] === org).map(e => e[0]);
+      const preds = h.edges.filter(e => e[0] === org).map(e => e[1]);
+      const preyDir = ch === "decrease" ? "increase (less eaten)" : "decrease (more eaten)";
+      const predDir = ch === "decrease" ? "decrease (less food)" : "increase (more food)";
+      document.getElementById("w2-ripple").innerHTML = `If <strong>${org}</strong> ${ch === "decrease" ? "decreases" : "increases"}: Prey (${prey.join(", ") || "none"}) tend to <strong>${preyDir}</strong>; Predators (${preds.join(", ") || "none"}) tend to <strong>${predDir}</strong>.`;
+    };
+    orgSel.onchange = updateRipple;
+    document.getElementById("w2-change").onchange = updateRipple;
+    updateRipple();
+  }
+
+  // 35 QUIZ QUESTIONS
+  const QUIZ_CATS = [
+    "All (35)",
+    "3.1a Enemy Defence",
+    "3.1b Extreme Weather",
+    "3.1c Protecting Eggs & Young",
+    "3.3a Food Chains & Roles",
+    "3.3b Food Webs & Population Change"
+  ];
+
+  const QUIZ_QUESTIONS = [
+    { id: 1, type: "mcq", cat: "3.1a Enemy Defence", q: "Which animal detaches its tail to escape predators? (会自断尾巴逃生的是？)", opts: ["Lizard (蜥蜴)", "Tortoise", "Camel", "Cow"], ans: 0 },
+    { id: 2, type: "mcq", cat: "3.1a Enemy Defence", q: "A pangolin protects itself by: (穿山甲如何自卫？)", opts: ["Hard scales & curling up", "Flying away", "Laying eggs on trees", "Hibernating"], ans: 0 },
+    { id: 3, type: "mcq", cat: "3.1a Enemy Defence", q: "Squids and octopuses confuse enemies by: (乌贼和章鱼会：)", opts: ["Squirting black ink", "Growing horns", "Drinking milk", "Barking"], ans: 0 },
+    { id: 4, type: "mcq", cat: "3.1a Enemy Defence", q: "Camouflage helps an animal by: (伪装的作用是？)", opts: ["Blending with surroundings", "Increasing weight", "Boiling water", "Making noise"], ans: 0 },
+    { id: 5, type: "mcq", cat: "3.1a Enemy Defence", q: "Pufferfish deter predators by: (河豚如何吓退天敌？)", opts: ["Puffing up body & spines", "Sleeping upside down", " Shedding leaves", "Digging tunnels"], ans: 0 },
+    { id: 6, type: "mcq", cat: "3.1b Extreme Weather", q: "Polar bears stay warm in extreme cold using: (北极熊靠什么保暖？)", opts: ["Thick fur & fat layer", "Large ears", "Thin skin", "Dry sand"], ans: 0 },
+    { id: 7, type: "mcq", cat: "3.1b Extreme Weather", q: "What does a camel's hump store? (骆驼的驼峰储存？)", opts: ["Fat for energy/water", "Fresh water tank", "Air bubbles", "Sand"], ans: 0 },
+    { id: 8, type: "mcq", cat: "3.1b Extreme Weather", q: "Buffaloes wallow in mud to: (水牛在泥泞打滚是为了？)", opts: ["Cool down body", "Catch fish", "Hide eggs", "Grow horns"], ans: 0 },
+    { id: 9, type: "mcq", cat: "3.1b Extreme Weather", q: "Seasonal movement of birds to warmer areas is: (候鸟飞往温暖地区是？)", opts: ["Migration (迁徙)", "Photosynthesis", "Evaporation", "Digestion"], ans: 0 },
+    { id: 10, type: "mcq", cat: "3.1b Extreme Weather", q: "Large ears on a desert fox help: (沙漠狐的大耳朵有助于？)", opts: ["Release body heat", "Trap snow", "Swim faster", "Store milk"], ans: 0 },
+    { id: 11, type: "mcq", cat: "3.1c Protecting Eggs & Young", q: "How do turtles protect their eggs? (海龟如何护卵？)", opts: ["Hiding eggs in sand", "Carrying on wings", "Feeding milk", "Spinning webs"], ans: 0 },
+    { id: 12, type: "mcq", cat: "3.1c Protecting Eggs & Young", q: "Frogs lay slimy eggs to: (青蛙产黏液卵是为了？)", opts: ["Make them hard to swallow", "Keep them dry", "Turn them into stones", "Float to space"], ans: 0 },
+    { id: 13, type: "mcq", cat: "3.1c Protecting Eggs & Young", q: "Kangaroos care for their young by: (袋鼠如何照顾幼儿？)", opts: ["Carrying in a pouch", "Laying eggs in water", "Stinging enemies", "Shedding shells"], ans: 0 },
+    { id: 14, type: "mcq", cat: "3.1c Protecting Eggs & Young", q: "Hens incubate eggs to: (母鸡孵卵是为了？)", opts: ["Use body heat to hatch", "Freeze the eggs", "Dry the shells", "Hide from rain"], ans: 0 },
+    { id: 15, type: "mcq", cat: "3.1c Protecting Eggs & Young", q: "Why do fish lay many eggs? (鱼产大量卵是为了？)", opts: ["Increase survival chance", "Save space", "Stop swimming", "Cool water"], ans: 0 },
+    { id: 16, type: "mcq", cat: "3.3a Food Chains & Roles", q: "What is the main source of energy in a food chain? (食物链的主要能源是？)", opts: ["The Sun (太阳)", "Moon", "Wind", "Soil"], ans: 0 },
+    { id: 17, type: "mcq", cat: "3.3a Food Chains & Roles", q: "In a food chain, the arrow (→) means: (箭头表示？)", opts: ["Is eaten by (被……吃)", "Gives light to", "Walks toward", "Sleeps under"], ans: 0 },
+    { id: 18, type: "mcq", cat: "3.3a Food Chains & Roles", q: "Green plants are called: (绿色植物是？)", opts: ["Producers (生产者)", "Decomposers", "Minerals", "Predators only"], ans: 0 },
+    { id: 19, type: "mcq", cat: "3.3a Food Chains & Roles", q: "In Paddy → Rat → Snake → Owl, the rat is a: (老鼠是？)", opts: ["Consumer (消费者)", "Producer", "Sun", "Rock"], ans: 0 },
+    { id: 20, type: "mcq", cat: "3.3a Food Chains & Roles", q: "A food web is made up of: (食物网由什么组成？)", opts: ["Several overlapping food chains", "One single plant", "Only rocks", "Water drops"], ans: 0 },
+    { id: 21, type: "mcq", cat: "3.3b Food Webs & Population Change", q: "If owls decrease in an oil palm plantation, rats will: (猫头鹰减少，老鼠会？)", opts: ["Increase (增加)", "Disappear immediately", "Turn into plants", "Stop eating"], ans: 0 },
+    { id: 22, type: "mcq", cat: "3.3b Food Webs & Population Change", q: "If paddy plants are destroyed by disease, rat numbers will: (稻谷枯萎，老鼠会？)", opts: ["Decrease / migrate (减少或迁徙)", "Double forever", "Grow wings", "Freeze"], ans: 0 },
+    { id: 23, type: "mcq", cat: "3.3b Food Webs & Population Change", q: "In a pond web, if tadpoles increase, algae will: (蝌蚪增加，水藻会？)", opts: ["Decrease (减少)", "Increase", "Glow", "Evaporate"], ans: 0 },
+    { id: 24, type: "mcq", cat: "3.1a Enemy Defence", q: "Why do zebras and elephants live in groups? (群居有助于？)", opts: ["Spot predators earlier", "Shrink in size", "Lose fur", "Stop breathing"], ans: 0 },
+    { id: 25, type: "mcq", cat: "3.3b Food Webs & Population Change", q: "Spraying excess rat poison can harm: (滥用灭鼠药会？)", opts: ["Owls & food web balance", "Only sunlight", "Rocks", "Clouds"], ans: 0 },
+
+    // 10 Section B
+    { id: 26, type: "match", cat: "3.1a Enemy Defence", q: "Match animal to defence: (匹配动物与自卫)", pairs: [
+      { left: "Pangolin (穿山甲)", opts: ["Hard scales & curl", "Ink spray"], ans: "Hard scales & curl" },
+      { left: "Squid (乌贼)", opts: ["Hard scales & curl", "Ink spray"], ans: "Ink spray" }
+    ]},
+    { id: 27, type: "match", cat: "3.1b Extreme Weather", q: "Match animal to climate adaptation: (匹配耐寒耐热)", pairs: [
+      { left: "Polar bear (北极熊)", opts: ["Thick fur (cold)", "Hump fat (desert)"], ans: "Thick fur (cold)" },
+      { left: "Camel (骆驼)", opts: ["Thick fur (cold)", "Hump fat (desert)"], ans: "Hump fat (desert)" }
+    ]},
+    { id: 28, type: "order", cat: "3.3a Food Chains & Roles", q: "Order this food chain (Producer → Tertiary): (排序食物链)", items: ["Paddy", "Rat", "Snake", "Owl"], ans: ["Paddy", "Rat", "Snake", "Owl"] },
+    { id: 29, type: "check", cat: "3.1c Protecting Eggs & Young", q: "Tick ways animals care for young: (勾选护幼方法)", options: ["Feeding milk", "Carrying in pouch", "Ignoring them", "Group protection"], ans: [0, 1, 3] },
+    { id: 30, type: "check", cat: "3.3a Food Chains & Roles", q: "Tick TRUE food chain facts: (勾选正确陈述)", options: ["Sun is main energy source", "Arrow means eaten by", "Plants are consumers", "Webs link chains"], ans: [0, 1, 3] },
+    { id: 31, type: "match", cat: "3.1c Protecting Eggs & Young", q: "Match animal to egg/young care: (匹配护卵育幼)", pairs: [
+      { left: "Kangaroo (袋鼠)", opts: ["Pouch", "Sand nest"], ans: "Pouch" },
+      { left: "Turtle (海龟)", opts: ["Pouch", "Sand nest"], ans: "Sand nest" }
+    ]},
+    { id: 32, type: "order", cat: "3.3b Food Webs & Population Change", q: "Order ripple when owls are removed: (排序连锁反应)", items: ["Owls drop", "Rats rise", "Palm fruits fall"], ans: ["Owls drop", "Rats rise", "Palm fruits fall"] },
+    { id: 33, type: "check", cat: "3.1b Extreme Weather", q: "Tick cold-climate adaptations: (勾选抗寒特征/行为)", options: ["Thick fur", "Blubber", "Hibernation", "Hump fat"], ans: [0, 1, 2] },
+    { id: 34, type: "match", cat: "3.3a Food Chains & Roles", q: "Match role in food chain: (匹配角色)", pairs: [
+      { left: "Green plant", opts: ["Producer", "Consumer"], ans: "Producer" },
+      { left: "Frog", opts: ["Producer", "Consumer"], ans: "Consumer" }
+    ]},
+    { id: 35, type: "order", cat: "3.3a Food Chains & Roles", q: "Order pond chain: (排序池塘食物链)", items: ["Algae", "Tadpole", "Small fish", "Big fish"], ans: ["Algae", "Tadpole", "Small fish", "Big fish"] }
+  ];
+
+  let quizFilter = "All (35)", quizPool = QUIZ_QUESTIONS.map(q => q.id), quizIdx = 0, sessionScore = 0, tempSelection = {};
+
+  function renderQuizFilters() {
+    const wrap = document.getElementById("quiz-filters");
+    wrap.innerHTML = QUIZ_CATS.map(c => `<button class="chip ${c === quizFilter ? "active" : ""}" data-qcat="${c}">${c}</button>`).join("");
+    wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      quizFilter = b.dataset.qcat;
+      quizPool = quizFilter === "All (35)" ? QUIZ_QUESTIONS.map(q => q.id) : QUIZ_QUESTIONS.filter(q => q.cat === quizFilter).map(q => q.id);
+      quizIdx = 0; tempSelection = {}; renderQuizFilters(); renderQuizQuestion();
+    }));
+  }
+  function currentQuizQ() { return QUIZ_QUESTIONS.find(q => q.id === (quizPool[quizIdx] || 1)); }
+
+  function renderQuizQuestion() {
+    const q = currentQuizQ();
+    const total = quizPool.length;
+    document.getElementById("quiz-counter").textContent = `Question ${quizIdx + 1} of ${total} (Q#${q.id})`;
+    document.getElementById("quiz-progress-bar").style.width = `${((quizIdx + 1) / total) * 100}%`;
+    document.getElementById("quiz-session-score").textContent = `Session Score: ${sessionScore}`;
+    const prevRec = state.answeredQuiz[q.id];
+    let html = `<div class="badge badge-mv" style="margin-bottom:8px;">${q.cat}</div><p><strong>${q.q}</strong></p>`;
+    if (q.type === "mcq") {
+      html += q.opts.map((opt, idx) => {
+        let cls = "option-btn";
+        if (tempSelection[q.id] === idx) cls += " selected";
+        if (prevRec) { if (idx === q.ans) cls += " correct"; else if (idx === prevRec.picked && !prevRec.correct) cls += " wrong"; }
+        return `<button class="${cls}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      }).join("");
+    } else if (q.type === "match") {
+      html += q.pairs.map((p, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:180px;">${p.left}</span><select data-match="${i}" style="max-width:240px;"><option value="">-- Choose --</option>${p.opts.map(o => `<option value="${o}" ${tempSelection[q.id]?.[i] === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+    } else if (q.type === "order") {
+      const picked = tempSelection[q.id] || [];
+      html += `<div class="order-list">${q.items.map(it => `<button type="button" class="order-chip" data-ord="${it}">${it}</button>`).join("")}</div><div class="feedback info">Selected: <strong>${picked.length ? picked.join(" → ") : "(tap chips above)"}</strong></div>`;
+    } else if (q.type === "check") {
+      const picked = tempSelection[q.id] || [];
+      html += `<div class="check-grid">${q.options.map((op, i) => `<div class="check-card ${picked.includes(i) ? "checked" : ""}" data-chk="${i}"><span>${picked.includes(i) ? "☑" : "☐"}</span><span>${op}</span></div>`).join("")}</div>`;
+    }
+    if (prevRec) html += `<div class="feedback ${prevRec.correct ? "ok" : "err"}">${prevRec.correct ? "Correct! ✓" : "Recorded in Mistakes Notebook. ✗"}</div>`;
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = html;
+    container.querySelectorAll("[data-opt]").forEach(btn => btn.addEventListener("click", () => { tempSelection[q.id] = Number(btn.dataset.opt); renderQuizQuestion(); }));
+    container.querySelectorAll("[data-match]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.match)] = sel.value; }));
+    container.querySelectorAll("[data-ord]").forEach(btn => btn.addEventListener("click", () => { const arr = tempSelection[q.id] || []; if (!arr.includes(btn.dataset.ord)) arr.push(btn.dataset.ord); tempSelection[q.id] = arr; renderQuizQuestion(); }));
+    container.querySelectorAll("[data-chk]").forEach(card => card.addEventListener("click", () => { const idx = Number(card.dataset.chk); const set = new Set(tempSelection[q.id] || []); if (set.has(idx)) set.delete(idx); else set.add(idx); tempSelection[q.id] = [...set]; renderQuizQuestion(); }));
+  }
+
+  document.getElementById("quiz-submit").addEventListener("click", () => {
+    const q = currentQuizQ();
+    let isCorrect = false, userSummary = "", ansSummary = "";
+    if (q.type === "mcq") { const p = tempSelection[q.id]; if (p === undefined) return; isCorrect = p === q.ans; userSummary = q.opts[p]; ansSummary = q.opts[q.ans]; }
+    else if (q.type === "match") { const p = tempSelection[q.id] || []; isCorrect = q.pairs.every((pair, i) => p[i] === pair.ans); userSummary = p.join(", "); ansSummary = q.pairs.map(pair => pair.ans).join(", "); }
+    else if (q.type === "order") { const p = tempSelection[q.id] || []; isCorrect = JSON.stringify(p) === JSON.stringify(q.ans); userSummary = p.join(" → "); ansSummary = q.ans.join(" → "); }
+    else if (q.type === "check") { const p = [...(tempSelection[q.id] || [])].sort(); const t = [...q.ans].sort(); isCorrect = JSON.stringify(p) === JSON.stringify(t); userSummary = p.map(i => q.options[i]).join(", "); ansSummary = t.map(i => q.options[i]).join(", "); }
+    state.answeredQuiz[q.id] = { correct: isCorrect, picked: tempSelection[q.id] };
+    if (isCorrect) { sessionScore += 2; addScore(2); }
+    else if (state.settings.autosave) { recordMistake({ id: "Q" + q.id, source: "Quiz", prompt: q.q, userAnswer: userSummary || "(blank)", modelAnswer: ansSummary }); }
+    saveState(); renderQuizQuestion();
+  });
+
+  document.getElementById("quiz-prev").addEventListener("click", () => { if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); } });
+  document.getElementById("quiz-next").addEventListener("click", () => { if (quizIdx < quizPool.length - 1) { quizIdx++; renderQuizQuestion(); } });
+  document.getElementById("btn-rand5").addEventListener("click", () => { quizPool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 5).map(q => q.id); quizIdx = 0; sessionScore = 0; renderQuizQuestion(); });
+  document.getElementById("btn-all35").addEventListener("click", () => { quizFilter = "All (35)"; quizPool = QUIZ_QUESTIONS.map(q => q.id); quizIdx = 0; renderQuizFilters(); renderQuizQuestion(); });
+
+  // 25 STRUCTURED & KBAT CASES (5:3:2 -> 13 std, 7 mv, 5 kbat)
+  const LAB_CASES = [
+    ["Oil Palm Rat Poison Case (油棕园灭鼠药)", "std", ["Palm → Rat → Owl", "Palm → Rat → Snake → Owl"], ["Rats drop", "Owls lose food"]],
+    ["Paddy Field 4-Month Survey (稻田数量调查)", "std", ["Month 1 (Frogs 40)", "Month 4 (Frogs 12)"], ["Insects rise", "Paddy damage"]],
+    ["Turtle vs Bird Egg Survival (龟卵与鸟卵)", "std", ["Turtle (sand)", "Hen (incubate)"], ["Hidden", "Warmth & guard"]],
+    ["Pangolin Defence Study (穿山甲自卫)", "std", ["Threatened", "Curled ball"], ["Scales shield", "Safe"]],
+    ["Polar vs Desert Adaptation (极地与沙漠)", "std", ["Polar bear (fur)", "Camel (hump)"], ["Cold", "Hot & dry"]],
+    ["Lizard Tail Detachment (蜥蜴断尾)", "std", ["Attacked", "Tail drops"], ["Distracts predator", "Escapes"]],
+    ["Pond Algae & Tadpoles (池塘藻类与蝌蚪)", "std", ["Algae → Tadpole → Fish", "Algae → Snail → Fish"], ["Competition", "Balanced"]],
+    ["Kangaroo Pouch Care (袋鼠育儿)", "std", ["Joey born", "In pouch"], ["Milk & safety", "Survives"]],
+    ["Frog Slimy Eggs (青蛙黏液卵)", "std", ["Pond surface", "Slimy mass"], ["Hard to swallow", "Protected"]],
+    ["Buffalo Mud Wallowing (水牛打滚)", "std", ["Noon heat", "Mud bath"], ["Cools skin", "Healthy"]],
+    ["Migratory Birds (候鸟迁徙)", "std", ["Winter arrives", "Fly south"], ["Food & warmth", "Survives"]],
+    ["Forest Food Chain (森林食物链)", "std", ["Plant → Deer → Tiger", "Plant → Insect → Bird"], ["Energy flow", "Balanced"]],
+    ["Garden Pest Web (菜园食物网)", "std", ["Cabbage → Caterpillar → Bird", "Cabbage → Snail"], ["Direct link", "Indirect link"]],
+    ["Barn Owl Introduction (引入谷仓猫头鹰)", "mv", ["Before owls", "After owls"], ["High rats", "Lower rats"]],
+    ["Drought in Paddy Web (稻田干旱)", "mv", ["Normal rain", "Drought"], ["Paddy drops", "Consumers fall"]],
+    ["Overfishing in Pond (池塘过度捕鱼)", "mv", ["Balanced", "Low big fish"], ["Small fish rise", "Tadpoles fall"]],
+    ["Forest Clearing Impact (砍伐森林)", "mv", ["Intact forest", "Cleared"], ["Habitats lost", "Species fall"]],
+    ["Insecticide Spraying (喷洒杀虫剂)", "mv", ["Untreated", "Sprayed"], ["Insects drop", "Frogs drop"]],
+    ["Multi-Chain Overlap (多链重叠分析)", "mv", ["Chain A", "Chain B"], ["Shared prey", "Ripple effect"]],
+    ["Seasonal Fur Change (毛色季节变化)", "mv", ["Summer brown", "Winter white"], ["Camouflage", "Survival"]],
+    ["KBAT: Eco-Friendly Rat Control (KBAT 环保灭鼠)", "kbat", ["Poison", "Owl boxes"], ["Harmful", "Eco-balanced"]],
+    ["KBAT: Imaginary Arctic-Desert Beast (KBAT 动物模型)", "kbat", ["Feature A", "Feature B"], ["Heat/cold", "Predator"]],
+    ["KBAT: Sudden Predator Extinction (KBAT 天敌灭绝)", "kbat", ["Short term", "Long term"], ["Boom", "Overgrazing"]],
+    ["KBAT: Protected Reserve Design (KBAT 保护区)", "kbat", ["Open land", "Corridor"], ["Fragmented", "Connected"]],
+    ["KBAT: Invasive Species Alert (KBAT 外来物种)", "kbat", ["Native web", "Invasive"], ["Disrupted", "Needs control"]]
+  ].map(([title, tier, a, b], i) => ({
+    id: i + 1,
+    title,
+    tier,
+    rows: a.map((x, idx) => [x, b[idx]]),
+    hints: [
+      `Step 1: Trace arrows (→ = eaten by) and identify the producer in ${title}.`,
+      `Step 2: Apply cause-and-effect: fewer predators → more prey; less food → fewer consumers.`,
+      `Step 3: Use exact UASA keywords (producer, consumer, food web, survive, balance).`
+    ],
+    marking: `<strong>(a)</strong> Adaptation + function (1m+1m). <strong>(b)</strong> Producer/chain (1m). <strong>(c)</strong> Population prediction + reason (1m+1m). <strong>(d)</strong> KBAT eco-solution/evaluation (1m).`
+  }));
+
+  let labFilter = "all", labPool = LAB_CASES.map(x => x.id), labIdx = 0, labHintStep = {}, labShowScheme = {};
+
+  function renderLab() {
+    const item = LAB_CASES.find(x => x.id === (labPool[labIdx] || 1));
+    document.getElementById("lab-counter").textContent = `Case ${labIdx + 1} of ${labPool.length} (C#${item.id})`;
+    document.getElementById("lab-progress-bar").style.width = `${((labIdx + 1) / labPool.length) * 100}%`;
+    const badge = item.tier === "kbat" ? `<span class="badge badge-kbat">KBAT (高层次思维)</span>` : item.tier === "mv" ? `<span class="badge badge-mv">Food Web Analysis (食物网分析)</span>` : `<span class="badge badge-std">Standard (基础应用)</span>`;
+    const step = labHintStep[item.id] || 0;
+    const hintsHtml = item.hints.slice(0, step).map((h, idx) => `<div class="feedback info">Hint ${idx + 1}: ${h}</div>`).join("");
+    const schemeHtml = labShowScheme[item.id] ? `<div class="marking-box"><strong>UASA Science Marking Scheme <span class="zh">(评分标准)</span>:</strong><br>${item.marking}</div>` : "";
+    document.getElementById("lab-container").innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><h3 style="margin:0;">${item.title}</h3>${badge}</div>
+      <table><thead><tr><th>Scenario / 情境</th><th>Effect / 影响</th></tr></thead><tbody>${item.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table>
+      <div class="subq"><strong>(a)</strong> State one characteristic/behaviour and how it helps survival. <span class="zh">(特征/行为与功能)</span><input type="text" placeholder="Type (a) answer..." /></div>
+      <div class="subq"><strong>(b)</strong> Identify producer/omnivore or write two food chains. <span class="zh">(生产者或食物链)</span><input type="text" placeholder="Type (b) answer..." /></div>
+      <div class="subq"><strong>(c)</strong> Predict &amp; explain population change. <span class="zh">(预测与解释数量变化)</span><input type="text" placeholder="Type (c) answer..." /></div>
+      <div class="subq"><strong>(d)</strong> Suggest eco-friendly solution or evaluate model (KBAT). <span class="zh">(环保方案或评估)</span><input type="text" placeholder="Type (d) answer..." /></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn small accent" id="btn-next-hint">Show Next Hint (+1 Step) (${step}/3)</button>
+        <button class="btn small secondary" id="btn-toggle-scheme">Toggle Marking Scheme <span class="zh">(评分标准)</span></button>
+        <button class="btn small" id="btn-mark-done">Mark Completed (+10 pts)</button>
+      </div>
+      ${hintsHtml}${schemeHtml}
+    `;
+    document.getElementById("btn-next-hint").addEventListener("click", () => { if (step < 3) { labHintStep[item.id] = step + 1; addScore(1); renderLab(); } });
+    document.getElementById("btn-toggle-scheme").addEventListener("click", () => { labShowScheme[item.id] = !labShowScheme[item.id]; renderLab(); });
+    document.getElementById("btn-mark-done").addEventListener("click", () => { if (!state.completedLabs.includes(item.id)) { state.completedLabs.push(item.id); addScore(10); saveState(); } renderLab(); });
+  }
+
+  document.querySelectorAll("[data-labfilter]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-labfilter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); labFilter = btn.dataset.labfilter;
+    labPool = labFilter === "all" ? LAB_CASES.map(x => x.id) : LAB_CASES.filter(x => x.tier === labFilter).map(x => x.id);
+    labIdx = 0; renderLab();
+  }));
+  document.getElementById("lab-prev").addEventListener("click", () => { if (labIdx > 0) { labIdx--; renderLab(); } });
+  document.getElementById("lab-next").addEventListener("click", () => { if (labIdx < labPool.length - 1) { labIdx++; renderLab(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-list");
+    if (!state.mistakes.length) { el.innerHTML = `<p style="color:var(--muted);">No mistakes recorded yet. <span class="zh">目前没有错题。</span></p>`; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="subq"><strong>[${m.id}] ${m.prompt}</strong><div style="font-size:0.88rem;margin-top:4px;">Your answer: <span style="color:var(--danger);">${m.userAnswer}</span> | Model: <span style="color:var(--ok);">${m.modelAnswer}</span></div><button class="btn small secondary" style="margin-top:8px;" data-retry="${m.id}">Retry Question <span class="zh">(重做此题)</span></button></div>`).join("");
+    el.querySelectorAll("[data-retry]").forEach(btn => btn.addEventListener("click", () => { const id = btn.dataset.retry; if (id.startsWith("Q")) { quizPool = [Number(id.slice(1))]; quizIdx = 0; switchTab("quiz"); renderQuizQuestion(); } }));
+  }
+
+  const STICKERS = [
+    { id: "cam", name: "Camouflage Master", zh: "伪装大师", need: () => state.score >= 5, color: "#0f766e" },
+    { id: "arc", name: "Arctic & Desert Pro", zh: "极地沙漠专家", need: () => state.score >= 15, color: "#2563eb" },
+    { id: "web", name: "Food Web Architect", zh: "食物网建筑师", need: () => Object.keys(state.answeredQuiz).length >= 5, color: "#7c3aed" },
+    { id: "kbat", name: "KBAT Ecologist", zh: "高思维生态学家", need: () => state.completedLabs.length >= 1, color: "#d97706" },
+    { id: "str", name: "Streak Keeper", zh: "连胜小能手", need: () => state.streak >= 2, color: "#dc2626" },
+    { id: "q20", name: "Quiz Explorer", zh: "测验先锋", need: () => Object.keys(state.answeredQuiz).length >= 20, color: "#0891b2" },
+    { id: "l5", name: "Habitat Analyst", zh: "栖息地分析师", need: () => state.completedLabs.length >= 5, color: "#15803d" },
+    { id: "ch3", name: "Ch 3 Champion", zh: "第三单元冠军", need: () => state.score >= 60, color: "#b45309" }
+  ];
+
+  function renderStickers() {
+    const unlocked = STICKERS.filter(s => s.need()).length;
+    document.getElementById("sticker-summary").textContent = `Unlocked ${unlocked} / ${STICKERS.length} stickers.`;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(s => {
+      const ok = s.need();
+      return `<div class="sticker-card ${ok ? "unlocked" : "locked"}"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="${s.color}"/><polygon points="28,11 33,22 45,23 36,31 39,43 28,37 17,43 20,31 11,23 23,22" fill="#fef08a"/></svg><div><strong>${s.name}</strong> <span class="zh">(${s.zh})</span></div><div style="font-size:0.8rem;color:var(--muted);">${ok ? "Unlocked ✓" : "Locked"}</div></div>`;
+    }).join("");
+  }
+
+  function renderHeaderAndSettings() {
+    document.getElementById("streakVal").textContent = state.streak;
+    document.getElementById("scoreVal").textContent = state.score;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("dark", state.settings.dark);
+    document.body.classList.toggle("large-text", state.settings.large);
+    document.getElementById("opt-zh").checked = state.settings.zh;
+    document.getElementById("opt-dark").checked = state.settings.dark;
+    document.getElementById("opt-autosave").checked = state.settings.autosave;
+    document.getElementById("opt-large").checked = state.settings.large;
+    renderMistakes(); renderStickers();
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  document.getElementById("opt-zh").addEventListener("change", e => { state.settings.zh = e.target.checked; saveState(); });
+  document.getElementById("opt-dark").addEventListener("change", e => { state.settings.dark = e.target.checked; saveState(); });
+  document.getElementById("opt-autosave").addEventListener("change", e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById("opt-large").addEventListener("change", e => { state.settings.large = e.target.checked; saveState(); });
+
+  document.getElementById("btn-clear-mistakes").addEventListener("click", () => { state.mistakes = []; saveState(); });
+  document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => { state = structuredClone(defaultState); saveState(); renderQuizQuestion(); renderLab(); document.getElementById("reset-modal").classList.remove("open"); });
+
+  renderHeaderAndSettings(); renderWidget1(); renderWidget2(); renderQuizFilters(); renderQuizQuestion(); renderLab();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第十单元：国歌 / Negaraku</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-2: #fef9e7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #ca8a04;
+      --gold-soft: #fef08a;
+      --crimson: #991b1b;
+      --navy: #1e3a8a;
+      --teal: #0f766e;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #e2d5a8;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0c1220;
+      --surface: #151f35;
+      --surface-2: #202d49;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --crimson: #f87171;
+      --navy: #60a5fa;
+      --teal: #2dd4bf;
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #334155;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term { color: var(--teal); font-weight: 600; font-style: italic; }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #0f172a 0%, #991b1b 52%, #a16207 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.14rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; gap: 10px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: #713f12; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--crimson);
+      font-size: calc(1.2rem * var(--font-scale));
+      font-weight: 800;
+    }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    body.dark .hook-box { color: #fef08a; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .panel-box {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .stanza-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .stanza-card:hover { transform: translateY(-2px); }
+    .stanza-card.active { border-color: var(--crimson); background: var(--err-soft); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .game-item {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-right: 6px; }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #854d0e; }
+    body.dark .badge-diff { color: #fde047; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .chip-pool, .chip-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      margin: 8px 0;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--indigo);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 10: The National Anthem / Negaraku (五年级历史 • 第十单元：国歌 / Negaraku)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Story &amp; Revision App (国歌故事记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">10.1 时空连环画：国歌《Negaraku》的诞生 (4-Panel Creation Comic)</h2>
+        <div class="grid-4">
+          <div class="panel-box">
+            <svg viewBox="0 0 200 66" width="100%" aria-label="1957 遴选">
+              <rect width="200" height="66" rx="8" fill="#fef3c7"/>
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">1957 公开征选</text>
+              <text x="100" y="48" text-anchor="middle" font-size="10" fill="#0f172a">514 份参赛作品</text>
+            </svg>
+            <strong>1. 公开遴选（514份）</strong>
+            <p style="font-size:0.84rem;margin:4px 0 0;">国歌遴选委员会（<span class="bm-term">Jawatankuasa Pemilihan Lagu Kebangsaan</span>）未选出合意乐曲。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 200 66" width="100%" aria-label="霹雳州歌旋律">
+              <rect width="200" height="66" rx="8" fill="#fee2e2"/>
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">霹雳州歌旋律</text>
+              <text x="100" y="48" text-anchor="middle" font-size="10" fill="#0f172a">东姑阿都拉曼建议</text>
+            </svg>
+            <strong>2. 霹雳州歌灵感</strong>
+            <p style="font-size:0.84rem;margin:4px 0 0;">取材自霹雳州歌（<span class="bm-term">Lagu Kebesaran Negeri Perak</span>）庄重旋律。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 200 66" width="100%" aria-label="填词与编曲">
+              <rect width="200" height="66" rx="8" fill="#dbeafe"/>
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">填词与编曲</text>
+              <text x="100" y="48" text-anchor="middle" font-size="10" fill="#0f172a">Saiful Bahri 等协助</text>
+            </svg>
+            <strong>3. 填词与编曲</strong>
+            <p style="font-size:0.84rem;margin:4px 0 0;">委员会编写马来文歌词，Alfonso Soliano、Saiful Bahri 与 D.S.P. Croft 协助编曲。</p>
+          </div>
+          <div class="panel-box">
+            <svg viewBox="0 0 200 66" width="100%" aria-label="1957 独立夜首奏">
+              <rect width="200" height="66" rx="8" fill="#dcfce7"/>
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">31/08/1957 午夜</text>
+              <text x="100" y="48" text-anchor="middle" font-size="10" fill="#0f172a">雪兰莪俱乐部草场</text>
+            </svg>
+            <strong>4. 首次公开奏响</strong>
+            <p style="font-size:0.84rem;margin:4px 0 0;">1957年8月30日午夜于雪兰莪俱乐部草场（今独立广场）伴随升旗奏响。</p>
+          </div>
+        </div>
+        <div class="hook-box">
+          诞生口诀：“东姑阿都拉曼选霹雳州歌旋律，重新填词谱新曲；1957 独立夜，国歌《Negaraku》响彻云霄！”
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">10.2 国歌歌词逐句解码器 (Interactive Lyric Decoder)</h2>
+        <div class="grid-2" id="stanzaCards"></div>
+        <div id="stanzaDetail" class="feedback ok" style="margin-top:12px;">点击上方任一歌词段落，查看中英译文与核心精神。</div>
+
+        <h3 style="color:var(--crimson);margin:18px 0 8px;">互动小游戏 1：国歌歌词顺序与含义配对器</h3>
+        <div class="grid-2">
+          <div class="game-item">
+            <div style="font-weight:700;margin-bottom:6px;">按演唱顺序点击排列歌词短句</div>
+            <div class="chip-pool" id="lyricPool"></div>
+            <div class="chip-slot" id="lyricSlot"></div>
+            <button class="btn btn-primary" id="btnCheckLyric">核对歌词顺序</button>
+            <button class="btn btn-ghost" id="btnResetLyric">重排</button>
+            <div id="lyricFeedback" class="feedback" style="display:none;"></div>
+          </div>
+          <div id="lyricMatchContainer"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">10.3 唱国歌的礼仪与四大重要性 (Etiquette &amp; Roles)</h2>
+        <div class="grid-4">
+          <div class="panel-box"><strong>站直立正</strong><p style="font-size:0.85rem;margin:4px 0 0;">双脚并拢，双手放于两侧（<span class="bm-term">diletakkan di sisi</span>），目光注视国旗。</p></div>
+          <div class="panel-box"><strong>清晰高唱</strong><p style="font-size:0.85rem;margin:4px 0 0;">字正腔圆，不嬉笑、不交谈、不饮食。</p></div>
+          <div class="panel-box"><strong>闻歌止步</strong><p style="font-size:0.85rem;margin:4px 0 0;">在走廊或校门听见国歌须立刻停步立正。</p></div>
+          <div class="panel-box"><strong>特殊礼仪</strong><p style="font-size:0.85rem;margin:4px 0 0;">轮椅者坐直面向前方；脱帽敬礼（制服人员依规）。</p></div>
+        </div>
+        <div class="hook-box">
+          四大重要性：团结多元族群 • 培养爱国情操 • 展现忠君爱国 • 彰显国家主权与身份。
+        </div>
+
+        <h3 style="color:var(--teal);margin:18px 0 8px;">互动小游戏 2：周会唱国歌小纠察队 (Assembly Monitor — 6 情境)</h3>
+        <div id="monitorContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题歌词/史实分析（30%）与 5 题高层次思维 KBAT（20%）。请按「+1 提示」逐层揭示。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与国歌徽章贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>自动保存错题 (Auto-save Wrong Answers)</strong></div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空积分、错题本、歌词排序与贴纸记录。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit10_state_v1";
+
+      const STANZAS = [
+        { id: "s1", title: "第 1–2 行", bm: "Negaraku / Tanah tumpahnya darahku", cn: "我的国家，我流血牺牲效忠的土地", en: "My country, where my lifeblood was shed", core: "Loyalty & sacrifice for the homeland." },
+        { id: "s2", title: "第 3–4 行", bm: "Rakyat hidup / Bersatu dan maju", cn: "人民生活团结又进步", en: "The people live united and progressive", core: "Unity and progress across all races." },
+        { id: "s3", title: "第 5–6 行", bm: "Rahmat bahagia / Tuhan kurniakan", cn: "愿上苍赐予幸福与安宁", en: "May God bestow blessings of happiness", core: "Prayer for peace and harmony." },
+        { id: "s4", title: "第 7–8 行", bm: "Raja kita / Selamat bertakhta", cn: "愿我们的君主平安登基统治", en: "Our King, may he reign in peace", core: "Sovereignty of the constitutional monarch." }
+      ];
+
+      const LYRIC_ORDER_TARGET = [
+        "Tanah tumpahnya darahku",
+        "Rakyat hidup bersatu dan maju",
+        "Rahmat bahagia Tuhan kurniakan",
+        "Raja kita selamat bertakhta"
+      ];
+
+      const LYRIC_MATCH_GAMES = [
+        { id: "lm1", clue: "“Tanah tumpahnya darahku” 核心含义？", ans: "效忠与奉献祖国" },
+        { id: "lm2", clue: "“Bersatu dan maju” 核心含义？", ans: "各族团结与进步" },
+        { id: "lm3", clue: "“Selamat bertakhta” 核心含义？", ans: "祈求君主福祚绵长" }
+      ];
+      const LYRIC_MATCH_OPTS = ["效忠与奉献祖国", "各族团结与进步", "祈求君主福祚绵长"];
+
+      const MONITOR_CASES = [
+        { id: "mc1", text: "学生在礼堂听见《Negaraku》前奏时，立刻站直并将双手放于两侧。", expected: "Betul", why: "符合唱国歌站姿。" },
+        { id: "mc2", text: "唱国歌时，两名学生在后排交谈并偷笑。", expected: "Salah", why: "须严肃专注，不可交谈。" },
+        { id: "mc3", text: "迟到学生在操场边缘听见国歌奏起，停下脚步立正。", expected: "Betul", why: "闻歌须立即止步敬礼。" },
+        { id: "mc4", text: "唱国歌期间吃零食与摇晃身体。", expected: "Salah", why: "禁止饮食或嬉闹。" },
+        { id: "mc5", text: "坐轮椅的同学坐直面向前方，随众高唱国歌。", expected: "Betul", why: "符合特殊情况守则。" },
+        { id: "mc6", text: "佩戴普通便帽时未脱帽且东张西望。", expected: "Salah", why: "便帽应脱下以示尊重。" }
+      ];
+
+      const STICKERS = [
+        { id: "st1", icon: "🎵", name: "国歌小史学家 (Anthem Historian)", desc: "探索歌词解码与诞生故事" },
+        { id: "st2", icon: "📖", name: "歌词解码王 (Lyric Master)", desc: "完成至少 2 题歌词含义配对" },
+        { id: "st3", icon: "🎼", name: "旋律排列师", desc: "完成歌词顺序排列" },
+        { id: "st4", icon: "🌟", name: "唱国歌模范生 (Assembly Etiquette Star)", desc: "完成至少 3 个纠察情境" },
+        { id: "st5", icon: "📝", name: "UASA 测验先锋", desc: "作答至少 5 道测验题" },
+        { id: "st6", icon: "💡", name: "探究思维星", desc: "展开历史探究提示" },
+        { id: "st7", icon: "🏅", name: "守则模范生", desc: "累计积分达 120 分" },
+        { id: "st8", icon: "🇲🇾", name: "爱国好少年 (Negaraku Pride)", desc: "累计积分达 250 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "10.1", label: "10.1 History & Origins of Negaraku" },
+        { id: "10.2", label: "10.2 Lyrics & Meanings" },
+        { id: "10.3", label: "10.3 Etiquette & Protocol" },
+        { id: "10.4", label: "10.4 Importance & Patriotism" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "10.1", prompt: "《Negaraku》的旋律取材自哪一州的州歌？", options: ["霹雳州（Negeri Perak）", "雪兰莪州", "柔佛州", "槟城州"], ans: 0, explain: "霹雳州歌旋律庄重。" },
+        { id: "Q02", type: "mcq", sub: "10.1", prompt: "1957年国歌创作比赛共收到多少份参赛作品？", options: ["514 份", "373 份", "200 份", "800 份"], ans: 0, explain: "委员会随后建议采用霹雳州歌。" },
+        { id: "Q03", type: "mcq", sub: "10.1", prompt: "哪位领袖建议以霹雳州州歌作为国歌？", options: ["东姑阿都拉曼", "敦马哈迪", "拿督翁嘉化", "敦陈祯禄"], ans: 0, explain: "国歌遴选委员会主席。" },
+        { id: "Q04", type: "mcq", sub: "10.1", prompt: "《Negaraku》于何时首次公开奏响？", options: ["1957年8月30日午夜（迎接8月31日独立）", "1963年9月16日", "1950年5月26日", "1997年8月31日"], ans: 0, explain: "雪兰莪俱乐部草场（今独立广场）。" },
+        { id: "Q05", type: "mcq", sub: "10.2", prompt: "“Tanah tumpahnya darahku”意为？", options: ["我流血牺牲效忠的土地", "各族齐心发展", "愿君主长寿", "国家繁荣昌盛"], ans: 0, explain: "象征对祖国的忠诚。" },
+        { id: "Q06", type: "mcq", sub: "10.2", prompt: "“Rakyat hidup bersatu dan maju”强调？", options: ["人民团结与进步", "仅限单一族群", "免除义务", "放弃传统"], ans: 0, explain: "多元族群和谐共进。" },
+        { id: "Q07", type: "mcq", sub: "10.2", prompt: "“Rahmat bahagia Tuhan kurniakan”表达了什么？", options: ["祈求上苍赐予幸福与安宁", "宣布选举结果", "制定交通规则", "征收税款"], ans: 0, explain: "祝愿国家平安。" },
+        { id: "Q08", type: "mcq", sub: "10.2", prompt: "“Raja kita selamat bertakhta”体现了？", options: ["对君主立宪与王室的敬意", "废除传统", "更改国旗", "移都他处"], ans: 0, explain: "忠于君国。" },
+        { id: "Q09", type: "mcq", sub: "10.3", prompt: "唱《Negaraku》时，双手应如何摆放？", options: ["直放于身体两侧", "插在裤袋里", "抱在胸前", "挥舞手机"], ans: 0, explain: "站姿端正。" },
+        { id: "Q10", type: "mcq", sub: "10.3", prompt: "在礼堂外听见《Negaraku》奏起时应？", options: ["立刻停步立正", "继续奔跑", "戴耳机听歌", "坐下吃东西"], ans: 0, explain: "闻歌须敬礼。" },
+        { id: "Q11", type: "mcq", sub: "10.3", prompt: "唱国歌时应以何种态度演唱？", options: ["庄重、清晰、有精神", "敷衍小声", "嘻笑打闹", "随意改词"], ans: 0, explain: "展现尊崇。" },
+        { id: "Q12", type: "mcq", sub: "10.4", prompt: "国歌在塑造国民尊严方面的作用是？", options: ["促进团结与培养爱国情操", "制造隔阂", "取代母语", "削弱认同"], ans: 0, explain: "核心价值。" },
+        { id: "Q13", type: "mcq", sub: "10.4", prompt: "在国际赛场听见《Negaraku》奏起，运动员通常感到？", options: ["自豪与感动", "冷漠", "厌烦", "困惑"], ans: 0, explain: "象征国家荣耀。" },
+        { id: "Q14", type: "mcq", sub: "10.1", prompt: "下列哪位音乐人曾参与国歌编曲/整理工作？", options: ["Saiful Bahri", "莫哈末韩查", "艾伦勋爵", "格洛斯特公爵"], ans: 0, explain: "协助音乐编排。" },
+        { id: "Q15", type: "mcq", sub: "10.3", prompt: "坐轮椅的学生唱国歌时应？", options: ["坐直面向前方", "躺下休息", "背对国旗", "离开会场"], ans: 0, explain: "特殊情况礼仪。" },
+        { id: "Q16", type: "mcq", sub: "10.4", prompt: "理解国歌歌词有助于我们？", options: ["珍惜国家并尊重各族文化", "孤立他人", "忽视守则", "降低素养"], ans: 0, explain: "深化国民意识。" },
+        { id: "Q17", type: "mcq", sub: "10.3", prompt: "唱国歌时目光应？", options: ["注视前方或国旗", "低头看鞋", "四处张望", "看手机"], ans: 0, explain: "保持专注。" },
+        { id: "Q18", type: "mcq", sub: "10.2", prompt: "国歌的第一句歌词是？", options: ["Negaraku", "Merdeka", "Malaysia", "Sejahtera"], ans: 0, explain: "《Negaraku》。" },
+        { id: "Q19", type: "mcq", sub: "10.4", prompt: "国歌是国家哪两项属性的象征？", options: ["主权与团结", "商业与娱乐", "气候与地形", "建筑与交通"], ans: 0, explain: "国家象征。" },
+        { id: "Q20", type: "mcq", sub: "10.1", prompt: "独立前，马来亚联合邦是否拥有自己的国歌？", options: ["没有", "有", "由英国代唱", "只有州歌"], ans: 0, explain: "1957年迎接独立时确立。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "10.1", prompt: "配对：旋律来源州属 →", options: ["Negeri Perak（霹雳）", "Melaka", "Kedah", "Perlis"], ans: 0, explain: "霹雳州歌。" },
+        { id: "Q22", type: "match", sub: "10.1", prompt: "配对：建议采用霹雳州歌的领袖 →", options: ["Tunku Abdul Rahman", "Saiful Bahri", "Alfonso Soliano", "D.S.P. Croft"], ans: 0, explain: "东姑阿都拉曼。" },
+        { id: "Q23", type: "match", sub: "10.1", prompt: "配对：协助编曲音乐人之一 →", options: ["Saiful Bahri", "莫哈末韩查", "东姑阿都拉曼", "拿督翁"], ans: 0, explain: "编曲团队。" },
+        { id: "Q24", type: "match", sub: "10.1", prompt: "配对：1957年午夜首奏地点 →", options: ["Padang Kelab Selangor", "Putrajaya", "George Town", "Kota Bharu"], ans: 0, explain: "今独立广场。" },
+        { id: "Q25", type: "match", sub: "10.2", prompt: "配对：Bersatu dan maju →", options: ["团结与进步", "君主登基", "流血牺牲", "降半旗"], ans: 0, explain: "歌词含义。" },
+
+        { id: "Q26", type: "dropdown", sub: "10.3", prompt: "归类：立正唱国歌属于？", options: ["Etika Menyanyi（正确礼仪）", "Perbuatan Tidak Menghormati", "娱乐活动", "无关行为"], ans: 0, explain: "尊崇国歌。" },
+        { id: "Q27", type: "dropdown", sub: "10.3", prompt: "归类：唱国歌时聊天属于？", options: ["Perbuatan Tidak Menghormati", "Etika Menyanyi", "升旗礼仪", "模范表现"], ans: 0, explain: "不敬行为。" },
+        { id: "Q28", type: "dropdown", sub: "10.3", prompt: "归类：听见国歌停步立正属于？", options: ["Etika Menyanyi（正确礼仪）", "Perbuatan Tidak Menghormati", "违规动作", "忽略礼仪"], ans: 0, explain: "闻歌止步。" },
+        { id: "Q29", type: "dropdown", sub: "10.3", prompt: "归类：国歌期间吃东西属于？", options: ["Perbuatan Tidak Menghormati", "Etika Menyanyi", "正确做法", "官方仪式"], ans: 0, explain: "禁止饮食。" },
+
+        { id: "Q30", type: "order", sub: "10.2", prompt: "排序题：按歌词顺序点击。", chips: ["Tanah tumpahnya darahku", "Rakyat hidup bersatu dan maju", "Rahmat bahagia Tuhan kurniakan", "Raja kita selamat bertakhta"], expectedOrder: ["Tanah tumpahnya darahku", "Rakyat hidup bersatu dan maju", "Rahmat bahagia Tuhan kurniakan", "Raja kita selamat bertakhta"], explain: "官方顺序。" },
+        { id: "Q31", type: "order", sub: "10.1", prompt: "排序题：国歌诞生步骤（征选 → 选霹雳州歌 → 填词编曲 → 首奏）。", chips: ["征选", "选霹雳州歌", "填词编曲", "首奏"], expectedOrder: ["征选", "选霹雳州歌", "填词编曲", "首奏"], explain: "历史时序。" },
+
+        { id: "Q32", type: "tf", sub: "10.3", prompt: "判断（Betul / Salah）：唱国歌时双脚应并拢、双手放两侧。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q33", type: "tf", sub: "10.3", prompt: "判断（Betul / Salah）：在走廊听见国歌可以继续走动。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "须立即停步立正。" },
+        { id: "Q34", type: "tf", sub: "10.1", prompt: "判断（Betul / Salah）：《Negaraku》取材自霹雳州歌。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q35", type: "tf", sub: "10.4", prompt: "判断（Betul / Salah）：国歌能促进多元族群团结。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 -> 13 Recall, 7 Analysis, 5 KBAT)
+      const STIMULI = [
+        "【国歌诞生】1957年征得514份作品后，东姑阿都拉曼建议采用霹雳州歌旋律。",
+        "【歌词精神】“Rakyat hidup bersatu dan maju”呼吁全民齐心迈向进步。",
+        "【国际赛场】运动员站上领奖台，随《Negaraku》奏响热泪盈眶。",
+        "【校园礼仪】周会唱国歌时，个别同学交谈或未停步立正。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20;
+        const isAnalysis = !isKbat && idx > 13;
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "歌词/史实分析 (30%)" : "基础回忆与理解 (50%)";
+        const topics = ["霹雳州歌渊源", "歌词核心精神", "1957年首奏", "唱国歌站姿礼仪", "团结与爱国实践"];
+        const topic = topics[i % topics.length];
+        return {
+          id: `U10C${String(idx).padStart(2, "0")}`,
+          topic,
+          isKbat,
+          diffLabel,
+          stimulus: STIMULI[i % STIMULI.length],
+          qa: `写出与「${topic}」相关的州名、人物或歌词短句。`,
+          qb: `说明「${topic}」如何体现国家主权或国民团结。`,
+          qc: isKbat
+            ? `若发现同学在唱国歌时交谈或走动，五年级学生应如何以礼貌方式劝导并示范「${topic}」？`
+            : `为什么了解「${topic}」能增强我们对马来西亚的自豪感？`,
+          hints: [
+            "Step 1（回忆国歌诞生故事/歌词含义）：霹雳州歌旋律；Rakyat hidup bersatu dan maju。",
+            "Step 2（联系尊重礼仪与爱国价值观）：庄重敬礼代表对国家与各族的尊重。",
+            "Step 3（标准答案与得分点）：(a) 史实/歌词 2分；(b) 含义 2分；(c) 劝导行动+理由 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：忘答灵感源自霹雳州歌（Perak），或未说明正确站姿（双手放两侧、立正）。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        lyricDone: false,
+        matchDone: {},
+        monitorDone: {},
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      let lyricSelected = [];
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateHeaderCounters(); }
+      function addScore(pts) { state.score += pts; saveState(); }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        if (!state.mistakes.some((m) => m.id === item.id)) { state.mistakes.unshift(item); saveState(); }
+      }
+      function computeUnlockedStickers() {
+        const u = [];
+        if (state.score >= 10) u.push("st1");
+        if (Object.keys(state.matchDone).length >= 2) u.push("st2");
+        if (state.lyricDone) u.push("st3");
+        if (Object.keys(state.monitorDone).length >= 3) u.push("st4");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st5");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st6");
+        if (state.score >= 120) u.push("st7");
+        if (state.score >= 250) u.push("st8");
+        return u;
+      }
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakes();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function renderStanzas() {
+        const wrap = document.getElementById("stanzaCards"), detail = document.getElementById("stanzaDetail");
+        wrap.innerHTML = "";
+        STANZAS.forEach((s, i) => {
+          const card = document.createElement("div"); card.className = "stanza-card" + (i === 0 ? " active" : "");
+          card.innerHTML = `<strong>${s.title}</strong><div class="bm-term" style="margin-top:4px;">${s.bm}</div><div style="font-size:0.9rem;margin-top:4px;">${s.cn}</div>`;
+          card.addEventListener("click", () => {
+            wrap.querySelectorAll(".stanza-card").forEach((c) => c.classList.remove("active"));
+            card.classList.add("active");
+            detail.textContent = `${s.bm} — ${s.cn} (${s.en}) | 核心精神：${s.core}`;
+            addScore(2);
+          });
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderLyricBuilder() {
+        const pool = document.getElementById("lyricPool"), slot = document.getElementById("lyricSlot");
+        pool.innerHTML = ""; slot.innerHTML = "";
+        LYRIC_ORDER_TARGET.forEach((line) => {
+          if (!lyricSelected.includes(line)) {
+            const ch = document.createElement("span"); ch.className = "chip"; ch.textContent = line;
+            ch.addEventListener("click", () => { lyricSelected.push(line); renderLyricBuilder(); });
+            pool.appendChild(ch);
+          }
+        });
+        lyricSelected.forEach((line, i) => {
+          const ch = document.createElement("span"); ch.className = "chip"; ch.textContent = `${i + 1}. ${line}`;
+          ch.addEventListener("click", () => { lyricSelected.splice(i, 1); renderLyricBuilder(); });
+          slot.appendChild(ch);
+        });
+      }
+
+      function renderLyricMatch() {
+        const wrap = document.getElementById("lyricMatchContainer"); wrap.innerHTML = "";
+        LYRIC_MATCH_GAMES.forEach((g) => {
+          const box = document.createElement("div"); box.className = "game-item";
+          const done = state.matchDone[g.id];
+          const sel = document.createElement("select"); sel.className = "btn btn-ghost";
+          sel.innerHTML = `<option value="">-- 选择含义 --</option>` + LYRIC_MATCH_OPTS.map((o) => `<option value="${o}" ${done === o ? "selected" : ""}>${o}</option>`).join("");
+          const fb = document.createElement("div"); fb.className = "feedback " + (done ? "ok" : ""); fb.style.display = done ? "block" : "none";
+          if (done) fb.textContent = "✓ 配对正确：" + done;
+          sel.addEventListener("change", () => {
+            if (!sel.value) return;
+            if (sel.value === g.ans) { state.matchDone[g.id] = sel.value; fb.className = "feedback ok"; fb.style.display = "block"; fb.textContent = "✓ 正确！+15 分。"; addScore(15); }
+            else { fb.className = "feedback err"; fb.style.display = "block"; fb.textContent = `✗ 正确答案为 ${g.ans}。`; recordMistake({ id: "LM_" + g.id, source: "Lyric Matcher", prompt: g.clue, wrongAnswer: sel.value, correctAnswer: g.ans }); }
+            saveState();
+          });
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">${g.clue}</div>`;
+          box.append(sel, fb); wrap.appendChild(box);
+        });
+      }
+
+      function renderMonitor() {
+        const wrap = document.getElementById("monitorContainer"); wrap.innerHTML = "";
+        MONITOR_CASES.forEach((c) => {
+          const box = document.createElement("div"); box.className = "game-item";
+          const prev = state.monitorDone[c.id];
+          const fb = document.createElement("div"); fb.className = "feedback"; fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.ok ? "ok" : "err"); fb.textContent = (prev.ok ? "✓ " : "✗ ") + c.why; }
+          const bTrue = document.createElement("button"); bTrue.className = "btn btn-teal"; bTrue.textContent = "Betul（正确）";
+          const bFalse = document.createElement("button"); bFalse.className = "btn btn-danger"; bFalse.textContent = "Salah（不当）";
+          const check = (pick) => {
+            const ok = pick === c.expected; state.monitorDone[c.id] = { ok }; fb.style.display = "block";
+            if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 检核正确！+10 分。" + c.why; addScore(10); }
+            else { fb.className = "feedback err"; fb.textContent = `✗ 应为 ${c.expected}。` + c.why; recordMistake({ id: "MC_" + c.id, source: "Assembly Monitor", prompt: c.text, wrongAnswer: pick, correctAnswer: c.expected }); }
+            saveState();
+          };
+          bTrue.addEventListener("click", () => check("Betul")); bFalse.addEventListener("click", () => check("Salah"));
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:8px;">${c.text}</div>`;
+          const row = document.createElement("div"); row.style.display = "flex"; row.style.gap = "8px";
+          row.append(bTrue, bFalse); box.append(row, fb); wrap.appendChild(box);
+        });
+      }
+
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters"); row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const p = document.createElement("button"); p.className = "pill" + (activeQuizSub === sub.id ? " active" : ""); p.textContent = sub.label;
+          p.addEventListener("click", () => { activeQuizSub = sub.id; random5Ids = null; renderQuizFilters(); renderQuiz(); });
+          row.appendChild(p);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer"); container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        else if (activeQuizSub !== "all") list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${idx + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div"); fb.className = "feedback"; fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.correct ? "ok" : "err"); fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain; }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div"); pool.className = "chip-pool";
+            const slot = document.createElement("div"); slot.className = "chip-slot";
+            const paint = () => {
+              pool.innerHTML = ""; slot.innerHTML = "";
+              q.chips.forEach((ch) => { if (!sel.includes(ch)) { const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = ch; chip.addEventListener("click", () => { sel.push(ch); orderSelections[q.id] = sel; paint(); }); pool.appendChild(chip); } });
+              sel.forEach((ch, k) => { const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = `${k + 1}. ${ch}`; chip.addEventListener("click", () => { sel.splice(k, 1); paint(); }); slot.appendChild(chip); });
+            };
+            paint();
+            const btn = document.createElement("button"); btn.className = "btn btn-primary"; btn.textContent = "核对顺序";
+            btn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder); state.quizAnswered[q.id] = { correct: ok }; fb.style.display = "block";
+              if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 顺序正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+              else { fb.className = "feedback err"; fb.textContent = "✗ 顺序有误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") }); }
+              saveState(); document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, btn);
+          } else {
+            q.options.forEach((opt, oi) => {
+              const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = oi === q.ans; state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong"); fb.style.display = "block";
+                if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 回答正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+                else { fb.className = "feedback err"; fb.textContent = "✗ 回答错误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] }); }
+                saveState(); document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb); container.appendChild(card);
+        });
+      }
+
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer"); container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.topic}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area"), schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => { hintsArea.innerHTML = ""; for (let k = 0; k < s; k++) { const h = document.createElement("div"); h.className = "feedback ok"; h.textContent = item.hints[k]; hintsArea.appendChild(h); } };
+          paintHints(step);
+          card.querySelector(".btn-hint").addEventListener("click", () => { const cur = state.inquiryHints[item.id] || 0; if (cur < 3) { state.inquiryHints[item.id] = cur + 1; addScore(5); saveState(); paintHints(cur + 1); } });
+          card.querySelector(".btn-scheme").addEventListener("click", () => { schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none"; });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer"); container.innerHTML = "";
+        if (!state.mistakes.length) { container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>'; return; }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div><div style="font-weight:700;margin:6px 0;">${m.prompt}</div><div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div><div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div><button class="btn btn-primary" style="margin-top:10px;">重做此题 (Retry)</button>`;
+          card.querySelector("button").addEventListener("click", () => { state.mistakes.splice(idx, 1); saveState(); renderMistakes(); document.querySelector('[data-tab="quiz"]').click(); });
+          container.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid"); const unlocked = computeUnlockedStickers(); grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id); const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `<div style="font-size:2.2rem;">${st.icon}</div><div style="font-weight:800;margin-top:6px;">${st.name}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div><div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm"), tDark = document.getElementById("toggleDark"), tAuto = document.getElementById("toggleAutoSave"), sFont = document.getElementById("selectFontSize"), modal = document.getElementById("resetModal");
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm); document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm; tDark.checked = !!state.settings.dark; tAuto.checked = !!state.settings.autoSave; sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState(); quizSessionScore = 0; random5Ids = null; lyricSelected = []; saveState(); apply();
+          renderStanzas(); renderLyricBuilder(); renderLyricMatch(); renderMonitor(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers();
+          document.getElementById("lyricFeedback").style.display = "none"; modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs(); renderStanzas(); renderLyricBuilder(); renderLyricMatch(); renderMonitor(); renderQuizFilters(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers(); initSettings(); updateHeaderCounters();
+        document.getElementById("btnCheckLyric").addEventListener("click", () => {
+          const fb = document.getElementById("lyricFeedback"); fb.style.display = "block";
+          if (JSON.stringify(lyricSelected) === JSON.stringify(LYRIC_ORDER_TARGET)) { state.lyricDone = true; addScore(25); saveState(); fb.className = "feedback ok"; fb.textContent = "🎼 歌词顺序正确！+25 积分。"; }
+          else { fb.className = "feedback err"; fb.textContent = "✗ 顺序尚未完成，请按国歌演唱次序排列。"; recordMistake({ id: "LYRIC_ORD", source: "Lyric Builder", prompt: "Order Negaraku lines", wrongAnswer: lyricSelected.join(" → "), correctAnswer: LYRIC_ORDER_TARGET.join(" → ") }); }
+        });
+        document.getElementById("btnResetLyric").addEventListener("click", () => { lyricSelected = []; renderLyricBuilder(); document.getElementById("lyricFeedback").style.display = "none"; });
+        document.getElementById("btnRandom5").addEventListener("click", () => { const pool = QUIZ_QUESTIONS.map((q) => q.id); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } random5Ids = pool.slice(0, 5); quizSessionScore = 0; renderQuiz(); });
+        document.getElementById("btnClearMistakes").addEventListener("click", () => { state.mistakes = []; saveState(); renderMistakes(); });
+      });
+    })();
+  </script>
+</body>
+</html>

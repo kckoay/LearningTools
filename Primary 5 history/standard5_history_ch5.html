@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五年级历史 • 第五单元：反抗殖民统治的斗争 (Sejarah Tahun 5)</title>
+  <style>
+    :root {
+      --bg: #f6f2ec;
+      --surface: #ffffff;
+      --surface-2: #fbf4e8;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --primary: #991b1b;
+      --primary-dark: #450a0a;
+      --gold: #d4a017;
+      --gold-soft: #fef3c7;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #e3d5c3;
+      --shadow: 0 8px 24px rgba(69, 10, 10, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #151010;
+      --surface: #211818;
+      --surface-2: #2d2121;
+      --text: #f3f4f6;
+      --muted: #a8a29e;
+      --primary: #f87171;
+      --primary-dark: #7f1d1d;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
+      --border: #423131;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .bm-term { color: var(--teal); font-weight: 600; font-style: italic; }
+    body.hide-bm .bm-term { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 18px 0; }
+    .header-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: calc(1.15rem * var(--font-scale)); font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: calc(0.84rem * var(--font-scale)); opacity: 0.92; }
+    .counters { display: flex; gap: 10px; align-items: center; }
+    .counter-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+    }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: calc(0.88rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--bg); color: var(--primary); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: calc(1.2rem * var(--font-scale));
+      font-weight: 800;
+    }
+    .hook-box {
+      background: var(--gold-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .hero-card {
+      background: var(--surface-2);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+      cursor: pointer;
+      min-height: 215px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .hero-card.flipped { background: var(--indigo-soft); border-color: var(--indigo); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: calc(0.88rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err); color: #fff; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: calc(0.84rem * var(--font-scale));
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .game-item {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .radar-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .radar-btn.locked-on { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+    body.dark .radar-btn.locked-on { color: #99f6e4; }
+
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err); }
+
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--surface); }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .option-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-right: 6px; }
+    .badge-kbat { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-diff { background: var(--gold-soft); color: #92400e; }
+    body.dark .badge-diff { color: #fcd34d; }
+
+    .sticker-card {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .sticker-card.unlocked { border-style: solid; border-color: var(--gold); background: var(--gold-soft); opacity: 1; }
+
+    .chip-pool, .chip-slot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      margin: 8px 0;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--indigo);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Standard 5 History • Unit 5: Local Struggle for Independence (五年级历史 • 第五单元：反抗殖民统治的斗争)</h1>
+          <p>KSSR Semakan • UASA &amp; KBAT Interactive Hero Story &amp; Revision App (英雄故事记忆法 • 互动复习)</p>
+        </div>
+        <div class="counters">
+          <div class="counter-pill">🔥 连胜 <span id="streakCount">1</span> 天</div>
+          <div class="counter-pill">⭐ 积分 <span id="scoreCount">0</span></div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="summary">1. 总结 Summary</button>
+        <button class="tab-btn" data-tab="quiz">2. 测验 Quiz (35)</button>
+        <button class="tab-btn" data-tab="inquiry">3. 历史探究 KBAT (25)</button>
+        <button class="tab-btn" data-tab="mistakes">4. 错题本 (<span id="mistakesBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stickers">5. 贴纸 (<span id="stickersBadge">0</span>/8)</button>
+        <button class="tab-btn" data-tab="settings">6. 设置 Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: SUMMARY -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">5.1 四大导火线：为什么英雄们要起义？(4 Sparks of Resistance)</h2>
+        <div class="grid-2">
+          <div>
+            <p>
+              面对英殖民与特许公司统治，各地领袖与子民奋起抗争：<strong>① 干涉行政</strong>（<span class="bm-term">Campur tangan dalam pentadbiran</span>）、<strong>② 苛重税赋</strong>（<span class="bm-term">Cukai yang membebankan</span>）、<strong>③ 剥夺酋长征税权</strong>（<span class="bm-term">Hilang hak mengutip cukai</span>）及<strong>④ 不尊重地方习俗</strong>（<span class="bm-term">Tidak menghormati adat resam tempatan</span>）。
+            </p>
+            <div class="hook-box">
+              记忆口诀：“插手行政收重税，剥夺权力不尊重；四大原因惹民愤，各地英雄齐抗争！”
+            </div>
+          </div>
+          <div>
+            <svg viewBox="0 0 380 140" width="100%" aria-label="四大导火线图解">
+              <rect width="380" height="140" rx="12" fill="#fef2f2"/>
+              <circle cx="190" cy="70" r="34" fill="#991b1b"/>
+              <text x="190" y="74" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="bold">抗英导火线</text>
+              <rect x="12" y="14" width="126" height="36" rx="8" fill="#fef3c7" stroke="#d4a017"/>
+              <text x="75" y="36" text-anchor="middle" font-size="11" font-weight="bold">1. 干涉行政</text>
+              <rect x="242" y="14" width="126" height="36" rx="8" fill="#fef3c7" stroke="#d4a017"/>
+              <text x="305" y="36" text-anchor="middle" font-size="11" font-weight="bold">2. 苛重税赋</text>
+              <rect x="12" y="90" width="126" height="36" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+              <text x="75" y="112" text-anchor="middle" font-size="11" font-weight="bold">3. 失征税权</text>
+              <rect x="242" y="90" width="126" height="36" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+              <text x="305" y="112" text-anchor="middle" font-size="11" font-weight="bold">4. 轻视习俗</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">5.2 十大抗英英雄图鉴 (Collectible Hero Flip-Cards — 点击翻卡)</h2>
+        <div class="hook-box">
+          速记口诀：南宁多赛（Dol Said），砂州仁答与马沙荷；霹雳马哈拉惹，森州严端安达；彭亨巴哈曼，沙巴末沙烈与安达农；丹州督江谷，登州阿都拉曼林梦。
+        </div>
+        <div class="grid-5" id="heroCardsGrid"></div>
+
+        <h3 style="color:var(--primary);margin:18px 0 8px;">互动小游戏 1：全马抗英英雄雷达配对（已锁定：<span id="radarCount">0</span>/10）</h3>
+        <svg viewBox="0 0 620 110" width="100%" style="margin-bottom:10px;" aria-label="全马抗英英雄雷达">
+          <rect width="620" height="110" rx="12" fill="#0f172a"/>
+          <circle cx="150" cy="55" r="34" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="470" cy="55" r="34" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="310" y="48" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="bold">MALAYSIA HERO RADAR • 连击 <span id="radarCombo">0</span></text>
+          <text x="310" y="74" text-anchor="middle" fill="#99f6e4" font-size="12">点击下方州属/据点，部署正确的本土抗英英雄</text>
+        </svg>
+        <div class="grid-5" id="radarGrid"></div>
+        <div id="radarFeedback" class="feedback" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">5.3 失败乃成功之母：英雄斗争的意义与启示</h2>
+        <p>
+          尽管英殖民与特许公司拥有先进武器（<span class="bm-term">senjata moden</span>），早期抗争仍唤醒了民族意识（<span class="bm-term">semangat nasionalisme</span>），彰显勇气、牺牲与团结精神。
+        </p>
+        <h3 style="color:var(--teal);margin:12px 0 8px;">互动小游戏 2：猜猜我是哪位英雄？(Who Am I? Clue Detective)</h3>
+        <div id="clueGameContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ MODE (35) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>测验模式 (UASA Section A &amp; B — 35题)</span>
+          <button class="btn btn-gold" id="btnRandom5">🎲 随机5题 (Random 5-Q)</button>
+        </div>
+        <div class="pill-row" id="quizFilters"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;">
+          <span id="quizProgress">显示 0 题</span>
+          <span id="quizSessionScore">本轮得分：0</span>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORICAL INQUIRY & KBAT LAB (25) -->
+    <section id="tab-inquiry" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">历史探究与思维题实验室 (UASA Section C &amp; KBAT — 25题，5:3:2比例)</h2>
+        <p style="color:var(--muted);margin-top:0;">
+          包含 13 题基础回忆（50%）、7 题因果/区域分析（30%）与 5 题高层次思维 KBAT（20%）。请按「+1 提示」逐层揭示。
+        </p>
+        <div id="inquiryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MISTAKES -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>错题本 (Mistakes Notebook)</span>
+          <button class="btn btn-danger" id="btnClearMistakes">🗑️ 清空错题</button>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STICKERS -->
+    <section id="tab-stickers" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">连胜与英雄贴纸 (Streaks &amp; Stickers — 8枚)</h2>
+        <div class="grid-4" id="stickersGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">设置 (Settings)</h2>
+        <div class="setting-row">
+          <div><strong>显示马来文专有名词 (Show Official BM Terms)</strong></div>
+          <input type="checkbox" id="toggleBm" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>深色模式 (Dark Mode)</strong></div>
+          <input type="checkbox" id="toggleDark" />
+        </div>
+        <div class="setting-row">
+          <div><strong>自动保存错题 (Auto-save Wrong Answers)</strong></div>
+          <input type="checkbox" id="toggleAutoSave" checked />
+        </div>
+        <div class="setting-row">
+          <div><strong>字体大小 (Text Size)</strong></div>
+          <select id="selectFontSize" class="btn btn-ghost">
+            <option value="1">Normal (标准)</option>
+            <option value="1.15">Large (大号)</option>
+          </select>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div><strong>重置所有进度 (Reset All Progress)</strong></div>
+          <button class="btn btn-danger" id="btnOpenReset">重置进度</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--err);">确认重置所有进度？</h3>
+      <p>此操作将清空积分、错题本、雷达与贴纸记录。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-ghost" id="btnCancelReset">取消</button>
+        <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sj_tahun5_unit5_state_v1";
+
+      const HEROES = [
+        { name: "Dol Said", place: "Naning, Melaka (1831–1832)", reason: "拒缴十分之一税（cukai 1/10），捍卫南宁自主权。" },
+        { name: "Rentap", place: "Bukit Sadok, Sarawak (1853)", reason: "高喊“Agi Idup Agi Ngelaban”，抗击布鲁克家族。" },
+        { name: "Sharif Masahor", place: "Sarikei, Sarawak (1860)", reason: "反对布鲁克夺权与削弱酋长地位。" },
+        { name: "Dato' Maharaja Lela", place: "Pasir Salak, Perak (1875)", reason: "反对参政司 J.W.W. Birch 干涉习俗与税务。" },
+        { name: "Yamtuan Antah", place: "Seri Menanti, N. Sembilan (1875)", reason: "抗拒英人干涉双溪乌绒与特拉芝事务。" },
+        { name: "Dato' Bahaman", place: "Semantan, Pahang (1891–1894)", reason: "反对苛税与未经许可设立警局。" },
+        { name: "Mat Salleh", place: "Ranau & Tambunan, Sabah (1894–1900)", reason: "抗击 SBUB 苛税、劳役与烧村。" },
+        { name: "Antanom", place: "Rundum, Sabah (1915)", reason: "领导伦敦起义，反对稻米/米酒税与强迫劳役。" },
+        { name: "Tok Janggut", place: "Pasir Puteh, Kelantan (1915)", reason: "反对繁苛缴税制度与长途排队。" },
+        { name: "Haji Abdul Rahman Limbong", place: "Kuala Terengganu (1922–1928)", reason: "维护农民开垦权益，主张“土地属真主”。" }
+      ];
+
+      const HERO_NAMES = HEROES.map((h) => h.name);
+
+      const CLUE_GAMES = [
+        { id: "c1", clues: ["线索1：来自吉兰丹巴西富地", "线索2：反对英人税制", "线索3：绰号意为“长胡须”"], ans: "Tok Janggut" },
+        { id: "c2", clues: ["线索1：砂拉越伊班族勇士", "线索2：守卫武吉沙督", "线索3：口号 Agi Idup Agi Ngelaban"], ans: "Rentap" },
+        { id: "c3", clues: ["线索1：沙巴毛律族领袖", "线索2：领导 Kebangkitan Rundum", "线索3：反对开路劳役与税赋"], ans: "Antanom" },
+        { id: "c4", clues: ["线索1：登嘉楼宗教学者", "线索2：捍卫农民开垦通行证", "线索3：主张 Tanah adalah hak Allah"], ans: "Haji Abdul Rahman Limbong" }
+      ];
+
+      const STICKERS = [
+        { id: "st1", icon: "🛡️", name: "南宁小勇士 (Naning Defender)", desc: "熟悉抗英导火线与南宁事迹" },
+        { id: "st2", icon: "📡", name: "雷达指挥官", desc: "锁定至少 5 个州属英雄" },
+        { id: "st3", icon: "🏹", name: "婆罗洲英雄通 (Borneo Warrior)", desc: "掌握砂沙英雄事迹" },
+        { id: "st4", icon: "🕵️", name: "线索神探", desc: "答对至少 2 题猜英雄挑战" },
+        { id: "st5", icon: "📝", name: "UASA 测验先锋", desc: "作答至少 5 道测验题" },
+        { id: "st6", icon: "💡", name: "探究思维星", desc: "展开历史探究提示" },
+        { id: "st7", icon: "🏅", name: "十大英雄达人 (10-Hero Master)", desc: "累计积分达 120 分" },
+        { id: "st8", icon: "🇲🇾", name: "独立精神之星 (Spirit of 1957)", desc: "累计积分达 250 分" }
+      ];
+
+      const SUBTOPICS = [
+        { id: "all", label: "All (35)" },
+        { id: "5.1", label: "5.1 Causes of Resistance" },
+        { id: "5.2", label: "5.2 Heroes of Peninsular Malaysia" },
+        { id: "5.3", label: "5.3 Heroes of Sarawak & Sabah" },
+        { id: "5.4", label: "5.4 Lessons & Patriotism" }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        // 20 MCQ (Section A)
+        { id: "Q01", type: "mcq", sub: "5.1", prompt: "下列哪一项不是本土抗英的常见导火线？", options: ["英殖民干涉行政与征税", "剥夺酋长征税权", "不尊重地方习俗", "全民自愿放弃土地"], ans: 3, explain: "四大导火线为干涉行政、苛税、失征税权与轻视习俗。" },
+        { id: "Q02", type: "mcq", sub: "5.2", prompt: "Dol Said 在南宁（Naning）反抗英军的主要原因是？", options: ["拒缴十分之一税（cukai 1/10）", "抗议铁路票价", "反对设立大学", "争夺港口灯塔"], ans: 0, explain: "Dol Said 捍卫南宁自主权。" },
+        { id: "Q03", type: "mcq", sub: "5.3", prompt: "“Agi Idup Agi Ngelaban”是哪位砂拉越勇士的战吼？", options: ["Rentap（仁答）", "Tok Janggut", "Dol Said", "Dato' Bahaman"], ans: 0, explain: "Rentap 守卫武吉沙督对抗布鲁克。" },
+        { id: "Q04", type: "mcq", sub: "5.3", prompt: "Sharif Masahor 在砂拉越反抗谁的扩张？", options: ["James Brooke（布鲁克）", "葡萄牙总督", "日本总督", "荷兰船长"], ans: 0, explain: "反对夺取撒里基与削弱酋长权势。" },
+        { id: "Q05", type: "mcq", sub: "5.2", prompt: "Dato' Maharaja Lela 与霹雳抗英事件发生在何地？", options: ["Pasir Salak（巴西沙叻）", "Pasir Puteh", "Rundum", "Semantan"], ans: 0, explain: "反对参政司 J.W.W. Birch 干涉事务。" },
+        { id: "Q06", type: "mcq", sub: "5.2", prompt: "Yamtuan Antah 是哪一州属的抗英领袖？", options: ["Negeri Sembilan（森美兰）", "Perlis", "Kedah", "Terengganu"], ans: 0, explain: "捍卫神安池与周边传统权益。" },
+        { id: "Q07", type: "mcq", sub: "5.2", prompt: "Dato' Bahaman 在彭亨哪一地区领导抗争？", options: ["Semantan（士曼丹）", "Kuching", "Sandakan", "Kota Bharu"], ans: 0, explain: "反对苛税与未经同意建警局。" },
+        { id: "Q08", type: "mcq", sub: "5.3", prompt: "Mat Salleh 在沙巴反抗哪一机构？", options: ["SBUB（北婆罗洲渣打公司）", "荷兰东印度公司", "法国领事馆", "联合国"], ans: 0, explain: "反对苛税、强迫劳役与烧村。" },
+        { id: "Q09", type: "mcq", sub: "5.3", prompt: "Antanom 领导的起义在历史上称为？", options: ["Kebangkitan Rundum（伦敦起义）", "南宁战争", "柔佛联盟", "马六甲条约"], ans: 0, explain: "沙巴毛律族反抗 SBUB 压迫。" },
+        { id: "Q10", type: "mcq", sub: "5.2", prompt: "Tok Janggut 反抗英殖民税制发生在哪一州？", options: ["Kelantan（吉兰丹）", "Melaka", "Perak", "Selangor"], ans: 0, explain: "发生于巴西富地（Pasir Puteh）。" },
+        { id: "Q11", type: "mcq", sub: "5.2", prompt: "Haji Abdul Rahman Limbong 在登嘉楼主张什么？", options: ["“Tanah adalah hak Allah”（土地属真主）", "取消所有学校", "只收黄金税", "迁移至海外"], ans: 0, explain: "捍卫农民开垦权益。" },
+        { id: "Q12", type: "mcq", sub: "5.4", prompt: "早期抗英起义在军事上未能成功的主要原因之一是？", options: ["武器落后且缺乏全国统筹", "人民不支持", "没有抗争理由", "英军撤出"], ans: 0, explain: "英军拥有先进武器与补给。" },
+        { id: "Q13", type: "mcq", sub: "5.4", prompt: "本土英雄的斗争对后来独立运动最大的贡献是？", options: ["唤醒民族意识与爱国精神", "消除所有方言", "废除君主制度", "停止贸易"], ans: 0, explain: "成为后代的精神灯塔。" },
+        { id: "Q14", type: "mcq", sub: "5.2", prompt: "Pas kebenaran（通行证）争议与哪位领袖相关？", options: ["Haji Abdul Rahman Limbong", "Rentap", "Antanom", "Yamtuan Antah"], ans: 0, explain: "登嘉楼农民开垦受限。" },
+        { id: "Q15", type: "mcq", sub: "5.3", prompt: "Bukit Sadok 是哪位英雄的重要堡垒？", options: ["Rentap", "Dol Said", "Tok Janggut", "Dato' Bahaman"], ans: 0, explain: "伊班族抗击布鲁克据点。" },
+        { id: "Q16", type: "mcq", sub: "5.3", prompt: "下列哪位英雄来自沙巴？", options: ["Mat Salleh 与 Antanom", "Dol Said 与 Bahaman", "Tok Janggut 与 Antah", "Sharif Masahor 与 Limbong"], ans: 0, explain: "沙巴两位代表为 Mat Salleh 与 Antanom。" },
+        { id: "Q17", type: "mcq", sub: "5.2", prompt: "下列哪位英雄来自砂拉越？", options: ["Rentap 与 Sharif Masahor", "Tok Janggut", "Dato' Bahaman", "Dol Said"], ans: 0, explain: "砂拉越两位代表为 Rentap 与 Sharif Masahor。" },
+        { id: "Q18", type: "mcq", sub: "5.1", prompt: "酋长失去征税权（Hilang hak mengutip cukai）会导致？", options: ["经济来源与传统威望受创", "税收翻倍", "自动获得爵位", "免除义务"], ans: 0, explain: "削弱本土治理基础。" },
+        { id: "Q19", type: "mcq", sub: "5.4", prompt: "现代学生向抗英英雄学习的最佳方式是？", options: ["团结互助、刻苦求学并守护国家和谐", "挑起冲突", "忽视历史", "骄傲自满"], ans: 0, explain: "以和平与智慧建设国家。" },
+        { id: "Q20", type: "mcq", sub: "5.4", prompt: "“Kerja paksa（强迫劳役）”在沙巴起义中指？", options: ["被迫修路与承担沉重劳役", "自愿志愿服务", "带薪休假", "海外留学"], ans: 0, explain: "引发毛律族与居民强烈不满。" },
+
+        // 15 Varied Interactive (Section B)
+        { id: "Q21", type: "match", sub: "5.2", prompt: "配对：Dol Said 对应的州属是？", options: ["Naning, Melaka", "Kelantan", "Perak", "Sabah"], ans: 0, explain: "南宁多赛。" },
+        { id: "Q22", type: "match", sub: "5.2", prompt: "配对：Dato' Maharaja Lela 对应的州属是？", options: ["Perak", "Terengganu", "Sarawak", "Negeri Sembilan"], ans: 0, explain: "霹雳巴西沙叻。" },
+        { id: "Q23", type: "match", sub: "5.2", prompt: "配对：Dato' Bahaman 对应的州属是？", options: ["Pahang", "Melaka", "Sabah", "Kelantan"], ans: 0, explain: "彭亨士曼丹。" },
+        { id: "Q24", type: "match", sub: "5.3", prompt: "配对：Antanom 对应的州属是？", options: ["Sabah", "Perak", "Pahang", "Melaka"], ans: 0, explain: "沙巴伦敦。" },
+        { id: "Q25", type: "match", sub: "5.2", prompt: "配对：Haji Abdul Rahman Limbong 对应的州属是？", options: ["Terengganu", "Sarawak", "Negeri Sembilan", "Perak"], ans: 0, explain: "登嘉楼。" },
+
+        { id: "Q26", type: "dropdown", sub: "5.2", prompt: "选择：Tok Janggut 抗争的州属是？", options: ["Kelantan", "Sabah", "Sarawak", "Melaka"], ans: 0, explain: "吉兰丹巴西富地。" },
+        { id: "Q27", type: "dropdown", sub: "5.2", prompt: "选择：Yamtuan Antah 抗争的州属是？", options: ["Negeri Sembilan", "Terengganu", "Sabah", "Perak"], ans: 0, explain: "森美兰。" },
+        { id: "Q28", type: "dropdown", sub: "5.3", prompt: "选择：Sharif Masahor 抗争的州属是？", options: ["Sarawak", "Pahang", "Kelantan", "Melaka"], ans: 0, explain: "砂拉越。" },
+        { id: "Q29", type: "dropdown", sub: "5.3", prompt: "选择：Mat Salleh 抗争的州属是？", options: ["Sabah", "Perak", "Terengganu", "Negeri Sembilan"], ans: 0, explain: "沙巴。" },
+
+        { id: "Q30", type: "order", sub: "5.2", prompt: "排序题：按早期至较后年代点击词块（南宁 → 霹雳 → 沙巴伦敦 → 登嘉楼）。", chips: ["Dol Said (1831)", "Maharaja Lela (1875)", "Antanom (1915)", "Limbong (1922+)"], expectedOrder: ["Dol Said (1831)", "Maharaja Lela (1875)", "Antanom (1915)", "Limbong (1922+)"], explain: "按抗争时间先后排列。" },
+        { id: "Q31", type: "order", sub: "5.4", prompt: "排序题：按「导火线 → 抗争 → 启示 → 独立精神」点击词块。", chips: ["苛税与干涉", "英雄起义", "唤醒觉悟", "团结建国"], expectedOrder: ["苛税与干涉", "英雄起义", "唤醒觉悟", "团结建国"], explain: "展现历史因果脉络。" },
+
+        { id: "Q32", type: "tf", sub: "5.3", prompt: "判断（Betul / Salah）：Mat Salleh 是砂拉越的英雄。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，Mat Salleh 是沙巴英雄。" },
+        { id: "Q33", type: "tf", sub: "5.2", prompt: "判断（Betul / Salah）：Tok Janggut 是吉兰丹的英雄。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" },
+        { id: "Q34", type: "tf", sub: "5.4", prompt: "判断（Betul / Salah）：早期抗英起义毫无历史价值。", options: ["Salah（错误）", "Betul（正确）"], ans: 0, explain: "错误，他们唤醒了民族意识与爱国精神。" },
+        { id: "Q35", type: "tf", sub: "5.1", prompt: "判断（Betul / Salah）：英殖民征税政策曾引发多地不满。", options: ["Betul（正确）", "Salah（错误）"], ans: 0, explain: "正确。" }
+      ];
+
+      // 25 Historical Inquiry & KBAT Questions (5:3:2 ratio -> 13 Recall, 7 Analysis, 5 KBAT)
+      const STIMULI = [
+        "【史料线索】霹雳巴西沙叻与南宁抗争反映地方主权受侵。",
+        "【区域对比】半岛与砂沙英雄虽分处各地，皆捍卫尊严与生计。",
+        "【文物与口号】“Agi Idup Agi Ngelaban”与“Tanah adalah hak Allah”。",
+        "【校园情境】国庆月举办“本土英雄故事会”，探讨勇气与团结。"
+      ];
+
+      const INQUIRY_QUESTIONS = Array.from({ length: 25 }, (_, i) => {
+        const idx = i + 1;
+        const isKbat = idx > 20; // 5 KBAT (20%)
+        const isAnalysis = !isKbat && idx > 13; // 7 Analysis (30%)
+        const diffLabel = isKbat ? "KBAT 高层次思维 (20%)" : isAnalysis ? "因果/区域分析 (30%)" : "基础回忆与理解 (50%)";
+        const groups = [
+          "抗英导火线", "半岛英雄（南宁/霹雳/森/彭）", "东海岸英雄（丹/登）", "砂拉越英雄（仁答/马沙荷）", "沙巴英雄（末沙烈/安达农）"
+        ];
+        const group = groups[i % groups.length];
+        return {
+          id: `U5C${String(idx).padStart(2, "0")}`,
+          group,
+          isKbat,
+          diffLabel,
+          stimulus: STIMULI[i % STIMULI.length],
+          qa: `写出与「${group}」相关的两位英雄或两项导火线。`,
+          qb: `说明「${group}」为何引发强烈反抗及后续影响。`,
+          qc: isKbat
+            ? `结合「${group}」的启示，五年级学生如何在学校展现团队合作与爱国精神？`
+            : `为什么了解「${group}」能让我们更珍惜国家独立？`,
+          hints: [
+            "Step 1（回忆英雄与州属口诀）：核对南宁、霹雳、森、彭、丹、登、砂、沙英雄名单。",
+            "Step 2（联系起因、事迹与爱国精神）：对比武器差距与团结协作的重要性。",
+            "Step 3（标准答案与得分点）：(a) 英雄/州属 2分；(b) 起因与影响 2分；(c) 行动+价值观 2–4分。"
+          ],
+          marking: "评分标准：每项有效要点 1 分（共 6–8 分）。常见误区：混淆 Mat Salleh（沙巴）与 Sharif Masahor（砂拉越），或混淆 Tok Janggut（吉兰丹）与 Haji Abdul Rahman Limbong（登嘉楼）。"
+        };
+      });
+
+      const defaultState = () => ({
+        score: 0,
+        streak: 1,
+        quizAnswered: {},
+        inquiryHints: {},
+        mistakes: [],
+        radarLocked: [],
+        radarCombo: 0,
+        clueDone: {},
+        settings: { bm: true, dark: false, autoSave: true, fontScale: "1" }
+      });
+
+      let state = loadState();
+      let activeQuizSub = "all";
+      let random5Ids = null;
+      let quizSessionScore = 0;
+      const orderSelections = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {
+          return defaultState();
+        }
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderCounters();
+      }
+      function addScore(pts) { state.score += pts; saveState(); }
+      function recordMistake(item) {
+        if (!state.settings.autoSave) return;
+        if (!state.mistakes.some((m) => m.id === item.id)) {
+          state.mistakes.unshift(item);
+          saveState();
+        }
+      }
+      function computeUnlockedStickers() {
+        const u = [];
+        if (state.score >= 10) u.push("st1");
+        if (state.radarLocked.length >= 5) u.push("st2");
+        if (state.radarLocked.includes("Rentap") || state.radarLocked.includes("Mat Salleh")) u.push("st3");
+        if (Object.keys(state.clueDone).length >= 2) u.push("st4");
+        if (Object.keys(state.quizAnswered).length >= 5) u.push("st5");
+        if (Object.keys(state.inquiryHints).length > 0) u.push("st6");
+        if (state.score >= 120) u.push("st7");
+        if (state.score >= 250) u.push("st8");
+        return u;
+      }
+      function updateHeaderCounters() {
+        document.getElementById("streakCount").textContent = state.streak;
+        document.getElementById("scoreCount").textContent = state.score;
+        document.getElementById("mistakesBadge").textContent = state.mistakes.length;
+        document.getElementById("stickersBadge").textContent = computeUnlockedStickers().length;
+        document.getElementById("radarCount").textContent = state.radarLocked.length;
+        document.getElementById("radarCombo").textContent = state.radarCombo;
+      }
+
+      function initTabs() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+            if (tab === "mistakes") renderMistakes();
+            if (tab === "stickers") renderStickers();
+          });
+        });
+      }
+
+      function renderHeroCards() {
+        const grid = document.getElementById("heroCardsGrid");
+        grid.innerHTML = "";
+        HEROES.forEach((h, idx) => {
+          const card = document.createElement("div");
+          card.className = "hero-card";
+          const paintFront = () => {
+            card.innerHTML = `
+              <div>
+                <svg viewBox="0 0 120 46" width="100%">
+                  <rect x="6" y="4" width="108" height="38" rx="8" fill="#991b1b"/>
+                  <text x="60" y="28" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="bold">HERO #${idx + 1}</text>
+                </svg>
+                <div style="font-weight:800;margin-top:6px;">${h.name}</div>
+                <div style="font-size:0.84rem;color:var(--muted);">${h.place}</div>
+              </div>
+              <div style="font-size:0.78rem;color:var(--primary);font-weight:700;margin-top:8px;">点击翻看事迹</div>
+            `;
+          };
+          const paintBack = () => {
+            card.innerHTML = `
+              <div>
+                <div style="font-weight:800;color:var(--indigo);">${h.name}</div>
+                <p style="font-size:0.86rem;margin:6px 0 0;">${h.reason}</p>
+              </div>
+              <div style="font-size:0.78rem;margin-top:8px;">再点一次翻回</div>
+            `;
+          };
+          paintFront();
+          let flipped = false;
+          card.addEventListener("click", () => {
+            flipped = !flipped;
+            card.classList.toggle("flipped", flipped);
+            flipped ? paintBack() : paintFront();
+            addScore(2);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderRadarGame() {
+        const grid = document.getElementById("radarGrid");
+        const fb = document.getElementById("radarFeedback");
+        grid.innerHTML = "";
+        HEROES.forEach((h) => {
+          const locked = state.radarLocked.includes(h.name);
+          const btn = document.createElement("button");
+          btn.className = "radar-btn" + (locked ? " locked-on" : "");
+          btn.innerHTML = `${locked ? "🎯 " : "📍 "}${h.place}<div style="font-size:0.78rem;opacity:0.85;">${locked ? h.name : "部署英雄"}</div>`;
+          btn.addEventListener("click", () => {
+            const guess = prompt(`请为「${h.place}」部署英雄（输入序号 1–10 或姓名）：\n` + HERO_NAMES.map((n, i) => `${i + 1}. ${n}`).join("\n"), h.name);
+            if (guess === null) return;
+            const num = parseInt(guess.trim(), 10);
+            const picked = (!isNaN(num) && num >= 1 && num <= 10) ? HERO_NAMES[num - 1] : guess.trim();
+            if (picked.toLowerCase() === h.name.toLowerCase()) {
+              if (!state.radarLocked.includes(h.name)) {
+                state.radarLocked.push(h.name);
+                addScore(15);
+              }
+              state.radarCombo += 1;
+              fb.className = "feedback ok";
+              fb.style.display = "block";
+              fb.textContent = `🎯 锁定成功！${h.place} 由 ${h.name} 镇守。`;
+              renderRadarGame();
+            } else {
+              state.radarCombo = 0;
+              fb.className = "feedback err";
+              fb.style.display = "block";
+              fb.textContent = `✗ 部署有误！${h.place} 的英雄是 ${h.name}。`;
+              recordMistake({ id: "RAD_" + h.name, source: "Hero Radar", prompt: h.place, wrongAnswer: guess, correctAnswer: h.name });
+            }
+            saveState();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderClueGame() {
+        const wrap = document.getElementById("clueGameContainer");
+        wrap.innerHTML = "";
+        CLUE_GAMES.forEach((cg) => {
+          const box = document.createElement("div");
+          box.className = "game-item";
+          const done = state.clueDone[cg.id];
+          const sel = document.createElement("select");
+          sel.className = "btn btn-ghost";
+          sel.innerHTML = `<option value="">-- 选择英雄 --</option>` + HERO_NAMES.map((n) => `<option value="${n}" ${done === n ? "selected" : ""}>${n}</option>`).join("");
+          const fb = document.createElement("div");
+          fb.className = "feedback " + (done ? "ok" : "");
+          fb.style.display = done ? "block" : "none";
+          if (done) fb.textContent = "✓ 推理正确：" + done;
+          sel.addEventListener("change", () => {
+            if (!sel.value) return;
+            if (sel.value === cg.ans) {
+              state.clueDone[cg.id] = sel.value;
+              fb.className = "feedback ok";
+              fb.style.display = "block";
+              fb.textContent = "✓ 推理正确！+15 积分。";
+              addScore(15);
+            } else {
+              fb.className = "feedback err";
+              fb.style.display = "block";
+              fb.textContent = `✗ 正确答案是 ${cg.ans}。`;
+              recordMistake({ id: "CLUE_" + cg.id, source: "Who Am I", prompt: cg.clues.join(" | "), wrongAnswer: sel.value, correctAnswer: cg.ans });
+            }
+            saveState();
+          });
+          box.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">${cg.clues.join(" • ")}</div>`;
+          box.append(sel, fb);
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderQuizFilters() {
+        const row = document.getElementById("quizFilters");
+        row.innerHTML = "";
+        SUBTOPICS.forEach((sub) => {
+          const p = document.createElement("button");
+          p.className = "pill" + (activeQuizSub === sub.id ? " active" : "");
+          p.textContent = sub.label;
+          p.addEventListener("click", () => { activeQuizSub = sub.id; random5Ids = null; renderQuizFilters(); renderQuiz(); });
+          row.appendChild(p);
+        });
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+        let list = QUIZ_QUESTIONS;
+        if (random5Ids) list = QUIZ_QUESTIONS.filter((q) => random5Ids.includes(q.id));
+        else if (activeQuizSub !== "all") list = QUIZ_QUESTIONS.filter((q) => q.sub === activeQuizSub);
+
+        document.getElementById("quizProgress").textContent = `显示 ${list.length} / 35 题`;
+        document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+
+        list.forEach((q, idx) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          const prev = state.quizAnswered[q.id];
+          card.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">#${idx + 1} (${q.id} • ${q.sub} • ${q.type.toUpperCase()})</div><div style="font-weight:700;margin:6px 0 10px;">${q.prompt}</div>`;
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.style.display = prev ? "block" : "none";
+          if (prev) { fb.classList.add(prev.correct ? "ok" : "err"); fb.textContent = (prev.correct ? "✓ 已作答正确：" : "✗ 曾答错：") + q.explain; }
+
+          if (q.type === "order") {
+            const sel = orderSelections[q.id] || [];
+            const pool = document.createElement("div"); pool.className = "chip-pool";
+            const slot = document.createElement("div"); slot.className = "chip-slot";
+            const paint = () => {
+              pool.innerHTML = ""; slot.innerHTML = "";
+              q.chips.forEach((ch) => {
+                if (!sel.includes(ch)) {
+                  const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = ch;
+                  chip.addEventListener("click", () => { sel.push(ch); orderSelections[q.id] = sel; paint(); });
+                  pool.appendChild(chip);
+                }
+              });
+              sel.forEach((ch, k) => {
+                const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = `${k + 1}. ${ch}`;
+                chip.addEventListener("click", () => { sel.splice(k, 1); paint(); });
+                slot.appendChild(chip);
+              });
+            };
+            paint();
+            const checkBtn = document.createElement("button"); checkBtn.className = "btn btn-primary"; checkBtn.textContent = "核对顺序";
+            checkBtn.addEventListener("click", () => {
+              const ok = JSON.stringify(sel) === JSON.stringify(q.expectedOrder);
+              state.quizAnswered[q.id] = { correct: ok };
+              fb.style.display = "block";
+              if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 顺序正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+              else { fb.className = "feedback err"; fb.textContent = "✗ 顺序有误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: sel.join(" → "), correctAnswer: q.expectedOrder.join(" → ") }); }
+              saveState();
+              document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+            });
+            card.append(pool, slot, checkBtn);
+          } else {
+            q.options.forEach((opt, oi) => {
+              const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+              b.addEventListener("click", () => {
+                const ok = oi === q.ans;
+                state.quizAnswered[q.id] = { correct: ok };
+                card.querySelectorAll(".option-btn").forEach((ob) => ob.classList.remove("correct", "wrong"));
+                b.classList.add(ok ? "correct" : "wrong");
+                fb.style.display = "block";
+                if (ok) { fb.className = "feedback ok"; fb.textContent = "✓ 回答正确！+10 分。" + q.explain; quizSessionScore += 10; addScore(10); }
+                else { fb.className = "feedback err"; fb.textContent = "✗ 回答错误。" + q.explain; recordMistake({ id: q.id, source: "Quiz", prompt: q.prompt, wrongAnswer: opt, correctAnswer: q.options[q.ans] }); }
+                saveState();
+                document.getElementById("quizSessionScore").textContent = `本轮得分：${quizSessionScore}`;
+              });
+              card.appendChild(b);
+            });
+          }
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+      }
+
+      function renderInquiry() {
+        const container = document.getElementById("inquiryContainer");
+        container.innerHTML = "";
+        INQUIRY_QUESTIONS.forEach((item) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          const step = state.inquiryHints[item.id] || 0;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-diff">${item.diffLabel}</span>
+              ${item.isKbat ? '<span class="badge badge-kbat">KBAT 高层次思维</span>' : ""}
+              <strong>${item.id} • ${item.group}</strong>
+            </div>
+            <div class="hook-box" style="margin:8px 0;">${item.stimulus}</div>
+            <p style="margin:6px 0;"><strong>(a)</strong> ${item.qa}</p>
+            <p style="margin:6px 0;"><strong>(b)</strong> ${item.qb}</p>
+            <p style="margin:6px 0;"><strong>(c)</strong> ${item.qc}</p>
+            <div class="hints-area"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button class="btn btn-gold btn-hint">+1 提示 (Step ${Math.min(step + 1, 3)}/3)</button>
+              <button class="btn btn-ghost btn-scheme">评分标准 (Marking Scheme)</button>
+            </div>
+            <div class="feedback" style="display:none;background:var(--surface-2);border:1px solid var(--border);color:var(--text);">${item.marking}</div>
+          `;
+          const hintsArea = card.querySelector(".hints-area");
+          const schemeBox = card.querySelector(".feedback");
+          const paintHints = (s) => {
+            hintsArea.innerHTML = "";
+            for (let k = 0; k < s; k++) { const h = document.createElement("div"); h.className = "feedback ok"; h.textContent = item.hints[k]; hintsArea.appendChild(h); }
+          };
+          paintHints(step);
+          card.querySelector(".btn-hint").addEventListener("click", () => {
+            const cur = state.inquiryHints[item.id] || 0;
+            if (cur < 3) { state.inquiryHints[item.id] = cur + 1; addScore(5); saveState(); paintHints(cur + 1); }
+          });
+          card.querySelector(".btn-scheme").addEventListener("click", () => {
+            schemeBox.style.display = schemeBox.style.display === "none" ? "block" : "none";
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMistakes() {
+        const container = document.getElementById("mistakesContainer");
+        container.innerHTML = "";
+        if (!state.mistakes.length) { container.innerHTML = '<p style="color:var(--muted);">目前没有错题，继续保持！</p>'; return; }
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement("div"); card.className = "q-card";
+          card.innerHTML = `
+            <div style="font-size:0.84rem;color:var(--err);font-weight:700;">${m.source} • ${m.id}</div>
+            <div style="font-weight:700;margin:6px 0;">${m.prompt}</div>
+            <div style="font-size:0.9rem;">你的作答：<span style="color:var(--err);font-weight:700;">${m.wrongAnswer}</span></div>
+            <div style="font-size:0.9rem;">正确答案：<span style="color:var(--ok);font-weight:700;">${m.correctAnswer}</span></div>
+            <button class="btn btn-primary" style="margin-top:10px;">重做此题 (Retry)</button>
+          `;
+          card.querySelector("button").addEventListener("click", () => {
+            state.mistakes.splice(idx, 1); saveState(); renderMistakes(); document.querySelector('[data-tab="quiz"]').click();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderStickers() {
+        const grid = document.getElementById("stickersGrid");
+        const unlocked = computeUnlockedStickers();
+        grid.innerHTML = "";
+        STICKERS.forEach((st) => {
+          const isUnlocked = unlocked.includes(st.id);
+          const card = document.createElement("div");
+          card.className = "sticker-card" + (isUnlocked ? " unlocked" : "");
+          card.innerHTML = `<div style="font-size:2.2rem;">${st.icon}</div><div style="font-weight:800;margin-top:6px;">${st.name}</div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${st.desc}</div><div style="font-size:0.8rem;font-weight:700;margin-top:8px;">${isUnlocked ? "✓ 已解锁" : "🔒 未解锁"}</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      function initSettings() {
+        const tBm = document.getElementById("toggleBm"), tDark = document.getElementById("toggleDark"), tAuto = document.getElementById("toggleAutoSave"), sFont = document.getElementById("selectFontSize"), modal = document.getElementById("resetModal");
+        const apply = () => {
+          document.body.classList.toggle("hide-bm", !state.settings.bm);
+          document.body.classList.toggle("dark", !!state.settings.dark);
+          document.documentElement.style.setProperty("--font-scale", state.settings.fontScale || "1");
+          tBm.checked = !!state.settings.bm; tDark.checked = !!state.settings.dark; tAuto.checked = !!state.settings.autoSave; sFont.value = state.settings.fontScale || "1";
+        };
+        apply();
+        tBm.addEventListener("change", () => { state.settings.bm = tBm.checked; saveState(); apply(); });
+        tDark.addEventListener("change", () => { state.settings.dark = tDark.checked; saveState(); apply(); });
+        tAuto.addEventListener("change", () => { state.settings.autoSave = tAuto.checked; saveState(); });
+        sFont.addEventListener("change", () => { state.settings.fontScale = sFont.value; saveState(); apply(); });
+        document.getElementById("btnOpenReset").addEventListener("click", () => modal.classList.add("open"));
+        document.getElementById("btnCancelReset").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+          state = defaultState(); quizSessionScore = 0; random5Ids = null; saveState(); apply();
+          renderHeroCards(); renderRadarGame(); renderClueGame(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers();
+          modal.classList.remove("open");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initTabs(); renderHeroCards(); renderRadarGame(); renderClueGame(); renderQuizFilters(); renderQuiz(); renderInquiry(); renderMistakes(); renderStickers(); initSettings(); updateHeaderCounters();
+        document.getElementById("btnRandom5").addEventListener("click", () => {
+          const pool = QUIZ_QUESTIONS.map((q) => q.id);
+          for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+          random5Ids = pool.slice(0, 5); quizSessionScore = 0; renderQuiz();
+        });
+        document.getElementById("btnClearMistakes").addEventListener("click", () => { state.mistakes = []; saveState(); renderMistakes(); });
+      });
+    })();
+  </script>
+</body>
+</html>

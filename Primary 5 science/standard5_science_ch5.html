@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Standard 5 Science • Chapter 5: Electricity (五年级科学 • 第五单元：电)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --text: #142136;
+    --muted: #52647c;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --ok: #15803d;
+    --ok-light: #dcfce7;
+    --border: #d7e2ee;
+    --shadow: 0 6px 20px rgba(15, 34, 54, 0.06);
+    --radius: 14px;
+    --font-size: 15px;
+  }
+
+  body.dark {
+    --bg: #0b1220;
+    --surface: #131d30;
+    --surface-2: #1b2840;
+    --text: #e8eef7;
+    --muted: #9fb0c8;
+    --primary: #2dd4bf;
+    --primary-light: #134e4a;
+    --accent: #60a5fa;
+    --accent-light: #1e3a8a;
+    --warn: #fbbf24;
+    --warn-light: #451a03;
+    --danger: #f87171;
+    --danger-light: #450a0a;
+    --ok: #4ade80;
+    --ok-light: #052e16;
+    --border: #253654;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  body.large-text { --font-size: 17.5px; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: var(--font-size);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.56;
+  }
+
+  .zh { color: var(--primary); font-weight: 500; }
+  body.hide-zh .zh { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 18px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-block h1 { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.55rem); font-weight: 800; }
+  .title-block p { margin: 3px 0 0; font-size: 0.88rem; opacity: 0.94; }
+  .counters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1180px;
+    margin: 12px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px 10px 0 0;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .tab-btn.active { background: var(--bg); color: var(--text); border-bottom-color: transparent; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.22rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { margin: 14px 0 6px; font-size: 1.03rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary); }
+
+  .widget-box {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .badge-std { background: var(--ok-light); color: var(--ok); }
+  .badge-mv { background: var(--accent-light); color: var(--accent); }
+  .badge-kbat { background: var(--warn-light); color: var(--warn); }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chip {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.accent { background: var(--accent); }
+  .btn.danger { background: var(--danger); }
+  .btn.small { padding: 6px 11px; font-size: 0.82rem; }
+
+  select, input[type="text"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .option-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+  .option-btn.correct { border-color: var(--ok); background: var(--ok-light); color: var(--ok); }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+
+  .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
+  .feedback.ok { background: var(--ok-light); color: var(--ok); }
+  .feedback.err { background: var(--danger-light); color: var(--danger); }
+  .feedback.info { background: var(--accent-light); color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface-2); }
+
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0; }
+  .check-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .check-card.checked { border-color: var(--primary); background: var(--primary-light); }
+
+  .subq {
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .marking-box {
+    background: var(--warn-light);
+    color: var(--text);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .sticker-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .sticker-card.locked { opacity: 0.48; filter: grayscale(0.9); }
+  .sticker-card.unlocked { border-color: var(--warn); background: var(--surface); }
+
+  .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .progress-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s ease; }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .hazard-btn {
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .hazard-btn:hover { transform: scale(1.06); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>Standard 5 Science • Chapter 5: Electricity <span class="zh" style="color:#fef08a;">(五年级科学 • 第五单元：电)</span></h1>
+      <p>KSSR Semakan • UASA &amp; KBAT Bilingual Mastery App <span class="zh" style="color:#bae6fd;">(双语互动复习)</span></p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill">🔥 <span id="streakVal">0</span>d <span class="zh" style="color:#fef08a;">连胜天数</span></div>
+      <div class="counter-pill">⭐ <span id="scoreVal">0</span> <span class="zh" style="color:#fef08a;">积分</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="summary">1. Summary <span class="zh" style="color:inherit;">(总结)</span></button>
+    <button class="tab-btn" data-tab="quiz">2. Quiz Mode <span class="zh" style="color:inherit;">(测验)</span></button>
+    <button class="tab-btn" data-tab="lab">3. Experiment &amp; KBAT Lab <span class="zh" style="color:inherit;">(实验与高思维题)</span></button>
+    <button class="tab-btn" data-tab="mistakes">4. Mistakes <span class="zh" style="color:inherit;">(错题本)</span></button>
+    <button class="tab-btn" data-tab="stickers">5. Streaks &amp; Stickers <span class="zh" style="color:inherit;">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">6. Settings <span class="zh" style="color:inherit;">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>5.1 Sources of Electrical Energy <span class="zh">(电源)</span></h2>
+      <p>Sources that supply electrical energy include <strong>dry cell <span class="zh">(干电池)</span></strong>, <strong>accumulator / lead-acid battery <span class="zh">(蓄电池)</span></strong>, <strong>dynamo <span class="zh">(小型发电机)</span></strong>, <strong>solar cell <span class="zh">(太阳能电池)</span></strong>, <strong>generator <span class="zh">(发电机)</span></strong>, and <strong>hydroelectric / wind / geothermal / biomass / nuclear power stations <span class="zh">(水力发电站等)</span></strong>.</p>
+    </div>
+
+    <div class="card">
+      <h2>5.2 Series Circuit and Parallel Circuit <span class="zh">(串联电路与并联电路)</span></h2>
+      <div class="svg-wrap">
+        <svg width="520" height="86" viewBox="0 0 520 86" aria-label="Standard circuit symbols">
+          <rect x="6" y="6" width="120" height="74" rx="8" fill="#eef3f9" stroke="#0f766e"/>
+          <line x1="56" y1="22" x2="56" y2="54" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="74" y1="14" x2="74" y2="62" stroke="#0f172a" stroke-width="5"/>
+          <text x="66" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Dry Cell (+ / -)</text>
+          <rect x="136" y="6" width="120" height="74" rx="8" fill="#eef3f9" stroke="#2563eb"/>
+          <circle cx="196" cy="38" r="14" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <line x1="186" y1="28" x2="206" y2="48" stroke="#0f172a" stroke-width="2"/>
+          <line x1="206" y1="28" x2="186" y2="48" stroke="#0f172a" stroke-width="2"/>
+          <text x="196" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb">Bulb (灯泡)</text>
+          <rect x="266" y="6" width="120" height="74" rx="8" fill="#eef3f9" stroke="#d97706"/>
+          <circle cx="304" cy="40" r="3" fill="#0f172a"/><circle cx="346" cy="40" r="3" fill="#0f172a"/>
+          <line x1="304" y1="40" x2="340" y2="22" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="326" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">Switch Open (打开)</text>
+          <rect x="396" y="6" width="118" height="74" rx="8" fill="#eef3f9" stroke="#15803d"/>
+          <circle cx="434" cy="40" r="3" fill="#0f172a"/><circle cx="476" cy="40" r="3" fill="#0f172a"/>
+          <line x1="434" y1="40" x2="476" y2="40" stroke="#0f172a" stroke-width="2.8"/>
+          <text x="455" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Switch Closed (按下)</text>
+        </svg>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Feature <span class="zh">(特征)</span></th><th>Series Circuit <span class="zh">(串联电路)</span></th><th>Parallel Circuit <span class="zh">(并联电路)</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pathway <span class="zh">(电流通路)</span></td><td>Only one pathway <span class="zh">(只有一条通路)</span></td><td>More than one pathway / branches <span class="zh">(有两条或以上的通路)</span></td></tr>
+          <tr><td>Brightness <span class="zh">(灯泡亮度)</span></td><td>Dimmer <span class="zh">(较暗)</span></td><td>Brighter <span class="zh">(较亮)</span></td></tr>
+          <tr><td>One bulb blown <span class="zh">(灯泡损坏)</span></td><td>All bulbs go out <span class="zh">(其他灯泡不会发亮)</span></td><td>Remaining bulbs stay lit <span class="zh">(其余灯泡依然发亮)</span></td></tr>
+          <tr><td>Switches <span class="zh">(开关控制)</span></td><td>Main switch controls all</td><td>Main switch controls all; branch switches control individual bulbs</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>Factors Affecting Bulb Brightness <span class="zh">(影响灯泡亮度的因素)</span>:</strong>
+        More dry cells ↑ brightness; more bulbs in series ↓ brightness; parallel circuits glow brighter than series circuits.
+      </div>
+
+      <div class="widget-box" id="widget1">
+        <h3>Interactive Widget 1: Series &amp; Parallel Circuit Builder Simulator <span class="zh">(串联与并联电路模拟器)</span></h3>
+        <div class="filter-row">
+          <button class="chip active" id="w1-series">Series Circuit <span class="zh">(串联)</span></button>
+          <button class="chip" id="w1-parallel">Parallel Circuit <span class="zh">(并联)</span></button>
+          <button class="chip" id="w1-main-sw">Main Switch: <span id="w1-main-lbl">ON</span></button>
+          <button class="chip" id="w1-b1-sw">Branch 1 Switch: <span id="w1-b1-lbl">ON</span></button>
+          <button class="chip" id="w1-blow1">Bulb 1: <span id="w1-b1-state">OK</span></button>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <label>Dry Cells <span class="zh">(干电池)</span>: <strong id="w1-cells-val">2</strong>
+            <input type="range" id="w1-cells" min="1" max="3" value="2" style="width:100%;" />
+          </label>
+          <label>Bulbs <span class="zh">(灯泡)</span>: <strong id="w1-bulbs-val">2</strong>
+            <input type="range" id="w1-bulbs" min="1" max="3" value="2" style="width:100%;" />
+          </label>
+        </div>
+        <div class="svg-wrap" id="w1-svg-wrap"></div>
+        <div id="w1-explain" class="feedback info"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5.3 Safety Precautions &amp; Conservation of Electricity <span class="zh">(安全使用电器与节约用电)</span></h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Hazards &amp; Safety <span class="zh">(隐患与安全)</span>:</strong>
+          Wet hands → electric shock; overloaded socket / frayed wire → short circuit / fire; install ELCB <span class="zh">(断路器)</span>; switch off &amp; unplug before repair.
+        </div>
+        <div class="info-box">
+          <strong>Conservation <span class="zh">(节约用电)</span>:</strong>
+          Switch off lights/fans when leaving, use LED &amp; 5-star appliances, iron in batches, set air-con to 24°C–26°C.
+        </div>
+      </div>
+
+      <div class="widget-box" id="widget2">
+        <h3>Interactive Widget 2: Electrical Safety &amp; Home Energy Audit Inspector <span class="zh">(家居用电安全与节能诊断器)</span></h3>
+        <div class="filter-row">
+          <button class="chip active" id="w2-mode-hazard">Spot 5 Hazards <span class="zh">(排查5处隐患)</span></button>
+          <button class="chip" id="w2-mode-saver">Home Energy Saver <span class="zh">(节能模拟器)</span></button>
+        </div>
+        <div id="w2-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <h2>Quiz Mode — UASA Section A &amp; B Style <span class="zh">(测验 • 35题自动批改)</span></h2>
+      <div class="filter-row" id="quiz-filters"></div>
+      <div class="filter-row">
+        <button class="btn small accent" id="btn-rand5">Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+        <button class="btn small secondary" id="btn-all35">Show Full Pool <span class="zh">(全部题目)</span></button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="quiz-counter">Question 1 of 35</strong>
+        <span id="quiz-session-score">Session Score: 0</span>
+      </div>
+      <div id="quiz-container"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn secondary" id="quiz-prev">← Previous</button>
+        <button class="btn" id="quiz-submit">Check Answer <span class="zh">(提交作答)</span></button>
+        <button class="btn accent" id="quiz-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXPERIMENT & KBAT LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="card">
+      <h2>Experiment &amp; KBAT Lab — UASA Section C <span class="zh">(实验与高思维题 • 25题)</span></h2>
+      <p>Ratio: 5 Standard (50%) : 3 Multi-Switch &amp; Brightness Fair-Test (30%) : 2 KBAT (20%).</p>
+      <div class="filter-row">
+        <button class="chip active" data-labfilter="all">All (25)</button>
+        <button class="chip" data-labfilter="std">Standard (13)</button>
+        <button class="chip" data-labfilter="mv">Fair-Test &amp; Switch (7)</button>
+        <button class="chip" data-labfilter="kbat">KBAT (5)</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="lab-progress-bar"></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong id="lab-counter">Case 1 of 25</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn small secondary" id="lab-prev">← Prev</button>
+          <button class="btn small secondary" id="lab-next">Next →</button>
+        </div>
+      </div>
+      <div id="lab-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2>Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn small danger" id="btn-clear-mistakes">Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks &amp; Stickers <span class="zh">(连胜与贴纸成就)</span></h2>
+      <p id="sticker-summary"></p>
+      <div class="grid-2" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row"><div><strong>Show Chinese [中文]</strong> <span class="zh">(双语术语与提示)</span></div><input type="checkbox" id="opt-zh" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Dark Mode</strong> <span class="zh">(深色模式)</span></div><input type="checkbox" id="opt-dark" style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Auto-save Wrong Answers</strong> <span class="zh">(自动收录错题本)</span></div><input type="checkbox" id="opt-autosave" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Large Text Size</strong> <span class="zh">(大字号模式)</span></div><input type="checkbox" id="opt-large" style="width:20px;height:20px;" /></div>
+      <div class="setting-row" style="border-bottom:none;"><div><strong>Reset All Progress</strong> <span class="zh">(重置所有积分、连胜与错题)</span></div><button class="btn danger small" id="btn-open-reset">Reset All Progress</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-card">
+    <h3>Confirm Reset? <span class="zh">(确认重置进度？)</span></h3>
+    <p>This will clear your score, streak, stickers, and mistakes notebook.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="btn secondary small" id="btn-cancel-reset">Cancel</button>
+      <button class="btn danger small" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "sjkc_y5_sci_ch5_v1";
+  const TODAY = new Date().toISOString().slice(0, 10);
+
+  const defaultState = {
+    score: 0,
+    streak: 1,
+    lastActive: TODAY,
+    answeredQuiz: {},
+    completedLabs: [],
+    mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, large: false }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      const merged = { ...structuredClone(defaultState), ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+      if (merged.lastActive !== TODAY) {
+        const diff = Math.round((new Date(TODAY + "T00:00:00") - new Date(merged.lastActive + "T00:00:00")) / 86400000);
+        if (diff === 1) merged.streak += 1;
+        else if (diff > 1) merged.streak = 1;
+        merged.lastActive = TODAY;
+      }
+      return merged;
+    } catch { return structuredClone(defaultState); }
+  }
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHeaderAndSettings(); }
+  function addScore(pts) { state.score += pts; saveState(); }
+  function recordMistake(entry) { state.mistakes = [entry, ...state.mistakes.filter(m => m.id !== entry.id)].slice(0, 60); }
+
+  // WIDGET 1: CIRCUIT BUILDER SIMULATOR
+  let sim = { topo: "series", cells: 2, bulbs: 2, mainOn: true, b1On: true, b1Blown: false };
+
+  function renderWidget1() {
+    document.getElementById("w1-series").classList.toggle("active", sim.topo === "series");
+    document.getElementById("w1-parallel").classList.toggle("active", sim.topo === "parallel");
+    document.getElementById("w1-main-lbl").textContent = sim.mainOn ? "ON" : "OFF";
+    document.getElementById("w1-b1-lbl").textContent = sim.b1On ? "ON" : "OFF";
+    document.getElementById("w1-b1-state").textContent = sim.b1Blown ? "BLOWN" : "OK";
+    document.getElementById("w1-cells-val").textContent = sim.cells;
+    document.getElementById("w1-bulbs-val").textContent = sim.bulbs;
+
+    const ratio = sim.topo === "parallel" ? (sim.cells * 1.15) : (sim.cells / sim.bulbs);
+    const glowLabel = !sim.mainOn ? "OFF (开关断开)" : ratio >= 1.5 ? "Very Bright (很亮)" : ratio >= 0.9 ? "Bright (亮)" : "Dim (较暗)";
+
+    const bulbCircles = Array.from({ length: sim.bulbs }, (_, i) => {
+      const x = 135 + i * 110;
+      const isB1 = i === 0;
+      const lit = sim.mainOn && !(sim.topo === "series" && sim.b1Blown) && !(isB1 && (sim.b1Blown || !sim.b1On));
+      const fill = isB1 && sim.b1Blown ? "#fee2e2" : lit ? "#fde047" : "#e2e8f0";
+      return `<g transform="translate(${x},65)">
+        <line x1="-55" y1="0" x2="55" y2="0" stroke="#0f766e" stroke-width="3"/>
+        <circle cx="0" cy="0" r="18" fill="${fill}" stroke="#0f172a" stroke-width="2.2"/>
+        <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${isB1 && sim.b1Blown ? "✕" : "B" + (i + 1)}</text>
+      </g>`;
+    }).join("");
+
+    const flowDots = sim.mainOn ? `<circle cx="70" cy="24" r="4" fill="#2563eb"/><circle cx="240" cy="24" r="4" fill="#2563eb"/><circle cx="410" cy="24" r="4" fill="#2563eb"/>` : "";
+    document.getElementById("w1-svg-wrap").innerHTML = `<svg width="480" height="125" viewBox="0 0 480 125">
+      <rect x="24" y="24" width="432" height="82" rx="10" fill="none" stroke="${sim.mainOn ? "#0f766e" : "#94a3b8"}" stroke-width="3"/>
+      <rect x="38" y="50" width="38" height="30" rx="4" fill="#1e293b"/><text x="57" y="69" text-anchor="middle" font-size="10" fill="#fef08a">${sim.cells}V</text>
+      ${bulbCircles}${flowDots}
+    </svg>`;
+
+    const note = sim.topo === "series"
+      ? "Series (串联): Single loop. If Bulb 1 blows, all bulbs go out. Brightness decreases as more bulbs are added."
+      : "Parallel (并联): Branches share full battery voltage. Bulb 1's switch/blow only affects Bulb 1.";
+    document.getElementById("w1-explain").innerHTML = `<strong>Status: ${glowLabel}</strong> — ${note}`;
+  }
+
+  document.getElementById("w1-series").addEventListener("click", () => { sim.topo = "series"; renderWidget1(); });
+  document.getElementById("w1-parallel").addEventListener("click", () => { sim.topo = "parallel"; renderWidget1(); });
+  document.getElementById("w1-main-sw").addEventListener("click", () => { sim.mainOn = !sim.mainOn; renderWidget1(); });
+  document.getElementById("w1-b1-sw").addEventListener("click", () => { sim.b1On = !sim.b1On; renderWidget1(); });
+  document.getElementById("w1-blow1").addEventListener("click", () => { sim.b1Blown = !sim.b1Blown; renderWidget1(); });
+  document.getElementById("w1-cells").addEventListener("input", e => { sim.cells = Number(e.target.value); renderWidget1(); });
+  document.getElementById("w1-bulbs").addEventListener("input", e => { sim.bulbs = Number(e.target.value); renderWidget1(); });
+
+  // WIDGET 2: SAFETY & ENERGY AUDIT
+  let w2Mode = "hazard", fixedHazards = new Set();
+  const HAZARDS = [
+    ["wet", "Wet hands near switch (湿手碰开关) → Electric shock", 40, 68],
+    ["multi", "Overloaded multi-plug (插座超负荷) → Fire", 145, 78],
+    ["fray", "Frayed wire (破损电线) → Short circuit", 250, 72],
+    ["fork", "Metal fork in toaster (金属叉插电器) → Electrocution", 355, 68],
+    ["iron", "Unattended hot iron (未关熨斗) → Fire hazard", 445, 68]
+  ];
+  let apState = { led: true, ac25: true, batchIron: true };
+
+  function renderWidget2() {
+    document.getElementById("w2-mode-hazard").classList.toggle("active", w2Mode === "hazard");
+    document.getElementById("w2-mode-saver").classList.toggle("active", w2Mode === "saver");
+    const body = document.getElementById("w2-body");
+    if (w2Mode === "hazard") {
+      body.innerHTML = `<div class="svg-wrap"><svg width="500" height="120" viewBox="0 0 500 120">
+        <rect x="6" y="10" width="488" height="100" rx="10" fill="#eef3f9" stroke="#64748b"/>
+        ${HAZARDS.map(([id, lbl, x, y]) => {
+          const ok = fixedHazards.has(id);
+          return `<g class="hazard-btn" data-hid="${id}" transform="translate(${x},${y})">
+            <circle r="20" fill="${ok ? "#dcfce7" : "#fee2e2"}" stroke="${ok ? "#15803d" : "#dc2626"}" stroke-width="2.5"/>
+            <text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="${ok ? "#15803d" : "#dc2626"}">${ok ? "✓" : "!"}</text>
+          </g>`;
+        }).join("")}
+      </svg></div>
+      <div class="feedback info">Fixed ${fixedHazards.size} / 5 hazards. Click each alert circle to fix it!</div>
+      <ul style="margin:8px 0 0;padding-left:18px;font-size:0.9rem;">${HAZARDS.map(([id, lbl]) => `<li>${fixedHazards.has(id) ? "✓" : "•"} ${lbl}</li>`).join("")}</ul>`;
+      body.querySelectorAll("[data-hid]").forEach(g => g.addEventListener("click", () => {
+        const id = g.dataset.hid;
+        if (!fixedHazards.has(id)) { fixedHazards.add(id); addScore(3); }
+        renderWidget2();
+      }));
+    } else {
+      const saved = (apState.led ? 28 : 0) + (apState.ac25 ? 35 : 0) + (apState.batchIron ? 18 : 0);
+      body.innerHTML = `<div class="check-grid">
+        <div class="check-card ${apState.led ? "checked" : ""}" data-ap="led"><span>${apState.led ? "☑" : "☐"}</span><span>LED bulbs (LED灯)</span></div>
+        <div class="check-card ${apState.ac25 ? "checked" : ""}" data-ap="ac25"><span>${apState.ac25 ? "☑" : "☐"}</span><span>Air-con 25°C (冷气25°C)</span></div>
+        <div class="check-card ${apState.batchIron ? "checked" : ""}" data-ap="batchIron"><span>${apState.batchIron ? "☑" : "☐"}</span><span>Batch ironing (集中熨衣)</span></div>
+      </div><div class="feedback ok">Estimated monthly savings: ~${saved}% electricity <span class="zh">(预计节电约 ${saved}%)</span>.</div>`;
+      body.querySelectorAll("[data-ap]").forEach(c => c.addEventListener("click", () => { const k = c.dataset.ap; apState[k] = !apState[k]; renderWidget2(); }));
+    }
+  }
+  document.getElementById("w2-mode-hazard").addEventListener("click", () => { w2Mode = "hazard"; renderWidget2(); });
+  document.getElementById("w2-mode-saver").addEventListener("click", () => { w2Mode = "saver"; renderWidget2(); });
+
+  // 35 QUIZ QUESTIONS
+  const QUIZ_CATS = ["All (35)", "5.1 Sources of Electricity", "5.2a Circuit Symbols & Series/Parallel", "5.2b Bulb Brightness & Switches", "5.3 Safety & Energy Conservation"];
+  const QUIZ_QUESTIONS = [
+    { id: 1, type: "mcq", cat: "5.1 Sources of Electricity", q: "Which source is used in a bicycle lamp? (自行车灯使用的电源是？)", opts: ["Dynamo (小型发电机)", "Coal", "Candle", "Magnet"], ans: 0 },
+    { id: 2, type: "mcq", cat: "5.1 Sources of Electricity", q: "Which source is commonly used in cars? (汽车常用的电源是？)", opts: ["Accumulator (蓄电池)", "Dry wood", "Sand", "Glass"], ans: 0 },
+    { id: 3, type: "mcq", cat: "5.1 Sources of Electricity", q: "Calculators and satellites can use: (计算器与人造卫星可用？)", opts: ["Solar cells (太阳能电池)", "Steam engines", "Matches", "Salt"], ans: 0 },
+    { id: 4, type: "mcq", cat: "5.1 Sources of Electricity", q: "Portable torches and remotes commonly use: (手电筒常用？)", opts: ["Dry cells (干电池)", "Hydro dam", "Wind turbine", "Fuse"], ans: 0 },
+    { id: 5, type: "mcq", cat: "5.1 Sources of Electricity", q: "Homes receive electrical energy mainly from: (住家电能主要来自？)", opts: ["Power stations (发电站)", "Dry leaves", "Rubber", "Plastic"], ans: 0 },
+    { id: 6, type: "mcq", cat: "5.2a Circuit Symbols & Series/Parallel", q: "In a dry cell symbol, the long thin line represents: (干电池符号长细线代表？)", opts: ["Positive (+) terminal", "Negative (-) terminal", "Switch", "Wire"], ans: 0 },
+    { id: 7, type: "mcq", cat: "5.2a Circuit Symbols & Series/Parallel", q: "A series circuit has: (串联电路的特点是？)", opts: ["Only one pathway for current", "Three batteries", "No wires", "Water"], ans: 0 },
+    { id: 8, type: "mcq", cat: "5.2a Circuit Symbols & Series/Parallel", q: "A parallel circuit has: (并联电路的特点是？)", opts: ["More than one pathway / branches", "Broken glass", "No switches", "One color"], ans: 0 },
+    { id: 9, type: "mcq", cat: "5.2a Circuit Symbols & Series/Parallel", q: "House wiring is usually parallel because: (住家多用并联是因为？)", opts: ["Appliances work independently", "More sparks", "Harder to fix", "Dimmer lights"], ans: 0 },
+    { id: 10, type: "mcq", cat: "5.2a Circuit Symbols & Series/Parallel", q: "In a series circuit, if one bulb blows: (串联中一灯坏了？)", opts: ["All other bulbs go out", "Others get brighter", "Nothing changes", "Battery reverses"], ans: 0 },
+    { id: 11, type: "mcq", cat: "5.2a Circuit Symbols & Series/Parallel", q: "In a parallel circuit, if one bulb blows: (并联中一灯坏了？)", opts: ["Remaining bulbs still light up", "All go out", "Wire melts", "Switch locks"], ans: 0 },
+    { id: 12, type: "mcq", cat: "5.2b Bulb Brightness & Switches", q: "With equal cells and bulbs, parallel bulbs are: (同条件下并联灯泡？)", opts: ["Brighter than series bulbs", "Dimmer", "Identical", "Off"], ans: 0 },
+    { id: 13, type: "mcq", cat: "5.2b Bulb Brightness & Switches", q: "Adding more dry cells (same bulbs) makes bulbs: (增加干电池灯泡？)", opts: ["Brighter (更亮)", "Dimmer", "Square", "Cold"], ans: 0 },
+    { id: 14, type: "mcq", cat: "5.2b Bulb Brightness & Switches", q: "Adding more bulbs in series (same cells) makes bulbs: (串联增灯灯泡？)", opts: ["Dimmer (较暗)", "Brighter", "Explode", "Float"], ans: 0 },
+    { id: 15, type: "mcq", cat: "5.2b Bulb Brightness & Switches", q: "Opening the main switch in a circuit: (断开总开关？)", opts: ["Turns off all bulbs", "Doubles brightness", "Adds cells", "Reverses current"], ans: 0 },
+    { id: 16, type: "mcq", cat: "5.2b Bulb Brightness & Switches", q: "In parallel, opening branch switch S2 turns off: (断开支路开关S2？)", opts: ["Only Bulb 2", "All bulbs", "Dry cells", "Power station"], ans: 0 },
+    { id: 17, type: "mcq", cat: "5.2b Bulb Brightness & Switches", q: "To make a circuit incomplete, you can: (使电路断路可？)", opts: ["Open a switch", "Add a cell", "Close a switch", "Use copper"], ans: 0 },
+    { id: 18, type: "mcq", cat: "5.3 Safety & Energy Conservation", q: "Touching a switch with wet hands can cause: (湿手碰开关会导致？)", opts: ["Electric shock (触电)", "Cool breeze", "Extra battery life", "Brighter LED"], ans: 0 },
+    { id: 19, type: "mcq", cat: "5.3 Safety & Energy Conservation", q: "Overloading a multi-plug socket risks: (插座超负荷会导致？)", opts: ["Short circuit / fire (短路/火灾)", "Free power", "Lower bill", "Cold wires"], ans: 0 },
+    { id: 20, type: "mcq", cat: "5.3 Safety & Energy Conservation", q: "Damaged / frayed wires should be: (破损电线应？)", opts: ["Replaced immediately", "Taped with paper", "Wet-wiped", "Ignored"], ans: 0 },
+    { id: 21, type: "mcq", cat: "5.3 Safety & Energy Conservation", q: "Recommended air-conditioner setting to save energy: (节能冷气温度？)", opts: ["24°C – 26°C", "10°C", "40°C", "0°C"], ans: 0 },
+    { id: 22, type: "mcq", cat: "5.3 Safety & Energy Conservation", q: "An ELCB (断路器) helps protect homes from: (断路器可预防？)", opts: ["Electrical faults / shock", "Rain leaks", "Dust", "Noise"], ans: 0 },
+    { id: 23, type: "mcq", cat: "5.3 Safety & Energy Conservation", q: "Which saves electricity? (以下哪项省电？)", opts: ["Switching off unused fans", "Leaving TV on", "Using frayed cords", "Opening fridge"], ans: 0 },
+    { id: 24, type: "mcq", cat: "5.3 Safety & Energy Conservation", q: "5-star energy-rated appliances are chosen because they: (五星电器？)", opts: ["Consume less electricity", "Are heavier", "Need no plug", "Are red"], ans: 0 },
+    { id: 25, type: "mcq", cat: "5.3 Safety & Energy Conservation", q: "Before repairing a faulty appliance, you must: (检修前须？)", opts: ["Switch off & unplug", "Pour water", "Add more plugs", "Touch metal"], ans: 0 },
+
+    // 10 Section B
+    { id: 26, type: "match", cat: "5.1 Sources of Electricity", q: "Match source to use: (匹配电源与用途)", pairs: [
+      { left: "Solar cell (太阳能电池)", opts: ["Calculator", "Car"], ans: "Calculator" },
+      { left: "Accumulator (蓄电池)", opts: ["Calculator", "Car"], ans: "Car" }
+    ]},
+    { id: 27, type: "match", cat: "5.2a Circuit Symbols & Series/Parallel", q: "Match circuit property: (匹配电路属性)", pairs: [
+      { left: "One current path", opts: ["Series", "Parallel"], ans: "Series" },
+      { left: "Multiple branches", opts: ["Series", "Parallel"], ans: "Parallel" }
+    ]},
+    { id: 28, type: "check", cat: "5.3 Safety & Energy Conservation", q: "Tick safe electrical practices: (勾选安全用电做法)", options: ["Dry hands first", "Replace frayed wires", "Overload one socket", "Use LED bulbs"], ans: [0, 1, 3] },
+    { id: 29, type: "check", cat: "5.2b Bulb Brightness & Switches", q: "Tick actions that increase bulb brightness: (勾选增亮做法)", options: ["Add dry cells", "Use parallel layout", "Add series bulbs", "Close main switch"], ans: [0, 1, 3] },
+    { id: 30, type: "group", cat: "5.2a Circuit Symbols & Series/Parallel", q: "Classify statement: (分类陈述)", items: [
+      { name: "All bulbs off if 1 blows", bucket: "Series" },
+      { name: "Independent branch switches", bucket: "Parallel" }
+    ], buckets: ["Series", "Parallel"] },
+    { id: 31, type: "group", cat: "5.1 Sources of Electricity", q: "Classify power source: (分类电源)", items: [
+      { name: "Torch cell", bucket: "Dry cell" },
+      { name: "Bicycle wheel", bucket: "Dynamo" }
+    ], buckets: ["Dry cell", "Dynamo"] },
+    { id: 32, type: "match", cat: "5.3 Safety & Energy Conservation", q: "Match hazard to risk: (匹配隐患与后果)", pairs: [
+      { left: "Wet hands", opts: ["Electric shock", "Fire"], ans: "Electric shock" },
+      { left: "Overloaded plug", opts: ["Electric shock", "Fire"], ans: "Fire" }
+    ]},
+    { id: 33, type: "check", cat: "5.3 Safety & Energy Conservation", q: "Tick ways to save electricity: (勾选节电方法)", options: ["LED lights", "24°C–26°C AC", "Batch ironing", "Open fridge door"], ans: [0, 1, 2] },
+    { id: 34, type: "group", cat: "5.2b Bulb Brightness & Switches", q: "Classify variable type: (分类变数)", items: [
+      { name: "Number of dry cells changed", bucket: "MV" },
+      { name: "Bulb brightness observed", bucket: "RV" }
+    ], buckets: ["MV", "RV"] },
+    { id: 35, type: "check", cat: "5.1 Sources of Electricity", q: "Tick renewable power sources: (勾选可再生电源)", options: ["Solar", "Hydroelectric", "Wind", "Dry cell"], ans: [0, 1, 2] }
+  ];
+
+  let quizFilter = "All (35)", quizPool = QUIZ_QUESTIONS.map(q => q.id), quizIdx = 0, sessionScore = 0, tempSelection = {};
+
+  function renderQuizFilters() {
+    const wrap = document.getElementById("quiz-filters");
+    wrap.innerHTML = QUIZ_CATS.map(c => `<button class="chip ${c === quizFilter ? "active" : ""}" data-qcat="${c}">${c}</button>`).join("");
+    wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      quizFilter = b.dataset.qcat;
+      quizPool = quizFilter === "All (35)" ? QUIZ_QUESTIONS.map(q => q.id) : QUIZ_QUESTIONS.filter(q => q.cat === quizFilter).map(q => q.id);
+      quizIdx = 0; tempSelection = {}; renderQuizFilters(); renderQuizQuestion();
+    }));
+  }
+  function currentQuizQ() { return QUIZ_QUESTIONS.find(q => q.id === (quizPool[quizIdx] || 1)); }
+
+  function renderQuizQuestion() {
+    const q = currentQuizQ();
+    const total = quizPool.length;
+    document.getElementById("quiz-counter").textContent = `Question ${quizIdx + 1} of ${total} (Q#${q.id})`;
+    document.getElementById("quiz-progress-bar").style.width = `${((quizIdx + 1) / total) * 100}%`;
+    document.getElementById("quiz-session-score").textContent = `Session Score: ${sessionScore}`;
+    const prevRec = state.answeredQuiz[q.id];
+    let html = `<div class="badge badge-mv" style="margin-bottom:8px;">${q.cat}</div><p><strong>${q.q}</strong></p>`;
+    if (q.type === "mcq") {
+      html += q.opts.map((opt, idx) => {
+        let cls = "option-btn";
+        if (tempSelection[q.id] === idx) cls += " selected";
+        if (prevRec) { if (idx === q.ans) cls += " correct"; else if (idx === prevRec.picked && !prevRec.correct) cls += " wrong"; }
+        return `<button class="${cls}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      }).join("");
+    } else if (q.type === "match") {
+      html += q.pairs.map((p, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:180px;">${p.left}</span><select data-match="${i}" style="max-width:240px;"><option value="">-- Choose --</option>${p.opts.map(o => `<option value="${o}" ${tempSelection[q.id]?.[i] === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+    } else if (q.type === "check") {
+      const picked = tempSelection[q.id] || [];
+      html += `<div class="check-grid">${q.options.map((op, i) => `<div class="check-card ${picked.includes(i) ? "checked" : ""}" data-chk="${i}"><span>${picked.includes(i) ? "☑" : "☐"}</span><span>${op}</span></div>`).join("")}</div>`;
+    } else if (q.type === "group") {
+      html += q.items.map((it, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:160px;">${it.name}</span><select data-grp="${i}" style="max-width:220px;"><option value="">-- Bucket --</option>${q.buckets.map(b => `<option value="${b}" ${tempSelection[q.id]?.[i] === b ? "selected" : ""}>${b}</option>`).join("")}</select></div>`).join("");
+    }
+    if (prevRec) html += `<div class="feedback ${prevRec.correct ? "ok" : "err"}">${prevRec.correct ? "Correct! ✓" : "Recorded in Mistakes Notebook. ✗"}</div>`;
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = html;
+    container.querySelectorAll("[data-opt]").forEach(btn => btn.addEventListener("click", () => { tempSelection[q.id] = Number(btn.dataset.opt); renderQuizQuestion(); }));
+    container.querySelectorAll("[data-match]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.match)] = sel.value; }));
+    container.querySelectorAll("[data-chk]").forEach(card => card.addEventListener("click", () => { const idx = Number(card.dataset.chk); const set = new Set(tempSelection[q.id] || []); if (set.has(idx)) set.delete(idx); else set.add(idx); tempSelection[q.id] = [...set]; renderQuizQuestion(); }));
+    container.querySelectorAll("[data-grp]").forEach(sel => sel.addEventListener("change", () => { tempSelection[q.id] = tempSelection[q.id] || []; tempSelection[q.id][Number(sel.dataset.grp)] = sel.value; }));
+  }
+
+  document.getElementById("quiz-submit").addEventListener("click", () => {
+    const q = currentQuizQ();
+    let isCorrect = false, userSummary = "", ansSummary = "";
+    if (q.type === "mcq") { const p = tempSelection[q.id]; if (p === undefined) return; isCorrect = p === q.ans; userSummary = q.opts[p]; ansSummary = q.opts[q.ans]; }
+    else if (q.type === "match") { const p = tempSelection[q.id] || []; isCorrect = q.pairs.every((pair, i) => p[i] === pair.ans); userSummary = p.join(", "); ansSummary = q.pairs.map(pair => pair.ans).join(", "); }
+    else if (q.type === "check") { const p = [...(tempSelection[q.id] || [])].sort(); const t = [...q.ans].sort(); isCorrect = JSON.stringify(p) === JSON.stringify(t); userSummary = p.map(i => q.options[i]).join(", "); ansSummary = t.map(i => q.options[i]).join(", "); }
+    else if (q.type === "group") { const p = tempSelection[q.id] || []; isCorrect = q.items.every((it, i) => p[i] === it.bucket); userSummary = p.join(", "); ansSummary = q.items.map(it => it.bucket).join(", "); }
+    state.answeredQuiz[q.id] = { correct: isCorrect, picked: tempSelection[q.id] };
+    if (isCorrect) { sessionScore += 2; addScore(2); }
+    else if (state.settings.autosave) { recordMistake({ id: "Q" + q.id, source: "Quiz", prompt: q.q, userAnswer: userSummary || "(blank)", modelAnswer: ansSummary }); }
+    saveState(); renderQuizQuestion();
+  });
+
+  document.getElementById("quiz-prev").addEventListener("click", () => { if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); } });
+  document.getElementById("quiz-next").addEventListener("click", () => { if (quizIdx < quizPool.length - 1) { quizIdx++; renderQuizQuestion(); } });
+  document.getElementById("btn-rand5").addEventListener("click", () => { quizPool = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 5).map(q => q.id); quizIdx = 0; sessionScore = 0; renderQuizQuestion(); });
+  document.getElementById("btn-all35").addEventListener("click", () => { quizFilter = "All (35)"; quizPool = QUIZ_QUESTIONS.map(q => q.id); quizIdx = 0; renderQuizFilters(); renderQuizQuestion(); });
+
+  // 25 STRUCTURED & KBAT CASES (5:3:2 -> 13 std, 7 mv, 5 kbat)
+  const LAB_CASES = [
+    ["Dry Cell Brightness Test (干电池亮度实验)", "std", ["Circuit P (1 cell)", "Circuit R (3 cells)"], ["Dim", "Very bright"]],
+    ["Series Bulb Count Test (串联灯泡数量)", "std", ["1 bulb", "3 bulbs"], ["Bright", "Dim"]],
+    ["Parallel vs Series Glow (串并联对比)", "std", ["Series", "Parallel"], ["Dimmer", "Brighter"]],
+    ["Blown Bulb in Series (串联灯坏)", "std", ["Bulb X blown", "Bulb Y"], ["All off", "Incomplete circuit"]],
+    ["Blown Bulb in Parallel (并联灯坏)", "std", ["Bulb X blown", "Bulb Y"], ["Still lit", "Complete branch"]],
+    ["Main Switch Open (断开总开关)", "std", ["S1 open", "All bulbs"], ["Off", "No current"]],
+    ["Dynamo Bike Lamp (自行车发电机)", "std", ["Slow pedaling", "Fast pedaling"], ["Dim", "Brighter"]],
+    ["Solar Calculator Test (太阳能计算器)", "std", ["Covered panel", "Sunlight"], ["Off", "On"]],
+    ["Wet Hands Hazard (湿手触碰开关)", "std", ["Wet hands", "Dry hands"], ["Shock risk", "Safe"]],
+    ["Overloaded Socket (插座超负荷)", "std", ["4 plugs", "1 plug"], ["Overheat/fire", "Safe"]],
+    ["LED vs Incandescent (LED与白炽灯)", "std", ["LED 10W", "Bulb 60W"], ["Lower bill", "Higher bill"]],
+    ["Branch Switch S2 (支路开关S2)", "std", ["S2 open", "Bulb Y"], ["Off", "X & Z stay lit"]],
+    ["Frayed Cord Audit (破损电线)", "std", ["Exposed wire", "Replaced"], ["Short circuit", "Safe"]],
+    ["Multi-Switch X, Y, Z (三开关三灯)", "mv", ["S1 closed, S2 open", "X lit, Y off"], ["Branch control", "Parallel"]],
+    ["Constant Variable Check (固定性变数)", "mv", ["Cells varied", "Bulb count"], ["MV", "CV"]],
+    ["AC Temperature Log (冷气温度记录)", "mv", ["18°C", "25°C"], ["High kWh", "Lower kWh"]],
+    ["Batch Ironing Study (集中熨衣)", "mv", ["Daily single", "Weekly batch"], ["More energy", "Less energy"]],
+    ["Cell Polarity Check (电池正负极)", "mv", ["+ to -", "+ to +"], ["Current flows", "Opposing"]],
+    ["Fuse Protection (保险丝保护)", "mv", ["Overcurrent", "Fuse blows"], ["Prevents fire", "Safe"]],
+    ["Bill Comparison (电费对比)", "mv", ["Before LED", "After LED"], ["RM 180", "RM 125"]],
+    ["KBAT: Study Lamp & Fan (KBAT 台灯与风扇)", "kbat", ["Parallel wiring", "Independent"], ["No interference", "Safe"]],
+    ["KBAT: Holiday Power Cut (KBAT 外出断电)", "kbat", ["Main off", "Standby left"], ["Zero waste", "Phantom load"]],
+    ["KBAT: Camping Light Grid (KBAT 营地照明)", "kbat", ["Solar + LED", "Dry cells"], ["Renewable", "Long runtime"]],
+    ["KBAT: School Hall Wiring (KBAT 礼堂电路)", "kbat", ["Parallel zones", "1 bulb blown"], ["Event continues", "Reliable"]],
+    ["KBAT: Flooded Socket (KBAT 进水插座)", "kbat", ["ELCB trips", "No repair"], ["Prevents shock", "Technician"]]
+  ].map(([title, tier, a, b], i) => ({
+    id: i + 1, title, tier, rows: a.map((x, idx) => [x, b[idx]]),
+    hints: [
+      `Step 1: Trace current from + to - terminal and check switches/hazards in ${title}.`,
+      `Step 2: Apply MV (changed), RV (observed), CV (kept same) or series/parallel rules.`,
+      `Step 3: Use UASA keywords (complete circuit, current, brightness, electric shock, conserve).`
+    ],
+    marking: `<strong>(a)</strong> Observation + inference (1m–2m). <strong>(b)</strong> MV, RV, CV (1m–2m). <strong>(c)</strong> Bulb/switch prediction + reason (1m–2m). <strong>(d)</strong> KBAT design/safety justification (1m–2m).`
+  }));
+
+  let labFilter = "all", labPool = LAB_CASES.map(x => x.id), labIdx = 0, labHintStep = {}, labShowScheme = {};
+
+  function renderLab() {
+    const item = LAB_CASES.find(x => x.id === (labPool[labIdx] || 1));
+    document.getElementById("lab-counter").textContent = `Case ${labIdx + 1} of ${labPool.length} (C#${item.id})`;
+    document.getElementById("lab-progress-bar").style.width = `${((labIdx + 1) / labPool.length) * 100}%`;
+    const badge = item.tier === "kbat" ? `<span class="badge badge-kbat">KBAT (高层次思维)</span>` : item.tier === "mv" ? `<span class="badge badge-mv">Fair-Test &amp; Switch (实验与开关)</span>` : `<span class="badge badge-std">Standard (基础应用)</span>`;
+    const step = labHintStep[item.id] || 0;
+    const hintsHtml = item.hints.slice(0, step).map((h, idx) => `<div class="feedback info">Hint ${idx + 1}: ${h}</div>`).join("");
+    const schemeHtml = labShowScheme[item.id] ? `<div class="marking-box"><strong>UASA Science Marking Scheme <span class="zh">(评分标准)</span>:</strong><br>${item.marking}</div>` : "";
+    document.getElementById("lab-container").innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><h3 style="margin:0;">${item.title}</h3>${badge}</div>
+      <table><thead><tr><th>Setup / 条件</th><th>Result / 结果</th></tr></thead><tbody>${item.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table>
+      <div class="subq"><strong>(a)</strong> Observation &amp; inference on brightness. <span class="zh">(观察与推断)</span><input type="text" placeholder="Type (a) answer..." /></div>
+      <div class="subq"><strong>(b)</strong> State MV, RV, and CV. <span class="zh">(操纵性、反应性、固定性变数)</span><input type="text" placeholder="Type (b) answer..." /></div>
+      <div class="subq"><strong>(c)</strong> Predict lit bulbs if X blows or S2 opens. <span class="zh">(预测灯泡亮灭与原因)</span><input type="text" placeholder="Type (c) answer..." /></div>
+      <div class="subq"><strong>(d)</strong> Independent circuit design or safety justification (KBAT). <span class="zh">(设计或安全解释)</span><input type="text" placeholder="Type (d) answer..." /></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn small accent" id="btn-next-hint">Show Next Hint (+1 Step) (${step}/3)</button>
+        <button class="btn small secondary" id="btn-toggle-scheme">Toggle Marking Scheme <span class="zh">(评分标准)</span></button>
+        <button class="btn small" id="btn-mark-done">Mark Completed (+10 pts)</button>
+      </div>
+      ${hintsHtml}${schemeHtml}
+    `;
+    document.getElementById("btn-next-hint").addEventListener("click", () => { if (step < 3) { labHintStep[item.id] = step + 1; addScore(1); renderLab(); } });
+    document.getElementById("btn-toggle-scheme").addEventListener("click", () => { labShowScheme[item.id] = !labShowScheme[item.id]; renderLab(); });
+    document.getElementById("btn-mark-done").addEventListener("click", () => { if (!state.completedLabs.includes(item.id)) { state.completedLabs.push(item.id); addScore(10); saveState(); } renderLab(); });
+  }
+
+  document.querySelectorAll("[data-labfilter]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-labfilter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); labFilter = btn.dataset.labfilter;
+    labPool = labFilter === "all" ? LAB_CASES.map(x => x.id) : LAB_CASES.filter(x => x.tier === labFilter).map(x => x.id);
+    labIdx = 0; renderLab();
+  }));
+  document.getElementById("lab-prev").addEventListener("click", () => { if (labIdx > 0) { labIdx--; renderLab(); } });
+  document.getElementById("lab-next").addEventListener("click", () => { if (labIdx < labPool.length - 1) { labIdx++; renderLab(); } });
+
+  function renderMistakes() {
+    const el = document.getElementById("mistakes-list");
+    if (!state.mistakes.length) { el.innerHTML = `<p style="color:var(--muted);">No mistakes recorded yet. <span class="zh">目前没有错题。</span></p>`; return; }
+    el.innerHTML = state.mistakes.map(m => `<div class="subq"><strong>[${m.id}] ${m.prompt}</strong><div style="font-size:0.88rem;margin-top:4px;">Your answer: <span style="color:var(--danger);">${m.userAnswer}</span> | Model: <span style="color:var(--ok);">${m.modelAnswer}</span></div><button class="btn small secondary" style="margin-top:8px;" data-retry="${m.id}">Retry Question <span class="zh">(重做此题)</span></button></div>`).join("");
+    el.querySelectorAll("[data-retry]").forEach(btn => btn.addEventListener("click", () => { const id = btn.dataset.retry; if (id.startsWith("Q")) { quizPool = [Number(id.slice(1))]; quizIdx = 0; switchTab("quiz"); renderQuizQuestion(); } }));
+  }
+
+  const STICKERS = [
+    { id: "ca", name: "Circuit Architect", zh: "电路建筑师", need: () => state.score >= 5, color: "#0f766e" },
+    { id: "bp", name: "Brightness Pro", zh: "亮度分析家", need: () => state.score >= 15, color: "#2563eb" },
+    { id: "sg", name: "Safety Guardian", zh: "用电安全卫士", need: () => Object.keys(state.answeredQuiz).length >= 5, color: "#15803d" },
+    { id: "ke", name: "KBAT Electrician", zh: "高思维电学家", need: () => state.completedLabs.length >= 1, color: "#d97706" },
+    { id: "sk", name: "Streak Keeper", zh: "连胜小能手", need: () => state.streak >= 2, color: "#dc2626" },
+    { id: "qe", name: "Quiz Explorer", zh: "测验先锋", need: () => Object.keys(state.answeredQuiz).length >= 20, color: "#0891b2" },
+    { id: "fl", name: "Fair-Test Master", zh: "实验大师", need: () => state.completedLabs.length >= 5, color: "#7c3aed" },
+    { id: "c5", name: "Ch 5 Champion", zh: "第五单元冠军", need: () => state.score >= 60, color: "#b45309" }
+  ];
+
+  function renderStickers() {
+    const unlocked = STICKERS.filter(s => s.need()).length;
+    document.getElementById("sticker-summary").textContent = `Unlocked ${unlocked} / ${STICKERS.length} stickers.`;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(s => {
+      const ok = s.need();
+      return `<div class="sticker-card ${ok ? "unlocked" : "locked"}"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="${s.color}"/><polygon points="28,11 33,22 45,23 36,31 39,43 28,37 17,43 20,31 11,23 23,22" fill="#fef08a"/></svg><div><strong>${s.name}</strong> <span class="zh">(${s.zh})</span></div><div style="font-size:0.8rem;color:var(--muted);">${ok ? "Unlocked ✓" : "Locked"}</div></div>`;
+    }).join("");
+  }
+
+  function renderHeaderAndSettings() {
+    document.getElementById("streakVal").textContent = state.streak;
+    document.getElementById("scoreVal").textContent = state.score;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("dark", state.settings.dark);
+    document.body.classList.toggle("large-text", state.settings.large);
+    document.getElementById("opt-zh").checked = state.settings.zh;
+    document.getElementById("opt-dark").checked = state.settings.dark;
+    document.getElementById("opt-autosave").checked = state.settings.autosave;
+    document.getElementById("opt-large").checked = state.settings.large;
+    renderMistakes(); renderStickers();
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  document.getElementById("opt-zh").addEventListener("change", e => { state.settings.zh = e.target.checked; saveState(); });
+  document.getElementById("opt-dark").addEventListener("change", e => { state.settings.dark = e.target.checked; saveState(); });
+  document.getElementById("opt-autosave").addEventListener("change", e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById("opt-large").addEventListener("change", e => { state.settings.large = e.target.checked; saveState(); });
+
+  document.getElementById("btn-clear-mistakes").addEventListener("click", () => { state.mistakes = []; saveState(); });
+  document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => { state = structuredClone(defaultState); saveState(); renderQuizQuestion(); renderLab(); document.getElementById("reset-modal").classList.remove("open"); });
+
+  renderHeaderAndSettings(); renderWidget1(); renderWidget2(); renderQuizFilters(); renderQuizQuestion(); renderLab();
+})();
+</script>
+</body>
+</html>

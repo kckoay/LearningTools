@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Standard 5 Science • Year-End UASA Mock Exam Hub (五年级科学 • 年终 UASA 模拟考场)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --text: #142136;
+    --muted: #52647c;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --ok: #15803d;
+    --ok-light: #dcfce7;
+    --border: #d7e2ee;
+    --shadow: 0 6px 20px rgba(15, 34, 54, 0.06);
+    --radius: 14px;
+    --font-size: 15px;
+  }
+
+  body.dark {
+    --bg: #0b1220;
+    --surface: #131d30;
+    --surface-2: #1b2840;
+    --text: #e8eef7;
+    --muted: #9fb0c8;
+    --primary: #2dd4bf;
+    --primary-light: #134e4a;
+    --accent: #60a5fa;
+    --accent-light: #1e3a8a;
+    --warn: #fbbf24;
+    --warn-light: #451a03;
+    --danger: #f87171;
+    --danger-light: #450a0a;
+    --ok: #4ade80;
+    --ok-light: #052e16;
+    --border: #253654;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  body.large-text { --font-size: 17.5px; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: var(--font-size);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.56;
+  }
+
+  .zh { color: var(--primary); font-weight: 500; }
+  body.hide-zh .zh { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 16px 20px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.2);
+  }
+  .header-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-block h1 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.48rem); font-weight: 800; }
+  .title-block p { margin: 2px 0 0; font-size: 0.86rem; opacity: 0.94; }
+  .counters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .counter-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .timer-pill.active { background: #fef08a; color: #0f172a; border-color: #fde047; }
+
+  nav.tabs {
+    max-width: 1220px;
+    margin: 10px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px 10px 0 0;
+    padding: 8px 13px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .tab-btn.active { background: var(--bg); color: var(--text); border-bottom-color: transparent; }
+
+  main { max-width: 1220px; margin: 0 auto; padding: 20px 16px 68px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { margin: 14px 0 6px; font-size: 1.02rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .info-box strong { color: var(--primary); }
+
+  .widget-box {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+
+  .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .badge-ch { background: var(--accent-light); color: var(--accent); }
+  .badge-kbat { background: var(--warn-light); color: var(--warn); }
+  .badge-mark { background: var(--primary-light); color: var(--primary); }
+
+  .filter-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 12px; }
+  .chip {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chip.answered { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.accent { background: var(--accent); }
+  .btn.danger { background: var(--danger); }
+  .btn.small { padding: 6px 11px; font-size: 0.82rem; }
+
+  select, input[type="text"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 13px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .option-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+
+  .feedback { margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; }
+  .feedback.ok { background: var(--ok-light); color: var(--ok); }
+  .feedback.err { background: var(--danger-light); color: var(--danger); }
+  .feedback.info { background: var(--accent-light); color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.89rem; }
+  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  th { background: var(--surface-2); }
+
+  .subq {
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 9px;
+  }
+  .marking-box {
+    background: var(--warn-light);
+    color: var(--text);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-top: 9px;
+    font-size: 0.89rem;
+  }
+
+  .sticker-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .sticker-card.locked { opacity: 0.48; filter: grayscale(0.9); }
+  .sticker-card.unlocked { border-color: var(--warn); background: var(--surface); }
+
+  .svg-wrap { display: flex; justify-content: center; margin: 10px 0; overflow-x: auto; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>Standard 5 Science • Year-End UASA Mock Exam Hub <span class="zh" style="color:#fef08a;">(五年级科学 • 年终 UASA 模拟考场)</span></h1>
+      <p>KSSR Semakan (Chapters 1–10) • 50-Mark Timed UASA &amp; KBAT Simulator <span class="zh" style="color:#bae6fd;">(双语模拟测评)</span></p>
+    </div>
+    <div class="counters">
+      <div class="counter-pill timer-pill" id="timerPill">⏱ <span id="timerVal">75:00</span></div>
+      <div class="counter-pill">🔥 <span id="streakVal">0</span>d <span class="zh" style="color:#fef08a;">连胜</span></div>
+      <div class="counter-pill">⭐ <span id="scoreVal">0</span> <span class="zh" style="color:#fef08a;">积分</span></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="guide">1. Exam Guide &amp; Keywords <span class="zh" style="color:inherit;">(考纲与关键词)</span></button>
+    <button class="tab-btn" data-tab="p1">2. Mock Paper 1 <span class="zh" style="color:inherit;">(模拟试卷一 • 50分)</span></button>
+    <button class="tab-btn" data-tab="p2">3. Mock Paper 2 <span class="zh" style="color:inherit;">(模拟试卷二 • 50分)</span></button>
+    <button class="tab-btn" data-tab="diag">4. Mistakes &amp; JSU <span class="zh" style="color:inherit;">(错题与诊断)</span></button>
+    <button class="tab-btn" data-tab="stickers">5. Streaks &amp; Stickers <span class="zh" style="color:inherit;">(贴纸)</span></button>
+    <button class="tab-btn" data-tab="settings">6. Settings <span class="zh" style="color:inherit;">(设置)</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: EXAM GUIDE & KEYWORD BANK -->
+  <section id="tab-guide" class="tab-panel active">
+    <div class="card">
+      <h2>Official UASA Science Paper Structure &amp; Grading Scale <span class="zh">(UASA 科学试卷结构与等级)</span></h2>
+      <p>Duration: <strong>75 minutes (1小时15分钟)</strong> • Total: <strong>50 marks</strong> (×2 = 100%) • Ratio: <strong>5 Easy : 3 Medium : 2 Hard</strong> (≥50% KBAT).</p>
+      <div class="svg-wrap">
+        <svg width="560" height="86" viewBox="0 0 560 86" aria-label="UASA 50-Mark Distribution Bar">
+          <rect x="10" y="16" width="108" height="36" rx="6" fill="#0f766e"/>
+          <text x="64" y="39" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Sec A: 10m</text>
+          <rect x="122" y="16" width="44" height="36" rx="6" fill="#2563eb"/>
+          <text x="144" y="39" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">B: 4m</text>
+          <rect x="170" y="16" width="380" height="36" rx="6" fill="#d97706"/>
+          <text x="360" y="39" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Section C: 36m (8m + 8m + 10m + 10m)</text>
+          <text x="280" y="72" text-anchor="middle" fill="#52647c" font-size="11">Total = 50 Marks (×2 = 100%) • Grades A (82–100%) to F (0–19%)</text>
+        </svg>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Section <span class="zh">(组别)</span></th><th>Format <span class="zh">(题型)</span></th><th>Marks <span class="zh">(分数)</span></th><th>Chapters Covered <span class="zh">(涵盖单元)</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Section A <span class="zh">(甲组)</span></td><td>10 MCQs (1m each)</td><td>10m</td><td>Ch 1–10 (1 item each)</td></tr>
+          <tr><td>Section B <span class="zh">(乙组)</span></td><td>2 Structured Tasks (2m each)</td><td>4m</td><td>Ch 2–5, Ch 8–10</td></tr>
+          <tr><td>Section C <span class="zh">(丙组)</span></td><td>4 Multi-Part Cases (8m, 8m, 10m, 10m)</td><td>36m</td><td>SPS, Experiments &amp; KBAT (Ch 1–10)</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>Grading Scale:</strong> A (82–100%), B (65–81%), C (50–64%), D (35–49%), E (20–34%), F (0–19%).
+      </div>
+
+      <div class="widget-box">
+        <h3>Interactive Widget 1: UASA Science Process Skills (SPS) Sentence-Frame Builder <span class="zh">(科学程序技能作答句式训练器)</span></h3>
+        <div class="filter-row" id="sps-tabs"></div>
+        <div id="sps-body"></div>
+      </div>
+
+      <div class="widget-box">
+        <h3>Interactive Widget 2: UASA Science Grade &amp; JSU Target Simulator <span class="zh">(UASA 成绩等级与三组目标计算器)</span></h3>
+        <div class="grid-3">
+          <label>Section A (0–10): <strong id="lbl-sa">8</strong><input type="range" id="rng-sa" min="0" max="10" value="8" style="width:100%;" /></label>
+          <label>Section B (0–4): <strong id="lbl-sb">3</strong><input type="range" id="rng-sb" min="0" max="4" value="3" style="width:100%;" /></label>
+          <label>Section C (0–36): <strong id="lbl-sc">30</strong><input type="range" id="rng-sc" min="0" max="36" value="30" style="width:100%;" /></label>
+        </div>
+        <div id="grade-sim-out" class="feedback ok"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>10-Chapter Master Concepts &amp; Scoring Keywords <span class="zh">(十大单元核心概念与得分关键词)</span></h2>
+      <div class="grid-2" id="chapter-bank"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOCK PAPER 1 -->
+  <section id="tab-p1" class="tab-panel">
+    <div id="paper1-mount"></div>
+  </section>
+
+  <!-- TAB 3: MOCK PAPER 2 -->
+  <section id="tab-p2" class="tab-panel">
+    <div id="paper2-mount"></div>
+  </section>
+
+  <!-- TAB 4: MISTAKES & JSU ANALYSIS -->
+  <section id="tab-diag" class="tab-panel">
+    <div class="card">
+      <h2>Automated Exam Report Card &amp; JSU Chapter Analysis <span class="zh">(成绩报告卡与单元诊断)</span></h2>
+      <div id="report-summary" class="info-box">Submit Mock Paper 1 or Mock Paper 2 to generate your full report card.</div>
+      <div class="svg-wrap" id="jsu-chart"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2>Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button class="btn small danger" id="btn-clear-mistakes">Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks &amp; Stickers <span class="zh">(连胜与贴纸成就)</span></h2>
+      <p id="sticker-summary"></p>
+      <div class="grid-2" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row"><div><strong>Show Chinese [中文]</strong> <span class="zh">(双语术语与提示)</span></div><input type="checkbox" id="opt-zh" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Dark Mode</strong> <span class="zh">(深色模式)</span></div><input type="checkbox" id="opt-dark" style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Exam Mode: Timed (75-Min)</strong> <span class="zh">(限时考试 vs 自由练习)</span></div><input type="checkbox" id="opt-timed" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Auto-save Wrong Answers</strong> <span class="zh">(自动收录错题本)</span></div><input type="checkbox" id="opt-autosave" checked style="width:20px;height:20px;" /></div>
+      <div class="setting-row"><div><strong>Large Text Size</strong> <span class="zh">(大字号模式)</span></div><input type="checkbox" id="opt-large" style="width:20px;height:20px;" /></div>
+      <div class="setting-row" style="border-bottom:none;"><div><strong>Reset All Progress</strong> <span class="zh">(重置所有成绩、连胜与错题)</span></div><button class="btn danger small" id="btn-open-reset">Reset All Progress</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-card">
+    <h3>Confirm Reset? <span class="zh">(确认重置进度？)</span></h3>
+    <p>This will clear your exam reports, score, streak, stickers, and mistakes notebook.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="btn secondary small" id="btn-cancel-reset">Cancel</button>
+      <button class="btn danger small" id="btn-confirm-reset">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "sjkc_y5_uasa_hub_v1";
+  const TODAY = new Date().toISOString().slice(0, 10);
+  const EXAM_SECONDS = 75 * 60;
+
+  const defaultState = {
+    score: 0,
+    streak: 1,
+    lastActive: TODAY,
+    reports: { p1: null, p2: null },
+    mistakes: [],
+    settings: { zh: true, dark: false, timed: true, autosave: true, large: false }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const p = JSON.parse(raw);
+      const m = { ...structuredClone(defaultState), ...p, settings: { ...defaultState.settings, ...(p.settings || {}) } };
+      if (m.lastActive !== TODAY) {
+        const diff = Math.round((new Date(TODAY + "T00:00:00") - new Date(m.lastActive + "T00:00:00")) / 86400000);
+        if (diff === 1) m.streak += 1;
+        else if (diff > 1) m.streak = 1;
+        m.lastActive = TODAY;
+      }
+      return m;
+    } catch { return structuredClone(defaultState); }
+  }
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderHeaderAndSettings(); }
+  function addScore(pts) { state.score += pts; saveState(); }
+  function recordMistake(entry) { state.mistakes = [entry, ...state.mistakes.filter(m => m.id !== entry.id)].slice(0, 80); }
+
+  let timerRemaining = EXAM_SECONDS, timerRunning = false, activePaper = "p1", elapsedSec = 0;
+  setInterval(() => {
+    if (timerRunning && state.settings.timed && timerRemaining > 0) {
+      timerRemaining -= 1; elapsedSec += 1; renderTimer();
+      if (timerRemaining === 0) { timerRunning = false; submitPaper(activePaper); }
+    }
+  }, 1000);
+
+  function renderTimer() {
+    const mm = String(Math.floor(timerRemaining / 60)).padStart(2, "0");
+    const ss = String(timerRemaining % 60).padStart(2, "0");
+    document.getElementById("timerVal").textContent = state.settings.timed ? `${mm}:${ss}` : "Practice";
+    document.getElementById("timerPill").classList.toggle("active", timerRunning && state.settings.timed);
+  }
+
+  const CHAPTERS = [
+    ["Ch 1 Scientific Skills (科学程序技能)", "MV/RV/CV; Hypothesis: 'The more/higher MV, the more/higher RV'; Operational definition."],
+    ["Ch 2 Humans (人类)", "Skull, backbone, ribs, limb bones & joints; Heart–Lungs–Body circulation (O₂ vs CO₂)."],
+    ["Ch 3 Animals (动物)", "Enemy & climate defences; protecting young; food chains ('eaten by') & webs."],
+    ["Ch 4 Plants (植物)", "Thorns, latex, fine hairs, poison; wind/heat/cold adaptations; 4 seed dispersal agents."],
+    ["Ch 5 Electricity (电学)", "Series vs parallel circuits, bulb brightness, switch control, safety & conservation."],
+    ["Ch 6 Heat (热能)", "Heat vs temperature, eye-level reading, expands (gains heat) vs contracts (loses heat)."],
+    ["Ch 7 Rusting (生锈)", "Iron/steel + water & air; oil/calcium chloride controls; 5 prevention methods."],
+    ["Ch 8 Matter (物质)", "Solid/liquid/gas properties & syringe; melting, freezing, boiling, evaporation, condensation."],
+    ["Ch 9 Moon & Stars (月相和星座)", "Reflects sunlight, 27⅓ days anticlockwise, 8 phases; Orion, Big Dipper, Cross, Scorpius."],
+    ["Ch 10 Machines (机械)", "7 simple machines, complex machine breakdowns, sustainable machine criteria."]
+  ];
+  document.getElementById("chapter-bank").innerHTML = CHAPTERS.map(([t, d]) => `<div class="info-box"><strong>${t}</strong><div style="font-size:0.88rem;margin-top:4px;">${d}</div></div>`).join("");
+
+  const SPS_FRAMES = {
+    obs: ["Observation (观察)", "State what is seen/measured", "The water level in Tube X increased from 20 mL to 35 mL.", ["water level", "increased", "20 mL to 35 mL"]],
+    inf: ["Inference (推断)", "Give a reason using 'because'", "Because the liquid gained heat and expanded.", ["because", "gained heat", "expanded"]],
+    hyp: ["Hypothesis (假设)", "Link MV and RV", "The more dry cells connected, the brighter the bulbs light up.", ["more dry cells", "brighter", "bulbs"]],
+    rel: ["Relationship (变化形式)", "Describe data trend", "As the ramp length increases, the force needed decreases.", ["ramp length increases", "force needed", "decreases"]],
+    opd: ["Operational Def (操作性定义)", "What is done + observed", "Rusting is determined by the appearance of reddish-brown layers on the nail.", ["determined by", "reddish-brown layers", "nail"]],
+    con: ["Conclusion (结论)", "Summarise fair-test result", "Iron requires both air and water to rust.", ["both air and water", "rust"]]
+  };
+  let curSps = "obs", pickedChips = [];
+  function renderSpsWidget() {
+    const tabs = document.getElementById("sps-tabs");
+    tabs.innerHTML = Object.entries(SPS_FRAMES).map(([k, v]) => `<button class="chip ${k === curSps ? "active" : ""}" data-sps="${k}">${v[0]}</button>`).join("");
+    tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curSps = b.dataset.sps; pickedChips = []; addScore(1); renderSpsWidget(); }));
+    const [name, rule, ex, chips] = SPS_FRAMES[curSps];
+    const chipHtml = chips.map(c => `<button class="chip ${pickedChips.includes(c) ? "answered" : ""}" data-chip="${c}">${c}</button>`).join("");
+    document.getElementById("sps-body").innerHTML = `
+      <div class="info-box">
+        <strong>${name}</strong> — <em>${rule}</em>
+        <div class="filter-row" style="margin-top:8px;">${chipHtml}</div>
+        <div style="font-size:0.86rem;color:var(--muted);">Selected chips: ${pickedChips.length ? pickedChips.join(" • ") : "None yet"}</div>
+        <div class="feedback ok" style="margin-top:8px;">Model Frame: ${ex}</div>
+      </div>`;
+    document.querySelectorAll("[data-chip]").forEach(btn => btn.addEventListener("click", () => {
+      const c = btn.dataset.chip;
+      pickedChips = pickedChips.includes(c) ? pickedChips.filter(x => x !== c) : [...pickedChips, c];
+      renderSpsWidget();
+    }));
+  }
+
+  function uasaGrade(pct) {
+    if (pct >= 82) return "A"; if (pct >= 65) return "B"; if (pct >= 50) return "C";
+    if (pct >= 35) return "D"; if (pct >= 20) return "E"; return "F";
+  }
+  function renderGradeSim() {
+    const sa = Number(document.getElementById("rng-sa").value);
+    const sb = Number(document.getElementById("rng-sb").value);
+    const sc = Number(document.getElementById("rng-sc").value);
+    document.getElementById("lbl-sa").textContent = sa;
+    document.getElementById("lbl-sb").textContent = sb;
+    document.getElementById("lbl-sc").textContent = sc;
+    const total = sa + sb + sc, pct = total * 2;
+    const focus = sc < 24 ? "Prioritise Section C SPS & KBAT frames" : sa < 8 ? "Review Ch 1–10 MCQ facts" : "Maintain A-grade accuracy";
+    document.getElementById("grade-sim-out").innerHTML = `Projected Total: <strong>${total} / 50</strong> (${pct}%) → Grade <strong>${uasaGrade(pct)}</strong> • JSU Focus: ${focus}`;
+  }
+  ["rng-sa", "rng-sb", "rng-sc"].forEach(id => document.getElementById(id).addEventListener("input", renderGradeSim));
+
+  function buildPaper(prefix, title, isKbatFocus) {
+    const secA = [
+      [1, "Ch 1", "Correct eye-level reading prevents: (视线水平可避免？)", ["Parallax error (视差误差)", "Evaporation", "Magnetism", "Rusting"], 0],
+      [2, "Ch 2", "Which bone protects the heart & lungs? (保护心肺？)", ["Ribcage (肋骨)", "Skull", "Femur", "Pelvis"], 0],
+      [3, "Ch 3", "In a food web, fewer owls cause: (猫头鹰减少？)", ["More rats", "Fewer rats", "No plants", "More rain"], 0],
+      [4, "Ch 4", "Rubber tree disperses seeds by: (橡胶传播种子？)", ["Explosive mechanism", "Wind", "Animals", "Water"], 0],
+      [5, "Ch 5", "Parallel circuit bulbs are brighter because: (并联更亮因？)", ["Separate current paths", "Fewer wires", "No switch", "High heat"], 0],
+      [6, "Ch 6", "Liquid in glass tube rises when: (液柱上升因？)", ["Gains heat & expands", "Loses heat", "Freezes", "Condenses"], 0],
+      [7, "Ch 7", "Boiled water + oil prevents: (油层隔绝？)", ["Air dissolving", "Gravity", "Light", "Weight"], 0],
+      [8, "Ch 8", "Droplets outside cold glass show: (杯外水珠？)", ["Condensation (凝聚)", "Boiling", "Melting", "Sublimation"], 0],
+      [9, "Ch 9", "Southern Cross long axis points: (南十字座指向？)", ["South (南方)", "North", "East", "West"], 0],
+      [10, "Ch 10", "Pencil sharpener combines: (削笔器组合？)", ["Wheel/axle, gear, wedge", "Pulley only", "Ramp only", "Magnet"], 0]
+    ].map(([n, ch, q, opts, ans]) => ({ key: `A${n}`, sec: "A", ch, marks: 1, kbat: isKbatFocus && n >= 8, q, opts, ans }));
+
+    const secB = isKbatFocus ? [
+      { key: "B1", sec: "B", ch: "Ch 7 & 10", marks: 2, kbat: true, q: "Classify items: (分类材料与机械)", rows: [
+        { left: "Bicycle chain (iron)", opts: ["Will Rust", "Will Not Rust"], ans: "Will Rust" },
+        { left: "Plastic ruler", opts: ["Will Rust", "Will Not Rust"], ans: "Will Not Rust" }
+      ]},
+      { key: "B2", sec: "B", ch: "Ch 2 & 9", marks: 2, kbat: true, q: "Match navigation / circulation: (匹配)", pairs: [
+        { left: "Big Dipper pointers", opts: ["North", "South"], ans: "North" },
+        { left: "Southern Cross axis", opts: ["North", "South"], ans: "South" }
+      ]}
+    ] : [
+      { key: "B1", sec: "B", ch: "Ch 2 & 4", marks: 2, kbat: false, q: "Match structure to function: (匹配功能)", pairs: [
+        { left: "Skull (头骨)", opts: ["Protects brain", "Disperses seeds"], ans: "Protects brain" },
+        { left: "Winged seed (翅果)", opts: ["Protects brain", "Disperses seeds"], ans: "Disperses seeds" }
+      ]},
+      { key: "B2", sec: "B", ch: "Ch 8 & 9", marks: 2, kbat: false, q: "Classify state/lunar facts: (分类)", rows: [
+        { left: "Condensation (凝聚)", opts: ["Loses heat", "Gains heat"], ans: "Loses heat" },
+        { left: "Evaporation (蒸发)", opts: ["Loses heat", "Gains heat"], ans: "Gains heat" }
+      ]}
+    ];
+
+    const secC = isKbatFocus ? [
+      { key: "C1", sec: "C", ch: "Ch 1 & 10", marks: 8, kbat: true, title: "Ramp Pulling Investigation & Sustainable Mover", subq: ["(a) State MV and RV.", "(b) Operational definition of effort.", "(c) Relationship between ramp length & force.", "(d) Design a sustainable moving tool (KBAT)."], hints: ["MV = ramp length; RV = spring balance reading.", "Use 'The longer the ramp, the less force needed.'", "Keywords: durable, safe, eco-friendly, low cost."], scheme: "8m total: MV/RV (2m), Op-def (2m), Trend (2m), Sustainable KBAT design (2m)." },
+      { key: "C2", sec: "C", ch: "Ch 8 & 6", marks: 8, kbat: true, title: "Condensation & Water Cycle Disruption", subq: ["(a) Source of droplets outside iced drink.", "(b) Why soup lid has droplets inside.", "(c) Heat change during condensation.", "(d) Effect of deforestation on water cycle (KBAT)."], hints: ["Warm air vapour meets cold surface.", "Water vapour loses heat → liquid.", "Keywords: condensation, loses heat, reduced transpiration."], scheme: "8m total: Outside (2m), Inside (2m), Heat loss (2m), KBAT (2m)." },
+      { key: "C3", sec: "C", ch: "Ch 9 & 4", marks: 10, kbat: true, title: "Lunar Log, Sea Navigation & Coastal Plants", subq: ["(a) Predict Moon phase on cloudy Day 15.", "(b) Revolution period of Moon.", "(c) Constellation for heading South.", "(d) Coastal coconut seed adaptation.", "(e) Why sailor checks stars before sailing (KBAT)."], hints: ["Day 15 = Full Moon.", "27⅓ days anticlockwise.", "Keywords: Southern Cross, buoyant husk, backup navigation."], scheme: "10m total: 2m per sub-question." },
+      { key: "C4", sec: "C", ch: "Ch 5, 7 & 2", marks: 10, kbat: true, title: "Home Wiring, Coastal Bridge & Bone Safety", subq: ["(a) Advantage of parallel home wiring.", "(b) Hazard of overloaded socket.", "(c) Prevent coastal bridge rusting.", "(d) Role of helmet/ribcage.", "(e) Energy-saving habit at home (KBAT)."], hints: ["Independent branches stay lit.", "Short circuit / fire hazard.", "Keywords: painting/alloy, protects organs, LED/24–26°C."], scheme: "10m total: 2m per sub-question." }
+    ] : [
+      { key: "C1", sec: "C", ch: "Ch 1 & 6", marks: 8, kbat: false, title: "Heating & Cooling Liquid in Glass Tube", subq: ["(a) Observation & inference.", "(b) State MV, RV, and CV.", "(c) Hypothesis.", "(d) Daily-life application."], hints: ["Level rises when heated.", "MV = temperature; RV = water level.", "Keywords: expands, gains heat, thermometer."], scheme: "8m total: Obs/Inf (2m), Variables (3m), Hypothesis (2m), App (1m)." },
+      { key: "C2", sec: "C", ch: "Ch 2 & 5", marks: 8, kbat: false, title: "Heart Rate & Series/Parallel Circuits", subq: ["(a) Heart rate trend after exercise.", "(b) Blood circulation gas exchange.", "(c) Series vs parallel brightness.", "(d) Effect of S1/S2 switch control."], hints: ["Pulse rises to supply oxygen.", "Lungs exchange O₂ and CO₂.", "Keywords: parallel brighter, complete pathway."], scheme: "8m total: 2m per sub-question." },
+      { key: "C3", sec: "C", ch: "Ch 3 & 4", marks: 10, kbat: true, title: "Oil Palm Food Web & Seed Dispersal Map", subq: ["(a) Food chain from data.", "(b) Effect of removing owls.", "(c) Dispersal agent near river.", "(d) Wind direction clue.", "(e) Biological control benefit (KBAT)."], hints: ["Oil palm → rat → owl.", "Less chemical pollution.", "Keywords: water dispersal, eco-friendly."], scheme: "10m total: 2m per sub-question." },
+      { key: "C4", sec: "C", ch: "Ch 7, 8 & 10", marks: 10, kbat: false, title: "Rusting Tubes, Evaporation & Machines", subq: ["(a) Function of oil layer.", "(b) Function of calcium chloride.", "(c) Wide plate evaporation rate.", "(d) Complex machine breakdown.", "(e) Preventive maintenance."], hints: ["Blocks air/oxygen.", "Absorbs moisture.", "Keywords: larger surface area, every part essential."], scheme: "10m total: 2m per sub-question." }
+    ];
+
+    return { id: prefix, title, items: [...secA, ...secB, ...secC] };
+  }
+
+  const PAPERS = {
+    p1: buildPaper("p1", "Mock Paper 1 — Standard UASA (模拟试卷一 • 50分)", false),
+    p2: buildPaper("p2", "Mock Paper 2 — KBAT Focus (模拟试卷二 • 50分)", true)
+  };
+
+  let answers = { p1: {}, p2: {} }, curKey = { p1: "A1", p2: "A1" }, hintStep = {}, showScheme = {};
+
+  function renderPaper(pid) {
+    const paper = PAPERS[pid];
+    const mount = document.getElementById(pid === "p1" ? "paper1-mount" : "paper2-mount");
+    const item = paper.items.find(x => x.key === curKey[pid]) || paper.items[0];
+    const ansMap = answers[pid];
+
+    const navHtml = paper.items.map(it => {
+      const done = ansMap[it.key] !== undefined;
+      return `<button class="chip ${it.key === curKey[pid] ? "active" : done ? "answered" : ""}" data-pnav="${it.key}">${it.key}</button>`;
+    }).join("");
+
+    let bodyHtml = `<div class="filter-row"><span class="badge badge-ch">${item.ch}</span><span class="badge badge-mark">${item.marks}m</span>${item.kbat ? `<span class="badge badge-kbat">KBAT (高层次思维)</span>` : ""}</div><p><strong>${item.q || item.title}</strong></p>`;
+
+    if (item.sec === "A") {
+      bodyHtml += item.opts.map((o, idx) => `<button class="option-btn ${ansMap[item.key] === idx ? "selected" : ""}" data-mcq="${idx}">${String.fromCharCode(65 + idx)}. ${o}</button>`).join("");
+    } else if (item.sec === "B") {
+      const list = item.rows || item.pairs;
+      bodyHtml += list.map((r, i) => `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;"><span style="flex:1;min-width:190px;">${r.left}</span><select data-bidx="${i}" style="max-width:240px;"><option value="">-- Select --</option>${r.opts.map(o => `<option value="${o}" ${ansMap[item.key]?.[i] === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+    } else {
+      bodyHtml += `<div class="svg-wrap"><svg width="420" height="72" viewBox="0 0 420 72"><rect x="8" y="10" width="404" height="52" rx="10" fill="#eef3f9" stroke="#0f766e"/><text x="210" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">${item.title} (${item.marks} Marks)</text><text x="210" y="52" text-anchor="middle" font-size="10" fill="#52647c">UASA Section C • SPS &amp; KBAT Stimulus</text></svg></div>`;
+      const arr = ansMap[item.key] || [];
+      bodyHtml += item.subq.map((sq, i) => `<div class="subq"><strong>${sq}</strong><input type="text" data-cidx="${i}" value="${arr[i] || ""}" placeholder="Write bilingual / English UASA answer..." /></div>`).join("");
+      const st = hintStep[pid + item.key] || 0;
+      bodyHtml += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn small accent" id="hint-${pid}">Next Hint (+1 Step) (${st}/3)</button>
+        <button class="btn small secondary" id="scheme-${pid}">Marking Scheme <span class="zh">(评分标准)</span></button>
+      </div>`;
+      bodyHtml += item.hints.slice(0, st).map((h, i) => `<div class="feedback info">Step ${i + 1}: ${h}</div>`).join("");
+      if (showScheme[pid + item.key]) bodyHtml += `<div class="marking-box">${item.scheme}</div>`;
+    }
+
+    const rep = state.reports[pid];
+    const repHtml = rep ? `<div class="feedback ok" style="margin-top:14px;">Last Report: <strong>${rep.total}/50</strong> (${rep.pct}%, Grade <strong>${rep.grade}</strong>) — A: ${rep.secA}/10, B: ${rep.secB}/4, C: ${rep.secC}/36</div>` : "";
+
+    mount.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2>${paper.title}</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn small accent" id="btn-start-${pid}">Start/Resume Timer</button>
+            <button class="btn small secondary" id="btn-pause-${pid}">Pause</button>
+            <button class="btn small" id="btn-submit-${pid}">Submit Paper (交卷)</button>
+          </div>
+        </div>
+        <div class="filter-row" style="margin-top:10px;">${navHtml}</div>
+        <div class="info-box">${bodyHtml}</div>
+        ${repHtml}
+      </div>
+    `;
+
+    mount.querySelectorAll("[data-pnav]").forEach(b => b.addEventListener("click", () => { curKey[pid] = b.dataset.pnav; renderPaper(pid); }));
+    mount.querySelectorAll("[data-mcq]").forEach(b => b.addEventListener("click", () => { ansMap[item.key] = Number(b.dataset.mcq); renderPaper(pid); }));
+    mount.querySelectorAll("[data-bidx]").forEach(s => s.addEventListener("change", () => { ansMap[item.key] = ansMap[item.key] || []; ansMap[item.key][Number(s.dataset.bidx)] = s.value; }));
+    mount.querySelectorAll("[data-cidx]").forEach(inp => inp.addEventListener("input", () => { ansMap[item.key] = ansMap[item.key] || []; ansMap[item.key][Number(inp.dataset.cidx)] = inp.value; }));
+
+    const hBtn = mount.querySelector(`#hint-${pid}`);
+    if (hBtn) hBtn.addEventListener("click", () => { const cur = hintStep[pid + item.key] || 0; if (cur < 3) { hintStep[pid + item.key] = cur + 1; addScore(1); renderPaper(pid); } });
+    const sBtn = mount.querySelector(`#scheme-${pid}`);
+    if (sBtn) sBtn.addEventListener("click", () => { showScheme[pid + item.key] = !showScheme[pid + item.key]; renderPaper(pid); });
+
+    mount.querySelector(`#btn-start-${pid}`).addEventListener("click", () => { activePaper = pid; timerRunning = true; renderTimer(); });
+    mount.querySelector(`#btn-pause-${pid}`).addEventListener("click", () => { timerRunning = false; renderTimer(); });
+    mount.querySelector(`#btn-submit-${pid}`).addEventListener("click", () => submitPaper(pid));
+  }
+
+  function submitPaper(pid) {
+    timerRunning = false;
+    const paper = PAPERS[pid];
+    const ansMap = answers[pid];
+    let secA = 0, secB = 0, secC = 0;
+    const chStats = {};
+
+    paper.items.forEach(it => {
+      const chKey = it.ch.split(" ")[0] + " " + it.ch.split(" ")[1];
+      chStats[chKey] = chStats[chKey] || { got: 0, max: 0 };
+      chStats[chKey].max += it.marks;
+
+      if (it.sec === "A") {
+        const ok = ansMap[it.key] === it.ans;
+        if (ok) { secA += 1; chStats[chKey].got += 1; }
+        else if (state.settings.autosave) recordMistake({ id: `${pid.toUpperCase()}-${it.key}`, q: it.q, user: it.opts[ansMap[it.key]] || "(blank)", model: it.opts[it.ans], keywords: it.ch });
+      } else if (it.sec === "B") {
+        const list = it.rows || it.pairs;
+        const picked = ansMap[it.key] || [];
+        let got = 0;
+        list.forEach((r, i) => { if (picked[i] === r.ans) got += 1; });
+        secB += got; chStats[chKey].got += got;
+        if (got < list.length && state.settings.autosave) recordMistake({ id: `${pid.toUpperCase()}-${it.key}`, q: it.q, user: picked.join(", ") || "(blank)", model: list.map(r => r.ans).join(", "), keywords: it.ch });
+      } else {
+        const arr = ansMap[it.key] || [];
+        const filled = arr.filter(x => x && x.trim().length > 2).length;
+        const ratio = Math.min(1, filled / it.subq.length);
+        const got = Math.round(it.marks * ratio);
+        secC += got; chStats[chKey].got += got;
+        if (got < it.marks && state.settings.autosave) recordMistake({ id: `${pid.toUpperCase()}-${it.key}`, q: it.title, user: `${filled}/${it.subq.length} parts filled`, model: it.scheme, keywords: it.hints[2] });
+      }
+    });
+
+    const total = secA + secB + secC, pct = total * 2;
+    state.reports[pid] = { secA, secB, secC, total, pct, grade: uasaGrade(pct), secTaken: elapsedSec, chStats };
+    addScore(total);
+    saveState();
+    renderPaper(pid);
+    renderDiag();
+    switchTab("diag");
+  }
+
+  function renderDiag() {
+    const r1 = state.reports.p1, r2 = state.reports.p2;
+    const latest = r2 || r1;
+    const repEl = document.getElementById("report-summary");
+    if (!latest) {
+      repEl.innerHTML = "Submit Mock Paper 1 or Mock Paper 2 to generate your full report card.";
+      document.getElementById("jsu-chart").innerHTML = "";
+    } else {
+      repEl.innerHTML = `<strong>Latest Report:</strong> Total <strong>${latest.total}/50</strong> (${latest.pct}%, Grade <strong>${latest.grade}</strong>) • Section A: ${latest.secA}/10 • Section B: ${latest.secB}/4 • Section C: ${latest.secC}/36 • Time: ${Math.floor(latest.secTaken / 60)}m ${latest.secTaken % 60}s`;
+      const entries = Object.entries(latest.chStats || {});
+      document.getElementById("jsu-chart").innerHTML = `<svg width="620" height="140" viewBox="0 0 620 140">${entries.map(([k, v], i) => {
+        const pct = v.max ? v.got / v.max : 0;
+        const h = Math.round(pct * 85);
+        const x = 18 + i * 74;
+        return `<rect x="${x}" y="${105 - h}" width="44" height="${h}" rx="4" fill="#0f766e"/><text x="${x + 22}" y="122" text-anchor="middle" font-size="9" fill="#52647c">${k}</text><text x="${x + 22}" y="${99 - h}" text-anchor="middle" font-size="9" font-weight="700" fill="#2563eb">${v.got}/${v.max}</text>`;
+      }).join("")}</svg>`;
+    }
+
+    const mEl = document.getElementById("mistakes-list");
+    if (!state.mistakes.length) { mEl.innerHTML = `<p style="color:var(--muted);">No mistakes recorded yet.</p>`; return; }
+    mEl.innerHTML = state.mistakes.map(m => `<div class="subq"><strong>[${m.id}] ${m.q}</strong><div style="font-size:0.87rem;margin-top:4px;">Your answer: <span style="color:var(--danger);">${m.user}</span> | Model/Key: <span style="color:var(--ok);">${m.model}</span></div><button class="btn small secondary" style="margin-top:6px;" data-retry="${m.id}">Retry Question <span class="zh">(重做此题)</span></button></div>`).join("");
+    mEl.querySelectorAll("[data-retry]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [p, k] = btn.dataset.retry.split("-");
+        const pid = p.toLowerCase();
+        if (PAPERS[pid]) { curKey[pid] = k; switchTab(pid); renderPaper(pid); }
+      });
+    });
+  }
+
+  const STICKERS = [
+    { id: "gs", name: "UASA Grade A Scientist", zh: "科学优等生", need: () => (state.reports.p1?.pct >= 82 || state.reports.p2?.pct >= 82), color: "#0f766e" },
+    { id: "ss", name: "Section A Sharp-Shooter", zh: "甲组满分王", need: () => (state.reports.p1?.secA === 10 || state.reports.p2?.secA === 10), color: "#2563eb" },
+    { id: "pm", name: "SPS Process Master", zh: "科学技能大师", need: () => state.score >= 25, color: "#0891b2" },
+    { id: "ki", name: "KBAT Innovator", zh: "高思维小科学家", need: () => Boolean(state.reports.p2), color: "#d97706" },
+    { id: "sk", name: "Streak Keeper", zh: "连胜小能手", need: () => state.streak >= 2, color: "#15803d" },
+    { id: "p1", name: "Paper 1 Finisher", zh: "试卷一达人", need: () => Boolean(state.reports.p1), color: "#7c3aed" },
+    { id: "p2", name: "Paper 2 Finisher", zh: "试卷二达人", need: () => Boolean(state.reports.p2), color: "#db2777" },
+    { id: "c100", name: "Master Hub Champion", zh: "考场冠军", need: () => state.score >= 90, color: "#b45309" }
+  ];
+
+  function renderStickers() {
+    const unlocked = STICKERS.filter(s => s.need()).length;
+    document.getElementById("sticker-summary").textContent = `Unlocked ${unlocked} / ${STICKERS.length} stickers.`;
+    document.getElementById("stickers-grid").innerHTML = STICKERS.map(s => {
+      const ok = s.need();
+      return `<div class="sticker-card ${ok ? "unlocked" : "locked"}"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="${s.color}"/><polygon points="28,11 33,22 45,23 36,31 39,43 28,37 17,43 20,31 11,23 23,22" fill="#fef08a"/></svg><div><strong>${s.name}</strong> <span class="zh">(${s.zh})</span></div><div style="font-size:0.8rem;color:var(--muted);">${ok ? "Unlocked ✓" : "Locked"}</div></div>`;
+    }).join("");
+  }
+
+  function renderHeaderAndSettings() {
+    document.getElementById("streakVal").textContent = state.streak;
+    document.getElementById("scoreVal").textContent = state.score;
+    document.body.classList.toggle("hide-zh", !state.settings.zh);
+    document.body.classList.toggle("dark", state.settings.dark);
+    document.body.classList.toggle("large-text", state.settings.large);
+    document.getElementById("opt-zh").checked = state.settings.zh;
+    document.getElementById("opt-dark").checked = state.settings.dark;
+    document.getElementById("opt-timed").checked = state.settings.timed;
+    document.getElementById("opt-autosave").checked = state.settings.autosave;
+    document.getElementById("opt-large").checked = state.settings.large;
+    renderTimer(); renderDiag(); renderStickers();
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  document.getElementById("opt-zh").addEventListener("change", e => { state.settings.zh = e.target.checked; saveState(); });
+  document.getElementById("opt-dark").addEventListener("change", e => { state.settings.dark = e.target.checked; saveState(); });
+  document.getElementById("opt-timed").addEventListener("change", e => { state.settings.timed = e.target.checked; saveState(); });
+  document.getElementById("opt-autosave").addEventListener("change", e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById("opt-large").addEventListener("change", e => { state.settings.large = e.target.checked; saveState(); });
+
+  document.getElementById("btn-clear-mistakes").addEventListener("click", () => { state.mistakes = []; saveState(); });
+  document.getElementById("btn-open-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.add("open"));
+  document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-modal").classList.remove("open"));
+  document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+    state = structuredClone(defaultState); answers = { p1: {}, p2: {} }; timerRemaining = EXAM_SECONDS; elapsedSec = 0; timerRunning = false;
+    saveState(); renderPaper("p1"); renderPaper("p2"); document.getElementById("reset-modal").classList.remove("open");
+  });
+
+  renderHeaderAndSettings(); renderSpsWidget(); renderGradeSim(); renderPaper("p1"); renderPaper("p2");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Standard 5 Math • Ch 6: Space (五年级数学 • 第六单元：空间)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #eef3fa;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --border: #cbd5e1;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --primary-light: #1e3a8a;
+    --accent: #fbbf24;
+    --accent-light: #451a03;
+    --success: #34d399;
+    --success-light: #064e3b;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --purple: #a78bfa;
+    --purple-light: #4c1d95;
+    --border: #475569;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  [data-size="large"] { --font-scale: 1.15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+  .hide-zh .zh { display: none !important; }
+
+  header {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 { font-size: calc(1.12rem * var(--font-scale)); font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: calc(0.82rem * var(--font-scale)); opacity: 0.92; margin-top: 2px; }
+  .stats-bar { display: flex; gap: 10px; align-items: center; }
+  .stat-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav.tabs {
+    max-width: 1080px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 112px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: calc(0.85rem * var(--font-scale));
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+
+  main { max-width: 1080px; margin: 18px auto; padding: 0 14px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h2 { font-size: calc(1.18rem * var(--font-scale)); color: var(--primary); margin-bottom: 10px; }
+  .note-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .note-box.tip { border-left-color: var(--success); background: var(--success-light); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; }
+
+  table.poly-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(0.86rem * var(--font-scale)); }
+  table.poly-table th, table.poly-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: center; }
+  table.poly-table th { background: var(--surface-alt); color: var(--primary); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: calc(0.88rem * var(--font-scale));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn.success { background: var(--success); color: #fff; }
+  .btn.danger { background: var(--danger); color: #fff; }
+  .btn.accent { background: var(--accent); color: #1e293b; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.sm { padding: 6px 12px; font-size: calc(0.82rem * var(--font-scale)); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-pill {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: calc(0.82rem * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: calc(0.74rem * var(--font-scale)); font-weight: 800; text-transform: uppercase;
+  }
+  .badge.std { background: var(--primary-light); color: var(--primary-dark); }
+  .badge.uasa { background: var(--accent-light); color: #92400e; }
+  .badge.kbat { background: var(--purple-light); color: var(--purple); }
+  [data-theme="dark"] .badge.std { color: #dbeafe; }
+  [data-theme="dark"] .badge.uasa { color: #fef3c7; }
+  [data-theme="dark"] .badge.kbat { color: #ede9fe; }
+
+  .widget-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .widget-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .widget-header h4 { font-size: calc(1rem * var(--font-scale)); color: var(--primary); }
+  input[type="text"], input[type="range"], select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(0.9rem * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .q-prompt { font-size: calc(1.02rem * var(--font-scale)); font-weight: 700; margin-bottom: 12px; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .opt-btn {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; text-align: left; font-weight: 600; font-size: calc(0.92rem * var(--font-scale));
+    color: var(--text); cursor: pointer;
+  }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #065f46; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+  [data-theme="dark"] .opt-btn.correct { color: #d1fae5; }
+  [data-theme="dark"] .opt-btn.wrong { color: #fee2e2; }
+
+  .feedback { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: calc(0.9rem * var(--font-scale)); }
+  .feedback.ok { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+  [data-theme="dark"] .feedback.ok { color: #d1fae5; }
+  [data-theme="dark"] .feedback.err { color: #fee2e2; }
+
+  .chip-bank, .chip-target {
+    display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; padding: 10px;
+    border-radius: 10px; background: var(--surface-alt); border: 2px dashed var(--border); margin: 8px 0;
+  }
+  .chip {
+    background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; user-select: none; border: none;
+  }
+  .chip.in-bank { background: var(--surface); color: var(--text); border: 1.5px solid var(--primary); }
+
+  .wp-subq { margin: 10px 0; padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; }
+  .hint-box {
+    margin-top: 10px; padding: 10px 14px; background: var(--accent-light);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: calc(0.9rem * var(--font-scale));
+  }
+  .scheme-box {
+    margin-top: 10px; padding: 12px 14px; background: var(--surface-alt);
+    border: 1.5px solid var(--purple); border-radius: 10px; font-size: calc(0.88rem * var(--font-scale));
+  }
+  .mark-tag { display: inline-block; background: var(--purple); color: #fff; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px; }
+
+  .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .sticker-card {
+    background: var(--surface-alt); border: 2px solid var(--border); border-radius: 14px;
+    padding: 16px; text-align: center; opacity: 0.5; filter: grayscale(100%);
+  }
+  .sticker-card.unlocked { opacity: 1; filter: none; border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+  .sticker-card h4 { margin: 8px 0 4px; }
+  .sticker-card p { font-size: calc(0.78rem * var(--font-scale)); color: var(--text-muted); }
+
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .toggle { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 999px; transition: 0.25s; }
+  .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+  .toggle input:checked + .slider { background: var(--primary); }
+  .toggle input:checked + .slider:before { transform: translateX(22px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; box-shadow: var(--shadow); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Standard 5 Mathematics • Chapter 6: Space <span class="zh">(五年级数学 • 第六单元：空间)</span></h1>
+      <p>KSSR Semakan • UASA & KBAT Bilingual Mastery App <span class="zh">(双语互动复习)</span></p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="hdr-streak">1</span> <span class="zh">连胜天</span></div>
+      <div class="stat-pill">⭐ <span id="hdr-score">0</span> <span class="zh">积分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="summary">📖 Summary <span class="zh">(总结)</span></button>
+  <button type="button" class="tab-btn" data-tab="quiz">📝 Quiz Mode <span class="zh">(测验)</span></button>
+  <button type="button" class="tab-btn" data-tab="word">💡 Word Problems <span class="zh">(应用题)</span></button>
+  <button type="button" class="tab-btn" data-tab="mistakes">📕 Mistakes <span class="zh">(错题本)</span></button>
+  <button type="button" class="tab-btn" data-tab="stickers">🏆 Stickers <span class="zh">(贴纸)</span></button>
+  <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings <span class="zh">(设置)</span></button>
+</nav>
+
+<main>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="card">
+      <h2>6.1 Regular Polygons <span class="zh">(正多边形)</span> & 6.2 Angles <span class="zh">(角度)</span></h2>
+      <p>Equal sides <span class="zh">(等边)</span> and equal interior angles <span class="zh">(等角)</span>. Protractor reads inner/outer scale from 0°. Acute (&lt;90°), Right (=90°), Obtuse (&gt;90°).</p>
+      <table class="poly-table">
+        <thead>
+          <tr><th>Polygon <span class="zh">(图形)</span></th><th>Sides/Vertices</th><th>Diagonals</th><th>Symmetry Axes</th><th>Interior Angle</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Equilateral Triangle <span class="zh">(等边三角形)</span></td><td>3</td><td>0</td><td>3</td><td>60°</td></tr>
+          <tr><td>Square <span class="zh">(正方形)</span></td><td>4</td><td>2</td><td>4</td><td>90°</td></tr>
+          <tr><td>Regular Pentagon <span class="zh">(正五边形)</span></td><td>5</td><td>5</td><td>5</td><td>108°</td></tr>
+          <tr><td>Regular Hexagon <span class="zh">(正六边形)</span></td><td>6</td><td>9</td><td>6</td><td>120°</td></tr>
+          <tr><td>Regular Heptagon <span class="zh">(正七边形)</span></td><td>7</td><td>14</td><td>7</td><td>≈129°</td></tr>
+          <tr><td>Regular Octagon <span class="zh">(正八边形)</span></td><td>8</td><td>20</td><td>8</td><td>135°</td></tr>
+        </tbody>
+      </table>
+
+      <!-- WIDGET 1 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>📐 Interactive Widget 1: Regular Polygon & Protractor Explorer <span class="zh">(正多边形与量角器模拟器)</span></h4>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <select id="poly-sides">
+            <option value="3">3 — Triangle (60°)</option>
+            <option value="4">4 — Square (90°)</option>
+            <option value="5">5 — Pentagon (108°)</option>
+            <option value="6" selected>6 — Hexagon (120°)</option>
+            <option value="7">7 — Heptagon (≈129°)</option>
+            <option value="8">8 — Octagon (135°)</option>
+          </select>
+          <label><input type="checkbox" id="poly-diag"> Diagonals <span class="zh">(对角线)</span></label>
+          <label><input type="checkbox" id="poly-sym"> Symmetry <span class="zh">(对称轴)</span></label>
+          <label><input type="checkbox" id="poly-prot" checked> Protractor <span class="zh">(量角器)</span></label>
+          <label>Rotate: <input type="range" id="poly-rot" min="0" max="180" value="0"></label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:12px;">
+          <svg id="poly-svg" viewBox="0 0 240 220" width="240" height="220"></svg>
+          <div id="poly-info" class="note-box" style="flex:1;min-width:220px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6.3 Composite Perimeter & Area <span class="zh">(综合图形周长与面积)</span> & 6.4 Volume <span class="zh">(立体体积)</span></h2>
+      <ul class="clean">
+        <li><strong>Perimeter:</strong> Sum of outer boundary only (no internal shared edges).</li>
+        <li><strong>Area:</strong> Square/Rectangle = L × W; Triangle = ½ × base × height. Split or subtract.</li>
+        <li><strong>Volume:</strong> Cube = L³; Cuboid = L × W × H.</li>
+      </ul>
+
+      <!-- WIDGET 2 -->
+      <div class="widget-box">
+        <div class="widget-header">
+          <h4>📦 Interactive Widget 2: Composite Perimeter, Area & 3D Volume Lab <span class="zh">(综合图形周长、面积与立体体积实验室)</span></h4>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <label>Rect W: <input type="range" id="c-w" min="4" max="12" value="8"></label>
+          <label>Rect H: <input type="range" id="c-h" min="3" max="8" value="5"></label>
+          <label>Tri H: <input type="range" id="c-th" min="2" max="8" value="4"></label>
+          <label>Cube Edge: <input type="range" id="c-cube" min="2" max="6" value="3"></label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:12px;">
+          <svg id="comp-svg" viewBox="0 0 220 150" width="220" height="150"></svg>
+          <svg id="vol-svg" viewBox="0 0 200 150" width="200" height="150"></svg>
+          <div id="comp-readout" class="note-box" style="flex:1;min-width:210px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUIZ MODE -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Quiz Mode <span class="zh">(测验 — UASA Section A Style)</span></h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn accent sm" id="btn-rand5">🎲 Start Randomized 5-Q Session <span class="zh">(随机5题)</span></button>
+          <button type="button" class="btn secondary sm" id="btn-quiz-all-show">Show All</button>
+        </div>
+      </div>
+      <div class="pill-row" id="quiz-filters">
+        <button type="button" class="filter-pill active" data-filter="all">All (35)</button>
+        <button type="button" class="filter-pill" data-filter="6.1">6.1 Regular Polygons</button>
+        <button type="button" class="filter-pill" data-filter="6.2">6.2 Measuring Angles</button>
+        <button type="button" class="filter-pill" data-filter="6.3">6.3 Perimeter & Area</button>
+        <button type="button" class="filter-pill" data-filter="6.4">6.4 Volume of Solids</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:12px;color:var(--text-muted);">
+        <span id="quiz-progress">Question 35 of 35</span>
+        <span>Mastered: <strong id="quiz-correct-count">0</strong></span>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD PROBLEMS -->
+  <section id="tab-word" class="tab-panel">
+    <div class="card">
+      <h2>Word Problems <span class="zh">(应用题 — UASA Section B & KBAT)</span></h2>
+      <div class="pill-row" id="wp-filters">
+        <button type="button" class="filter-pill active" data-wp="all">All (25)</button>
+        <button type="button" class="filter-pill" data-wp="std">Standard (12)</button>
+        <button type="button" class="filter-pill" data-wp="uasa">Multi-Step UASA (8)</button>
+        <button type="button" class="filter-pill" data-wp="kbat">KBAT (5)</button>
+      </div>
+      <div id="wp-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MISTAKES -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;">Mistakes Notebook <span class="zh">(错题本)</span></h2>
+        <button type="button" class="btn danger sm" id="btn-clear-mistakes">🗑 Clear All <span class="zh">(清空错题)</span></button>
+      </div>
+      <div id="mistakes-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: STICKERS -->
+  <section id="tab-stickers" class="tab-panel">
+    <div class="card">
+      <h2>Streaks & Achievement Stickers <span class="zh">(连胜与贴纸徽章)</span></h2>
+      <div class="sticker-grid" id="stickers-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>Settings <span class="zh">(设置)</span></h2>
+      <div class="setting-row">
+        <div><strong>Show Chinese <span class="zh">[中文]</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-zh" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Dark Mode <span class="zh">(深色模式)</span></strong></div>
+        <label class="toggle"><input type="checkbox" id="set-dark"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Auto-save Wrong Answers</strong></div>
+        <label class="toggle"><input type="checkbox" id="set-autosave" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>Text Size <span class="zh">(字体大小)</span></strong></div>
+        <select id="set-size"><option value="normal">Normal</option><option value="large">Large</option></select>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong style="color:var(--danger);">Reset All Progress <span class="zh">(重置进度)</span></strong></div>
+        <button type="button" class="btn danger sm" id="btn-reset-open">Reset</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal">
+    <h3>Reset All Progress? <span class="zh">(确定重置？)</span></h3>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary sm" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="btn danger sm" id="btn-reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 's5_math_ch6_space_v1';
+  const defaultState = {
+    score: 0, streak: 1, correctIds: [], wpDoneIds: [], mistakes: [],
+    settings: { zh: true, dark: false, autosave: true, size: 'normal' }
+  };
+  let memoryFallback = null;
+
+  const badges = [
+    { id:'b1', name:'Polygon Pro', zh:'多边形专家', desc:'Master 1 Quiz question', color:'#2563eb', icon:'🔷', check:s=>s.correctIds.length>=1 },
+    { id:'b2', name:'Angle Ace', zh:'量角器高手', desc:'Score 50+ points', color:'#0f766e', icon:'📐', check:s=>s.score>=50 },
+    { id:'b3', name:'Area Architect', zh:'面积建筑师', desc:'Master 10 Quiz questions', color:'#0891b2', icon:'🏗️', check:s=>s.correctIds.length>=10 },
+    { id:'b4', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#7c3aed', icon:'🏆', check:s=>s.wpDoneIds.length>=10 },
+    { id:'b5', name:'Volume Master', zh:'体积达人', desc:'Score 100+ points', color:'#f59e0b', icon:'📦', check:s=>s.score>=100 },
+    { id:'b6', name:'Space Solver', zh:'空间能手', desc:'Complete 3 Word Problems', color:'#ec4899', icon:'📚', check:s=>s.wpDoneIds.length>=3 },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach 3-day streak', color:'#ea580c', icon:'🔥', check:s=>s.streak>=3 },
+    { id:'b8', name:'Space Legend', zh:'空间传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check:s=>s.score>=300 }
+  ];
+
+  function loadState() {
+    try {
+      let raw = memoryFallback;
+      try { raw = localStorage.getItem(STORAGE_KEY) || raw; } catch {}
+      const s = raw ? JSON.parse(raw) : null;
+      return s ? { ...defaultState, ...s, settings: { ...defaultState.settings, ...(s.settings || {}) } } : JSON.parse(JSON.stringify(defaultState));
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+  let state = loadState();
+
+  function renderStickers() {
+    const grid = document.getElementById('stickers-grid');
+    if (!grid) return;
+    grid.innerHTML = badges.map(b => {
+      const ok = b.check(state);
+      return `<div class="sticker-card ${ok?'unlocked':''}"><svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="40" r="34" fill="${b.color}" opacity="0.2"/><circle cx="40" cy="40" r="26" fill="${b.color}"/><text x="40" y="48" text-anchor="middle" font-size="24">${b.icon}</text></svg><h4>${b.name} <span class="zh">(${b.zh})</span></h4><p>${b.desc}</p><div style="margin-top:6px;font-weight:800;font-size:0.75rem;color:${ok?'var(--success)':'var(--text-muted)'};">${ok?'UNLOCKED':'LOCKED'}</div></div>`;
+    }).join('');
+  }
+  function saveState() {
+    const ser = JSON.stringify(state);
+    memoryFallback = ser;
+    try { localStorage.setItem(STORAGE_KEY, ser); } catch {}
+    document.getElementById('hdr-streak').textContent = state.streak;
+    document.getElementById('hdr-score').textContent = state.score;
+    renderStickers();
+  }
+  function applySettings() {
+    document.body.classList.toggle('hide-zh', !state.settings.zh);
+    document.documentElement.setAttribute('data-theme', state.settings.dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-size', state.settings.size);
+    document.getElementById('set-zh').checked = state.settings.zh;
+    document.getElementById('set-dark').checked = state.settings.dark;
+    document.getElementById('set-autosave').checked = state.settings.autosave;
+    document.getElementById('set-size').value = state.settings.size;
+  }
+  applySettings(); saveState();
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    if (tabName === 'mistakes') renderMistakes();
+    if (tabName === 'stickers') renderStickers();
+  }
+  document.querySelector('nav.tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('set-zh').addEventListener('change', e => { state.settings.zh = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-dark').addEventListener('change', e => { state.settings.dark = e.target.checked; applySettings(); saveState(); });
+  document.getElementById('set-autosave').addEventListener('change', e => { state.settings.autosave = e.target.checked; saveState(); });
+  document.getElementById('set-size').addEventListener('change', e => { state.settings.size = e.target.value; applySettings(); saveState(); });
+  document.getElementById('btn-reset-open').addEventListener('click', () => document.getElementById('reset-modal').classList.add('open'));
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(defaultState));
+    saveState(); applySettings(); renderQuiz(); renderWP(); renderMistakes();
+    document.getElementById('reset-modal').classList.remove('open');
+  });
+
+  // Widget 1: Polygon & Protractor Explorer
+  const polyMeta = {
+    3:{ name:'Equilateral Triangle', diag:0, sym:3, ang:'60°' },
+    4:{ name:'Square', diag:2, sym:4, ang:'90°' },
+    5:{ name:'Regular Pentagon', diag:5, sym:5, ang:'108°' },
+    6:{ name:'Regular Hexagon', diag:9, sym:6, ang:'120°' },
+    7:{ name:'Regular Heptagon', diag:14, sym:7, ang:'≈129°' },
+    8:{ name:'Regular Octagon', diag:20, sym:8, ang:'135°' }
+  };
+  function drawPolygonLab() {
+    const n = +document.getElementById('poly-sides').value;
+    const showDiag = document.getElementById('poly-diag').checked;
+    const showSym = document.getElementById('poly-sym').checked;
+    const showProt = document.getElementById('poly-prot').checked;
+    const rot = +document.getElementById('poly-rot').value * Math.PI / 180;
+    const cx = 120, cy = 115, r = 74;
+    const pts = Array.from({length:n},(_,i)=>{ const a = -Math.PI/2 + i*2*Math.PI/n + rot; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; });
+    let svg = `<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2.5"/>`;
+    if (showDiag) {
+      for (let i=0;i<n;i++) for (let j=i+2;j<n;j++) if (!(i===0&&j===n-1)) svg += `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="var(--purple)" stroke-width="1" stroke-dasharray="3,2"/>`;
+    }
+    if (showSym) {
+      for (let i=0;i<n;i++) { const a = -Math.PI/2 + i*Math.PI/n + rot; svg += `<line x1="${cx-r*Math.cos(a)}" y1="${cy-r*Math.sin(a)}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="var(--danger)" stroke-width="1" stroke-dasharray="4,3"/>`; }
+    }
+    if (showProt) {
+      svg += `<path d="M ${cx-55} ${cy} A 55 55 0 0 1 ${cx+55} ${cy} Z" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="1.5"/>`;
+    }
+    document.getElementById('poly-svg').innerHTML = svg;
+    const m = polyMeta[n];
+    document.getElementById('poly-info').innerHTML = `<strong>${m.name}</strong><br>Sides/Vertices: ${n} | Diagonals: ${m.diag} | Symmetry Axes: ${m.sym}<br>Interior Angle: <strong>${m.ang}</strong>`;
+  }
+  ['poly-sides','poly-diag','poly-sym','poly-prot','poly-rot'].forEach(id=>document.getElementById(id).addEventListener('input',drawPolygonLab));
+  drawPolygonLab();
+
+  // Widget 2: Composite Perimeter, Area & Volume Lab
+  function drawCompositeLab() {
+    const w = +document.getElementById('c-w').value;
+    const h = +document.getElementById('c-h').value;
+    const th = +document.getElementById('c-th').value;
+    const cube = +document.getElementById('c-cube').value;
+    const sw = w*14, sh = h*12, sth = th*10;
+    document.getElementById('comp-svg').innerHTML = `<rect x="20" y="${120-sh}" width="${sw}" height="${sh}" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/><polygon points="20,${120-sh} ${20+sw/2},${120-sh-sth} ${20+sw},${120-sh}" fill="var(--accent-light)" stroke="#d97706" stroke-width="2"/>`;
+    const cpx = cube*10;
+    document.getElementById('vol-svg').innerHTML = `<rect x="30" y="${110-cpx}" width="${cpx}" height="${cpx}" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/><polygon points="30,${110-cpx} ${30+18},${110-cpx-16} ${30+cpx+18},${110-cpx-16} ${30+cpx},${110-cpx}" fill="#34d399" opacity="0.5"/>`;
+    const rectArea = w*h, triArea = 0.5*w*th, cubeVol = cube*cube*cube;
+    document.getElementById('comp-readout').innerHTML = `Rect (${w}×${h}) = ${rectArea} cm²<br>Tri (½×${w}×${th}) = ${triArea} cm²<br>Total Area = <strong>${rectArea+triArea} cm²</strong><br>Cube (${cube}³) = <strong>${cubeVol} cm³</strong>`;
+  }
+  ['c-w','c-h','c-th','c-cube'].forEach(id=>document.getElementById(id).addEventListener('input',drawCompositeLab));
+  drawCompositeLab();
+
+  // 35 Quiz Questions
+  const quizData = [
+    { id:'q1', cat:'6.1', type:'mcq', prompt:'How many diagonals does a regular hexagon have?', opts:['9','6','5','14'], ans:'9', explain:'6(6−3)÷2 = 9.' },
+    { id:'q2', cat:'6.1', type:'mcq', prompt:'How many axes of symmetry does a square have?', opts:['4','2','8','3'], ans:'4', explain:'4 axes.' },
+    { id:'q3', cat:'6.1', type:'mcq', prompt:'Does an equilateral triangle have diagonals?', opts:['No (0)','Yes (3)','Yes (1)','Yes (2)'], ans:'No (0)', explain:'All vertices are adjacent.' },
+    { id:'q4', cat:'6.1', type:'mcq', prompt:'How many diagonals does a regular octagon have?', opts:['20','14','9','27'], ans:'20', explain:'8×5÷2 = 20.' },
+    { id:'q5', cat:'6.1', type:'mcq', prompt:'How many vertices does a regular heptagon have?', opts:['7','6','8','5'], ans:'7', explain:'7 vertices.' },
+    { id:'q6', cat:'6.2', type:'mcq', prompt:'Interior angle of a regular pentagon:', opts:['108°','120°','90°','135°'], ans:'108°', explain:'108°.' },
+    { id:'q7', cat:'6.2', type:'mcq', prompt:'Interior angle of a regular octagon:', opts:['135°','120°','108°','60°'], ans:'135°', explain:'135°.' },
+    { id:'q8', cat:'6.2', type:'mcq', prompt:'Which angle is obtuse?', opts:['120°','60°','90°','45°'], ans:'120°', explain:'>90°.' },
+    { id:'q9', cat:'6.2', type:'mcq', prompt:'Interior angle of an equilateral triangle:', opts:['60°','90°','120°','180°'], ans:'60°', explain:'60°.' },
+    { id:'q10', cat:'6.2', type:'mcq', prompt:'Interior angle of a regular heptagon is approximately:', opts:['129°','108°','120°','135°'], ans:'129°', explain:'≈129°.' },
+    { id:'q11', cat:'6.3', type:'mcq', prompt:'Square area with side 8 m:', opts:['64 m²','32 m²','16 m²','128 m²'], ans:'64 m²', explain:'8×8 = 64 m².' },
+    { id:'q12', cat:'6.3', type:'mcq', prompt:'Triangle area: base 8 cm, height 6 cm:', opts:['24 cm²','48 cm²','14 cm²','12 cm²'], ans:'24 cm²', explain:'½×8×6 = 24 cm².' },
+    { id:'q13', cat:'6.3', type:'mcq', prompt:'Regular hexagon perimeter with side 9 cm:', opts:['54 cm','45 cm','63 cm','81 cm'], ans:'54 cm', explain:'6×9 = 54 cm.' },
+    { id:'q14', cat:'6.3', type:'mcq', prompt:'Rectangle 15 cm × 6 cm area:', opts:['90 cm²','42 cm²','21 cm²','60 cm²'], ans:'90 cm²', explain:'15×6 = 90 cm².' },
+    { id:'q15', cat:'6.3', type:'mcq', prompt:'Perimeter excludes internal shared edges because:', opts:['Only outer boundary counts','Shorter math','No reason','Angles differ'], ans:'Only outer boundary counts', explain:'Outer boundary only.' },
+    { id:'q16', cat:'6.4', type:'mcq', prompt:'Cube volume with side 3 cm:', opts:['27 cm³','9 cm³','18 cm³','81 cm³'], ans:'27 cm³', explain:'3³ = 27 cm³.' },
+    { id:'q17', cat:'6.4', type:'mcq', prompt:'Cuboid 8 cm × 3 cm × 2 cm volume:', opts:['48 cm³','13 cm³','24 cm³','96 cm³'], ans:'48 cm³', explain:'48 cm³.' },
+    { id:'q18', cat:'6.4', type:'mcq', prompt:'Cube volume 343 cm³ has edge:', opts:['7 cm','6 cm','8 cm','9 cm'], ans:'7 cm', explain:'7³ = 343.' },
+    { id:'q19', cat:'6.4', type:'mcq', prompt:'Cube volume 64 m³ has edge:', opts:['4 m','8 m','16 m','6 m'], ans:'4 m', explain:'4³ = 64.' },
+    { id:'q20', cat:'6.4', type:'mcq', prompt:'Combined volume: 27 cm³ + 48 cm³:', opts:['75 cm³','65 cm³','1296 cm³','21 cm³'], ans:'75 cm³', explain:'75 cm³.' },
+    { id:'q21', cat:'6.3', type:'input', prompt:'[UASA Sec A] Square area 64 m². Perimeter of 5 equal sides (m):', ans:'40', alt:['40 m'], explain:'8×5 = 40 m.' },
+    { id:'q22', cat:'6.4', type:'input', prompt:'[UASA Sec A] Total 490 cm³ − cube 343 cm³ =', ans:'147', alt:['147 cm³'], explain:'147 cm³.' },
+    { id:'q23', cat:'6.1', type:'input', prompt:'[UASA Sec A] Diagonals of regular pentagon:', ans:'5', alt:[], explain:'5.' },
+    { id:'q24', cat:'6.2', type:'input', prompt:'[UASA Sec A] Interior angle of regular hexagon (degrees):', ans:'120', alt:['120°'], explain:'120°.' },
+    { id:'q25', cat:'6.3', type:'input', prompt:'[UASA Sec A] Triangle area: base 12 cm, height 12 cm:', ans:'72', alt:['72 cm²'], explain:'½×12×12 = 72.' },
+    { id:'q26', cat:'6.4', type:'input', prompt:'[UASA Sec A] Cube volume 512 cm³; edge (cm):', ans:'8', alt:['8 cm'], explain:'8 cm.' },
+    { id:'q27', cat:'6.4', type:'input', prompt:'[UASA Sec A] 1024 cm³ + 256 cm³ =', ans:'1280', alt:['1280 cm³'], explain:'1280 cm³.' },
+    { id:'q28', cat:'6.1', type:'match', prompt:'[UASA Sec A] Match Pentagon diagonals:', opts:['5','9','14'], ans:'5', explain:'5.' },
+    { id:'q29', cat:'6.1', type:'match', prompt:'[UASA Sec A] Match Hexagon diagonals:', opts:['9','5','20'], ans:'9', explain:'9.' },
+    { id:'q30', cat:'6.1', type:'match', prompt:'[UASA Sec A] Match Heptagon diagonals:', opts:['14','20','9'], ans:'14', explain:'14.' },
+    { id:'q31', cat:'6.3', type:'order', prompt:'[UASA Sec A] Order areas smallest → largest:', items:['48 cm²','24 cm²','90 cm²'], ans:['24 cm²','48 cm²','90 cm²'], explain:'24 < 48 < 90.' },
+    { id:'q32', cat:'6.4', type:'order', prompt:'[UASA Sec A] Order volumes smallest → largest:', items:['125 cm³','27 cm³','512 cm³'], ans:['27 cm³','125 cm³','512 cm³'], explain:'27 < 125 < 512.' },
+    { id:'q33', cat:'6.2', type:'read', prompt:'[UASA Sec A] Protractor reads 90° on a square vertex. Angle type?', ans:'right', alt:['right angle'], explain:'Right angle.' },
+    { id:'q34', cat:'6.2', type:'read', prompt:'[UASA Sec A] Protractor reads 135° on an octagon. Value:', ans:'135', alt:['135°'], explain:'135°.' },
+    { id:'q35', cat:'6.3', type:'read', prompt:'[UASA Sec A] 2 × 15 × 6 − 2 × 3 × 3 =', ans:'162', alt:['162 cm²'], explain:'180 − 18 = 162.' }
+  ];
+
+  let activeQuizFilter = 'all', rand5Mode = false, currentQuizList = [...quizData];
+  function renderQuiz() {
+    const c = document.getElementById('quiz-container'); c.innerHTML = '';
+    if (!rand5Mode) currentQuizList = activeQuizFilter === 'all' ? quizData : quizData.filter(q => q.cat === activeQuizFilter);
+    document.getElementById('quiz-progress').textContent = `Question ${currentQuizList.length} of ${quizData.length}`;
+    document.getElementById('quiz-correct-count').textContent = state.correctIds.length;
+    currentQuizList.forEach((q, idx) => {
+      const card = document.createElement('div'); card.className = 'q-card'; card.id = 'card-' + q.id;
+      const done = state.correctIds.includes(q.id);
+      let html = `<div class="q-meta"><span class="badge std">${q.cat} • Q${idx+1}</span><div style="display:flex;gap:8px;align-items:center;">${done?'<span style="color:var(--success);font-weight:800;">✓ Mastered</span>':''}<button type="button" class="btn secondary sm reset-card-btn">Reset Card</button></div></div><div class="q-prompt">${q.prompt}</div>`;
+      if (q.type === 'mcq' || q.type === 'match') html += `<div class="options-grid">${q.opts.map(o=>`<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join('')}</div>`;
+      else if (q.type === 'input' || q.type === 'read') html += `<div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" class="subj-in" placeholder="Answer"><button type="button" class="btn sm check-btn">Check</button></div>`;
+      else if (q.type === 'order') html += `<div class="chip-bank">${q.items.map(it=>`<button type="button" class="chip in-bank" data-v="${it}">${it}</button>`).join('')}</div><div class="chip-target"></div><button type="button" class="btn sm check-btn">Check Order</button> <button type="button" class="btn sm secondary clear-chip-btn">Clear</button>`;
+      html += `<div class="fb-slot"></div>`; card.innerHTML = html;
+      const fb = card.querySelector('.fb-slot');
+      card.querySelector('.reset-card-btn').addEventListener('click', () => {
+        fb.innerHTML = '';
+        card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong'));
+        card.querySelectorAll('input').forEach(i=>i.value='');
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        if (bank && target) target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);});
+      });
+      const record = (ok, given) => {
+        if (ok) {
+          fb.innerHTML = `<div class="feedback ok">🎉 Correct! ${q.explain}</div>`;
+          if (!state.correctIds.includes(q.id)) { state.correctIds.push(q.id); state.score += 10; saveState(); document.getElementById('quiz-correct-count').textContent = state.correctIds.length; }
+        } else {
+          fb.innerHTML = `<div class="feedback err">❌ Try again! Your answer: <strong>${given}</strong>. Hint: ${q.explain}</div>`;
+          if (state.settings.autosave && !state.mistakes.some(m=>m.id===q.id)) { state.mistakes.unshift({ id:q.id, prompt:q.prompt, wrong:given, correct:Array.isArray(q.ans)?q.ans.join(' → '):q.ans }); saveState(); }
+        }
+      };
+      if (q.type === 'mcq' || q.type === 'match') card.querySelectorAll('.opt-btn').forEach(b=>b.addEventListener('click',()=>{ const ok=b.dataset.val===q.ans; card.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('correct','wrong')); b.classList.add(ok?'correct':'wrong'); record(ok,b.dataset.val); }));
+      else if (q.type === 'input' || q.type === 'read') {
+        const inputEl = card.querySelector('.subj-in');
+        const submit = () => { const raw=inputEl.value.trim().toLowerCase(); const ok=raw===q.ans.toLowerCase()||(q.alt||[]).some(a=>raw===a.toLowerCase()); record(ok,raw||'(blank)'); };
+        card.querySelector('.check-btn').addEventListener('click', submit);
+        inputEl.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
+      } else if (q.type === 'order') {
+        const bank=card.querySelector('.chip-bank'), target=card.querySelector('.chip-target');
+        card.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ if(ch.parentElement===bank){ch.classList.remove('in-bank');target.appendChild(ch);}else{ch.classList.add('in-bank');bank.appendChild(ch);} }));
+        card.querySelector('.clear-chip-btn').addEventListener('click',()=>target.querySelectorAll('.chip').forEach(ch=>{ch.classList.add('in-bank');bank.appendChild(ch);}));
+        card.querySelector('.check-btn').addEventListener('click',()=>{ const picked=Array.from(target.querySelectorAll('.chip')).map(x=>x.dataset.v); record(JSON.stringify(picked)===JSON.stringify(q.ans), picked.join(' → ')); });
+      }
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('quiz-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    rand5Mode = false;
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); activeQuizFilter = p.dataset.filter; renderQuiz();
+  });
+  document.getElementById('btn-rand5').addEventListener('click',()=>{ rand5Mode=true; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.remove('active')); currentQuizList=[...quizData].sort(()=>Math.random()-0.5).slice(0,5); renderQuiz(); });
+  document.getElementById('btn-quiz-all-show').addEventListener('click',()=>{ rand5Mode=false; activeQuizFilter='all'; document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all')); renderQuiz(); });
+  renderQuiz();
+
+  // 25 Word Problems (5:3:2 -> 12 std, 8 uasa, 5 kbat)
+  const wpData = Array.from({ length: 25 }, (_, i) => {
+    const n = i + 1;
+    const diff = n <= 12 ? 'std' : (n <= 20 ? 'uasa' : 'kbat');
+    const templates = [
+      ['Vegetable Plot Perimeter (菜园周长)', 'Square plot EFGH area = 64 m²; triangle shares one side.', ['(a) Find side length.','(b) Perimeter of 5 equal sides.','(c) Verify area.'], ['Step 1: √64 = 8 m.','Step 2: 8 × 5 = 40 m.','Step 3: Check units.'], '<span class="mark-tag">K1</span> 8×5 <span class="mark-tag">N1</span> 40 m'],
+      ['Storage Box Volume (储物盒体积)', 'Box M height is 4× Box N (4 cm); base 8 × 8 cm.', ['(a) Height of M.','(b) Volume of M & N.','(c) Total volume.'], ['Step 1: 4×4 = 16 cm.','Step 2: 1024 + 256.','Step 3: 1280 cm³.'], '<span class="mark-tag">N1</span> 1280 cm³'],
+      ['Composite Rectangle Area (综合长方形面积)', 'Perimeter 72 cm; AB = 2 × BC.', ['(a) AB + BC.','(b) Find BC.','(c) Area of 3 triangles.'], ['Step 1: 72÷2 = 36 cm.','Step 2: BC = 12 cm.','Step 3: 3×72 = 216 cm².'], '<span class="mark-tag">N1</span> 216 cm²'],
+      ['Cut-Out Block Volume (切割木块体积)', 'Block 9×7×5 cm minus cube edge 3 cm.', ['(a) Original volume.','(b) Cube volume.','(c) Remaining volume.'], ['Step 1: 315 cm³.','Step 2: 27 cm³.','Step 3: 288 cm³.'], '<span class="mark-tag">N1</span> 288 cm³']
+    ];
+    const t = templates[i % templates.length];
+    return { id:'w'+n, diff, title:`#${n} ${t[0]}`, stem:t[1], sub:t[2], hints:t[3], scheme:t[4] };
+  });
+
+  let wpFilter = 'all';
+  function renderWP() {
+    const c = document.getElementById('wp-container'); c.innerHTML = '';
+    const list = wpFilter === 'all' ? wpData : wpData.filter(w => w.diff === wpFilter);
+    list.forEach(w => {
+      const card = document.createElement('div'); card.className = 'q-card';
+      const cls = w.diff === 'kbat' ? 'kbat' : (w.diff === 'uasa' ? 'uasa' : 'std');
+      const lbl = w.diff === 'kbat' ? 'KBAT (高层次思维)' : (w.diff === 'uasa' ? 'UASA Multi-Step' : 'Standard');
+      let hintIdx = 0;
+      card.innerHTML = `<div class="q-meta"><span class="badge ${cls}">${lbl}</span>${state.wpDoneIds.includes(w.id)?'<span style="color:var(--success);font-weight:800;">✓ Done</span>':''}</div><div class="q-prompt">${w.title}</div><p>${w.stem}</p><div class="wp-subq">${w.sub.map(s=>`<div><strong>${s}</strong></div>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><button type="button" class="btn accent sm hint-btn">💡 Show Next Hint (+1 Step)</button><button type="button" class="btn purple sm scheme-btn">📋 Marking Scheme</button><button type="button" class="btn success sm done-btn">✓ Complete (+15 pts)</button></div><div class="hints-area"></div><div class="scheme-box" style="display:none;"><strong>UASA Marking Scheme:</strong> ${w.scheme}</div>`;
+      const hBtn = card.querySelector('.hint-btn'), hArea = card.querySelector('.hints-area');
+      hBtn.addEventListener('click',()=>{ if(hintIdx<w.hints.length){ const d=document.createElement('div'); d.className='hint-box'; d.textContent=w.hints[hintIdx++]; hArea.appendChild(d); if(hintIdx===w.hints.length) hBtn.disabled=true; } });
+      const sBox = card.querySelector('.scheme-box');
+      card.querySelector('.scheme-btn').addEventListener('click',()=>{ sBox.style.display=sBox.style.display==='none'?'block':'none'; });
+      card.querySelector('.done-btn').addEventListener('click',()=>{ if(!state.wpDoneIds.includes(w.id)){ state.wpDoneIds.push(w.id); state.score+=15; saveState(); renderWP(); } });
+      c.appendChild(card);
+    });
+  }
+  document.getElementById('wp-filters').addEventListener('click', e => {
+    const p = e.target.closest('.filter-pill'); if (!p) return;
+    document.querySelectorAll('#wp-filters .filter-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); wpFilter = p.dataset.wp; renderWP();
+  });
+  renderWP();
+
+  function renderMistakes() {
+    const c = document.getElementById('mistakes-container');
+    if (!state.mistakes.length) { c.innerHTML = `<div class="note-box tip">No mistakes recorded yet! <span class="zh">(目前没有错题记录！)</span></div>`; return; }
+    c.innerHTML = state.mistakes.map(m => `<div class="q-card"><div class="q-prompt">${m.prompt}</div><p style="font-size:0.9rem;">Wrong: <strong style="color:var(--danger);">${m.wrong}</strong> | Correct: <strong style="color:var(--success);">${m.correct}</strong></p><button type="button" class="btn sm retry-btn" data-id="${m.id}" style="margin-top:8px;">🔄 Retry Question</button></div>`).join('');
+  }
+  document.getElementById('mistakes-container').addEventListener('click', e => {
+    const b = e.target.closest('.retry-btn'); if (!b) return;
+    rand5Mode = false; activeQuizFilter = 'all';
+    document.querySelectorAll('#quiz-filters .filter-pill').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+    renderQuiz(); switchTab('quiz');
+    const el = document.getElementById('card-' + b.dataset.id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('btn-clear-mistakes').addEventListener('click',()=>{ state.mistakes=[]; saveState(); renderMistakes(); });
+
+  renderStickers();
+});
+</script>
+</body>
+</html>
+"""
+with open("standard5_math_ch6_space.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+print("Saved standard5_math_ch6_space.html, bytes:", len(html_code.encode("utf-8")))
