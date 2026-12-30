@@ -670,6 +670,20 @@ document.addEventListener('DOMContentLoaded', () => {
       return { ...defaultState, ...saved, settings: { ...defaultState.settings, ...(saved.settings || {}) } };
     } catch { return JSON.parse(JSON.stringify(defaultState)); }
   }
+  /* =====================================================
+     STICKERS / ACHIEVEMENT BADGES (8 SVG BADGES)
+     ===================================================== */
+  const badges = [
+    { id:'b1', name:'First Step', zh:'初试牛刀', desc:'Answer 1 Quiz question correctly', color:'#2563eb', icon:'⭐', check: s => s.correctIds.length >= 1 },
+    { id:'b2', name:'Prime Hunter', zh:'质数猎人', desc:'Score 50+ points', color:'#10b981', icon:'🔢', check: s => s.score >= 50 },
+    { id:'b3', name:'BODMAS Master', zh:'运算大师', desc:'Master 10 Quiz questions', color:'#7c3aed', icon:'🧮', check: s => s.correctIds.length >= 10 },
+    { id:'b4', name:'Million Club', zh:'百万富翁', desc:'Score 150+ points', color:'#f59e0b', icon:'💎', check: s => s.score >= 150 },
+    { id:'b5', name:'Word Wizard', zh:'应用题达人', desc:'Complete 3 Word Problems', color:'#0891b2', icon:'📚', check: s => s.wpDoneIds.length >= 3 },
+    { id:'b6', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#ec4899', icon:'🏆', check: s => s.wpDoneIds.length >= 10 },
+    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach a 3-day streak', color:'#ea580c', icon:'🔥', check: s => s.streak >= 3 },
+    { id:'b8', name:'Math Legend', zh:'数学传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check: s => s.score >= 300 }
+  ];
+
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     updateHeader();
@@ -1361,20 +1375,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderMistakes();
   });
 
-  /* =====================================================
-     STICKERS / ACHIEVEMENT BADGES (8 SVG BADGES)
-     ===================================================== */
-  const badges = [
-    { id:'b1', name:'First Step', zh:'初试牛刀', desc:'Answer 1 Quiz question correctly', color:'#2563eb', icon:'⭐', check: s => s.correctIds.length >= 1 },
-    { id:'b2', name:'Prime Hunter', zh:'质数猎人', desc:'Score 50+ points', color:'#10b981', icon:'🔢', check: s => s.score >= 50 },
-    { id:'b3', name:'BODMAS Master', zh:'运算大师', desc:'Master 10 Quiz questions', color:'#7c3aed', icon:'🧮', check: s => s.correctIds.length >= 10 },
-    { id:'b4', name:'Million Club', zh:'百万富翁', desc:'Score 150+ points', color:'#f59e0b', icon:'💎', check: s => s.score >= 150 },
-    { id:'b5', name:'Word Wizard', zh:'应用题达人', desc:'Complete 3 Word Problems', color:'#0891b2', icon:'📚', check: s => s.wpDoneIds.length >= 3 },
-    { id:'b6', name:'KBAT Champion', zh:'高思维冠军', desc:'Complete 10 Word Problems', color:'#ec4899', icon:'🏆', check: s => s.wpDoneIds.length >= 10 },
-    { id:'b7', name:'Daily Warrior', zh:'坚持之星', desc:'Reach a 3-day streak', color:'#ea580c', icon:'🔥', check: s => s.streak >= 3 },
-    { id:'b8', name:'Math Legend', zh:'数学传奇', desc:'Score 300+ points', color:'#dc2626', icon:'👑', check: s => s.score >= 300 }
-  ];
-  function renderStickers() {
+    function renderStickers() {
     const g = document.getElementById('stickers-grid');
     g.innerHTML = badges.map(b => {
       const ok = b.check(state);
